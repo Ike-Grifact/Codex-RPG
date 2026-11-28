@@ -86,12 +86,14 @@ test("v0.64: custo racial exibido sem inventar descontos, alterações de custo 
 
 test("quatro linhagens, sem criar classes obrigatórias",()=>{
  assert.deepEqual(Object.keys(RACES),["humano","lucker_sangue","lucker_puro","runa_espinhos"]);
- assert.deepEqual(racialGrants(character("humano")),["maestria-armas-fogo"]);
+ assert.deepEqual(racialGrants(character("humano")),["maestria-armas-fogo","armas-fogo"]);
 });
 
-test("Lucker de Sangue inicia só com a Perícia de Sangue, sem Foco inventado",()=>{
+test("v0.132: Lucker de Sangue inicia com Sangue e Transfusão Sanguinária, sem Foco nem Transfusão adicional",()=>{
  const c=character("lucker_sangue");
- assert.deepEqual(racialGrants(c),["sangue"]);
+ assert.deepEqual(racialGrants(c),["sangue","transfusao-sanguinaria"]);
+ assert.equal(ownsSkill("transfusao-sanguinaria",c),true);
+ assert.equal(ownsSkill("transfusao",c),false);
  assert.equal(ownsSkill("sangue",c),true);
  assert.equal(ownsSkill("criar-item-foco-magia",c),false);
 });
