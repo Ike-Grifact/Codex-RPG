@@ -66,3 +66,5 @@ Documentação HTML/Markdown aprovada para publicação seletiva. Visibilidade n
 
 ## v0.207 — Furtividade conjunta e livro
 Revisão exclusivamente documental em branch separada. NÃO IMPLEMENTADO nesta etapa: transferência de dados entre pilhas, busca conjunta e nova correspondência superior→inferior. Preservar custos, IDs, imunidades e lógica de Furtividade existente. Validação estrutural HTML: âncoras anteriores preservadas, sem novas duplicatas e divs/figuras equilibradas por seção; renderização no navegador ainda não verificada. Catálogos, verbetes, simulador, rolador e Foundry não alterados; sincronização futura após esclarecimentos. Fonte [v0.207](srd-continuidade-v0.207.md).
+
+Esclarecimento autoral: a correspondência superior→inferior considera os símbolos originais, inclusive a particularidade do d4 (1A isolado exclusivo); não usar índice numérico de face como identificador de correspondência. Sem alterações de código nesta revisão.
