@@ -1305,6 +1305,8 @@ Agora que você conhece as características do personagem e escolheu sua origem,
 
 Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
+Na criação avançada, use **Pular criação iniciante** no criador digital. Informe o total de XP inicial combinado com o Narrador, sem o orçamento fixo de 15 XP nem as duas compras mínimas guiadas. Depois escolha os equipamentos com VT, distribua XP entre Aptidões e Perícias e revise a ficha. Custos, Graus máximos, requisitos e benefícios de linhagem permanecem válidos; o saldo não gasto continua disponível. Essa opção não altera a criação padrão de um Aprendiz nem concede níveis automaticamente.
+
 [Abra a ficha imprimível A4](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/).
 
 ### 1. Identidade
