@@ -94,3 +94,7 @@ Os jobs [criador 46185378215](https://github.com/Ike-Grifact/Codex-RPG/actions/r
 
 ## v0.204 — armaduras Muito Leves legadas (28/11/2026)
 IMPLEMENTADO na revisão do PR #226: categoria Leve, máximo G1 4, dano absoluto preservado; Roupas Simples antigas 3→2 substituídas pela migração para 4, inclusive fichas já normalizadas para 2. Criador de ficha/NPC, Criar Conflito e comparador (rotina compartilhada). Testes de migração, importação, persistência e simulador atualizados; nova CI ainda não confirmada. Sem alteração do Foundry. Fonte [v0.204](srd-continuidade-v0.204.md).
+
+
+## v0.205 — criação avançada (28/11/2026)
+IMPLEMENTADO na branch do PR #226: botão Pular criação iniciante, escolha do XP inicial, salto da etapa de mínimos, equipamentos antes de Aptidões/Perícias, saldo e snapshot persistentes. Modo iniciante preservado. Sintaxe JS e 12 verificações isoladas das funções reais de XP aprovadas; E2E de criação avançada, recarga e conclusão acrescentado à suíte de marcadores raciais. Corrigido roteiro dos marcadores que ignorava equipamentos; suíte anterior de Criar Conflito/combate (46187000349) aprovada integralmente. CI do novo conjunto ainda não confirmada. Fonte [v0.205](srd-continuidade-v0.205.md).
