@@ -41,3 +41,7 @@ RESOLVIDO na v0.201: compra habilitada, ativação 1 Coragem. Requisitos e custo
 
 ## Publicação documental seletiva — 28/11/2026
 PUB-01/PUB-02: livros e verbetes públicos sincronizados. Compra no criador, catálogo interno e automações aguardam integração técnica do [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226). Não são decisões pendentes. CI detectou falhas gerais de regressão; não alterar regras de armadura ou outras Perícias para forçar testes.
+
+
+## v0.206 — publicação editorial seletiva
+A divulgação da DE dos inimigos está DEFINIDA; não constitui nova pendência autoral. A revisão dos livros não valida as ferramentas: visibilidade de DE no simulador e Foundry não verificada. PR #226 permanece separado.
