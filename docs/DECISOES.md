@@ -54,3 +54,7 @@ Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90
 A comparação dos catálogos encontrou três diferenças textuais legadas (nome Disciplina Avançada e referências em Manejo Perfeito e Escudo Arcano); foi adotada a denominação já aprovada na v0.202 e já presente no catálogo compartilhado, sem mudar efeitos ou a automação do Escudo Arcano.
 
 Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.
+
+
+## ARM-01 — DEFINIDO — 28/11/2026
+Muito Leves tornam-se Leves com a Integridade das Leves, inclusive Roupas Simples: G1 4. Fonte: decisão explícita do autor nesta conversa, [v0.204](srd-continuidade-v0.204.md). Substitui a preservação do máximo histórico da v0.150/v0.151. Conservação de dano absoluto, sem alterar armas, escudos ou preço registrado; não inferir novos valores de Graus superiores.
