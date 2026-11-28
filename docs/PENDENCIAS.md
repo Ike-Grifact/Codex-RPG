@@ -48,4 +48,4 @@ A divulgação da DE dos inimigos está DEFINIDA; não constitui nova pendência
 
 
 ## v0.207 — esclarecimentos operacionais de Furtividade conjunta
-Confirmar se a igualdade de casa entre tamanhos prevalece quando os símbolos divergem (d4/d6 casas 2 e 4); fase da transferência de dados, sem duplicação (proposta antes da rolagem); alcance da divulgação de pontos de procura/posição e eventual persistência de correspondências entre ações. As decisões expressas de cooperação e dado superior estão DEFINIDAS; não reabrir. Ver [v0.207](srd-continuidade-v0.207.md).
+RESOLVIDO: a única face exclusiva do d4 é 1A isolado; correspondência por símbolos, não número da face. Ainda a esclarecer: fase da transferência de dados, sem duplicação (proposta antes da rolagem); alcance da divulgação de pontos de procura/posição e eventual persistência de correspondências entre ações. As decisões expressas de cooperação e dado superior estão DEFINIDAS; não reabrir. Ver [v0.207](srd-continuidade-v0.207.md).
