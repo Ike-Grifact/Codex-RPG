@@ -1,0 +1,12 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {matchFaces,keptOriginalFaces,rerollUnreserved,stealthAttack,markLocated,consumeLocation,canDetectElementally,canHideElementally,normalizeStealth,denyUnlocated} from "./furtividade.mjs";
+const d=(id,sides,face)=>({id,sides,face});
+const f=[d("a",12,12),d("b",10,8)];
+test("compara tipo e símbolos, não numeração: respeita multiplicidade e descartados",()=>{
+ assert(matchFaces(f,[d("c",10,8),d("d",12,12)]));assert(!matchFaces(f,[d("a",12,12),d("b",10,7)]));assert(!matchFaces(f,[d("a",20,12),d("b",10,8)]));
+ assert(!matchFaces([f[0],f[0]],[f[0],f[1]]));assert(matchFaces([d("x",6,1)],[d("y",6,2)]));assert(!matchFaces(f,keptOriginalFaces([...f,d("c",6,6)],["a","c"])));
+});
+test("localizar no ataque conserva -2E; busca é individual e consumida",()=>{let t={stealth:{faces:f,element:"",locatedBy:[]}},a={id:"A"};assert.deepEqual(stealthAttack(a,t,f,["a","b"]),{surprise:false,protectedTarget:true,located:true,bonusE:-2});t.stealth=markLocated(t,"A");assert.equal(stealthAttack(a,t,f,["a","b"]).bonusE,0);assert.equal(stealthAttack({id:"B"},t,f,["a","b"]).bonusE,-2);t.stealth=consumeLocation(t,"A");assert.equal(stealthAttack(a,t,f,["a","b"]).bonusE,-2);});
+test("surpresa e proteção elemental",()=>{const a={id:"A",stealth:{faces:f}},t={stealth:{faces:f,element:"agua"}};assert.equal(stealthAttack(a,t,f,["a","b"]).bonusE,-1);assert.equal(stealthAttack(a,t,f,["a","b"]).located,false);assert.equal(stealthAttack(a,t,f,["a","b"],{compatible:true}).located,true);assert.equal(denyUnlocated({success:true,p:0,e:5,damage:5}).damage,0);});
+test("rerrolagem conserva correspondências, não soma pilhas",()=>{const pool=[f[0],d("b",10,7),d("c",6,1)];let n=0;const r=rerollUnreserved(f,pool,2,["a","b"],()=>{n++;return .75;});assert.deepEqual(r.reserved,["a"]);assert.equal(n,2);assert.equal(r.rolled.length,3);assert.equal(r.rolled[0].face,12);assert.equal(r.rolled[1].face,8);});
+test("requisitos de detecção e ocultação; fichas legadas",()=>{const a={attributes:{destreza:4},knowledges:{protecao:3},practices:{furtividade:2},skills:["deteccao-elemental","protecao-avancada","sentido-elemental","furtividade-avancada","transformacao-elemental","agua"]};assert(canDetectElementally(a));assert(!canDetectElementally({...a,attributes:{destreza:3}}));assert(canHideElementally(a,"agua"));assert(!canHideElementally({...a,skills:["transformacao-elemental","agua"]},"agua"));assert.equal(normalizeStealth(undefined),null);});

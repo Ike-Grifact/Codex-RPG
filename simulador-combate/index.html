@@ -75,6 +75,19 @@
     <button type="button" data-inspect-selected="actor">Ver ficha do atacante</button>
     <button type="button" data-inspect-selected="target">Ver ficha do alvo</button>
    </div>
+   <section class="cc-activation" aria-label="Furtividade">
+    <h3>Furtividade</h3>
+    <div class="cc-form cc-duo">
+     <label>Ação <select id="stealth-action"><option value="attack">Ataque / ação normal</option><option value="hide">Ocultar-se</option><option value="search">Busca ativa</option><option value="detect">Detecção Elemental (1 Coragem)</option></select></label>
+     <label>Forma para ocultação <select id="stealth-element"><option value="">Convencional</option><option value="agua">Água</option><option value="terra">Terra</option><option value="vento">Ar</option><option value="fogo">Fogo</option><option value="psiquico">Psique</option><option value="veneno">Veneno</option><option value="sagrado">Sagrado</option><option value="trevas">Trevas</option><option value="sangue">Sangue</option></select></label>
+    </div>
+    <label class="cc-check-throw"><input type="checkbox" id="stealth-displaced"> Narrador confirma deslocamento e ambiente favorável; na forma elemental, transformação já ativa</label>
+    <label class="cc-check-throw"><input type="checkbox" id="stealth-compatible"> Percepção compatível com o elemento (confirmação do Narrador)</label>
+    <button type="button" id="stealth-reveal">Revelar atacante (mesa)</button>
+    <button type="button" id="stealth-reroll" hidden>Reservar correspondências e rerrolar demais uma vez</button>
+    <p id="stealth-info" class="cc-help" aria-live="polite"></p>
+    <p class="cc-help">Para ocultar-se ou buscar: selecione fontes pertinentes e modo Normal, sem arma. Informe a DE de Furtividade na ocultação; busca compara somente mantidos. Sentido Sísmico usa busca sem rerrolagem, não localiza outros elementos.</p>
+   </section>
    <div id="target-info" class="cc-help">Escolha um alvo para conferir defesa e proteção.</div>
    <label class="cc-check-throw"><input type="checkbox" id="target-bleeding"> Alvo está em Sangramento (condição registrada manualmente)</label>
    <p id="target-poison-state" class="cc-help">Envenenamento: sem registro.</p>
@@ -88,7 +101,7 @@
     <label>Arma para atacar <select id="weapon-source"><option value="">Sem dado de arma</option></select></label>
     <div id="draw-controls" hidden><label>Guardar para liberar mãos (se necessário; seleção múltipla) <select id="draw-stow" multiple size="3"></select></label><p id="draw-info" class="cc-help"></p></div>
     <label class="cc-check-throw"><input type="checkbox" id="attack-thrown"> Ataque de arremesso com a arma selecionada (exige Perícia de Arremesso)</label>
-    <label>Grau da magia (conjuração habilitada) <select id="spell-grade"><option value="1">G1 · +1d6, sem dano ofensivo automático</option><option value="2">G2 · +1d10</option><option value="3">G3 · +1d12</option><option value="4">G4 · +2d12</option></select></label>
+    <label>Grau da magia (conjuração habilitada) <select id="spell-grade"><option value="1">G1 · dano convencional (pilha legada; conferir conjuração)</option><option value="2">G2 · +1d10</option><option value="3">G3 · +1d12</option><option value="4">G4 · +2d12</option></select></label>
     <label>Condição situacional <select id="situation"><option value="neutral">Normal</option><option value="advantage">Vantagem (+1A)</option><option value="disadvantage">Desvantagem (−1A)</option><option value="superior">Vantagem absoluta (+1E)</option><option value="inferior">Desvantagem absoluta (−1E)</option></select></label>
     <label>Dificuldade de Êxito (DE) <input id="difficulty" type="number" min="0" max="30" value="1"></label>
    </div>

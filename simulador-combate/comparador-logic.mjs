@@ -93,6 +93,7 @@ export function normalizeEquipment(original={}){
   qty:ammoRole?1:int(raw.qty||1,1,99),integrityMax:max,integrity:hp,equipped:!!raw.equipped,hands:weaponHands({...raw,kind,category}),position:equipmentPosition({...raw,kind}),
   die:Number(raw.die)||0,range:Number(raw.range)||0,properties:Array.isArray(raw.properties)?raw.properties:[],ammoRole,ammoFamily:raw.ammoFamily||"",ammoMix,ammoLotWeight:Number(raw.ammoLotWeight)||0,storageCapacity:ammoRole==="container"?20:Number(raw.storageCapacity)||0};
 }
+import {normalizeStealth} from "./furtividade.mjs?v=20261128-v0203";
 export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
  const kind=raw.kind==="criatura"?"monstro":(["humanoide","monstro","humanoide-monstro"].includes(raw.kind)?raw.kind:"humanoide");
  const base=blank(kind),out={...base,
@@ -123,6 +124,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
  out.pavorLocal=int(raw.pavorLocal??(kind==="monstro"?monsterCap(out.threatGrade):4),0,monsterCap(out.threatGrade));
  out.keep=int(raw.keep??2,2,4);
  out.acted=!!raw.acted;
+ out.stealth=normalizeStealth(raw.stealth);
  return out;
 }
 /** Os efeitos Psíquicos precisam de Foco no registro e, para Lucker Puro, requisitos cumpridos. */
@@ -387,7 +389,7 @@ export function weaponEffectOutcome(properties=[],target={},weapon=null){
   applied.envenenado=true;notes.push("Zarabatana: 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento; controlar dose e duração manualmente.");
  }
  if(effects.includes("Cortante"))applied.sangramento=true;
- if(effects.includes("Perfurante"))notes.push("Perfurante: cada Pavor não anulado vale 1 dano à Integridade, sem somar o piso(P/2). Conferir escudo levantado e proteção psíquica.");
+ if(effects.includes("Perfurante"))notes.push("Ruptura: cada Pavor não anulado vale 1 dano à Integridade, sem somar o piso(P/2). Conferir escudo levantado e proteção psíquica.");
  if(effects.includes("Cravar")){
   const shield=(target?.items||[]).find(i=>i.kind==="shield"&&i.equipped);
   if(!shield||!["medio","pesado"].includes(weapon?.category))
