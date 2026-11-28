@@ -71,3 +71,7 @@ Atualizar estes quatro documentos a cada decisão importante: fonte e data, esta
 
 ## Publicação documental seletiva — 28/11/2026
 Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Detecção Elemental e nomenclatura Ruptura integrados documentalmente. Código das ferramentas permanece no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226), não integrado. Fontes normativas: v0.196, v0.197, v0.201 e v0.203.
+
+
+## DE oculta e potencial das Aptidões — v0.206 (28/11/2026)
+[v0.206](srd-continuidade-v0.206.md) — DEFINIDO: não anunciar DE dos inimigos em conflitos; informar DE de testes fora de conflitos. Revisão do potencial de builds e da transição para a criação publicada seletivamente nos livros do jogador e Narrador, em HTML e Markdown. v0.204 e v0.205 e suas automações permanecem na revisão do PR #226; não confundir publicação editorial com integração de ferramentas.
