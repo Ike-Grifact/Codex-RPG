@@ -62,3 +62,7 @@ Muito Leves tornam-se Leves com a Integridade das Leves, inclusive Roupas Simple
 
 ## CRI — DEFINIDO — ordem de compras na criação (28/11/2026)
 Confirmação autoral nesta conversa: “vamos deixar a compra dos itens antes da compra de pericias tb, ja fica essa instrução para a parte do livro do jogador”. Identidade e linhagem → escolhas mínimas de Aptidões → itens e equipamentos com VT → distribuição do XP restante (Aptidões e Perícias) → revisão. Manter esta ordem tanto no tutorial do Livro do Jogador quanto no criador digital, inclusive em futuras revisões editoriais. A ordem não cria requisitos de aquisição, não mistura XP e VT e não impede voltar etapas para ajustar a construção. Confirmação de fluxo existente, sem nova versão de balanceamento. Fontes de implementação: Livro do Jogador, seção Como começar a montar sua ficha, etapas 2–4; prototipo-ficha/app.js, WIZARD_STEPS.
+
+
+## CRI-02 — DEFINIDO — criação avançada (28/11/2026)
+Fonte: decisão explícita do autor nesta conversa, [v0.205](srd-continuidade-v0.205.md). Botão Pular criação iniciante, sem limitações iniciais de CRI-01 no modo avançado; equipamento antes de Perícias. CRI-01 preservado para iniciantes. Orçamento personalizado é interpretação operacional; requisitos/custos e progressão normal não substituídos.
