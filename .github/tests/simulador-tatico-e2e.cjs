@@ -41,8 +41,8 @@ const assert=(condition,message)=>{if(!condition)throw Error(message);};
   await page.locator("#add-enemy").click();
   assert(await page.locator("#allies .cc-card").count()===1,"Faltou jogador.");
   assert(await page.locator("#enemies .cc-card").count()===1,"Faltou inimigo.");
-  assert((await page.locator("#target-info").innerText()).includes("DE 4"),
-   "Roupas Simples fornecem +2 DE em qualquer defesa.");
+  assert((await page.locator("#target-info").innerText()).includes("DE 3"),
+   "v0.150: Agilidade 1 + Vigor 1 = DE natural 3; Roupas Simples legadas contam como Leve (+0 DE).");
   await page.locator("#enemies [data-inspect]").click();
   assert(await page.locator("#combatant-sheet").evaluate(dialog=>dialog.open),
    "Ver ficha deve abrir um diálogo acessível.");
