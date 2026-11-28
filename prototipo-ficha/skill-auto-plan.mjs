@@ -2,7 +2,7 @@
  * O mapa de alternativas abaixo é copiado de prototipo-ficha/app.js.
  * A CI compara as alternativas com o criador e impede divergências silenciosas.
  */
-import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261124-colossal-v0114";
+import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261128-v0203";
 export const GENE_AUTO_REQUIREMENTS={
  "saque-rapido":[["a:agilidade:2","a:destreza:1","p:armas_conjuracao:2"]],
  "manejo-perfeito":[["p:armas_conjuracao:3","a:destreza:2","s:disciplina-avancada"]],
@@ -76,12 +76,13 @@ export const GENE_AUTO_REQUIREMENTS={
   "olhos-de-aguia":[["a:destreza:3","p:armas_conjuracao:3","s:armas-longo-alcance"],["a:destreza:3","p:armas_conjuracao:3","s:armas-fogo"]],
  "sacrificio-heroico":[["a:vigor:4"]],
  "escudo-refletor":[["s:maestria-escudos"]],
+ "deteccao-elemental":[["a:destreza:4","k:protecao:3","p:furtividade:2","s:protecao-avancada","s:sentido-elemental"]],
  "sentido-elemental":[["a:inteligencia:3","s:improviso"]],
  "cancelar-magia":[["s:criar-item-foco-magia","s:improviso","a:inteligencia:4","a:agilidade:4","a:destreza:4"]],
  "mudanca-elemental":[["s:transformacao-elemental","a:destreza:4","a:inteligencia:4"]],
  "desencantar":[["s:cancelar-magia"]],
  "espelho-magico":[["s:cancelar-magia"]],
- "maestria-escudos":[["a:destreza:2","a:vigor:2"]],
+ "maestria-escudos":[["a:destreza:2","a:vigor:2","a:forca:1","k:protecao:1"]],
  "escudo-bumerangue":[["a:destreza:2","a:forca:3","s:maestria-arremesso-armas","s:maestria-escudos"]],
  "maestria-arremesso-armas":[
   ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-leves"],

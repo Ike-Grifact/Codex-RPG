@@ -7,11 +7,11 @@ const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
   const errors=[];page.on("pageerror",err=>errors.push(err.message));
   await page.goto("http://127.0.0.1:8000/criar-conflito/",{waitUntil:"domcontentloaded"});
   await page.locator("#add-human-basic").click();
-  assert(await page.locator('#cf-skills .cf-skill-card').count()===104,"Perícias fictícias ou internas ainda aparecem na lista");
+  assert(await page.locator('#cf-skills .cf-skill-card').count()===105,"Perícias fictícias ou internas ainda aparecem na lista");
   assert(await page.locator('[data-skill="acao-em-conjunto-musical"]').count()===0,"Ação em Conjunto musical não é Perícia individual");
   assert(await page.locator('[data-skill="combate"]').count()===0,"Combate é identificador histórico, não Perícia");
   await page.locator('[data-enemy-skill-view="genetic"]').click();
-  assert(await page.locator('#cf-enemy-gene-map .fp-gene-skill').count()===104,"Mapa genético deve mostrar só 104 Perícias ativas");
+  assert(await page.locator('#cf-enemy-gene-map .fp-gene-skill').count()===105,"Mapa genético deve mostrar só 105 Perícias ativas");
   for(const id of ["armas","combate","dueto-improvisado","acorde-de-protecao","harmonia-musical","solo-provocador"]){
    assert(await page.locator('#cf-enemy-gene-map [data-gene-id="'+id+'"]').count()===0,
     "Nó histórico ou efeito interno apareceu no mapa: "+id);

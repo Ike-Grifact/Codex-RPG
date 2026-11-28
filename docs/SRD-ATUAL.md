@@ -71,3 +71,25 @@ Atualizar estes quatro documentos a cada decisão importante: fonte e data, esta
 
 ## Publicação documental seletiva — 28/11/2026
 Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Detecção Elemental e nomenclatura Ruptura integrados documentalmente. Código das ferramentas permanece no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226), não integrado. Fontes normativas: v0.196, v0.197, v0.201 e v0.203.
+
+
+## Sincronização seletiva solicitada — 28/11/2026
+Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
+
+Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.
+
+
+## Armaduras Muito Leves — v0.204 (28/11/2026)
+[v0.204](srd-continuidade-v0.204.md) — DEFINIDO: Muito Leve legada torna-se Leve, inclusive Integridade máxima G1 = 4; conserva dano absoluto. Substitui a exceção de Integridade legada em v0.150/v0.151. Publicação e validação no PR #226, sem integração à main nesta etapa.
+
+
+## Criação do Aprendiz — ordem de compras (confirmação autoral de 28/11/2026)
+DEFINIDO: preservar a compra de itens com VT antes da distribuição livre de XP e compra de Perícias no Livro do Jogador e criador. Identidade → escolhas mínimas de Aptidões → equipamentos → XP/Perícias → revisão. Ver [DECISOES](DECISOES.md) e [Livro do Jogador, Como começar a montar sua ficha](livro-do-jogador.md#como-começar-a-montar-sua-ficha). Não acrescentar requisitos nem restringir retorno a etapas anteriores. Confirmação editorial do fluxo existente, não novo balanceamento.
+
+
+## Criação avançada — v0.205 (28/11/2026)
+[v0.205](srd-continuidade-v0.205.md) — DEFINIDO: modo opcional que pula compras mínimas guiadas e orçamento fixo de 15 XP, mantendo equipamentos antes de Perícias. Modo iniciante e requisitos individuais preservados. Tutorial e automação na revisão do PR #226, não publicados na main.
+
+
+## DE oculta e potencial das Aptidões — v0.206 (28/11/2026)
+[v0.206](srd-continuidade-v0.206.md) — DEFINIDO: não anunciar DE de inimigos em conflitos, descoberta pelas tentativas; informar DE dos testes fora de conflitos. Livro do Jogador e Narrador revisados em HTML/Markdown. Exemplo de potencial por build substitui tabela abstrata. PR #226; automação de visibilidade não revisada.

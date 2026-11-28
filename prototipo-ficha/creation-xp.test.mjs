@@ -7,7 +7,7 @@ const livro=readFileSync(new URL("../livro.html",import.meta.url),"utf8");
 test("Criação usa orçamento de 15 XP compartilhados em todas as categorias",()=>{
  assert.match(app,/const CREATE_BUDGET=\{attr:15,training:15,skills:15,total:15\}/);
  assert.match(ficha,/15 XP iniciais compartilhados/);
- assert.match(livro,/15 XP iniciais compartilhados/);
+ assert.match(livro,/Você começa com 15 XP compartilhados/);
  assert.doesNotMatch(livro,/SRD v0\.79 — 15 XP iniciais/,"A criação deve ensinar a regra, não o nome da versão");
 });
 test("Nível 1 passa a 15 XP sem mudar referências 2 a 20",()=>{
@@ -17,7 +17,8 @@ test("Nível 1 passa a 15 XP sem mudar referências 2 a 20",()=>{
 test("Criação exige mínimo 3 XP deixando 12 XP livres sem reserva",()=>{
  assert.match(ficha,/restam 12 XP de distribuição livre/);
  assert.match(app,/function hasStarterSources\(/);
- assert.match(app,/const free=s\.creationLocked\?CREATE_BUDGET\.total/);
+ assert.match(app,/const free=s\.creationLocked\?budget/);
+ assert.match(app,/const budget=initialXP\(s\)/);
 });
 test("Formas antigas não apagam compras e mostram saldo excedido",()=>{
  assert.match(app,/creationBudgetSnapshot=saved/);
@@ -26,5 +27,5 @@ test("Formas antigas não apagam compras e mostram saldo excedido",()=>{
 });
 test("Assistente lê orçamento corrente da mesma constante do criador",()=>{
  assert.match(app,/xpCosts\(\)\.free\+'<\/strong> \/ '\+CREATE_BUDGET\.total/);
- assert.match(app,/x\.total\+' \/ '\+CREATE_BUDGET\.total/);
+ assert.match(app,/x\.total\+' \/ '\+initialXP\(\)/);
 });

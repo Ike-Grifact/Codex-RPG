@@ -69,10 +69,13 @@ test("Runa Espinhos: exatamente um elemento e Escudo Rúnico sem segunda Períci
 test("Lucker de Sangue e Humano mantêm seus benefícios sem custo adicional",()=>{
  const blood=normalize({...blank("humanoide"),race:"lucker_sangue",attributes:{vigor:1,agilidade:1}});
  assert.ok(blood.skills.includes("sangue"));
+ assert.ok(blood.skills.includes("transfusao-sanguinaria"));
+ assert.ok(!blood.skills.includes("transfusao"));
  assert.equal(ledger(blood).attrs,0);
  assert.equal(ledger(blood).skills,0);
  const human=normalize({...blank("humanoide"),race:"humano"});
  assert.ok(human.skills.includes("maestria-armas-fogo"));
+ assert.ok(human.skills.includes("armas-fogo"));
  assert.equal(ledger(human).skills,0);
 });
 
@@ -85,3 +88,5 @@ test("Capacidade de carga humanoide segue 1,5 + FOR + piso(VIG/2), sem Atletismo
  h.attributes.forca=0;h.attributes.vigor=0;h.practices.atletismo=0;
  assert.equal(stats(h).capacity,8);
 });
+
+ test("v0.132: importação histórica mantém XP e não duplica concessões",()=>{for(const [race,id,cost] of [["humano","armas-fogo",3],["lucker_sangue","transfusao-sanguinaria",1]]){const raw={...blank("humanoide"),race,skills:[id]};delete raw.legacyRacialPurchases;const old=normalize(raw);assert.equal(humanoidSkillCost(old,id),0);assert.equal(ledger(old).skills,cost);assert.equal(ledger(normalize(old)).skills,cost);assert.equal(old.skills.filter(x=>x===id).length,1);const fresh=normalize({...blank("humanoide"),race});assert.equal(ledger(fresh).skills,0);assert.equal(ledger(normalize(fresh)).skills,0);}});

@@ -40,8 +40,8 @@ test("Livro do Jogador explica conjuração livre e custos atuais sem erratas de
  const book=read("livro.html");
  assert.doesNotMatch(book,/1\s*PP\s*(?:ou|\/)\s*2\s*Coragens\b/i);
  assert.doesNotMatch(book,/2 Coragens por criação/i);
- assert.match(book,/Não existe mais memorização de magias/i);
- assert.match(book,/Em acerto comum, ativar uma característica custa <strong>1 Coragem<\/strong>/i);
+ assert.match(book,/Não é preciso memorizar feitiços|Magias são descritas na hora, sem lista fechada, memorização ou slots/i);
+ assert.match(book.replace(/<[^>]+>/g,""),/Em acerto comum, ativar uma característica custa 1 Coragem/i);
 });
 test("Olhos de Águia permanece passiva sem gasto de Coragem",()=>{
  const html=read("pericias/olhos-de-aguia.html");

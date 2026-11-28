@@ -41,3 +41,33 @@ RESOLVIDO na v0.201: compra habilitada, ativação 1 Coragem. Requisitos e custo
 
 ## Publicação documental seletiva — 28/11/2026
 PUB-01/PUB-02: livros e verbetes públicos sincronizados. Compra no criador, catálogo interno e automações aguardam integração técnica do [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226). Não são decisões pendentes. CI detectou falhas gerais de regressão; não alterar regras de armadura ou outras Perícias para forçar testes.
+
+
+## Sincronização seletiva solicitada — 28/11/2026
+Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
+
+PUB-01/02: sincronização implementada na revisão; não reabrir decisão. As propriedades especiais elementais (Congelar, Empurrar, Ruptura mágica, Cravar etc.) ainda exigem aplicação e confirmação na mesa; não tratá-las como decisões pendentes. Semântica de revide, duração e quebra contextual de ocultação continuam sujeitas às regras vigentes e confirmação do Narrador.
+
+Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.
+
+
+## Divergências técnicas encontradas na regressão (28/11/2026)
+- Corrigida a cadeia automática de Maestria em Escudos na revisão, sem novo requisito (Livro do Jogador, Maestria em Escudos, 20/11/2026).
+- DIVERGÊNCIA DOCUMENTAL/IMPLEMENTAÇÃO: v0.132 concede automaticamente Armas de Fogo ao Humano e Transfusão Sanguinária ao Lucker de Sangue, gratuitamente. As funções legadas racialGrants/humanoidRacialGrants não incluem essas duas concessões; o teste histórico ainda descreve ausência da primeira. Não migrado nesta revisão de Furtividade. Corrigir as concessões sem decidir por inferência reembolso de aquisições antigas nem relação de Transfusão prévia, expressamente pendentes na v0.132. Não tratar como nova decisão de design.
+- Conjuração: ficha e Criar Conflito ainda contêm rotinas legadas de Grau/custo; a revisão já atualiza o comparador, mas não comprova migração integral. A suíte completa ainda não foi aprovada; PR #226 não integrado à main.
+
+
+## Atualização da divergência racial — 28/11/2026
+Concessões v0.132 IMPLEMENTADAS na branch do PR #226. A divergência anterior de ausência das duas Perícias está corrigida no código da revisão; publicação e validação integral ainda separadas. A política de reembolso histórico e a relação da Perícia Transfusão com utilização de Transfusão Sanguinária continuam PENDENTES conforme v0.132. Adotada conservação técnica do XP já investido, sem crédito automático nem nova decisão de game design. Não alterado Foundry.
+
+
+## Regressão adicional — 28/11/2026
+Os cinco bloqueios de iconografia, Livro, âncora e Integridade foram corrigidos e as etapas específicas aprovadas no GitHub Actions (ver AUTOMACOES). Novas etapas expuseram testes antigos de igualdade do catálogo web/Foundry, metadados de Katana/Naginata, proteção da Zarabatana, helper de XP legado e avanço do assistente de NPC. Testes sincronizados na revisão sem alterar regras, catálogo Foundry ou dados de equipamentos. Não considerar a suíte integral validada até a conclusão. A revisão permanece no PR #226; main não alterada nesta etapa.
+
+
+## RESOLVIDO — Integridade de armaduras Muito Leves legadas (28/11/2026)
+Decisão [v0.204](srd-continuidade-v0.204.md): passam a Leves, com a Integridade da categoria Leve do mesmo Grau quando definida. G1 = 4. Não reabrir a divergência sobre Roupas Simples 3→2. Validação técnica separada. Escala geral de Integridade de Graus superiores não definida por esta decisão.
+
+
+## Criação avançada — v0.205
+Não é nova pendência de game design: opção de pular criação iniciante aprovada e implementada na revisão. Validação integral e integração à main pendentes, incluindo regressão dos contornos raciais e novo modo. Ver [v0.205](srd-continuidade-v0.205.md) e [AUTOMACOES](AUTOMACOES.md).

@@ -6,8 +6,8 @@ const source=readFileSync(new URL("./app.js",import.meta.url),"utf8");
 const start=source.indexOf("const AT_COST=");
 const end=source.indexOf("const CREATE_BUDGET=");
 assert.ok(start>=0&&end>start,"Constantes e funções raciais devem existir no criador");
-const {RACES,racialGrants,ownsSkill,skillXpCost,racialCostTable,racialXpBand,racialXpLabel,raceChoicesComplete,racialStartingAttributes,applyRacialStartingAttributes,AT_COST,TRAIN_COST,AT_DISCOUNT,AT_ELEVATED,TRAIN_DISCOUNT,TRAIN_ELEVATED}=new Function(
- source.slice(start,end)+";return {RACES,racialGrants,ownsSkill,skillXpCost,racialCostTable,racialXpBand,racialXpLabel,raceChoicesComplete,racialStartingAttributes,applyRacialStartingAttributes,AT_COST,TRAIN_COST,AT_DISCOUNT,AT_ELEVATED,TRAIN_DISCOUNT,TRAIN_ELEVATED};"
+const {RACES,racialGrants,ownsSkill,skillXpCost,legacyRacialPurchaseCost,racialCostTable,racialXpBand,racialXpLabel,raceChoicesComplete,racialStartingAttributes,applyRacialStartingAttributes,AT_COST,TRAIN_COST,AT_DISCOUNT,AT_ELEVATED,TRAIN_DISCOUNT,TRAIN_ELEVATED}=new Function(
+ source.slice(start,end)+";return {RACES,racialGrants,ownsSkill,skillXpCost,legacyRacialPurchaseCost,racialCostTable,racialXpBand,racialXpLabel,raceChoicesComplete,racialStartingAttributes,applyRacialStartingAttributes,AT_COST,TRAIN_COST,AT_DISCOUNT,AT_ELEVATED,TRAIN_DISCOUNT,TRAIN_ELEVATED};"
 )();
 
 function character(race,more={}){
@@ -86,12 +86,14 @@ test("v0.64: custo racial exibido sem inventar descontos, alterações de custo 
 
 test("quatro linhagens, sem criar classes obrigatórias",()=>{
  assert.deepEqual(Object.keys(RACES),["humano","lucker_sangue","lucker_puro","runa_espinhos"]);
- assert.deepEqual(racialGrants(character("humano")),["maestria-armas-fogo"]);
+ assert.deepEqual(racialGrants(character("humano")),["maestria-armas-fogo","armas-fogo"]);
 });
 
-test("Lucker de Sangue inicia só com a Perícia de Sangue, sem Foco inventado",()=>{
+test("v0.132: Lucker de Sangue inicia com Sangue e Transfusão Sanguinária, sem Foco nem Transfusão adicional",()=>{
  const c=character("lucker_sangue");
- assert.deepEqual(racialGrants(c),["sangue"]);
+ assert.deepEqual(racialGrants(c),["sangue","transfusao-sanguinaria"]);
+ assert.equal(ownsSkill("transfusao-sanguinaria",c),true);
+ assert.equal(ownsSkill("transfusao",c),false);
  assert.equal(ownsSkill("sangue",c),true);
  assert.equal(ownsSkill("criar-item-foco-magia",c),false);
 });
@@ -221,7 +223,8 @@ test("v0.79: 15 XP no nível 1, 260 XP no nível 20; níveis 2-20 preservados",(
  assert.match(source,/const CREATE_BUDGET=\{attr:15,training:15,skills:15,total:15\}/);
  assert.ok(xp.every((n,i)=>i===0||n>xp[i-1]));
  assert.match(source,/MAX_EARNED_XP=XP_LEVEL_REFERENCE\[20\]-CREATE_BUDGET\.total/);
- assert.match(source,/state\.xpEarned\+amount>MAX_EARNED_XP/);
+ assert.match(source,/state\.xpEarned\+amount>maxEarnedXP\(\)/);
+ assert.match(source,/function maxEarnedXP\(s=state\).*:MAX_EARNED_XP/);
  assert.match(source,/s\.xpEarned=clamp\(Math\.floor\(v\.xpEarned\?\?v\.xp\?\?0\),0,1000000\)/);
 });
 test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
@@ -236,7 +239,7 @@ test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
   ["vento","Perícia em Elemento Ar","",1],
   ["trevas","Perícia em Elemento Trevas","",2]
  ];
- const calculate=new Function("racialCostTable","SKILLS","skillXpCost",sourceLists+"\n"+accounting+"\nreturn rawCreationCosts;")(racialCostTable,SKILLS,skillXpCost);
+ const calculate=new Function("racialCostTable","SKILLS","skillXpCost","legacyRacialPurchaseCost",sourceLists+"\n"+accounting+"\nreturn rawCreationCosts;")(racialCostTable,SKILLS,skillXpCost,legacyRacialPurchaseCost);
  const sangue=calculate(character("lucker_sangue",{
   attributes:{influencia:1,vigor:1},
   practices:{apresentacao:1}

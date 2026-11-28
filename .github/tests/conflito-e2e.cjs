@@ -52,7 +52,7 @@ const assert=(p,msg)=>{if(!p)throw Error(msg);};
   assert(await page.locator('[data-grade="practice"][data-key="armas_conjuracao"]').count()===2,"Disciplina G1 ausente no humano comum");
   const skill=page.locator('#editor [data-skill="armas-leves"]');
   assert(await skill.count()===1&&await skill.isEnabled(),"Humano comum não habilitou Perícia em Armas Leves");
-  assert(await page.locator("#cf-skills .cf-skill-card").count()===104,"O catálogo de 104 Perícias visíveis do jogador não foi carregado");
+  assert(await page.locator("#cf-skills .cf-skill-card").count()===105,"O catálogo de 105 Perícias visíveis do jogador não foi carregado");
   assert(await page.locator('[data-skill="bioetica"]').count()===1,"Bioética não está no editor de inimigos");
   assert(await page.locator('[data-skill="pericia-druidica"]').count()===1,"Perícia Druídica não está no editor");
   assert(await page.locator('[data-skill="maos-leves"]').count()===1,"Mãos Leves não está no editor");

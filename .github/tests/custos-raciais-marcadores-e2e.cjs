@@ -38,6 +38,8 @@ const cases=[
    }
    await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="artesao"]').click();
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+   assert.equal(await page.locator('#wizard-steps [data-step="2"]').getAttribute("aria-current"),"step");
+   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
    assert.equal(await page.locator('#gene-builder-map').isVisible(),true);
    const visible=await page.locator('#gene-builder-map .fp-gene-card[data-racial-xp]').evaluateAll(nodes=>({
     discount:nodes.filter(n=>n.getAttribute("data-racial-xp")==="discount").map(n=>n.getAttribute("data-gene-id")).sort(),
@@ -82,6 +84,34 @@ const cases=[
   assert.equal(await page.locator('#gene-builder-map .fp-gene-card.is-xp-elevated').count(),2,"Ícones persistem no celular");
   assert.equal(await page.locator("#wizard-content .fp-racial-xp-legend .fp-racial-xp-marker").count(),2);
   assert.deepEqual(errors,[],"Sem erros JavaScript");
+  // Modo avançado: orçamento definido, equipamentos antes de Perícias, sem compras mínimas.
+  const advanced=await browser.newPage({viewport:{width:390,height:840}});
+  const advancedErrors=[];advanced.on("pageerror",err=>advancedErrors.push(err.message));
+  await advanced.goto(URL,{waitUntil:"domcontentloaded"});
+  await advanced.locator('[data-wizard-field="name"]').fill("Avançado 80 XP");
+  advanced.once("dialog",d=>d.accept("80"));
+  await advanced.getByRole("button",{name:"Pular criação iniciante",exact:true}).click();
+  assert.equal(await advanced.locator('#wizard-steps [data-step="2"]').getAttribute("aria-current"),"step");
+  assert.match(await advanced.locator("#wizard-summary").innerText(),/80 XP/);
+  await advanced.reload({waitUntil:"domcontentloaded"});
+  assert.equal(await advanced.locator('#wizard-steps [data-step="2"]').getAttribute("aria-current"),"step");
+  await advanced.locator('#wizard-controls [data-action="wizard-next"]').click();
+  assert.equal(await advanced.locator("#gene-builder-map").isVisible(),true);
+  await advanced.locator('[data-action="wizard-mode"][data-mode="list"]').click();
+  for(let i=0;i<5;i++)await advanced.locator('#wizard-content [data-action="grade"][data-group="attr"][data-key="forca"][data-delta="1"]').click();
+  const readAdvanced=()=>advanced.evaluate(()=>{const idx=JSON.parse(localStorage.getItem("codex-rpg-jogadores-index-v1"));return JSON.parse(localStorage.getItem("codex-rpg-jogador-ficha-v1:"+idx.activeId)).character;});
+  let a=await readAdvanced();
+  assert.equal(a.advancedInitialXP,80);
+  assert.equal(a.attributes.forca,5);
+  assert.equal(a.practices.atletismo||0,0);
+  assert.match(await advanced.locator("#wizard-summary").innerText(),/31 \/ 80 XP/);
+  await advanced.locator('#wizard-controls [data-action="wizard-next"]').click();
+  advanced.once("dialog",d=>d.accept());
+  await advanced.locator('#wizard-controls [data-action="wizard-finish"]').click();
+  await advanced.reload({waitUntil:"domcontentloaded"});
+  a=await readAdvanced();assert.equal(a.creationLocked,true);assert.equal(a.advancedInitialXP,80);assert.equal(a.creationBudgetSnapshot.attr,31);
+  assert.deepEqual(advancedErrors,[]);
+  await advanced.close();
   console.log("PASS: custos raciais visíveis nas quatro origens, mapa, listas, escolha inicial, recarga, celular e XP intacto");
  }finally{await browser.close();}
 })().catch(err=>{console.error(err.stack||err);process.exitCode=1;});

@@ -1,8 +1,8 @@
 /* Criar Conflito — cálculos independentes da interface; SRD v0.44. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,XP_ATTRIBUTE,XP_TRAINING,SKILLS as BASE_SKILLS,
  sourceDice,lifeMax,naturalDE,keepLimit,monsterCap,narratorCap,loadCapacity,maxCourage}
- from "./codex-rules.mjs?v=20261126-v0161-critico";
-import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261126-v0157-ar";
+ from "./codex-rules.mjs?v=20261128-v0203";
+import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261128-v0203";
 export {isVisiblePlayerSkill};
 // Sincronização pontual com os dois IDs de custo definido na Ficha do jogador.
 // Perícias com custo XP pendente não são habilitadas nem ganham custo inventado.
@@ -62,8 +62,8 @@ const PURE_ELEMENT_IDS=["fogo","agua","vento","terra","sagrado"];
 const RUNE_ELEMENT_IDS=["vento","agua","terra","fogo"];
 export function humanoidRacialGrants(t){
  if(t.kind!=="humanoide")return [];
- if(t.race==="humano")return ["maestria-armas-fogo"];
- if(t.race==="lucker_sangue")return ["sangue"];
+ if(t.race==="humano")return ["maestria-armas-fogo","armas-fogo"];
+ if(t.race==="lucker_sangue")return ["sangue","transfusao-sanguinaria"];
  if(t.race==="lucker_puro")return PURE_ELEMENT_IDS.includes(t.pureElement)?[t.pureElement]:[];
  if(t.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","escudo-arcano",
   ...(RUNE_ELEMENT_IDS.includes(t.runeElements?.[0])?[t.runeElements[0]]:[])];
@@ -139,7 +139,7 @@ export function blank(kind="monstro"){
  xp:0,attributes:Object.fromEntries(ATTRIBUTES.map(([k])=>[k,0])),
  knowledges:Object.fromEntries(KNOWLEDGES.map(([k])=>[k,0])),
  practices:Object.fromEntries(PRACTICES.map(([k])=>[k,0])),
- skills:[],life:4,pavorLocal:4,keep:2,courage:0,abilities:"",items:[]};
+ skills:[],legacyRacialPurchases:[],life:4,pavorLocal:4,keep:2,courage:0,abilities:"",items:[]};
 }
 /* Criação rápida de NPC: mínimo humano aprovado (1 XP atributo + 2 XP prática).
    Sem habilidades, itens ou XP adicionais gratuitos. */
@@ -165,7 +165,7 @@ export function ledger(t){
   ...PRACTICES.map(x=>["practices","practice",x[0]])]
   .reduce((n,[field,group,key])=>n+
    (t.kind==="humanoide"?humanoidSourceCost(t,group,key):XP_TRAINING)[clamp(s[field][key],0,6)],0):0;
- const skills=humanoid?s.skills.reduce((n,id)=>n+Number(humanoidSkillCost(t,id)||0),0):0;
+ const skills=humanoid?s.skills.reduce((n,id)=>n+Number(humanoidSkillCost(t,id)||0)+(t.legacyRacialPurchases?.includes(id)&&humanoidRacialGrants(t).includes(id)?(id==="armas-fogo"?3:id==="transfusao-sanguinaria"?1:0):0),0):0;
  const spent=attrs+training+skills,grant=clamp(t.xp,0,50000)+(t.kind==="humanoide"?15:0);
  return {attrs,training,skills,spent,grant,remaining:grant-spent};
 }
@@ -199,20 +199,22 @@ export function remainingKinds(t){
  const free=Math.max(0,stats(t).capacity-weightUsed(t));
  const w=isHumanoidKind(t.kind)?LOAD:WEIGHT;return {leve:Math.floor((free+1e-9)/w.leve),medio:Math.floor((free+1e-9)/w.medio),pesado:Math.floor((free+1e-9)/w.pesado)};
 }
-/** Atualização de Integridade G1 — SRD v0.151: preserva dano já sofrido e idempotência. */
+/** Atualização de Integridade G1 — SRD v0.151/v0.204: preserva dano já sofrido e idempotência. */
 export function migrateArmorIntegrity(it){
  if(!it||typeof it!=="object")return it;
  const kind=it.kind||({armadura:"armor"})[it.type];
  if(kind!=="armor"||Number(it.grade??1)!==1)return it;
- const newValues={"Roupas Simples":[2,[0,3]],"Armadura Leve":[4,[3,5,7,10]],"Armadura Média":[8,[7,12,15]],"Armadura Pesada":[12,[17,20]]};
- const spec=newValues[it.catalogId||it.name]||newValues[it.name];
+ const legacyLight=itemCategory(it)==="muito-leve"||it.catalogId==="Roupas Simples"||it.name==="Roupas Simples";
+ const newValues={"Armadura Leve":[4,[3,5,7,10]],"Armadura Média":[8,[7,12,15]],"Armadura Pesada":[12,[17,20]]};
+ const spec=legacyLight?[4,null]:newValues[it.catalogId||it.name]||newValues[it.name];
  if(!spec)return it;
  const oldMax=Number(it.integrityMax??it.max??(typeof it.integrity==="object"?it.integrity.max:undefined)??0);
- if(!spec[1].includes(oldMax))return it;
+ if(spec[1]&&!spec[1].includes(oldMax))return it;
  const had=Number(it.integrity?.value??(typeof it.integrity==="number"?it.integrity:it.hp??oldMax));
  const current=Math.min(spec[0],Math.max(0,spec[0]-Math.max(0,oldMax-had)));
- if(typeof it.integrity==="object")return {...it,integrity:{...it.integrity,max:spec[0],value:current},integrityMax:spec[0],max:spec[0],hp:current};
- return {...it,integrityMax:spec[0],integrity:current,max:spec[0],hp:current};
+ const migrated=legacyLight?{...it,category:"leve"}:it;
+ if(typeof it.integrity==="object")return {...migrated,integrity:{...it.integrity,max:spec[0],value:current},integrityMax:spec[0],max:spec[0],hp:current};
+ return {...migrated,integrityMax:spec[0],integrity:current,max:spec[0],hp:current};
 }
 export function normalize(raw){
  if(!raw||typeof raw!=="object")return blank("monstro");
@@ -231,14 +233,16 @@ export function normalize(raw){
  t.courage=0; // Nenhum inimigo, inclusive humanoide, possui Coragem.
  for(const [group,defs] of [["attributes",ATTRIBUTES],["knowledges",KNOWLEDGES],["practices",PRACTICES]])
   for(const [key] of defs)t[group][key]=Math.floor(clamp(raw[group]?.[key],0,6));
- t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)):[]),
+ // Apenas registros anteriores sem marcador são inferidos como compra histórica; não duplicar em reload.
+ t.legacyRacialPurchases=[...new Set((Array.isArray(raw.legacyRacialPurchases)?raw.legacyRacialPurchases:Array.isArray(raw.skills)?raw.skills:[]).filter(id=>["armas-fogo","transfusao-sanguinaria"].includes(id)&&humanoidRacialGrants(t).includes(id)&&raw.skills?.includes(id)))];
+ t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)&&!(id==="transfusao-sanguinaria"&&t.race!=="lucker_sangue")):[]),
   ...humanoidRacialGrants(t).filter(id=>SKILLS.some(s=>s.id===id))])];
  t.items=Array.isArray(raw.items)?raw.items.slice(0,70).map(original=>{
   const i=migrateArmorIntegrity(original);
   const max=Math.floor(clamp(i.integrityMax??i.max??0,0,999));
   const kind=["armor","shield","weapon","other"].includes(i.kind)?i.kind:
    ({armadura:"armor",escudo:"shield",arma:"weapon"})[i.type]||"other";
-  const category=kind==="armor"&&itemCategory(i)==="muito-leve"?"leve":itemCategory(i);
+  const category=kind==="armor"&&(itemCategory(i)==="muito-leve"||i.name==="Roupas Simples")?"leve":itemCategory(i);
   const weight=typeof i.weight==="number"?clamp(i.weight,0,100):
    (WEIGHT[category]??0);
   return {id:String(i.id||uid()).slice(0,100),name:String(i.name||"Item").slice(0,90),

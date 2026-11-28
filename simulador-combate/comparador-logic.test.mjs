@@ -31,11 +31,11 @@ test("Cinco Êxitos contra alvo sem armadura: exatamente 2 Vida (não +2 Integri
 
 test("Armadura equipada impede os 2 Vida diretos por patamar de cinco",()=>{
  const target=armor(),def=defense(target),source=bare();
- assert.equal(armorOf(target).integrity,1);
+ assert.equal(armorOf(target).integrity,3);
  assert.equal(def,3,"DE natural 2 + piso((1+1)/2); armadura Leve 0");
  const actual=lifeAtFive({success:true,e:5,p:0},target);
  assert.equal(actual.eligible,false);assert.equal(actual.damage,0);
- const hit=updateResource(target,"a","integridade",-2);
+ const hit=updateResource(target,"a","integridade",-3);
  assert.equal(hit.ok,true);
  assert.equal(hit.actor.items[0].integrity,0);
  assert.equal(hit.actor.life,target.life,"a redução de Integridade não retira Vida");
@@ -97,11 +97,11 @@ test("Pavor de ataque inimigo restaura Coragem do alvo jogador até o teto",()=>
 test("Integridade de armadura da ficha e JSON é preservada",()=>{
  const item=normalizeEquipment({id:"a",name:"Armadura Leve",type:"armadura",weight:"leve",
   grade:1,max:7,hp:4,equipped:true});
- assert.equal(item.kind,"armor");assert.equal(item.integrity,2);
- assert.equal(item.integrityMax,5);assert.equal(item.category,"leve");
+ assert.equal(item.kind,"armor");assert.equal(item.integrity,1);
+ assert.equal(item.integrityMax,4);assert.equal(item.category,"leve");
  const asCatalog=normalizeEquipment({name:"Roupas Simples",kind:"armor",
   category:"muito-leve",integrity:{value:3,max:3},equipped:true});
- assert.equal(asCatalog.integrity,2);assert.equal(asCatalog.integrityMax,2);
+ assert.equal(asCatalog.integrity,4);assert.equal(asCatalog.integrityMax,4);
 });
 
 test("Busca as várias fichas de jogador, NPC e Criar Conflito do navegador sem escrever",()=>{
@@ -228,8 +228,8 @@ test("Ficha explicita quando Disciplina Avançada não existe ou não cumpre Gra
 });
 
 
-test("Nerf G1: Integridade G1 4/8/12 (legado 2) com conservação de dano, idempotência e escudos preservados",()=>{
- const expected=[["Roupas Simples",3,2],["Armadura Leve",7,4],["Armadura Leve",5,4],["Armadura Leve",3,4],
+test("Integridade G1 4/8/12 (Muito Leve legada = Leve 4) com conservação de dano, idempotência e escudos preservados",()=>{
+ const expected=[["Roupas Simples",3,4],["Roupas Simples",2,4],["Armadura Leve",7,4],["Armadura Leve",5,4],["Armadura Leve",3,4],
   ["Armadura Média",12,8],["Armadura Média",7,8],["Armadura Pesada",17,12]];
  for(const [name,oldMax,nextMax] of expected){
   const old=normalizeEquipment({name,kind:"armor",grade:1,
@@ -740,3 +740,5 @@ test("Munição: disparo consome uma unidade antes do resultado; sem munição n
 });
 
 test("Golpe Colossal: DE coordenada compartilhada é contada uma vez",()=>{const targets=[{id:"b",de:4},{id:"c",de:5}];assert.deepEqual(colossalOutcomes({e:12,p:0,critical:0,success:true},targets,12,12).map(x=>[x.success,x.totalDE,x.integrityDamage]),[[true,12,6],[true,12,6]]);assert.equal(colossalOutcomes({e:12,p:0,critical:0,success:true},targets,12)[0].success,false);assert.equal(colossalOutcomes({e:11,p:0,critical:0,success:false},targets,12,12)[0].success,false);});
+
+ test("v0.132: comparador recebe concessões raciais sem compra, sem Transfusão adicional",()=>{const human=normalizeCombatant({name:"H",kind:"humanoide",race:"humano",skills:[]});assert.ok(human.skills.includes("armas-fogo"));assert.ok(human.skills.includes("maestria-armas-fogo"));const blood=normalizeCombatant({name:"S",kind:"humanoide",race:"lucker_sangue",skills:[]});assert.ok(blood.skills.includes("sangue"));assert.ok(blood.skills.includes("transfusao-sanguinaria"));assert.ok(!blood.skills.includes("transfusao"));assert.ok(!normalizeCombatant({name:"P",kind:"humanoide",race:"lucker_puro",skills:["transfusao-sanguinaria"]}).skills.includes("transfusao-sanguinaria"));});

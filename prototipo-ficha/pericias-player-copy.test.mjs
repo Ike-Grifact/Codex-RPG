@@ -68,7 +68,8 @@ test("Todas as Especializações em Armas oferecem os benefícios em linguagem d
  }
  const fogo=readFileSync(new URL("../pericias/maestria-em-armas-fogo.html",import.meta.url),"utf8");
  assert.match(fogo,/0 XP para Humanos pela origem/);
- assert.match(fogo,/não concede a Perícia em Armas de Fogo/);
+ assert.match(fogo,/Perícia em Armas de Fogo/);
+ assert.match(fogo,/gratuitamente/); // v0.132: ambas gratuitas ao Humano
 });
 
 test("Maças e Clavas redirecionam à Especialização única de Martelos",()=>{
@@ -143,8 +144,12 @@ test("Runas sem fundo e dados com contorno em Fulminante e Colossal",()=>{
  for(const id of ["exito","antecipar","pavor"]){const svg=readFileSync(new URL("../assets/icons/codex/status-"+id+".svg",import.meta.url),"utf8");assert.doesNotMatch(svg,/<rect|<circle|fill="#/);assert.match(svg,/fill="none"/);}
  for(const slug of ["golpe-fulminante","golpe-colossal","pericia-em-armas-leves","pericia-em-armas-medias","pericia-em-armas-pesadas"]){const html=readFileSync(new URL("../pericias/"+slug+".html",import.meta.url),"utf8");assert.match(html,/Mecânicas relacionadas/);assert.match(html,/caracteristicas-de-combate\.html#armas/);assert.doesNotMatch(html,/Exceção — Cravar/);}
  const mechanics=readFileSync(new URL("../mecanicas/caracteristicas-de-combate.html",import.meta.url),"utf8");
- for(const id of ["armas","cravar","golpes","magias","perfurar"])assert.match(mechanics,new RegExp('id="'+id+'"'));
+ for(const id of ["armas","cravar","golpes","magias","perfurar","perfurante","ruptura","ruptura-magica"])assert.match(mechanics,new RegExp('id="'+id+'"'));
  assert.match(mechanics,/Perícia em Armas do peso correspondente \(inclusive no crítico\)/);
+ assert.match(mechanics,/Ruptura — Água G4 e Terra G2/);
+ assert.match(mechanics,/E\+T à Integridade/);
+ assert.match(mechanics,/Água G2 congela/);
+ assert.doesNotMatch(mechanics,/Água G1 congela|Água G2 causa dano à Vida/);
  assert.doesNotMatch(player,/cravarFree|freeCravarCritical|crítico OU Perícia pertinente/);
 });
 

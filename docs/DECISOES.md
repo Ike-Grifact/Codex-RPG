@@ -46,3 +46,27 @@ Todos os registros de v0.195–v0.203 abaixo referem-se a 28/11/2026. DEFINIDO s
 
 ## Publicação documental seletiva — 28/11/2026
 Publicação documental das decisões aprovadas v0.196, v0.197, v0.201 e v0.203. Nenhuma nova decisão de balanceamento. IDs e chaves de equipamentos permanecem legados; denominação pública Ruptura. Automação separada no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226).
+
+
+## Sincronização seletiva solicitada — 28/11/2026
+Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
+
+A comparação dos catálogos encontrou três diferenças textuais legadas (nome Disciplina Avançada e referências em Manejo Perfeito e Escudo Arcano); foi adotada a denominação já aprovada na v0.202 e já presente no catálogo compartilhado, sem mudar efeitos ou a automação do Escudo Arcano.
+
+Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.
+
+
+## ARM-01 — DEFINIDO — 28/11/2026
+Muito Leves tornam-se Leves com a Integridade das Leves, inclusive Roupas Simples: G1 4. Fonte: decisão explícita do autor nesta conversa, [v0.204](srd-continuidade-v0.204.md). Substitui a preservação do máximo histórico da v0.150/v0.151. Conservação de dano absoluto, sem alterar armas, escudos ou preço registrado; não inferir novos valores de Graus superiores.
+
+
+## CRI — DEFINIDO — ordem de compras na criação (28/11/2026)
+Confirmação autoral nesta conversa: “vamos deixar a compra dos itens antes da compra de pericias tb, ja fica essa instrução para a parte do livro do jogador”. Identidade e linhagem → escolhas mínimas de Aptidões → itens e equipamentos com VT → distribuição do XP restante (Aptidões e Perícias) → revisão. Manter esta ordem tanto no tutorial do Livro do Jogador quanto no criador digital, inclusive em futuras revisões editoriais. A ordem não cria requisitos de aquisição, não mistura XP e VT e não impede voltar etapas para ajustar a construção. Confirmação de fluxo existente, sem nova versão de balanceamento. Fontes de implementação: Livro do Jogador, seção Como começar a montar sua ficha, etapas 2–4; prototipo-ficha/app.js, WIZARD_STEPS.
+
+
+## CRI-02 — DEFINIDO — criação avançada (28/11/2026)
+Fonte: decisão explícita do autor nesta conversa, [v0.205](srd-continuidade-v0.205.md). Botão Pular criação iniciante, sem limitações iniciais de CRI-01 no modo avançado; equipamento antes de Perícias. CRI-01 preservado para iniciantes. Orçamento personalizado é interpretação operacional; requisitos/custos e progressão normal não substituídos.
+
+
+## ROL-04 — DEFINIDO — divulgação da DE (28/11/2026)
+Fonte: decisão autoral nesta conversa, [v0.206](srd-continuidade-v0.206.md). DE inimiga oculta durante conflitos, descoberta pelas tentativas para incentivar ação conjunta; DE de testes fora de conflitos informada antes de rolar. Substitui instrução genérica de anunciar DE no passo a passo do Livro do Jogador. Cálculo e resolução não mudam. Procedimentos específicos de perigos ambientais preservados por não se referirem a DE inimiga; interpretação indicada no adendo. Revisão editorial aprovada: Desenvolvendo suas Aptidões, com exemplo de builds e potencial bruto.

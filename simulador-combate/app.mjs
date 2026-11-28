@@ -1,9 +1,11 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261126-v0162-armas";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261126-v0161-critico";
-import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
-import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
+ from "./comparador-logic.mjs?v=20261128-v0203";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261128-v0203";
+import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261128-v0203";
+import {resolveRoll,keepLimit,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
+
+import {keptOriginalFaces,matchFaces,canHideElementally,canDetectElementally,rerollUnreserved,stealthAttack,markLocated,consumeLocation,denyUnlocated} from "./furtividade.mjs?v=20261128-v0203";
 
 const SAVE="codex-rpg-comparador-v1",MAX=36,$=key=>document.getElementById(key);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -313,7 +315,7 @@ function renderCombatControls(){
    ". Monstro incapacitado/inconsciente: conversão de custo de ação PENDENTE; penalidades de símbolos aplicadas.":"");
  const previous=$("active-skill").value;
  const purchased=a.skills||[];
- const rows=purchased.filter(id=>!["pugilismo","artista-marcial","saque-rapido"].includes(id)).map(id=>selectedActiveSkill(a,id)).filter(Boolean);
+ const rows=purchased.filter(id=>!["pugilismo","artista-marcial","saque-rapido","deteccao-elemental"].includes(id)).map(id=>selectedActiveSkill(a,id)).filter(Boolean);
  $("active-skill").innerHTML='<option value="">Sem ativação adicional</option>'+
   rows.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join("");
  if(rows.some(r=>r.id===previous))$("active-skill").value=previous;
@@ -383,14 +385,14 @@ function renderWeaponEffects(){
   weaponActivationSkill(attacker,{...weapon,name:"",properties:[]}).ok;
  $("weapon-effects").innerHTML=props.length?
   props.map(prop=>'<label class="cc-weapon-effect"><input type="checkbox" data-weapon-property="'+esc(prop)+
-   '"'+(chosen.has(prop)?' checked':'')+(!access.ok||(prop==="Cravar"&&!cravarAccess)?' disabled':'')+'><strong>'+esc(prop)+'</strong></label>').join(""):
+   '"'+(chosen.has(prop)?' checked':'')+(!access.ok||(prop==="Cravar"&&!cravarAccess)?' disabled':'')+'><strong>'+esc(prop==="Perfurante"?"Ruptura":prop)+'</strong></label>').join(""):
   '<p class="cc-help">Sem característica especial ativável cadastrada nesta arma.</p>';
  const passive=weapon?.properties?.includes("Barulhenta")?" Barulhenta é passiva: +1P sempre, inclusive no crítico.":"";
  $("weapon-effect-info").textContent=isPoisonOnlyWeapon(weapon)?(access.ok?"Envenenar: marque somente com dardo preparado; declare 1 Coragem. Acerto aplica 1 acúmulo por 2 rodadas sem Sangramento. Sem dano direto.":"Habilitação ausente: "+access.error):weapon?
   (access.ok?"Perícia habilitada: "+access.required+".":"Habilitação ausente: "+access.error)+
   (canUseWeaponMastery(attacker,mastery)?" "+(SKILLS.find(x=>x.id===mastery)?.name||"Especialização em Armas")+": no acerto 1 efeito gratuito; no crítico 2 gratuitos e um terceiro por 1 Coragem.":
    " Sem Especialização: declare e gaste 1 Coragem antes de rolar para tentar ativar um efeito; falhar não devolve a Coragem. No crítico com acerto, a recuperação normal devolve 1 Coragem gasta, zerando o custo líquido da primeira característica; o segundo efeito pago exige declaração antecipada.")+
-  " Cortante aplica Sangramento; Perfurante altera apenas dano à Integridade. Cravar exige Perícia em Armas Médias ou Pesadas correspondente, arma com Cravar e escudo físico; crítico não substitui a Perícia. Manobras sem efeito numérico definido são registradas para o Narrador."+passive:
+  " Cortante aplica Sangramento; Ruptura altera apenas dano à Integridade. Cravar exige Perícia em Armas Médias ou Pesadas correspondente, arma com Cravar e escudo físico; crítico não substitui a Perícia. Manobras sem efeito numérico definido são registradas para o Narrador."+passive:
   "Escolha uma arma equipada para visualizar as características.";
 }
 
@@ -461,8 +463,12 @@ function evaluate(a,rolled,kept,opts){
  const companion=!!(hasSmallCompanion(a)&&pending?.activations?.some(x=>x.id==="domar-criatura-pequena"));
  const noisy=!!(weapon?.properties||[]).includes("Barulhenta");
  const pronePenalty=proneAttackPenalty(a,opts.situation);
+ let stealthContext=null;
+ if((pending?.stealthAction||"attack")==="attack"&&kept.length&&kept.length<=4){
+  try{stealthContext=stealthAttack(a,t,rolled,kept,{compatible:!!pending?.stealthCompatible});}catch{}
+ }
  const conf={...opts,drawMode:pending?.draw?.mode||"none",weight,bonusA:health.a+Number(stealth)+Number(companion)+pronePenalty,bonusP:health.p+Number(noisy),
-  skillBonusE:health.e+manejo.bonusE+Number(pending?.colossal?.cost||0),stepDieId:pending?.boosted||""};
+  skillBonusE:health.e+manejo.bonusE+Number(pending?.colossal?.cost||0)+Number(stealthContext?.bonusE||0),stepDieId:pending?.boosted||""};
  let pre;
  if(a.kind==="monstro")pre=previewCreatureRoll(a,rolled,kept,conf);
  else if(a.side==="inimigos"&&isHumanoidKind(a.kind))pre=previewHumanoidRoll(a,rolled,kept,conf);
@@ -474,7 +480,8 @@ function evaluate(a,rolled,kept,opts){
   const free=keepLimit(a.level,false,false);
   pre={ok:true,result:r,cost:0,courageCost:Number(opts.extraKeep&&kept.length>free)};
  }
- return {...pre,health,affinity,manejo,stealth,companion,noisy,pronePenalty};
+ if(pre.ok&&stealthContext&&!stealthContext.located)pre={...pre,result:denyUnlocated(pre.result)};
+ return {...pre,health,affinity,manejo,stealth,companion,noisy,pronePenalty,stealthContext};
 }
 function preview(opts=options(),selectedIds=pending?.kept){
  if(!pending)return {ok:false,error:"Não existem dados rolados."};
@@ -504,10 +511,10 @@ function preview(opts=options(),selectedIds=pending?.kept){
  // previewHumanoidRoll já debita Pavor por retenção e elevação; não cobrar de novo.
  const stepCost=!hostile&&!!pending.boosted?1:0;
  const courageCost=hostile?0:pending.prepaidCourage??((pre.courageCost||0)+healthCost+stepCost+totalSkillCost+weaponPlan.cost);
- const pavorCost=(pre.cost||0)+(hostile?(human?healthCost:0)+totalSkillCost+weaponPlan.cost:0);
+ const pavorCost=(pre.cost||0)+(hostile?(human?healthCost:0)+totalSkillCost+weaponPlan.cost-Number(pending.stealthAction==="detect"&&pending.prepaidPavor>0):0);
  if(!hostile&&pending.prepaidCourage===undefined&&(courageCost+Number(a.courageRoundSpent||0)>5||courageCost>a.courage))return {ok:false,error:"Coragem insuficiente ou teto de 5 excedido."};
  if(pavorCost>a.pavorLocal)return {ok:false,error:"Pavor local insuficiente: requer "+pavorCost+"P, possui "+a.pavorLocal+"P."};
- const g1=pending.spellGrade===1&&pending.mode==="conjuracao";
+ const g1=pending.spellGrade===1&&pending.mode==="conjuracao"&&pending.magicCost===undefined; // apenas rolagens legadas pendentes, não reinterpretar faces antigas.
  const poisonOnly=isPoisonOnlyWeapon(weapon);
  const life=g1?{eligible:false,damage:0,reason:"G1 não causa dano ofensivo automático."}:lifeAtFive(pre.result,t,weapon);
  if(poisonOnly)status.notes.push("Zarabatana: sem dano direto; controle de dose e duração do veneno manual.");
@@ -520,8 +527,14 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const piercing=pre.result.success&&status.applied!==null&&weaponPlan.active.includes("Perfurante")&&!blocked;
  const extraPierce=piercing&&!fulminanteActive?(pre.result.p-Math.floor(pre.result.p/2))*criticalMultiplier:0;
  const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE);
- return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,manoeuvres,colossal,
-  integrityDamage:g1||poisonOnly?0:pre.result.damage+extraP+extraPierce,extraP,extraPierce,perfuranteBlocked:blocked,life};
+ const action=pending.stealthAction||"attack";
+ let searchFound=false;
+ if(action==="search"||action==="detect"){
+  searchFound=!!t.stealth&&(!t.stealth.element||pending.stealthCompatible)&&matchFaces(t.stealth.faces,keptOriginalFaces(pending.rolled,selectedIds));
+  pre.result={...pre.result,success:searchFound,damage:0,freeCharacteristics:0,outcome:searchFound?"Busca: localizado":"Busca: não localizado"};
+ }
+ return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,manoeuvres,colossal,searchFound,
+  integrityDamage:action!=="attack"||g1||poisonOnly?0:pre.result.damage+extraP+extraPierce,extraP,extraPierce,perfuranteBlocked:blocked,life:action==="attack"?life:{eligible:false,damage:0,reason:"Ação dedicada sem ataque."}};
 }
 function renderColossalControls(){
  const a=actor(),t=target(),el=$("colossal-targets");
@@ -553,12 +566,12 @@ function renderDeclarationBudget(){
  if(!declared.ok||!wp.ok||!martial.ok){el.textContent=declared.error||wp.error||martial.error;return;}
  const duplicated=effects.length?[weaponActivationSkill(a,w,{thrown}).required,weaponMasteryFor(w,{thrown})]:[];
  const skills=declared.skills.filter(x=>!duplicated.includes(x.id));
- const entries=[...skills.map(x=>[x.name,x.cost]),["Características da arma",wp.cost],["Técnica marcial",martial.cost],["Dado adicional",Number($("extra-keep").checked)],["Elevação de fonte",Number(!!$("step-source").value)],["Condição de Saúde",health.coragem||0]].filter(x=>x[1]>0);
+ const entries=[...skills.map(x=>[x.name,x.cost]),["Detecção Elemental",Number($("stealth-action").value==="detect")],["Grau de conjuração",Number($("discipline-mode").value==="conjuracao"&&Number($("spell-grade").value)>=3)],["Características da arma",wp.cost],["Técnica marcial",martial.cost],["Dado adicional",Number($("extra-keep").checked)],["Elevação de fonte",Number(!!$("step-source").value)],["Condição de Saúde",health.coragem||0]].filter(x=>x[1]>0);
  const total=entries.reduce((n,x)=>n+x[1],0),spent=Number(a.courageRoundSpent||0),plan=planCourageDeclaration(a,{activations:entries.map(x=>({cost:x[1]}))});
  el.textContent=(entries.length?entries.map(x=>x[0]+": "+x[1]).join(" · ")+" — ":"")+"Total a pagar: "+total+" · turno "+(spent+total)+"/5 · saldo "+a.courage+(plan.ok?"":" · "+plan.error);
 }
 function lockDeclaration(){
- const ids=["actor","target","base-source","attribute-source","extra-source","step-source","monster-keep","discipline-mode","weapon-source","draw-stow","attack-thrown","spell-grade","situation","difficulty","context-approved","extra-keep","colossal-targets","colossal-area-de","pugilism-on","punch-weight","martial-manoeuvre","active-skill","skill-courage","skill-approved","target-bleeding","roll","add-ally","add-enemy","next-round","demo","json-import"];
+ const ids=["stealth-action","stealth-element","stealth-compatible","stealth-displaced","stealth-seismic","actor","target","base-source","attribute-source","extra-source","step-source","monster-keep","discipline-mode","weapon-source","draw-stow","attack-thrown","spell-grade","situation","difficulty","context-approved","extra-keep","colossal-targets","colossal-area-de","pugilism-on","punch-weight","martial-manoeuvre","active-skill","skill-courage","skill-approved","target-bleeding","roll","add-ally","add-enemy","next-round","demo","json-import"];
  const els=[...ids.map(id=>$(id)).filter(Boolean),...document.querySelectorAll("#weapon-effects input,#active-extra-skills input")];
  for(const el of els){if(pending&&!el.disabled){el.dataset.declarationLocked="1";el.disabled=true;}else if(!pending&&el.dataset.declarationLocked){delete el.dataset.declarationLocked;el.disabled=false;}}
  $("end-pending").hidden=!pending;
@@ -568,12 +581,16 @@ function renderDice(){
  const element=$("dice");
  $("confirm").disabled=true;$("suggest").disabled=!pending;$("disarm-controls").hidden=true;
  if(!pending){
+  $("stealth-reroll").hidden=true;
+  $("stealth-info").textContent=(actor()?.stealth?"Atacante oculto. ":"")+(target()?.stealth?"Alvo oculto"+(target().stealth.element?" em elemento":"")+".":"");
   element.innerHTML='<p>Selecione atacante e alvo antes de rolar.</p>';
   $("roll-result").textContent="Nenhuma rolagem pendente.";
   $("roll-origins").textContent="Os símbolos aparecerão separados por fonte, dado e modificador após a rolagem.";
   $("action-state").textContent="Aguardando declaração";return;
  }
  const pre=preview(),critInfo=criticalFaces(pending.rolled,pending.kept);
+ $("stealth-reroll").hidden=pending.stealthAction!=="detect"||pending.stealthRerolled;
+ $("stealth-info").textContent=pending.stealthAction==="hide"?"Ocultação: sucesso e deslocamento registram faces originais.":pending.stealthAction==="search"||pending.stealthAction==="detect"?(pre.ok?(pre.searchFound?"Faces correspondem: alvo localizado.":"Ainda não corresponde."):pre.error):pre.stealthContext?(pre.stealthContext.surprise?"Surpresa +1E. ":"")+(pre.stealthContext.protectedTarget?(pre.stealthContext.located?"Localizado; Golpe de Sorte −2E.":"Não localizado: ataque falha."):"Sem penalidade de ocultação."):"";
  const origins=rollProvenance(pending.rolled,pending.kept,{weapon:pending.weapon});
  element.innerHTML=origins.map(d=>{
   const {e,a,p}=d;
@@ -596,6 +613,8 @@ function renderDice(){
   "Situação: "+$("situation").selectedOptions[0]?.textContent,
   "Saúde "+pre.health.id+": "+pre.health.e+"E, "+pre.health.a+"A, +"+pre.health.p+"P",
   pre.stealth?"Perícia em Furtividade: +1A":null,
+  pre.stealthContext?.bonusE?"Furtividade: "+pre.stealthContext.bonusE+"E":null,
+  pending.magicCost?"Grau de conjuração: 1 recurso declarado":null,
   pre.companion?"Companheiro Pequeno presente e ativado: +1A":null,
   pending.colossal?"Golpe Colossal: +"+pending.colossal.cost+"E · DE total da área "+(pending.colossal.areaDE??(pending.declarationOptions.de+pending.colossal.targets.reduce((sum,t)=>sum+t.de,0)))+"; se não alcançar, apenas o principal pode ser atingido.":null,
   pending.fulminanteId?"Dado de arma elevado por "+pending.fulminanteId+": d6→d10, d10→d12 ou d12→2d12":null,
@@ -603,12 +622,12 @@ function renderDice(){
   pre.result.critical?"CRÍTICO "+pre.result.critical+": "+critInfo.faces.map(x=>"d"+x.sides+" face "+x.face).join(", ")+
    (actor()?.side==="jogadores"?" · recupera "+pre.result.criticalRefundCourage+" Coragem":" · gera "+pre.result.monsterCriticalPavor+" Pavor (teto aplicado ao confirmar)"):null,
   pre.noisy?"Barulhenta (passiva): +1P, inclusive no crítico":null,
-  ...pre.weaponPlan.active.map(x=>"Característica da arma: "+x+" (ativada no acerto)"),
+  ...pre.weaponPlan.active.map(x=>"Característica da arma: "+(x==="Perfurante"?"Ruptura":x)+" (ativada no acerto)"),
   pending.martial?.weapon?"Soco de peso "+({leve:"Leve",medio:"Médio",pesado:"Pesado"}[pending.martial.category])+" · "+pending.martial.cost+" recurso já pago":null,
    ...pre.status.notes,
   pre.weaponPlan.active.length?"Coragem declarada para características: "+pre.weaponPlan.cost+(actor()?.side==="inimigos"?"P local":" Coragem")+
    " · "+pre.weaponPlan.free+" gratuitas":null,
-  pre.perfuranteBlocked?"Perfurante: anulado pela defesa confirmada; dano básico mantido":null,
+  pre.perfuranteBlocked?"Ruptura: anulada pela defesa confirmada; dano básico mantido":null,
   Number($("cancel-p").value)?"Anulação: "+$("cancel-p").value+" P com Antecipar":null,
   Number($("convert-a").value)?"Conversão: "+$("convert-a").value+" Êxito(s) por pares de Antecipar":null,
   ...pre.activations.map(x=>"Perícia ativada: "+x.name+" ("+x.cost+(actor()?.side==="inimigos"?" Pavor":" Coragem")+")")
@@ -641,11 +660,23 @@ function roll(){
  if(!a||!t||a.id===t.id)return notice("Escolha um atacante e um alvo distintos.");
  if(a.acted)return notice(a.name+" já agiu nesta rodada. Avance a rodada.");
  if(pending)return notice("Confirme a rolagem pendente antes de rolar novamente.");
+ const stealthAction=$("stealth-action").value,stealthElement=$("stealth-element").value,stealthCompatible=$("stealth-compatible").checked||($("stealth-seismic").checked&&t.stealth?.element==="terra");
+ if($("stealth-seismic").checked&&(stealthAction!=="search"||!a.skills.includes("terra")||t.stealth?.element&&t.stealth.element!=="terra"))return notice("Sentido Sísmico: busca dedicada de furtivo convencional ou de Terra, sem rerrolagem; confirme alcance e vibração.");
+ if(!["attack","hide","search","detect"].includes(stealthAction))return notice("Ação inválida.");
+ if(stealthAction==="hide"&&(!$("stealth-displaced").checked||stealthElement&&!canHideElementally(a,stealthElement)))return notice("Confirme o deslocamento; para ocultação elemental, ambas as Perícias e o elemento habilitado são exigidos.");
+ if((stealthAction==="search"||stealthAction==="detect")&&(!t.stealth||t.stealth.element&&!stealthCompatible))return notice("Busca exige alvo oculto e, se elemental, percepção compatível.");
+ if(stealthAction==="detect"&&(!t.stealth?.element||!canDetectElementally(a)))return notice("Detecção Elemental exige alvo elemental e Perícia com os cinco requisitos.");
  const declared=selectedActivations(a);
  if(!declared.ok)return notice(declared.error);
+ if(declared.skills.some(x=>x.id==="deteccao-elemental"))return notice("Use a ação dedicada Detecção Elemental, sem declarar a Perícia adicionalmente.");
+ if(stealthAction!=="attack"&&declared.skills.length)return notice("Retire ativações de ataque para a ação dedicada.");
+ if(stealthAction==="detect"){const row=selectedActiveSkill(a,"deteccao-elemental");if(!row)return notice("Detecção Elemental indisponível.");declared.skills.push({...row,cost:1});}
+
  const human=isHumanoidKind(a.kind),[group,key]=String($("base-source").value||"").split(":");
  const attribute=$("attribute-source").value,[eg,ek]=String($("extra-source").value||"").split(":");
  const mode=$("discipline-mode").value;
+ if(stealthAction!=="attack"&&(mode!=="normal"||$("weapon-source").value||$("attack-thrown").checked))return notice("Ação dedicada: escolha modo Normal e retire a arma.");
+ if(stealthAction==="hide"&&isHumanoidKind(a.kind)&&(group!=="practice"||key!=="furtividade"))return notice("Selecione Furtividade como fonte base.");
  const choice=human?{baseGroup:group,baseKey:key,attribute,mode}:
   {first:key,second:attribute,mode:"normal"};
  if(eg){choice.extra={group:eg,key:ek};choice.contextOK=$("context-approved").checked;}
@@ -656,7 +687,18 @@ function roll(){
  const [sg,sk]=selected.split(":");
  const boosted=selected?boostCombatSource(a,sg,sk):null;
  if(boosted&&!boosted.ok)return notice(boosted.error);
- const pool=composeActionPool(boosted?.unit||a,choice);
+ let rollUnit=boosted?.unit||a;
+ let magicCost=0;
+ if(human&&mode==="conjuracao"){
+  const g=Number($("spell-grade").value);
+  if(![1,2,3,4].includes(g)||attribute!=="inteligencia"||key!=="armas_conjuracao"||!hasCombatFocus(a))return notice("Conjuração exige Disciplina + Inteligência e Criar Item de Foco e Magia; escolha G1–G4.");
+  const steps=Math.max(0,g-2);magicCost=Number(g>=3);
+  const newGrade=Number(rollUnit.attributes.inteligencia||0)+steps;
+  if(newGrade>6)return notice("Elevação além do G6 exige procedimento extraordinário ainda não automatizado.");
+  if(!confirm("Confirma elemento habilitado, disponibilidade da fonte e preparo conforme G"+g+"? Cargas reduzem tempo, não custo. A resolução específica permanece na mesa."))return;
+  rollUnit={...rollUnit,attributes:{...rollUnit.attributes,inteligencia:newGrade}};
+ }
+ const pool=composeActionPool(rollUnit,choice);
  if(!pool.ok)return notice(pool.error||"Combinação de dados inválida.");
  if(boosted)for(const die of pool.pool)if(die.group===sg&&die.key===sk)die.boosted=true;
  const w=chosenWeapon();
@@ -687,16 +729,14 @@ function roll(){
    return notice(a.race==="lucker_puro"?focusCombatStatus(a):
     "Conjuração exige Criar Item de Foco e Magia adquirido.");
   grade=Number($("spell-grade").value);
-  const bonus=MAGIC_GRADE_DICE[grade]||[];
-  if(pool.pool.length+bonus.length>9)return notice("Dado do Grau excede os 9 dados rolados.");
-  if(grade>=2&&!confirm("Este Grau exige elementos, habilitação, focos e tempo adequados. O comparador só adiciona os dados do Grau e não resolve a preparação. Confirma a validação manual do Narrador?"))return;
-  bonus.forEach((sides,i)=>pool.pool.push({id:"magic."+grade+"."+i,group:"magic",key:"G"+grade,sides}));
+  // v0.194: toda a fonte de Inteligência já foi elevada em rollUnit; nenhum dado mágico independente.
  }
  const martial=martialDeclaration();
  if(!martial.ok)return notice(martial.error);
  const colossalActivation=declared.skills.find(x=>x.id==="espalhar-golpe");
  let colossal=null;
  if(colossalActivation){
+  if(state.combatants.some(x=>x.id!==a.id&&x.stealth))return notice("Ataque Colossal contra ocultos: resolver alvos e localização manualmente.");
   if(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||thrown||(w&&!validFulminanteForWeapon(w,"golpe-fulminante",false)))return notice("Golpe Colossal exige ataque corpo a corpo com Disciplina.");
   colossal=planColossalTargets(a,t,state.combatants,[...$("colossal-targets").selectedOptions].map(x=>x.value),colossalActivation.cost);
   if(!colossal.ok)return notice(colossal.error);
@@ -723,9 +763,14 @@ function roll(){
  const declarationOptions={de:Number($("difficulty").value),situation:$("situation").value,extraKeep:$("extra-keep").checked};
  if(!Number.isInteger(declarationOptions.de)||declarationOptions.de<0||declarationOptions.de>30)return notice("Informe DE entre 0 e 30.");
  if(!hostile&&declarationOptions.extraKeep&&keepLimit(a.level,false,false)>=keepLimit(a.level,true,false))return notice("O Marco já alcançou o teto de dados mantidos.");
- let prepaidCourage;
+ let prepaidCourage,prepaidPavor=0;
+ if(hostile&&(stealthAction==="detect"||magicCost)){
+  prepaidPavor=Number(stealthAction==="detect")+magicCost;
+  if(a.pavorLocal<prepaidPavor+weaponDeclaration.cost+martialCost+paidActivations.filter(x=>x.id!=="deteccao-elemental").reduce((n,x)=>n+x.cost,0))return notice("Pavor local insuficiente para a declaração.");
+  a.pavorLocal-=prepaidPavor;
+ }
  if(!hostile){
-  const payment=planCourageDeclaration(a,{activations:paidActivations,weaponCost:weaponDeclaration.cost,martialCost,extraKeep:declarationOptions.extraKeep,step:!!selected,healthCost:health.coragem||0});
+  const payment=planCourageDeclaration(a,{activations:[...paidActivations,{cost:magicCost}],weaponCost:weaponDeclaration.cost,martialCost,extraKeep:declarationOptions.extraKeep,step:!!selected,healthCost:health.coragem||0});
   if(!payment.ok)return notice(payment.error);
   prepaidCourage=payment.total;Object.assign(a,payment.actor);
   log("declaração",a.name+" pagou "+prepaidCourage+" Coragem antes de rolar. "+paidActivations.map(x=>x.name+" "+x.cost).join("; ")+". Características: "+weaponDeclaration.cost+"; retenção: "+Number(declarationOptions.extraKeep)+"; elevação: "+Number(!!selected)+"; marcial: "+martialCost+".",{actor:a.id,prepaidCourage,weaponEffects,activations:paidActivations.map(x=>({id:x.id,cost:x.cost}))});
@@ -740,7 +785,7 @@ function roll(){
  pending={actor:a.id,target:t.id,rolled,kept:rolled.slice(0,Math.min(2,rolled.length)).map(x=>x.id),
   mode,baseGroup:group,baseKey:key,spellGrade:grade,weapon:w?.name||"",
   weaponId:w?.id||"",boosted:selected,fulminanteId,activations:declared.skills,thrown,
-  weaponEffects,weaponDeclaration,martial,draw,weaponSnapshot:w,prepaidCourage,declarationOptions,colossal,shot:shot.shot,shotEffect};
+  weaponEffects,weaponDeclaration,martial,draw,weaponSnapshot:w,prepaidCourage,prepaidPavor,magicCost,declarationOptions,colossal,shot:shot.shot,shotEffect,stealthAction,stealthElement,stealthCompatible,stealthRerolled:false};
  persist();
  $("cancel-p").value="0";$("convert-a").value="0";
  renderDice();
@@ -793,7 +838,18 @@ function confirmRoll(){
   const publicCap=narratorCap(state.combatants.filter(x=>x.side==="jogadores").length);
   state.publicPavor=Math.min(publicCap,state.publicPavor+Math.max(0,r.monsterCriticalPavor-own));
  }
- const alreadyBleeding=!!t.statuses?.sangramento;
+ const action=pending.stealthAction||"attack";
+ for(const unit of state.combatants)if(unit.stealth)unit.stealth=consumeLocation(unit,a.id);
+ if(action!=="attack"){
+  const faces=keptOriginalFaces(pending.rolled,pending.kept);
+  if(action==="hide"&&r.success)a.stealth={faces,element:pending.stealthElement||"",locatedBy:[]};
+  if((action==="search"||action==="detect")&&pre.searchFound)t.stealth=markLocated(t,a.id);
+  const message=action==="hide"?(r.success?"ocultou-se após teste e deslocamento":"falhou na tentativa de ocultação"):(pre.searchFound?"localizou o alvo para sua próxima oportunidade":"não localizou o alvo");
+  a.acted=true;log("Furtividade",a.name+" "+message+". Temor residual "+r.p+"; consequências não ofensivas na mesa.",{actor:a.id,target:t.id,rolled:pending.rolled,kept:pending.kept,action});
+  last=null;pending=null;$("stealth-action").value="attack";$("stealth-displaced").checked=false;$("stealth-compatible").checked=false;$("stealth-seismic").checked=false;persist();render(false);notice(message+".");return;
+ }
+ if(a.stealth){a.stealth=null;log("Furtividade",a.name+" revelou sua posição ao atacar (surpresa +1E).");if(r.success&&r.p>0)log("Furtividade",r.aRemaining>0?"Antecipar livre: decidir se impede revide.":"Revide imediato elegível sem penalidade da ocultação; resolver pela oportunidade e alcance na mesa.");}
+  const alreadyBleeding=!!t.statuses?.sangramento;
  const moved=transferPavor(a,t,r.p,state.publicPavor);
  Object.assign(t,moved.target);
  Object.assign(t,applyCombatManoeuvres(t,pre.manoeuvres));
@@ -1024,7 +1080,7 @@ function bind(){
    const single=$("weapon-effects").querySelector("[data-weapon-property]");
    if(single&&!single.disabled)single.checked=true;
   }
-  renderAdditionalSkills((actor()?.skills||[]).filter(id=>!["pugilismo","artista-marcial","saque-rapido"].includes(id)).map(id=>selectedActiveSkill(actor(),id)).filter(Boolean));
+  renderAdditionalSkills((actor()?.skills||[]).filter(id=>!["pugilismo","artista-marcial","saque-rapido","deteccao-elemental"].includes(id)).map(id=>selectedActiveSkill(actor(),id)).filter(Boolean));
   updateSkillInfo();renderDice();
  });
  for(const id of ["skill-courage","skill-approved"]){
@@ -1055,6 +1111,16 @@ function bind(){
   if(!a||a.kind!=="monstro"||!Number.isInteger(n)||n<2||n>stats(a).keepMax)return;
   a.keep=n;pending=null;persist();render(false);
  });
+ $("stealth-reroll").addEventListener("click",()=>{
+  if(!pending||pending.stealthAction!=="detect"||pending.stealthRerolled)return;
+  const a=byId(pending.actor),t=byId(pending.target),opts=options();
+  if(!a||!t?.stealth)return notice("Busca inválida.");
+  const max=a.side==="inimigos"?Math.min(4,(a.threatGrade>=2?3:2)+Number(opts.extraKeep)):keepLimit(a.level,opts.extraKeep,false);
+  const rerolled=rerollUnreserved(t.stealth.faces,pending.rolled,max,pending.kept);
+  pending.rolled=rerolled.rolled;pending.kept=rerolled.reserved.length?rerolled.reserved:pending.rolled.slice(0,1).map(d=>d.id);pending.stealthRerolled=true;
+  $("cancel-p").value="0";$("convert-a").value="0";persist();renderDice();
+ });
+ $("stealth-reveal").addEventListener("click",()=>{if(pending)return notice("Encerre a rolagem antes.");const a=actor();if(!a?.stealth)return;if(!confirm("Registrar revelação do atacante por decisão da mesa?"))return;a.stealth=null;log("Furtividade",a.name+" revelou-se por decisão da mesa.");persist();render(false);});
  $("roll").addEventListener("click",roll);
  $("end-pending").addEventListener("click",()=>{if(!pending||!confirm("Encerrar a rolagem sem resolver o ataque? Os recursos já pagos não são devolvidos."))return;log("declaração","Rolagem encerrada sem resolução; gastos anteriores mantidos.");pending=null;persist();render();});
  $("suggest").addEventListener("click",suggest);

@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
   <link rel="stylesheet" href="./styles.css?v=20261125-v0152-icons2">
   <script src="./catalog.js?v=20261126-v0154-carga" defer></script>
-  <script src="./gene-graph.js?v=20261123-familia-contundente-v0102" defer></script>
+  <script src="./gene-graph.js?v=20261128-v0203" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
-  <script src="../assets/skill-presentation.js?v=20261124-v0117" defer></script>
-  <script src="./app.js?v=20261126-v0162-criacao" defer></script>
+  <script src="../assets/skill-presentation.js?v=20261128-v0203" defer></script>
+  <script src="./app.js?v=20261128-v0205" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -76,7 +76,7 @@
       <div>
         <span class="fp-kicker">CRIAÇÃO ASSISTIDA · APRENDIZ</span>
         <h2>Construa seu personagem, <em>do seu jeito.</em></h2>
-        <p>Escolha um Atributo principal entre as seis opções; depois selecione um Conhecimento ou uma Prática. Os Atributos favorecidos da raça recebem Grau 1 automaticamente a 0 XP; o botão “Começar com” compra imediatamente seu Atributo inicial. Distribua o restante pelo Codex Genético, modo principal, ou pelas listas alternativas. Os 15 XP iniciais compartilhados são EXPERIMENTAIS; após as compras mínimas de 1 XP + 2 XP, restam 12 XP de distribuição livre.</p>
+        <p>Na criação iniciante, escolha um Atributo principal entre as seis opções; depois selecione um Conhecimento ou uma Prática. Os Atributos favorecidos da raça recebem Grau 1 automaticamente a 0 XP; o botão “Começar com” compra imediatamente seu Atributo inicial. Compre os equipamentos com VT antes de distribuir o restante pelo Codex Genético, modo principal, ou pelas listas alternativas. Para um orçamento próprio sem escolhas mínimas guiadas, use Pular criação iniciante. Os 15 XP iniciais compartilhados são EXPERIMENTAIS; após as compras mínimas de 1 XP + 2 XP, restam 12 XP de distribuição livre.</p>
       </div>
       <div class="fp-wizard-logo"><img src="../assets/codex-logo.svg" alt="Logo original Codex RPG" width="108" height="100"></div>
     </div>
@@ -235,7 +235,7 @@
               <div class="fp-hemo-transfusion">
                 <div>
                   <strong>Transfusão Sanguinária</strong>
-                  <small id="hemo-transfusion-state">Protótipo · 1 XP · exige Transfusão e Elemento Sangue</small>
+                  <small id="hemo-transfusion-state">Origem exclusiva de Lucker de Sangue · 0 XP · uso confirmado pelo Narrador</small>
                   <p>Potencial: <strong id="hemo-transfusion-potential">0</strong> de Vida recuperável (3 marcas inimigas disponíveis por 1 Vida). Sangue já gasto não pode ser reutilizado.</p>
                 </div>
                 <button type="button" id="hemo-transfusion-record" data-action="hemo-transfusion" disabled>Registrar conjuração: −3 marcas / +1 Vida</button>
@@ -354,7 +354,7 @@
         <div id="respec-skills-list" class="fp-respec-list"></div>
       </section>
       <div id="xp-feedback" class="fp-xp-feedback" role="status" aria-live="polite"></div>
-      <p class="fp-footnote"><strong>DEFINIDO — Druídica:</strong> custa 1 XP, exige Criar Item de Foco e Magia + Perícia em Elemento Terra e libera as três formas imediatamente, sem Domar ou Influência. Pequena: 0 Coragem; Média ou Grande: 1 Coragem. Não conjura enquanto transformado; Vida temporária desaparece ao reverter. <a href="../pericias/pericia-druidica.html">Ler regras completas da Druídica.</a></p><p class="fp-footnote"><strong>DEFINIDO:</strong> a criação exige pelo menos um Atributo grau 1 e um Conhecimento ou Prática grau 1. Todo XP restante é livre, inclusive para Perícias, sem reserva por categoria. <strong>DEFINIDO:</strong> orçamento inicial de 15 XP compartilhados; após as compras mínimas de 3 XP, restam 12 XP livres. XP não gasto segue disponível após concluir. <strong>EXPERIMENTAL (playtest):</strong> o painel acima permite desfazer Perícias com conferência de dependências e restituição do custo; não constitui regra de campanha. A evolução é concedida manualmente, pois a curva por nível ainda está em teste.</p>
+      <p class="fp-footnote"><strong>DEFINIDO — Druídica:</strong> custa 1 XP, exige Criar Item de Foco e Magia + Perícia em Elemento Terra e libera as três formas imediatamente, sem Domar ou Influência. Pequena: 0 Coragem; Média ou Grande: 1 Coragem. Não conjura enquanto transformado; Vida temporária desaparece ao reverter. <a href="../pericias/pericia-druidica.html">Ler regras completas da Druídica.</a></p><p class="fp-footnote"><strong>DEFINIDO:</strong> a criação iniciante exige pelo menos um Atributo grau 1 e um Conhecimento ou Prática grau 1. Todo XP restante é livre, inclusive para Perícias, sem reserva por categoria. <strong>DEFINIDO:</strong> orçamento iniciante de 15 XP compartilhados; após as compras mínimas de 3 XP, restam 12 XP livres. XP não gasto segue disponível após concluir. <strong>EXPERIMENTAL (playtest):</strong> o painel acima permite desfazer Perícias com conferência de dependências e restituição do custo; não constitui regra de campanha. A evolução é concedida manualmente, pois a curva por nível ainda está em teste.</p>
       <details class="fp-evolution-skills" id="evolution-skills">
         <summary>Consulta rápida · Perícias adquiridas <span id="owned-skills-count" class="fp-tiny-tag">0</span></summary>
         <p class="fp-caption">Confira as Perícias já adquiridas; selecione uma para abrir seu verbete no Codex Genético.</p>
