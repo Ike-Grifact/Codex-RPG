@@ -59,3 +59,7 @@ Nota de integração: os textos públicos já estão na main; código e testes p
 
 ## Atualização da divergência racial — 28/11/2026
 Concessões v0.132 IMPLEMENTADAS na branch do PR #226. A divergência anterior de ausência das duas Perícias está corrigida no código da revisão; publicação e validação integral ainda separadas. A política de reembolso histórico e a relação da Perícia Transfusão com utilização de Transfusão Sanguinária continuam PENDENTES conforme v0.132. Adotada conservação técnica do XP já investido, sem crédito automático nem nova decisão de game design. Não alterado Foundry.
+
+
+## Regressão adicional — 28/11/2026
+Os cinco bloqueios de iconografia, Livro, âncora e Integridade foram corrigidos e as etapas específicas aprovadas no GitHub Actions (ver AUTOMACOES). Novas etapas expuseram testes antigos de igualdade do catálogo web/Foundry, metadados de Katana/Naginata, proteção da Zarabatana, helper de XP legado e avanço do assistente de NPC. Testes sincronizados na revisão sem alterar regras, catálogo Foundry ou dados de equipamentos. Não considerar a suíte integral validada até a conclusão. A revisão permanece no PR #226; main não alterada nesta etapa.

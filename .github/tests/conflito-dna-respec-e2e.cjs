@@ -21,6 +21,9 @@ const assert=(yes,msg)=>{if(!yes)throw Error(msg);};
   await npc.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
   await npc.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
   await npc.locator('#wizard-controls [data-action="wizard-next"]').click();
+  // Etapa 03: equipamento opcional precede distribuição livre de XP.
+  await npc.locator('#wizard-steps [data-step="2"][aria-current="step"]').waitFor();
+  await npc.locator('#wizard-controls [data-action="wizard-next"]').click();
   await npc.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
   assert(await npc.locator("#gene-builder-map .fp-gene-card").count()===18,"O mapa DNA verdadeiro não apareceu");
   await npc.locator('#gene-builder-map .fp-gene-skill.is-potential[data-gene-id="montar"]').press("Enter");
