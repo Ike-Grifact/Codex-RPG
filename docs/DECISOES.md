@@ -46,3 +46,7 @@ Todos os registros de v0.195–v0.203 abaixo referem-se a 28/11/2026. DEFINIDO s
 
 ## Publicação documental seletiva — 28/11/2026
 Publicação documental das decisões aprovadas v0.196, v0.197, v0.201 e v0.203. Nenhuma nova decisão de balanceamento. IDs e chaves de equipamentos permanecem legados; denominação pública Ruptura. Automação separada no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226).
+
+
+## ROL-04 — DEFINIDO — divulgação da DE (28/11/2026)
+Fonte: decisão autoral nesta conversa, [v0.206](srd-continuidade-v0.206.md), redação aprovada explicitamente. DE inimiga oculta durante conflitos, descoberta pelas tentativas para incentivar ação conjunta; DE de testes fora de conflitos informada antes de rolar. Substitui instrução genérica de anunciar DE no passo a passo do Livro do Jogador. Cálculo e resolução não mudam. Procedimentos específicos de perigos ambientais preservados por não se referirem a DE inimiga; interpretação indicada no adendo. Revisão editorial: Desenvolvendo suas Aptidões, com exemplo de builds e potencial bruto. Publicação documental seletiva.
