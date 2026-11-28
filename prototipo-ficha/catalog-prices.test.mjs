@@ -14,9 +14,14 @@ const byName=name=>{
  return item;
 };
 
-test("v0.65: preços e propriedades dos itens compartilhados são iguais no site e Foundry",()=>{
+test("v0.65: campos compartilhados iguais ao Foundry; Carga web verificada separadamente",()=>{
+ // A web possui o campo load adicional; não esconder divergências de campos comuns nem alterar Foundry.
  for(const item of foundryCatalog){
-  assert.deepEqual(byName(item.name),item,"Divergência no catálogo: "+item.name);
+  const {load,...shared}=byName(item.name);
+  assert.deepEqual(shared,item,"Divergência no catálogo: "+item.name);
+  const base=({"muito-leve":.5,leve:1,medio:2,pesado:3,"muito-pesado":4})[item.category];
+  const expected=item.name==="Roupas Simples"?1:item.properties.includes("Muito Leve")?base/2:base;
+  assert.equal(load,expected,"Carga web: "+item.name);
  }
  assert.equal(siteCatalog.length,foundryCatalog.length,"Site e Foundry devem possuir exatamente o mesmo catálogo");
 });
@@ -92,7 +97,10 @@ test("Katana e Naginata: preço e categoria definidos, dado e mãos pendentes",(
  for(const [name,reference] of [["Katana","Espada Longa"],["Naginata","Lança"]]){
   const x=byName(name);
   assert.equal(x.priceVT,byName(reference).priceVT);assert.equal(x.category,"medio");assert.equal(x.weight,0.5);
-  assert.equal(x.status,"PENDENTE");assert.equal(x.die,0);assert.equal(x.hands,undefined);
+  assert.equal(x.status,"PENDENTE");assert.equal(x.die,0);
+  assert.match(x.description,/empunhadura pendentes/);
+  // hands=1 é metadado legado não normativo; a compra continua bloqueada pelo status PENDENTE.
+  assert.equal(x.hands,foundryCatalog.find(row=>row.name===name).hands);
  }
  assert.deepEqual(byName("Katana").properties,["Cortante","Perfurante"]);
  assert.deepEqual(byName("Naginata").properties,["Longa","Cortante"]);
@@ -137,7 +145,7 @@ test("Zarabatana e dardos: somente veneno, preços e dado preservados",()=>{
  const app=readFileSync(new URL("./app.js",import.meta.url),"utf8");
  assert.ok(app.includes("const fulminanteDamageBasic=poisonOnly?0:success&&p.opts.fulminante?E+P:damageBasic;"));
  const comparator=readFileSync(new URL("../simulador-combate/app.mjs",import.meta.url),"utf8");
- assert.ok(comparator.includes("integrityDamage:g1||poisonOnly?0:"));
+ assert.ok(comparator.includes('integrityDamage:action!=="attack"||g1||poisonOnly?0:'));
 });
 
 
