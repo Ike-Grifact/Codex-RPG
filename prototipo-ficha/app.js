@@ -2104,7 +2104,7 @@ const pad=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
 const getId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.floor(Math.random()*1e6);
 function defaultState(){return{
  schema:"codex-html-playtest-v1",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
- level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
+ level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,advancedInitialXP:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
  items:[],trade:tradeDefault(),elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",pending:null,history:[],
@@ -2179,6 +2179,7 @@ function restoreWizard(w={}){
  wizardReached=w.version>=4?clamp(oldReached,wizardStep,4):w.version>=2?(oldReached>=3?4:Math.max(wizardStep,clamp(oldReached,0,2))):wizardStep;
  // v5 reordena etapas sem alterar compras; rascunhos antigos retomam equipamentos.
  if(w.version<5&&wizardStep>=2&&wizardStep<4){wizardStep=2;wizardReached=Math.max(2,wizardReached);}
+ if(isAdvancedCreation()&&wizardStep===1){wizardStep=2;wizardReached=Math.max(2,wizardReached);}
  wizardCategory=["attr","know","practice"].includes(w.category)?w.category:"";
  wizardTab=["attr","know","practice","skills"].includes(w.tab)?w.tab:(wizardCategory||"attr");
  wizardMode=w.mode==="list"?"list":"genetic";
@@ -2420,13 +2421,14 @@ function normalize(v){
  s.xpEarned=clamp(Math.floor(v.xpEarned??v.xp??0),0,1000000);
  s.legacyXPRefund=clamp(Math.floor(v.legacyXPRefund||0),0,1000000);
  s.creationLocked=!!v.creationLocked||s.level>1;
+ s.advancedInitialXP=!NPC_MODE&&Number.isSafeInteger(v.advancedInitialXP)&&v.advancedInitialXP>=0&&v.advancedInitialXP<=1000000?v.advancedInitialXP:null;
  // Snapshot da criação: preservar a distribuição anterior ao substituir as Perícias antigas.
  if(s.creationLocked){
   const used=rawCreationCosts(s),saved=v.creationBudgetSnapshot;
   const formerSkillsCost=used.skills+legacyDifference;
   // Legado: preservar snapshots de fichas que usavam até 18/20 XP; o orçamento NOVO continua em 15.
-  s.creationBudgetSnapshot=saved&&["attr","training","skills"].every(k=>Number.isSafeInteger(saved[k])&&saved[k]>=0&&saved[k]<=20)&&
-   (saved.attr+saved.training+saved.skills)<=20?
+  s.creationBudgetSnapshot=saved&&["attr","training","skills"].every(k=>Number.isSafeInteger(saved[k])&&saved[k]>=0&&saved[k]<=Math.max(20,initialXP(s)))&&
+   (saved.attr+saved.training+saved.skills)<=Math.max(20,initialXP(s))?
    {attr:saved.attr,training:saved.training,skills:saved.skills}:
    {attr:used.attr,training:used.training,skills:used.skills};
   if(legacyCost>0&&legacyDifference>0){
@@ -2686,13 +2688,17 @@ function rawCreationCosts(s=state){
   training:K.reduce((n,[k])=>n+racialCostTable("know",k,s)[s.knowledges[k]||0],0)+P.reduce((n,[k])=>n+racialCostTable("practice",k,s)[s.practices[k]||0],0),
   skills:s.skills.reduce((n,id)=>n+legacyRacialPurchaseCost(id,s)+skillXpCost(id,SKILLS.find(x=>x[0]===id)?.[3]||0,s),0)};
 }
-function unusedInitialXP(spent){return Math.max(0,CREATE_BUDGET.total-(spent.attr+spent.training+spent.skills));}
+function isAdvancedCreation(s=state){return Number.isSafeInteger(s.advancedInitialXP)&&s.advancedInitialXP>=0;}
+function initialXP(s=state){return isAdvancedCreation(s)?s.advancedInitialXP:CREATE_BUDGET.total;}
+function maxEarnedXP(s=state){return Math.max(0,XP_LEVEL_REFERENCE[20]-initialXP(s));}
+function unusedInitialXP(spent,budget=CREATE_BUDGET.total){return Math.max(0,budget-(spent.attr+spent.training+spent.skills));}
 function xpCosts(s=state){
  const spent=rawCreationCosts(s),attributes=spent.attr,training=spent.training,skills=spent.skills,total=attributes+training+skills;
- const initialCarryover=s.creationLocked&&s.creationBudgetSnapshot?unusedInitialXP(s.creationBudgetSnapshot):
-  Math.max(0,CREATE_BUDGET.total-total);
- const free=s.creationLocked?CREATE_BUDGET.total+(s.xpEarned||0)+(s.legacyXPRefund||0)-total:CREATE_BUDGET.total-total;
- const generalSpent=Math.max(0,total-CREATE_BUDGET.total);
+ const budget=initialXP(s);
+ const initialCarryover=s.creationLocked&&s.creationBudgetSnapshot?unusedInitialXP(s.creationBudgetSnapshot,budget):
+  Math.max(0,budget-total);
+ const free=s.creationLocked?budget+(s.xpEarned||0)+(s.legacyXPRefund||0)-total:budget-total;
+ const generalSpent=Math.max(0,total-budget);
  return {attributes,training,skills,total,generalSpent,free,initialCarryover,
   initialRemaining:Math.max(0,initialCarryover-generalSpent),
   evolutionRemaining:Math.max(0,(s.xpEarned||0)+(s.legacyXPRefund||0)-generalSpent)};
@@ -2701,13 +2707,14 @@ function hasStarterSources(s=state){
  return A.some(([k])=>Number(s.attributes[k]||0)>=1)&&
   (K.some(([k])=>Number(s.knowledges[k]||0)>=1)||P.some(([k])=>Number(s.practices[k]||0)>=1));
 }
+function creationSourcesReady(s=state){return isAdvancedCreation(s)||hasStarterSources(s);}
 function lockCreation(){
  if(state.creationLocked)return 0;
- if(!hasStarterSources()||xpCosts().free<0||!raceChoicesComplete())return null;
+ if(!creationSourcesReady()||xpCosts().free<0||!raceChoicesComplete())return null;
  const spent=rawCreationCosts(state);
  state.creationBudgetSnapshot={attr:spent.attr,training:spent.training,skills:spent.skills};
  state.creationLocked=true;
- return unusedInitialXP(state.creationBudgetSnapshot);
+ return unusedInitialXP(state.creationBudgetSnapshot,initialXP());
 }
 function xpStepCost(group,k,delta){
  const table=racialCostTable(group,k,state),field=SOURCE_PROPS[group];
@@ -2850,19 +2857,19 @@ function renderXP(){
  $("xp-free-text").textContent=(x.free<0?"−":"")+Math.abs(x.free)+" XP";
  $("xp-free-text").classList.toggle("fp-negative",x.free<0);
  $("build-status").textContent=editMode?"Modo edição · corrigindo a ficha":state.creationLocked?"Progressão · compras permanentes":"Aprendiz · orçamento experimental";
- $("lock-creation").disabled=state.creationLocked||!!state.pending||x.free<0||!hasStarterSources()||!raceChoicesComplete();
+ $("lock-creation").disabled=state.creationLocked||!!state.pending||x.free<0||!creationSourcesReady()||!raceChoicesComplete();
  $("lock-creation").textContent=state.creationLocked?"Criação concluída ✓":"Concluir criação";
  $("level-up").disabled=state.level>=20||!!state.pending||x.free<0;
- $("xp-award").disabled=!!state.pending||(state.xpEarned||0)>=MAX_EARNED_XP;
+ $("xp-award").disabled=!!state.pending||(state.xpEarned||0)>=maxEarnedXP();
  $("xp-next-level").textContent=state.level>=20?"Nível máximo":XP_LEVEL_REFERENCE[state.level+1]+" XP*";
  for(const [type,used,id] of [["attr",x.attributes,"xp-attr"],["training",x.training,"xp-training"],["skills",x.skills,"xp-skill"]]){
-  const cap=CREATE_BUDGET.total;
-  $(id+"-caption").textContent=used+" XP (orçamento global: "+CREATE_BUDGET.total+" XP)";
-  const bar=$(id+"-bar");bar.style.width=Math.min(100,used/cap*100)+"%";bar.classList.toggle("over",used>cap);
+  const cap=initialXP();
+  $(id+"-caption").textContent=used+" XP (orçamento global: "+cap+" XP)";
+  const bar=$(id+"-bar");bar.style.width=(cap?Math.min(100,used/cap*100):used?100:0)+"%";bar.classList.toggle("over",used>cap);
  }
- $("xp-feedback").textContent=x.free<0?"Saldo excedido no orçamento do playtest de "+CREATE_BUDGET.total+" XP. Investimentos anteriores foram preservados: revise as compras antes de continuar.":
- CREATE_BUDGET.total+" XP iniciais compartilhados; teto de playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais no nível 20 ("+MAX_EARNED_XP+" XP de evolução). "+x.total+" investidos, "+x.free+" disponíveis. "+
-  ((state.xpEarned||0)>MAX_EARNED_XP?"Ficha legada acima do teto: XP preservado, novas concessões bloqueadas. ":"")+
+ $("xp-feedback").textContent=x.free<0?"Saldo excedido no orçamento do playtest de "+initialXP()+" XP. Investimentos anteriores foram preservados: revise as compras antes de continuar.":
+ initialXP()+" XP iniciais compartilhados"+(isAdvancedCreation()?" · criação avançada":"")+"; teto de progressão de playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais no nível 20 ("+maxEarnedXP()+" XP de evolução). "+x.total+" investidos, "+x.free+" disponíveis. "+
+  ((state.xpEarned||0)>maxEarnedXP()?"Ficha legada acima do teto: XP preservado, novas concessões bloqueadas. ":"")+
   (editMode?"Edição: correções dependem do Narrador.":"Os requisitos individuais permanecem válidos.");
  $("char-level").value=state.level;
 }
@@ -3478,7 +3485,7 @@ function geneBudgetPanel(){
 function geneActionsPanel(){
  const count=genePendingCount(),preview=genePreviewState();
  const costs=xpCosts(preview);
- const valid=costs.free>=0&&!dependentsValid(preview)&&(state.creationLocked||hasStarterSources(preview));
+ const valid=costs.free>=0&&!dependentsValid(preview)&&(state.creationLocked||creationSourcesReady(preview));
  return '<div class="fp-gene-bottom-actions"><button type="button" data-action="gene-reset"'+(count?'':' disabled')+'>Descartar ajustes</button>'+
   '<button type="button" class="fp-primary-btn" data-action="gene-confirm"'+(count&&valid?'':' disabled')+'>'+
   (count?'Confirmar evolução · '+count+' alteração'+(count===1?'':'ões'):'Confirmar evolução')+'</button>'+
@@ -3711,7 +3718,7 @@ function geneDiscard(){
 function geneCommit(){
  if(!geneCanAdjust()||!genePendingCount())return;
  const preview=genePreviewState(),xp=xpCosts(preview),problem=dependentsValid(preview);
- if(xp.free<0||problem||(!state.creationLocked&&!hasStarterSources(preview))){
+ if(xp.free<0||problem||(!state.creationLocked&&!creationSourcesReady(preview))){
   toast(problem||"A criação exige Atributo 1 e Conhecimento ou Prática 1, sem exceder o XP.");return;
  }
  state.attributes={...preview.attributes};
@@ -3878,11 +3885,12 @@ function wizardPersist(){
  if(!NPC_MODE&&activePlayerSheetId)save();
 }
 function wizardSelectStep(next){
- if(viewMode!=="builder"||state.creationLocked||next<0||next>=WIZARD_STEPS.length||next>wizardReached+1)return;
+ if(isAdvancedCreation()&&next===1)next=wizardStep===0?2:0;
+ if(viewMode!=="builder"||state.creationLocked||next<0||next>=WIZARD_STEPS.length||(next>wizardReached+1&&!(isAdvancedCreation()&&wizardStep===0&&next===2)))return;
  if(next>0&&!state.name.trim()){
   toast("Escolha um nome para o Aprendiz antes de continuar.");$("wizard-content").querySelector?.('[data-wizard-field="name"]')?.focus?.();return;
  }
- if(wizardStep===1&&next===2){
+ if(!isAdvancedCreation()&&wizardStep===1&&next===2){
   // A etapa 03 também pode ser aberta pelo indicador superior quando as escolhas estão prontas.
   if(wizardStarterPhase==="confirm"&&wizardStarterAttribute&&wizardStarterTraining){
    wizardConfirmStarterPicks();return;
@@ -3899,11 +3907,24 @@ function wizardSelectStep(next){
   toast("Escolha um Atributo principal e um Conhecimento ou Prática. Confirme as duas opções para abrir a compra de equipamentos.");
   return;
  }
- if(next>=3&&!hasStarterSources()){
+ if(next>=3&&!creationSourcesReady()){
   toast("Compre pelo menos um Atributo e um Conhecimento ou Prática no grau 1 antes da revisão.");return;
  }
  wizardStep=next;wizardReached=Math.max(wizardReached,wizardStep);wizardPersist();renderWizard();
  $("builder-root").scrollIntoView?.({behavior:"smooth",block:"start"});
+}
+function wizardSkipStarter(){
+ if(NPC_MODE||viewMode!=="builder"||state.creationLocked||state.pending||wizardStep>1)return;
+ if(!state.name.trim()){toast("Informe o nome antes de iniciar a criação avançada.");$("wizard-content").querySelector?.('[data-wizard-field="name"]')?.focus?.();return;}
+ const spent=xpCosts().total;
+ const raw=prompt("Criação avançada: informe o total de XP inicial acordado com o Narrador. Custos e requisitos continuam válidos. As compras mínimas guiadas serão puladas.",String(initialXP()));
+ if(raw===null)return;
+ const budget=Number(raw.trim());
+ if(!raw.trim()||!Number.isSafeInteger(budget)||budget<spent||budget>1000000){toast("Informe um total inteiro entre "+spent+" e 1000000 XP (limite técnico de armazenamento).");return;}
+ state.advancedInitialXP=budget;
+ wizardStarterAttribute="";wizardStarterTraining="";wizardStarterPurchased="";wizardStarterPhase="attr";
+ wizardCategory="attr";wizardTab="attr";wizardMode="genetic";
+ wizardSelectStep(2);render();save();toast("Criação avançada: "+budget+" XP iniciais. Escolha os equipamentos primeiro.");
 }
 function wizardStarterSelect(group,id){
  if(wizardStep!==1||viewMode!=="builder"||state.creationLocked||state.pending)return;
@@ -3963,11 +3984,11 @@ function wizardConfirmStarterPicks(){
 function wizardFinalize(){
  if(viewMode!=="builder"||state.pending||state.creationLocked)return;
  if(!state.name.trim()){toast("O personagem precisa de um nome.");wizardStep=0;renderWizard();return;}
- if(!hasStarterSources()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
+ if(!creationSourcesReady()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
   if(!raceChoicesComplete()){toast("Escolha os elementos raciais iniciais para concluir.");wizardStep=0;renderWizard();return;}
  const xp=xpCosts();
- if(xp.free<0){toast("O investimento ultrapassa "+CREATE_BUDGET.total+" XP.");return;}
- if(!confirm("Concluir a criação usando "+xp.total+" dos "+CREATE_BUDGET.total+" XP? "+xp.free+" XP restante ficará disponível para progressão."))return;
+ if(xp.free<0){toast("O investimento ultrapassa "+initialXP()+" XP.");return;}
+ if(!confirm("Concluir a criação usando "+xp.total+" dos "+initialXP()+" XP? "+xp.free+" XP restante ficará disponível para progressão."))return;
  const residual=lockCreation();if(residual===null)return;
  viewMode="sheet";sheetPage="play";wizardStep=4;wizardReached=4;wizardPersist();
  syncFields();render();save();toast("Aprendiz criado! XP livre: "+residual+".");
@@ -4049,11 +4070,11 @@ function wizardBuild(){
  const switcher='<div class="fp-wiz-view-switch" role="group" aria-label="Visualização da criação">'+
   '<button type="button" data-action="wizard-mode" data-mode="genetic" class="'+(wizardMode==="genetic"?'is-active':'')+'" aria-pressed="'+(wizardMode==="genetic")+'">Codex Genético · principal</button>'+
   '<button type="button" data-action="wizard-mode" data-mode="list" class="'+(wizardMode==="list"?'is-active':'')+'" aria-pressed="'+(wizardMode==="list")+'">Listas · alternativa</button></div>';
- const status='<div class="fp-wiz-starter-status" aria-label="Compras mínimas">'+
+ const status=isAdvancedCreation()?'<div class="fp-wiz-starter-status">Criação avançada · saldo <strong>'+xpCosts().free+'</strong> / '+initialXP()+' XP</div>':'<div class="fp-wiz-starter-status" aria-label="Compras mínimas">'+
   '<span class="'+(attrOK?'is-ready':'')+'">'+(attrOK?'✓':'○')+' Atributo grau 1</span>'+
   '<span class="'+(trainingOK?'is-ready':'')+'">'+(trainingOK?'✓':'○')+' Conhecimento ou Prática grau 1</span>'+
   '<span class="fp-wiz-starter-xp">Saldo <strong>'+xpCosts().free+'</strong> / '+CREATE_BUDGET.total+' XP (total experimental)</span></div>';
- const confirmedHint='<div class="fp-wiz-creation-confirmed" role="status"><strong>Etapa 3 · Distribuição livre de XP</strong><span>As escolhas iniciais já estão registradas no Codex Genético. Desenvolva outros graus e Perícias pelo mapa ou use as listas opcionais.</span></div>';
+ const confirmedHint='<div class="fp-wiz-creation-confirmed" role="status"><strong>Etapa 4 · Distribuição livre de XP</strong><span>Desenvolva graus e Perícias pelo mapa ou use as listas opcionais, após escolher os equipamentos.</span></div>';
  if(wizardMode==="genetic")return confirmedHint+switcher+
   geneBudgetPanel()+
   '<div class="fp-gene-map-tools"><button type="button" data-action="gene-future" aria-pressed="'+geneShowFuture+'">'+
@@ -4123,7 +4144,7 @@ function wizardEquipment(){
    '</div></details>';
  }).join("");
  const owned=state.items.length?state.items.map(it=>'<div class="fp-wiz-owned-item"><span><strong>'+esc(it.name)+'</strong><small>G'+it.grade+' · '+esc(it.type)+' · '+(it.equipped?'Equipado':'No inventário')+'</small></span><button type="button" data-action="equip" data-id="'+esc(it.id)+'">'+(it.equipped?'Guardar':'Equipar')+'</button></div>').join(""):'<p>Nenhum equipamento comprado. Você pode continuar sem comprar itens.</p>';
- return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. São <strong>20 VT iniciais experimentais</strong>, separados dos '+CREATE_BUDGET.total+' XP.</p></div>'+
+ return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. São <strong>20 VT iniciais experimentais</strong>, separados dos '+initialXP()+' XP.</p></div>'+
  '<div class="fp-wiz-vt-stats"><div><small>VT INICIAIS</small><strong>'+STARTING_VT+'</strong></div><div><small>VT DISPONÍVEIS</small><strong>'+remaining+'</strong></div><div><small>VT GASTOS</small><strong>'+spent+'</strong></div></div>'+
  '<section class="fp-wiz-vt-section"><h4>Distribuição inicial dos recursos</h4><p>São cinco recursos de Grau 1; a distribuição inicial sugerida é de 4 unidades para cada. Você pode alterá-la antes da primeira compra.</p><div class="fp-wiz-vt-grid">'+resources+'</div>'+
  '<div class="fp-wiz-vt-actions"><strong>'+sum+(editable?' / '+STARTING_VT+' VT distribuídos':' VT restantes')+'</strong>'+(editable?'<button type="button" data-action="wizard-vt-allocate"'+(sum!==STARTING_VT?' disabled':'')+'>Confirmar distribuição</button>':'<span>Distribuição já consolidada.</span>')+'</div></section>'+
@@ -4149,8 +4170,8 @@ function wizardReview(){
   '<section data-source-group="know"><h4>Conhecimentos</h4><ul>'+sourceSummary("know",K)+'</ul></section>'+
   '<section data-source-group="practice"><h4>Práticas</h4><ul>'+sourceSummary("practice",P)+'</ul></section>'+
   '<section><h4>Perícias</h4><ul>'+skillList+'</ul></section></div>'+
-  '<div class="fp-wiz-reminder"><strong>'+CREATE_BUDGET.total+' XP iniciais · orçamento compartilhado</strong>'+
-  '<p>Atributos: '+x.attributes+' XP · Formação: '+x.training+' XP · Perícias: '+x.skills+' XP · saldo: '+x.free+' XP. Ao menos um Atributo e um Conhecimento ou Prática precisam alcançar Grau 1.</p></div>'+
+  '<div class="fp-wiz-reminder"><strong>'+initialXP()+' XP iniciais · orçamento compartilhado</strong>'+
+  '<p>Atributos: '+x.attributes+' XP · Formação: '+x.training+' XP · Perícias: '+x.skills+' XP · saldo: '+x.free+' XP. '+(isAdvancedCreation()?"Criação avançada: sem compras mínimas guiadas.":"Ao menos um Atributo e um Conhecimento ou Prática precisam alcançar Grau 1.")+'</p></div>'+
   '<div class="fp-wiz-reminder"><strong>Patrimônio inicial · '+walletValue()+' VT restantes</strong>'+
   '<p>20 VT experimentais para escambo. Itens adquiridos: '+(state.items.length?state.items.map(it=>esc(it.name)).join(", "):"nenhum")+'. É possível começar sem equipamentos comprados.</p></div>'+
   '<div class="fp-purchase-load fp-purchase-load-'+(loadPercent()>=100?"over":"normal")+'"><strong>Revisão de carga: '+pad(loadUsed())+' / '+capacity()+' Cargas ('+pad(loadPercent())+'%) · '+loadStatus(loadPercent())+'</strong><small>Confira o peso antes de concluir o personagem. Itens transportados e recursos de troca contam na carga.</small></div>';
@@ -4160,7 +4181,7 @@ function wizardOverview(){
  return '<div class="fp-wiz-summary-top"><small>SEU PERSONAGEM</small><strong>'+esc(state.name||"Novo Aprendiz")+'</strong>'+
   '<p>'+esc(state.concept||"Seu caminho ainda está por ser escrito")+' · '+esc(RACES[state.race]?.[0]||"Humano")+'</p></div>'+
   '<div class="fp-wiz-sidebar-title">XP · CODIFICAÇÃO</div>'+
-  '<div class="fp-wiz-summary-total"><span>INVESTIDOS</span><strong>'+x.total+' / '+CREATE_BUDGET.total+' XP</strong></div>'+
+  '<div class="fp-wiz-summary-total"><span>INVESTIDOS</span><strong>'+x.total+' / '+initialXP()+' XP</strong></div>'+
   '<div class="fp-wiz-budget-row"><span>Atributos</span><b>'+x.attributes+' XP</b></div>'+
   '<div class="fp-wiz-budget-row"><span>Conhecimentos e Práticas</span><b>'+x.training+' XP</b></div>'+
   '<div class="fp-wiz-budget-row"><span>Perícias</span><b>'+x.skills+' XP</b></div>'+
@@ -4171,7 +4192,7 @@ function wizardOverview(){
   '<div class="fp-wiz-sidebar-title">ESTATÍSTICAS</div>'+
   '<div class="fp-wiz-pairs"><span>Vida</span><b>'+maxLife()+'</b><span>Deslocamento</span><b>'+movement()+' m</b>'+
   '<span>DE</span><b>'+deDefense()+'</b><span>Coragem</span><b>'+state.courage+'</b></div>'+
-  '<p class="fp-wiz-sidebar-note">Para concluir, compre um Atributo e um Conhecimento ou Prática no grau 1. Depois, todo o XP restante é livre, inclusive para Perícias. Listas e Codex Genético compartilham o mesmo saldo.</p>';
+  '<p class="fp-wiz-sidebar-note">'+(isAdvancedCreation()?"Criação avançada: sem compras mínimas guiadas. Custos e requisitos permanecem válidos.":"Para concluir, compre um Atributo e um Conhecimento ou Prática no grau 1. Depois, todo o XP restante é livre, inclusive para Perícias.")+' Listas e Codex Genético compartilham o mesmo saldo.</p>';
 }
 function renderWizard(){
  const builder=$("builder-root"),sheet=$("full-sheet");
@@ -4192,11 +4213,12 @@ function renderWizard(){
  if(!show)return;
  $("wizard-steps").innerHTML=WIZARD_STEPS.map(([title,,desc],i)=>{
   const canConfirmStarter=wizardStep===1&&wizardStarterPhase==="confirm"&&!!wizardStarterAttribute&&!!wizardStarterTraining;
-  const clickable=(i<=wizardReached||(i===2&&canConfirmStarter))&&(i===0||!!state.name.trim());
+  const skipped=isAdvancedCreation()&&i===1;
+  const clickable=!skipped&&(i<=wizardReached||(i===2&&canConfirmStarter))&&(i===0||!!state.name.trim());
   const active=i===wizardStep;
   return '<button type="button" data-action="wizard-go" data-step="'+i+'" class="fp-wiz-nav-item'+(active?' active':'')+(i<wizardStep?' complete':'')+'"'+
    (clickable?'':' disabled')+(active?' aria-current="step"':'')+'>'+
-   '<span class="fp-wiz-nav-index">'+String(i+1).padStart(2,"0")+'</span><span><b>'+title+'</b><small>'+desc+'</small></span></button>';
+   '<span class="fp-wiz-nav-index">'+String(i+1).padStart(2,"0")+'</span><span><b>'+title+'</b><small>'+(skipped?"Pulada · criação avançada":desc)+'</small></span></button>';
  }).join("");
  const stage=wizardStep;
  let content="";
@@ -4226,7 +4248,7 @@ function renderWizard(){
  $("wizard-summary").innerHTML=wizardOverview();
  if(stage===3&&wizardMode==="genetic")renderGenetic();
  $("wizard-controls").innerHTML='<div class="fp-wiz-footer-left"><span>ETAPA '+(stage+1)+' DE '+WIZARD_STEPS.length+'</span><small>'+esc(WIZARD_STEPS[stage][1])+'</small></div>'+
-  '<div class="fp-wiz-footer-buttons"><button type="button" class="fp-secondary" data-action="wizard-back"'+(stage===0?' disabled':'')+'>← Voltar</button>'+
+  '<div class="fp-wiz-footer-buttons">'+(!NPC_MODE&&stage<=1?'<button type="button" class="fp-secondary" data-action="wizard-skip-starter">'+(isAdvancedCreation()?"Ajustar XP da criação avançada":"Pular criação iniciante")+'</button>':"")+'<button type="button" class="fp-secondary" data-action="wizard-back"'+(stage===0?' disabled':'')+'>← Voltar</button>'+
   '<button type="button" class="fp-primary-btn" data-action="'+(stage===4?'wizard-finish':'wizard-next')+'"'+(stage===1&&wizardStarterPhase!=="confirm"?' disabled':'')+'>'+
   (stage===4?'Concluir e abrir a ficha →':stage===1?(wizardStarterPhase==='confirm'?'Confirmar escolhas e abrir etapa 3 →':wizardStarterPhase==='training'?'Selecione um Conhecimento ou Prática':'Selecione um Atributo'):'Continuar →')+'</button></div>';
 }
@@ -5802,6 +5824,7 @@ function onClick(event){
  const {group,key:source,delta,id}=button.dataset;
  switch(action){
  case "wizard-next":wizardSelectStep(wizardStep+1);break;
+ case "wizard-skip-starter":wizardSkipStarter();break;
  case "wizard-starter-attr":wizardStarterSelect("attr",button.dataset.key);break;
  case "wizard-racial-repair":repairRacialG1();break;
  case "wizard-starter-training":wizardStarterSelect(button.dataset.group,button.dataset.key);break;
@@ -6407,7 +6430,7 @@ function bind(){
   if(state.pending){toast("Finalize a rolagem antes de conceder XP.");return;}
   const amount=Math.floor(Number($("xp-award-amount").value));
   if(!Number.isSafeInteger(amount)||amount<1||amount>9999){toast("Informe de 1 a 9999 XP.");return;}
-  if(state.xpEarned+amount>MAX_EARNED_XP){toast("Teto do playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais, com até "+MAX_EARNED_XP+" XP após a criação. Fichas antigas preservadas.");return;}
+  if(state.xpEarned+amount>maxEarnedXP()){toast("Teto do playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais, com até "+maxEarnedXP()+" XP após a criação. Fichas antigas preservadas.");return;}
   if(!state.creationLocked){lockCreation();toast("Criação concluída com saldo inicial não gasto livre.");}
   state.xpEarned+=amount;
   state.xpHistory.unshift({at:new Date().toISOString(),amount,note:"XP concedidos manualmente"});
