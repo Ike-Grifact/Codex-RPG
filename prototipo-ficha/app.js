@@ -319,7 +319,7 @@ const SKILLS=[
  [
   "agua",
   "Perícia em Elemento Água",
-  "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+  "1 XP · Disciplina 1 + Inteligência 1. Criar Item de Foco e Magia para conjurar. G1: manifestação e dano convencional. G2: Congelar e imobilizar instantaneamente, sem custo-base de Coragem e sem dano próprio do congelamento; descongelar, extrair água do ar, mover, molhar e limpar. G3: Empurrar. G4: Ruptura (E+T à Integridade no acerto, sem ignorar armadura). G3/G4: 1 Coragem e preparação vigente. G5: mistura por Maestria. Efeitos especiais não automáticos.",
   1
  ],
  [
@@ -331,7 +331,7 @@ const SKILLS=[
  [
   "terra",
   "Perícia em Elemento Terra",
-  "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+  "1 XP · Disciplina 1 + Inteligência 1. Criar Item de Foco e Magia para conjurar. G1: manifestação e dano convencional. G2: Empurrar e Ruptura (E+T à Integridade); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico 18×18 m conforme gatilhos. G3: enraizar, emaranhar, prender/imobilizar, espinhos e Cravar. G4: controle avançado em área, linha/cone/círculo; empurrão e derrubada em área. G5: mistura por Maestria. G3/G4: 1 Coragem e preparação vigente. Sentido Sísmico não amplia por Grau, sem rerrolagem ou detecção de ocultação elemental em outros elementos.",
   1
  ],
  [
@@ -675,6 +675,12 @@ const SKILLS=[
   1
  ],
  [
+  "deteccao-elemental",
+  "Detecção Elemental",
+  "1 XP. Requisitos: Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental. Ativação: 1 Coragem por busca ativa de alvo oculto em elemento compatível. Reserve faces correspondentes e rerrole os demais dados uma vez; compare apenas os mantidos, respeitando os limites. Localização individual, sem revelar aos demais.",
+  1
+ ],
+ [
   "sentido-elemental",
   "Sentido Elemental",
   "1 XP. Requer Inteligência 3 e Improviso Elemental. Gasta 1 Coragem para analisar um alvo e descobrir sua afinidade elemental, informada pelo Narrador. Não cria bônus de combate, dados ou DE novos.",
@@ -880,6 +886,7 @@ const SKILL_AFFINITY={
  ],
  "sacrificio-heroico":["attr:vigor","practice:atletismo","know:protecao"],
  "escudo-refletor":["know:protecao","attr:vigor","attr:destreza"],
+ "deteccao-elemental":["attr:destreza","know:protecao","practice:furtividade"],
  "sentido-elemental":["attr:inteligencia","practice:armas_conjuracao","know:erudicao"],
  "maestria-escudos": ["attr:destreza","attr:vigor","attr:forca","know:protecao"],
  "escudo-bumerangue": ["attr:destreza","attr:forca","practice:armas_conjuracao","know:protecao"],
@@ -1034,6 +1041,7 @@ const SKILL_BRANCHES=[
  ["alquimia-avancada","pesquisa-avancada-pocoes","bioetica"],
  ["improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental"],
  ["furtividade","maos-leves","golpe-furtivo"],
+ ["deteccao-elemental","sentido-elemental","protecao-avancada","furtividade-avancada"],
  ["protecao","pericia-armadilha"],
  ["alquimia","pesquisa-avancada-pocoes","bioetica"],
  ["artista-marcial","corpo-fechado","dilema","impacto-psiquico"],
@@ -1210,6 +1218,7 @@ const SKILL_PERMALINKS={
  "artista-marcial": "artista-marcial",
  "sacrificio-heroico":"sacrificio-heroico",
  "escudo-refletor":"escudo-refletor",
+ "deteccao-elemental":"deteccao-elemental",
  "sentido-elemental":"sentido-elemental",
  "maestria-escudos": "maestria-em-escudos",
  "escudo-bumerangue": "escudo-bumerangue",
@@ -1298,6 +1307,7 @@ const CARD_REQUIREMENTS={
  "impacto-psiquico":"Criar Item de Foco e Magia + Artista Marcial",
  "sacrificio-heroico":"Vigor 4",
  "escudo-refletor":"Maestria em Escudos",
+ "deteccao-elemental":"Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental",
  "sentido-elemental":"Inteligência 3 + Improviso Elemental",
  "cancelar-magia":"Criar Item de Foco e Magia + Improviso Elemental + Inteligência 4 + Agilidade 4 + Destreza 4",
  "mudanca-elemental":"Transformação Elemental + Destreza 4 + Inteligência 4",
@@ -1389,6 +1399,7 @@ const CARD_EFFECTS={
  "impacto-psiquico":"Por 1 Coragem permite golpes psíquicos que aplicam efeitos de armas. Dados, classificação de efeitos elegíveis e interação com proteção física requerem decisão; não supor dano extra.",
  "sacrificio-heroico":"Intervém para proteger alguém até 8 m, mesmo fora da sua vez. Recebe o dano na própria armadura ou Vida, conforme Narrador.",
  "escudo-refletor":"Escudo físico equipado reflete ao inimigo a parcela de dano efetiva causada por Pavor; proteções normais se aplicam.",
+ "deteccao-elemental":"Busca ativa elemental compatível; reserve faces correspondentes e rerrole os demais dados uma vez.",
  "sentido-elemental":"Analisa alvo por 1 Coragem e conhece sua afinidade elemental; informação do Narrador.",
  "cancelar-magia":"Ao perceber magia a até 8 m com Pavor mantido, gasta 1 Coragem e tenta alcançar DE igual ou maior (≥) que a magia adversária; empate cancela. Requer a Perícia do elemento cancelado.",
  "mudanca-elemental":"Altera o elemento de criatura, armadura ou ambiente até 8 m para um elemento em que possui Perícia; duração E − P (>0); unidade temporal e resistência pendentes.",
@@ -1410,9 +1421,9 @@ const CARD_EFFECTS={
  "improviso": "+1A e elemento disponível na cena sem efeito especial.",
  "mestre": "+1A cumulativo e dois efeitos de elementos habilitados.",
  "fogo": "G2 Queimar: E + P à Integridade; G3 Derreter: E + P à Integridade e 1 Vida direta fixa.",
- "agua": "Água leve, congelamento e manipulação.",
+ "agua": "G1 dano convencional; G2 Congelar; G3 Empurrar; G4 Ruptura.",
  "vento": "Ar leve, movimento e deslocamento.",
- "terra": "Terra leve, terreno e percepção sísmica.",
+ "terra": "G1 dano convencional; G2 Empurrar, Ruptura e Sentido Sísmico; G3 enraizar, prender e Cravar; G4 área.",
  "sagrado": "Êxitos excedentes recuperam Coragem; P anula recuperação.",
  "veneno": "Magia de Veneno: 1 acúmulo em alvo com Sangramento; limiares por Vida atual",
  "sangue": "Magia de Sangue amplificada: TODO o dano calculado à Vida, sem atingir Integridade. Custo: 1 Vida própria OU 3 marcas inimigas; 1 vez/turno.",
@@ -1477,6 +1488,7 @@ const CARD_BRIEFS={
  "impacto-psiquico":"1 XP; golpe psíquico por 1 Coragem com efeitos de armas.",
  "sacrificio-heroico":"1 XP; Vigor 4. Intervém por outro a até 8 m mesmo sem turno antecipado e recebe dano na própria armadura ou Vida.",
  "escudo-refletor":"1 XP; Maestria em Escudos. Escudo equipado reflete parcela de dano de Pavor realmente sofrida, sem anular o golpe.",
+ "deteccao-elemental":"1 XP. Requisitos: Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental. Ativação: 1 Coragem por busca ativa de alvo oculto em elemento compatível. Reserve faces correspondentes e rerrole os demais dados uma vez; compare apenas os mantidos, respeitando os limites. Localização individual, sem revelar aos demais.",
  "sentido-elemental":"1 XP; Inteligência 3 e Improviso Elemental. 1 Coragem para descobrir a afinidade elemental do alvo com Narrador.",
  "cancelar-magia":"1 XP; Criar Item de Foco e Magia, Improviso Elemental, Inteligência/Agilidade/Destreza 4. Reage a magia até 8 m com Pavor mantido; 1 Coragem; resultado ≥ DE adversária, empate cancela; Perícia do mesmo elemento.",
  "mudanca-elemental":"1 XP; Transformação Elemental, Destreza 4, Inteligência 4. Muda elemento de criatura, armadura ou ambiente até 8 m para elemento habilitado; duração E − P, exigindo resultado positivo.",
@@ -1506,9 +1518,9 @@ const CARD_BRIEFS={
  "transfusao": "Perícia separada, utilizável em combate: transfere exatamente 1 Vida do Hemomante ao aliado ou leva Antídoto à distância consumindo doses.",
  "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 1 XP; exige Transfusão + Elemento Sangue. Conjuração ativa; 3 marcas inimigas por 1 Vida; compra prévia de Transfusão pendente.",
  "fogo": "SRD v0.76: G1 disparo convencional; G2 Queimar causa E+P à Integridade; G3 Derreter mantém esse dano e acrescenta só 1 Vida direta, não dobrada no crítico. Áreas e custos mantidos; validação dos Graus pelo Narrador.",
- "agua": "Manipula água, produz congelamento leve e abre efeitos de perfuração nos Graus superiores, com os custos pertinentes.",
+ "agua": "G1 dano convencional; G2 Congelar; G3 Empurrar; G4 Ruptura.",
  "vento": "Manipula deslocamento e correntes de ar, incluindo autoempurrão, formas em L e X e outras curvas por caminhos abertos para tirar alvos de cobertura; alcance, DE e procedimentos pendentes.",
- "terra": "Manipula terreno, dificulta movimentação e ajuda a detectar ameaças pelo sentido sísmico.",
+ "terra": "G1 dano convencional; G2 Empurrar, Ruptura e Sentido Sísmico; G3 enraizar, prender e Cravar; G4 área.",
  "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
  "golpe-fulminante": "1 Coragem antes de rolar; eleva um dado de arma corpo a corpo e cada Pavor válido causa 1 dano no acerto, sem impedir sua transferência aos inimigos.",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma, apenas o principal pode ser atingido se alcançar a DE que o protege. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
@@ -1567,6 +1579,7 @@ const CARD_ACTIVATIONS={
  "impacto-psiquico":"1 Coragem; golpe psíquico pode aplicar efeitos de armas.",
  "sacrificio-heroico":"Intervenção protetora até 8 m mesmo fora do turno; ativação sem custo adicional informado",
  "escudo-refletor":"Passiva com escudo físico equipado ao sofrer dano de Pavor",
+ "deteccao-elemental":"1 Coragem por busca ativa",
  "sentido-elemental":"1 Coragem por análise",
  "cancelar-magia":"1 Coragem por tentativa, em até 8 m; exige Pavor mantido na magia",
  "mudanca-elemental":"Mudança de elemento a 8 m; custo de ativação não informado",
@@ -1588,9 +1601,9 @@ const CARD_ACTIVATIONS={
  "improviso": "Passiva",
  "mestre": "Mistura: 1A; custo próprio da Maestria PENDENTE",
  "fogo": "G1/G2: gratuito com Perícia e Grau habilitados, com ou sem foco se houver fonte elemental; G3: 1 Coragem; G4: 1 Coragem pela elevação de Fogo (2 no total se os dois elementos chegam a G3)",
- "agua": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
+ "agua": "G1/G2: custo-base zero; G3/G4: 1 Coragem quando habilitado",
  "vento": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
- "terra": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
+ "terra": "G1/G2: custo-base zero; G3/G4: 1 Coragem quando habilitado",
  "sagrado": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
  "veneno": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
  "sangue": "1 Vida própria OU 3 Sangues de inimigos · 1 uso/turno",
@@ -2731,6 +2744,8 @@ function skillReq(id,s=state){
  if(id==="montaria-epica")return"Requisitos, custo e efeito de Montaria Épica ainda PENDENTES de decisão autoral.";
   // Perícias definidas em 21/11/2026: compras por 1 XP; sem graus ou elementos gratuitos.
   const protection=s.knowledges.protecao||0,engineering=s.knowledges.engenharia||0;
+ if(id==="deteccao-elemental"&&(dex<4||protection<3||stealth<2||!has("protecao-avancada")||!has("sentido-elemental")))return"Requer Destreza 4, Proteção 3, Furtividade 2, Proteção Avançada e Sentido Elemental.";
+
   if(id==="maos-leves"&&(stealth<3||disc<3||protection<2))return"Requer Furtividade 3, Disciplina 3 e Proteção 2.";
   if(id==="pericia-armadilha"&&(art<1||disc<1||engineering<1||dex<1||intelligence<1||protection<2||stealth<1))
     return"Requer Artesão 1, Disciplina 1, Engenharia 1, Destreza 1, Inteligência 1, Proteção 2 e Furtividade 1.";
@@ -3561,6 +3576,7 @@ const GENE_AUTO_REQUIREMENTS={
   "olhos-de-aguia":[["a:destreza:3","p:armas_conjuracao:3","s:armas-longo-alcance"],["a:destreza:3","p:armas_conjuracao:3","s:armas-fogo"]],
  "sacrificio-heroico":[["a:vigor:4"]],
  "escudo-refletor":[["s:maestria-escudos"]],
+ "deteccao-elemental":[["a:destreza:4","k:protecao:3","p:furtividade:2","s:protecao-avancada","s:sentido-elemental"]],
  "sentido-elemental":[["a:inteligencia:3","s:improviso"]],
  "cancelar-magia":[["s:criar-item-foco-magia","s:improviso","a:inteligencia:4","a:agilidade:4","a:destreza:4"]],
  "mudanca-elemental":[["s:transformacao-elemental","a:destreza:4","a:inteligencia:4"]],

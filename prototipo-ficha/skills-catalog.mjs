@@ -200,7 +200,7 @@ const SKILLS=[
  [
   "agua",
   "Perícia em Elemento Água",
-  "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+  "1 XP · Disciplina 1 + Inteligência 1. Criar Item de Foco e Magia para conjurar. G1: manifestação e dano convencional. G2: Congelar e imobilizar instantaneamente, sem custo-base de Coragem e sem dano próprio do congelamento; descongelar, extrair água do ar, mover, molhar e limpar. G3: Empurrar. G4: Ruptura (E+T à Integridade no acerto, sem ignorar armadura). G3/G4: 1 Coragem e preparação vigente. G5: mistura por Maestria. Efeitos especiais não automáticos.",
   1
  ],
  [
@@ -212,7 +212,7 @@ const SKILLS=[
  [
   "terra",
   "Perícia em Elemento Terra",
-  "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+  "1 XP · Disciplina 1 + Inteligência 1. Criar Item de Foco e Magia para conjurar. G1: manifestação e dano convencional. G2: Empurrar e Ruptura (E+T à Integridade); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico 18×18 m conforme gatilhos. G3: enraizar, emaranhar, prender/imobilizar, espinhos e Cravar. G4: controle avançado em área, linha/cone/círculo; empurrão e derrubada em área. G5: mistura por Maestria. G3/G4: 1 Coragem e preparação vigente. Sentido Sísmico não amplia por Grau, sem rerrolagem ou detecção de ocultação elemental em outros elementos.",
   1
  ],
  [
@@ -556,6 +556,12 @@ const SKILLS=[
   1
  ],
  [
+  "deteccao-elemental",
+  "Detecção Elemental",
+  "1 XP. Requisitos: Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental. Ativação: 1 Coragem por busca ativa de alvo oculto em elemento compatível. Reserve faces correspondentes e rerrole os demais dados uma vez; compare apenas os mantidos, respeitando os limites. Localização individual, sem revelar aos demais.",
+  1
+ ],
+ [
   "sentido-elemental",
   "Sentido Elemental",
   "1 XP. Requer Inteligência 3 e Improviso Elemental. Gasta 1 Coragem para analisar um alvo e descobrir sua afinidade elemental, informada pelo Narrador. Não cria bônus de combate, dados ou DE novos.",
@@ -607,6 +613,8 @@ function skillReq(id,s){
  if(id==="montaria-epica")return"Requisitos, custo e efeito de Montaria Épica ainda PENDENTES de decisão autoral.";
   // Perícias definidas em 21/11/2026: compras por 1 XP; sem graus ou elementos gratuitos.
   const protection=s.knowledges.protecao||0,engineering=s.knowledges.engenharia||0;
+ if(id==="deteccao-elemental"&&(dex<4||protection<3||stealth<2||!has("protecao-avancada")||!has("sentido-elemental")))return"Requer Destreza 4, Proteção 3, Furtividade 2, Proteção Avançada e Sentido Elemental.";
+
   if(id==="maos-leves"&&(stealth<3||disc<3||protection<2))return"Requer Furtividade 3, Disciplina 3 e Proteção 2.";
   if(id==="pericia-armadilha"&&(art<1||disc<1||engineering<1||dex<1||intelligence<1||protection<2||stealth<1))
     return"Requer Artesão 1, Disciplina 1, Engenharia 1, Destreza 1, Inteligência 1, Proteção 2 e Furtividade 1.";
