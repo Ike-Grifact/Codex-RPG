@@ -62,8 +62,8 @@ const PURE_ELEMENT_IDS=["fogo","agua","vento","terra","sagrado"];
 const RUNE_ELEMENT_IDS=["vento","agua","terra","fogo"];
 export function humanoidRacialGrants(t){
  if(t.kind!=="humanoide")return [];
- if(t.race==="humano")return ["maestria-armas-fogo"];
- if(t.race==="lucker_sangue")return ["sangue"];
+ if(t.race==="humano")return ["maestria-armas-fogo","armas-fogo"];
+ if(t.race==="lucker_sangue")return ["sangue","transfusao-sanguinaria"];
  if(t.race==="lucker_puro")return PURE_ELEMENT_IDS.includes(t.pureElement)?[t.pureElement]:[];
  if(t.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","escudo-arcano",
   ...(RUNE_ELEMENT_IDS.includes(t.runeElements?.[0])?[t.runeElements[0]]:[])];
@@ -139,7 +139,7 @@ export function blank(kind="monstro"){
  xp:0,attributes:Object.fromEntries(ATTRIBUTES.map(([k])=>[k,0])),
  knowledges:Object.fromEntries(KNOWLEDGES.map(([k])=>[k,0])),
  practices:Object.fromEntries(PRACTICES.map(([k])=>[k,0])),
- skills:[],life:4,pavorLocal:4,keep:2,courage:0,abilities:"",items:[]};
+ skills:[],legacyRacialPurchases:[],life:4,pavorLocal:4,keep:2,courage:0,abilities:"",items:[]};
 }
 /* Criação rápida de NPC: mínimo humano aprovado (1 XP atributo + 2 XP prática).
    Sem habilidades, itens ou XP adicionais gratuitos. */
@@ -165,7 +165,7 @@ export function ledger(t){
   ...PRACTICES.map(x=>["practices","practice",x[0]])]
   .reduce((n,[field,group,key])=>n+
    (t.kind==="humanoide"?humanoidSourceCost(t,group,key):XP_TRAINING)[clamp(s[field][key],0,6)],0):0;
- const skills=humanoid?s.skills.reduce((n,id)=>n+Number(humanoidSkillCost(t,id)||0),0):0;
+ const skills=humanoid?s.skills.reduce((n,id)=>n+Number(humanoidSkillCost(t,id)||0)+(t.legacyRacialPurchases?.includes(id)&&humanoidRacialGrants(t).includes(id)?(id==="armas-fogo"?3:id==="transfusao-sanguinaria"?1:0):0),0):0;
  const spent=attrs+training+skills,grant=clamp(t.xp,0,50000)+(t.kind==="humanoide"?15:0);
  return {attrs,training,skills,spent,grant,remaining:grant-spent};
 }
@@ -231,7 +231,9 @@ export function normalize(raw){
  t.courage=0; // Nenhum inimigo, inclusive humanoide, possui Coragem.
  for(const [group,defs] of [["attributes",ATTRIBUTES],["knowledges",KNOWLEDGES],["practices",PRACTICES]])
   for(const [key] of defs)t[group][key]=Math.floor(clamp(raw[group]?.[key],0,6));
- t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)):[]),
+ // Apenas registros anteriores sem marcador são inferidos como compra histórica; não duplicar em reload.
+ t.legacyRacialPurchases=[...new Set((Array.isArray(raw.legacyRacialPurchases)?raw.legacyRacialPurchases:Array.isArray(raw.skills)?raw.skills:[]).filter(id=>["armas-fogo","transfusao-sanguinaria"].includes(id)&&humanoidRacialGrants(t).includes(id)&&raw.skills?.includes(id)))];
+ t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)&&!(id==="transfusao-sanguinaria"&&t.race!=="lucker_sangue")):[]),
   ...humanoidRacialGrants(t).filter(id=>SKILLS.some(s=>s.id===id))])];
  t.items=Array.isArray(raw.items)?raw.items.slice(0,70).map(original=>{
   const i=migrateArmorIntegrity(original);

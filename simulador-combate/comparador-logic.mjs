@@ -106,7 +106,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   attributes:{...base.attributes},knowledges:{...base.knowledges},practices:{...base.practices},
   // As Perícias compradas ficam no campo skills; concessões de origem são somadas
    // sem transformar a isenção de Foco do Lucker Puro em aquisição automática.
-   skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string").map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
+   skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string"&&!(x==="transfusao-sanguinaria"&&raw.race!=="lucker_sangue")).map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
     ...humanoidRacialGrants({...raw,kind})])],
   items:Array.isArray(raw.items)?raw.items.slice(0,70).map(normalizeEquipment):[],
   smallCompanion:{present:!!raw.smallCompanion?.present,name:String(raw.smallCompanion?.name||"").slice(0,70),
