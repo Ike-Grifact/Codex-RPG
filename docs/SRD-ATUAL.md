@@ -75,3 +75,7 @@ Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Dete
 
 ## DE oculta e potencial das Aptidões — v0.206 (28/11/2026)
 [v0.206](srd-continuidade-v0.206.md) — DEFINIDO: não anunciar DE dos inimigos em conflitos; informar DE de testes fora de conflitos. Revisão do potencial de builds e da transição para a criação publicada seletivamente nos livros do jogador e Narrador, em HTML e Markdown. v0.204 e v0.205 e suas automações permanecem na revisão do PR #226; não confundir publicação editorial com integração de ferramentas.
+
+
+## Estrutura do Livro e Furtividade conjunta — v0.207 (28/11/2026)
+[v0.207](srd-continuidade-v0.207.md) — DEFINIDO: itens/VT antes da criação; narrativa e combate em partes após a criação; ocultação com transferência de dados mantendo resultados individuais; busca conjunta por correspondências; dados superiores podem localizar inferiores na mesma casa da tabela. Revisão documental separada. Ressalvas operacionais registradas sem alterar código.
