@@ -223,7 +223,8 @@ test("v0.79: 15 XP no nível 1, 260 XP no nível 20; níveis 2-20 preservados",(
  assert.match(source,/const CREATE_BUDGET=\{attr:15,training:15,skills:15,total:15\}/);
  assert.ok(xp.every((n,i)=>i===0||n>xp[i-1]));
  assert.match(source,/MAX_EARNED_XP=XP_LEVEL_REFERENCE\[20\]-CREATE_BUDGET\.total/);
- assert.match(source,/state\.xpEarned\+amount>MAX_EARNED_XP/);
+ assert.match(source,/state\.xpEarned\+amount>maxEarnedXP\(\)/);
+ assert.match(source,/function maxEarnedXP\(s=state\).*:MAX_EARNED_XP/);
  assert.match(source,/s\.xpEarned=clamp\(Math\.floor\(v\.xpEarned\?\?v\.xp\?\?0\),0,1000000\)/);
 });
 test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
