@@ -87,6 +87,7 @@ const metadata={
   "cost": "Sem custo de ativação",
   "icon": "armadura-escudo"
  },
+ "deteccao-elemental": {"id":"deteccao-elemental","type":"Ativa","cost":"1 Coragem por busca ativa","icon":"magia-circulo"},
  "sentido-elemental": {
   "id": "sentido-elemental",
   "type": "Ativa",

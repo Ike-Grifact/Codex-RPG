@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./styles.css?v=20261122-weapon-status-crit-v2">
 <script src="../assets/site.js?v=20261123-mecanicas-v097" defer></script>
 <script src="../prototipo-ficha/catalog.js?v=20261126-v0154-carga" defer></script>
-<script type="module" src="./app.mjs?v=20261126-v0162-armas"></script>
+<script type="module" src="./app.mjs?v=20261128-v0203"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -78,10 +78,11 @@
    <section class="cc-activation" aria-label="Furtividade">
     <h3>Furtividade</h3>
     <div class="cc-form cc-duo">
-     <label>Ação <select id="stealth-action"><option value="attack">Ataque / ação normal</option><option value="hide">Ocultar-se</option><option value="search">Busca ativa</option><option value="detect">Detecção Elemental (1 Coragem)</option></select></label>
+     <label>Ação <select id="stealth-action"><option value="attack">Ataque</option><option value="hide">Ocultar-se</option><option value="search">Busca ativa</option><option value="detect">Detecção Elemental (1 Coragem)</option></select></label>
      <label>Forma para ocultação <select id="stealth-element"><option value="">Convencional</option><option value="agua">Água</option><option value="terra">Terra</option><option value="vento">Ar</option><option value="fogo">Fogo</option><option value="psiquico">Psique</option><option value="veneno">Veneno</option><option value="sagrado">Sagrado</option><option value="trevas">Trevas</option><option value="sangue">Sangue</option></select></label>
     </div>
     <label class="cc-check-throw"><input type="checkbox" id="stealth-displaced"> Narrador confirma deslocamento e ambiente favorável; na forma elemental, transformação já ativa</label>
+    <label class="cc-check-throw"><input type="checkbox" id="stealth-seismic"> Busca por Sentido Sísmico (Terra; alcance e vibração confirmados)</label>
     <label class="cc-check-throw"><input type="checkbox" id="stealth-compatible"> Percepção compatível com o elemento (confirmação do Narrador)</label>
     <button type="button" id="stealth-reveal">Revelar atacante (mesa)</button>
     <button type="button" id="stealth-reroll" hidden>Reservar correspondências e rerrolar demais uma vez</button>
@@ -101,7 +102,7 @@
     <label>Arma para atacar <select id="weapon-source"><option value="">Sem dado de arma</option></select></label>
     <div id="draw-controls" hidden><label>Guardar para liberar mãos (se necessário; seleção múltipla) <select id="draw-stow" multiple size="3"></select></label><p id="draw-info" class="cc-help"></p></div>
     <label class="cc-check-throw"><input type="checkbox" id="attack-thrown"> Ataque de arremesso com a arma selecionada (exige Perícia de Arremesso)</label>
-    <label>Grau da magia (conjuração habilitada) <select id="spell-grade"><option value="1">G1 · dano convencional (pilha legada; conferir conjuração)</option><option value="2">G2 · +1d10</option><option value="3">G3 · +1d12</option><option value="4">G4 · +2d12</option></select></label>
+    <label>Grau da magia (conjuração habilitada) <select id="spell-grade"><option value="1">G1 · dano convencional</option><option value="2">G2 · efeitos iniciais</option><option value="3">G3 · Inteligência +1 Grau</option><option value="4">G4 · Inteligência +2 Graus</option></select></label>
     <label>Condição situacional <select id="situation"><option value="neutral">Normal</option><option value="advantage">Vantagem (+1A)</option><option value="disadvantage">Desvantagem (−1A)</option><option value="superior">Vantagem absoluta (+1E)</option><option value="inferior">Desvantagem absoluta (−1E)</option></select></label>
     <label>Dificuldade de Êxito (DE) <input id="difficulty" type="number" min="0" max="30" value="1"></label>
    </div>
@@ -122,7 +123,7 @@
     <p class="cc-help">Declare as características antes de rolar. O custo da tentativa é pago antes dos dados; o efeito depende do acerto e, quando exigido, do crítico. Especializações conservam a primeira característica gratuita. As propriedades passivas permanecem automáticas.</p>
     <div id="weapon-effects" class="cc-skill-multi" aria-label="Características selecionadas da arma"></div>
     <p id="weapon-effect-info" class="cc-help">Selecione uma arma equipada para ver suas características.</p>
-    <label class="cc-check-throw"><input id="perfurante-blocked" type="checkbox"> Perfurante anulado por escudo físico levantado ou Escudo Arcano Psíquico (confirmado pelo Narrador)</label>
+    <label class="cc-check-throw"><input id="perfurante-blocked" type="checkbox"> Ruptura anulada por escudo físico levantado ou Escudo Arcano Psíquico (confirmado pelo Narrador)</label>
    </section>
    <p id="marco-info" class="cc-help">Marcos e custos de retenção aparecerão após selecionar o atacante.</p>
    <p id="health-info" class="cc-help">Estado de Saúde do atacante aparecerá aqui.</p>
