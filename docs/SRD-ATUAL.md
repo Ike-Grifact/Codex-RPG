@@ -89,3 +89,7 @@ DEFINIDO: preservar a compra de itens com VT antes da distribuição livre de XP
 
 ## Criação avançada — v0.205 (28/11/2026)
 [v0.205](srd-continuidade-v0.205.md) — DEFINIDO: modo opcional que pula compras mínimas guiadas e orçamento fixo de 15 XP, mantendo equipamentos antes de Perícias. Modo iniciante e requisitos individuais preservados. Tutorial e automação na revisão do PR #226, não publicados na main.
+
+
+## DE oculta e potencial das Aptidões — v0.206 (28/11/2026)
+[v0.206](srd-continuidade-v0.206.md) — DEFINIDO: não anunciar DE de inimigos em conflitos, descoberta pelas tentativas; informar DE dos testes fora de conflitos. Livro do Jogador e Narrador revisados em HTML/Markdown. Exemplo de potencial por build substitui tabela abstrata. PR #226; automação de visibilidade não revisada.
