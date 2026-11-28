@@ -92,6 +92,11 @@ const assert=require("node:assert/strict");
   await page.locator('#inventory-list [data-action="equip"]').first().evaluate(el=>el.click());
   assert.equal(await de.textContent(),"2","Desequipar elimina penalidade");
 
+  const legacy={...imported,character:{...imported.character,items:[{id:"roupas-legadas",name:"Roupas Simples",type:"armadura",weight:"muito_leve",category:"muito-leve",grade:1,qty:1,equipped:true,max:3,hp:2}]}};
+  await page.locator("#import-json").setInputFiles({name:"legado.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(legacy))});
+  await page.waitForFunction(()=>document.querySelector("#armor-integrity-text")?.textContent==="3 / 4");
+  await page.reload({waitUntil:"load"});
+  assert.equal(await page.locator("#armor-integrity-text").textContent(),"3 / 4","Legado preserva dano após reload");
   // Conjuração: foco compatível apenas no inventário, G3 acelerado para 1 turno.
   const mage={schema:"codex-html-playtest-v1",character:{
    schema:"codex-html-playtest-v1",name:"Aprendiz conjurador",race:"humano",level:5,creationLocked:true,
