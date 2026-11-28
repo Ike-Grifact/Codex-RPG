@@ -38,6 +38,8 @@ const cases=[
    }
    await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="artesao"]').click();
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+   assert.equal(await page.locator('#wizard-steps [data-step="2"]').getAttribute("aria-current"),"step");
+   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
    assert.equal(await page.locator('#gene-builder-map').isVisible(),true);
    const visible=await page.locator('#gene-builder-map .fp-gene-card[data-racial-xp]').evaluateAll(nodes=>({
     discount:nodes.filter(n=>n.getAttribute("data-racial-xp")==="discount").map(n=>n.getAttribute("data-gene-id")).sort(),
