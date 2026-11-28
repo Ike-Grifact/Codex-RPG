@@ -66,3 +66,7 @@ Confirmação autoral nesta conversa: “vamos deixar a compra dos itens antes d
 
 ## CRI-02 — DEFINIDO — criação avançada (28/11/2026)
 Fonte: decisão explícita do autor nesta conversa, [v0.205](srd-continuidade-v0.205.md). Botão Pular criação iniciante, sem limitações iniciais de CRI-01 no modo avançado; equipamento antes de Perícias. CRI-01 preservado para iniciantes. Orçamento personalizado é interpretação operacional; requisitos/custos e progressão normal não substituídos.
+
+
+## ROL-04 — DEFINIDO — divulgação da DE (28/11/2026)
+Fonte: decisão autoral nesta conversa, [v0.206](srd-continuidade-v0.206.md). DE inimiga oculta durante conflitos, descoberta pelas tentativas para incentivar ação conjunta; DE de testes fora de conflitos informada antes de rolar. Substitui instrução genérica de anunciar DE no passo a passo do Livro do Jogador. Cálculo e resolução não mudam. Procedimentos específicos de perigos ambientais preservados por não se referirem a DE inimiga; interpretação indicada no adendo. Revisão editorial aprovada: Desenvolvendo suas Aptidões, com exemplo de builds e potencial bruto.
