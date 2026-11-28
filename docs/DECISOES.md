@@ -58,3 +58,7 @@ Nota de integração: os textos públicos já estão na main; código e testes p
 
 ## ARM-01 — DEFINIDO — 28/11/2026
 Muito Leves tornam-se Leves com a Integridade das Leves, inclusive Roupas Simples: G1 4. Fonte: decisão explícita do autor nesta conversa, [v0.204](srd-continuidade-v0.204.md). Substitui a preservação do máximo histórico da v0.150/v0.151. Conservação de dano absoluto, sem alterar armas, escudos ou preço registrado; não inferir novos valores de Graus superiores.
+
+
+## CRI — DEFINIDO — ordem de compras na criação (28/11/2026)
+Confirmação autoral nesta conversa: “vamos deixar a compra dos itens antes da compra de pericias tb, ja fica essa instrução para a parte do livro do jogador”. Identidade e linhagem → escolhas mínimas de Aptidões → itens e equipamentos com VT → distribuição do XP restante (Aptidões e Perícias) → revisão. Manter esta ordem tanto no tutorial do Livro do Jogador quanto no criador digital, inclusive em futuras revisões editoriais. A ordem não cria requisitos de aquisição, não mistura XP e VT e não impede voltar etapas para ajustar a construção. Confirmação de fluxo existente, sem nova versão de balanceamento. Fontes de implementação: Livro do Jogador, seção Como começar a montar sua ficha, etapas 2–4; prototipo-ficha/app.js, WIZARD_STEPS.
