@@ -63,3 +63,7 @@ Concessões v0.132 IMPLEMENTADAS na branch do PR #226. A divergência anterior d
 
 ## Regressão adicional — 28/11/2026
 Os cinco bloqueios de iconografia, Livro, âncora e Integridade foram corrigidos e as etapas específicas aprovadas no GitHub Actions (ver AUTOMACOES). Novas etapas expuseram testes antigos de igualdade do catálogo web/Foundry, metadados de Katana/Naginata, proteção da Zarabatana, helper de XP legado e avanço do assistente de NPC. Testes sincronizados na revisão sem alterar regras, catálogo Foundry ou dados de equipamentos. Não considerar a suíte integral validada até a conclusão. A revisão permanece no PR #226; main não alterada nesta etapa.
+
+
+## RESOLVIDO — Integridade de armaduras Muito Leves legadas (28/11/2026)
+Decisão [v0.204](srd-continuidade-v0.204.md): passam a Leves, com a Integridade da categoria Leve do mesmo Grau quando definida. G1 = 4. Não reabrir a divergência sobre Roupas Simples 3→2. Validação técnica separada. Escala geral de Integridade de Graus superiores não definida por esta decisão.
