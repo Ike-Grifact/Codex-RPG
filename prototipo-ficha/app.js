@@ -2690,7 +2690,7 @@ function rawCreationCosts(s=state){
 }
 function isAdvancedCreation(s=state){return Number.isSafeInteger(s.advancedInitialXP)&&s.advancedInitialXP>=0;}
 function initialXP(s=state){return isAdvancedCreation(s)?s.advancedInitialXP:CREATE_BUDGET.total;}
-function maxEarnedXP(s=state){return Math.max(0,XP_LEVEL_REFERENCE[20]-initialXP(s));}
+function maxEarnedXP(s=state){return isAdvancedCreation(s)?Math.max(0,XP_LEVEL_REFERENCE[20]-initialXP(s)):MAX_EARNED_XP;}
 function unusedInitialXP(spent,budget=CREATE_BUDGET.total){return Math.max(0,budget-(spent.attr+spent.training+spent.skills));}
 function xpCosts(s=state){
  const spent=rawCreationCosts(s),attributes=spent.attr,training=spent.training,skills=spent.skills,total=attributes+training+skills;
