@@ -67,3 +67,7 @@ Os cinco bloqueios de iconografia, Livro, âncora e Integridade foram corrigidos
 
 ## RESOLVIDO — Integridade de armaduras Muito Leves legadas (28/11/2026)
 Decisão [v0.204](srd-continuidade-v0.204.md): passam a Leves, com a Integridade da categoria Leve do mesmo Grau quando definida. G1 = 4. Não reabrir a divergência sobre Roupas Simples 3→2. Validação técnica separada. Escala geral de Integridade de Graus superiores não definida por esta decisão.
+
+
+## Criação avançada — v0.205
+Não é nova pendência de game design: opção de pular criação iniciante aprovada e implementada na revisão. Validação integral e integração à main pendentes, incluindo regressão dos contornos raciais e novo modo. Ver [v0.205](srd-continuidade-v0.205.md) e [AUTOMACOES](AUTOMACOES.md).
