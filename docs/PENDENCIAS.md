@@ -49,3 +49,9 @@ Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90
 PUB-01/02: sincronização implementada na revisão; não reabrir decisão. As propriedades especiais elementais (Congelar, Empurrar, Ruptura mágica, Cravar etc.) ainda exigem aplicação e confirmação na mesa; não tratá-las como decisões pendentes. Semântica de revide, duração e quebra contextual de ocultação continuam sujeitas às regras vigentes e confirmação do Narrador.
 
 Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.
+
+
+## Divergências técnicas encontradas na regressão (28/11/2026)
+- Corrigida a cadeia automática de Maestria em Escudos na revisão, sem novo requisito (Livro do Jogador, Maestria em Escudos, 20/11/2026).
+- DIVERGÊNCIA DOCUMENTAL/IMPLEMENTAÇÃO: v0.132 concede automaticamente Armas de Fogo ao Humano e Transfusão Sanguinária ao Lucker de Sangue, gratuitamente. As funções legadas racialGrants/humanoidRacialGrants não incluem essas duas concessões; o teste histórico ainda descreve ausência da primeira. Não migrado nesta revisão de Furtividade. Corrigir as concessões sem decidir por inferência reembolso de aquisições antigas nem relação de Transfusão prévia, expressamente pendentes na v0.132. Não tratar como nova decisão de design.
+- Conjuração: ficha e Criar Conflito ainda contêm rotinas legadas de Grau/custo; a revisão já atualiza o comparador, mas não comprova migração integral. A suíte completa ainda não foi aprovada; PR #226 não integrado à main.
