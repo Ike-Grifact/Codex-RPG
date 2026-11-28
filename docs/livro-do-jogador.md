@@ -213,7 +213,7 @@ Rolar mais dados oferece mais possibilidades de escolha, não significa somar to
 
 Use esta sequência como referência durante a partida. Os próximos capítulos explicam como interpretar a dificuldade e o resultado.
 
-1. Declare o objetivo e a abordagem; sugira as Aptidões e o Narrador confirma se a combinação faz sentido. O Narrador indica a **Dificuldade de Êxito (DE)**. Se houver uma DE defensiva na ficha do alvo, utilize-a.
+1. Declare o objetivo e a abordagem; sugira as Aptidões e o Narrador confirma se a combinação faz sentido. Fora de conflitos, o Narrador informa a **Dificuldade de Êxito (DE)**. Durante conflitos, a DE defensiva dos inimigos permanece oculta; o Narrador utiliza a defesa vigente do alvo para resolver a ação.
 2. Antes de rolar, decida se vai gastar Coragem para elevar a fonte, conforme as regras aplicáveis. Role até nove dados pertinentes das fontes habilitadas, incluindo **ao menos um dado de Atributo na pilha**.
 3. Escolha livremente os dados a manter dentro do limite do Marco: **não é necessário manter dados de Atributo**.
 4. Leia Êxitos, Antecipar e Temor **apenas dos dados mantidos**. Se todos os dados mantidos forem críticos (ao menos dois), aplique os benefícios do crítico antes de resolver a dificuldade.
@@ -252,6 +252,8 @@ A Dificuldade de Êxito (DE) é o valor que você precisa alcançar para realiza
 **Exemplo:** Imagine um teste de DE 3. Se você mantiver 2 Êxitos e 1 Temor não anulado, alcança a dificuldade, mas o acerto não é limpo. Se anular esse Temor sem conseguir outro Êxito, terá apenas 2 símbolos válidos e falhará. Por isso, anular todo o Temor nem sempre é a melhor escolha.
 
 Quando a ação é contra um alvo com defesa calculada, use sua DE defensiva vigente, considerando os modificadores aplicáveis. Em outras ações, o Narrador estabelece a dificuldade adequada ao desafio. Não substitua a defesa da ficha por uma dificuldade arbitrária.
+
+Fora de conflitos, o Narrador informa a DE do teste antes da rolagem. Durante conflitos, ele não anuncia a DE dos inimigos. Você escolhe os dados mantidos e resolve seus gastos de Antecipar sem conhecer esse valor. O Narrador informa o acerto ou a falha e narra suas consequências. Os jogadores descobrem a capacidade defensiva dos adversários pelas tentativas e seus resultados, e podem decidir agir em conjunto para superar defesas que seriam difíceis ou impossíveis de alcançar individualmente.
 
 
 Os cálculos de defesa natural e armaduras estão na parte de combate.
@@ -396,6 +398,8 @@ Temor pode abrir intervenção ou contra-ataque e alterar o protagonismo. Um con
 ### Por que agir em conjunto?
 
 Nem toda ameaça pode ser vencida por um personagem isolado. Uma criatura extraordinária, um inimigo muito bem protegido ou uma formação defensiva pode apresentar uma dificuldade superior ao que sua pilha de dados é capaz de alcançar. Nesses casos, insistir em ataques individuais pode não produzir resultado algum, por melhores que sejam as suas faces.
+
+Como a DE dos adversários é desconhecida, observe o resultado das tentativas do grupo. Se suas ações individuais não forem suficientes, considere reunir aliados em uma única ação. Os valores numéricos dos exemplos a seguir servem para ensinar a regra, não para indicar que o Narrador os revela durante a partida.
 
 A ação em conjunto permite unir esforços em uma única tentativa. Cada participante escolhe uma abordagem pertinente ao mesmo objetivo, rola sua própria pilha e mantém os dados dentro de seus limites. Os resultados válidos são reunidos para a resolução conjunta contra a dificuldade do alvo. Dessa forma, a cooperação permite alcançar dificuldades que seriam impossíveis individualmente, sem aumentar o limite de dados de uma ficha.
 
@@ -1175,24 +1179,28 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 > **Possibilidades em jogo:** Erudição + Inteligência para comparar crônicas e interpretar inscrições; Erudição + Influência para construir um argumento fundamentado em costumes ou precedentes.
 
 
-**Importante:** os exemplos não dispensam testes, equipamentos nem Perícias exigidos pelas regras.
+### Desenvolvendo suas Aptidões
 
-**Exemplo de compra:** Força 1 custa **1 XP**; para passar de Força 1 para Força 2, pague **2 XP**. Disciplina 1 custa **2 XP**; para passar de Disciplina 1 para Disciplina 2, pague **mais 2 XP**. O preço do avanço indica quanto pagar agora; a última coluna mostra o total investido.
+No Codex RPG, sua profissão nasce da combinação de Atributos, Práticas, Conhecimentos, equipamentos e Perícias. Você pode distribuir seus investimentos entre diferentes capacidades ou se aprofundar nas atividades que deseja dominar.
 
-### Dos Graus ao potencial de uma rolagem
+Ao desenvolver uma Aptidão, você amplia a quantidade ou a qualidade dos dados que ela oferece. Compare dois personagens que investiram os mesmos 5 XP, considerando os custos normais:
 
-Quanto mais desenvolvida uma Aptidão, maior o potencial de sua pilha. Mas o Grau não determina sozinho a dificuldade que você consegue superar: também importam os outros dados da ação, quantos você pode manter, os símbolos obtidos, os gastos de Antecipar e os benefícios de Perícias.
+| Aptidão | Personagem A | Personagem B |
+| --- | --- | --- |
+| Força | Grau 2 — 3 XP | Grau 1 — 1 XP |
+| Atletismo | Grau 1 — 2 XP | Grau 2 — 4 XP |
+| Pilha de Força + Atletismo | 2d6 + 1d10 | 1d6 + 2d10 |
+| Máximo de E + T mantendo 2 dados | 4 | 6 |
+| Máximo de E + T mantendo 3 dados | 5 | 7 |
+| Investimento total | 5 XP | 5 XP |
 
-Imagine que todos os dados escolhidos sejam d12. Um d12 oferece no máximo três símbolos de Êxito e Temor somados na face, antes de benefícios adicionais. A tabela mostra apenas esse potencial bruto, sem bônus de crítico, conversões de Antecipar, Perícias ou outras fontes de modificadores. Você precisa ter dados suficientes na pilha para manter a quantidade indicada.
+Os valores indicam o potencial bruto das faces, antes de críticos, conversões de Antecipar e outros benefícios. Um Aprendiz mantém naturalmente dois dados e pode gastar 1 Coragem para manter três. Esses máximos não garantem acerto nem representam resultados médios; alcançar o limite pode envolver Temor.
 
-| Níveis | Retenção natural | Máximo bruto com d12 | Retenção com 1 Coragem | Máximo bruto com d12 |
-|---|---:|---:|---:|---:|
-| 1–9 | 2 | 6 | 3 | 9 |
-| 10–20 | 3 | 9 | 4 | 12 |
+O personagem A desenvolveu mais sua Força, que também pode combinar com Disciplina em combate. O personagem B investiu mais em Atletismo, que pode combinar com Agilidade para atravessar obstáculos. Mesmo quando uma combinação tem maior potencial de alcançar a DE, a utilidade de cada investimento depende das ações que você pretende realizar.
 
-Uma pilha com somente três d12 disponíveis para retenção pode alcançar 9 símbolos mantendo os três; não alcança 12 apenas por chegar ao nível 10. Para alcançar 12 brutos, é necessário um quarto d12 disponível e mantido. Um Atributo ainda deve participar da rolagem, mesmo que seu dado seja descartado. Críticos de três ou quatro dados podem acrescentar 1 Êxito, chegando a 10 ou 13 respectivamente neste exemplo.
+Durante um conflito, a DE dos inimigos não é revelada. Conhecer o potencial da sua própria pilha ajuda a decidir quando tentar uma ação individual, gastar Coragem ou reunir aliados em uma ação em conjunto. Uma defesa desconhecida pode exigir mais do que um personagem consegue alcançar sozinho.
 
-Esses valores são limites possíveis, não dificuldades recomendadas nem garantias de acerto. Uma ação pode alcançar a dificuldade com Temor e ainda trazer riscos. A escolha de dificuldades de encontros e grupos será aprofundada no Guia do Narrador.
+Pense nas atividades que deseja realizar, nos equipamentos que pretende utilizar e nas capacidades que gostaria de desenvolver. Sua profissão não precisa estar definida no início da jornada: ela será construída e transformada pelas suas escolhas.
 
 <a id="crie-seu-aprendiz"></a>
 

@@ -58,3 +58,7 @@ VALIDADO somente no escopo explicitamente testado, com versão/branch e evidênc
 
 ## Publicação documental seletiva — 28/11/2026
 Main: alteração exclusivamente documental nesta publicação; automações novas permanecem IMPLEMENTADAS NA BRANCH, NÃO INTEGRADAS à main ([PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226)). Cinco testes de Furtividade passaram também no GitHub Actions. Suítes gerais do Criar Conflito e criador falharam antes de iniciar navegador; validação integral pendente. Catálogos da revisão: 124 entradas idênticas, 123 IDs e custos antigos preservados. Duração, contexto e efeitos especiais elementais continuam manuais.
+
+
+## v0.206 — DE inimiga oculta
+Documentação HTML/Markdown aprovada para publicação seletiva. Visibilidade no simulador, rolador e Foundry NÃO VERIFICADA nesta etapa; nenhum código alterado. Fonte [v0.206](srd-continuidade-v0.206.md). Revisão de ferramentas separada no PR #226.
