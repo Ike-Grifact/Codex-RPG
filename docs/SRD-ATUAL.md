@@ -67,3 +67,7 @@ Consultar [Decisão autoral de 28/11/2026 — v0.195](https://github.com/Ike-Gri
 
 ## Regra de manutenção da main
 Atualizar estes quatro documentos a cada decisão importante: fonte e data, estado normativo (DEFINIDO/EXPERIMENTAL/PROPOSTO/PENDENTE), DIVERGÊNCIA DOCUMENTAL ou NÃO RECUPERADO quando pertinente, regra substituída, publicação e estado de implementação (NÃO IMPLEMENTADO/PARCIALMENTE IMPLEMENTADO/IMPLEMENTADO/VALIDADO). Antes de novas implementações, verificar o estado real dos arquivos e testes. Os links para commits antigos são evidência histórica, não substituem ler a main atual. Não mesclar automaticamente branches de revisão.
+
+
+## Publicação documental seletiva — 28/11/2026
+Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Detecção Elemental e nomenclatura Ruptura integrados documentalmente. Código das ferramentas permanece no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226), não integrado. Fontes normativas: v0.196, v0.197, v0.201 e v0.203.

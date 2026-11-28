@@ -54,3 +54,7 @@ NÃO IMPLEMENTADO: verificar ambas as Perícias na resolução da ocultação el
 
 ## Critério de fechamento
 VALIDADO somente no escopo explicitamente testado, com versão/branch e evidência. A igualdade histórica das 124 entradas refere-se à revisão/branch de ferramentas, não valida o catálogo da main. Para integração futura, verificar diffs e testes de compatibilidade, salvamento, importação/exportação, mobile e comparador; não considerar este documento uma execução de testes.
+
+
+## Publicação documental seletiva — 28/11/2026
+Main: alteração exclusivamente documental nesta publicação; automações novas permanecem IMPLEMENTADAS NA BRANCH, NÃO INTEGRADAS à main ([PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226)). Cinco testes de Furtividade passaram também no GitHub Actions. Suítes gerais do Criar Conflito e criador falharam antes de iniciar navegador; validação integral pendente. Catálogos da revisão: 124 entradas idênticas, 123 IDs e custos antigos preservados. Duração, contexto e efeitos especiais elementais continuam manuais.
