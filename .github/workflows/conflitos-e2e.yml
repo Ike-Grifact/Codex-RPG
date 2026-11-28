@@ -63,6 +63,8 @@ jobs:
           done
           cat /tmp/codex-conflito-http.log
           exit 1
+      - name: Furtividade e Detecção Elemental no navegador
+        run: node .github/tests/furtividade-comparador-e2e.cjs
       - name: Criacao e responsividade
         run: node .github/tests/conflito-e2e.cjs
       - name: Rolagens e persistencia
