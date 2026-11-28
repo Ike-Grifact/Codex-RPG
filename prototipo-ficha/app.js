@@ -2448,18 +2448,18 @@ function normalize(v){
   createdThisRound:clamp(Math.floor(typeof v.spiritualSpheres?.createdThisRound==="boolean"?(v.spiritualSpheres.createdThisRound?1:0):Number(v.spiritualSpheres?.createdThisRound)||0),0,5)
  };
  s.xp=clamp(Math.floor(v.xp),0,1e9);
- // Migração idempotente (SRD v0.151): armaduras G1 Leve 4, Média 8, Pesada 12.
+ // Migração idempotente (SRD v0.151/v0.204): armaduras G1 Leve 4, Média 8, Pesada 12; Muito Leve legada vira Leve.
  // Conserva o dano já sofrido, inclusive após alterações históricas 10/15/20.
  s.items=Array.isArray(v.items)?v.items.slice(0,150).map(raw=>{
   const item=normalizeItem(raw);
   if(item.type!=="armadura"||item.grade!==1)return item;
   const updates={
-   "Roupas Simples":{0:2,3:2},
    "Armadura Leve":{3:4,5:4,7:4,10:4},
    "Armadura Média":{7:8,12:8,15:8},
    "Armadura Pesada":{17:12,20:12}
   };
-  const map=updates[item.catalogId||item.name],nextMax=map?.[item.max];
+  const legacyLight=[raw.weight,raw.category].some(x=>["muito_leve","muito-leve"].includes(x))||[item.catalogId,item.name].includes("Roupas Simples");
+  const map=updates[item.catalogId||item.name],nextMax=legacyLight?4:map?.[item.max];
   if(nextMax!==undefined){
    const loss=Math.max(0,item.max-item.hp),newMax=nextMax;
    item.max=newMax;item.hp=Math.max(0,newMax-loss);
@@ -2587,7 +2587,8 @@ function setItemPosition(it,pos){
 function normalizeItem(it={}){
  const type=["arma","armadura","escudo","foco","ferramenta","outro"].includes(it.type)?it.type:"outro";
  const grade=clamp(Math.floor(it.grade??1),1,4),qty=it.ammoRole?1:clamp(Math.floor(it.qty??1),1,99);
- const weight=type==="armadura"&&it.weight==="muito_leve"?"leve":Object.hasOwn(WEIGHTS,it.weight)?it.weight:"leve";
+ const legacyLight=type==="armadura"&&([it.weight,it.category].some(x=>["muito_leve","muito-leve"].includes(x))||[it.name,it.catalogId].includes("Roupas Simples"));
+ const weight=legacyLight?"leve":Object.hasOwn(WEIGHTS,it.weight)?it.weight:"leve";
  const max=clamp(Math.floor(it.max??0),0,999);
  // v0.77: armadura pesada não é escudo pesado; Cravar fica preso ao escudo físico.
  const embed=type==="escudo"&&["medio","pesado"].includes(it.embeddedWeapon)&&
@@ -2602,7 +2603,7 @@ function normalizeItem(it={}){
   elementalResistance:String(it.elementalResistance||"").slice(0,70),
   secondResistance:String(it.secondResistance||"").slice(0,70),specificImmunity:String(it.specificImmunity||"").slice(0,70),
   g4ElementalMode:it.g4ElementalMode==="immunity"?"immunity":"resistances",
-  catalogId:String(it.catalogId||"").slice(0,90),category:type==="armadura"&&["muito-leve","muito_leve"].includes(it.category)?"leve":String(it.category||"").slice(0,20),
+  catalogId:String(it.catalogId||"").slice(0,90),category:legacyLight?"leve":String(it.category||"").slice(0,20),
   die:[6,10,12].includes(Number(it.die))?Number(it.die):0,range:clamp(Math.floor(it.range||0),0,1000),
   priceVT:clamp(Math.floor(it.priceVT||0),0,10000),
   properties:Array.isArray(it.properties)?it.properties.filter(x=>typeof x==="string").slice(0,6):[],
