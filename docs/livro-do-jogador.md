@@ -1628,14 +1628,14 @@ Com a Perícia adequada, 1E permite fugir mesmo após falhar na ação principal
 
 Após superar a DE de Furtividade e se deslocar, todos os inimigos perdem sua posição, mesmo os de DE defensiva superior. Antes do deslocamento, essa comparação ainda pode ser relevante.
 
-Para localizar um alvo oculto, cada face original mantida na ocultação precisa de um correspondente distinto entre os dados mantidos da busca ou do ataque, respeitando as repetições. Um dado do mesmo tipo corresponde pelos símbolos originais, conforme a regra anterior. Um dado superior também pode localizar um inferior quando cair na mesma casa da tabela de faces (d4, d6, d10, d12, d20); um inferior não substitui um superior. A comparação não converte os símbolos do dado utilizado. Se localizar durante um ataque, resolva-o contra a DE com Golpe de Sorte (−2E), além dos modificadores de alcance aplicáveis.
+Para localizar um alvo oculto, cada face original mantida na ocultação precisa de um correspondente distinto entre os dados mantidos da busca ou do ataque, respeitando as repetições. Um dado do mesmo tipo ou superior pode corresponder ao inferior quando apresentar exatamente os mesmos símbolos originais (E, A e T). Um dado inferior não substitui um superior. O d4 é uma particularidade: a face de 1 Antecipar isolado é exclusiva dele. O Êxito isolado do d4 (face 4) corresponde ao Êxito isolado de um dado superior (face 6), e não ao Temor da face 4 desse dado. A comparação não converte os símbolos nem exige que ambos os dados tenham a marca de crítico. Se localizar durante um ataque, resolva-o contra a DE com Golpe de Sorte (−2E), além dos modificadores de alcance aplicáveis.
 
 | Faces mantidas na Furtividade | Faces mantidas no ataque | Localização |
 |---|---|---|
 | d12 3E + d10 (1E + 1A) | d12 3E + d10 2E | Não corresponde |
 | d12 3E + d10 (1E + 1A) | d12 3E + d10 (1E + 1A) | Corresponde |
 
-**Exemplo:** Com as faces do exemplo, o atacante localiza o alvo, mas seus 4E passam a 2E; permanece 1A. Um d20 na casa 12 da tabela (3E) corresponde ao d12 na casa 12. Um d12 na casa 8 (1E + 1A) corresponde ao d10 na casa 8.
+**Exemplo:** Com as faces do exemplo, o atacante localiza o alvo, mas seus 4E passam a 2E; permanece 1A. Um d20 com 3E corresponde ao d12 com 3E; um d12 com 1E + 1A corresponde ao d10 com os mesmos símbolos. Para localizar um d4 com 1A isolado, é necessário manter outro d4 com essa face.
 
 #### Ocultação em conjunto
 
