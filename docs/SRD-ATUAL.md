@@ -85,3 +85,7 @@ Nota de integração: os textos públicos já estão na main; código e testes p
 
 ## Criação do Aprendiz — ordem de compras (confirmação autoral de 28/11/2026)
 DEFINIDO: preservar a compra de itens com VT antes da distribuição livre de XP e compra de Perícias no Livro do Jogador e criador. Identidade → escolhas mínimas de Aptidões → equipamentos → XP/Perícias → revisão. Ver [DECISOES](DECISOES.md) e [Livro do Jogador, Como começar a montar sua ficha](livro-do-jogador.md#como-começar-a-montar-sua-ficha). Não acrescentar requisitos nem restringir retorno a etapas anteriores. Confirmação editorial do fluxo existente, não novo balanceamento.
+
+
+## Criação avançada — v0.205 (28/11/2026)
+[v0.205](srd-continuidade-v0.205.md) — DEFINIDO: modo opcional que pula compras mínimas guiadas e orçamento fixo de 15 XP, mantendo equipamentos antes de Perícias. Modo iniciante e requisitos individuais preservados. Tutorial e automação na revisão do PR #226, não publicados na main.
