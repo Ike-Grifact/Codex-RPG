@@ -98,3 +98,7 @@ IMPLEMENTADO na revisão do PR #226: categoria Leve, máximo G1 4, dano absoluto
 
 ## v0.205 — criação avançada (28/11/2026)
 IMPLEMENTADO na branch do PR #226: botão Pular criação iniciante, escolha do XP inicial, salto da etapa de mínimos, equipamentos antes de Aptidões/Perícias, saldo e snapshot persistentes. Modo iniciante preservado. Sintaxe JS e 12 verificações isoladas das funções reais de XP aprovadas; E2E de criação avançada, recarga e conclusão acrescentado à suíte de marcadores raciais. Corrigido roteiro dos marcadores que ignorava equipamentos; suíte anterior de Criar Conflito/combate (46187000349) aprovada integralmente. CI do novo conjunto ainda não confirmada. Fonte [v0.205](srd-continuidade-v0.205.md).
+
+
+## v0.206 — DE inimiga oculta
+Documentação HTML/Markdown revisada no PR #226. Visibilidade no simulador, rolador e Foundry NÃO VERIFICADA nesta etapa; nenhum código alterado. Não presumir que a DE oculta em mesa já esteja automatizada. Fonte [v0.206](srd-continuidade-v0.206.md).
