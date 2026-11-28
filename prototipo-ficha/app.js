@@ -1313,7 +1313,7 @@ const CARD_REQUIREMENTS={
  "mudanca-elemental":"Transformação Elemental + Destreza 4 + Inteligência 4",
  "desencantar":"Cancelar Magia",
  "espelho-magico":"Cancelar Magia",
- "manejo-perfeito": "Especialização em Disciplina + Destreza 2",
+ "manejo-perfeito": "Disciplina Avançada + Destreza 2",
  "maestria-escudos": "Destreza 2 + Vigor 2 + Força 1 + Proteção 1",
  "escudo-bumerangue": "Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos",
  "montar": "Influência 2",
@@ -1351,7 +1351,7 @@ const CARD_REQUIREMENTS={
  "disparo-tatico": "PENDENTE (compatível com Perícia em Arremesso de Armas)",
  "armas-fogo": "Disciplina 2 + Destreza 2",
  "golpe-baixo": "Destreza 2 + Força 1 + Agilidade 1",
- "maestria-manejo-duplo": "Especialização em Disciplina + Força 2 + Destreza 2 + Agilidade 1 + uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance",
+ "maestria-manejo-duplo": "Disciplina Avançada + Força 2 + Destreza 2 + Agilidade 1 + uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance",
  "criar-veneno": "Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2",
  "furtividade": "Furtividade 2 + Destreza 2 + Agilidade 1",
  "furtividade-avancada": "Furtividade 3 + Perícia em Furtividade",
@@ -2817,8 +2817,8 @@ function skillReq(id,s=state){
  if(id==="maestria-arremesso-armas"&&(!["armas-leves","armas-medias","armas-pesadas"].some(has)||strength<2||dex<2||agi<1))return"Requer Armas Leves OU Médias OU Pesadas, Força 2, Destreza 2 e Agilidade 1.";
  if(["recuperacao-vigorosa","instinto-sobrevivencia"].includes(id)&&vig<3)return"Requer Vigor 3; custo XP pendente.";
  if(id==="recuperacao-movimento"&&(vig<6||!has("recuperacao-vigorosa")))return"Requer Recuperação Vigorosa e Vigor 6; custo XP pendente.";
- if(id==="manejo-perfeito"&&(!has("disciplina-avancada")||disc<3||dex<2))return"Requer Especialização em Disciplina (Disciplina 3) adquirida e Destreza 2.";
- if(id==="maestria-manejo-duplo"&&(strength<2||dex<2||agi<1||disc<3||!has("disciplina-avancada")||!["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance"].some(has)))return"Requer Força 2, Destreza 2, Agilidade 1, Especialização em Disciplina e especialização de armas.";
+ if(id==="manejo-perfeito"&&(!has("disciplina-avancada")||disc<3||dex<2))return"Requer Disciplina Avançada (Disciplina 3) adquirida e Destreza 2.";
+ if(id==="maestria-manejo-duplo"&&(strength<2||dex<2||agi<1||disc<3||!has("disciplina-avancada")||!["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance"].some(has)))return"Requer Força 2, Destreza 2, Agilidade 1, Disciplina Avançada e especialização de armas.";
  
  if(id==="montar"&&(s.attributes.influencia||0)<2)return"Requer Influência grau 2.";
  if(id==="pericia-montaria"&&((s.attributes.influencia||0)<1||dex<2))return"Requer Influência 1 e Destreza 2.";
