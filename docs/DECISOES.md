@@ -44,7 +44,13 @@ Todos os registros de v0.195–v0.203 abaixo referem-se a 28/11/2026. DEFINIDO s
 - COM-02: Disciplina Avançada conserva ID, Disciplina 3 e 1 XP; Manejo Perfeito é passiva de 1 XP, Disciplina Avançada + Destreza 2; arma correta contra Desvantagem natural concede +1E. Não remover a substituição do +1A e o Golpe Certo +2E totais da v0.97. Escudo Arcano conserva 1 Coragem de ativação e 1 rodada de duração; proteção passiva após conjuração, sem exigir Levantar Escudo. Fonte: [v0.202](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.202.md). Publicação e validação separadas.
 
 
+## Publicação documental seletiva — 28/11/2026
+Publicação documental das decisões aprovadas v0.196, v0.197, v0.201 e v0.203. Nenhuma nova decisão de balanceamento. IDs e chaves de equipamentos permanecem legados; denominação pública Ruptura. Automação separada no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226).
+
+
 ## Sincronização seletiva solicitada — 28/11/2026
 Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
 
 A comparação dos catálogos encontrou três diferenças textuais legadas (nome Disciplina Avançada e referências em Manejo Perfeito e Escudo Arcano); foi adotada a denominação já aprovada na v0.202 e já presente no catálogo compartilhado, sem mudar efeitos ou a automação do Escudo Arcano.
+
+Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.

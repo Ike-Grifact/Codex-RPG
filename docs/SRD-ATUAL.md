@@ -69,5 +69,11 @@ Consultar [Decisão autoral de 28/11/2026 — v0.195](https://github.com/Ike-Gri
 Atualizar estes quatro documentos a cada decisão importante: fonte e data, estado normativo (DEFINIDO/EXPERIMENTAL/PROPOSTO/PENDENTE), DIVERGÊNCIA DOCUMENTAL ou NÃO RECUPERADO quando pertinente, regra substituída, publicação e estado de implementação (NÃO IMPLEMENTADO/PARCIALMENTE IMPLEMENTADO/IMPLEMENTADO/VALIDADO). Antes de novas implementações, verificar o estado real dos arquivos e testes. Os links para commits antigos são evidência histórica, não substituem ler a main atual. Não mesclar automaticamente branches de revisão.
 
 
+## Publicação documental seletiva — 28/11/2026
+Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Detecção Elemental e nomenclatura Ruptura integrados documentalmente. Código das ferramentas permanece no [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226), não integrado. Fontes normativas: v0.196, v0.197, v0.201 e v0.203.
+
+
 ## Sincronização seletiva solicitada — 28/11/2026
 Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
+
+Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.

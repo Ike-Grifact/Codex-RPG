@@ -39,7 +39,13 @@ RESOLVIDO na v0.201: compra habilitada, ativação 1 Coragem. Requisitos e custo
 - PUB-03 — [v0.203](srd-continuidade-v0.203.md) resolve nome e combinação necessária da Furtividade Elemental; não reabrir. Demais gatilhos/duração não recuperados mantêm o estado de lacuna, sem inferir novas regras.
 
 
+## Publicação documental seletiva — 28/11/2026
+PUB-01/PUB-02: livros e verbetes públicos sincronizados. Compra no criador, catálogo interno e automações aguardam integração técnica do [PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226). Não são decisões pendentes. CI detectou falhas gerais de regressão; não alterar regras de armadura ou outras Perícias para forçar testes.
+
+
 ## Sincronização seletiva solicitada — 28/11/2026
 Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
 
 PUB-01/02: sincronização implementada na revisão; não reabrir decisão. As propriedades especiais elementais (Congelar, Empurrar, Ruptura mágica, Cravar etc.) ainda exigem aplicação e confirmação na mesa; não tratá-las como decisões pendentes. Semântica de revide, duração e quebra contextual de ocultação continuam sujeitas às regras vigentes e confirmação do Narrador.
+
+Nota de integração: os textos públicos já estão na main; código e testes permanecem em revisão no PR #226 até validação suficiente.
