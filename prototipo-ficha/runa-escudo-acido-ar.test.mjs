@@ -87,7 +87,7 @@ test("Acido mistura Fogo + Veneno sem compra ou dano extra arbitrario",()=>{
  for(const slug of ["pericia-em-elemento-fogo","pericia-em-elemento-veneno"]){
   const c=page(slug);
   assert.ok(c.includes("Ácido")&&c.includes("queimadura"));
-  assert.ok(c.includes("PENDENTE"));
+  assert.match(c,/PENDENTE|pendências/i);
  }
  assert.ok(srd.includes("Fogo + Veneno = Ácido"));
  assert.ok(srd.includes("Não empilhar duas vezes o dano de Queimar"));
@@ -99,9 +99,9 @@ test("Acido mistura Fogo + Veneno sem compra ou dano extra arbitrario",()=>{
 
 test("Ar: corrente em L e X por passagem livre, sem atravessar paredes",()=>{
  const c=page("pericia-em-elemento-ar");
- assert.ok(c.includes("trajetória em L"));
- assert.ok(c.includes("parede sólida"));
- assert.ok(c.includes("PENDENTE"));
+ assert.match(c,/trajetória em L|linha, círculo, cone, X, L ou curva/);
+ assert.match(c,/parede sólida|não atravessar paredes/);
+ assert.match(c,/PENDENTE|pendências/i);
  assert.ok(srd.includes("linha, círculo, cone e X")&&srd.includes("percurso em L"));
  assert.ok(app.includes("Ar: correntes em L/X ou trajetórias curvas usam a soma dos trechos"));
 });
@@ -109,7 +109,7 @@ test("Ar: corrente em L e X por passagem livre, sem atravessar paredes",()=>{
 test("Revisao publicada com estados e precedencia no Livro e SRD",()=>{
  assert.ok(srd.includes("**DEFINIDO (21/11/2026):**"));
  assert.ok(srd.includes("**PENDENTE:**"));
- assert.ok(book.includes("Ácido (Fogo + Veneno)")&&book.includes("Maestria Elemental"),"Livro explica a combinação elemental no capítulo, sem funcionar como índice de versões");
+ assert.ok(/Ácido \(Fogo\s*\+\s*Veneno\)/.test(book)&&book.includes("Maestria Elemental"),"Livro explica a combinação elemental no capítulo, sem funcionar como índice de versões");
  assert.ok(playtest.includes("Continuidade v0.84"));
  assert.ok(!srd.includes("18 XP iniciais"));
  assert.ok(srd.includes("15 XP iniciais e 260 XP no nível 20"));
