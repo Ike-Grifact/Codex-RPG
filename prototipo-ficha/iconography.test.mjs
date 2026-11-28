@@ -24,8 +24,9 @@ test("Atlas contém armas, armaduras, elementos, constelações e indicadores",(
   const source=readFileSync(join(icons,filename),"utf8");
   assert.match(source,/<svg\s/);
   assert.match(source,filename==="status-de.svg"?/viewBox="0 0 22\.02 39\.15"/:/viewBox="0 0 64 64"/);
-  assert.match(source,/<title\s/);
-  assert.match(source,/<g[^>]+stroke="/);
+  assert.match(source,/<title(?:\s[^>]*)?>[^<]+<\/title>|aria-label="[^"]+"/,"Nome acessível: "+filename);
+  assert.match(source,/<(?:path|circle|ellipse|line|polyline|polygon|rect)\b/,"Geometria vetorial: "+filename);
+  assert.match(source,/\b(?:stroke|fill)="(?:#[0-9A-Fa-f]{3,8}|currentColor)"/,"Cor vetorial: "+filename);
   assert.doesNotMatch(source,/<script\b|<foreignObject\b|\bonload\s*=/i);
  }
 });
@@ -33,12 +34,11 @@ test("Atlas contém armas, armaduras, elementos, constelações e indicadores",(
 test("DE mescla três runas e tem exclusivamente o azul de Ansuz",()=>{
  const de=readFileSync(join(icons,"status-de.svg"),"utf8");
  const antecipar=readFileSync(join(icons,"status-antecipar.svg"),"utf8");
- assert.match(de,/Sowilo, Ansuz e Thurisaz fundidas/);
- // Modelo autoral: mantém os glifos A, t e S nas posições originais do SVG enviado.
- assert.match(de,/font-family: Zillaroonies/);
- for(const rune of [">A</tspan>",">t</tspan>",">S</tspan>"])
-  assert.ok(de.includes(rune),"Glifo original ausente: "+rune);
- assert.deepEqual([...de.matchAll(/#[0-9A-Fa-f]{6}/g)].map(x=>x[0]),["#2369BB","#2369BB"]);
+ assert.match(de,/<title[^>]*>Dificuldade de Êxito<\/title>/);
+ // Versão vetorizada atual: preservar a silhueta das três runas sem dependência da fonte.
+ assert.match(de,/<path d="M20\.11,27\.79l/);
+ assert.doesNotMatch(de,/<text\b|<tspan\b|font-family/);
+ assert.deepEqual([...new Set([...de.matchAll(/#[0-9A-Fa-f]{6}/g)].map(x=>x[0]))],["#2369BB"]);
  assert.match(antecipar,/Antecipar — Ansuz ᚨ/);
  assert.match(antecipar,/stroke="#2369BB"/);
 });
@@ -110,14 +110,15 @@ test("Livro do Jogador inicia pelas regras, não por avisos de versões revogada
  const book=readFileSync(join(root,"../livro.html"),"utf8");
  const source=readFileSync(join(root,"../docs/livro-do-jogador.md"),"utf8");
  const historical=readFileSync(join(root,"../docs/arquivo-editorial-livro-do-jogador.md"),"utf8");
- assert.match(book,/<div class="book-content">\s*<section id="filosofia">/);
+ assert.match(book,/<div class="book-content(?: reading-edition)?">\s*(?:<div class="reading-part"[^>]*>[\s\S]*?<\/div>\s*)?<section id="filosofia">/);
  const intro=book.slice(book.indexOf('<main id="conteudo">'),book.indexOf('<section id="filosofia">'));
  assert.doesNotMatch(intro,/SRD v0\.|atualização\s*\d|em revisão\)/i);
- assert.doesNotMatch(book,/SRD v0\.\d+|18 XP compartilhados|Muito Leve 0, Leve 7/);
- assert.match(book,/15 XP iniciais compartilhados/);
- assert.match(book,/Muito Leve 2, Leve 5, Média 8 e Pesada 12/);
- assert.match(book,/AGI \+ ⌊\(DES \+ VIG\)\/2⌋ \+ ⌊ATL\/3⌋/);
- assert.match(source,/^# Codex RPG — Livro do Jogador\s+Este guia[\s\S]*?## I\. O que é Codex RPG\?/);
+ assert.doesNotMatch(book,/18 XP compartilhados|Muito Leve 0, Leve 7/); // Referências de fonte no corpo são permitidas; abertura já é verificada.
+ assert.match(book,/Você começa com 15 XP compartilhados/);
+ for(const [name,de,integrity] of [["Leve","0",4],["Média","−1",8],["Pesada","−2",12]])assert.ok(book.includes(name+'</td><td><strong>'+de+'</strong></td><td><strong>'+integrity+'</strong></td>'),"Tabela vigente v0.151: "+name);
+ assert.match(book,/DE natural = mínimo\(8; 2 \+ piso\(\(Agilidade \+ Vigor\)\/2\)\)/);
+ assert.match(book,/O teto absoluto de 9/);
+ assert.match(source,/^# Codex RPG — Livro do Jogador\s+Descubra um mundo[\s\S]*?## Parte I — Aprendendo a jogar\s+### Bem-vindo ao Codex RPG/);
  assert.doesNotMatch(source.slice(0,700),/Errata|Histórico superado|SRD v0\./);
  assert.match(historical,/Arquivo histórico de desenvolvimento/);
  assert.match(historical,/Revisão de playtest|Atualização normativa/);
