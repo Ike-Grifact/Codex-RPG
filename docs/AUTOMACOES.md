@@ -62,3 +62,7 @@ Main: alteração exclusivamente documental nesta publicação; automações nov
 
 ## v0.206 — DE inimiga oculta
 Documentação HTML/Markdown aprovada para publicação seletiva. Visibilidade no simulador, rolador e Foundry NÃO VERIFICADA nesta etapa; nenhum código alterado. Fonte [v0.206](srd-continuidade-v0.206.md). Revisão de ferramentas separada no PR #226.
+
+
+## v0.207 — Furtividade conjunta e livro
+Revisão exclusivamente documental em branch separada. NÃO IMPLEMENTADO nesta etapa: transferência de dados entre pilhas, busca conjunta e nova correspondência superior→inferior. Preservar custos, IDs, imunidades e lógica de Furtividade existente. Validação estrutural HTML: âncoras anteriores preservadas, sem novas duplicatas e divs/figuras equilibradas por seção; renderização no navegador ainda não verificada. Catálogos, verbetes, simulador, rolador e Foundry não alterados; sincronização futura após esclarecimentos. Fonte [v0.207](srd-continuidade-v0.207.md).
