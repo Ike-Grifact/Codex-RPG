@@ -199,20 +199,22 @@ export function remainingKinds(t){
  const free=Math.max(0,stats(t).capacity-weightUsed(t));
  const w=isHumanoidKind(t.kind)?LOAD:WEIGHT;return {leve:Math.floor((free+1e-9)/w.leve),medio:Math.floor((free+1e-9)/w.medio),pesado:Math.floor((free+1e-9)/w.pesado)};
 }
-/** Atualização de Integridade G1 — SRD v0.151: preserva dano já sofrido e idempotência. */
+/** Atualização de Integridade G1 — SRD v0.151/v0.204: preserva dano já sofrido e idempotência. */
 export function migrateArmorIntegrity(it){
  if(!it||typeof it!=="object")return it;
  const kind=it.kind||({armadura:"armor"})[it.type];
  if(kind!=="armor"||Number(it.grade??1)!==1)return it;
- const newValues={"Roupas Simples":[2,[0,3]],"Armadura Leve":[4,[3,5,7,10]],"Armadura Média":[8,[7,12,15]],"Armadura Pesada":[12,[17,20]]};
- const spec=newValues[it.catalogId||it.name]||newValues[it.name];
+ const legacyLight=itemCategory(it)==="muito-leve"||it.catalogId==="Roupas Simples"||it.name==="Roupas Simples";
+ const newValues={"Armadura Leve":[4,[3,5,7,10]],"Armadura Média":[8,[7,12,15]],"Armadura Pesada":[12,[17,20]]};
+ const spec=legacyLight?[4,null]:newValues[it.catalogId||it.name]||newValues[it.name];
  if(!spec)return it;
  const oldMax=Number(it.integrityMax??it.max??(typeof it.integrity==="object"?it.integrity.max:undefined)??0);
- if(!spec[1].includes(oldMax))return it;
+ if(spec[1]&&!spec[1].includes(oldMax))return it;
  const had=Number(it.integrity?.value??(typeof it.integrity==="number"?it.integrity:it.hp??oldMax));
  const current=Math.min(spec[0],Math.max(0,spec[0]-Math.max(0,oldMax-had)));
- if(typeof it.integrity==="object")return {...it,integrity:{...it.integrity,max:spec[0],value:current},integrityMax:spec[0],max:spec[0],hp:current};
- return {...it,integrityMax:spec[0],integrity:current,max:spec[0],hp:current};
+ const migrated=legacyLight?{...it,category:"leve"}:it;
+ if(typeof it.integrity==="object")return {...migrated,integrity:{...it.integrity,max:spec[0],value:current},integrityMax:spec[0],max:spec[0],hp:current};
+ return {...migrated,integrityMax:spec[0],integrity:current,max:spec[0],hp:current};
 }
 export function normalize(raw){
  if(!raw||typeof raw!=="object")return blank("monstro");
@@ -240,7 +242,7 @@ export function normalize(raw){
   const max=Math.floor(clamp(i.integrityMax??i.max??0,0,999));
   const kind=["armor","shield","weapon","other"].includes(i.kind)?i.kind:
    ({armadura:"armor",escudo:"shield",arma:"weapon"})[i.type]||"other";
-  const category=kind==="armor"&&itemCategory(i)==="muito-leve"?"leve":itemCategory(i);
+  const category=kind==="armor"&&(itemCategory(i)==="muito-leve"||i.name==="Roupas Simples")?"leve":itemCategory(i);
   const weight=typeof i.weight==="number"?clamp(i.weight,0,100):
    (WEIGHT[category]??0);
   return {id:String(i.id||uid()).slice(0,100),name:String(i.name||"Item").slice(0,90),
