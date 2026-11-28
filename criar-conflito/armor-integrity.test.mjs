@@ -12,7 +12,7 @@ function humanoid(){
  return t;
 }
 
-test("Armadura Muito Leve: migração de 3 para 2 de Integridade, sem redução de DE",()=>{
+test("Armadura Muito Leve: migração para Leve G1 com 4 de Integridade, sem redução de DE",()=>{
  const t=humanoid(),base=stats(t).de;
  t.items=[{id:"a",name:"Roupas Simples",kind:"armor",category:"muito-leve",
   weight:.125,qty:1,grade:1,integrityMax:3,integrity:2,equipped:false}];
@@ -22,8 +22,10 @@ test("Armadura Muito Leve: migração de 3 para 2 de Integridade, sem redução 
  assert.equal(stats(t).de,base);
  assert.equal(equippedArmor(t)?.integrity,2,"dano já recebido é mantido");
  const saved=normalize(JSON.parse(JSON.stringify(t)));
- assert.equal(saved.items[0].integrity,1);
- assert.equal(saved.items[0].integrityMax,2);
+ assert.equal(saved.items[0].integrity,3);
+ assert.equal(saved.items[0].integrityMax,4);
+ assert.equal(saved.items[0].category,"leve");
+ assert.deepEqual(normalize(saved).items,saved.items,"migração idempotente");
  assert.equal(saved.items[0].equipped,true);
  assert.equal(stats(saved).de,base);
  assert.equal(saved.life,t.life,"a Integridade não modifica Vida automaticamente");
@@ -106,4 +108,9 @@ test("Modo Rolagem e Edição expõem controle de Integridade e equipar",()=>{
  assert.match(src,/function toggleEquipment\(id\)/);
  assert.match(src,/XP adicional \(15 iniciais\)/);
  assert.doesNotMatch(src,/Muito Leve 0, Leve 7/);
+});
+
+ test("Muito Leve G1 genérica vira Leve; arma Muito Leve e G2 sem escala não mudam Integridade",()=>{
+ const t=humanoid();t.items=[{id:"custom",name:"Proteção antiga",kind:"armor",category:"muito-leve",grade:1,integrityMax:2,integrity:1,qty:1},{id:"w",name:"Faca",kind:"weapon",category:"muito-leve",grade:1,integrityMax:0,integrity:0,qty:1},{id:"g2",name:"Proteção antiga G2",kind:"armor",category:"muito-leve",grade:2,integrityMax:7,integrity:5,qty:1}];
+ const [a,w,g2]=normalize(t).items;assert.deepEqual([a.category,a.integrity,a.integrityMax],["leve",3,4]);assert.deepEqual([w.category,w.integrity,w.integrityMax],["muito-leve",0,0]);assert.deepEqual([g2.category,g2.integrity,g2.integrityMax],["leve",5,7]);
 });
