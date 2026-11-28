@@ -82,7 +82,7 @@ export const GENE_AUTO_REQUIREMENTS={
  "mudanca-elemental":[["s:transformacao-elemental","a:destreza:4","a:inteligencia:4"]],
  "desencantar":[["s:cancelar-magia"]],
  "espelho-magico":[["s:cancelar-magia"]],
- "maestria-escudos":[["a:destreza:2","a:vigor:2"]],
+ "maestria-escudos":[["a:destreza:2","a:vigor:2","a:forca:1","k:protecao:1"]],
  "escudo-bumerangue":[["a:destreza:2","a:forca:3","s:maestria-arremesso-armas","s:maestria-escudos"]],
  "maestria-arremesso-armas":[
   ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-leves"],

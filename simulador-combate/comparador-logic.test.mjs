@@ -97,8 +97,8 @@ test("Pavor de ataque inimigo restaura Coragem do alvo jogador até o teto",()=>
 test("Integridade de armadura da ficha e JSON é preservada",()=>{
  const item=normalizeEquipment({id:"a",name:"Armadura Leve",type:"armadura",weight:"leve",
   grade:1,max:7,hp:4,equipped:true});
- assert.equal(item.kind,"armor");assert.equal(item.integrity,2);
- assert.equal(item.integrityMax,5);assert.equal(item.category,"leve");
+ assert.equal(item.kind,"armor");assert.equal(item.integrity,1);
+ assert.equal(item.integrityMax,4);assert.equal(item.category,"leve");
  const asCatalog=normalizeEquipment({name:"Roupas Simples",kind:"armor",
   category:"muito-leve",integrity:{value:3,max:3},equipped:true});
  assert.equal(asCatalog.integrity,2);assert.equal(asCatalog.integrityMax,2);

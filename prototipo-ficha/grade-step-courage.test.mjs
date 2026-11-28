@@ -361,7 +361,8 @@ test("Exclusividades: Especialização em Armas de Fogo inicial só para Humano;
  assert.ok(app.includes("Restrição racial de Transfusão Sanguinária: compra histórica inválida"),"Registra histórico da remoção racial em nota, sem ocultar o reembolso");
  assert.ok(app.includes('transfusion.title=state.race!=="lucker_sangue"'),"Bloqueio da ação também explica exclusividade ao jogador");
  const verbete=readFileSync(join(root,"../pericias/transfusao-sanguinaria.html"),"utf8");
- assert.match(verbete,/somente Luckers de Sangue podem comprar e utilizar/);
+ assert.match(verbete,/Lucker de Sangue — demais linhagens não podem adquirir/);
+ assert.match(verbete,/0 XP por origem/); // v0.132: regra documentada; migração da concessão em etapa separada
  const fogo=readFileSync(join(root,"../pericias/maestria-em-armas-fogo.html"),"utf8");
  assert.match(fogo,/Especialização em Armas de Fogo é concedida gratuitamente ao Humano/);
 });
@@ -465,24 +466,23 @@ test("Montaria: Montar Animal dá Vantagem; nova Perícia em Montaria dá +1A se
 });
 
 
-test("Maestria em Escudos: 1 XP, Destreza/Vigor 2, +1 DE com escudo único e Integridade temporária",()=>{
+test("Maestria em Escudos: 1 XP, Destreza/Vigor 2, Força/Proteção 1, +1 DE com escudo único e Integridade temporária",()=>{
  const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const owns=(id,s)=>(s.skills||[]).includes(id);
  const skillReq=new Function("state","racialGrants","ownsSkill",
   "const ADVANCED_SOURCE_DEFS=[]; const SOURCE_PROPS={practice:'practices'};"+defs+reqs+
   "\nreturn skillReq;")({},()=>[],owns);
- const prep=(dex,vig,skills=[])=>({
-  attributes:{destreza:dex,vigor:vig,forca:0,agilidade:0},practices:{armas_conjuracao:0,artesao:0,atletismo:0},knowledges:{},skills
+ const prep=(dex,vig,forca=1,protecao=1,skills=[])=>({
+  attributes:{destreza:dex,vigor:vig,forca,agilidade:0},practices:{armas_conjuracao:0,artesao:0,atletismo:0},knowledges:{protecao},skills
  });
- assert.match(skillReq("maestria-escudos",prep(1,2)),/Destreza 2 e Vigor 2/);
- assert.match(skillReq("maestria-escudos",prep(2,1)),/Destreza 2 e Vigor 2/);
+ for(const args of [[1,2],[2,1],[2,2,0,1],[2,2,1,0]])assert.match(skillReq("maestria-escudos",prep(...args)),/Destreza 2, Vigor 2, Força 1 e Proteção 1/);
  assert.equal(skillReq("maestria-escudos",prep(2,2)),null);
  assert.match(app,/"maestria-escudos",\s*"Maestria em Escudos",[\s\S]*?\n  1\n \]/,"Custo 1 XP");
- assert.ok(app.includes('"maestria-escudos":[["a:destreza:2","a:vigor:2"]]'));
+ assert.ok(app.includes('"maestria-escudos":[["a:destreza:2","a:vigor:2","a:forca:1","k:protecao:1"]]'));
  const code=extract("function deNatural(s=state){","function capacity(){");
  const sheet={level:1,skills:["maestria-escudos"],attributes:{destreza:2,vigor:2,agilidade:5,forca:3},
-  practices:{atletismo:0},items:[
+  practices:{atletismo:0},knowledges:{protecao:1},items:[
    {id:"first",type:"escudo",equipped:true,hp:6,max:6,shieldMasteryBonusSpent:false},
    {id:"second",type:"escudo",equipped:true,hp:9,max:9,shieldMasteryBonusSpent:false}
   ]};
@@ -507,7 +507,7 @@ test("Maestria em Escudos: 1 XP, Destreza/Vigor 2, +1 DE com escudo único e Int
  assert.equal(f.deDefense(noSkill),f.deNatural(noSkill),"Sem Maestria DE normal");
  const cap={...sheet,attributes:{...sheet.attributes,agilidade:6,destreza:6,vigor:6},items:[sheet.items[0],
   {id:"armor",type:"armadura",weight:"muito_leve",equipped:true,grade:1}]};
- assert.equal(f.deDefense(cap),12,"Maestria + armadura não ultrapassam teto 12");
+ assert.equal(f.deDefense(cap),9,"Maestria + armadura não ultrapassam teto 9");
  const file=readFileSync(join(root,"../pericias/maestria-em-escudos.html"),"utf8");
  assert.ok(file.includes("Destreza 2 + Vigor 2")&&file.includes("+1 DE defensiva"));
  assert.ok(app.includes("shieldMasteryBonusSpent:type===\"escudo\"&&!!it.shieldMasteryBonusSpent"),"Persistência do desgaste do bônus");
@@ -694,7 +694,7 @@ test("Sentido Elemental debita Coragem apenas após confirmação e não inventa
  assert.ok(app.includes('state.history.unshift({date:new Date().toISOString(),name:"Sentido Elemental · "+target'));
  assert.ok(app.includes('Solicite ao Narrador a afinidade elemental de '));
  const page=readFileSync(join(root,"../pericias/sentido-elemental.html"),"utf8");
- assert.ok(page.includes("Inteligência 3")&&page.includes("Improviso Elemental"));
+ assert.ok(page.includes("Inteligência 3")&&page.includes("Extração Elemental"));
 });
 
 test("Sacrifício Heroico e Escudo Refletor não criam resolução falsa de dano recebido",()=>{
@@ -702,7 +702,7 @@ test("Sacrifício Heroico e Escudo Refletor não criam resolução falsa de dano
  const srd=readFileSync(join(root,"../docs/srd-playtest-nivel-1-v1.0.md"),"utf8");
  assert.ok(srd.includes("mesmo quando seu turno não foi antecipado")&&book.includes("raio de 8 metros"));
  assert.ok(srd.includes("parcela de dano causada pelo Pavor")&&srd.includes("Pavor sem dano não gera reflexão"));
- assert.ok(book.includes("⌊Pavor mantido não anulado ÷ 2⌋"));
+ assert.ok(book.includes("⌊Temor mantido não anulado ÷ 2⌋"));
  assert.ok(app.includes('ownsSkill("escudo-refletor")')&&app.includes('ownsSkill("sacrificio-heroico")'));
 });
 
@@ -800,14 +800,14 @@ test("Decisões autorais: Cancelar Magia aceita empate e nunca exige vencer estr
  }
 });
 
-test("Decisões autorais: Mudança Elemental tem duração E − P estritamente positiva",()=>{
+test("Decisões autorais: Mudança Elemental tem duração E − T estritamente positiva",()=>{
  const srd=readFileSync(join(root,"../docs/srd-playtest-nivel-1-v1.0.md"),"utf8");
  const book=readFileSync(join(root,"../docs/livro-do-jogador.md"),"utf8");
  const page=readFileSync(join(root,"../pericias/mudanca-elemental.html"),"utf8");
  const index=readFileSync(join(root,"../pericias/index.html"),"utf8");
  for(const text of [app,srd,book,page,index]){
-  assert.ok(text.includes("E − P"),"Fórmula E−P presente");
-  assert.ok(text.includes("E − P > 0")||text.includes("E − P (>0)")||text.includes("E − P, exigindo resultado positivo"),"Fórmula requer duração positiva");
+  assert.match(text,/E − [PT]/,"Fórmula E−T (P em documentos históricos/legados) presente");
+  assert.match(text,/E − [PT](?: > 0| \(>0\)|, exigindo resultado positivo)/,"Fórmula requer duração positiva");
  }
  assert.ok(srd.includes("unidade de duração")||srd.includes("unidade temporal"),"Não inventa turnos/rodadas");
 });
@@ -832,7 +832,7 @@ test("Decisões autorais: Espelho Mágico reflete Pavor mágico antes da absorç
  for(const text of [app,srd,book,page,index]){
   assert.ok(text.includes("mágic"),"Somente magia");
   assert.ok(text.includes("armadura"),"Regra de armadura incluída");
-  assert.ok(text.includes("Pavor"),"O reflexo depende de Pavor");
+  assert.match(text,/Pavor|Temor/,"O reflexo depende de Temor (Pavor no legado)");
  }
  assert.ok(srd.includes("Mesmo que a armadura")&&srd.includes("0 Vida"),"Reflete quando armadura bloqueia 100%");
  assert.ok(book.includes("a armadura absorve 5")&&book.includes("reflexão de 2 de dano"),"Exemplo confirma conta antes da absorção");
@@ -914,16 +914,16 @@ test("Novas doze perícias de 21/11/2026: custos 1 XP, requisitos e Bioética co
 });
 
 test("Mãos Leves e Golpe Furtivo: validação real da pilha, exceção restrita e dado da arma",()=>{
- const poolCode=projectileCode+extract("function buildPool(){","function renderComposer(){");
+ const poolCode=projectileCode+extract("function weaponTrained(item){","function combatItem(item,mode){")+extract("function buildPool(){","function renderComposer(){");
  const helper="const SOURCE_PROPS={attr:'attributes',know:'knowledges',practice:'practices'};"+
   "const key=s=>s?s.group+'.'+s.key:'';const same=(a,b)=>!!a&&!!b&&key(a)===key(b);"+
-  "const ownsSkill=id=>state.skills.includes(id);const skillReq=()=>null;"+
+  "const ownsSkill=id=>state.skills.includes(id);const allOwnedSkills=()=>state.skills;const skillReq=()=>null;"+
   "const usingDiscipline=()=>draft.base?.group==='practice'&&draft.base?.key==='armas_conjuracao';"+
   "const canSecondAttribute=()=>false,mayThird=()=>false,canUseShared=()=>true;"+
   "const temporaryGradeDice=(g,n)=>Array.from({length:n},()=>g==='practice'?10:g==='attr'?6:10);"+
   "const combatItem=(item,mode)=>item?.equipped&&item.type==='arma'&&mode==='armas'?[item.die]:[];";
  const build=new Function("state","draft","NPC_MODE",helper+poolCode+"\nreturn buildPool;");
- const state={skills:["maos-leves","golpe-furtivo"],attributes:{destreza:2},knowledges:{protecao:2},
+ const state={skills:["maos-leves","golpe-furtivo","armas-leves"],attributes:{destreza:2},knowledges:{protecao:2},
   practices:{armas_conjuracao:3,furtividade:3},items:[{id:"w",type:"arma",equipped:true,die:6}],courage:10};
  const hands={de:5,base:{group:"practice",key:"armas_conjuracao"},attribute:{group:"practice",key:"furtividade"},
   mode:"armas",third:null,maosLeves:true,stealthAttack:false,equipmentId:"",step:false,extraKeep:false};
@@ -942,6 +942,7 @@ test("Mãos Leves e Golpe Furtivo: validação real da pilha, exceção restrita
  assert.equal(sneak.pool.find(x=>x.stealthBonus)?.sides,6,"Repete dado da arma");
  const invalid=build({...state,items:[{id:"w",type:"arma",equipped:false,die:6}]},melee,false)();
  assert.ok(invalid.errors.length>0,"Não concede dado de arma desequipada");
+ assert.ok(build({...state,skills:state.skills.filter(id=>id!=="armas-leves")},melee,false)().errors.length>0,"Não concede Golpe Furtivo com arma sem Perícia de manejo");
  assert.ok(app.includes('if(pool.length>9)errors.push("A pilha ultrapassa o limite de 9 dados rolados.");'));
  assert.ok(app.includes('if(p.opts.maosLeves)'),"Valida Mãos Leves na resolução");
  assert.ok(app.includes('const damage=p.opts.maosLeves||p.cravarRemovalShieldId?0:'),"Mãos Leves não causa dano");
@@ -1063,7 +1064,7 @@ test("Punho Supremo de Asura transforma exatamente um dado em d20 e exige cinco 
  assert.ok(app.includes("const damageBasic=success?E+Math.floor(P/2):0"),"D20 contribui ao dano básico normal");
  assert.ok(app.includes("for(const d of dice){const f=face(d.sides,d.face);"),"D20 mantido conta para E, A, P da mesma rolagem");
  const faces=app.match(/20:\[([^\n]+)\]/);
- assert.ok(faces&&faces[1].endsWith("[8,0,0]"),"Face 20 contém 8 Êxitos");
+ assert.ok(faces&&faces[1].endsWith("[6,2,0]"),"Face 20 contém 6 Êxitos e 2 Antecipar");
  assert.ok(source.includes("state.spiritualSpheres.createdThisRound>0"),"Finalização impede ataque no turno de invocação");
  assert.ok(source.includes("if(!p||s.errors.length)"),"Não consome se a rolagem é inválida");
  assert.ok(app.includes("d20")&&app.includes("asuraDieId"),"Permite escolher o dado a substituir");
