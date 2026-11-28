@@ -50,6 +50,10 @@ const INDEX="codex-rpg-jogadores-index-v1",PREFIX="codex-rpg-jogador-ficha-v1:";
   assert.equal((await read()).attributes.agilidade,1);
   await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+  // Etapa 03: patrimônio/equipamentos precede o Codex Genético.
+  assert.equal(await page.locator('#wizard-steps [data-step="2"]').getAttribute("aria-current"),"step");
+  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+  assert.equal(await page.locator('#wizard-steps [data-step="3"]').getAttribute("aria-current"),"step");
   assert.equal(await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').getAttribute("aria-pressed"),"true","Codex Genético deve ser padrão");
   assert.equal(await page.locator("#gene-builder-map").isVisible(),true);
   assert.match(await page.locator('#gene-builder-map .fp-gene-card[data-gene-id="attr:agilidade"]').textContent(),/GRAU 1/);
@@ -71,6 +75,10 @@ const INDEX="codex-rpg-jogadores-index-v1",PREFIX="codex-rpg-jogador-ficha-v1:";
   assert.match(await page.locator("#wizard-summary").innerText(),/15 XP/);
   await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+  // Etapa 03: patrimônio/equipamentos precede o Codex Genético.
+  assert.equal(await page.locator('#wizard-steps [data-step="2"]').getAttribute("aria-current"),"step");
+  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+  assert.equal(await page.locator('#wizard-steps [data-step="3"]').getAttribute("aria-current"),"step");
   assert.match(await page.locator("#wizard-summary").innerText(),/13 XP/);
   assert.equal(await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').getAttribute("aria-pressed"),"true");
   for(const key of ["agilidade","vigor"]){
