@@ -31,11 +31,11 @@ test("Cinco Êxitos contra alvo sem armadura: exatamente 2 Vida (não +2 Integri
 
 test("Armadura equipada impede os 2 Vida diretos por patamar de cinco",()=>{
  const target=armor(),def=defense(target),source=bare();
- assert.equal(armorOf(target).integrity,1);
+ assert.equal(armorOf(target).integrity,3);
  assert.equal(def,3,"DE natural 2 + piso((1+1)/2); armadura Leve 0");
  const actual=lifeAtFive({success:true,e:5,p:0},target);
  assert.equal(actual.eligible,false);assert.equal(actual.damage,0);
- const hit=updateResource(target,"a","integridade",-2);
+ const hit=updateResource(target,"a","integridade",-3);
  assert.equal(hit.ok,true);
  assert.equal(hit.actor.items[0].integrity,0);
  assert.equal(hit.actor.life,target.life,"a redução de Integridade não retira Vida");
@@ -101,7 +101,7 @@ test("Integridade de armadura da ficha e JSON é preservada",()=>{
  assert.equal(item.integrityMax,4);assert.equal(item.category,"leve");
  const asCatalog=normalizeEquipment({name:"Roupas Simples",kind:"armor",
   category:"muito-leve",integrity:{value:3,max:3},equipped:true});
- assert.equal(asCatalog.integrity,2);assert.equal(asCatalog.integrityMax,2);
+ assert.equal(asCatalog.integrity,4);assert.equal(asCatalog.integrityMax,4);
 });
 
 test("Busca as várias fichas de jogador, NPC e Criar Conflito do navegador sem escrever",()=>{
@@ -228,8 +228,8 @@ test("Ficha explicita quando Disciplina Avançada não existe ou não cumpre Gra
 });
 
 
-test("Nerf G1: Integridade G1 4/8/12 (legado 2) com conservação de dano, idempotência e escudos preservados",()=>{
- const expected=[["Roupas Simples",3,2],["Armadura Leve",7,4],["Armadura Leve",5,4],["Armadura Leve",3,4],
+test("Integridade G1 4/8/12 (Muito Leve legada = Leve 4) com conservação de dano, idempotência e escudos preservados",()=>{
+ const expected=[["Roupas Simples",3,4],["Roupas Simples",2,4],["Armadura Leve",7,4],["Armadura Leve",5,4],["Armadura Leve",3,4],
   ["Armadura Média",12,8],["Armadura Média",7,8],["Armadura Pesada",17,12]];
  for(const [name,oldMax,nextMax] of expected){
   const old=normalizeEquipment({name,kind:"armor",grade:1,
