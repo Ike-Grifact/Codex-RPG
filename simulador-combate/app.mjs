@@ -529,7 +529,10 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE);
  const action=pending.stealthAction||"attack";
  let searchFound=false;
- if(action==="search"||action==="detect")searchFound=!!t.stealth&&(!t.stealth.element||pending.stealthCompatible)&&matchFaces(t.stealth.faces,keptOriginalFaces(pending.rolled,selectedIds));
+ if(action==="search"||action==="detect"){
+  searchFound=!!t.stealth&&(!t.stealth.element||pending.stealthCompatible)&&matchFaces(t.stealth.faces,keptOriginalFaces(pending.rolled,selectedIds));
+  pre.result={...pre.result,success:searchFound,damage:0,freeCharacteristics:0,outcome:searchFound?"Busca: localizado":"Busca: não localizado"};
+ }
  return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,manoeuvres,colossal,searchFound,
   integrityDamage:action!=="attack"||g1||poisonOnly?0:pre.result.damage+extraP+extraPierce,extraP,extraPierce,perfuranteBlocked:blocked,life:action==="attack"?life:{eligible:false,damage:0,reason:"Ação dedicada sem ataque."}};
 }

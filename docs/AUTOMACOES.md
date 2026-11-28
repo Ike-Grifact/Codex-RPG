@@ -54,3 +54,17 @@ NÃO IMPLEMENTADO: verificar ambas as Perícias na resolução da ocultação el
 
 ## Critério de fechamento
 VALIDADO somente no escopo explicitamente testado, com versão/branch e evidência. A igualdade histórica das 124 entradas refere-se à revisão/branch de ferramentas, não valida o catálogo da main. Para integração futura, verificar diffs e testes de compatibilidade, salvamento, importação/exportação, mobile e comparador; não considerar este documento uma execução de testes.
+
+
+## Sincronização seletiva solicitada — 28/11/2026
+Escopo: [v0.196](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md), [v0.197](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md), [v0.198–v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md) e [v0.203](srd-continuidade-v0.203.md). Sem nova decisão ou alteração de XP, faces, chaves de munição, IDs, Foundry ou versão normativa. A revisão `feat/furtividade-elementos-v0203` integra os verbetes de Água/Terra/Detecção Elemental, livros e catálogo, e implementa o fluxo de Furtividade no comparador. Estado efetivo da publicação depende da integração à main; consultar histórico do PR. As linhas anteriores são o retrato histórico anterior à sincronização.
+
+| Recurso | Estado na revisão |
+|---|---|
+| Detecção Elemental | IMPLEMENTADO: 1 XP, cinco requisitos, ficha e catálogo humanoide compartilhado, plano genético, verbete e ação de busca no comparador. |
+| Furtividade no comparador | IMPLEMENTADO: armazenamento de faces originais, sucesso e deslocamento confirmados, comparação exclusiva de mantidos, −2E, falha sem localizar, busca individual, consumo na próxima ação, surpresa +1E, exposição no ataque e rerrolagem seletiva única. |
+| Furtividade Elemental | IMPLEMENTADO: exige Furtividade Avançada + Transformação Elemental e elemento habilitado; forma ativa, ambiente e percepção confirmados pelo Narrador. Sentido Sísmico não busca outro elemento. |
+| Conjuração G1–G4 do comparador | IMPLEMENTADO: dano convencional G1, pilha de Inteligência integral, custo-base G3/G4 e preparo confirmado manualmente. Não automatiza duração, cargas, efeitos especiais ou G5. Criador de ficha e Criar Conflito têm rotinas legadas não migradas integralmente. |
+| Ruptura | Rótulos públicos atualizados no escopo consultado; propriedades/munição legadas preservadas internamente. Efeito físico anterior mantido. |
+| Revide, movimentação, reocultação, geometria, duração, efeitos elementais especiais | PARCIALMENTE IMPLEMENTADO: avisos/registro e resolução manual na mesa. |
+| Testes | Cinco testes isolados do motor de Furtividade passaram usando faces da fonte atual; comparação dos 124 registros da ficha e catálogo compartilhado, IDs e custos. Não equivale a navegador ou suíte completa; PR executa testes de CI. |
