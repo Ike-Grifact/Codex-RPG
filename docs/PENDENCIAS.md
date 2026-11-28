@@ -55,3 +55,7 @@ Nota de integração: os textos públicos já estão na main; código e testes p
 - Corrigida a cadeia automática de Maestria em Escudos na revisão, sem novo requisito (Livro do Jogador, Maestria em Escudos, 20/11/2026).
 - DIVERGÊNCIA DOCUMENTAL/IMPLEMENTAÇÃO: v0.132 concede automaticamente Armas de Fogo ao Humano e Transfusão Sanguinária ao Lucker de Sangue, gratuitamente. As funções legadas racialGrants/humanoidRacialGrants não incluem essas duas concessões; o teste histórico ainda descreve ausência da primeira. Não migrado nesta revisão de Furtividade. Corrigir as concessões sem decidir por inferência reembolso de aquisições antigas nem relação de Transfusão prévia, expressamente pendentes na v0.132. Não tratar como nova decisão de design.
 - Conjuração: ficha e Criar Conflito ainda contêm rotinas legadas de Grau/custo; a revisão já atualiza o comparador, mas não comprova migração integral. A suíte completa ainda não foi aprovada; PR #226 não integrado à main.
+
+
+## Atualização da divergência racial — 28/11/2026
+Concessões v0.132 IMPLEMENTADAS na branch do PR #226. A divergência anterior de ausência das duas Perícias está corrigida no código da revisão; publicação e validação integral ainda separadas. A política de reembolso histórico e a relação da Perícia Transfusão com utilização de Transfusão Sanguinária continuam PENDENTES conforme v0.132. Adotada conservação técnica do XP já investido, sem crédito automático nem nova decisão de game design. Não alterado Foundry.

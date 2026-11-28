@@ -403,7 +403,7 @@ function skillPanel(t){
   const potential=!has&&!ready&&!pending?enemySkillPackage(t,it.id):null;
   const status=has?"owned":pending?"pending":ready?"ready":potential?"potential":"locked";
   const disabled=racial||pending||!has&&!ready;
-  const explanation=racial?"Origem · 0 XP":pending?"Aquisição / custo de XP PENDENTE":
+  const explanation=racial?("Origem · 0 XP"+(t.legacyRacialPurchases?.includes(it.id)?" · XP histórico preservado":"")):pending?"Aquisição / custo de XP PENDENTE":
    has?"Adquirida · "+purchaseCost+" XP":
    potential?"Comprar Perícia + requisitos · "+potential.cost+" XP":
    requirement?requirement:remaining<purchaseCost?"XP insuficiente":"Disponível · "+purchaseCost+" XP";

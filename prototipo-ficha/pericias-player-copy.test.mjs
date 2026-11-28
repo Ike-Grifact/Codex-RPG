@@ -68,7 +68,8 @@ test("Todas as Especializações em Armas oferecem os benefícios em linguagem d
  }
  const fogo=readFileSync(new URL("../pericias/maestria-em-armas-fogo.html",import.meta.url),"utf8");
  assert.match(fogo,/0 XP para Humanos pela origem/);
- assert.match(fogo,/não concede a Perícia em Armas de Fogo/);
+ assert.match(fogo,/Perícia em Armas de Fogo/);
+ assert.match(fogo,/gratuitamente/); // v0.132: ambas gratuitas ao Humano
 });
 
 test("Maças e Clavas redirecionam à Especialização única de Martelos",()=>{

@@ -53,7 +53,7 @@ function racialGrants(s=state){
  return [];
 }
 // Lucker Puro isenta somente o preço de Foco: requisitos e compra permanecem.
-function skillXpCost(id,baseCost,s=state){return racialGrants(s).includes(id)||(s.race==="lucker_puro"&&id==="criar-item-foco-magia")?0:baseCost;}
+function skillXpCost(id,baseCost,s=state){return (s.race==="lucker_puro"&&id==="criar-item-foco-magia")||(s.race==="humano"&&["maestria-armas-fogo","armas-fogo"].includes(id))||(s.race==="lucker_sangue"&&id==="transfusao-sanguinaria")?0:baseCost;}
 // v0.132: skills contém compras explícitas; manter o XP histórico até decisão de reembolso.
 function legacyRacialPurchaseCost(id,s=state){return s.skills?.includes(id)?(s.race==="humano"&&id==="armas-fogo"?3:s.race==="lucker_sangue"&&id==="transfusao-sanguinaria"?1:0):0;}
 function ownsSkill(id,s=state){
