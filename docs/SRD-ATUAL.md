@@ -89,3 +89,5 @@ Pacotes de Aprendiz: básico comum 5 VT, orçamento inicial de 25 VT (substitui 
 Fontes mágicas — esclarecimento v0.208: Psique integra Pedra da Alma; Veneno sem pedra, com componentes orgânicos; Trevas sem pedra, com itens amaldiçoados de 20 VT. Substitui classificação histórica e valor conflitante de Trevas; demais preços não inferidos.
 
 Natureza elemental v0.208 — DEFINIDO: magia move, modifica e transforma elementos existentes; pedras contêm elemento. Psique sem foco obrigatório, Pedra da Alma compatível com Psique e Sangue. Foco ambiental reduz até 1 turno quando há abundância do elemento. Sagrado luz solar/revelação; Trevas ausência de luz/oculto; ambos favorecidos pelo ambiente correspondente, sem moral intrínseca.
+
+Foco ambiental: DEFINIDO — acumula com cargas físicas, máximo de 1 turno pelo ambiente, todos os elementos e conjuradores (jogadores e inimigos), sem alteração da recarga. Ver v0.208.
