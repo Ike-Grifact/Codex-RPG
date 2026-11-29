@@ -1780,6 +1780,8 @@ A lista completa ainda será desenhada pelo autor. A ferramenta de criação exp
 
 ### Aplicações mágicas — conjuração e elementos
 
+A conjuração não cria elementos do nada. O conjurador move, modifica ou transforma elementos existentes, dentro de suas habilitações. As pedras elementais contêm o elemento em seu interior; manifestá-lo a partir da pedra é o fenômeno mais próximo da criação elemental.
+
 A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
 
 | Grau | Possibilidades | Inteligência | Tempo de conjuração sem aceleração |
@@ -1856,7 +1858,7 @@ O foco do elemento habilitado pode permanecer no inventário; não precisa estar
 
 Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue a lógica de uma carga compatível por turno reduzido, até a conjuração instantânea; em G5, uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão. O peso físico não diminui ao gastar cargas. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Fixar Alma ainda está em desenvolvimento.
 
-**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, valor específico de Psique e eventual escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, mas não utiliza item de foco; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
 Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. G5 ainda está em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4/G5 levam respectivamente 2/3/4 turnos totais sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
 
@@ -1875,6 +1877,8 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 
 
 ### Psique — domínio da mente
+
+Psique não utiliza item de foco e sempre respeita o tempo natural de conjuração: G1/G2 instantâneos, G3/G4/G5 em 2/3/4 turnos totais, quando habilitados. Sua relação com a alma não torna a Pedra da Alma um foco de Psique. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
 
 Habilitação: Criar Item de Foco e Magia.
 
@@ -1957,6 +1961,8 @@ Fogo exige fonte válida. Queimar substitui a contribuição convencional de Tem
 No acerto contra alvo Sangrando, aplica um acúmulo por duas rodadas, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
 
 ### Sagrado — fortalecimento e purificação
+
+Sagrado corresponde à luz do Sol; Trevas, à ausência de luz, à sombra total. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao oculto e ao Temor e frequentemente é utilizada para fins malignos.
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
 
