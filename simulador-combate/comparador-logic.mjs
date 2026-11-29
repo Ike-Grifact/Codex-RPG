@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261126-v0161-critico";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261129-v0216-armadura";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -9,7 +9,7 @@ const kinds={armadura:"armor",escudo:"shield",arma:"weapon"};
 const weightNumbers={"muito-leve":0.125,leve:0.125,medio:0.5,pesado:1,"muito-pesado":2};
 export function categoryOf(it={}){
  const raw=String(it.category||it.weightCategory||it.weightClass||(typeof it.weight==="string"?it.weight:"")||"").toLowerCase().replaceAll(" ","-");
- return alias[raw]||raw||({"Roupas Simples":"muito-leve","Armadura Leve":"leve","Armadura Média":"medio","Armadura Pesada":"pesado"})[it.name]||"";
+ return alias[raw]||raw||({"Roupas Simples":"muito-leve","Armadura Leve":"leve","Armadura Média":"medio","Armadura Pesada":"pesado","Armadura Muito Pesada":"muito-pesado"})[it.name]||"";
 }
 export function weaponHands(it){
  if(it?.kind==="shield")return 1;
@@ -378,6 +378,20 @@ export function planCourageDeclaration(c,{activations=[],weaponCost=0,martialCos
  if(total>Number(c.courage||0))return {ok:false,error:"Coragem insuficiente: "+total+" declaradas."};
  return {ok:true,total,actor:{...c,courage:Number(c.courage||0)-total,courageRoundSpent:spent+total}};
 }
+/** v0.216: a proteção altera somente dano físico, não a DE ou a transferência de Temor. */
+export function hasVeryHeavyArmor(target){
+ return categoryOf(armorOf(target)||{})==="muito-pesado";
+}
+export function hasVeryHeavyIntegrity(target){
+ return hasVeryHeavyArmor(target)&&Number(armorOf(target)?.integrity||0)>0;
+}
+export function veryHeavyPhysicalDamage(result,target,physical,normalDamage){
+ if(!result?.success)return 0;
+ if(!physical||!hasVeryHeavyIntegrity(target))return normalDamage;
+ const mult=result.critical===4?2:1;
+ return Math.floor(Math.max(0,Number(result.e)||0)*mult/2);
+}
+
 export function weaponEffectOutcome(properties=[],target={},weapon=null){
  const effects=Array.isArray(properties)?properties:[];
  const notes=[];
@@ -386,8 +400,8 @@ export function weaponEffectOutcome(properties=[],target={},weapon=null){
   if(!isPoisonOnlyWeapon(weapon))return {ok:false,error:"Envenenar aqui exige Zarabatana."};
   applied.envenenado=true;notes.push("Zarabatana: 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento; controlar dose e duração manualmente.");
  }
- if(effects.includes("Cortante"))applied.sangramento=true;
- if(effects.includes("Perfurante"))notes.push("Perfurante: cada Pavor não anulado vale 1 dano à Integridade, sem somar o piso(P/2). Conferir escudo levantado e proteção psíquica.");
+ if(effects.includes("Cortante")&&!hasVeryHeavyArmor(target))applied.sangramento=true;
+ if(effects.includes("Perfurante")||effects.includes("Ruptura"))notes.push(hasVeryHeavyArmor(target)?"Muito Pesada: Ruptura física não acrescenta dano de Temor.":"Ruptura: cada Temor não anulado vale 1 dano à Integridade, sem somar o piso(T/2). Conferir escudo levantado e proteção psíquica.");
  if(effects.includes("Cravar")){
   const shield=(target?.items||[]).find(i=>i.kind==="shield"&&i.equipped);
   if(!shield||!["medio","pesado"].includes(weapon?.category))
@@ -399,7 +413,7 @@ export function weaponEffectOutcome(properties=[],target={},weapon=null){
  }
  for(const property of effects.filter(x=>["Contundente","Enganchar","Longa"].includes(x)))
   notes.push(property+": característica ativada; desfecho numérico/manobra exige procedimento do Narrador.");
- if(effects.includes("Cortante"))notes.push("Cortante: estado Sangramento aplicado mesmo com armadura, sem dano direto de condição.");
+ if(effects.includes("Cortante"))notes.push(hasVeryHeavyArmor(target)?"Muito Pesada: imune a Sangramento.":"Cortante: estado Sangramento aplicado mesmo com armadura, sem dano direto de condição.");
  return {ok:true,applied,notes};
 }
 /** Efeitos comuns: o gatilho e a habilitação continuam sendo responsabilidade da fonte. */

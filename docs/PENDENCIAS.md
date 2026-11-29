@@ -101,3 +101,6 @@ RESOLVIDO: Golpe Traumático segue a escala comum de dano à Vida; demais parâm
 RESOLVIDO: quantidade de Graus do trauma de Golpe Traumático e Hemomancia G2 — 1 Grau por Vida efetivamente perdida. Limite inferior e demais parâmetros ainda pendentes.
 
 DEFINIDO: cauterização terapêutica de Fogo remove Sangrando sem dano, via Medicina + Disciplina + Destreza. Não criar Perícia separada. PENDENTE: eventual procedimento específico de Grau, custo, DE e modificadores, se distinto dos procedimentos vigentes; não inventar valores. Trauma por Vida perdida confirmado pelo autor.
+
+## Armadura Muito Pesada — v0.215
+RESOLVIDO: Integridade G1 = 17; acesso no nível 1; retirada de imunidade física e da exigência Vigor 6/Atletismo 6; resistência a Ruptura e imunidade a Sangramento. RESOLVIDO na v0.216: preço 40 VT; dano físico dos Êxitos reduzido à metade e Temor não causa dano, inclusive Ruptura física. Escala de Integridade dos Graus superiores não alterada.

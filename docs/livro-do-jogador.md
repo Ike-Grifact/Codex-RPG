@@ -1082,8 +1082,9 @@ Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Peq
 | Proteções G1 | VT | Carga | Mod. de DE da armadura | Recurso material |
 |---|---:|---:|---:|---|
 | <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
-| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | −1 | 8 Integridade |
-| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | −2 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 10 | 2 | −1 | 8 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 15 | 3 | −2 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | 40 | 4 | −3 | 17 Integridade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
@@ -1106,12 +1107,12 @@ Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
 |---|---|---:|---:|---:|---:|---|
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
-| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (10), Punhal (2) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (10) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 7 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (10), Bastão Leve (2) | 17 | 3 | 22 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
@@ -1382,7 +1383,7 @@ Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e
 
 Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
 
-> **Exemplo:** Uma armadura Pesada de 12 VT, com 3/12 de Integridade, exige 6 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
+> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
 
 [Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
 
@@ -1522,7 +1523,7 @@ Efeitos de dano direto à Vida e procedimentos especiais seguem suas próprias r
 
 Consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras) para a Integridade por peso, modificadores de DE e afinidades de ataque.
 
-Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos.
+Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos. Contra armadura Muito Pesada, o dano físico dos Êxitos é reduzido à metade e o Temor não causa dano; consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras).
 
 > **Exemplo — Dano à Integridade**
 >
@@ -1617,9 +1618,9 @@ A DE indica o quanto é difícil acertar o personagem. A Integridade indica quan
 | Leve | 1 | 0 | 4 |
 | Média | 2 | −1 | 8 |
 | Pesada | 3 | −2 | 12 |
-| Muito Pesada (quando permitida) | 4 | −3 | Pendente |
+| Muito Pesada | 4 | −3 | 17 |
 
-A armadura Muito Pesada exige Vigor 6 e Atletismo 6 e possui imunidade natural ao dano físico comum; sua Integridade quantitativa ainda está pendente. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A redução protege a Integridade da armadura, não concede resistência geral à Vida. Ataques mágicos e manobras como Derrubar, Agarrar e Desarmar seguem suas próprias regras; não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
 
 <a id="afinidade-peso"></a>
 
@@ -1811,8 +1812,8 @@ O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance,
 
 | Tipo | Propriedade possível | Limite |
 |---|---|---|
-| **Cortante** | **Sangramento superficial** habilitado | Aplica o **estado Sangrando mesmo através da armadura**; a condição **não reduz Vida** nem causa dano periódico por si só |
-| **Ruptura** | Em acerto, cada Temor não anulado vale **1 dano à Integridade** da armadura, substituindo `⌊T/2⌋` (não soma os dois) | Não ignora armadura nem acrescenta dano direto à Vida. Escudo Arcano Psíquico ativo ou bloqueio físico frontal anula essa propriedade, não o dano básico |
+| **Cortante** | **Sangramento superficial** habilitado | Aplica o **estado Sangrando mesmo através da armadura**, exceto contra Muito Pesada; a condição **não reduz Vida** nem causa dano periódico por si só |
+| **Ruptura** | Em acerto, cada Temor não anulado vale **1 dano à Integridade** da armadura, substituindo `⌊T/2⌋` (não soma os dois) | Não ignora armadura nem acrescenta dano direto à Vida. Contra Muito Pesada, Temor não causa dano físico. Escudo Arcano Psíquico ativo ou bloqueio físico frontal anula essa propriedade, não o dano básico |
 | **Cravar** | Arma Média ou Pesada fica presa ao escudo físico após **acertar a DE** e **ativar a característica com a Perícia de arma correspondente, inclusive no crítico** | Declare **1 Coragem** por tentativa, respeitando Especialização e recuperação normal de crítico. Sem a Perícia, não ativa. Escudo Pesado exige arma Pesada. **Cada arma cravada aplica −1E cumulativo** em Levantar Escudo; o peso de cada arma presa é carregado com o escudo |
 | **Pesada** | Derrubar, com manobra ou crítico apropriado | Não derruba em toda rolagem |
 | **Longa** | Criar espaço, afastar ou desengajar com Antecipar especial | Custo e procedimento da técnica dependem de habilitação |

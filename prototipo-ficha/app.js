@@ -1874,6 +1874,7 @@ function equipmentFamily(item){
 }
 function equipmentWeight(item){
  const c=String(item.category||"").replace(/-/g,"_");
+ if(c==="muito_pesado")return "extremo";
  if(["muito_leve","leve","medio","pesado","extremo"].includes(c))return c;
  if(item.weight==="muito_leve")return "muito_leve";
  if(item.weight==="leve")return "leve";
@@ -2070,7 +2071,7 @@ function effectiveWeaponRange(item,skills=allOwnedSkills()){
  }
  function normalizedCatalogItem(entry){
  const type=entry.kind==="armor"?"armadura":entry.kind==="shield"?"escudo":entry.kind==="focus"?"foco":entry.kind==="kit"||entry.kind==="instrument"?"ferramenta":entry.kind==="weapon"||entry.kind==="firearm"?"arma":"outro";
- const weight=entry.category==="muito-leve"?"muito_leve":entry.category==="pesado"?"alto":entry.category==="medio"?"medio":"leve";
+ const weight=entry.category==="muito-leve"?"muito_leve":entry.category==="muito-pesado"?"extremo":entry.category==="pesado"?"alto":entry.category==="medio"?"medio":"leve";
  return normalizeItem({name:entry.name,type,weight,category:entry.category,grade:entry.grade,qty:1,
   max:entry.integrity?.max||0,hp:entry.integrity?.value||0,equipped:false,
   ammoRole:entry.ammoRole,ammoFamily:entry.ammoFamily,ammoTypes:entry.ammoTypes,ammoLotWeight:entry.ammoLotWeight,ammoMix:entry.ammoMix,position:entry.position,hands:entry.hands,
@@ -2442,8 +2443,12 @@ function normalize(v){
    "Roupas Simples":{0:2,3:2},
    "Armadura Leve":{3:4,5:4,7:4,10:4},
    "Armadura Média":{7:8,12:8,15:8},
-   "Armadura Pesada":{17:12,20:12}
+   "Armadura Pesada":{17:12,20:12},
+   "Armadura Muito Pesada":{0:17}
   };
+  // v0.217: atualizar somente a referência de preço das peças G1 do catálogo; não cobrar novamente.
+  const prices={"Armadura Média":10,"Armadura Pesada":15};
+  if(Object.hasOwn(prices,item.catalogId))item.priceVT=prices[item.catalogId];
   const map=updates[item.catalogId||item.name],nextMax=map?.[item.max];
   if(nextMax!==undefined){
    const loss=Math.max(0,item.max-item.hp),newMax=nextMax;
@@ -2857,7 +2862,6 @@ function canEquipArmor(s=state,it=null){
  if(s.race==="runa_espinhos")return false; // Runa Espinhos: armadura física proibida.
  const minLevel=it.grade===4?20:it.grade===3?10:it.grade===2?5:1;
  if(s.level<minLevel)return false;
- if(it.weight==="extremo"&&((s.attributes.vigor||0)<6||(s.practices.atletismo||0)<6))return false;
  return true;
 }
 // Bônus de Maestria em Escudos: apenas uma peça física equipada recebe os bônus.
@@ -5420,11 +5424,11 @@ function renderInventory(){
    (it.weight==="leve"?'<div class="fp-item-hint"><strong>Leve:</strong> 0 DE em todas as defesas; resistência disponível desde Grau 3.</div>':"")+
    (it.weight==="medio"?'<div class="fp-item-hint"><strong>Média:</strong> −1 DE; resistência específica desde Grau 2.</div>':"")+
    (it.weight==="alto"?'<div class="fp-item-hint"><strong>Pesada:</strong> −2 DE; resistência no Grau 2, segunda resistência no Grau 3.</div>':"")+
-   (it.weight==="extremo"?'<div class="fp-item-hint"><strong>Muito Pesada:</strong> −3 DE, exige Vigor 6/Atletismo 6 e tem imunidade física em QUALQUER Grau. G4 pode acumular imunidade elemental sobre a resistência de G2.</div>':"")+
+   (it.weight==="extremo"?'<div class="fp-item-hint"><strong>Muito Pesada:</strong> −3 DE; G1: 17 de Integridade, na Integridade, metade do dano físico dos Êxitos; Temor não causa dano físico, inclusive Ruptura; imune a Sangramento. Sem resistência geral à Vida ou imunidade a manobras. Disponível desde nível 1, 40 VT. G4 pode acumular imunidade elemental sobre a resistência de G2.</div>':"")+
    (canResist1?`<div class="fp-item-hint"><label>Resistência elemental da peça: <input type="text" data-item-field="elementalResistance" data-id="${esc(it.id)}" value="${esc(it.elementalResistance)}" maxlength="70" placeholder="Elemento autorizado"></label></div>`:"")+
    (canResist2?`<div class="fp-item-hint"><label>Segunda resistência (Pesada Grau 3+): <input type="text" data-item-field="secondResistance" data-id="${esc(it.id)}" value="${esc(it.secondResistance)}" maxlength="70" placeholder="Outro elemento da peça"></label></div>`:"")+
    (canImmunize?`<div class="fp-item-hint"><label>Imunidade elemental adicional (Muito Pesada G4): <input type="text" data-item-field="specificImmunity" data-id="${esc(it.id)}" value="${esc(it.specificImmunity)}" maxlength="70" placeholder="Elemento específico; soma à resistência"></label></div>`:"")+
-   '<div class="fp-item-hint">Acesso por Grau: G1 desde nível 1 · G2 desde 5 · G3 desde 10 · G4 desde 20. Integridade G1 do catálogo: Leve 4, Média 8, Pesada 12 (valores de playtest). Nos graus superiores sem valor documentado, Integridade PENDENTE.</div>'
+   '<div class="fp-item-hint">Acesso por Grau: G1 desde nível 1 · G2 desde 5 · G3 desde 10 · G4 desde 20. Integridade G1 do catálogo: Leve 4, Média 8, Pesada 12, Muito Pesada 17. Nos graus superiores sem valor documentado, Integridade PENDENTE.</div>'
   );
   const shieldIntegrity=it.type==="escudo"?shieldIntegrityDisplay(it):null;
   const shieldMasteryHint=it.type!=="escudo"?"":(
@@ -6128,7 +6132,7 @@ function onClick(event){
  case "equip":{
   const it=state.items.find(x=>x.id===id);if(!it)return;
   if(it.type==="escudo"&&it.shieldGrounded){toast("Escudo no chão: confirme primeiro a recuperação conforme Arremesso de Armas.");return;}
-  if(!it.equipped&&it.type==="armadura"&&!canEquipArmor(state,it)){toast(state.race==="runa_espinhos"?"Runa Espinhos não pode equipar armaduras físicas.":"Não pode equipar: G2 exige nível 5, G3 nível 10, G4 nível 20; Muito Pesada exige Vigor 6 e Atletismo 6.");return;}
+  if(!it.equipped&&it.type==="armadura"&&!canEquipArmor(state,it)){toast(state.race==="runa_espinhos"?"Runa Espinhos não pode equipar armaduras físicas.":"Não pode equipar: G2 exige nível 5, G3 nível 10, G4 nível 20.");return;}
   if(!it.equipped&&it.type==="armadura"){const next=state.items.map(x=>x.type==="armadura"?{...x,equipped:x===it}:x);if(bodyLoad(next)>bodyCapacity()+1e-9){toast("Capacidade corporal insuficiente para esta armadura.");return;}for(const other of state.items)if(other.type==="armadura"&&other!==it)other.equipped=false;} // Restrição técnica da ficha; sobreposição é PENDENTE.
   if(it.ammoRole==="container"){setItemPosition(it,itemPosition(it)==="quick"?"bag":"quick");}
   else if(it.ammoRole==="supply"){toast("Munições de reserva são transferidas para o recipiente.");return;}
