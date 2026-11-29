@@ -50,3 +50,7 @@ Publicação documental das decisões aprovadas v0.196, v0.197, v0.201 e v0.203.
 
 ## ROL-04 — DEFINIDO — divulgação da DE (28/11/2026)
 Fonte: decisão autoral nesta conversa, [v0.206](srd-continuidade-v0.206.md), redação aprovada explicitamente. DE inimiga oculta durante conflitos, descoberta pelas tentativas para incentivar ação conjunta; DE de testes fora de conflitos informada antes de rolar. Substitui instrução genérica de anunciar DE no passo a passo do Livro do Jogador. Cálculo e resolução não mudam. Procedimentos específicos de perigos ambientais preservados por não se referirem a DE inimiga; interpretação indicada no adendo. Revisão editorial: Desenvolvendo suas Aptidões, com exemplo de builds e potencial bruto. Publicação documental seletiva.
+
+
+## LIV-01 e FUR-07 — DEFINIDO (28/11/2026)
+Fonte: decisão autoral nesta conversa, [v0.207](srd-continuidade-v0.207.md). Livro: itens/VT antes da construção; narrativa antes de combate, ambos depois da criação. Ocultação conjunta: transferir dados para auxiliar aliado, limites e resultados próprios. Busca conjunta: reunir correspondências dos mantidos de cada participante. Dado superior pode localizar inferior com os mesmos símbolos; esclarecimento autoral: d4 tem 1A isolado como única face exclusiva, 1E corresponde a 1E superior independentemente da numeração; substitui exclusividade de mesmo tipo de FUR-01. A regra de comparação de faces do mesmo tipo e demais efeitos permanecem. Ressalvas de interpretação no adendo, sem nova compra ou custo.

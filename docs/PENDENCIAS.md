@@ -45,3 +45,7 @@ PUB-01/PUB-02: livros e verbetes públicos sincronizados. Compra no criador, cat
 
 ## v0.206 — publicação editorial seletiva
 A divulgação da DE dos inimigos está DEFINIDA; não constitui nova pendência autoral. A revisão dos livros não valida as ferramentas: visibilidade de DE no simulador e Foundry não verificada. PR #226 permanece separado.
+
+
+## v0.207 — esclarecimentos operacionais de Furtividade conjunta
+RESOLVIDO: a única face exclusiva do d4 é 1A isolado; correspondência por símbolos, não número da face. Ainda a esclarecer: fase da transferência de dados, sem duplicação (proposta antes da rolagem); alcance da divulgação de pontos de procura/posição e eventual persistência de correspondências entre ações. As decisões expressas de cooperação e dado superior estão DEFINIDAS; não reabrir. Ver [v0.207](srd-continuidade-v0.207.md).
