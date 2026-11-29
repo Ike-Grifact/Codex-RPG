@@ -154,3 +154,7 @@ IMPLEMENTADO (estático): listas, tags e material de comparação HTML expansív
 
 ## Navegação do livro único — 29/11/2026
 IMPLEMENTADO: capítulos do Narrador integrados ao livro.html; rota narrador.html compatível com âncoras antigas; cabeçalho sticky, atalhos e sumário compensados pela altura do cabeçalho; lista e conteúdo Em revisão unificados. Validação estática; validação visual em navegador pendente. Sem alteração de mecânicas, fichas, simulador ou Foundry.
+
+
+## Equipar armaduras e Carga corporal — 29/11/2026
+IMPLEMENTADO (inspeção estática): o criador de personagens já verifica bodyLoad(next) contra bodyCapacity() no ato de equipar. O criador de conflitos possui controle de carga total e restrições de origem/Grau, mas não foi encontrada verificação equivalente de compartimento corporal no ato de equipar. DIVERGÊNCIA DE IMPLEMENTAÇÃO: conferir a paridade em etapa de automações; nenhuma alteração funcional nesta revisão editorial, nem validação em navegador.

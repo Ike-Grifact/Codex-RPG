@@ -112,3 +112,7 @@ NÃO RECUPERADO: classificações, exemplos e intervalos da tabela narrativa DE 
 
 ## Revisão do site — esclarecimento posterior
 O autor confirmou apenas o máximo 30 para DE narrativa; não tratar a tabela original como nova pendência de design. A verificação de materiais está nas listas de revisão do site e na auditoria editorial.
+
+
+## Revisão editorial — Muito Pesada
+DEFINIDO: capacidade corporal exigida ao equipar; não reabrir valores de Carga nem requisitos de nível. Demais incorreções do parágrafo apontadas pelo autor sem especificação: confirmar quais propriedades estão em desacordo antes de alterar regras aprovadas. Revisão de paridade do criador de conflitos quanto à Carga corporal é tarefa de implementação, não pendência de design.

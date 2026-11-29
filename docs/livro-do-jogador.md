@@ -965,7 +965,7 @@ Todo personagem começa com 5 Cargas no corpo e 3 na mochila. Cada Grau de Forç
 >
 > Vigor 1 ainda não completa um par de Graus.
 
-Equipamentos vestidos, armas nas mãos e itens de acesso rápido dividem a capacidade corporal; não são espaços extras.
+Equipamentos vestidos, armas nas mãos e itens de acesso rápido dividem a capacidade corporal; não são espaços extras. Uma armadura só pode ser equipada se houver Carga corporal disponível para ela e para os outros equipamentos no corpo. A capacidade corporal é 5 + Força + piso(Vigor/2); o espaço da mochila é separado.
 
 #### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Compartimentos e acesso rápido
 
@@ -984,9 +984,9 @@ Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um l
 
 O peso na ficha serve para descobrir quais ataques têm **Vantagem ou Desvantagem** contra você. O que determina seu peso é a **armadura equipada**, não a mochila.
 
-| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada |
-|---|---|---|
-| **Leve** | **Médio** | **Pesado** |
+| Armadura Leve | Armadura Média | Armadura Pesada | Armadura Muito Pesada |
+|---|---|---|---|
+| **Leve** | **Médio** | **Pesado** | **Muito Pesado** |
 
 Encher a mochila não transforma uma armadura Leve em Pesada. **Runa Espinhos são sempre Pesados.** Carga mede espaço ocupado; Peso indica a categoria usada nas afinidades de ataque.
 
@@ -1157,7 +1157,11 @@ A DE indica o quanto é difícil acertar o personagem. A Integridade indica quan
 | Pesada | 3 | −2 | 12 |
 | Muito Pesada | 4 | −3 | 17 |
 
-A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A redução protege a Integridade da armadura, não concede resistência geral à Vida. Ataques mágicos e manobras como Derrubar, Agarrar e Desarmar seguem suas próprias regras; não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+A armadura Muito Pesada G1 está disponível desde o nível 1, mas, para equipá-la, você precisa ter espaço para suas 4 Cargas na capacidade corporal, incluindo os demais equipamentos vestidos, empunhados e de acesso rápido. A mochila não amplia esse limite. Consulte [Capacidade de carga](#capacidade-de-carga).
+
+**Proteção da armadura Muito Pesada.** Com Integridade disponível, a armadura Muito Pesada reduz à metade o dano físico dos Êxitos, após o multiplicador crítico e com arredondamento para baixo. O Temor não causa dano físico à sua Integridade, inclusive por Ruptura, mas continua contando para a DE e a transferência de recursos. A armadura é imune a Sangramento. Essa proteção não reduz diretamente o dano à Vida nem concede imunidade geral a ataques físicos, mágicos ou manobras. Não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. Consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+
+O Grau pode acrescentar propriedades conforme o tipo da armadura; não altera automaticamente o modificador de DE. A escala geral de Integridade dos Graus superiores permanece em revisão.
 
 ### Reparando armaduras
 
