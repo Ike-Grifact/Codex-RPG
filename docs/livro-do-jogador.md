@@ -858,25 +858,75 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 
 ### A economia do mundo
 
-No mundo do Codex, não existe dinheiro convencional. O **Valor de Troca (VT)** representa a riqueza que você possui em materiais, mercadorias e outros bens que podem ser negociados. VT é distinto do XP.
+No mundo do Codex, não existe dinheiro convencional. A riqueza é representada pelo **Valor de Troca (VT)** dos bens e materiais que você possui.
 
-Nada é considerado desperdício quando ainda pode ser aproveitado. Madeira, tecidos, peles, minérios e componentes de criaturas podem servir à fabricação de ferramentas, alimentos, medicamentos, equipamentos e outros produtos. Possuir vários materiais de pequeno valor não impede que você os utilize para adquirir algo mais valioso. A raridade e as possibilidades de utilização de um material influenciam seu valor, independentemente de seu tamanho.
+Nada é desperdiçado quando ainda pode ser aproveitado. A madeira pode servir à construção, as peles à fabricação de vestimentas e os componentes de criaturas à produção de medicamentos e outros recursos. Quanto mais raro e útil um material, maior pode ser seu valor, independentemente de seu tamanho.
 
-As grandes cidades comerciais reúnem pessoas capazes de reconhecer o valor de materiais raros. Um objeto pouco valorizado em um vilarejo pode ser muito cobiçado em uma cidade que compreenda suas propriedades.
+Você pode reunir diversos materiais de pequeno valor para adquirir algo mais valioso. Entretanto, nem todos os povos compreendem o valor dos mesmos recursos. As grandes cidades comerciais possuem mercadores e especialistas capazes de reconhecer riquezas que passariam despercebidas em pequenos vilarejos.
 
 ### Bancos e Selos de Troca
 
-Transportar toda a sua riqueza em mercadorias nem sempre é conveniente ou seguro. Os bancos permitem depositar bens e receber **Selos de Troca**, que representam o valor mantido sob sua guarda. O banco cobra uma taxa única de **10% do valor depositado**, destinada ao serviço e à garantia dos bens. Essa taxa é cobrada uma única vez por depósito, não é recorrente e não é cobrada novamente pela utilização do selo. Os Selos de Troca podem ser utilizados em qualquer cidade que faça parte dos tratados humanos.
+Para evitar transportar grandes quantidades de materiais durante suas viagens, você pode depositar suas riquezas em um banco e receber **Selos de Troca**.
 
-**Exemplo:** ao depositar bens avaliados em 100 VT, a taxa é de 10 VT e você recebe um Selo de Troca representando 90 VT.
+Os bancos cobram uma taxa única de 10% do valor depositado pelo serviço e pela garantia dos bens. Os selos representam o valor restante e são aceitos em todas as cidades pertencentes aos tratados humanos. Não há cobrança recorrente nem nova taxa pelo uso do selo.
 
-O maior banco encontra-se em **Arcanum**. A riqueza acumulada em seus depósitos faz com que seja frequentemente alvo de ataques. Por consequência, conta com alguns dos melhores guardas e oferece boas recompensas a quem aceita escoltar suas mercadorias. Para muitos aventureiros, essas escoltas são oportunidades de conquistar riqueza e reconhecimento.
+Por exemplo, ao depositar 1.000 VT, você recebe um selo equivalente a 900 VT.
 
-Como Aprendiz, você inicia com **25 VT**. Após escolher as Aptidões mínimas, compre seus primeiros equipamentos antes da distribuição livre de XP e Perícias. Consulte o catálogo para preços, Cargas e requisitos.
+O maior banco do mundo encontra-se em Arcanum. Suas riquezas atraem constantes ameaças, razão pela qual possui alguns dos melhores guardas e oferece generosas recompensas pela escolta de suas mercadorias.
 
-### O que você pode adquirir
+### Construindo seu patrimônio
 
-O patrimônio de um personagem não se limita ao que consegue carregar consigo. Antes de distribuir seu XP livre, pense nos equipamentos e suprimentos que deseja levar para a aventura.
+Sua jornada não precisa se limitar à aquisição de armas e armaduras. Ao longo de suas aventuras, você poderá construir um patrimônio, adquirir casas e terrenos, estabelecer oficinas, contratar escudeiros e obter meios de transporte próprios.
+
+| Bens e propriedades | VT |
+| --- | ---: |
+| Cavalo | 100 |
+| Moradia simples | 30.000 |
+| Animal exótico raro | 30.000 |
+| Montaria voadora | 30.000 |
+| Veículo | 60.000 |
+
+### Contratando serviços
+
+Nem sempre você possuirá os conhecimentos, o tempo ou os recursos necessários para realizar determinada tarefa. Contratar profissionais pode ser uma alternativa para superar essas dificuldades.
+
+| Serviço | VT |
+| --- | ---: |
+| Pernoite em estalagem | 5 |
+| Diária de serviço especializado | 300 |
+| Contratação por um ano | 10.000 |
+
+O pernoite em uma estalagem garante apenas um lugar para dormir. Alimentação, conforto e outros serviços possuem valores que variam conforme a região e o luxo do estabelecimento. A contratação pontual também depende da especialização do profissional.
+
+### Viajando pelo mundo
+
+Existem diferentes maneiras de atravessar as terras do Codex. A distância, o conforto e a tecnologia empregada determinam o custo da viagem.
+
+| Transporte | VT por km |
+| --- | ---: |
+| Carruagem comum | 1 |
+| Carruagem confortável | 2 |
+| Carruagem voadora | 100 |
+| Veículo voador | 1.000 |
+
+Uma viagem de carruagem comum de 10, 20 ou 50 km custa 10, 20 ou 50 VT, respectivamente.
+
+Você também pode alugar um cavalo por 50 VT. Caso o animal morra, deverá pagar outros 50 VT pela perda. Aqueles que não cumprem esse compromisso podem encontrar seus rostos estampados em cartazes de procura, com uma recompensa de 50 VT por sua captura.
+
+### Criaturas exóticas
+
+Algumas criaturas são tão raras que sua aquisição pode representar a conquista de uma vida inteira. Entretanto, comprá-las não é o único caminho. Aventureiros especializados podem dedicar-se à captura e à domesticação dessas criaturas.
+
+| Ação | DE experimental |
+| --- | ---: |
+| Capturar criatura exótica | 30 |
+| Domar individualmente | 18 |
+
+Capturar uma criatura não significa domesticá-la. Desenvolver as Perícias necessárias será fundamental para estabelecer esse vínculo. As dificuldades acima ainda estão em playtest e não substituem as regras de domesticação de criaturas comuns.
+
+### Seus primeiros equipamentos
+
+Como Aprendiz, você começa sua jornada com **25 VT**. Antes de pensar em grandes propriedades ou montarias extraordinárias, considere os equipamentos que permitirão sobreviver às suas primeiras aventuras. Após escolher as Aptidões mínimas, compre seus primeiros equipamentos antes da distribuição livre de XP e Perícias. VT e XP são recursos distintos. Consulte o catálogo para preços, Cargas e requisitos.
 
 | Categoria | Exemplos |
 |---|---|
@@ -888,50 +938,6 @@ O patrimônio de um personagem não se limita ao que consegue carregar consigo. 
 | Cosméticos e adornos | Vestimentas e acessórios de aparência |
 | Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
 | Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
-| Transporte de maior porte | Veículos e montarias |
-| Propriedades | Casas, terrenos e oficinas |
-| Mobiliário | Móveis e equipamentos para propriedades |
-| Serviços e acompanhantes | Escudeiros, ajudantes e escoltas |
-
-Ao longo da jornada, você poderá adquirir uma casa, estabelecer uma oficina, comprar terras ou contratar pessoas para auxiliá-lo. Essas possibilidades representam conquistas futuras e não são necessárias para começar a aventura. Preços e disponibilidade de bens e serviços não cadastrados seguem suas regras próprias.
-
-### Serviços e hospedagem
-
-| Serviço | Valor de Troca |
-| --- | --- |
-| Pernoite em estalagem (apenas lugar para dormir) | 5 VT |
-| Serviço especializado por diária (contratação parcelada) | 300 VT |
-| Contratação de uma pessoa por um ano | 10.000 VT |
-
-Os demais serviços variam de preço conforme a região e o luxo; a diária de serviço depende da especialização do profissional.
-
-### Propriedades, montarias e veículos
-
-| Bem ou serviço | Valor de Troca |
-| --- | --- |
-| Compra de cavalo | 100 VT |
-| Aluguel de cavalo | 50 VT |
-| Moradia simples | 30.000 VT |
-| Animal exótico raro | 30.000 VT |
-| Montaria voadora | 30.000 VT |
-| Veículo | 60.000 VT |
-
-Se um cavalo alugado morrer, o responsável deverá pagar 50 VT adicionais pela morte do animal. Caso não pague, serão divulgados cartazes de procura com recompensa de 50 VT por sua captura.
-
-### Viagens e transporte
-
-| Meio de transporte | Preço por km |
-| --- | --- |
-| Carruagem comum | 1 VT |
-| Carruagem com maior conforto | 2 VT |
-| Carruagem voadora | 100 VT |
-| Veículo voador | 1.000 VT |
-
-Uma viagem de carruagem comum de 10, 20 ou 50 km custa 10, 20 ou 50 VT, respectivamente.
-
-### Captura e domesticação de criaturas exóticas
-
-**Em playtest:** capturar uma criatura exótica possui DE 30; domá-la individualmente possui DE 18. Essas dificuldades ainda serão balanceadas. Captura e domesticação são etapas distintas; a aquisição de uma criatura não concede automaticamente as Perícias de Domar ou de Montaria. As regras de domesticação de criaturas comuns permanecem inalteradas.
 
 ### Exemplos de equipamentos iniciais
 
