@@ -134,3 +134,6 @@ Golpe Traumático: conversão convencional de dano à Vida registrada; efeito de
 NÃO IMPLEMENTADO: debilitação de Práticas proporcional à Vida efetivamente perdida (1 Grau por Vida), em Golpe Traumático e Hemomancia G2. Nenhuma alteração de código.
 
 NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Medicina + Disciplina + Destreza; tratamento dos traumas e redução proporcional à Vida. Alteração documental, sem alteração de rolador, catálogo comprável, simulador ou Foundry.
+
+## Consulta do Codex Genético — revisão didática 29/11/2026
+IMPLEMENTADO: mapa-consulta.html reutiliza gene-graph.js e catálogo da ficha, sem executar inicialização, compra ou salvamento da ficha em modo consulta. Validação estática realizada; testar navegação, zoom, pesquisa e celular no navegador antes de classificar como VALIDADO. Modo narrativo por faixas documentado, sem conversão automática de alcance/área/deslocamento.

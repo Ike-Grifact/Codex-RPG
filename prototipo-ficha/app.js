@@ -1374,6 +1374,32 @@ const CARD_REQUIREMENTS={
  "armas-leves": "Disciplina 1",
  };
 
+// Consulta editorial: usa o mesmo catálogo, afinidades e renderizador, sem iniciar ficha nem acessar salvamento.
+const bookGeneRoot=document.getElementById("book-gene-map");
+if(bookGeneRoot){
+ const sourceNodes=Object.entries(GROUPS).flatMap(([type,rows])=>rows.map(([key,name])=>({type,key,id:type+":"+key,name,grade:"—",dice:[],label:"Aptidão; consulte os Graus no Livro do Jogador"})));
+ const rows=SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id));
+ const nodes=[...sourceNodes,...rows.map(([id,name,description,cost])=>({type:"skill",id,name,state:cost==null?"locked":"available",label:CARD_REQUIREMENTS[id]||"Consulte o verbete"}))];
+ const detail=document.getElementById("book-gene-detail"),query=document.getElementById("book-gene-search");
+ let selected="",showFuture=true;
+ function describe(id){
+  detail.replaceChildren();
+  const node=nodes.find(n=>n.id===id);
+  if(!node){detail.textContent="Selecione uma Aptidão ou Perícia para consultar.";return;}
+  const title=document.createElement("h2");title.textContent=node.name;detail.append(title);
+  const p=document.createElement("p");
+  const row=rows.find(r=>r[0]===id);
+  if(!row){p.textContent="Aptidão. As conexões mostram afinidades temáticas, não requisitos. Consulte Graus e aplicações no Livro do Jogador.";detail.append(p);return;}
+  p.textContent="XP: "+(row[3]==null?"pendente":row[3])+" · Requisitos: "+(CARD_REQUIREMENTS[id]||"consulte o verbete");detail.append(p);
+  const desc=document.createElement("p");desc.textContent=row[2];detail.append(desc);
+  const permalink=SKILL_PERMALINKS[id];if(permalink){const a=document.createElement("a");a.href="../pericias/"+permalink+".html";a.target="_blank";a.rel="noopener";a.textContent="Consultar verbete completo";detail.append(a);}
+ }
+ function render(){window.CodexGeneGraph.render(bookGeneRoot,{skills:nodes,branches:SKILL_BRANCHES,affinity:SKILL_AFFINITY,selected,filter:"all",query:query.value,showFuture,edit:false,onSelect:id=>{selected=id;describe(id);render();}});}
+ query.addEventListener("input",render);
+ bookGeneRoot.addEventListener("click",event=>{if(event.target.closest('[data-action="gene-future"]')){showFuture=!showFuture;render();}});
+ render();describe("");return;
+}
+
 const CARD_EFFECTS={
  "maos-leves":"Em combate, remove itens de inventário inimigo (armas, escudos ou armaduras), rolando Disciplina + Furtividade. DE = DE inimiga + Grau do item + peso, somente se equipado. Ex.: DE 3 + item G1 equipado Leve = DE 5; Médio = DE 6. A combinação de duas Práticas é exceção específica desta Perícia e não é habilitada genericamente.",
  "pericia-armadilha":"Concede Vantagem ao armar ou desarmar armadilhas; os testes utilizam Proteção. Vantagem segue a regra geral de +1A e não concede dado extra.",

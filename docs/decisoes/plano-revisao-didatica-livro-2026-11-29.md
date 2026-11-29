@@ -1,6 +1,6 @@
 # Plano de revisão didática do Livro do Jogador — 29/11/2026
 
-**Fonte:** decisões autorais nesta conversa. **Estado: DEFINIDO quanto à estrutura editorial; implementação do plano ainda não iniciada.** Não substitui regras vigentes nem o PR #237 (armaduras).
+**Fonte:** decisões autorais nesta conversa. **Estado: DEFINIDO quanto à estrutura editorial; reorganização inicial implementada na branch de revisão.** Não substitui regras vigentes nem o PR #237 (armaduras).
 
 ## Organização aprovada
 
@@ -18,7 +18,7 @@
 
 **DEFINIDO — correção autoral posterior de 29/11/2026:** esta seção pertence à parte narrativa do Livro do Mestre, não ao início do Livro do Jogador. Incluir tabela de DE e concepção de cenas narrativas com opções de superar DEs ou acumular Êxitos. Distinguir teste simples (uma DE), conflito por etapas (DEs sucessivas) e conflito por acúmulo (meta de Êxitos). Os exemplos de cenas são ilustrativos. Preservar a resolução vigente E + T não anulado >= DE para testes comuns, com consequências do Temor. Não confundir Êxitos com Temor na meta de acúmulo.
 
-**NÃO RECUPERADO:** tabela numérica vigente de dificuldades narrativas e procedimentos quantitativos de acúmulo não localizados nos trechos consultados de docs/livro-do-jogador.md, docs/livro-do-mestre.md, docs/SRD-ATUAL.md e docs/srd-playtest-nivel-1-v1.0.md. Recuperar registros históricos antes de decidir novos valores, condições de avanço, duração, consequências, relação entre DE e acúmulo e aplicação do Temor. Não inferir aprovação desses detalhes.
+**EXPERIMENTAL — RECUPERADO:** narrador.html, seção Preparar dificuldades e desafios: DE 1–2 comum, DE 3 exige treinamento, DE 4 excepcional para Aprendizes. Não há escala definitiva recuperada nem procedimentos quantitativos de acúmulo nos trechos consultados. Recuperar registros históricos antes de decidir novos valores, condições de avanço, duração, consequências, relação entre DE e acúmulo e aplicação do Temor. Não inferir aprovação desses detalhes.
 
 ## Modo narrativo — distâncias sem mapa tático
 
