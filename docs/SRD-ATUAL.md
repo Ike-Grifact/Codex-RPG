@@ -129,3 +129,7 @@ Autor aprovou a redação final da seção Equipamentos, compras e Valor de Troc
 
 ## Ordem editorial da Parte II — 29/11/2026
 Decisão autoral desta conversa: após os Conhecimentos, apresentar Equipamentos, compras e VT, depois Raças e linhagens, e finalmente a criação do personagem. Separadas as seções de linhagens e criação no HTML e Markdown; identidade e roteiro de preenchimento começam na criação. Mantidos os IDs de navegação legados. Notas de kits e carga já presentes apenas no Markdown foram deslocadas para o bloco de equipamentos, preservando integralmente seus valores, estados e ressalvas; divergência preexistente de conteúdo entre formatos não resolvida nesta revisão. Sem nova regra ou mudança nas ferramentas.
+
+
+## Revisão visual do capítulo de equipamentos — 29/11/2026
+Decisão autoral: explicar capacidade de carga antes dos itens e recuperar os ícones. Reunidos os diagramas e as regras de capacidade, compartimentos, peso e sobrecarga na abertura de Equipamentos, compras e VT; nos Atributos permanece referência. Ícones SVG oficiais reaproveitados em títulos, categorias, armas, armaduras e pacotes; diagramas de depósito e orçamento inicial usam o padrão visual de recursos do livro. Mantidos preços, limites, estados, âncoras de navegação e notas técnicas existentes. Sem novas regras, ativos externos ou mudanças de ferramentas. Validação textual/estrutural; renderização e impressão não verificadas.

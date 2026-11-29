@@ -528,51 +528,7 @@ Toda rolagem inclui pelo menos um dado de Atributo entre os **rolados**, mesmo q
 
 ### Do Atributo à ficha — recursos e capacidades
 
-Os Graus dos Atributos determinam as capacidades abaixo. O equipamento e as Perícias podem modificar alguns desses valores. Primeiro, descubra quanto você pode carregar e qual é seu peso em combate; depois, calcule Defesa, Movimento e Vida. Os exemplos desta seção permitem preencher esses campos da ficha sem consultar outras partes do livro.
-
-#### Capacidade de carga
-
-A capacidade de carga diz quanto equipamento você consegue levar na aventura. Cada item ocupa **Cargas**.
-
-| Categoria | Carga |
-|---|---:|
-| Muito Leve | **0,5** |
-| Leve | **1** |
-| Médio | **2** |
-| Pesado | **3** |
-| Muito Pesado | **4** |
-
-Itens Muito Leves guardados aparecem em Itens Pequenos na mochila e contam para sua capacidade. Dois ocupam 1 Carga. A carga não altera a categoria de peso em combate.
-
-Todo personagem começa com 5 Cargas no corpo e 3 na mochila. Cada Grau de Força acrescenta 1 Carga ao corpo; a cada dois Graus de Vigor, ganhe mais 1 Carga.
-
-> **Exemplo — Força 2, Vigor 1:**
->
-> | Compartimento | Inicial | Acréscimo | Total |
-> |---|---:|---:|---:|
-> | Corpo | 5 | +2 de Força | 7 |
-> | Mochila | 3 | — | 3 |
-> | Capacidade total | 8 | +2 | **10 Cargas** |
->
-> Vigor 1 ainda não completa um par de Graus.
-
-Equipamentos vestidos, armas nas mãos e itens de acesso rápido dividem a capacidade corporal; não são espaços extras.
-
-#### Peso do personagem
-
-O peso na ficha serve para descobrir quais ataques têm **Vantagem ou Desvantagem** contra você. O que determina seu peso é a **armadura equipada**, não a mochila.
-
-| Armadura Leve | Armadura Média | Armadura Pesada |
-|---|---|---|
-| **Leve** | **Médio** | **Pesado** |
-
-Encher a mochila não transforma uma armadura Leve em Pesada. **Runa Espinhos são sempre Pesados.** Carga mede espaço ocupado; Peso indica a categoria usada nas afinidades de ataque.
-
-#### Sobrecarga
-
-Ao atingir **100% ou mais da capacidade total**, você fica sobrecarregado: **−2E nos testes afetados** e **movimento reduzido pela metade**.
-
-**Exemplo:** 10 metros passam a **5 metros**. Sua DE e sua categoria de peso não mudam.
+Os Graus dos Atributos determinam as capacidades abaixo. O equipamento e as Perícias podem modificar alguns desses valores. A Força e o Vigor também aumentam a capacidade de carga; consulte o capítulo de equipamentos para calcular o espaço disponível, o peso e a sobrecarga. Consulte [Capacidade de carga](#capacidade-de-carga).
 
 #### Defesa
 
@@ -856,7 +812,75 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 
 ## Equipamentos, compras e Valor de Troca (VT)
 
-### A economia do mundo
+<a id="capacidade-de-carga"></a>
+<a id="peso-atributos"></a>
+
+### <img src="../assets/icons/codex/status-peso.svg" width="20" height="20" alt=""> Capacidade de carga
+
+A capacidade de carga diz quanto equipamento você consegue levar na aventura. Cada item ocupa **Cargas**.
+
+| Categoria | Carga |
+|---|---:|
+| Muito Leve | **0,5** |
+| Leve | **1** |
+| Médio | **2** |
+| Pesado | **3** |
+| Muito Pesado | **4** |
+
+Itens Muito Leves guardados aparecem em Itens Pequenos na mochila e contam para sua capacidade. Dois ocupam 1 Carga. A carga não altera a categoria de peso em combate.
+
+Todo personagem começa com 5 Cargas no corpo e 3 na mochila. Cada Grau de Força acrescenta 1 Carga ao corpo; a cada dois Graus de Vigor, ganhe mais 1 Carga.
+
+> **Exemplo — Força 2, Vigor 1:**
+>
+> | Compartimento | Inicial | Acréscimo | Total |
+> |---|---:|---:|---:|
+> | Corpo | 5 | +2 de Força | 7 |
+> | Mochila | 3 | — | 3 |
+> | Capacidade total | 8 | +2 | **10 Cargas** |
+>
+> Vigor 1 ainda não completa um par de Graus.
+
+Equipamentos vestidos, armas nas mãos e itens de acesso rápido dividem a capacidade corporal; não são espaços extras.
+
+#### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Compartimentos e acesso rápido
+
+| Compartimento | Limite |
+|---|---|
+| Corpo | 5 Cargas iniciais, incluindo equipamentos vestidos, mãos e saque rápido |
+| Saque rápido | 3 espaços, dentro da carga corporal; cada aljava ou estojo ocupa 1 |
+| Mãos | 2 mãos, dentro da carga corporal |
+| Mochila | 3 Cargas adicionais, incluindo recursos físicos de troca |
+
+Os espaços de saque rápido e as mãos não aumentam com a tolerância de carga. Todos os equipamentos transportados contam, inclusive armaduras, focos, escudos, recipientes e seus projéteis. Não conte uma munição duas vezes. Exceder a capacidade de um compartimento exige reorganização mesmo quando ainda existe espaço no outro.
+
+Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos físicos de troca: 10 VT ocupam 1 Carga, proporcionalmente.
+
+#### <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> Peso do personagem
+
+O peso na ficha serve para descobrir quais ataques têm **Vantagem ou Desvantagem** contra você. O que determina seu peso é a **armadura equipada**, não a mochila.
+
+| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada |
+|---|---|---|
+| **Leve** | **Médio** | **Pesado** |
+
+Encher a mochila não transforma uma armadura Leve em Pesada. **Runa Espinhos são sempre Pesados.** Carga mede espaço ocupado; Peso indica a categoria usada nas afinidades de ataque.
+
+<a id="sobrecarga"></a>
+
+#### <img src="../assets/icons/codex/status-movimento.svg" width="20" height="20" alt=""> Sobrecarga
+
+Ao atingir **100% ou mais da capacidade total**, você fica sobrecarregado: **−2E nos testes afetados** e **movimento reduzido pela metade**.
+
+**Exemplo:** 10 metros passam a **5 metros**. Sua DE e sua categoria de peso não mudam.
+
+Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga.
+
+Antes de comprar, confira a carga projetada, descontando também o peso dos recursos usados no pagamento. Avisos não bloqueiam compras nem descartam itens automaticamente.
+
+[Consultar mecânica de Capacidade de Carga](../mecanicas/capacidade-de-carga.html).
+
+### <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> A economia do mundo
 
 No mundo do Codex, não existe dinheiro convencional. A riqueza é representada pelo **Valor de Troca (VT)** dos bens e materiais que você possui.
 
@@ -864,41 +888,43 @@ Nada é desperdiçado quando ainda pode ser aproveitado. A madeira pode servir �
 
 Você pode reunir diversos materiais de pequeno valor para adquirir algo mais valioso. Entretanto, nem todos os povos compreendem o valor dos mesmos recursos. As grandes cidades comerciais possuem mercadores e especialistas capazes de reconhecer riquezas que passariam despercebidas em pequenos vilarejos.
 
-### Bancos e Selos de Troca
+### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Bancos e Selos de Troca
 
 Para evitar transportar grandes quantidades de materiais durante suas viagens, você pode depositar suas riquezas em um banco e receber **Selos de Troca**.
 
 Os bancos cobram uma taxa única de 10% do valor depositado pelo serviço e pela garantia dos bens. Os selos representam o valor restante e são aceitos em todas as cidades pertencentes aos tratados humanos. Não há cobrança recorrente nem nova taxa pelo uso do selo.
 
-Por exemplo, ao depositar 1.000 VT, você recebe um selo equivalente a 900 VT.
+| <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> Bens depositados | Taxa única (10%) | <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Valor do selo |
+|---:|---:|---:|
+| 1.000 VT | −100 VT | **900 VT** |
 
 O maior banco do mundo encontra-se em Arcanum. Suas riquezas atraem constantes ameaças, razão pela qual possui alguns dos melhores guardas e oferece generosas recompensas pela escolta de suas mercadorias.
 
-### Construindo seu patrimônio
+### <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Construindo seu patrimônio
 
 Sua jornada não precisa se limitar à aquisição de armas e armaduras. Ao longo de suas aventuras, você poderá construir um patrimônio, adquirir casas e terrenos, estabelecer oficinas, contratar escudeiros e obter meios de transporte próprios.
 
 | Bens e propriedades | VT |
 | --- | ---: |
-| Cavalo | 100 |
+| <img src="../assets/icons/codex/categoria-cavalaria.svg" width="20" height="20" alt=""> Cavalo | 100 |
 | Moradia simples | 30.000 |
-| Animal exótico raro | 30.000 |
-| Montaria voadora | 30.000 |
+| <img src="../assets/icons/codex/categoria-natureza.svg" width="20" height="20" alt=""> Animal exótico raro | 30.000 |
+| <img src="../assets/icons/codex/categoria-cavalaria.svg" width="20" height="20" alt=""> Montaria voadora | 30.000 |
 | Veículo | 60.000 |
 
-### Contratando serviços
+### <img src="../assets/icons/codex/categoria-influencia.svg" width="20" height="20" alt=""> Contratando serviços
 
 Nem sempre você possuirá os conhecimentos, o tempo ou os recursos necessários para realizar determinada tarefa. Contratar profissionais pode ser uma alternativa para superar essas dificuldades.
 
 | Serviço | VT |
 | --- | ---: |
-| Pernoite em estalagem | 5 |
-| Diária de serviço especializado | 300 |
-| Contratação por um ano | 10.000 |
+| <img src="../assets/icons/codex/necessidade-sono.svg" width="20" height="20" alt=""> Pernoite em estalagem | 5 |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Diária de serviço especializado | 300 |
+| <img src="../assets/icons/codex/categoria-influencia.svg" width="20" height="20" alt=""> Contratação por um ano | 10.000 |
 
 O pernoite em uma estalagem garante apenas um lugar para dormir. Alimentação, conforto e outros serviços possuem valores que variam conforme a região e o luxo do estabelecimento. A contratação pontual também depende da especialização do profissional.
 
-### Viajando pelo mundo
+### <img src="../assets/icons/codex/categoria-cavalaria.svg" width="20" height="20" alt=""> Viajando pelo mundo
 
 Existem diferentes maneiras de atravessar as terras do Codex. A distância, o conforto e a tecnologia empregada determinam o custo da viagem.
 
@@ -913,7 +939,7 @@ Uma viagem de carruagem comum de 10, 20 ou 50 km custa 10, 20 ou 50 VT, respecti
 
 Você também pode alugar um cavalo por 50 VT. Caso o animal morra, deverá pagar outros 50 VT pela perda. Aqueles que não cumprem esse compromisso podem encontrar seus rostos estampados em cartazes de procura, com uma recompensa de 50 VT por sua captura.
 
-### Criaturas exóticas
+### <img src="../assets/icons/codex/categoria-natureza.svg" width="20" height="20" alt=""> Criaturas exóticas
 
 Algumas criaturas são tão raras que sua aquisição pode representar a conquista de uma vida inteira. Entretanto, comprá-las não é o único caminho. Aventureiros especializados podem dedicar-se à captura e à domesticação dessas criaturas.
 
@@ -924,48 +950,48 @@ Algumas criaturas são tão raras que sua aquisição pode representar a conquis
 
 Capturar uma criatura não significa domesticá-la. Desenvolver as Perícias necessárias será fundamental para estabelecer esse vínculo. As dificuldades acima ainda estão em playtest e não substituem as regras de domesticação de criaturas comuns.
 
-### Seus primeiros equipamentos
+### <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Seus primeiros equipamentos
 
 Como Aprendiz, você começa sua jornada com **25 VT**. Antes de pensar em grandes propriedades ou montarias extraordinárias, considere os equipamentos que permitirão sobreviver às suas primeiras aventuras. Após escolher as Aptidões mínimas, compre seus primeiros equipamentos antes da distribuição livre de XP e Perícias. VT e XP são recursos distintos. Consulte o catálogo para preços, Cargas e requisitos.
 
 | Categoria | Exemplos |
 |---|---|
-| Armas e munições | Espadas, lanças, arcos, armas de fogo, flechas, virotes e cartuchos |
-| Armaduras e escudos | Proteções Leves, Médias e Pesadas |
-| Transporte e armazenamento | Mochilas, bolsas, aljavas, estojos e bandoleiras |
-| Ferramentas e instrumentos | Kits de Medicina, Alquimia, Ferraria e instrumentos musicais |
-| Equipamentos de viagem e suprimentos | Tendas, sacos de dormir, tochas, cordas, cantis e alimentos |
-| Cosméticos e adornos | Vestimentas e acessórios de aparência |
-| Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
-| Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
+| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Armas e munições | Espadas, lanças, arcos, armas de fogo, flechas, virotes e cartuchos |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Armaduras e escudos | Proteções Leves, Médias e Pesadas |
+| <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Transporte e armazenamento | Mochilas, bolsas, aljavas, estojos e bandoleiras |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferramentas e instrumentos | Kits de Medicina, Alquimia, Ferraria e instrumentos musicais |
+| <img src="../assets/icons/codex/necessidade-comida.svg" width="20" height="20" alt=""> Equipamentos de viagem e suprimentos | Tendas, sacos de dormir, tochas, cordas, cantis e alimentos |
+| <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Cosméticos e adornos | Vestimentas e acessórios de aparência |
+| <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
 
-### Exemplos de equipamentos iniciais
+### <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Exemplos de equipamentos iniciais
 
 | Armas G1 | Categoria | VT | Durabilidade |
 |---|---|---:|---:|
-| Espada Curta | Leve | 2 | 2 |
-| Espada Longa | Média | 5 | 3 |
-| Lança | Média | 5 | 3 |
-| Marreta | Pesada | 7 | 4 |
-| Montante | Pesada | 9 | 4 |
-| Arco Curto | Leve | 4 | 2 |
-| Arco Longo | Média | 6 | 3 |
-| Revólver | Leve | 11 | 2 |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Curta | Leve | 2 | 2 |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Longa | Média | 5 | 3 |
+| <img src="../assets/icons/codex/arma-lanca.svg" width="20" height="20" alt=""> Lança | Média | 5 | 3 |
+| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Marreta | Pesada | 7 | 4 |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Montante | Pesada | 9 | 4 |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Curto | Leve | 4 | 2 |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Longo | Média | 6 | 3 |
+| <img src="../assets/icons/codex/arma-pistola.svg" width="20" height="20" alt=""> Revólver | Leve | 11 | 2 |
 
 Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Pequena e 20 flechas custa 14 VT; o conjunto Arco Longo, Aljava Longa e 20 flechas custa 16 VT.
 
 | Proteções G1 | VT | Carga | Recurso material |
 |---|---:|---:|---|
-| Armadura Leve | 5 | 1 | 4 Integridade |
-| Armadura Média | 8 | 2 | 8 Integridade |
-| Armadura Pesada | 12 | 3 | 12 Integridade |
-| Escudo Leve | 3 | 1 | 2 Durabilidade |
-| Escudo Médio | 5 | 2 | 3 Durabilidade |
-| Escudo Pesado | 8 | 3 | 4 Durabilidade |
+| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 4 Integridade |
+| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | 8 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | 2 Durabilidade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | 3 Durabilidade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | 4 Durabilidade |
 
 Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
 
-### Pacotes de Aprendiz
+### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Pacotes de Aprendiz
 
 Os Pacotes de Aprendiz são sugestões opcionais para a criação. Dos 25 VT iniciais, 5 VT pagam o conjunto básico de viagem e até 20 VT podem ser utilizados na composição de uma profissão. O saldo não utilizado permanece com o Aprendiz. Escolher um pacote não concede Graus, Perícias, dados adicionais nem obriga o personagem a seguir aquela profissão. Você também pode escolher os itens individualmente.
 
@@ -979,29 +1005,25 @@ Todas as opções incluem o conjunto básico. Os valores entre parênteses são 
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta (inclui VT restantes) |
 |---|---|---:|---:|---:|---:|
-| Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 |
-| Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 |
-| Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 |
-| Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 6,6 |
-| Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 |
-| Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 |
-| Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 |
-| Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 |
-| Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 |
-| Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 |
-| Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 6,6 |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 |
+| <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 |
+| <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 |
+| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 |
+| <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 |
+| <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 |
 
 Com os 25 VT iniciais, o Arqueiro gasta 24 VT incluindo o conjunto básico, sem desconto especial, e conserva 1 VT. As composições anteriores de 20 VT conservam 5 VT para compras adicionais ou aventuras. Os preços avulsos permanecem inalterados. O Conjurador é uma composição condicionada à confirmação de que o foco inicial Leve de 10 VT pode ser adquirido pronto na criação, conforme as regras de foco. Não disponibilizar automaticamente nem conceder Criar Item de Foco e Magia. Os demais pacotes usam os preços existentes, inclusive os experimentais de ferramentas e suprimentos.
 
 **Atenção à Carga:** a capacidade base é 5 no corpo e 3 na mochila; atingir 100% ou mais causa sobrecarga. Com a proposta de conjunto básico compacto de 3 Cargas, Guerreiro, Guerreiro pesado e Guardião totalizam 8,5 Cargas, incluindo os 5 VT restantes (0,5 Carga), exigindo ampliação da capacidade (por exemplo, Força 1), organização dos compartimentos ou compra individual adequada para evitar sobrecarga. Não conceder Cargas extras por escolher um pacote. Conferir também distribuição corporal, mãos e acesso rápido. A posse de uma arma não concede sua Perícia.
 
-### Durabilidade e Integridade
+### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
 
 Armas e escudos físicos possuem Durabilidade, que representa a resistência material do objeto. No Grau 1, a Durabilidade-base é 2 para Leves, 3 para Médios e 4 para Pesados. A característica **Resistente** aumenta a Durabilidade máxima em 2. A arma não perde Durabilidade pelo uso comum: habilidades específicas, falhas com Temor e acertos com muito Temor podem danificá-la. O procedimento de desgaste está em definição. Armaduras possuem Integridade, utilizada para absorver dano; a proteção simbólica de escudos é um recurso distinto.
-
-### Peso e sobrecarga
-
-Consulte [Capacidade de carga](#capacidade-de-carga) e [Sobrecarga](#sobrecarga) para organizar seus equipamentos e saber quando seu movimento é reduzido.
 
 ### Kits de armas de longo alcance (24/11/2026)
 
@@ -1023,23 +1045,23 @@ Consulte [Capacidade de carga](#capacidade-de-carga) e [Sobrecarga](#sobrecarga)
 |---|---:|
 | Faca | 1 m |
 | Punhal | 1 m |
-| Espada Curta | 1 m |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Curta | 1 m |
 | Maça Curta | 1 m |
 | Chicote | 1 m |
 | Kunai | 12 m |
 | Shuriken | 12 m |
 | Adaga Ritualística | 1 m |
-| Espada Longa | 1 m |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Longa | 1 m |
 | Espada Larga | 1 m |
-| Lança | 2 m |
+| <img src="../assets/icons/codex/arma-lanca.svg" width="20" height="20" alt=""> Lança | 2 m |
 | Machado Barbado | 1 m |
 | Lança de Arremesso | 8 m |
 | Martelo de Guerra | 1 m |
 | Machado de Guerra | 1 m |
-| Montante | 2 m |
-| Marreta | 1 m |
-| Arco Curto | 24 m |
-| Arco Longo | 32 m |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Montante | 2 m |
+| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Marreta | 1 m |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Curto | 24 m |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Longo | 32 m |
 | Besta de uma mão | 16 m |
 | Besta de duas mãos | 24 m |
 | Besta Pesada | 32 m |
@@ -1051,7 +1073,7 @@ Consulte [Capacidade de carga](#capacidade-de-carga) e [Sobrecarga](#sobrecarga)
 | Bastão Médio | 1 m |
 | Bastão Pesado | 1 m |
 | Luvas | 1 m |
-| Revólver | 16 m |
+| <img src="../assets/icons/codex/arma-pistola.svg" width="20" height="20" alt=""> Revólver | 16 m |
 | Katana | PENDENTE |
 | Naginata | 2 m |
 
