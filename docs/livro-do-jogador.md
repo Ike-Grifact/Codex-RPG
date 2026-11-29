@@ -1434,7 +1434,7 @@ Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenç
 
 ### Traumas físicos
 
- a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, redução, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos. Não conceder o efeito automaticamente.
+ a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, redução, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos. Não conceder o efeito automaticamente.
 
 ### Tratamento e medicamentos
 
@@ -1565,7 +1565,7 @@ Após acertar um ataque, o dano básico à Integridade da armadura é **E válid
 
 ##### Dano à Vida
 
-Para um ataque acertado, queda ou outro perigo ambiental, converta o dano positivo que atinge a Vida pela escala abaixo, seja contra um alvo sem armadura equipada ou após esgotar a Integridade. Dano zero não retira Vida. Efeitos que causam dano direto à Vida seguem suas próprias regras.
+Para um ataque acertado, queda ou outro perigo ambiental, converta o dano positivo que atinge a Vida pela escala abaixo, seja contra um alvo sem armadura equipada ou após esgotar a Integridade. Dano zero não retira Vida. Efeitos que causam dano direto à Vida seguem suas próprias regras. Hemomancia G2 é um ataque que converte o dano redirecionado à Vida pela escala comum abaixo.
 
 | Dano restante | Vida perdida |
 |---|---|
@@ -2213,12 +2213,16 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 | Grau | Técnica | Aplicação |
 |---|---|---|
 | G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Dano direto à Vida de alvo Sangrando ou que já perdeu Vida, consumindo marcas. |
+| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
 | G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
 | G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
 | G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A quantidade de Graus, duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático; não automatizar nem atribuir penalidade numérica por inferência.
+
+ Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
 ### Peso e natureza da manifestação
 
@@ -2841,12 +2845,16 @@ Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo ac�
 | Grau | Técnica | Aplicação |
 |---|---|---|
 | G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Dano direto à Vida de alvo Sangrando ou que já perdeu Vida, consumindo marcas. |
+| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
 | G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
 | G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
 | G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A quantidade de Graus, duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático; não automatizar nem atribuir penalidade numérica por inferência.
+
+ Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 

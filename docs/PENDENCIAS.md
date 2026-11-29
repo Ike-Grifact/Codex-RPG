@@ -93,3 +93,5 @@ DEFINIDO: medicamentos são produzidos por Alquimia e aplicados por Medicina. Qu
 DEFINIDO: Bênção/Aflição limitadas a Atributos; veneno debilitante a Conhecimentos; debilitação de Práticas por armas físicas exige dano efetivo à Vida e Perícia específica. PROPOSTO: Golpe Traumático. PENDENTE: requisitos, custo, redução, duração, tratamento, resolução e efeitos específicos de combinações. Doenças e clima mantêm escopo a critério do Narrador.
 
 RESOLVIDO: Medicina é responsável pelo tratamento dos traumas físicos. PENDENTE: protocolo de tratamento, recuperação e demais parâmetros da pré-Perícia Golpe Traumático; não reabrir o Conhecimento responsável.
+
+RESOLVIDO: Hemomancia G2 conta como ataque, converte dano redirecionado à Vida pela escala comum e é exceção mágica para trauma de Práticas. PENDENTE: parâmetros de trauma, consumo exato de marcas e eventual pagamento em Vida, já registrados. Não reabrir a escala de dano nem inferir custo.

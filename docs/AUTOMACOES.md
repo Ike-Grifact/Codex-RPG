@@ -126,3 +126,5 @@ NÃO IMPLEMENTADO: produção de medicamentos por Alquimia e aplicação mediant
 NÃO IMPLEMENTADO: restrições de categorias da debilitação e trauma de Práticas condicionado a dano à Vida e Perícia futura; nenhum código, catálogo de Perícias, simulador ou Foundry alterado.
 
 Golpe Traumático: verbete documental PROPOSTO, não disponível no criador; NÃO IMPLEMENTADO para rolagens, aplicação de trauma ou tratamento. Nenhuma alteração de código.
+
+NÃO IMPLEMENTADO/VALIDADO nesta revisão: nova resolução de Hemomancia G2 como ataque que converte dano redirecionado à Vida pela tabela comum e habilita trauma de Práticas. Alterações exclusivamente documentais; nenhuma mudança de rolador, simulador, fichas ou Foundry.
