@@ -1,5 +1,13 @@
 # Codex RPG — Livro do Mestre
 
+## Crie o mundo com as ferramentas do sistema
+
+O Codex RPG oferece ferramentas para o Narrador criar componentes, itens, inimigos e conflitos sem depender de um catálogo exaustivo. A ausência de uma entrada pronta não impede que algo exista no mundo.
+
+Use as regras vigentes como base para atribuir propriedades, Graus, efeitos, custos e dificuldades pertinentes. Os catálogos e exemplos são referências para criação, não listas fechadas. A liberdade de criar conteúdo não exige redefinir a mecânica central nem autoriza alterar regras estabelecidas durante a resolução de uma ação.
+
+Receitas, doenças, materiais e outras particularidades podem ser construídos conforme a realidade da campanha. Na fabricação de medicamentos, considere a raridade dos componentes e a intensidade da enfermidade. O detalhamento geral de raridades de itens e componentes fica para uma etapa futura.
+
 ## Divulgação da Dificuldade de Êxito
 
 Fora de conflitos, informe aos jogadores a DE do teste antes da rolagem. Em conflitos, mantenha a DE dos inimigos em segredo, inclusive a DE coordenada quando aplicável. Resolva a ação contra a defesa vigente, comunique acerto ou falha e descreva as consequências sem revelar automaticamente o valor numérico. Os jogadores devem descobrir o potencial defensivo pelas tentativas e podem reunir esforços em ações conjuntas. A DE oculta não autoriza alterá-la arbitrariamente após observar a rolagem. Testes defensivos contra perigos ambientais com procedimento específico de informar a DE não são divulgação da defesa de um inimigo.
