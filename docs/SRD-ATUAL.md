@@ -85,3 +85,5 @@ Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Dete
 [v0.208](srd-continuidade-v0.208.md) — DEFINIDO: Durabilidade material de armas e escudos; Integridade das armaduras e proteção simbólica preservadas. Armas não desgastam por uso comum; habilidades específicas, falhas com Temor e acertos com muito Temor são os gatilhos admitidos. Durabilidade G1 de armas e escudos: 2/3/4; Resistente +2 de máximo. Classificação editorial e seleção inicial de itens no Livro do Jogador; catálogo integral separado. Resolução exata do desgaste ainda em proposta. Registro em revisão.
 
 Pacotes de Aprendiz: básico comum 5 VT, orçamento inicial de 25 VT (substitui 20), até 20 VT para a profissão; nome e estrutura DEFINIDOS. Composições e carga compacta PROPOSTAS; desconto do Arqueiro revogado; ver v0.208. Sem alteração dos preços avulsos.
+
+Fontes mágicas — esclarecimento v0.208: Psique integra Pedra da Alma; Veneno sem pedra, com componentes orgânicos; Trevas sem pedra, com itens amaldiçoados de 20 VT. Substitui classificação histórica e valor conflitante de Trevas; demais preços não inferidos.
