@@ -91,3 +91,5 @@ Fontes mágicas — esclarecimento v0.208: Psique integra Pedra da Alma; Veneno 
 Natureza elemental v0.208 — DEFINIDO: magia move, modifica e transforma elementos existentes; pedras contêm elemento. Psique sem foco obrigatório, Pedra da Alma compatível com Psique e Sangue. Foco ambiental reduz até 1 turno quando há abundância do elemento. Sagrado luz solar/revelação; Trevas ausência de luz/oculto; ambos favorecidos pelo ambiente correspondente, sem moral intrínseca.
 
 Foco ambiental: DEFINIDO — acumula com cargas físicas, máximo de 1 turno pelo ambiente, todos os elementos e conjuradores (jogadores e inimigos), sem alteração da recarga. Ver v0.208.
+
+G5 — DEFINIDO: tempo natural variável de 2, 4 ou 6 turnos conforme intensidade dos dois elementos, substitui quatro turnos fixos. Referência interpretativa G2+G2, G3+G3 e G4+G4; somar intensidades diferentes (3/5 turnos) PROPOSTO. Ver v0.208.
