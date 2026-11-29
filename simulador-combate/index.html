@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
 <link rel="stylesheet" href="./styles.css?v=20261122-weapon-status-crit-v2">
 <script src="../assets/site.js?v=20261123-mecanicas-v097" defer></script>
-<script src="../prototipo-ficha/catalog.js?v=20261126-v0154-carga" defer></script>
-<script type="module" src="./app.mjs?v=20261126-v0162-armas"></script>
+<script src="../prototipo-ficha/catalog.js?v=20261129-v0217-armadura" defer></script>
+<script type="module" src="./app.mjs?v=20261129-v0217-armadura"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -85,6 +85,7 @@
     <label>Elevar uma fonte (G+1 temporário) <select id="step-source"><option value="">Não elevar</option></select></label>
     <label>Retenção do monstro <select id="monster-keep"><option value="2">2 dados</option></select></label>
     <label>Disciplina <select id="discipline-mode"><option value="normal">Normal</option><option value="armas">Armas</option><option value="conjuracao">Conjuração</option></select></label>
+    <label>Natureza do ataque (modo Normal) <select id="attack-damage-type"><option value="fisico">Físico</option><option value="magico">Mágico / não físico</option></select></label>
     <label>Arma para atacar <select id="weapon-source"><option value="">Sem dado de arma</option></select></label>
     <div id="draw-controls" hidden><label>Guardar para liberar mãos (se necessário; seleção múltipla) <select id="draw-stow" multiple size="3"></select></label><p id="draw-info" class="cc-help"></p></div>
     <label class="cc-check-throw"><input type="checkbox" id="attack-thrown"> Ataque de arremesso com a arma selecionada (exige Perícia de Arremesso)</label>

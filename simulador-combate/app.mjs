@@ -1,7 +1,7 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
-import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261126-v0162-armas";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261126-v0161-critico";
+import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
+ from "./comparador-logic.mjs?v=20261129-v0217-armadura";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261129-v0216-armadura";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
 
@@ -390,7 +390,7 @@ function renderWeaponEffects(){
   (access.ok?"Perícia habilitada: "+access.required+".":"Habilitação ausente: "+access.error)+
   (canUseWeaponMastery(attacker,mastery)?" "+(SKILLS.find(x=>x.id===mastery)?.name||"Especialização em Armas")+": no acerto 1 efeito gratuito; no crítico 2 gratuitos e um terceiro por 1 Coragem.":
    " Sem Especialização: declare e gaste 1 Coragem antes de rolar para tentar ativar um efeito; falhar não devolve a Coragem. No crítico com acerto, a recuperação normal devolve 1 Coragem gasta, zerando o custo líquido da primeira característica; o segundo efeito pago exige declaração antecipada.")+
-  " Cortante aplica Sangramento; Perfurante altera apenas dano à Integridade. Cravar exige Perícia em Armas Médias ou Pesadas correspondente, arma com Cravar e escudo físico; crítico não substitui a Perícia. Manobras sem efeito numérico definido são registradas para o Narrador."+passive:
+  " Cortante aplica Sangramento, exceto contra Muito Pesada; Ruptura altera apenas dano à Integridade. Cravar exige Perícia em Armas Médias ou Pesadas correspondente, arma com Cravar e escudo físico; crítico não substitui a Perícia. Manobras sem efeito numérico definido são registradas para o Narrador."+passive:
   "Escolha uma arma equipada para visualizar as características.";
 }
 
@@ -519,9 +519,18 @@ function preview(opts=options(),selectedIds=pending?.kept){
  // Perfurante e Fulminante substituem, cada um, piso(P/2) por P; nunca acumulam duas vezes.
  const piercing=pre.result.success&&status.applied!==null&&weaponPlan.active.includes("Perfurante")&&!blocked;
  const extraPierce=piercing&&!fulminanteActive?(pre.result.p-Math.floor(pre.result.p/2))*criticalMultiplier:0;
- const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE);
+ const physical=pending.mode==="armas"||(pending.mode!=="conjuracao"&&pending.damageType==="fisico");
+ const protectedPhysical=physical&&hasVeryHeavyIntegrity(t);
+ const normalDamage=pre.result.damage+extraP+extraPierce;
+ const integrityDamage=veryHeavyPhysicalDamage(pre.result,t,physical,normalDamage);
+ if(protectedPhysical&&pre.result.success)status.notes.push("Muito Pesada: metade do dano físico dos Êxitos à Integridade; zero dano de Temor à Integridade. Transferência de Temor e manobras preservadas.");
+ const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE).map(row=>{
+  if(!physical||!hasVeryHeavyIntegrity(byId(row.id)))return row;
+  const damage=Math.floor(row.damageE/2);
+  return {...row,damageE:damage,integrityDamage:damage};
+ });
  return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,manoeuvres,colossal,
-  integrityDamage:g1||poisonOnly?0:pre.result.damage+extraP+extraPierce,extraP,extraPierce,perfuranteBlocked:blocked,life};
+  integrityDamage:g1||poisonOnly?0:integrityDamage,extraP:protectedPhysical?0:extraP,extraPierce:protectedPhysical?0:extraPierce,perfuranteBlocked:blocked,life};
 }
 function renderColossalControls(){
  const a=actor(),t=target(),el=$("colossal-targets");
@@ -738,7 +747,7 @@ function roll(){
  $("round-budget").textContent=hostile?"Pavor local restante: "+a.pavorLocal:"Turno · Coragem gasta "+a.courageRoundSpent+"/5 · restante "+Math.max(0,5-a.courageRoundSpent);
  const rolled=rollCreatureFaces(pool.pool);
  pending={actor:a.id,target:t.id,rolled,kept:rolled.slice(0,Math.min(2,rolled.length)).map(x=>x.id),
-  mode,baseGroup:group,baseKey:key,spellGrade:grade,weapon:w?.name||"",
+  mode,damageType:$("attack-damage-type").value,baseGroup:group,baseKey:key,spellGrade:grade,weapon:w?.name||"",
   weaponId:w?.id||"",boosted:selected,fulminanteId,activations:declared.skills,thrown,
   weaponEffects,weaponDeclaration,martial,draw,weaponSnapshot:w,prepaidCourage,declarationOptions,colossal,shot:shot.shot,shotEffect};
  persist();
@@ -806,7 +815,7 @@ function confirmRoll(){
  if(pre.status.applied?.sangramento){
   const changed=markCondition(t,"sangramento",true);
   if(changed.ok){Object.assign(t,changed.actor);log("status",t.name+" recebeu Sangramento por Cortante de "+a.name+
-   " (sem dano direto; armadura não impede a condição).");}
+   " (sem dano direto).");}
  }
  if(pre.status.applied?.cravar){
   const shield=t.items.find(x=>x.kind==="shield"&&x.equipped);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {normalizeCombatant,normalizeEquipment,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,planDraw,disarmTransfer,heldHands,planMartialAttack,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,armorOf,defense,equippedWeapons,
- weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,fulminanteWeaponDice,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
+ weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,fulminanteWeaponDice,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
 import {resolveRoll} from "../criar-conflito/codex-rules.mjs";
 
 const bare=()=>normalizeCombatant({
@@ -740,3 +740,27 @@ test("Munição: disparo consome uma unidade antes do resultado; sem munição n
 });
 
 test("Golpe Colossal: DE coordenada compartilhada é contada uma vez",()=>{const targets=[{id:"b",de:4},{id:"c",de:5}];assert.deepEqual(colossalOutcomes({e:12,p:0,critical:0,success:true},targets,12,12).map(x=>[x.success,x.totalDE,x.integrityDamage]),[[true,12,6],[true,12,6]]);assert.equal(colossalOutcomes({e:12,p:0,critical:0,success:true},targets,12)[0].success,false);assert.equal(colossalOutcomes({e:11,p:0,critical:0,success:false},targets,12,12)[0].success,false);});
+
+ test("v0.216: Muito Pesada reduz dano físico sem cancelar Temor ou dano mágico",()=>{
+ const t=normalizeCombatant({kind:"humanoide",items:[{name:"Armadura Muito Pesada",kind:"armor",category:"muito-pesado",grade:1,equipped:true,integrityMax:17,integrity:17}]},"inimigos");
+ const r={success:true,e:5,p:4,critical:0};
+ assert.equal(hasVeryHeavyArmor(t),true);
+ assert.equal(veryHeavyPhysicalDamage(r,t,true,9),2);
+ assert.equal(veryHeavyPhysicalDamage({...r,critical:4},t,true,18),5);
+ assert.equal(veryHeavyPhysicalDamage({...r,success:false},t,true,9),0);
+ assert.equal(veryHeavyPhysicalDamage({...r,e:0},t,true,4),0);
+ assert.equal(veryHeavyPhysicalDamage(r,t,false,9),9);
+ assert.equal(veryHeavyPhysicalDamage(r,armor(),true,9),9);
+ assert.equal(weaponEffectOutcome(["Cortante"],t,{}).applied.sangramento,undefined);
+ assert.equal(weaponEffectOutcome(["Cortante"],armor(),{}).applied.sangramento,true);
+ assert.equal(r.p,4);
+ assert.equal(veryHeavyPhysicalDamage({...r,e:1},t,true,3),0,"Sem dano mínimo");
+ assert.equal(hasVeryHeavyIntegrity(t),true);
+ const exhausted={...t,items:t.items.map(it=>({...it,integrity:0}))};
+ assert.equal(hasVeryHeavyIntegrity(exhausted),false);
+ assert.equal(veryHeavyPhysicalDamage(r,exhausted,true,9),9,"Sem redução quando não há Integridade");
+ const manoeuvres=combatManoeuvreOutcome(["Derrubar","Agarrar","Desarmar"],{id:"a"},t,true);
+ assert.equal(manoeuvres.applied.caido,true);
+ assert.equal(manoeuvres.applied.agarradoPor,"a");
+ assert.equal(manoeuvres.applied.disarm,true);
+ });

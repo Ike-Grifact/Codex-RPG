@@ -59,9 +59,10 @@ test("Restrições de armadura do humanoide são preservadas",()=>{
  t.race="runa_espinhos";assert.equal(canEquipArmor(t,a),false,"Runa Espinhos não veste armadura física");
  t.race="humano";t.level=20;
  const extreme={kind:"armor",category:"muito-pesado",grade:4};
- assert.equal(canEquipArmor(t,extreme),false,"Muito Pesada exige Vigor 6 e Atletismo 6");
- t.attributes.vigor=6;t.practices.atletismo=6;
- assert.equal(canEquipArmor(t,extreme),true);
+ assert.equal(canEquipArmor(t,extreme),true,"G4 mantém nível 20, sem exigência específica de Vigor/Atletismo");
+ t.level=1;assert.equal(canEquipArmor(t,extreme),false);
+ const g1={...extreme,grade:1};assert.equal(canEquipArmor(t,g1),true,"Muito Pesada G1 disponível desde nível 1");
+ t.race="runa_espinhos";assert.equal(canEquipArmor(t,g1),false);
 });
 
 test("Envio do NPC transporta inventário, Integridade e equipamento",()=>{

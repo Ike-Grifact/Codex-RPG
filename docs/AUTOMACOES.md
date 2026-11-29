@@ -135,5 +135,14 @@ NÃO IMPLEMENTADO: debilitação de Práticas proporcional à Vida efetivamente 
 
 NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Medicina + Disciplina + Destreza; tratamento dos traumas e redução proporcional à Vida. Alteração documental, sem alteração de rolador, catálogo comprável, simulador ou Foundry.
 
+## Armadura Muito Pesada — v0.215
+PARCIALMENTE IMPLEMENTADO: catálogo web G1 com 17 de Integridade e preço nulo (sem compra automática); liberação do equipamento desde nível 1 no criador e em conflitos; imunidade a Sangramento e resistência a Ruptura documentadas, sem implementação/validação funcional de combate. Foundry não alterado. Testes de regressão atualizados, execução ainda não verificada.
+
+## Armadura Muito Pesada — v0.216
+IMPLEMENTADO (não validado em navegador): preço 40 VT no catálogo web e compra pelo fluxo convencional; categoria Muito Pesada nos filtros. Simulador aplica metade dos Êxitos físicos após crítico, zero dano de Temor inclusive Ruptura/Fulminante e bloqueia Sangramento por Cortante; Temor preservado na rolagem e transferência. Natureza física/mágica declarada no modo Normal; Armas é físico e Conjuração é mágico. Golpe Colossal adicional também passa pela proteção. Condições manuais e efeitos mágicos específicos permanecem sob arbitragem. Testes de regressão escritos; Foundry não alterado. Regras gerais de dano excedente à Vida não modificadas.
+
+## Armaduras — v0.217
+IMPLEMENTADO: preços avulsos web G1 Leve 5 / Média 10 / Pesada 15 / Muito Pesada 40 VT; preço de referência em fichas G1 identificadas pelo catálogo atualizado sem cobrar novamente; redução física no comparador limitada à Integridade disponível; manobras preservadas. Excedente/dano à Vida permanece manual conforme estado anterior do comparador. Foundry preservado, diferença de preços web registrada nos testes de paridade. Testes de regressão escritos; validar execução antes de integrar.
+
 ## Consulta do Codex Genético — revisão didática 29/11/2026
 IMPLEMENTADO: mapa-consulta.html reutiliza gene-graph.js e catálogo da ficha, sem executar inicialização, compra ou salvamento da ficha em modo consulta. Validação estática realizada; testar navegação, zoom, pesquisa e celular no navegador antes de classificar como VALIDADO. Modo narrativo por faixas documentado, sem conversão automática de alcance/área/deslocamento.
