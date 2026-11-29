@@ -108,3 +108,7 @@ RESOLVIDO: Integridade G1 = 17; acesso no nível 1; retirada de imunidade físic
 
 ## Narrativo — continuação editorial
 NÃO RECUPERADO: classificações, exemplos e intervalos da tabela narrativa DE 1–30. DEFINIDO: acima de 32 m é fora de alcance no modo narrativo. Revisar equivalência de alcances específicos, deslocamento entre faixas, áreas, aproximação, armas arremessadas e efeitos especiais; não aplicar limite narrativo ao tático. Não reabrir os valores aprovados. Revisão de redação e sincronização HTML/Markdown não são pendências normativas.
+
+
+## Revisão do site — esclarecimento posterior
+O autor confirmou apenas o máximo 30 para DE narrativa; não tratar a tabela original como nova pendência de design. A verificação de materiais está nas listas de revisão do site e na auditoria editorial.

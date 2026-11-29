@@ -146,3 +146,7 @@ IMPLEMENTADO: preços avulsos web G1 Leve 5 / Média 10 / Pesada 15 / Muito Pesa
 
 ## Consulta do Codex Genético — revisão didática 29/11/2026
 IMPLEMENTADO: mapa-consulta.html reutiliza gene-graph.js e catálogo da ficha, sem executar inicialização, compra ou salvamento da ficha em modo consulta. Validação estática realizada; testar navegação, zoom, pesquisa e celular no navegador antes de classificar como VALIDADO. Modo narrativo por faixas documentado, sem conversão automática de alcance/área/deslocamento.
+
+
+## Blocos Em revisão — 29/11/2026
+IMPLEMENTADO (estático): listas, tags e material de comparação HTML expansível nos dois livros. NÃO VALIDADO em navegador; sem alteração de rolagens, fichas, simulador ou Foundry.

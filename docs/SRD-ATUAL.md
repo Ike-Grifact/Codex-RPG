@@ -201,3 +201,7 @@ Fonte: decisão autoral nesta conversa, [v0.213](srd-continuidade-v0.213.md). Re
 
 ## Distâncias narrativas e tabela de DE — 29/11/2026
 **DEFINIDO — decisão autoral nesta conversa:** no modo narrativo, acima de 32 m é Fora de alcance; Muito Longe fica acima de 16 m até 32 m. Permanecem Perto 0 m, Médio 8 m e Longe 16 m. Não aplicar o limite ao modo tático nem alterar alcance cadastrado, custos, deslocamento ou áreas. A escala narrativa de DE é de 1 a 30; recuperar a tabela histórica integral (classificações e exemplos), sem confundir com DE coordenada ou intensidade ambiental. A tabela curta de Aprendizes é referência experimental, não substitui a escala. Fonte: correções autorais de 29/11/2026 na conversa de revisão. Livros HTML/Markdown ajustados na branch #239; automações não alteradas.
+
+
+## Revisão do site — 29/11/2026
+DEFINIDO — decisão autoral: site é o produto editorial; os livros são livro.html e narrador.html. Inserir lista de verificação e bloco Em revisão nos dois livros, com tags nas seções a conferir; retomar Mestre após combates e conflitos. Documentação interna não substitui o site. A escala narrativa possui DE máxima 30; não solicitar tabela inédita nem converter essa correção em pendência de design. A triagem de diferenças de texto não altera regras ou precedência. Fonte: solicitação autoral desta conversa.
