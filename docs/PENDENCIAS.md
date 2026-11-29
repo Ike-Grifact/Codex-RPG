@@ -57,3 +57,5 @@ Nomenclatura e direção DEFINIDAS. RESOLVIDO: escala G1 2/3/4 para armas e escu
 Pacotes de Aprendiz: aprovar composições, Carga compacta e quantidade de material de tochas; recuperar regra de aquisição/classificação do foco para o Conjurador. Orçamento de 25 VT e básico de 5 VT DEFINIDOS. Desconto do Arqueiro revogado. Preços avulsos preservados.
 
 Fontes mágicas v0.208: classificação de Psique, Veneno e Trevas e 20 VT de itens amaldiçoados DEFINIDOS; não reabrir. Preço de Psique, relação entre preço da pedra e foco pronto, escala dos itens amaldiçoados por peso, componentes/quantidades e receitas ainda não determinados neste esclarecimento. Descrições dos kits existentes não constituem composição individual completa; Explorador é exceção.
+
+Psique sem foco e tempo natural de conjuração: DEFINIDO. Não inferir compra de foco de Psique; não reabrir a regra. Interação com aceleração de misturas G5 envolvendo Psique não foi detalhada. Preservar demais requisitos e efeitos.
