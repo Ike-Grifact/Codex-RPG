@@ -1366,13 +1366,17 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 
 **<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
 
-##### Doenças, venenos e condições climáticas
+##### Debilitante — doenças, venenos e condições climáticas
 
-Doenças, venenos e condições climáticas adversas podem reduzir os passos das Aptidões conforme a intensidade do efeito. Algumas afecções prejudicam Atributos, outras comprometem a memória e os Conhecimentos, ou dificultam o uso de Práticas. Efeitos debilitantes podem afetar os três grupos simultaneamente; efeitos atrofiantes também podem ocorrer.
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças, venenos e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+
+Doenças e condições climáticas: o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+
+Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas.
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis.
 
-A escala de intensidade, a quantidade de passos reduzidos, a duração, a recuperação e os efeitos específicos de atrofia ainda serão definidos. O Envenenamento por acúmulos e as regras atuais de Saúde, descanso e privações permanecem vigentes; não se aplica redução de Aptidão automaticamente a todo veneno ou doença.
+A duração, a recuperação, o limite inferior e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
 ##### Água e comida
 
@@ -2889,6 +2893,7 @@ Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE ind
 
 - **Criar Veneno:** compra 1 XP, Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2. Preparação alquímica, NÃO concede conjuração. Cria doses não diluídas de materiais venenosos. Cada dose ingerida provoca 1 acúmulo. Máximo de UMA dose por arma; para aplicar com golpe, alvo deve estar em Sangramento, **mesmo que a armadura tenha absorvido o dano do ataque que aplicou o estado**. A possibilidade autoral de transmitir veneno por magia de Sangue depende de procedimento e habilitações ainda PENDENTES. Duas armas envenenadas com Manejo Duplo podem aplicar 2 acúmulos no mesmo ataque (um por arma, se ambos os efeitos forem ativados).
 - **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 rodadas individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
+- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas. A interação com o Envenenamento por acúmulos, duração e recuperação ainda não está definida.
 - **Criar Antídoto:** 1 XP; Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno. Produz antídoto de materiais venenosos coletados; uma dose não diluída remove 1 acúmulo, ingerida ou aplicada ao alvo em Sangramento. Duas doses removem dois acúmulos. Transfusão mantém regra própria sem aquisição definida.
 
 ---

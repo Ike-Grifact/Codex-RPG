@@ -136,15 +136,19 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 
 **<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
 
-### Doenças, venenos e condições climáticas
+### Debilitante — doenças, venenos e condições climáticas
 
-Doenças, venenos e condições climáticas adversas podem reduzir os passos das Aptidões conforme a intensidade do efeito. Algumas afecções prejudicam Atributos, outras comprometem a memória e os Conhecimentos, ou dificultam o uso de Práticas. Efeitos debilitantes podem afetar os três grupos simultaneamente; efeitos atrofiantes também podem ocorrer.
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças, venenos e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+
+Doenças e condições climáticas: o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+
+Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas.
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis.
 
-A escala de intensidade, a quantidade de passos reduzidos, a duração, a recuperação e os efeitos específicos de atrofia ainda serão definidos. O Envenenamento por acúmulos e as regras atuais de Saúde, descanso e privações permanecem vigentes; não se aplica redução de Aptidão automaticamente a todo veneno ou doença.
+A duração, a recuperação, o limite inferior e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
-O Narrador distingue a fonte afetada, a intensidade e a natureza da afecção; não há tabela aprovada de redução ou tratamento nesta etapa. Não converter redução de passos em perda de XP ou compra perdida por inferência.
+O Narrador determina a natureza, as Aptidões afetadas e a intensidade de doenças e clima; para venenos, respeita o efeito próprio de cada tipo e a redução de 1 Grau por aplicação. Não converter redução de Graus em perda de XP ou compra perdida por inferência.
 
 ### Água e comida
 
