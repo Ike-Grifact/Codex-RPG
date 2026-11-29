@@ -1848,7 +1848,7 @@ O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria 
 
 ### Itens de foco e preparação
 
-O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em 1 turno o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância. O Narrador avalia a cena; a redução não concede dados nem elimina requisitos ou custos de Coragem.
+O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em 1 turno o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância. O Narrador avalia a cena; a redução não concede dados nem elimina requisitos ou custos de Coragem. A redução ambiental acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não consome, recupera ou altera a capacidade de cargas dos focos, nem modifica seu ritmo de recarga. Um foco comum continua recuperando 1 carga a cada dois turnos próprios; a Pedra da Alma continua sem recarga natural.
 
 | Peso | Capacidade elemental | Carga física |
 |---|---:|---:|
