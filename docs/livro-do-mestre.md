@@ -510,7 +510,7 @@ Os procedimentos específicos de criação de fichas coletivas são tratados na 
 
 ## Armaduras por tipo — orientação ao Mestre [DEFINIDO / PENDENTE]
 
-O **tipo é independente do Grau**. Leve 0 DE e 4 de Integridade G1; Média −1 DE e 8; Pesada −2 DE e 12; Muito Pesada −3 DE e 17. Muito Leve é legado. Muito Pesada pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6; é resistente a Ruptura e imune a Sangramento, sem imunidade a dano físico comum. Preço em VT pendente.
+O **tipo é independente do Grau**. Leve 0 DE e 4 de Integridade G1; Média −1 DE e 8; Pesada −2 DE e 12; Muito Pesada −3 DE e 17. Muito Leve é legado. Muito Pesada pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6; Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT.
 
 **Progressão:** G2 só a partir do nível 5, G3 nível 10 e G4 nível 20. Muito Leve e Leve podem ter resistência elemental desde G3; Média desde G2; Pesada uma desde G2 e duas diferentes desde G3; Muito Pesada resistente a Ruptura e imune a Sangramento desde G1, resistência elemental desde G2 e **imunidade elemental adicional em G4 que se soma à resistência de G2**. As demais condições e Temor seguem suas regras próprias.
 

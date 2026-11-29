@@ -788,6 +788,111 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 
 
 
+<a id="crie-seu-aprendiz"></a>
+
+## Raças e linhagens
+
+### Escolha sua linhagem
+
+A origem do seu Aprendiz ajuda a definir sua história e suas aptidões iniciais. Escolha a linhagem que mais combina com o personagem que deseja interpretar, não uma classe pronta. Todos podem construir profissões híbridas. Os benefícios iniciais são concessões de origem; as diferenças de XP alteram o custo de desenvolver capacidades, não impõem penalidades fixas às rolagens.
+
+#### Humanos
+
+Há cerca de 1.400 anos, os humanos retornaram a um mundo que já não dominavam. Dos destroços das Arcas surgiram cidades com diferentes caminhos para sobreviver: da tecnomagia de Arcanum à engenharia de Arcrois e às tradições de Triarca. A capacidade de se adaptar a essas realidades é uma marca da humanidade.
+
+**Tradição de nomes.** Escolha um nome pessoal e, se desejar, um sobrenome, título ou referência à sua origem. A história da família e da Arca pode inspirar essa escolha. *Elisa, Helena, Caio ou Davi (sugestões livres).* [Guia de nomes — Humanos](#nomes-humanos).
+
+**Benefícios de origem**
+
+- Perseverança Humana: pode rolar novamente um teste uma vez por descanso longo.
+- Perícia em Armas de Fogo e Especialização em Armas de Fogo, ambas concedidas gratuitamente na criação.
+
+**Vantagens:** Facilidade para construir personagens de longo alcance com armas de fogo ou combinar esse estilo com outras especialidades.
+
+**Desvantagens:** Não possui bônus racial no desenvolvimento das Aptidões.
+
+#### Luckers Puros
+
+Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a capacidade de sentir e experimentar emoções. Não morrem naturalmente pelo envelhecimento, mas podem morrer se forem abatidos. Restam cerca de 300. Aprenderam a magia com os Runa Espinhos e a transmitiram à humanidade; em Arcanum, convivem com os outros povos.
+
+**Tradição de nomes.** Escolha uma sonoridade inicial e combine-a com uma partícula tradicional. El é associado aos Puros rebatizados; Et era comum antes do Infortúnio. Ast é um fragmento sem significado fixo.
+
+- Ast + el → Astel
+- Et + el → Etel
+- Lu + et + 'el → Luet'el
+
+[Guia de nomes — Luckers Puros](#nomes-luckers-puros).
+
+**Benefícios de origem**
+
+- Inteligência 1 e Destreza 1 automáticas, sem custo de XP.
+- Uma Perícia elemental gratuita à escolha: Fogo, Água, Ar, Terra ou Sagrado.
+- Criar Item de Foco e Magia custa 0 XP, mas precisa ser adquirida após cumprir Disciplina 1, Inteligência 1 e Artesão 1. A Inteligência racial já satisfaz o segundo requisito.
+
+**Vantagens:** XP reduzido em Inteligência e Destreza.
+
+**Desvantagens:** XP elevado em Força e Atletismo.
+
+#### Luckers de Sangue
+
+O Infortúnio privou os Luckers de Sangue das sensações físicas e emocionais, mas não da capacidade de aprender, compreender e decidir. Sua imortalidade é literal: não conseguem alcançar a morte definitiva. Os aventureiros desta linhagem são párias de sua sociedade, e alguns encontraram acolhimento em Arcanum. Diários e formas próprias de linguagem podem ajudá-los a preservar sua identidade.
+
+**Tradição de nomes.** Os nomes de Sangue podem guardar marcas de sua identidade anterior ou de uma nova escolha. Et remete à tradição anterior ao Infortúnio; ion, presente em nomes como Arion e Ikarion, é associado à força psicológica e a antigas lideranças; reaver, à busca por recordar algo. Combine esses fragmentos com um início sonoro.
+
+- Or + 'et → Or'et
+- Ar + ion → Arion
+- Ket + reaver → Ketreaver
+
+[Guia de nomes — Luckers de Sangue](#nomes-luckers-sangue).
+
+**Benefícios de origem**
+
+- Vigor 1 e Agilidade 1 automáticos, sem custo de XP.
+- Perícia em Elemento Sangue e Transfusão Sanguinária, ambas gratuitas desde a criação. Transfusão Sanguinária é exclusiva da linhagem.
+
+**Vantagens:** XP reduzido em Vigor e Agilidade.
+
+**Desvantagens:** XP elevado em Influência e Apresentação.
+
+#### Runa Espinhos
+
+Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa Espinhos também são conhecidos como Pastores por sua dedicação à natureza. Habitam florestas, encostas e montanhas e preservam tradições xamânicas. Ensinaram a magia aos Luckers Puros. Os Runalmas são uma facção extremista distinta dos Pastores, não o caminho obrigatório de um personagem dessa linhagem.
+
+**Tradição de nomes.** Escolha dois ou três fragmentos sonoros inspirados nas runas, como Ru, Na, Ha, Lo, Thu, So, Ri, Saz ou Fe, e una-os para criar um nome. Os nomes completos das runas aparecem ao lado dos fragmentos usados no Codex. Você pode adaptar a sonoridade ao criar o nome do seu personagem.
+
+- ᚱ Raidho (Ru) + ᚦ Thurisaz (Thu) + ᚠ Fehu (Fe) → Ruthufe
+- ᛚ Laguz (Lo) + ᚦ Thurisaz (Thu) + ᛋ Sowilo (So) → Lothuso
+- ᛋ Sowilo (So) + ᚠ Fehu (Fe) → Sofe
+
+[Guia de nomes — Runa Espinhos](#nomes-runa-espinhos).
+
+**Benefícios de origem**
+
+- Vigor 1 e Força 1 automáticos, sem custo de XP.
+- Pugilismo, Criar Item de Foco e Magia e Escudo Rúnico gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
+- Escudo Rúnico: uma ativação de custo-base zero por dia; as demais têm custo-base de 1 Coragem. A barreira concede resistência a um elemento habilitado por utilização, não imunidade; a rolagem e eventuais custos adicionais permanecem.
+
+**Vantagens:** XP reduzido em Vigor e Força.
+
+**Desvantagens:** XP elevado em Agilidade e Destreza. Não pode equipar armaduras físicas, mas pode equipar escudos físicos normalmente.
+
+### Compare as quatro linhagens
+
+Use este resumo para comparar as origens depois de conhecer cada povo. As colunas de XP indicam custos de evolução, e não modificadores de dados.
+
+| Linhagem | Grau 1 gratuito | XP reduzido | XP elevado | Identidade mecânica |
+|---|---|---|---|---|
+| Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
+| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; um elemento e Foco a 0 XP mediante requisitos. |
+| Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
+| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Escudo Rúnico; sem armadura física. |
+
+Os Graus 1 (primeiro dado aprimorado da Aptidão) indicados acima são adquiridos gratuitamente, por 0 XP. Uma Perícia de origem gratuita não concede outros graus ou Perícias automaticamente e não dispensa os custos de ativação ou as condições de utilização, salvo exceções expressamente descritas. As demais Aptidões seguem os custos normais.
+
+Conheça mais sobre o cenário em Crônicas e histórias do mundo e veja como interpretar os Luckers em Interpretando seu personagem.
+
+Agora que você conhece as características do personagem e escolheu sua origem, conheça os equipamentos antes de construir seu Aprendiz.
+
 ## Equipamentos, compras e Valor de Troca (VT)
 
 <a id="capacidade-de-carga"></a>
@@ -979,7 +1084,7 @@ Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Peq
 | <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
 | <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | −1 | 8 Integridade |
 | <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | −2 | 12 Integridade |
-| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | A definir | 4 | −3 | 17 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | 40 | 4 | −3 | 17 Integridade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
@@ -1082,111 +1187,6 @@ Armas e escudos físicos possuem Durabilidade, que representa a resistência mat
 | Muito Pesado | 4 |
 
 Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
-
-<a id="crie-seu-aprendiz"></a>
-
-## Raças e linhagens
-
-### Escolha sua linhagem
-
-A origem do seu Aprendiz ajuda a definir sua história e suas aptidões iniciais. Escolha a linhagem que mais combina com o personagem que deseja interpretar, não uma classe pronta. Todos podem construir profissões híbridas. Os benefícios iniciais são concessões de origem; as diferenças de XP alteram o custo de desenvolver capacidades, não impõem penalidades fixas às rolagens.
-
-#### Humanos
-
-Há cerca de 1.400 anos, os humanos retornaram a um mundo que já não dominavam. Dos destroços das Arcas surgiram cidades com diferentes caminhos para sobreviver: da tecnomagia de Arcanum à engenharia de Arcrois e às tradições de Triarca. A capacidade de se adaptar a essas realidades é uma marca da humanidade.
-
-**Tradição de nomes.** Escolha um nome pessoal e, se desejar, um sobrenome, título ou referência à sua origem. A história da família e da Arca pode inspirar essa escolha. *Elisa, Helena, Caio ou Davi (sugestões livres).* [Guia de nomes — Humanos](#nomes-humanos).
-
-**Benefícios de origem**
-
-- Perseverança Humana: pode rolar novamente um teste uma vez por descanso longo.
-- Perícia em Armas de Fogo e Especialização em Armas de Fogo, ambas concedidas gratuitamente na criação.
-
-**Vantagens:** Facilidade para construir personagens de longo alcance com armas de fogo ou combinar esse estilo com outras especialidades.
-
-**Desvantagens:** Não possui bônus racial no desenvolvimento das Aptidões.
-
-#### Luckers Puros
-
-Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a capacidade de sentir e experimentar emoções. Não morrem naturalmente pelo envelhecimento, mas podem morrer se forem abatidos. Restam cerca de 300. Aprenderam a magia com os Runa Espinhos e a transmitiram à humanidade; em Arcanum, convivem com os outros povos.
-
-**Tradição de nomes.** Escolha uma sonoridade inicial e combine-a com uma partícula tradicional. El é associado aos Puros rebatizados; Et era comum antes do Infortúnio. Ast é um fragmento sem significado fixo.
-
-- Ast + el → Astel
-- Et + el → Etel
-- Lu + et + 'el → Luet'el
-
-[Guia de nomes — Luckers Puros](#nomes-luckers-puros).
-
-**Benefícios de origem**
-
-- Inteligência 1 e Destreza 1 automáticas, sem custo de XP.
-- Uma Perícia elemental gratuita à escolha: Fogo, Água, Ar, Terra ou Sagrado.
-- Criar Item de Foco e Magia custa 0 XP, mas precisa ser adquirida após cumprir Disciplina 1, Inteligência 1 e Artesão 1. A Inteligência racial já satisfaz o segundo requisito.
-
-**Vantagens:** XP reduzido em Inteligência e Destreza.
-
-**Desvantagens:** XP elevado em Força e Atletismo.
-
-#### Luckers de Sangue
-
-O Infortúnio privou os Luckers de Sangue das sensações físicas e emocionais, mas não da capacidade de aprender, compreender e decidir. Sua imortalidade é literal: não conseguem alcançar a morte definitiva. Os aventureiros desta linhagem são párias de sua sociedade, e alguns encontraram acolhimento em Arcanum. Diários e formas próprias de linguagem podem ajudá-los a preservar sua identidade.
-
-**Tradição de nomes.** Os nomes de Sangue podem guardar marcas de sua identidade anterior ou de uma nova escolha. Et remete à tradição anterior ao Infortúnio; ion, presente em nomes como Arion e Ikarion, é associado à força psicológica e a antigas lideranças; reaver, à busca por recordar algo. Combine esses fragmentos com um início sonoro.
-
-- Or + 'et → Or'et
-- Ar + ion → Arion
-- Ket + reaver → Ketreaver
-
-[Guia de nomes — Luckers de Sangue](#nomes-luckers-sangue).
-
-**Benefícios de origem**
-
-- Vigor 1 e Agilidade 1 automáticos, sem custo de XP.
-- Perícia em Elemento Sangue e Transfusão Sanguinária, ambas gratuitas desde a criação. Transfusão Sanguinária é exclusiva da linhagem.
-
-**Vantagens:** XP reduzido em Vigor e Agilidade.
-
-**Desvantagens:** XP elevado em Influência e Apresentação.
-
-#### Runa Espinhos
-
-Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa Espinhos também são conhecidos como Pastores por sua dedicação à natureza. Habitam florestas, encostas e montanhas e preservam tradições xamânicas. Ensinaram a magia aos Luckers Puros. Os Runalmas são uma facção extremista distinta dos Pastores, não o caminho obrigatório de um personagem dessa linhagem.
-
-**Tradição de nomes.** Escolha dois ou três fragmentos sonoros inspirados nas runas, como Ru, Na, Ha, Lo, Thu, So, Ri, Saz ou Fe, e una-os para criar um nome. Os nomes completos das runas aparecem ao lado dos fragmentos usados no Codex. Você pode adaptar a sonoridade ao criar o nome do seu personagem.
-
-- ᚱ Raidho (Ru) + ᚦ Thurisaz (Thu) + ᚠ Fehu (Fe) → Ruthufe
-- ᛚ Laguz (Lo) + ᚦ Thurisaz (Thu) + ᛋ Sowilo (So) → Lothuso
-- ᛋ Sowilo (So) + ᚠ Fehu (Fe) → Sofe
-
-[Guia de nomes — Runa Espinhos](#nomes-runa-espinhos).
-
-**Benefícios de origem**
-
-- Vigor 1 e Força 1 automáticos, sem custo de XP.
-- Pugilismo, Criar Item de Foco e Magia e Escudo Rúnico gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
-- Escudo Rúnico: uma ativação de custo-base zero por dia; as demais têm custo-base de 1 Coragem. A barreira concede resistência a um elemento habilitado por utilização, não imunidade; a rolagem e eventuais custos adicionais permanecem.
-
-**Vantagens:** XP reduzido em Vigor e Força.
-
-**Desvantagens:** XP elevado em Agilidade e Destreza. Não pode equipar armaduras físicas, mas pode equipar escudos físicos normalmente.
-
-### Compare as quatro linhagens
-
-Use este resumo para comparar as origens depois de conhecer cada povo. As colunas de XP indicam custos de evolução, e não modificadores de dados.
-
-| Linhagem | Grau 1 gratuito | XP reduzido | XP elevado | Identidade mecânica |
-|---|---|---|---|---|
-| Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
-| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; um elemento e Foco a 0 XP mediante requisitos. |
-| Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
-| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Escudo Rúnico; sem armadura física. |
-
-Os Graus 1 (primeiro dado aprimorado da Aptidão) indicados acima são adquiridos gratuitamente, por 0 XP. Uma Perícia de origem gratuita não concede outros graus ou Perícias automaticamente e não dispensa os custos de ativação ou as condições de utilização, salvo exceções expressamente descritas. As demais Aptidões seguem os custos normais.
-
-Conheça mais sobre o cenário em Crônicas e histórias do mundo e veja como interpretar os Luckers em Interpretando seu personagem.
-
-Agora que você conhece as características do personagem e escolheu sua origem, siga o tutorial de preenchimento da ficha para construir seu Aprendiz.
 
 <a id="como-começar-a-montar-sua-ficha"></a>
 
@@ -1523,7 +1523,7 @@ Efeitos de dano direto à Vida e procedimentos especiais seguem suas próprias r
 
 Consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras) para a Integridade por peso, modificadores de DE e afinidades de ataque.
 
-Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos.
+Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos. Contra armadura Muito Pesada, o dano físico dos Êxitos é reduzido à metade e o Temor não causa dano; consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras).
 
 > **Exemplo — Dano à Integridade**
 >
@@ -1620,7 +1620,7 @@ A DE indica o quanto é difícil acertar o personagem. A Integridade indica quan
 | Pesada | 3 | −2 | 12 |
 | Muito Pesada | 4 | −3 | 17 |
 
-A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento, mas sofre dano físico normalmente. Seu preço em VT ainda não foi definido. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
 
 <a id="afinidade-peso"></a>
 
