@@ -1605,7 +1605,7 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 
 **Referência de precedência:** [SRD de Continuidade v0.79](srd-continuidade-v0.79.md). Este texto prevalece nas matérias expressamente corrigidas em relação a descrições históricas deste Livro.
 
-**Especializações para Golpe Fulminante:** Perícia em Armas Leves, Médias, Pesadas ou Pugilismo. Golpe Colossal exige Golpe Fulminante, Disciplina 2, Agilidade 1 e Destreza 1, sem outra Perícia como requisito direto. **Maestria em Arremesso de Armas não satisfaz mais esses dois requisitos**; os arremessos terão o ramo **Disparo Fulminante / Disparo Múltiplo**, com requisitos e custos de aquisição PENDENTES.
+**Golpe Fulminante e Golpe Colossal** são técnicas de combate corpo a corpo. Para ataques com arremesso habilitado, consulte [Disparo Fulminante](../pericias/disparo-fulminante.html) e [Disparo Múltiplo](../pericias/disparo-multiplo.html).
 
 **XP inicial remanescente [DEFINIDO]:** ao **concluir a criação**, o XP não gasto dos orçamentos iniciais torna-se **saldo livre** para comprar Atributos, Conhecimentos, Práticas ou Perícias sem se limitar à categoria em que sobrou. Ex.: comprar Força 1 (1 XP) e Atletismo 1 (2 XP) libera o uso dos outros 12 XP do orçamento experimental de 15, inclusive em Perícias quando os requisitos forem atendidos. O saldo não gasto na criação continua disponível após a conclusão; compras consolidadas não geram reembolso automático.
 
@@ -1617,11 +1617,11 @@ Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de C
 
 **Custo-padrão de ativação:** **1 Coragem** quando explicitamente definido para a Perícia. **Exceção informada:** **Amplificar Atributo custa 4 Coragens**; seus demais requisitos/efeitos não são introduzidos nesta seção.
 
-**Disparo Múltiplo [DEFINIDO em geometria e DE / PENDENTE no restante]:** o círculo para os outros atingidos terá **2 metros de raio ao redor do alvo principal**; **o resultado do primeiro disparo é comparado à DE de cada alvo adicional, e erro ocorre se o resultado for inferior à DE individual**, sem nova rolagem. O ramo de arremesso é separado para evitar autorizar implicitamente que uma única arma arremessada produza ataques simultâneos; possibilidades como duas armas lançadas ou uma arma grande aguardam o detalhamento de requisitos pelo autor. A Maestria em Arremesso de Armas continua com seus próprios efeitos de alojamento e recuperação.
+**Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
 
 **Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional, sem exigir crítico. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Maestria em Manejo Duplo:** além de DES 2 e AGI 1 agora definidos, falta determinar os requisitos combinados de Maestrias/Especialização em Disciplina. **Manejo Perfeito:** 1 XP, Especialização em Disciplina + DES 2; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
 
-**PENDENTES para revisão um a um:** requisitos e custos de Disparo Fulminante / Disparo Múltiplo; proteção e efeitos nos alvos adicionais de Espalhar Golpe e Disparo Múltiplo (a comparação da rolagem única com cada DE já está definida; a metade do dano arredondada para baixo vale para Espalhar Golpe); agrupamento de requisitos e dados de Manejo Duplo; retirada de armas lançadas e riscos a aliados; custos de Recuperação Vigorosa, sua Maestria e Instinto de Sobrevivência; Especialização em Disciplina; frequência de Recobrar Coragem. **Integridade das armaduras será fixada depois da análise de dano.**
+Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
 
 ### Perícias de especialização: o que você pode aprender
 
