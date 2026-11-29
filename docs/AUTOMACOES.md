@@ -78,3 +78,5 @@ Escala aprovada 2/3/4 e Resistente +2: NÃO IMPLEMENTADO no catálogo e automaç
 Pacotes de Aprendiz: NÃO IMPLEMENTADO no criador, apenas proposta editorial de composições. Não adicionar itens automaticamente, alterar preços avulsos, capacidade de carga ou concessões de Perícias.
 
 Orçamento inicial 25 VT: DEFINIDO, NÃO IMPLEMENTADO nas ferramentas. Atualização do livro em revisão; não alterar saldo de fichas existentes nem preços de catálogo.
+
+Fontes mágicas v0.208: classificação e 20 VT de itens amaldiçoados registrados na revisão documental; NÃO IMPLEMENTADO no catálogo, criador ou rolador. Não alterar campos de foco, requisitos e cargas por inferência.
