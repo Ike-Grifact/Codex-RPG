@@ -93,3 +93,6 @@ Natureza elemental v0.208 — DEFINIDO: magia move, modifica e transforma elemen
 Foco ambiental: DEFINIDO — acumula com cargas físicas, máximo de 1 turno pelo ambiente, todos os elementos e conjuradores (jogadores e inimigos), sem alteração da recarga. Ver v0.208.
 
 G5 — DEFINIDO: tempo natural variável de 2, 4 ou 6 turnos conforme intensidade dos dois elementos, substitui quatro turnos fixos. Referência interpretativa G2+G2, G3+G3 e G4+G4; somar intensidades diferentes (3/5 turnos) PROPOSTO. Ver v0.208.
+
+## Retomada editorial do Livro do Jogador — 28/11/2026
+Revisão de redação na seção Conjuração, elementos e possibilidades: combinação de dois elementos (G5), tabela de intensidade interpretativa e exemplo do tornado flamejante com aceleração de 6 a 3 turnos. HTML e Markdown sincronizados. Fonte: MAG-16, MAG-15 e v0.208; sem nova decisão de balanceamento, sem estabelecer piso ou custo-base de G5. Combinações desiguais e correspondência exata continuam em revisão. A publicação na main e a validação de automações permanecem separadas.
