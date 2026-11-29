@@ -118,3 +118,5 @@ Distinção entre centros com tecnologia de Selos de Troca e povoados com escamb
 
 ## Medicina e afecções — v0.214 (29/11/2026)
 PARCIALMENTE IMPLEMENTADO: descrição do Kit de Medicina no catálogo inclui ervas medicinais, sem alteração de nome, preço, carga, propriedades ou identificadores. NÃO IMPLEMENTADO: Debilitante (redução de 1 a 6 Graus por doença/clima; 1 Grau por aplicação de veneno debilitante, acumulável e combinável), tratamento, duração, recuperação e efeitos derivados. Não migrar fichas nem alterar rolagens, combate ou Foundry.
+
+NÃO IMPLEMENTADO: persistência de Debilitante sem recuperação natural, recuperação mediante tratamento, neutralização/atenuação por Sagrado + Veneno e extensão temporária da Aflição por Trevas + Veneno. Nenhuma alteração de código, fichas, rolagens, descanso, requisitos ou simulador nesta revisão.

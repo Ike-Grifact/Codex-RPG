@@ -1376,7 +1376,13 @@ Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo t
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis.
 
-A duração, a recuperação, o limite inferior e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+A debilitação causada por doenças, condições climáticas e venenos debilitantes não se recupera naturalmente, nem pelo descanso. A recuperação exige tratamento com medicamentos ou antídotos apropriados, conforme a causa. As aplicações desses efeitos exigem procedimentos mais complexos, ainda a detalhar.
+
+Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico.
+
+Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar.
+
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e a duração específicas das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
 ##### Água e comida
 
@@ -2161,6 +2167,8 @@ Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz a
 
 Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura uma ação do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
 
+Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+
 ### Trevas — enfraquecimento e Temor
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
@@ -2173,6 +2181,8 @@ Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1
 | G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
 
 Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição termina após uma ação do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+
+Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Sangue — sacrifício e amplificação
 
@@ -2797,6 +2807,8 @@ Fogo exige fonte válida. Queimar substitui a contribuição convencional de Tem
 
 Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura uma ação do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
 
+Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+
 
 ### Hemomancia e Transfusão Sanguinária
 
@@ -2843,6 +2855,8 @@ No acerto contra alvo Sangrando, aplica um acúmulo por duas rodadas, sem renova
 | G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
 
 Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição termina após uma ação do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+
+Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Transformação Elemental e Perícias de antimagia
 
@@ -2893,7 +2907,7 @@ Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE ind
 
 - **Criar Veneno:** compra 1 XP, Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2. Preparação alquímica, NÃO concede conjuração. Cria doses não diluídas de materiais venenosos. Cada dose ingerida provoca 1 acúmulo. Máximo de UMA dose por arma; para aplicar com golpe, alvo deve estar em Sangramento, **mesmo que a armadura tenha absorvido o dano do ataque que aplicou o estado**. A possibilidade autoral de transmitir veneno por magia de Sangue depende de procedimento e habilitações ainda PENDENTES. Duas armas envenenadas com Manejo Duplo podem aplicar 2 acúmulos no mesmo ataque (um por arma, se ambos os efeitos forem ativados).
 - **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 rodadas individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
-- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas. A interação com o Envenenamento por acúmulos, duração e recuperação ainda não está definida.
+- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas. A debilitação por veneno exige antídoto ou medicamento apropriado; não expira naturalmente. A interação com o Envenenamento por acúmulos ainda não está definida.
 - **Criar Antídoto:** 1 XP; Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno. Produz antídoto de materiais venenosos coletados; uma dose não diluída remove 1 acúmulo, ingerida ou aplicada ao alvo em Sangramento. Duas doses removem dois acúmulos. Transfusão mantém regra própria sem aquisição definida.
 
 ---

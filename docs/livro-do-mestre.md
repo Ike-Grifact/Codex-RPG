@@ -146,7 +146,13 @@ Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo t
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis.
 
-A duração, a recuperação, o limite inferior e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+A debilitação causada por doenças, condições climáticas e venenos debilitantes não se recupera naturalmente, nem pelo descanso. A recuperação exige tratamento com medicamentos ou antídotos apropriados, conforme a causa. As aplicações desses efeitos exigem procedimentos mais complexos, ainda a detalhar.
+
+Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico.
+
+Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar.
+
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e a duração específicas das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
 O Narrador determina a natureza, as Aptidões afetadas e a intensidade de doenças e clima; para venenos, respeita o efeito próprio de cada tipo e a redução de 1 Grau por aplicação. Não converter redução de Graus em perda de XP ou compra perdida por inferência.
 
