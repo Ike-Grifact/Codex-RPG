@@ -91,3 +91,7 @@ MAG-16: tempo variável de G5 registrado no Livro do Jogador (tabelas e visualiz
 
 ## Organização editorial do livro (28/11/2026)
 Mapas estáticos e índice por Aptidão gerados a partir do catálogo público e das afinidades do criador. Nenhuma automação alterada; não constitui validação dos requisitos, benefícios, compra ou mapa interativo.
+
+
+## Provocar — revisão editorial (28/11/2026)
+Livro e verbete público atualizados conforme SRD v0.44. Nenhuma mudança de identificadores, compra, lógica de combate, ficha ou Foundry; estado funcional não revalidado. Publicação documental não implica automação validada.

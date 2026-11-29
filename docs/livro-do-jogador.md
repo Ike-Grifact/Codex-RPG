@@ -504,6 +504,8 @@ Influência representa sua capacidade de transmitir intenções, conquistar conf
 
 Enquanto Inteligência ajuda a elaborar estratégias, Influência ajuda a comunicá-las e mobilizar o grupo. A disposição e a compreensão do interlocutor importam; o Narrador determina se há teste e qual é a DE. Um teste não torna obediente uma criatura incapaz de compreender a proposta.
 
+**Provocar.** Em combate, qualquer personagem pode usar Influência para atrair a atenção de um inimigo, sem comprar Perícia. Se o resultado igualar ou superar a DE do inimigo, ele deve atacar você durante uma rodada, sempre que puder realizar um ataque válido contra você. Ao atacar você, o inimigo recebe Vantagem (+1A); se puder atacar validamente um aliado seu em vez de você, recebe Desvantagem (−1A). Você protege o grupo ao se tornar um alvo mais fácil. Consulte [Provocar](#provocar) para o procedimento completo.
+
 Para a oposição, consulte [Liderança e coordenação no Guia do Narrador](../narrador.html#lideranca).
 
 > **Em jogo**
@@ -1591,16 +1593,28 @@ Referências experimentais para preparar DE sem ficha pertencem ao [Guia do Narr
 
 ## Provocar
 
-### Provocar: ação tática básica [DEFINIDO]
+### Provocar: ação tática básica
 
-**Qualquer personagem pode Provocar**, sem comprar Perícia. Declare que deseja atrair a atenção de **um inimigo** e realize um teste normal de **Influência** contra a **DE do inimigo**:
+Provocar é uma ação tática básica, acessível a qualquer personagem, sem comprar Perícia nem pagar um custo adicional próprio de Coragem. Declare a intenção de atrair a atenção de um inimigo e faça um teste de Influência, respeitando a composição normal da pilha. Compare o resultado à DE do inimigo, que permanece oculta durante o conflito.
 
-- **Resultado maior ou igual à DE:** o inimigo **fica provocado por você**. Resultado igual **é sucesso**.
-- **Resultado inferior à DE:** a provocação **falha**, sem impor Vantagem ou Desvantagem ao inimigo.
-- **Enquanto provocado, nos ataques do turno desse inimigo**, atacar **um aliado seu** impõe **Desvantagem (−1 Antecipar)**; atacar **você** concede **Vantagem (+1 Antecipar)** ao inimigo.
-- O bônus ou a penalidade dependem de **quem o inimigo realmente escolhe atacar**, não do mero anúncio do ataque. Não se aplica custo adicional de Coragem à ação básica sem uma regra que o defina.
+- Se igualar ou superar a DE, o inimigo fica provocado por você durante uma rodada. Se falhar, não estabelece novo foco; resolva o Temor e o protagonismo normalmente.
+- Enquanto provocado, o inimigo deve atacar o provocador sempre que puder realizar um ataque válido contra ele. Isso não concede alcance, deslocamento ou ação extra.
+- Ao atacar o provocador, o inimigo recebe Vantagem (+1A). Se atacar validamente um aliado do provocador, recebe Desvantagem (−1A). Aplique o modificador conforme o alvo real de cada ataque.
+- Uma nova provocação bem-sucedida por outro personagem substitui o foco anterior. Uma falha não desfaz o foco existente.
 
-**Exemplo:** se sua ação de Influência resultar em 3 contra **DE 3**, você provocou o inimigo. No turno afetado, atacar um aliado concede −1A ao inimigo; atacar você concede +1A. Resultado 2 não provoca.
+**Exemplo:** Eldric tenta proteger um aliado. Obtém resultado 3 contra a DE 3 de um inimigo, portanto provoca. Durante a rodada, a criatura deve atacá-lo se puder realizar um ataque válido, com +1A. Se excepcionalmente puder atacar o aliado em vez dele, recebe −1A. Resultado 2 não estabeleceria novo foco.
+
+### Provocar e atacar
+
+Você também pode declarar que deseja provocar e atacar, combinando Influência com os dados da arma pertinente. O mesmo teste precisa alcançar a DE para que o ataque e a provocação funcionem; não é uma ação adicional.
+
+### Provocação em área
+
+A provocação em área combina Influência + Apresentação. Escolha a área antes de rolar: 8 × 8 sem penalidade, 16 × 16 com Desvantagem e 32 × 32 com Desvantagem Absoluta. Compare o mesmo resultado final à DE de cada inimigo na área. Os atingidos ficam provocados por uma rodada; o Temor não se multiplica pelo número de alvos. Unidade espacial, geometria e distribuição do Temor local entre alvos permanecem em revisão.
+
+A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
+
+Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SRD v0.44, seção 0-R](srd-continuidade-v0.44.md).
 
 ## Características de armas, golpes e magias
 
@@ -1791,7 +1805,7 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 | Magia de Sangue / de Trevas / de Veneno | 3 cada | Habilitação especial, sujeita a graus |
 | Montar Animal | 2 | Requer Influência 2; concede **Vantagem** nos testes com montaria (**não +1A**) |
 | **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
-| **Provocação Sofisticada** | **1** | Influência 2; efeito adicional pendente. Provocar é ação básica gratuita |
+| **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
 | Combinação geral de fontes | 2 | Habilita fontes pertinentes, respeitando a ação |
 | **Recuperação Vigorosa** | **PENDENTE** | Vigor 3; passiva: recupera 2 Vida por dia após descanso longo válido |
 | **Maestria em Arremesso de Armas** | **1** | Força 2, Destreza 2, Agilidade 1; arremesso até 24 m; ativação 1 Coragem |
@@ -2262,7 +2276,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 
 **Apresentação + Influência**
 
-- [Provocação Sofisticada](../pericias/provocacao-sofisticada.html)
+- [Provocação Planejada](../pericias/provocacao-sofisticada.html)
 - [Recobrar Coragem](../pericias/recobrar-coragem.html)
 - [Voz Encantadora](../pericias/voz-encantadora.html) †
 
@@ -2529,11 +2543,10 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 
 **Requisito:** Vigor 3. **Tipo:** passiva. **Benefício:** recupera 2 Vida por dia, em vez de 1, após descanso longo válido. Respeita a Vida máxima. O custo de aquisição e a interação com tratamentos especializados e Maestria em Movimento permanecem pendentes.
 
-### Provocação Sofisticada [DEFINIDO: requisito e XP; efeito exclusivo PENDENTE]
+### Provocação Planejada
 
-A Perícia **Provocação Sofisticada** exige **Influência Grau 2** e custa **1 XP**. Sua descrição fornecida até aqui **repete o efeito da ação Provocar básica**. Portanto, **não há benefício adicional distinto aprovado**: não empilhar Vantagens ou Desvantagens, não ampliar automaticamente a duração e não adicionar outros alvos. **A compra não é exigida para usar Provocar.**
+A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
 
-**PENDENTE:** definir o que diferencia a Perícia, a duração além do turno afetado, alcance e conflito entre múltiplas provocações. Não importar essas propriedades de outros RPGs.
 
 ### Maestria em Arremesso de Armas [DEFINIDO / detalhes PENDENTES]
 

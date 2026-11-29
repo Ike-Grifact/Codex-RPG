@@ -64,3 +64,7 @@ MAG-16: tempo natural variável de G5 DEFINIDO (2/4/6), não reabrir tempo fixo.
 
 ## Revisão editorial do catálogo (28/11/2026)
 Trabalho editorial, não nova pendência autoral: conferir individualmente requisitos, custos, estados e benefícios dos 104 verbetes e resolver divergências documentais antes de transferir os textos completos e a ordem exata ao livro impresso. Mapas estáticos não substituem nem alteram o mapa interativo. Arquétipos em desenvolvimento não são classes.
+
+
+## Influência — revisão editorial
+Resolvida a divergência do Livro do Jogador e do verbete público de Provocação com a v0.44, seção 0-R; duração e sucessão não são novas pendências. Alcance e condições não especificadas, geometria/unidade e distribuição de Temor local da provocação em área não foram inventados. Verificar nomenclatura e comportamento das ferramentas separadamente.
