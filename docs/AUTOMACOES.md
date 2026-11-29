@@ -128,3 +128,5 @@ NÃO IMPLEMENTADO: restrições de categorias da debilitação e trauma de Prát
 Golpe Traumático: verbete documental PROPOSTO, não disponível no criador; NÃO IMPLEMENTADO para rolagens, aplicação de trauma ou tratamento. Nenhuma alteração de código.
 
 NÃO IMPLEMENTADO/VALIDADO nesta revisão: nova resolução de Hemomancia G2 como ataque que converte dano redirecionado à Vida pela tabela comum e habilita trauma de Práticas. Alterações exclusivamente documentais; nenhuma mudança de rolador, simulador, fichas ou Foundry.
+
+Golpe Traumático: conversão convencional de dano à Vida registrada; efeito de trauma ainda NÃO IMPLEMENTADO. Não alterar a escala geral de dano.

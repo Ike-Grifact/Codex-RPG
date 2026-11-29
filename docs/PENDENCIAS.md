@@ -95,3 +95,5 @@ DEFINIDO: Bênção/Aflição limitadas a Atributos; veneno debilitante a Conhec
 RESOLVIDO: Medicina é responsável pelo tratamento dos traumas físicos. PENDENTE: protocolo de tratamento, recuperação e demais parâmetros da pré-Perícia Golpe Traumático; não reabrir o Conhecimento responsável.
 
 RESOLVIDO: Hemomancia G2 conta como ataque, converte dano redirecionado à Vida pela escala comum e é exceção mágica para trauma de Práticas. PENDENTE: parâmetros de trauma, consumo exato de marcas e eventual pagamento em Vida, já registrados. Não reabrir a escala de dano nem inferir custo.
+
+RESOLVIDO: Golpe Traumático segue a escala comum de dano à Vida; redução de Graus e demais parâmetros do trauma continuam pendentes.
