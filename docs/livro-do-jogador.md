@@ -1001,25 +1001,25 @@ Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 
 
 #### Variações de profissão — proposta para playtest
 
-Todas as opções incluem o conjunto básico. Os valores entre parênteses são os preços avulsos de referência. Kits de ferramentas conservam seus nomes e preços experimentais; Pacote é o conjunto completo de criação.
+Todas as opções incluem o conjunto básico. Os valores entre parênteses são os preços avulsos de referência. Kits de ferramentas conservam seus nomes e preços experimentais; Pacote é o conjunto completo de criação. A referência é um Aprendiz com Força 0 e Vigor 0: 5 Cargas no corpo e 3 na mochila, total de 8. A carga estimada inclui o conjunto básico proposto de 3 Cargas e os VT restantes (10 VT por Carga). Atingir 8 Cargas já causa sobrecarga; a coluna de Aptidão mínima indica o aumento necessário na capacidade total para evitá-la.
 
-| Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta (inclui VT restantes) |
-|---|---|---:|---:|---:|---:|
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 |
-| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 6,6 |
-| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 |
-| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 |
-| <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 |
-| <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 |
-| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 |
-| <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 |
-| <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 |
+| Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
+|---|---|---:|---:|---:|---:|---|
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 6,6 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 
 Com os 25 VT iniciais, o Arqueiro gasta 24 VT incluindo o conjunto básico, sem desconto especial, e conserva 1 VT. As composições anteriores de 20 VT conservam 5 VT para compras adicionais ou aventuras. Os preços avulsos permanecem inalterados. O Conjurador é uma composição condicionada à confirmação de que o foco inicial Leve de 10 VT pode ser adquirido pronto na criação, conforme as regras de foco. Não disponibilizar automaticamente nem conceder Criar Item de Foco e Magia. Os demais pacotes usam os preços existentes, inclusive os experimentais de ferramentas e suprimentos.
 
-**Atenção à Carga:** a capacidade base é 5 no corpo e 3 na mochila; atingir 100% ou mais causa sobrecarga. Com a proposta de conjunto básico compacto de 3 Cargas, Guerreiro, Guerreiro pesado e Guardião totalizam 8,5 Cargas, incluindo os 5 VT restantes (0,5 Carga), exigindo ampliação da capacidade (por exemplo, Força 1), organização dos compartimentos ou compra individual adequada para evitar sobrecarga. Não conceder Cargas extras por escolher um pacote. Conferir também distribuição corporal, mãos e acesso rápido. A posse de uma arma não concede sua Perícia.
+**Atenção à Carga:** Guerreiro, Guerreiro pesado e Guardião levam 8,5 Cargas, acima das 8 iniciais. Para manter todo o pacote sem sobrecarga, precisam de pelo menos 9 Cargas totais (6 no corpo e 3 na mochila), obtidas com Força 1 ou Vigor 2. Não basta reorganizar os itens se a capacidade total for insuficiente. A coluna indica apenas o mínimo pela carga total; ainda é necessário distribuir os itens entre corpo e mochila, respeitando mãos e saque rápido. A decomposição do conjunto básico de 3 Cargas permanece proposta: a distribuição por compartimento ainda não está validada. Se precisar, ajuste as compras ou o transporte. O pacote não concede Aptidões, Cargas extras ou Perícias; o investimento pode vir de Graus gratuitos de linhagem ou da distribuição de XP.
 
 ### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
 
