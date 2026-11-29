@@ -979,6 +979,7 @@ Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Peq
 | <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
 | <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | −1 | 8 Integridade |
 | <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | −2 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | A definir | 4 | −3 | 17 Integridade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
@@ -1617,9 +1618,9 @@ A DE indica o quanto é difícil acertar o personagem. A Integridade indica quan
 | Leve | 1 | 0 | 4 |
 | Média | 2 | −1 | 8 |
 | Pesada | 3 | −2 | 12 |
-| Muito Pesada (quando permitida) | 4 | −3 | Pendente |
+| Muito Pesada | 4 | −3 | 17 |
 
-A armadura Muito Pesada exige Vigor 6 e Atletismo 6 e possui imunidade natural ao dano físico comum; sua Integridade quantitativa ainda está pendente. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento, mas sofre dano físico normalmente. Seu preço em VT ainda não foi definido. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
 
 <a id="afinidade-peso"></a>
 
