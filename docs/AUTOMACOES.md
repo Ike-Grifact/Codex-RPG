@@ -111,3 +111,7 @@ Selo único inicial de 25 VT, peso fixo 0,5 Carga, documentado no livro e mecân
 
 ## ECO-04 — NÃO IMPLEMENTADO (29/11/2026)
 Autenticação genética, desconto do saldo e substituição do selo único definidos documentalmente. Não há implementação de banco ou fluxo de pagamento nesta revisão; não coletar dados genéticos reais nas ferramentas. Preservar fichas existentes e não inventar procedimentos de segurança ou resgate.
+
+
+## ECO-05 — NÃO IMPLEMENTADO (29/11/2026)
+Distinção entre centros com tecnologia de Selos de Troca e povoados com escambo documentada. Não há automatização de disponibilidade regional, conversão de saldo, coleta ou remuneração de serviços. Preservar fichas e catálogo; sem introduzir taxas ou tabelas regionais por inferência.

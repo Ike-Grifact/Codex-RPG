@@ -896,7 +896,7 @@ Para comprovar sua identidade, utiliza-se uma amostra genética, normalmente obt
 
 Sempre que utiliza o selo para realizar uma compra, o portador tem sua identidade e seu saldo verificados. O valor da negociação é descontado e um novo selo, atualizado com o saldo restante, substitui o anterior.
 
-Os Selos de Troca são aceitos nas cidades pertencentes aos tratados humanos. A taxa bancária única de 10% incide somente sobre os depósitos, não sobre as compras ou a substituição do selo. O Aprendiz recebe um único Selo de Troca com 25 VT disponíveis, sem nova cobrança de taxa bancária.
+Os Selos de Troca são reconhecidos pelas cidades dos tratados humanos, mas somente as grandes cidades possuem o mecanismo de verificação genética e atualização do saldo. A taxa bancária única de 10% incide somente sobre os depósitos, não sobre as compras ou a substituição do selo. O Aprendiz recebe um único Selo de Troca com 25 VT disponíveis, sem nova cobrança de taxa bancária.
 
 | <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> Bens depositados | Taxa única (10%) | <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Valor do selo |
 |---:|---:|---:|
@@ -905,6 +905,16 @@ Os Selos de Troca são aceitos nas cidades pertencentes aos tratados humanos. A 
 Exemplo de compra: Eldric apresenta seu selo de 25 VT, passa pela verificação genética e paga 7 VT por uma Espada Curta e uma Armadura Leve. Recebe um novo selo com 18 VT; a Carga permanece 0,5.
 
 O maior banco do mundo encontra-se em Arcanum. Suas riquezas atraem constantes ameaças, razão pela qual possui alguns dos melhores guardas e oferece generosas recompensas pela escolta de suas mercadorias.
+
+### <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Comércio nas pequenas cidades
+
+Antes de viajar para regiões mais afastadas, você pode utilizar seu selo para adquirir pequenos objetos de grande valor, como pedras elementais. Esses bens facilitam o transporte de riquezas e podem ser negociados em localidades que não possuem acesso ao sistema bancário. O valor de cada bem depende de sua utilidade, raridade e reconhecimento no comércio local.
+
+Os custos de vida nas pequenas cidades costumam ser menores. Materiais encontrados durante uma viagem, como ervas, peles, madeira e minérios, normalmente são suficientes para pagar alimentação, hospedagem e outras necessidades básicas.
+
+As habilidades de um aventureiro também possuem grande valor nessas comunidades. Reparar ferramentas, tratar ferimentos, auxiliar na coleta de recursos ou proteger moradores são exemplos de pequenos serviços frequentemente requisitados, que podem ser trocados por bens e hospedagem.
+
+Nem sempre será necessário recorrer às riquezas depositadas no banco. Muitas vezes, aquilo que você encontra pelo caminho e o que sabe fazer serão suficientes para continuar sua jornada.
 
 ### <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Construindo seu patrimônio
 
