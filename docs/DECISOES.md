@@ -182,3 +182,7 @@ Fonte: decisão autoral nesta conversa, [v0.213](srd-continuidade-v0.213.md). Re
 
 ## Revisão do site — 29/11/2026
 DEFINIDO — decisão autoral: site é o produto editorial; os livros são livro.html e narrador.html. Inserir lista de verificação e bloco Em revisão nos dois livros, com tags nas seções a conferir; retomar Mestre após combates e conflitos. Documentação interna não substitui o site. A escala narrativa possui DE máxima 30; não solicitar tabela inédita nem converter essa correção em pendência de design. A triagem de diferenças de texto não altera regras ou precedência. Fonte: solicitação autoral desta conversa.
+
+
+## Livro único — 29/11/2026
+**DEFINIDO — decisão autoral:** o Codex RPG é um único livro digital. Jogador e Narrador são seções de `livro.html`; Narrador fica após combate e conjuração, antes de Crônicas. Os atalhos do cabeçalho são “Jogador” e “Narrador”, sem “Livro do”. Cabeçalho acompanha a rolagem na leitura web, com acesso rápido no celular e sumário preservado. `narrador.html` permanece apenas como rota de compatibilidade, encaminhando os fragmentos antigos às âncoras correspondentes. Lista de revisão e bloco Em revisão unificados no final, preservando os 435 + 120 trechos e tags. Não alterar mecânicas ou ferramentas. Fonte: solicitação autoral nesta conversa. Substitui a separação editorial anterior entre duas páginas de livro.

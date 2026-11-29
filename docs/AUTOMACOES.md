@@ -150,3 +150,7 @@ IMPLEMENTADO: mapa-consulta.html reutiliza gene-graph.js e catálogo da ficha, s
 
 ## Blocos Em revisão — 29/11/2026
 IMPLEMENTADO (estático): listas, tags e material de comparação HTML expansível nos dois livros. NÃO VALIDADO em navegador; sem alteração de rolagens, fichas, simulador ou Foundry.
+
+
+## Navegação do livro único — 29/11/2026
+IMPLEMENTADO: capítulos do Narrador integrados ao livro.html; rota narrador.html compatível com âncoras antigas; cabeçalho sticky, atalhos e sumário compensados pela altura do cabeçalho; lista e conteúdo Em revisão unificados. Validação estática; validação visual em navegador pendente. Sem alteração de mecânicas, fichas, simulador ou Foundry.

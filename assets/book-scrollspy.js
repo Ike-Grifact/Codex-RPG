@@ -44,7 +44,16 @@
   }
 
   function setActive(entry) {
-    if (!entry || entry === active) return;
+    if (!entry) return;
+    if(document.documentElement.classList.contains("codex-unified-book")){
+      const role=entry.target.closest('[data-book-role="narrador"]')?"narrador":"jogador";
+      document.querySelectorAll(".site-header [data-book-destination]").forEach(link=>{
+        const current=link.dataset.bookDestination===role;
+        link.classList.toggle("active",current);
+        if(current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+      });
+    }
+    if (entry === active) return;
     active = entry;
     for (const e of entries) {
       const current = e === entry;
@@ -60,8 +69,11 @@
     queued = false;
     const mobileBar = document.querySelector(".book-mobile-toggle");
     const barBox = mobileBar && mobileBar.getBoundingClientRect();
-    const mobileLine = barBox && barBox.height > 0 && barBox.top <= 1 ? barBox.bottom + 40 : 0;
-    const line = Math.max(mobileLine, Math.min(96, Math.max(48, window.innerHeight * 0.12)));
+    const header = document.querySelector(".site-header");
+    const headerBox = header && header.getBoundingClientRect();
+    const headerLine = document.documentElement.classList.contains("codex-unified-book") && headerBox && headerBox.top <= 1 ? headerBox.bottom : 0;
+    const mobileLine = barBox && barBox.height > 0 && barBox.top <= headerLine + 2 ? barBox.bottom + 24 : 0;
+    const line = Math.max(headerLine + 24, mobileLine, Math.min(96, Math.max(48, window.innerHeight * 0.12)));
     let current = entries[0];
     for (const e of entries) {
       if (e.target.getBoundingClientRect().top <= line) current = e;
@@ -89,6 +101,7 @@
   }
 
   // Não alterar a URL, o histórico ou a rolagem nativa de âncoras.
+  document.addEventListener("codex-navigation-ready", schedule);
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   window.addEventListener("hashchange", syncHash);

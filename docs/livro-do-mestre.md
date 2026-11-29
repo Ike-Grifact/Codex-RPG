@@ -1,4 +1,6 @@
-# Codex RPG — Livro do Mestre
+# Codex RPG — seção Narrador
+
+> Documento interno de apoio à seção Narrador do livro digital único (`livro.html#narrador`). Não é um livro independente publicado.
 
 ## Crie o mundo com as ferramentas do sistema
 

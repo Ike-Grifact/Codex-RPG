@@ -1,4 +1,6 @@
-Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.# Codex RPG — Livro do Jogador
+# Codex RPG — seção Jogador
+
+> Documento interno de apoio. O livro digital único é `livro.html`; Narrador fica após combate e conjuração. Ver `livro-do-mestre.md` para seu material interno.
 
 Descubra um mundo de fantasia sombria e tecnomagia, construa seu Aprendiz e aprenda a transformar as possibilidades dos dados em escolhas durante a aventura. Este livro apresenta o universo, as regras de jogo, a criação de personagens e as possibilidades de especialização.
 
@@ -1612,6 +1614,8 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 <a id="golpe-colossal-regra"></a>
 
 **Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+
+Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.
 
 Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de Coragem.
 

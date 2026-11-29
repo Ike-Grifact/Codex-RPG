@@ -18,9 +18,9 @@ function standardNavigation(header){
  var brandUrl=brand.getAttribute("href")||"index.html";
  var prefix=brandUrl.endsWith("index.html")?brandUrl.slice(0,-"index.html".length):"";
  var routes=[
-  ["index.html","Início"],["livro.html","Livro do Jogador"],["pericias/","Perícias"],
+  ["index.html","Início"],["livro.html#jogador","Jogador"],["pericias/","Perícias"],
   ["mecanicas/","Mecânicas"],
-  ["narrador.html","Livro do Mestre"],["prototipo-ficha/","Meus personagens"],
+  ["livro.html#narrador","Narrador"],["prototipo-ficha/","Meus personagens"],
   ["criar-conflito/","Meus inimigos"],["simulador-combate/","Simulador tático"]
  ];
  var path=window.location.pathname;
@@ -29,8 +29,13 @@ function standardNavigation(header){
   path.includes("/mecanicas/")?3:path.endsWith("/narrador.html")?4:path.endsWith("/livro.html")?1:0;
  nav.setAttribute("aria-label","Menu principal");
  nav.innerHTML=routes.map(function(route,i){
-  return '<a href="'+prefix+route[0]+'"'+(active===i?' class="active" aria-current="page"':'')+'>'+route[1]+'</a>';
+  var role=i===1?"jogador":i===4?"narrador":"";
+  var unified=document.documentElement.classList.contains("codex-unified-book");
+  var url=unified&&role?"#"+role:prefix+route[0];
+  return '<a href="'+url+'"'+(role?' data-book-destination="'+role+'"':'')+(active===i?' class="active" aria-current="'+(unified&&role?"location":"page")+'"':'')+'>'+route[1]+'</a>';
  }).join("");
+ var jogador=nav.querySelector('[data-book-destination="jogador"]'),narrador=nav.querySelector('[data-book-destination="narrador"]');
+ if(jogador&&narrador)jogador.after(narrador);
  var toggle=header.querySelector("[data-menu]");
  if(!toggle){
   toggle=document.createElement("button");toggle.type="button";toggle.className="mobile-toggle";
@@ -66,6 +71,13 @@ document.addEventListener("DOMContentLoaded",function(){
   header.insertBefore(button,header.querySelector(".mobile-toggle"));
  }
  applyTheme(document.documentElement.getAttribute("data-theme")||"dark");
+ if(document.documentElement.classList.contains("codex-unified-book")){
+  var root=document.documentElement;
+  function measureHeader(){var height=Math.ceil(header.getBoundingClientRect().height);if(height>0)root.style.setProperty("--codex-header-height",height+"px");}
+  measureHeader();window.addEventListener("resize",measureHeader,{passive:true});
+  if(typeof ResizeObserver==="function")new ResizeObserver(measureHeader).observe(header);
+  document.dispatchEvent(new Event("codex-navigation-ready"));
+ }
  button.addEventListener("click",function(){
   var next=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";
   try{localStorage.setItem(THEME_KEY,next);}catch(e){}applyTheme(next);
