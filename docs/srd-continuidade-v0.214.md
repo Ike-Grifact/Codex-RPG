@@ -19,6 +19,9 @@
 
 **PROPOSTO:** Golpe Traumático como nome de futura Perícia que habilita penalidade agravante em Práticas após dano à Vida. PENDENTE: requisitos, XP, ativação, quantidade de Graus, duração, tratamento e procedimento. Não criar Perícia comprável nem automação antes da definição.
 
+## Golpe Traumático e tratamento físico (29/11/2026)
+**DEFINIDO:** Medicina trata traumas físicos que debilitam Práticas, com procedimentos e recursos pertinentes. **PROPOSTO:** Golpe Traumático, pré-Perícia marcial documentada em [verbete individual](../pericias/golpe-traumatico.html), condicionada a dano efetivo à Vida e pertinência da lesão; sem aquisição ou automação. Requisitos, XP, ativação, redução, duração, protocolo de tratamento e recuperação ainda não definidos. Livro do Jogador: Afecções e debilitação passa a seção autônoma ao fim da Parte III, com referência em combate, Conhecimentos e verbete. Mantidas regras de categorias, doenças, clima, veneno-base, Bênção e Aflição.
+
 ## PENDENTE — resolução
 PENDENTE: limite inferior, procedimentos de aplicação e resistência, detalhes de aplicação de ervas, medicamentos e antídotos ainda não definidos, propriedades e fabricação dos tipos específicos de veneno, quantidade de acúmulos neutralizados por Sagrado + Veneno, intensidade e procedimento das misturas mágicas, interação com valores derivados e com Envenenamento histórico. Não inferir perda de XP, preços, doses, consumo, DE ou aplicação simultânea de efeitos diferentes por uma única dose. A inclusão de ervas não concede uma dose, efeito universal ou nova receita. Preço e carga do kit permanecem propostos.
 

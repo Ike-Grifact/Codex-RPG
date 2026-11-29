@@ -91,3 +91,5 @@ DEFINIDO: medicamentos são produzidos por Alquimia e aplicados por Medicina. Qu
 **Critério de escopo:** catálogos não exaustivos são uma escolha de design. A criação livre de componentes, itens, inimigos e conflitos pelo Narrador não deve ser registrada como lacuna a preencher; registrar somente decisões mecânicas efetivamente em aberto. Raridades de itens e componentes: detalhamento futuro, fora do escopo desta etapa.
 
 DEFINIDO: Bênção/Aflição limitadas a Atributos; veneno debilitante a Conhecimentos; debilitação de Práticas por armas físicas exige dano efetivo à Vida e Perícia específica. PROPOSTO: Golpe Traumático. PENDENTE: requisitos, custo, redução, duração, tratamento, resolução e efeitos específicos de combinações. Doenças e clima mantêm escopo a critério do Narrador.
+
+RESOLVIDO: Medicina é responsável pelo tratamento dos traumas físicos. PENDENTE: protocolo de tratamento, recuperação e demais parâmetros da pré-Perícia Golpe Traumático; não reabrir o Conhecimento responsável.

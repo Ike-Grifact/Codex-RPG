@@ -124,3 +124,5 @@ NÃO IMPLEMENTADO: persistência de veneno debilitante até antídoto, doenças 
 NÃO IMPLEMENTADO: produção de medicamentos por Alquimia e aplicação mediante Medicina. A fabricação e as receitas são livres, a critério do Narrador; sem catálogo obrigatório. Combinação Alquimia + Medicina com Alquimia Avançada ou Medicina Avançada, conforme regras de fontes; a habilitação específica não foi validada em código nesta revisão. Apenas documentação; nenhuma receita, item comprável, Perícia ou lógica de rolagem introduzida.
 
 NÃO IMPLEMENTADO: restrições de categorias da debilitação e trauma de Práticas condicionado a dano à Vida e Perícia futura; nenhum código, catálogo de Perícias, simulador ou Foundry alterado.
+
+Golpe Traumático: verbete documental PROPOSTO, não disponível no criador; NÃO IMPLEMENTADO para rolagens, aplicação de trauma ou tratamento. Nenhuma alteração de código.
