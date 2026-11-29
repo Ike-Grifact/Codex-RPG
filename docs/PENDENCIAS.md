@@ -52,4 +52,4 @@ RESOLVIDO: a única face exclusiva do d4 é 1A isolado; correspondência por sí
 
 
 ## v0.208 — Durabilidade de armas
-Nomenclatura e direção DEFINIDAS. PENDENTE: quantificação de Durabilidade por arma, mínimo de Temor em acerto, custo ou acionamento pelo Narrador, perda por evento, efeito ao zerar e procedimento de reparo. A proposta 2/3/4 não é valor aprovado. [v0.208](srd-continuidade-v0.208.md).
+Nomenclatura e direção DEFINIDAS. RESOLVIDO: escala G1 2/3/4 para armas e escudos e característica Resistente +2. PENDENTE: mínimo de Temor em acerto, custo ou acionamento pelo Narrador, perda por evento, efeito ao zerar, procedimento de reparo e atribuição/preço da característica nos modelos. [v0.208](srd-continuidade-v0.208.md).
