@@ -96,4 +96,6 @@ RESOLVIDO: Medicina é responsável pelo tratamento dos traumas físicos. PENDEN
 
 RESOLVIDO: Hemomancia G2 conta como ataque, converte dano redirecionado à Vida pela escala comum e é exceção mágica para trauma de Práticas. PENDENTE: parâmetros de trauma, consumo exato de marcas e eventual pagamento em Vida, já registrados. Não reabrir a escala de dano nem inferir custo.
 
-RESOLVIDO: Golpe Traumático segue a escala comum de dano à Vida; redução de Graus e demais parâmetros do trauma continuam pendentes.
+RESOLVIDO: Golpe Traumático segue a escala comum de dano à Vida; demais parâmetros do trauma continuam pendentes; redução de Graus definida posteriormente.
+
+RESOLVIDO: quantidade de Graus do trauma de Golpe Traumático e Hemomancia G2 — 1 Grau por Vida efetivamente perdida. Limite inferior e demais parâmetros ainda pendentes.
