@@ -777,7 +777,9 @@ Astronomia estuda os astros, os ciclos celestes e os fenômenos do céu. Você a
 
 *Compreender o corpo e cuidar da vida.*
 
-Medicina estuda o funcionamento do corpo, os ferimentos, as enfermidades e os procedimentos de atendimento. Você aprende a reconhecer sintomas, avaliar a gravidade de lesões e escolher cuidados pertinentes. Medicina orienta a escolha e a aplicação de medicamentos produzidos por Alquimia no tratamento das enfermidades. Também trata traumas físicos que comprometem Práticas, mediante os cuidados apropriados à lesão. Tratar um personagem depende das regras de Saúde e das habilitações específicas; Medicina Avançada permite tentar remover Sangrando conforme suas regras.
+Medicina estuda o funcionamento do corpo, os ferimentos, as enfermidades e os procedimentos de atendimento. Você aprende a reconhecer sintomas, avaliar a gravidade de lesões e escolher cuidados pertinentes. Medicina orienta a escolha e a aplicação de medicamentos produzidos por Alquimia no tratamento das enfermidades. Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos. Tratar um personagem depende das regras de Saúde e das habilitações específicas; Medicina Avançada permite tentar remover Sangrando conforme suas regras.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
 > **Possibilidades em jogo:** Medicina + Inteligência para investigar a causa de sintomas; Medicina + Destreza para executar um cuidado delicado.
 
@@ -2162,6 +2164,8 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporár
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
 ### Veneno — acúmulo e combinação
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
@@ -2591,6 +2595,10 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 
 **Medicina Avançada [DEFINIDO]:** custa **1 XP** e requer **Medicina 3**. Em tratamento de **Sangrando**, Medicina deve ser a fonte predominante; fazer teste contra a **DE defensiva do alvo tratado**, com **Desvantagem (−1A)**. Em sucesso, remover Sangrando; em falha, manter. Sangramento não expira automaticamente. Esta habilidade foi adicionada ao criador na branch da revisão v0.79, mas sua remoção automática no alvo ainda não foi implementada.
 
+Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
 **Encantar com Elemento [DEFINIDO — 20/11/2026]:** custa **1 XP**; requisitos **uma Perícia Elemental adquirida + Criar Item de Foco e Magia**. Em **armaduras e escudos**, paga **1 Coragem** para aplicar resistência ao elemento habilitado. Em **armas**, muda temporariamente o elemento da arma para o escolhido. **Todas as modalidades duram E − T, somente quando E − T > 0**, com símbolos válidos e sem duração-base adicional. Resistência: o elemento correspondente causa metade do dano dos Êxitos, e Temor não acrescenta dano desse elemento, embora conserve seus riscos. Não concede imunidade, dano extra ou efeitos elementais adicionais. **PENDENTE:** duração em turnos/rodadas, fontes/DE, custo específico para arma, resistências preexistentes e automação.
 
 
@@ -2820,6 +2828,8 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporár
 | G5 | Mistura por Maestria, como Ácido. |
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
 
 ### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]

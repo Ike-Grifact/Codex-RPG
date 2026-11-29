@@ -132,3 +132,5 @@ NÃO IMPLEMENTADO/VALIDADO nesta revisão: nova resolução de Hemomancia G2 com
 Golpe Traumático: conversão convencional de dano à Vida registrada; efeito de trauma ainda NÃO IMPLEMENTADO. Não alterar a escala geral de dano.
 
 NÃO IMPLEMENTADO: debilitação de Práticas proporcional à Vida efetivamente perdida (1 Grau por Vida), em Golpe Traumático e Hemomancia G2. Nenhuma alteração de código.
+
+NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Medicina + Disciplina + Destreza; tratamento dos traumas e redução proporcional à Vida. Alteração documental, sem alteração de rolador, catálogo comprável, simulador ou Foundry.

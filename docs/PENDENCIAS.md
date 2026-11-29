@@ -99,3 +99,5 @@ RESOLVIDO: Hemomancia G2 conta como ataque, converte dano redirecionado à Vida 
 RESOLVIDO: Golpe Traumático segue a escala comum de dano à Vida; demais parâmetros do trauma continuam pendentes; redução de Graus definida posteriormente.
 
 RESOLVIDO: quantidade de Graus do trauma de Golpe Traumático e Hemomancia G2 — 1 Grau por Vida efetivamente perdida. Limite inferior e demais parâmetros ainda pendentes.
+
+DEFINIDO: cauterização terapêutica de Fogo remove Sangrando sem dano, via Medicina + Disciplina + Destreza. Não criar Perícia separada. PENDENTE: eventual procedimento específico de Grau, custo, DE e modificadores, se distinto dos procedimentos vigentes; não inventar valores. Trauma por Vida perdida confirmado pelo autor.
