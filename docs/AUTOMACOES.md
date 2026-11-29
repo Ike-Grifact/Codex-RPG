@@ -74,3 +74,5 @@ Esclarecimento autoral: a correspondência superior→inferior considera os sím
 NÃO IMPLEMENTADO: desgaste material das armas, regras de reparo e mudança de rótulos públicos. Registro documental apenas. Não renomear campos internos de Integridade ou migrar fichas sem necessidade. [v0.208](srd-continuidade-v0.208.md).
 
 Escala aprovada 2/3/4 e Resistente +2: NÃO IMPLEMENTADO no catálogo e automações. Redação do Livro do Jogador em revisão, sem mudança de IDs ou dados persistidos.
+
+Pacotes de Aprendiz: NÃO IMPLEMENTADO no criador, apenas proposta editorial de composições. Não adicionar itens automaticamente, alterar preços avulsos, capacidade de carga ou concessões de Perícias.
