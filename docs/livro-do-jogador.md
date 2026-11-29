@@ -857,22 +857,26 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 
 No Codex RPG, sua profissão nasce da combinação de Atributos, Práticas, Conhecimentos, equipamentos e Perícias. Você pode distribuir seus investimentos entre diferentes capacidades ou se aprofundar nas atividades que deseja dominar.
 
-Ao desenvolver uma Aptidão, você amplia a quantidade ou a qualidade dos dados que ela oferece. Compare dois personagens que investiram os mesmos 5 XP, considerando os custos normais:
+Observe dois personagens que investiram os mesmos 5 XP em Aptidões diferentes, considerando os custos normais:
 
-| Aptidão | Personagem A | Personagem B |
+| Investimento | Personagem A | Personagem B |
 | --- | --- | --- |
-| Força | Grau 2 — 3 XP | Grau 1 — 1 XP |
-| Atletismo | Grau 1 — 2 XP | Grau 2 — 4 XP |
-| Pilha de Força + Atletismo | 2d6 + 1d10 | 1d6 + 2d10 |
-| Máximo de E + T mantendo 2 dados | 4 | 6 |
-| Máximo de E + T mantendo 3 dados | 5 | 7 |
+| Atributo | Força 2 — 3 XP | Destreza 2 — 3 XP |
+| Prática | Atletismo 1 — 2 XP | Furtividade 1 — 2 XP |
+| Dados rolados | 2d6 + 1d10 | 2d6 + 1d10 |
+| Máximo de E + T mantendo 2 dados | 4 | 4 |
+| Máximo de E + T mantendo 3 dados | 5 | 5 |
 | Investimento total | 5 XP | 5 XP |
 
-Os valores indicam o potencial bruto das faces, antes de críticos, conversões de Antecipar e outros benefícios. Um Aprendiz mantém naturalmente dois dados e pode gastar 1 Coragem para manter três. Esses máximos não garantem acerto nem representam resultados médios; alcançar o limite pode envolver Temor.
+Ambos possuem o mesmo potencial bruto de resultado, antes de críticos, conversões de Antecipar e outros benefícios, mas utilizam suas capacidades de maneiras diferentes. Os máximos não garantem acerto; manter três dados exige 1 Coragem para um Aprendiz no Marco I.
 
-O personagem A desenvolveu mais sua Força, que também pode combinar com Disciplina em combate. O personagem B investiu mais em Atletismo, que pode combinar com Agilidade para atravessar obstáculos. Mesmo quando uma combinação tem maior potencial de alcançar a DE, a utilidade de cada investimento depende das ações que você pretende realizar.
+O personagem A pode utilizar **Força + Atletismo** para escalar uma muralha carregando equipamentos, enquanto o personagem B pode utilizar **Destreza + Furtividade** para atravessar um depósito sem derrubar objetos e chamar atenção.
 
-Durante um conflito, a DE dos inimigos não é revelada. Conhecer o potencial da sua própria pilha ajuda a decidir quando tentar uma ação individual, gastar Coragem ou reunir aliados em uma ação em conjunto. Uma defesa desconhecida pode exigir mais do que um personagem consegue alcançar sozinho.
+Em combate, o personagem A pode combinar sua Força com Disciplina para executar um golpe potente, mesmo quando Atletismo não participa da rolagem. Já o personagem B pode combinar Destreza com Disciplina para realizar um disparo preciso, aproveitando o Atributo que desenvolveu para suas ações furtivas.
+
+Isso significa que desenvolver um Atributo também amplia suas possibilidades em diferentes Práticas e Conhecimentos. Sua especialização não precisa limitar seu personagem a uma única atividade.
+
+Durante um conflito, a DE dos inimigos permanece desconhecida. Conhecer o potencial de suas Aptidões ajuda a decidir quando agir individualmente, gastar Coragem ou reunir aliados em uma ação em conjunto.
 
 Pense nas atividades que deseja realizar, nos equipamentos que pretende utilizar e nas capacidades que gostaria de desenvolver. Sua profissão não precisa estar definida no início da jornada: ela será construída e transformada pelas suas escolhas.
 

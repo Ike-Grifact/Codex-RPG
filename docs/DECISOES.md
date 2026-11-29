@@ -82,3 +82,7 @@ DEFINIDO: manter as páginas independentes de Mecânicas e Perícias; incluir re
 
 ## Influência e Provocar — revisão editorial de 28/11/2026
 DEFINIDO: decisão autoral desta conversa de apresentar Provocar no verbete de Influência. A regra vigente recuperada do SRD v0.44, seção 0-R, complementa e substitui os pontos conflitantes da v0.33: teste de Influência contra DE, foco obrigatório quando ataque válido for possível, duração de uma rodada, última provocação válida substitui foco anterior, modificadores +1A/−1A conforme o alvo. Provocação Planejada substitui a denominação Sofisticada, preserva Influência 2 e 1 XP, com benefício já definido na v0.44. Atualizados Livro HTML/Markdown, verbete e catálogo público mantendo URL legada e mapa estático. Sem nova regra de balanceamento. A automação e os nomes internos não foram alterados nem validados.
+
+
+## Revisão do exemplo Desenvolvendo suas Aptidões — 28/11/2026
+Fonte: solicitação autoral desta conversa. Revisão exclusivamente editorial do exemplo da v0.206: comparar Força 2 + Atletismo 1 a Destreza 2 + Furtividade 1, ambas 5 XP nos custos normais, 2d6 + 1d10 e máximo bruto E+T de 4/5 mantendo dois/três dados. Exemplificar reaproveitamento de Atributos em Disciplina sem acrescentar automaticamente as Práticas anteriores. Não concede Vantagem mecânica nem altera custos, faces, retenção, requisitos de combinação ou DE oculta. Detalhamento de progressão permanece no capítulo de evolução. HTML e Markdown sincronizados; sem mudança nas automações.

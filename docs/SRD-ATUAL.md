@@ -106,3 +106,7 @@ DEFINIDO: decisão autoral desta conversa de apresentar Provocar no verbete de I
 
 ## Publicação editorial autorizada na main — 28/11/2026
 Autor autorizou mesclar a revisão do Livro do Jogador na main. Inclui a documentação v0.208, organização de builds e índice/mapas das Perícias, resumo de mecânicas e revisão de Influência/Provocar. Propostas continuam identificadas como propostas; não valida automações nem textos completos de todos os verbetes. A integração efetiva deve ser confirmada pelo HEAD da main. PRs de ferramentas permanecem separados.
+
+
+## Revisão do exemplo Desenvolvendo suas Aptidões — 28/11/2026
+Fonte: solicitação autoral desta conversa. Revisão exclusivamente editorial do exemplo da v0.206: comparar Força 2 + Atletismo 1 a Destreza 2 + Furtividade 1, ambas 5 XP nos custos normais, 2d6 + 1d10 e máximo bruto E+T de 4/5 mantendo dois/três dados. Exemplificar reaproveitamento de Atributos em Disciplina sem acrescentar automaticamente as Práticas anteriores. Não concede Vantagem mecânica nem altera custos, faces, retenção, requisitos de combinação ou DE oculta. Detalhamento de progressão permanece no capítulo de evolução. HTML e Markdown sincronizados; sem mudança nas automações.
