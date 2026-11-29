@@ -115,3 +115,6 @@ Autenticação genética, desconto do saldo e substituição do selo único defi
 
 ## ECO-05 — NÃO IMPLEMENTADO (29/11/2026)
 Distinção entre centros com tecnologia de Selos de Troca e povoados com escambo documentada. Não há automatização de disponibilidade regional, conversão de saldo, coleta ou remuneração de serviços. Preservar fichas e catálogo; sem introduzir taxas ou tabelas regionais por inferência.
+
+## Medicina e afecções — v0.214 (29/11/2026)
+PARCIALMENTE IMPLEMENTADO: descrição do Kit de Medicina no catálogo inclui ervas medicinais, sem alteração de nome, preço, carga, propriedades ou identificadores. NÃO IMPLEMENTADO: redução de passos por afecções, tratamento, duração, recuperação e efeitos derivados. Não migrar fichas nem alterar rolagens, combate ou Foundry.

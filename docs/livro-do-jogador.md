@@ -1029,7 +1029,7 @@ Todas as opções incluem o conjunto básico. Os valores entre parênteses são 
 | <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 
@@ -1365,6 +1365,14 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 | 3 ou mais | Golpe de Sorte | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −2E |
 
 **<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
+
+##### Doenças, venenos e condições climáticas
+
+Doenças, venenos e condições climáticas adversas podem reduzir os passos das Aptidões conforme a intensidade do efeito. Algumas afecções prejudicam Atributos, outras comprometem a memória e os Conhecimentos, ou dificultam o uso de Práticas. Efeitos debilitantes podem afetar os três grupos simultaneamente; efeitos atrofiantes também podem ocorrer.
+
+O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis.
+
+A escala de intensidade, a quantidade de passos reduzidos, a duração, a recuperação e os efeitos específicos de atrofia ainda serão definidos. O Envenenamento por acúmulos e as regras atuais de Saúde, descanso e privações permanecem vigentes; não se aplica redução de Aptidão automaticamente a todo veneno ou doença.
 
 ##### Água e comida
 

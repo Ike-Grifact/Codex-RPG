@@ -80,3 +80,6 @@ Preços e taxa de indenização/recompensa definidos; não reabrir. Duração do
 
 ## ECO-05 — Alcance comercial
 DEFINIDO: somente grandes cidades possuem mecanismo de transação de Selos de Troca; pequenos povoados usam escambo e serviços. Não reabrir essa distinção. Não especificados valores regionais exatos, remuneração de serviços locais, critérios de aceitação de mercadorias ou procedimento bancário distinto de uma compra de bens. Não presumir pagamento garantido nem alterar preços ou cargas de pedras elementais.
+
+## Medicina e afecções — detalhamento v0.214
+DEFINIDO: redução de passos de Aptidões por venenos, doenças e condições climáticas; efeitos sobre Atributos, Conhecimentos e Práticas, inclusive debilitantes simultâneos, e existência de efeitos atrofiantes. Não reabrir. PENDENTE: escala de intensidade, passos reduzidos, limite inferior, fontes específicas, duração, acúmulo, tratamento com ervas, resistência, recuperação, diferença operacional da atrofia, interação com valores derivados e com Envenenamento anterior. Sem definir preços, doses, consumo, DE ou perda de XP.
