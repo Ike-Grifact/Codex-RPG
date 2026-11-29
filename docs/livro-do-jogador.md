@@ -788,6 +788,111 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 
 
 
+<a id="crie-seu-aprendiz"></a>
+
+## Raças e linhagens
+
+### Escolha sua linhagem
+
+A origem do seu Aprendiz ajuda a definir sua história e suas aptidões iniciais. Escolha a linhagem que mais combina com o personagem que deseja interpretar, não uma classe pronta. Todos podem construir profissões híbridas. Os benefícios iniciais são concessões de origem; as diferenças de XP alteram o custo de desenvolver capacidades, não impõem penalidades fixas às rolagens.
+
+#### Humanos
+
+Há cerca de 1.400 anos, os humanos retornaram a um mundo que já não dominavam. Dos destroços das Arcas surgiram cidades com diferentes caminhos para sobreviver: da tecnomagia de Arcanum à engenharia de Arcrois e às tradições de Triarca. A capacidade de se adaptar a essas realidades é uma marca da humanidade.
+
+**Tradição de nomes.** Escolha um nome pessoal e, se desejar, um sobrenome, título ou referência à sua origem. A história da família e da Arca pode inspirar essa escolha. *Elisa, Helena, Caio ou Davi (sugestões livres).* [Guia de nomes — Humanos](#nomes-humanos).
+
+**Benefícios de origem**
+
+- Perseverança Humana: pode rolar novamente um teste uma vez por descanso longo.
+- Perícia em Armas de Fogo e Especialização em Armas de Fogo, ambas concedidas gratuitamente na criação.
+
+**Vantagens:** Facilidade para construir personagens de longo alcance com armas de fogo ou combinar esse estilo com outras especialidades.
+
+**Desvantagens:** Não possui bônus racial no desenvolvimento das Aptidões.
+
+#### Luckers Puros
+
+Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a capacidade de sentir e experimentar emoções. Não morrem naturalmente pelo envelhecimento, mas podem morrer se forem abatidos. Restam cerca de 300. Aprenderam a magia com os Runa Espinhos e a transmitiram à humanidade; em Arcanum, convivem com os outros povos.
+
+**Tradição de nomes.** Escolha uma sonoridade inicial e combine-a com uma partícula tradicional. El é associado aos Puros rebatizados; Et era comum antes do Infortúnio. Ast é um fragmento sem significado fixo.
+
+- Ast + el → Astel
+- Et + el → Etel
+- Lu + et + 'el → Luet'el
+
+[Guia de nomes — Luckers Puros](#nomes-luckers-puros).
+
+**Benefícios de origem**
+
+- Inteligência 1 e Destreza 1 automáticas, sem custo de XP.
+- Uma Perícia elemental gratuita à escolha: Fogo, Água, Ar, Terra ou Sagrado.
+- Criar Item de Foco e Magia custa 0 XP, mas precisa ser adquirida após cumprir Disciplina 1, Inteligência 1 e Artesão 1. A Inteligência racial já satisfaz o segundo requisito.
+
+**Vantagens:** XP reduzido em Inteligência e Destreza.
+
+**Desvantagens:** XP elevado em Força e Atletismo.
+
+#### Luckers de Sangue
+
+O Infortúnio privou os Luckers de Sangue das sensações físicas e emocionais, mas não da capacidade de aprender, compreender e decidir. Sua imortalidade é literal: não conseguem alcançar a morte definitiva. Os aventureiros desta linhagem são párias de sua sociedade, e alguns encontraram acolhimento em Arcanum. Diários e formas próprias de linguagem podem ajudá-los a preservar sua identidade.
+
+**Tradição de nomes.** Os nomes de Sangue podem guardar marcas de sua identidade anterior ou de uma nova escolha. Et remete à tradição anterior ao Infortúnio; ion, presente em nomes como Arion e Ikarion, é associado à força psicológica e a antigas lideranças; reaver, à busca por recordar algo. Combine esses fragmentos com um início sonoro.
+
+- Or + 'et → Or'et
+- Ar + ion → Arion
+- Ket + reaver → Ketreaver
+
+[Guia de nomes — Luckers de Sangue](#nomes-luckers-sangue).
+
+**Benefícios de origem**
+
+- Vigor 1 e Agilidade 1 automáticos, sem custo de XP.
+- Perícia em Elemento Sangue e Transfusão Sanguinária, ambas gratuitas desde a criação. Transfusão Sanguinária é exclusiva da linhagem.
+
+**Vantagens:** XP reduzido em Vigor e Agilidade.
+
+**Desvantagens:** XP elevado em Influência e Apresentação.
+
+#### Runa Espinhos
+
+Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa Espinhos também são conhecidos como Pastores por sua dedicação à natureza. Habitam florestas, encostas e montanhas e preservam tradições xamânicas. Ensinaram a magia aos Luckers Puros. Os Runalmas são uma facção extremista distinta dos Pastores, não o caminho obrigatório de um personagem dessa linhagem.
+
+**Tradição de nomes.** Escolha dois ou três fragmentos sonoros inspirados nas runas, como Ru, Na, Ha, Lo, Thu, So, Ri, Saz ou Fe, e una-os para criar um nome. Os nomes completos das runas aparecem ao lado dos fragmentos usados no Codex. Você pode adaptar a sonoridade ao criar o nome do seu personagem.
+
+- ᚱ Raidho (Ru) + ᚦ Thurisaz (Thu) + ᚠ Fehu (Fe) → Ruthufe
+- ᛚ Laguz (Lo) + ᚦ Thurisaz (Thu) + ᛋ Sowilo (So) → Lothuso
+- ᛋ Sowilo (So) + ᚠ Fehu (Fe) → Sofe
+
+[Guia de nomes — Runa Espinhos](#nomes-runa-espinhos).
+
+**Benefícios de origem**
+
+- Vigor 1 e Força 1 automáticos, sem custo de XP.
+- Pugilismo, Criar Item de Foco e Magia e Escudo Rúnico gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
+- Escudo Rúnico: uma ativação de custo-base zero por dia; as demais têm custo-base de 1 Coragem. A barreira concede resistência a um elemento habilitado por utilização, não imunidade; a rolagem e eventuais custos adicionais permanecem.
+
+**Vantagens:** XP reduzido em Vigor e Força.
+
+**Desvantagens:** XP elevado em Agilidade e Destreza. Não pode equipar armaduras físicas, mas pode equipar escudos físicos normalmente.
+
+### Compare as quatro linhagens
+
+Use este resumo para comparar as origens depois de conhecer cada povo. As colunas de XP indicam custos de evolução, e não modificadores de dados.
+
+| Linhagem | Grau 1 gratuito | XP reduzido | XP elevado | Identidade mecânica |
+|---|---|---|---|---|
+| Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
+| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; um elemento e Foco a 0 XP mediante requisitos. |
+| Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
+| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Escudo Rúnico; sem armadura física. |
+
+Os Graus 1 (primeiro dado aprimorado da Aptidão) indicados acima são adquiridos gratuitamente, por 0 XP. Uma Perícia de origem gratuita não concede outros graus ou Perícias automaticamente e não dispensa os custos de ativação ou as condições de utilização, salvo exceções expressamente descritas. As demais Aptidões seguem os custos normais.
+
+Conheça mais sobre o cenário em Crônicas e histórias do mundo e veja como interpretar os Luckers em Interpretando seu personagem.
+
+Agora que você conhece as características do personagem e escolheu sua origem, conheça os equipamentos antes de construir seu Aprendiz.
+
 ## Equipamentos, compras e Valor de Troca (VT)
 
 <a id="capacidade-de-carga"></a>
@@ -1082,110 +1187,38 @@ Armas e escudos físicos possuem Durabilidade, que representa a resistência mat
 
 Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
 
-<a id="crie-seu-aprendiz"></a>
+## Perícias, ramos e especializações
 
-## Raças e linhagens
+Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e aprofunde-se depois das mecânicas.
 
-### Escolha sua linhagem
 
-A origem do seu Aprendiz ajuda a definir sua história e suas aptidões iniciais. Escolha a linhagem que mais combina com o personagem que deseja interpretar, não uma classe pronta. Todos podem construir profissões híbridas. Os benefícios iniciais são concessões de origem; as diferenças de XP alteram o custo de desenvolver capacidades, não impõem penalidades fixas às rolagens.
+### Sugestões de builds iniciais
 
-#### Humanos
+Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
 
-Há cerca de 1.400 anos, os humanos retornaram a um mundo que já não dominavam. Dos destroços das Arcas surgiram cidades com diferentes caminhos para sobreviver: da tecnomagia de Arcanum à engenharia de Arcrois e às tradições de Triarca. A capacidade de se adaptar a essas realidades é uma marca da humanidade.
+#### Armas corpo a corpo — Eldric
 
-**Tradição de nomes.** Escolha um nome pessoal e, se desejar, um sobrenome, título ou referência à sua origem. A história da família e da Arca pode inspirar essa escolha. *Elisa, Helena, Caio ou Davi (sugestões livres).* [Guia de nomes — Humanos](#nomes-humanos).
+**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
 
-**Benefícios de origem**
+**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
 
-- Perseverança Humana: pode rolar novamente um teste uma vez por descanso longo.
-- Perícia em Armas de Fogo e Especialização em Armas de Fogo, ambas concedidas gratuitamente na criação.
+**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
 
-**Vantagens:** Facilidade para construir personagens de longo alcance com armas de fogo ou combinar esse estilo com outras especialidades.
+#### Armas a distância — arqueiro
 
-**Desvantagens:** Não possui bônus racial no desenvolvimento das Aptidões.
+**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
 
-#### Luckers Puros
+**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
 
-Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a capacidade de sentir e experimentar emoções. Não morrem naturalmente pelo envelhecimento, mas podem morrer se forem abatidos. Restam cerca de 300. Aprenderam a magia com os Runa Espinhos e a transmitiram à humanidade; em Arcanum, convivem com os outros povos.
+**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
 
-**Tradição de nomes.** Escolha uma sonoridade inicial e combine-a com uma partícula tradicional. El é associado aos Puros rebatizados; Et era comum antes do Infortúnio. Ast é um fragmento sem significado fixo.
+#### Conjuração — aprendiz de Psique
 
-- Ast + el → Astel
-- Et + el → Etel
-- Lu + et + 'el → Luet'el
+**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
 
-[Guia de nomes — Luckers Puros](#nomes-luckers-puros).
+**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
 
-**Benefícios de origem**
-
-- Inteligência 1 e Destreza 1 automáticas, sem custo de XP.
-- Uma Perícia elemental gratuita à escolha: Fogo, Água, Ar, Terra ou Sagrado.
-- Criar Item de Foco e Magia custa 0 XP, mas precisa ser adquirida após cumprir Disciplina 1, Inteligência 1 e Artesão 1. A Inteligência racial já satisfaz o segundo requisito.
-
-**Vantagens:** XP reduzido em Inteligência e Destreza.
-
-**Desvantagens:** XP elevado em Força e Atletismo.
-
-#### Luckers de Sangue
-
-O Infortúnio privou os Luckers de Sangue das sensações físicas e emocionais, mas não da capacidade de aprender, compreender e decidir. Sua imortalidade é literal: não conseguem alcançar a morte definitiva. Os aventureiros desta linhagem são párias de sua sociedade, e alguns encontraram acolhimento em Arcanum. Diários e formas próprias de linguagem podem ajudá-los a preservar sua identidade.
-
-**Tradição de nomes.** Os nomes de Sangue podem guardar marcas de sua identidade anterior ou de uma nova escolha. Et remete à tradição anterior ao Infortúnio; ion, presente em nomes como Arion e Ikarion, é associado à força psicológica e a antigas lideranças; reaver, à busca por recordar algo. Combine esses fragmentos com um início sonoro.
-
-- Or + 'et → Or'et
-- Ar + ion → Arion
-- Ket + reaver → Ketreaver
-
-[Guia de nomes — Luckers de Sangue](#nomes-luckers-sangue).
-
-**Benefícios de origem**
-
-- Vigor 1 e Agilidade 1 automáticos, sem custo de XP.
-- Perícia em Elemento Sangue e Transfusão Sanguinária, ambas gratuitas desde a criação. Transfusão Sanguinária é exclusiva da linhagem.
-
-**Vantagens:** XP reduzido em Vigor e Agilidade.
-
-**Desvantagens:** XP elevado em Influência e Apresentação.
-
-#### Runa Espinhos
-
-Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa Espinhos também são conhecidos como Pastores por sua dedicação à natureza. Habitam florestas, encostas e montanhas e preservam tradições xamânicas. Ensinaram a magia aos Luckers Puros. Os Runalmas são uma facção extremista distinta dos Pastores, não o caminho obrigatório de um personagem dessa linhagem.
-
-**Tradição de nomes.** Escolha dois ou três fragmentos sonoros inspirados nas runas, como Ru, Na, Ha, Lo, Thu, So, Ri, Saz ou Fe, e una-os para criar um nome. Os nomes completos das runas aparecem ao lado dos fragmentos usados no Codex. Você pode adaptar a sonoridade ao criar o nome do seu personagem.
-
-- ᚱ Raidho (Ru) + ᚦ Thurisaz (Thu) + ᚠ Fehu (Fe) → Ruthufe
-- ᛚ Laguz (Lo) + ᚦ Thurisaz (Thu) + ᛋ Sowilo (So) → Lothuso
-- ᛋ Sowilo (So) + ᚠ Fehu (Fe) → Sofe
-
-[Guia de nomes — Runa Espinhos](#nomes-runa-espinhos).
-
-**Benefícios de origem**
-
-- Vigor 1 e Força 1 automáticos, sem custo de XP.
-- Pugilismo, Criar Item de Foco e Magia e Escudo Rúnico gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
-- Escudo Rúnico: uma ativação de custo-base zero por dia; as demais têm custo-base de 1 Coragem. A barreira concede resistência a um elemento habilitado por utilização, não imunidade; a rolagem e eventuais custos adicionais permanecem.
-
-**Vantagens:** XP reduzido em Vigor e Força.
-
-**Desvantagens:** XP elevado em Agilidade e Destreza. Não pode equipar armaduras físicas, mas pode equipar escudos físicos normalmente.
-
-### Compare as quatro linhagens
-
-Use este resumo para comparar as origens depois de conhecer cada povo. As colunas de XP indicam custos de evolução, e não modificadores de dados.
-
-| Linhagem | Grau 1 gratuito | XP reduzido | XP elevado | Identidade mecânica |
-|---|---|---|---|---|
-| Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
-| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; um elemento e Foco a 0 XP mediante requisitos. |
-| Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
-| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Escudo Rúnico; sem armadura física. |
-
-Os Graus 1 (primeiro dado aprimorado da Aptidão) indicados acima são adquiridos gratuitamente, por 0 XP. Uma Perícia de origem gratuita não concede outros graus ou Perícias automaticamente e não dispensa os custos de ativação ou as condições de utilização, salvo exceções expressamente descritas. As demais Aptidões seguem os custos normais.
-
-Conheça mais sobre o cenário em Crônicas e histórias do mundo e veja como interpretar os Luckers em Interpretando seu personagem.
-
-Agora que você conhece as características do personagem e escolheu sua origem, siga o tutorial de preenchimento da ficha para construir seu Aprendiz.
+**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
 
 <a id="como-começar-a-montar-sua-ficha"></a>
 
@@ -1193,7 +1226,7 @@ Agora que você conhece as características do personagem e escolheu sua origem,
 
 ## Construindo seu personagem
 
-Com as Aptidões, os equipamentos e as linhagens em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
+Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
 
 Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
@@ -1258,39 +1291,6 @@ Para estimar o potencial bruto de uma ação, some os maiores valores possíveis
 Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
 
 A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
-
-## Perícias, ramos e especializações
-
-Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e aprofunde-se depois das mecânicas.
-
-
-### Sugestões de builds iniciais
-
-Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
-
-#### Armas corpo a corpo — Eldric
-
-**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
-
-**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
-
-**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
-
-#### Armas a distância — arqueiro
-
-**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
-
-**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
-
-**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
-
-#### Conjuração — aprendiz de Psique
-
-**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
-
-**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
-
-**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
 
 ## Evolução, níveis, Marcos e XP
 
