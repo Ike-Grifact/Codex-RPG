@@ -1790,11 +1790,15 @@ A conjuração utiliza Disciplina para executar a técnica e Inteligência para 
 | G2 | Primeiros efeitos | Sem elevação | Instantânea — ação inicial |
 | G3 | Efeitos superiores | +1 passo | 2 turnos — inicial + 1 |
 | G4 | Efeitos avançados | +2 passos | 3 turnos — inicial + 2 |
-| G5 | Mistura de propriedades por Maestria | +3 passos | 4 turnos — inicial + 3 |
+| G5 | Mistura de propriedades por Maestria | +3 passos | 2, 4 ou 6 turnos, conforme intensidade |
 
 No livro digital, o número de estrelas da constelação identifica o Grau, não a quantidade de turnos. Consulte Conjuração e elementos para os procedimentos de preparação e aceleração por focos.
 
-O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. G5 ainda está em revisão. Maestria Elemental permite a combinação de propriedades especiais habilitadas em G5. Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
+O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Maestria Elemental permite a combinação de propriedades especiais habilitadas em G5.
+
+A conjuração de G5 combina propriedades habilitadas de dois elementos por Maestria Elemental. Seu tempo natural é variável, de 2, 4 ou 6 turnos, conforme a intensidade dos efeitos combinados, em vez de quatro turnos fixos. Como referência de interpretação: dois efeitos G2 correspondem a 2 turnos, dois G3 a 4 e dois G4 a 6. Exemplo: Ar G4 (tornado) com Fogo G4 (Derreter) permite um tornado flamejante capaz de derreter armaduras, respeitando as regras próprias de ambos os efeitos e a resolução do ataque. Não duplicar dano nem criar uma área ou alcance novo por inferência. A soma dos tempos para intensidades diferentes (3 ou 5 turnos) é proposta ainda não aprovada. Redução ambiental máxima de 1 turno acumula com a redução física de uma carga de cada elemento por turno reduzido; piso final de G5 e custo-base ainda em revisão.
+
+ Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
 
 <a id="disciplina-nove-elementos"></a>
 
@@ -1828,7 +1832,7 @@ Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos 
 | 2 | Primeiros efeitos especiais do elemento habilitado | Inalterada | 1 |
 | 3 | Efeitos superiores | +1 Grau temporário | 2 |
 | 4 | Efeitos avançados | +2 Graus temporários | 3 |
-| 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 4 |
+| 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 2, 4 ou 6 |
 
 A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
 
@@ -1860,7 +1864,7 @@ Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue
 
 **Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, que pode servir de foco tanto para Psique quanto para Sangue; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
-Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. G5 ainda está em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4/G5 levam respectivamente 2/3/4 turnos totais sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
+Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4 levam 2/3 turnos totais e G5 leva 2, 4 ou 6 turnos conforme a intensidade da combinação, sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
 
 ### Extração e Maestria
 
@@ -1878,7 +1882,7 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 
 ### Psique — domínio da mente
 
-Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos e G3/G4/G5 têm 2/3/4 turnos totais sem aceleração, quando habilitados. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
+Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
 
 Habilitação: Criar Item de Foco e Magia.
 
