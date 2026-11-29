@@ -81,6 +81,8 @@ Orçamento inicial 25 VT: DEFINIDO, NÃO IMPLEMENTADO nas ferramentas. Atualiza�
 
 Fontes mágicas v0.208: classificação e 20 VT de itens amaldiçoados registrados na revisão documental; NÃO IMPLEMENTADO no catálogo, criador ou rolador. Não alterar campos de foco, requisitos e cargas por inferência.
 
-MAG-12: natureza elemental e Psique sem aceleração registradas no Livro em revisão. NÃO VERIFICADO/NÃO IMPLEMENTADO nesta etapa nas ferramentas; manter tempos-base e não atribuir automaticamente foco a Psique.
+MAG-14: natureza elemental e Psique sem aceleração registradas no Livro em revisão. NÃO VERIFICADO/NÃO IMPLEMENTADO nesta etapa nas ferramentas; manter tempos-base e compatibilidade da Pedra da Alma com Psique conforme MAG-15.
 
-MAG-13: Pedra da Alma compatível com Psique/Sangue e foco ambiental −1 turno DEFINIDOS, NÃO IMPLEMENTADOS/VALIDADOS nesta revisão documental. Substitui orientação de vedar foco de Psique; preservar campos e cargas existentes.
+MAG-15: Pedra da Alma compatível com Psique/Sangue e foco ambiental −1 turno DEFINIDOS, NÃO IMPLEMENTADOS/VALIDADOS nesta revisão documental. Substitui orientação de vedar foco de Psique; preservar campos e cargas existentes.
+
+MAG-15 — acúmulo da redução ambiental com cargas, aplicação simétrica e recarga inalterada: DEFINIDO, NÃO IMPLEMENTADO/VALIDADO nas ferramentas nesta etapa. Não criar cargas ambientais no inventário. Preservar regra específica de G5.
