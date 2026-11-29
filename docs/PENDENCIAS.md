@@ -72,3 +72,7 @@ Resolvida a divergência do Livro do Jogador e do verbete público de Provocaç�
 
 ## ECO-01 — Detalhamento futuro
 Não reabrir taxa única de 10%, aceitação, existência dos bancos ou patrimônio. Não foram especificados: peso dos Selos de Troca, fracionamento, saque/resgate, arredondamento de frações, perda/roubo, autenticação, preços de propriedades e condições de contratação. Preservar carga vigente dos recursos físicos (10 VT por Carga), sem estendê-la automaticamente aos selos. Não criar valores ou procedimentos por inferência.
+
+
+## ECO-02 — Detalhamento comercial e criaturas exóticas (29/11/2026)
+Preços e taxa de indenização/recompensa definidos; não reabrir. Duração do aluguel de cavalo, critérios de especialização, contratação/renovação, tabela de luxo/região e condições de aquisição de veículos ainda não especificados. DE 30 para captura e DE 18 para domesticação individual de exóticas: EXPERIMENTAL, requer balanceamento, definição de procedimento, fontes, requisitos, custos, possibilidade de ação conjunta e relação com a Perícia de Domar aplicável. Não substituir a DE defensiva do domador nos verbetes de criaturas comuns nem promover Montaria Épica a regra aprovada.

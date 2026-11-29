@@ -895,6 +895,44 @@ O patrimônio de um personagem não se limita ao que consegue carregar consigo. 
 
 Ao longo da jornada, você poderá adquirir uma casa, estabelecer uma oficina, comprar terras ou contratar pessoas para auxiliá-lo. Essas possibilidades representam conquistas futuras e não são necessárias para começar a aventura. Preços e disponibilidade de bens e serviços não cadastrados seguem suas regras próprias.
 
+### Serviços e hospedagem
+
+| Serviço | Valor de Troca |
+| --- | --- |
+| Pernoite em estalagem (apenas lugar para dormir) | 5 VT |
+| Serviço especializado por diária (contratação parcelada) | 300 VT |
+| Contratação de uma pessoa por um ano | 10.000 VT |
+
+Os demais serviços variam de preço conforme a região e o luxo; a diária de serviço depende da especialização do profissional.
+
+### Propriedades, montarias e veículos
+
+| Bem ou serviço | Valor de Troca |
+| --- | --- |
+| Compra de cavalo | 100 VT |
+| Aluguel de cavalo | 50 VT |
+| Moradia simples | 30.000 VT |
+| Animal exótico raro | 30.000 VT |
+| Montaria voadora | 30.000 VT |
+| Veículo | 60.000 VT |
+
+Se um cavalo alugado morrer, o responsável deverá pagar 50 VT adicionais pela morte do animal. Caso não pague, serão divulgados cartazes de procura com recompensa de 50 VT por sua captura.
+
+### Viagens e transporte
+
+| Meio de transporte | Preço por km |
+| --- | --- |
+| Carruagem comum | 1 VT |
+| Carruagem com maior conforto | 2 VT |
+| Carruagem voadora | 100 VT |
+| Veículo voador | 1.000 VT |
+
+Uma viagem de carruagem comum de 10, 20 ou 50 km custa 10, 20 ou 50 VT, respectivamente.
+
+### Captura e domesticação de criaturas exóticas
+
+**Em playtest:** capturar uma criatura exótica possui DE 30; domá-la individualmente possui DE 18. Essas dificuldades ainda serão balanceadas. Captura e domesticação são etapas distintas; a aquisição de uma criatura não concede automaticamente as Perícias de Domar ou de Montaria. As regras de domesticação de criaturas comuns permanecem inalteradas.
+
 ### Exemplos de equipamentos iniciais
 
 | Armas G1 | Categoria | VT | Durabilidade |
