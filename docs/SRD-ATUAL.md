@@ -87,3 +87,5 @@ Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Dete
 Pacotes de Aprendiz: básico comum 5 VT, orçamento inicial de 25 VT (substitui 20), até 20 VT para a profissão; nome e estrutura DEFINIDOS. Composições e carga compacta PROPOSTAS; desconto do Arqueiro revogado; ver v0.208. Sem alteração dos preços avulsos.
 
 Fontes mágicas — esclarecimento v0.208: Psique integra Pedra da Alma; Veneno sem pedra, com componentes orgânicos; Trevas sem pedra, com itens amaldiçoados de 20 VT. Substitui classificação histórica e valor conflitante de Trevas; demais preços não inferidos.
+
+Natureza elemental v0.208 — DEFINIDO: magia move, modifica e transforma elementos existentes; pedras contêm elemento. Psique sem foco e sem aceleração. Sagrado luz solar; Trevas ausência de luz, oculto e Temor, sem moral intrínseca.
