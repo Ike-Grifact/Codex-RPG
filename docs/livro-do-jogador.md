@@ -1082,8 +1082,8 @@ Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Peq
 | Proteções G1 | VT | Carga | Mod. de DE da armadura | Recurso material |
 |---|---:|---:|---:|---|
 | <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
-| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | −1 | 8 Integridade |
-| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | −2 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 10 | 2 | −1 | 8 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 15 | 3 | −2 | 12 Integridade |
 | <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | 40 | 4 | −3 | 17 Integridade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
@@ -1107,12 +1107,12 @@ Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
 |---|---|---:|---:|---:|---:|---|
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
-| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (10), Punhal (2) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (10) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 7 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (10), Bastão Leve (2) | 17 | 3 | 22 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
@@ -1188,13 +1188,46 @@ Armas e escudos físicos possuem Durabilidade, que representa a resistência mat
 
 Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
 
+## Perícias, ramos e especializações
+
+Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e aprofunde-se depois das mecânicas.
+
+
+### Sugestões de builds iniciais
+
+Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
+
+#### Armas corpo a corpo — Eldric
+
+**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
+
+**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
+
+**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
+
+#### Armas a distância — arqueiro
+
+**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
+
+**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
+
+**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
+
+#### Conjuração — aprendiz de Psique
+
+**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
+
+**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
+
+**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
+
 <a id="como-começar-a-montar-sua-ficha"></a>
 
 <a id="resumo-atributos-ficha"></a>
 
 ## Construindo seu personagem
 
-Com as Aptidões, os equipamentos e as linhagens em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
+Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
 
 Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
@@ -1259,39 +1292,6 @@ Para estimar o potencial bruto de uma ação, some os maiores valores possíveis
 Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
 
 A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
-
-## Perícias, ramos e especializações
-
-Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e aprofunde-se depois das mecânicas.
-
-
-### Sugestões de builds iniciais
-
-Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
-
-#### Armas corpo a corpo — Eldric
-
-**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
-
-**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
-
-**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
-
-#### Armas a distância — arqueiro
-
-**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
-
-**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
-
-**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
-
-#### Conjuração — aprendiz de Psique
-
-**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
-
-**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
-
-**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
 
 ## Evolução, níveis, Marcos e XP
 
@@ -1383,7 +1383,7 @@ Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e
 
 Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
 
-> **Exemplo:** Uma armadura Pesada de 12 VT, com 3/12 de Integridade, exige 6 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
+> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
 
 [Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
 
@@ -1620,7 +1620,7 @@ A DE indica o quanto é difícil acertar o personagem. A Integridade indica quan
 | Pesada | 3 | −2 | 12 |
 | Muito Pesada | 4 | −3 | 17 |
 
-A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A redução protege a Integridade da armadura, não concede resistência geral à Vida. Ataques mágicos e manobras como Derrubar, Agarrar e Desarmar seguem suas próprias regras; não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
 
 <a id="afinidade-peso"></a>
 
