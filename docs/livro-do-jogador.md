@@ -878,6 +878,56 @@ Pense nas atividades que deseja realizar, nos equipamentos que pretende utilizar
 
 VT (Valor de Troca) é a referência de escambo, distinta do XP. O Aprendiz inicia com 20 VT experimentais. Após escolher as Aptidões mínimas, compre equipamentos antes da distribuição livre de XP e Perícias. Consulte o catálogo do criador para preços, Cargas e requisitos.
 
+### O que você pode adquirir
+
+Os equipamentos representam as possibilidades materiais do seu personagem. Antes de distribuir seu XP livre, pense nas ferramentas, proteções e recursos que gostaria de levar para a aventura. O catálogo de itens e compras reúne as opções completas; aqui estão algumas referências para o Aprendiz.
+
+| Categoria | Exemplos |
+|---|---|
+| Armas e munições | Espadas, lanças, arcos, armas de fogo, flechas, virotes e cartuchos |
+| Armaduras e escudos | Proteções Leves, Médias e Pesadas |
+| Transporte e armazenamento | Mochilas, bolsas, aljavas, estojos e bandoleiras |
+| Ferramentas e instrumentos | Kits de Medicina, Alquimia, Ferraria e instrumentos musicais |
+| Equipamentos de viagem e suprimentos | Tendas, sacos de dormir, tochas, cordas, cantis e alimentos |
+| Cosméticos e adornos | Vestimentas e acessórios de aparência |
+| Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
+| Focos e pedras elementais | Recursos para fabricação e aplicações mágicas habilitadas |
+| Bens de maior porte | Veículos, móveis e oficinas |
+
+As categorias ilustram o catálogo geral, não garantem que todos os itens estejam disponíveis na criação. Preços e disponibilidade de bens não cadastrados permanecem sujeitos às regras próprias.
+
+### Exemplos de equipamentos iniciais
+
+| Armas G1 | Categoria | VT | Durabilidade |
+|---|---|---:|---:|
+| Espada Curta | Leve | 2 | 2 |
+| Espada Longa | Média | 5 | 3 |
+| Lança | Média | 5 | 3 |
+| Marreta | Pesada | 7 | 4 |
+| Montante | Pesada | 9 | 4 |
+| Arco Curto | Leve | 4 | 2 |
+| Arco Longo | Média | 6 | 3 |
+| Revólver | Leve | 11 | 2 |
+
+Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Pequena e 20 flechas custa 14 VT; o conjunto Arco Longo, Aljava Longa e 20 flechas custa 16 VT.
+
+| Proteções G1 | VT | Carga | Recurso material |
+|---|---:|---:|---|
+| Armadura Leve | 5 | 1 | 4 Integridade |
+| Armadura Média | 8 | 2 | 8 Integridade |
+| Armadura Pesada | 12 | 3 | 12 Integridade |
+| Escudo Leve | 3 | 1 | 2 Durabilidade |
+| Escudo Médio | 5 | 2 | 3 Durabilidade |
+| Escudo Pesado | 8 | 3 | 4 Durabilidade |
+
+Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
+
+> **Exemplos de compras:** Espada Curta + Armadura Leve + Escudo Leve = 10 VT; Arco Curto com aljava e flechas + Armadura Leve = 19 VT; Instrumento Musical Médio + Armadura Leve + Punhal = 17 VT. Não são pacotes obrigatórios. Você pode conservar os VT restantes e escolher outros equipamentos, respeitando a capacidade de carga.
+
+### Durabilidade e Integridade
+
+Armas e escudos físicos possuem Durabilidade, que representa a resistência material do objeto. No Grau 1, a Durabilidade-base é 2 para Leves, 3 para Médios e 4 para Pesados. A característica **Resistente** aumenta a Durabilidade máxima em 2. A arma não perde Durabilidade pelo uso comum: habilidades específicas, falhas com Temor e acertos com muito Temor podem danificá-la. O procedimento de desgaste está em definição. Armaduras possuem Integridade, utilizada para absorver dano; a proteção simbólica de escudos é um recurso distinto.
+
 ### Peso e sobrecarga
 
 Consulte [Capacidade de carga](#capacidade-de-carga) e [Sobrecarga](#sobrecarga) para organizar seus equipamentos e saber quando seu movimento é reduzido.
@@ -2121,7 +2171,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 
 ### Maestria em Escudos e Escudo Bumerangue [DEFINIDO — 20/11/2026]
 
-**Maestria em Escudos:** 1 XP, exige **Destreza 2 + Vigor 2 + Força 1 + Proteção 1**. Ao utilizar escudo físico equipado, **+1 DE defensiva** e **+1 de Integridade material desse escudo**. Um único bônus de DE, mesmo se houver vários escudos, respeitando o teto total 9. A Integridade-base permanece intacta: o ponto bônus acompanha o escudo equipado e não aumenta os E+T simbólicos de Levantar Escudo. O desgaste do ponto adicional precisa ser registrado, sem concedê-lo novamente por mera troca de equipamento.
+**Maestria em Escudos:** 1 XP, exige **Destreza 2 + Vigor 2 + Força 1 + Proteção 1**. Ao utilizar escudo físico equipado, **+1 DE defensiva** e **+1 de Durabilidade material desse escudo**. Um único bônus de DE, mesmo se houver vários escudos, respeitando o teto total 9. A Durabilidade-base permanece intacta: o ponto bônus acompanha o escudo equipado e não aumenta os E+T simbólicos de Levantar Escudo. O desgaste do ponto adicional precisa ser registrado, sem concedê-lo novamente por mera troca de equipamento.
 
 **Escudo Bumerangue [DEFINIDO — resolução posterior de 20/11/2026]:** 1 XP, exige **Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos**. Lança escudo físico até **8 m** com **Disciplina (Armas) + Atributo(s) escolhido(s) e rolado(s)**, respeitando a seleção de fontes, os limites de dados e os requisitos da combinação. **Acerto com ou sem Temor:** escudo retorna **no mesmo turno do lançamento**. **Falha limpa:** cai no caminho; **1A pode permitir correr e recuperá-lo**. **Falha com Temor:** cai próximo ao alvo ou pode atingir aliado próximo se alcançar a DE do aliado. **Distância da queda:** E mantidos + T não anulado mantido + E obtidos de 2A convertidos, em metros; A não usado não soma. Em falha, o escudo fica **no chão e deixa de estar equipado**, até recuperação confirmada. Consequências de Temor permanecem. Não usar as regras de arma alojada no alvo no acerto, pois o escudo retorna. **DEFINIDO (20/11/2026):** arremessar o escudo consome **1 Coragem**, inclusive se falhar. No acerto, causa **dano físico normal** da própria rolagem: **Êxitos válidos + ⌊Temor mantido não anulado ÷ 2⌋**, aplicando crítico e proteções como qualquer ataque físico. Escudos que **possuam características próprias de armas cadastradas** podem aplicá-las no lançamento, mediante requisitos, gatilhos e custos normais: no acerto comum, **+1 Coragem para ativar uma característica**; no crítico, a primeira é gratuita e a segunda custa **+1 Coragem**; características passivas seguem seus critérios. Nenhum escudo ganha características ou dados extras automaticamente, nem causa segundo golpe no retorno; **Cravar não é aplicável** ao escudo que retorna. Respeitar o teto de 5 Coragens por rolagem. **PENDENTE:** momento na ordem de ações, obstáculos e interação com Levantar Escudo durante o voo.
 
