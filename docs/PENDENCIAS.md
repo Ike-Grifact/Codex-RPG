@@ -49,3 +49,7 @@ A divulgação da DE dos inimigos está DEFINIDA; não constitui nova pendência
 
 ## v0.207 — esclarecimentos operacionais de Furtividade conjunta
 RESOLVIDO: a única face exclusiva do d4 é 1A isolado; correspondência por símbolos, não número da face. Ainda a esclarecer: fase da transferência de dados, sem duplicação (proposta antes da rolagem); alcance da divulgação de pontos de procura/posição e eventual persistência de correspondências entre ações. As decisões expressas de cooperação e dado superior estão DEFINIDAS; não reabrir. Ver [v0.207](srd-continuidade-v0.207.md).
+
+
+## v0.208 — Durabilidade de armas
+Nomenclatura e direção DEFINIDAS. PENDENTE: quantificação de Durabilidade por arma, mínimo de Temor em acerto, custo ou acionamento pelo Narrador, perda por evento, efeito ao zerar e procedimento de reparo. A proposta 2/3/4 não é valor aprovado. [v0.208](srd-continuidade-v0.208.md).
