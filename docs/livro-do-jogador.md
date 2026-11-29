@@ -1848,7 +1848,7 @@ O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria 
 
 ### Itens de foco e preparação
 
-O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o elemento está em abundância, o Narrador pode dispensar o foco e reduzir a preparação, respeitando os limites.
+O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em 1 turno o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância. O Narrador avalia a cena; a redução não concede dados nem elimina requisitos ou custos de Coragem.
 
 | Peso | Capacidade elemental | Carga física |
 |---|---:|---:|
@@ -1858,7 +1858,7 @@ O foco do elemento habilitado pode permanecer no inventário; não precisa estar
 
 Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue a lógica de uma carga compatível por turno reduzido, até a conjuração instantânea; em G5, uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão. O peso físico não diminui ao gastar cargas. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Fixar Alma ainda está em desenvolvimento.
 
-**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, mas não utiliza item de foco; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, que pode servir de foco tanto para Psique quanto para Sangue; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
 Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. G5 ainda está em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4/G5 levam respectivamente 2/3/4 turnos totais sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
 
@@ -1878,7 +1878,7 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 
 ### Psique — domínio da mente
 
-Psique não utiliza item de foco e sempre respeita o tempo natural de conjuração: G1/G2 instantâneos, G3/G4/G5 em 2/3/4 turnos totais, quando habilitados. Sua relação com a alma não torna a Pedra da Alma um foco de Psique. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
+Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos e G3/G4/G5 têm 2/3/4 turnos totais sem aceleração, quando habilitados. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
 
 Habilitação: Criar Item de Foco e Magia.
 
@@ -1962,7 +1962,7 @@ No acerto contra alvo Sangrando, aplica um acúmulo por duas rodadas, sem renova
 
 ### Sagrado — fortalecimento e purificação
 
-Sagrado corresponde à luz do Sol; Trevas, à ausência de luz, à sombra total. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao oculto e ao Temor e frequentemente é utilizada para fins malignos.
+Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a redução depende da abundância efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
 
@@ -2000,7 +2000,7 @@ Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE ind
 | G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
 | G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
 ### Peso e natureza da manifestação
 
@@ -2364,7 +2364,7 @@ Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1
 | G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
 | G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
