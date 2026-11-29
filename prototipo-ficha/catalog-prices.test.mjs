@@ -16,7 +16,9 @@ const byName=name=>{
 
 test("v0.65: preços e propriedades dos itens compartilhados são iguais no site e Foundry",()=>{
  for(const item of foundryCatalog){
-  assert.deepEqual(byName(item.name),item,"Divergência no catálogo: "+item.name);
+  // Foundry não alterado: exceções de preço web explicitamente aprovadas na v0.217.
+  const price=({"Armadura Média":10,"Armadura Pesada":15})[item.name];
+  assert.deepEqual(byName(item.name),price===undefined?item:{...item,priceVT:price},"Divergência no catálogo: "+item.name);
  }
  assert.equal(siteCatalog.filter(x=>x.name!=="Armadura Muito Pesada").length,foundryCatalog.length,"Catálogo compartilhado preservado; v0.215 é exceção web enquanto Foundry não for atualizado");
  assert.equal(byName("Armadura Muito Pesada").priceVT,40);
@@ -38,8 +40,8 @@ test("v0.65: armas G1 com uma característica têm VT de playtest ajustado",()=>
  }
 });
 
-test("v0.65: armas de disparo, itens defensivos e preços pendentes não são alterados",()=>{
- for(const [name,price] of [["Arco Curto",4],["Arco Longo",6],["Besta de uma mão",5],["Besta de duas mãos",6],["Besta Pesada",9],["Zarabatana",3],["Escudo Médio",5],["Armadura Média",8]]){
+test("Preços de disparo, defesa e pendências conforme v0.217",()=>{
+ for(const [name,price] of [["Arco Curto",4],["Arco Longo",6],["Besta de uma mão",5],["Besta de duas mãos",6],["Besta Pesada",9],["Zarabatana",3],["Escudo Médio",5],["Armadura Leve",5],["Armadura Média",10],["Armadura Pesada",15],["Armadura Muito Pesada",40]]){
   assert.equal(byName(name).priceVT,price,name);
  }
  for(const name of ["Cetro Médio G1"]){

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {normalizeCombatant,normalizeEquipment,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,planDraw,disarmTransfer,heldHands,planMartialAttack,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,armorOf,defense,equippedWeapons,
- weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,fulminanteWeaponDice,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
+ weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,fulminanteWeaponDice,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
 import {resolveRoll} from "../criar-conflito/codex-rules.mjs";
 
 const bare=()=>normalizeCombatant({
@@ -754,4 +754,13 @@ test("Golpe Colossal: DE coordenada compartilhada é contada uma vez",()=>{const
  assert.equal(weaponEffectOutcome(["Cortante"],t,{}).applied.sangramento,undefined);
  assert.equal(weaponEffectOutcome(["Cortante"],armor(),{}).applied.sangramento,true);
  assert.equal(r.p,4);
+ assert.equal(veryHeavyPhysicalDamage({...r,e:1},t,true,3),0,"Sem dano mínimo");
+ assert.equal(hasVeryHeavyIntegrity(t),true);
+ const exhausted={...t,items:t.items.map(it=>({...it,integrity:0}))};
+ assert.equal(hasVeryHeavyIntegrity(exhausted),false);
+ assert.equal(veryHeavyPhysicalDamage(r,exhausted,true,9),9,"Sem redução quando não há Integridade");
+ const manoeuvres=combatManoeuvreOutcome(["Derrubar","Agarrar","Desarmar"],{id:"a"},t,true);
+ assert.equal(manoeuvres.applied.caido,true);
+ assert.equal(manoeuvres.applied.agarradoPor,"a");
+ assert.equal(manoeuvres.applied.disarm,true);
  });

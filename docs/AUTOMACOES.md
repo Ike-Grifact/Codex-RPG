@@ -140,3 +140,6 @@ PARCIALMENTE IMPLEMENTADO: catálogo web G1 com 17 de Integridade e preço nulo 
 
 ## Armadura Muito Pesada — v0.216
 IMPLEMENTADO (não validado em navegador): preço 40 VT no catálogo web e compra pelo fluxo convencional; categoria Muito Pesada nos filtros. Simulador aplica metade dos Êxitos físicos após crítico, zero dano de Temor inclusive Ruptura/Fulminante e bloqueia Sangramento por Cortante; Temor preservado na rolagem e transferência. Natureza física/mágica declarada no modo Normal; Armas é físico e Conjuração é mágico. Golpe Colossal adicional também passa pela proteção. Condições manuais e efeitos mágicos específicos permanecem sob arbitragem. Testes de regressão escritos; Foundry não alterado. Regras gerais de dano excedente à Vida não modificadas.
+
+## Armaduras — v0.217
+IMPLEMENTADO: preços avulsos web G1 Leve 5 / Média 10 / Pesada 15 / Muito Pesada 40 VT; preço de referência em fichas G1 identificadas pelo catálogo atualizado sem cobrar novamente; redução física no comparador limitada à Integridade disponível; manobras preservadas. Excedente/dano à Vida permanece manual conforme estado anterior do comparador. Foundry preservado, diferença de preços web registrada nos testes de paridade. Testes de regressão escritos; validar execução antes de integrar.

@@ -382,9 +382,12 @@ export function planCourageDeclaration(c,{activations=[],weaponCost=0,martialCos
 export function hasVeryHeavyArmor(target){
  return categoryOf(armorOf(target)||{})==="muito-pesado";
 }
+export function hasVeryHeavyIntegrity(target){
+ return hasVeryHeavyArmor(target)&&Number(armorOf(target)?.integrity||0)>0;
+}
 export function veryHeavyPhysicalDamage(result,target,physical,normalDamage){
  if(!result?.success)return 0;
- if(!physical||!hasVeryHeavyArmor(target))return normalDamage;
+ if(!physical||!hasVeryHeavyIntegrity(target))return normalDamage;
  const mult=result.critical===4?2:1;
  return Math.floor(Math.max(0,Number(result.e)||0)*mult/2);
 }
