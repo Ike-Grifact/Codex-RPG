@@ -146,13 +146,15 @@ Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo t
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis.
 
-A debilitação causada por doenças, condições climáticas e venenos debilitantes não se recupera naturalmente, nem pelo descanso. A recuperação exige tratamento com medicamentos ou antídotos apropriados, conforme a causa. As aplicações desses efeitos exigem procedimentos mais complexos, ainda a detalhar.
+A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. A duração de uma doença depende da enfermidade, em geral até ser efetivamente tratada com Medicina e medicamentos apropriados. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
 
-Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico.
+O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
 
-Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar.
+Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico; quando realizada por Bênção, a atenuação dura 1 turno do beneficiário.
 
-O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e a duração específicas das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar; a Aflição dura 1 turno do alvo.
+
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
 O Narrador determina a natureza, as Aptidões afetadas e a intensidade de doenças e clima; para venenos, respeita o efeito próprio de cada tipo e a redução de 1 Grau por aplicação. Não converter redução de Graus em perda de XP ou compra perdida por inferência.
 
