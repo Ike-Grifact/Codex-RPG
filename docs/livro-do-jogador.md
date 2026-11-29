@@ -854,7 +854,7 @@ Equipamentos vestidos, armas nas mãos e itens de acesso rápido dividem a capac
 
 Os espaços de saque rápido e as mãos não aumentam com a tolerância de carga. Todos os equipamentos transportados contam, inclusive armaduras, focos, escudos, recipientes e seus projéteis. Não conte uma munição duas vezes. Exceder a capacidade de um compartimento exige reorganização mesmo quando ainda existe espaço no outro.
 
-Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos físicos de troca: 10 VT ocupam 1 Carga, proporcionalmente.
+Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos físicos de troca: 10 VT ocupam 1 Carga, proporcionalmente. O Selo de Troca é único, Muito Leve e ocupa 0,5 Carga, independentemente do VT representado. A regra de 10 VT por Carga aplica-se aos materiais e mercadorias, não ao selo.
 
 #### <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> Peso do personagem
 
@@ -892,7 +892,7 @@ Você pode reunir diversos materiais de pequeno valor para adquirir algo mais va
 
 Para evitar transportar grandes quantidades de materiais durante suas viagens, você pode depositar suas riquezas em um banco e receber **Selos de Troca**.
 
-Os bancos cobram uma taxa única de 10% do valor depositado pelo serviço e pela garantia dos bens. Os selos representam o valor restante e são aceitos em todas as cidades pertencentes aos tratados humanos. Não há cobrança recorrente nem nova taxa pelo uso do selo.
+Os bancos cobram uma taxa única de 10% do valor depositado pelo serviço e pela garantia dos bens. Os selos representam o valor restante e são aceitos em todas as cidades pertencentes aos tratados humanos. Não há cobrança recorrente nem nova taxa pelo uso do selo. O Aprendiz recebe um único Selo de Troca com 25 VT disponíveis, sem nova cobrança de taxa bancária.
 
 | <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> Bens depositados | Taxa única (10%) | <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Valor do selo |
 |---:|---:|---:|
@@ -952,7 +952,7 @@ Capturar uma criatura não significa domesticá-la. Desenvolver as Perícias nec
 
 ### <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Seus primeiros equipamentos
 
-Como Aprendiz, você começa sua jornada com **25 VT**. Antes de pensar em grandes propriedades ou montarias extraordinárias, considere os equipamentos que permitirão sobreviver às suas primeiras aventuras. Após escolher as Aptidões mínimas, compre seus primeiros equipamentos antes da distribuição livre de XP e Perícias. VT e XP são recursos distintos. Consulte o catálogo para preços, Cargas e requisitos.
+Como Aprendiz, você começa sua jornada com **um Selo de Troca de 25 VT (0,5 Carga)**. Antes de pensar em grandes propriedades ou montarias extraordinárias, considere os equipamentos que permitirão sobreviver às suas primeiras aventuras. Após escolher as Aptidões mínimas, compre seus primeiros equipamentos antes da distribuição livre de XP e Perícias. VT e XP são recursos distintos. Consulte o catálogo para preços, Cargas e requisitos.
 
 | Categoria | Exemplos |
 |---|---|
@@ -1001,14 +1001,14 @@ Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 
 
 #### Variações de profissão — proposta para playtest
 
-Todas as opções incluem o conjunto básico. Os valores entre parênteses são os preços avulsos de referência. Kits de ferramentas conservam seus nomes e preços experimentais; Pacote é o conjunto completo de criação. A referência é um Aprendiz com Força 0 e Vigor 0: 5 Cargas no corpo e 3 na mochila, total de 8. A carga estimada inclui o conjunto básico proposto de 3 Cargas e os VT restantes (10 VT por Carga). Atingir 8 Cargas já causa sobrecarga; a coluna de Aptidão mínima indica o aumento necessário na capacidade total para evitá-la.
+Todas as opções incluem o conjunto básico. Os valores entre parênteses são os preços avulsos de referência. Kits de ferramentas conservam seus nomes e preços experimentais; Pacote é o conjunto completo de criação. A referência é um Aprendiz com Força 0 e Vigor 0: 5 Cargas no corpo e 3 na mochila, total de 8. A carga estimada inclui o conjunto básico proposto de 3 Cargas e o Selo de Troca único de 0,5 Carga, independentemente dos VT restantes. Atingir 8 Cargas já causa sobrecarga; a coluna de Aptidão mínima indica o aumento necessário na capacidade total para evitá-la.
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
 |---|---|---:|---:|---:|---:|---|
 | <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 6,6 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 7 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
@@ -1019,7 +1019,7 @@ Todas as opções incluem o conjunto básico. Os valores entre parênteses são 
 
 Com os 25 VT iniciais, o Arqueiro gasta 24 VT incluindo o conjunto básico, sem desconto especial, e conserva 1 VT. As composições anteriores de 20 VT conservam 5 VT para compras adicionais ou aventuras. Os preços avulsos permanecem inalterados. O Conjurador é uma composição condicionada à confirmação de que o foco inicial Leve de 10 VT pode ser adquirido pronto na criação, conforme as regras de foco. Não disponibilizar automaticamente nem conceder Criar Item de Foco e Magia. Os demais pacotes usam os preços existentes, inclusive os experimentais de ferramentas e suprimentos.
 
-**Atenção à Carga:** Guerreiro, Guerreiro pesado e Guardião levam 8,5 Cargas, acima das 8 iniciais. Para manter todo o pacote sem sobrecarga, precisam de pelo menos 9 Cargas totais (6 no corpo e 3 na mochila), obtidas com Força 1 ou Vigor 2. Não basta reorganizar os itens se a capacidade total for insuficiente. A coluna indica apenas o mínimo pela carga total; ainda é necessário distribuir os itens entre corpo e mochila, respeitando mãos e saque rápido. A decomposição do conjunto básico de 3 Cargas permanece proposta: a distribuição por compartimento ainda não está validada. Se precisar, ajuste as compras ou o transporte. O pacote não concede Aptidões, Cargas extras ou Perícias; o investimento pode vir de Graus gratuitos de linhagem ou da distribuição de XP.
+**Atenção à Carga:** Guerreiro, Guerreiro pesado e Guardião levam 8,5 Cargas, incluindo o selo de 0,5 Carga, acima das 8 iniciais. Para manter todo o pacote sem sobrecarga, precisam de pelo menos 9 Cargas totais (6 no corpo e 3 na mochila), obtidas com Força 1 ou Vigor 2. Não basta reorganizar os itens se a capacidade total for insuficiente. A coluna indica apenas o mínimo pela carga total; ainda é necessário distribuir os itens entre corpo e mochila, respeitando mãos e saque rápido. A decomposição do conjunto básico de 3 Cargas permanece proposta: a distribuição por compartimento ainda não está validada. Se precisar, ajuste as compras ou o transporte. O pacote não concede Aptidões, Cargas extras ou Perícias; o investimento pode vir de Graus gratuitos de linhagem ou da distribuição de XP.
 
 ### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
 
@@ -1029,7 +1029,7 @@ Armas e escudos físicos possuem Durabilidade, que representa a resistência mat
 
 **DEFINIDO:** compra inicial de arma de projétil inclui recipiente compatível e lote inicial; cada aljava/estojo comporta no máximo 20 projéteis no total, misturando tipos compatíveis. Recipiente ocupa espaço no acesso rápido e conta na carga; não cria capacidade extra. Reposição compra só munição, sem recipiente obrigatório. Flechas de arco curto e virotes de besta de uma mão são Muito Leves; flechas de arco longo e virotes de besta de duas mãos são Leves. Dardos de Zarabatana tratados como Muito Leves (interpretação de “também”). Zarabatana não usa Cortante/Ruptura, dardo não inclui veneno.
 
-**Implementação / referências de playtest:** os preços existentes de arma, recipiente (5 VT) e lote de 20 (flechas/virotes 5 VT, dardos 2 VT) são mantidos; estojo novo de dardos 5 VT por analogia (PROPOSTO). Besta Pesada usa provisoriamente kit de besta de duas mãos (PROPOSTO). Arco Curto: 14 VT; Arco Longo: 16 VT; Besta 1M: 15 VT; Besta 2M: 16 VT; Besta Pesada: 19 VT; Zarabatana: 10 VT. Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos de troca: 10 VT ocupam 1 Carga, proporcionalmente. Compra seleciona a composição de 20; reposição em lote de 20 fica na reserva e pode ser transferida a recipiente compatível até 20. Sem arredondar ou criar preços unitários. Efeitos Cortante/Ruptura nos projéteis, consumo automático por ataque, teto numérico de espaços, recuperação, regras de Besta Pesada e integração do fluxo Foundry permanecem pendentes. Munição e recipientes genéricos legados preservados em fichas antigas, não vendidos em novas compras.
+**Implementação / referências de playtest:** os preços existentes de arma, recipiente (5 VT) e lote de 20 (flechas/virotes 5 VT, dardos 2 VT) são mantidos; estojo novo de dardos 5 VT por analogia (PROPOSTO). Besta Pesada usa provisoriamente kit de besta de duas mãos (PROPOSTO). Arco Curto: 14 VT; Arco Longo: 16 VT; Besta 1M: 15 VT; Besta 2M: 16 VT; Besta Pesada: 19 VT; Zarabatana: 10 VT. Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos físicos de troca: 10 VT ocupam 1 Carga, proporcionalmente; o Selo de Troca único ocupa 0,5 Carga. Compra seleciona a composição de 20; reposição em lote de 20 fica na reserva e pode ser transferida a recipiente compatível até 20. Sem arredondar ou criar preços unitários. Efeitos Cortante/Ruptura nos projéteis, consumo automático por ataque, teto numérico de espaços, recuperação, regras de Besta Pesada e integração do fluxo Foundry permanecem pendentes. Munição e recipientes genéricos legados preservados em fichas antigas, não vendidos em novas compras.
 
 ### Carga por compartimento e disparos (24/11/2026)
 
@@ -1215,7 +1215,7 @@ Ordem de criação: identidade, escolhas mínimas de Aptidões, compra de itens 
 
 ### 3. Equipamentos, peso e carga
 
-Eldric escolhe Espada Curta G1 (Leve, 1d6, Cortante, alcance 1 m) e Armadura Leve G1 (0 DE, Integridade 4). Com a armadura equipada, a DE final é 3 e seu peso é Leve. A espada custa 2 VT e a armadura 5 VT no catálogo de playtest; registre as compras separadamente do XP. Cada peça ocupa 1 Carga: juntas, 2 no corpo. Eldric começa com 25 VT e gasta 7 VT nessas duas peças, restando 18 VT, que ocupam 1,8 Carga. Ele transporta 3,8 Cargas de um limite de 10: 7 no corpo e 3 na mochila. Registre também o peso dos demais itens e recursos físicos. Não some a capacidade da mochila aos espaços de acesso rápido ou às mãos.
+Eldric escolhe Espada Curta G1 (Leve, 1d6, Cortante, alcance 1 m) e Armadura Leve G1 (0 DE, Integridade 4). Com a armadura equipada, a DE final é 3 e seu peso é Leve. A espada custa 2 VT e a armadura 5 VT no catálogo de playtest; registre as compras separadamente do XP. Cada peça ocupa 1 Carga: juntas, 2 no corpo. Eldric começa com um Selo de Troca de 25 VT e gasta 7 VT nessas duas peças. O selo mantém os 18 VT restantes e ocupa 0,5 Carga. Ele transporta 2,5 Cargas de um limite de 10: 7 no corpo e 3 na mochila. Registre também o peso dos demais itens e recursos físicos. Não some a capacidade da mochila aos espaços de acesso rápido ou às mãos.
 
 ### 4. Distribuição livre de Aptidões e Perícias
 

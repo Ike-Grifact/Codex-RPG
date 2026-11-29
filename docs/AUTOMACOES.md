@@ -98,8 +98,12 @@ Livro e verbete público atualizados conforme SRD v0.44. Nenhuma mudança de ide
 
 
 ## ECO-01 — NÃO IMPLEMENTADO (28/11/2026)
-Economia e Selos de Troca definidos/documentados; nenhum campo de banco, depósito, taxa, selo, propriedade ou contratação automatizado nesta revisão. Não converter saldo inicial, retirar Carga de recursos físicos ou alterar fichas existentes. Peso dos selos e procedimentos operacionais não definidos.
+Economia e Selos de Troca definidos/documentados; nenhum campo de banco, depósito, taxa, selo, propriedade ou contratação automatizado nesta revisão. Não converter saldo inicial, retirar Carga de recursos físicos ou alterar fichas existentes. Peso do selo definido posteriormente por ECO-03; procedimentos operacionais ainda não definidos.
 
 
 ## ECO-02 — NÃO IMPLEMENTADO (29/11/2026)
 Preços de serviços, patrimônio, montarias, transporte por km e consequência da morte de cavalo alugado apenas documentados. Captura DE 30 e domesticação individual DE 18 de exóticas são experimentais, não automatizadas nem validadas. Não alterar catálogo inicial, fichas, Perícias, rolador, simulador ou Foundry nesta revisão.
+
+
+## ECO-03 — NÃO IMPLEMENTADO (29/11/2026)
+Selo único inicial de 25 VT, peso fixo 0,5 Carga, documentado no livro e mecânica. Criador, inventário, compras, importação, fichas existentes e simulador não modificados. Não aplicar migração nem taxa inicial por inferência. Validar a separação entre saldo bancário e mercadorias antes de automatizar.

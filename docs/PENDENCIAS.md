@@ -71,7 +71,7 @@ Resolvida a divergência do Livro do Jogador e do verbete público de Provocaç�
 
 
 ## ECO-01 — Detalhamento futuro
-Não reabrir taxa única de 10%, aceitação, existência dos bancos ou patrimônio. Não foram especificados: peso dos Selos de Troca, fracionamento, saque/resgate, arredondamento de frações, perda/roubo, autenticação, preços de propriedades e condições de contratação. Preservar carga vigente dos recursos físicos (10 VT por Carga), sem estendê-la automaticamente aos selos. Não criar valores ou procedimentos por inferência.
+Não reabrir taxa única de 10%, aceitação, existência dos bancos ou patrimônio. Peso dos Selos de Troca RESOLVIDO por ECO-03: selo único, 0,5 Carga. Não foram especificados: procedimento de pagamento, saque/resgate, arredondamento de frações, perda/roubo, autenticação, preços de propriedades e condições de contratação. Preservar carga vigente dos recursos físicos (10 VT por Carga), distinta do selo de 0,5 Carga. Não criar valores ou procedimentos por inferência.
 
 
 ## ECO-02 — Detalhamento comercial e criaturas exóticas (29/11/2026)
