@@ -121,4 +121,4 @@ PARCIALMENTE IMPLEMENTADO: descrição do Kit de Medicina no catálogo inclui er
 
 NÃO IMPLEMENTADO: persistência de veneno debilitante até antídoto, doenças geralmente até tratamento, clima até resolver a causa ambiental, contagem de 2 turnos próprios por acúmulo de veneno-base e 1 turno para Bênção/Aflição, neutralização/atenuação por Sagrado + Veneno e extensão temporária da Aflição por Trevas + Veneno. Nenhuma alteração de código, fichas, rolagens, descanso, requisitos ou simulador nesta revisão.
 
-NÃO IMPLEMENTADO: produção de medicamentos por Alquimia e aplicação mediante Medicina. Apenas documentação nesta alteração; nenhuma receita, item comprável, Perícia ou lógica de rolagem introduzida.
+NÃO IMPLEMENTADO: produção de medicamentos por Alquimia e aplicação mediante Medicina. A fabricação e as receitas são livres, a critério do Narrador; sem catálogo obrigatório. Combinação Alquimia + Medicina com Alquimia Avançada ou Medicina Avançada, conforme regras de fontes; a habilitação específica não foi validada em código nesta revisão. Apenas documentação; nenhuma receita, item comprável, Perícia ou lógica de rolagem introduzida.
