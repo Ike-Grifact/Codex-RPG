@@ -634,30 +634,6 @@ Consulte [Resolvendo dano](#resolvendo-dano) para aplicar os efeitos de um ataqu
 
 Consulte [Recuperando Vida e Armadura](#recuperando-vida-e-armadura) para os procedimentos de descanso e reparo.
 
-#### Os Atributos na ficha
-
-**Eldric — exemplo parcial**
-
-| Atributo | Grau |
-|---|---|
-| Força | 2 |
-| Agilidade | 2 |
-| Destreza | 1 |
-| Inteligência | 0 |
-| Influência | 0 |
-| Vigor | 1 |
-
-| Recurso | Valor |
-|---|---|
-| Vida | 6/6 (2/2/1/1) |
-| Coragem | 10/10 |
-| DE natural | 3 |
-| Movimento | 9 m |
-| Carga corporal | 7 |
-| Mochila | 3 |
-
-Eldric, antes de completar a distribuição de XP e equipar-se, já pode calcular estas capacidades. A capacidade total é 10 Cargas. A DE final depende do equipamento. O exemplo é parcial, não uma ficha pronta para jogar.
-
 <a id="praticas-ficha"></a>
 
 ### ⚔ Práticas — treinamento para agir
@@ -925,10 +901,10 @@ Sua jornada não precisa se limitar à aquisição de armas e armaduras. Ao long
 | Bens e propriedades | VT |
 | --- | ---: |
 | <img src="../assets/icons/codex/categoria-cavalaria.svg" width="20" height="20" alt=""> Cavalo | 100 |
-| Moradia simples | 30.000 |
+| <img src="../assets/icons/codex/bem-moradia.svg" width="20" height="20" alt=""> Moradia simples | 30.000 |
 | <img src="../assets/icons/codex/categoria-natureza.svg" width="20" height="20" alt=""> Animal exótico raro | 30.000 |
 | <img src="../assets/icons/codex/categoria-cavalaria.svg" width="20" height="20" alt=""> Montaria voadora | 30.000 |
-| Veículo | 60.000 |
+| <img src="../assets/icons/codex/bem-veiculo.svg" width="20" height="20" alt=""> Veículo | 60.000 |
 
 ### <img src="../assets/icons/codex/categoria-influencia.svg" width="20" height="20" alt=""> Contratando serviços
 
@@ -948,10 +924,10 @@ Existem diferentes maneiras de atravessar as terras do Codex. A distância, o co
 
 | Transporte | VT por km |
 | --- | ---: |
-| Carruagem comum | 1 |
-| Carruagem confortável | 2 |
-| Carruagem voadora | 100 |
-| Veículo voador | 1.000 |
+| <img src="../assets/icons/codex/transporte-carruagem.svg" width="20" height="20" alt=""> Carruagem comum | 1 |
+| <img src="../assets/icons/codex/transporte-carruagem.svg" width="20" height="20" alt=""> Carruagem confortável | 2 |
+| <img src="../assets/icons/codex/transporte-carruagem-voadora.svg" width="20" height="20" alt=""> Carruagem voadora | 100 |
+| <img src="../assets/icons/codex/transporte-veiculo-voador.svg" width="20" height="20" alt=""> Veículo voador | 1.000 |
 
 Uma viagem de carruagem comum de 10, 20 ou 50 km custa 10, 20 ou 50 VT, respectivamente.
 
@@ -998,14 +974,16 @@ Como Aprendiz, você começa sua jornada com **um Selo de Troca de 25 VT (0,5 Ca
 
 Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Pequena e 20 flechas custa 14 VT; o conjunto Arco Longo, Aljava Longa e 20 flechas custa 16 VT.
 
-| Proteções G1 | VT | Carga | Recurso material |
-|---|---:|---:|---|
-| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 4 Integridade |
-| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | 8 Integridade |
-| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | 12 Integridade |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | 2 Durabilidade |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | 3 Durabilidade |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | 4 Durabilidade |
+| Proteções G1 | VT | Carga | Mod. de DE da armadura | Recurso material |
+|---|---:|---:|---:|---|
+| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
+| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 8 | 2 | −1 | 8 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 12 | 3 | −2 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
+
+Antes de escolher a proteção, compare [DE, Integridade e afinidades de peso contra armas](#defesa-natural-e-armaduras). O peso da armadura, e não a Carga transportada, determina a afinidade defensiva.
 
 Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
 
@@ -1019,7 +997,7 @@ Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 
 
 #### Variações de profissão — proposta para playtest
 
-Todas as opções incluem o conjunto básico. Os valores entre parênteses são os preços avulsos de referência. Kits de ferramentas conservam seus nomes e preços experimentais; Pacote é o conjunto completo de criação. A referência é um Aprendiz com Força 0 e Vigor 0: 5 Cargas no corpo e 3 na mochila, total de 8. A carga estimada inclui o conjunto básico proposto de 3 Cargas e o Selo de Troca único de 0,5 Carga, independentemente dos VT restantes. Atingir 8 Cargas já causa sobrecarga; a coluna de Aptidão mínima indica o aumento necessário na capacidade total para evitá-la.
+Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador depende da confirmação da aquisição do foco Leve pronto por 10 VT; não concede Perícias nem foco automaticamente. Preços avulsos e estimativas de playtest permanecem como referência.
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
 |---|---|---:|---:|---:|---:|---|
@@ -1034,10 +1012,6 @@ Todas as opções incluem o conjunto básico. Os valores entre parênteses são 
 | <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
-
-Com os 25 VT iniciais, o Arqueiro gasta 24 VT incluindo o conjunto básico, sem desconto especial, e conserva 1 VT. As composições anteriores de 20 VT conservam 5 VT para compras adicionais ou aventuras. Os preços avulsos permanecem inalterados. O Conjurador é uma composição condicionada à confirmação de que o foco inicial Leve de 10 VT pode ser adquirido pronto na criação, conforme as regras de foco. Não disponibilizar automaticamente nem conceder Criar Item de Foco e Magia. Os demais pacotes usam os preços existentes, inclusive os experimentais de ferramentas e suprimentos.
-
-**Atenção à Carga:** Guerreiro, Guerreiro pesado e Guardião levam 8,5 Cargas, incluindo o selo de 0,5 Carga, acima das 8 iniciais. Para manter todo o pacote sem sobrecarga, precisam de pelo menos 9 Cargas totais (6 no corpo e 3 na mochila), obtidas com Força 1 ou Vigor 2. Não basta reorganizar os itens se a capacidade total for insuficiente. A coluna indica apenas o mínimo pela carga total; ainda é necessário distribuir os itens entre corpo e mochila, respeitando mãos e saque rápido. A decomposição do conjunto básico de 3 Cargas permanece proposta: a distribuição por compartimento ainda não está validada. Se precisar, ajuste as compras ou o transporte. O pacote não concede Aptidões, Cargas extras ou Perícias; o investimento pode vir de Graus gratuitos de linhagem ou da distribuição de XP.
 
 ### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
 
@@ -1542,20 +1516,9 @@ Efeitos de dano direto à Vida e procedimentos especiais seguem suas próprias r
 
 <a id="equipamentos-integridade-e-dano"></a>
 
-##### Integridade das armaduras e dano de ataques
+##### Dano à Integridade
 
-A armadura equipada modifica a DE e possui Integridade própria. A DE indica a dificuldade de acertar; a Integridade indica quanto desgaste a peça suporta. Uma armadura mais pesada pode reduzir a DE, mas suportar mais dano. Os valores abaixo são as referências do catálogo de Grau 1.
-
-| Armadura | Modificador de DE | Integridade G1 |
-|---|---|---|
-| Leve | **0** | **4** |
-| Média | **−1** | **8** |
-| Pesada | **−2** | **12** |
-| Muito Pesada | **−3** | — |
-
-Exemplo: com todos os Atributos no Grau 0, a DE natural é 2. Sem armadura ou com Leve, continua 2; com Média, fica 1; com Pesada ou Muito Pesada, fica 0.
-
-Armaduras Muito Pesadas exigem **Vigor 6 e Atletismo 6** e possuem imunidade física natural; não são uma escolha inicial comum. Consulte [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html) para proteções especiais e acesso por Grau.
+Consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras) para a Integridade por peso, modificadores de DE e afinidades de ataque.
 
 Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos.
 
@@ -1639,27 +1602,47 @@ Some a base 2 e os pares completos de Graus de Agilidade + Vigor: **DE natural =
 
 Aplique os modificadores da única armadura equipada depois de calcular a defesa natural, independentemente do Grau da armadura. Essas alterações valem também para a esquiva, sem repetir o bônus. Elas não reduzem o Grau de Agilidade nem o movimento. A Maestria em Escudos, com escudo físico equipado, acrescenta +1 DE uma única vez. O máximo natural é 8, sem armadura ou com Leve. O teto absoluto de 9 inclui o +1 da Maestria em Escudos com escudo físico equipado. O mínimo final é 0, mesmo quando os modificadores resultariam em valor negativo.
 
-| Tipo de armadura equipada | Alteração na DE |
-|---|---:|
-| Leve | 0 |
-| Média | −1 |
-| Pesada | −2 |
-| Muito Pesada (quando permitida) | −3 |
-
 **Exemplo:** Eldric tem Agilidade 2, Destreza 1 e Vigor 1: DE natural 3. Com Leve, fica 3; com Média, 2; com Pesada, 1.
 
-### Integridade das armaduras
+### Peso, DE e Integridade das armaduras
 
 A DE indica o quanto é difícil acertar o personagem. A Integridade indica quanto desgaste a armadura suporta: são valores diferentes. Uma armadura mais pesada pode tornar o personagem mais fácil de acertar e, ao mesmo tempo, absorver mais desgaste antes de ser destruída. Os valores abaixo são os do catálogo de playtest para peças de Grau 1; não representam uma progressão automática por Grau.
 
-| Tipo de armadura | DE | Integridade G1 (playtest) |
-|---|---:|---:|
-| Leve | 0 | 4 |
-| Média | −1 | 8 |
-| Pesada | −2 | 12 |
-| Muito Pesada (quando permitida) | −3 | Pendente |
+| Tipo de armadura | Carga convencional | Mod. de DE | Integridade G1 (playtest) |
+|---|---:|---:|---:|
+| Leve | 1 | 0 | 4 |
+| Média | 2 | −1 | 8 |
+| Pesada | 3 | −2 | 12 |
+| Muito Pesada (quando permitida) | 4 | −3 | Pendente |
 
 A armadura Muito Pesada exige Vigor 6 e Atletismo 6 e possui imunidade natural ao dano físico comum; sua Integridade quantitativa ainda está pendente. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+
+<a id="afinidade-peso"></a>
+
+### Afinidade entre peso do ataque e armadura do alvo [DEFINIDO — SRD v0.68]
+
+| Ataque / Armadura equipada do alvo humanoide | Leve | Média | Pesada ou Muito Pesada |
+|---|---|---|---|
+| **Leve** | Normal | Vantagem (+1A) | Desvantagem (−1A) |
+| **Médio** | Vantagem (+1A) | Desvantagem (−1A) | Normal |
+| **Pesado** | Desvantagem (−1A) | Normal | Vantagem (+1A) |
+
+**Regra de referência:** contra humanoides, a coluna da matriz decorre **exclusivamente da armadura equipada**, não da carga do inventário. Peças Muito Leves legadas contam como Leves; Muito Pesada conta como Pesada. O peso tático de cada ataque depende de armas, Perícias e abordagem. Requisitos, efeitos, dados e Vantagens de especializações existentes não se alteram.
+
+O peso de combate depende da armadura, não da mochila. Runa Espinhos contam como Pesados. Sem armadura, o Narrador resolve a situação, pois não há uma categoria automática.
+
+**Criaturas:** o Narrador considera **tamanho/porte natural, Força e Vigor**, com a referência de 50% ainda sem fórmula operacional aprovada. Humanoides inimigos seguem a armadura. **PENDENTE:** tratamento de humanoides sem armadura, cálculo do peso natural de monstros e formas druídicas. Não conceder automaticamente bônus por um critério não decidido.
+
+### Afinidades específicas de armas de longo alcance
+
+| Arma | Leve | Média | Pesada ou Muito Pesada |
+|---|---|---|---|
+| Arco Curto | −1A | +1A | 0 |
+| Arco Longo | −1A | 0 | +1A |
+| Besta de uma mão | 0 | 0 | 0 |
+| Besta de duas mãos | −1A | 0 | +1A |
+
+Armas com tabela própria usam esta em vez da matriz geral. A Perícia em Armas de Longo Alcance remove apenas a Desvantagem natural de peso, mantendo as Vantagens. Besta Pesada e Zarabatana ainda têm afinidades específicas pendentes. Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
 
 ### Defesas especiais e em conjunto
 
@@ -1685,19 +1668,7 @@ Monstros extraordinários não humanoides seguem suas regras próprias de defesa
 
 **Debilitante** reduz Graus de Aptidões em vez de modificar diretamente os símbolos da rolagem. Veja [Afecções e debilitação](#debilitante). Traumas de Práticas exigem dano efetivo à Vida e Perícia habilitadora; consulte [Golpe Traumático](../pericias/golpe-traumatico.html).
 
-### Afinidade entre peso do ataque e armadura do alvo [DEFINIDO — SRD v0.68]
-
-| Ataque / Armadura equipada do alvo humanoide | Leve | Média | Pesada ou Muito Pesada |
-|---|---|---|---|
-| **Leve** | Normal | Vantagem (+1A) | Desvantagem (−1A) |
-| **Médio** | Vantagem (+1A) | Desvantagem (−1A) | Normal |
-| **Pesado** | Desvantagem (−1A) | Normal | Vantagem (+1A) |
-
-**Regra de referência:** contra humanoides, a coluna da matriz decorre **exclusivamente da armadura equipada**, não da carga do inventário. Armadura Muito Leve conta como Leve; Muito Pesada conta como Pesada. O peso tático de cada ataque depende de armas, Perícias e abordagem. Requisitos, efeitos, dados e Vantagens de especializações existentes não se alteram.
-
-O peso de combate depende da armadura, não da mochila. Runa Espinhos contam como Pesados. Sem armadura, o Narrador resolve a situação, pois não há uma categoria automática.
-
-**Criaturas:** o Narrador considera **tamanho/porte natural, Força e Vigor**, com a referência de 50% ainda sem fórmula operacional aprovada. Humanoides inimigos seguem a armadura. **PENDENTE:** tratamento de humanoides sem armadura, cálculo do peso natural de monstros e formas druídicas. Não conceder automaticamente bônus por um critério não decidido.
+Consulte [Afinidade entre peso do ataque e armadura do alvo](#afinidade-peso) para a matriz de ataque e armadura.
 
 ### Criatividade em combate e fora dele
 

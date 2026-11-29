@@ -79,3 +79,11 @@ Pictogramas editoriais independentes de elementos, Aptidões e Perícias. Ver [p
 - `magia-grau-4.svg` — Grau de magia 4
 - `magia-grau-5.svg` — Grau de magia 5
 Constelações de uma a cinco estrelas conectadas identificam os Graus. O número de estrelas não representa dados, recursos, turnos ou bônus. A indicação textual G1–G5 acompanha os símbolos no livro.
+
+### PATRIMÔNIO E TRANSPORTE (29/11/2026)
+- `bem-moradia.svg` — Moradia
+- `bem-veiculo.svg` — Veículo
+- `transporte-carruagem.svg` — Carruagem
+- `transporte-carruagem-voadora.svg` — Carruagem voadora
+- `transporte-veiculo-voador.svg` — Veículo voador
+Pictogramas editoriais dourados, sem efeitos mecânicos.
