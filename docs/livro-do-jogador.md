@@ -891,7 +891,7 @@ Os equipamentos representam as possibilidades materiais do seu personagem. Antes
 | Equipamentos de viagem e suprimentos | Tendas, sacos de dormir, tochas, cordas, cantis e alimentos |
 | Cosméticos e adornos | Vestimentas e acessórios de aparência |
 | Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
-| Focos e pedras elementais | Recursos para fabricação e aplicações mágicas habilitadas |
+| Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
 | Bens de maior porte | Veículos, móveis e oficinas |
 
 As categorias ilustram o catálogo geral, não garantem que todos os itens estejam disponíveis na criação. Preços e disponibilidade de bens não cadastrados permanecem sujeitos às regras próprias.
@@ -1856,7 +1856,7 @@ O foco do elemento habilitado pode permanecer no inventário; não precisa estar
 
 Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue a lógica de uma carga compatível por turno reduzido, até a conjuração instantânea; em G5, uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão. O peso físico não diminui ao gastar cargas. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Fixar Alma ainda está em desenvolvimento.
 
-**Comércio:** valores unitários informados: foco inicial Leve 10 VT, outros elementos 30 VT, Pedra da Alma de Sangue 10.000 VT; valor proporcional ao peso (Pedra da Alma Pesada 30.000 VT). A classificação de focos básicos/elementais/raros e a separação entre suporte e pedra ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, valor específico de Psique e eventual escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
 Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. G5 ainda está em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4/G5 levam respectivamente 2/3/4 turnos totais sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
 
