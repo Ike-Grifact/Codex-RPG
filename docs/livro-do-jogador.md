@@ -1796,9 +1796,32 @@ No livro digital, o número de estrelas da constelação identifica o Grau, não
 
 O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Maestria Elemental permite a combinação de propriedades especiais habilitadas em G5.
 
-A conjuração de G5 combina propriedades habilitadas de dois elementos por Maestria Elemental. Seu tempo natural é variável, de 2, 4 ou 6 turnos, conforme a intensidade dos efeitos combinados, em vez de quatro turnos fixos. Como referência de interpretação: dois efeitos G2 correspondem a 2 turnos, dois G3 a 4 e dois G4 a 6. Exemplo: Ar G4 (tornado) com Fogo G4 (Derreter) permite um tornado flamejante capaz de derreter armaduras, respeitando as regras próprias de ambos os efeitos e a resolução do ataque. Não duplicar dano nem criar uma área ou alcance novo por inferência. A soma dos tempos para intensidades diferentes (3 ou 5 turnos) é proposta ainda não aprovada. Redução ambiental máxima de 1 turno acumula com a redução física de uma carga de cada elemento por turno reduzido; piso final de G5 e custo-base ainda em revisão.
+#### Combinando dois elementos — Grau 5
 
- Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
+Com Maestria Elemental, você pode combinar propriedades de dois elementos para produzir uma única manifestação de Grau 5. Ambos os efeitos precisam estar habilitados. A conjuração eleva temporariamente Inteligência em três Graus, e a mistura custa 1 Antecipar (1A), conforme a Perícia. O tempo natural varia entre 2, 4 e 6 turnos, de acordo com a intensidade dos efeitos escolhidos.
+
+A tabela apresenta a correspondência de intensidades como referência de interpretação, ainda sujeita à confirmação.
+
+| Intensidade da combinação | Tempo natural |
+| --- | --- |
+| G2 + G2 | 2 turnos |
+| G3 + G3 | 4 turnos |
+| G4 + G4 | 6 turnos |
+
+Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em até um turno. Essa redução acumula com as cargas físicas: para cada turno reduzido pelos focos, gaste uma carga compatível de cada um dos dois elementos.
+
+**Exemplo — Tornado flamejante.** Eldric combina um tornado de Ar G4 com Derreter de Fogo G4. Ele produz um tornado flamejante capaz de derreter armaduras, respeitando as regras de ambos os efeitos. O tempo natural deste exemplo é de seis turnos. A combinação não duplica automaticamente o dano nem amplia o alcance ou a área além das propriedades habilitadas.
+
+| Preparação do tornado | Tempo total |
+| --- | --- |
+| Sem aceleração | 6 turnos |
+| Abundância elemental | 5 turnos |
+| Abundância e 1 carga de cada elemento | 4 turnos |
+| Abundância e 2 cargas de cada elemento | 3 turnos |
+
+> Em revisão: a correspondência exata entre intensidades diferentes, o custo-base em Coragem e o menor tempo possível após a aceleração. A soma dos tempos para obter 3 ou 5 turnos em misturas desiguais é uma proposta, não uma regra vigente. Os tempos do exemplo não estabelecem um piso.
+
+Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
 
 <a id="disciplina-nove-elementos"></a>
 
