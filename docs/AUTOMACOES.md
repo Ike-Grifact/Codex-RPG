@@ -115,3 +115,22 @@ Autenticação genética, desconto do saldo e substituição do selo único defi
 
 ## ECO-05 — NÃO IMPLEMENTADO (29/11/2026)
 Distinção entre centros com tecnologia de Selos de Troca e povoados com escambo documentada. Não há automatização de disponibilidade regional, conversão de saldo, coleta ou remuneração de serviços. Preservar fichas e catálogo; sem introduzir taxas ou tabelas regionais por inferência.
+
+## Medicina e afecções — v0.214 (29/11/2026)
+PARCIALMENTE IMPLEMENTADO: descrição do Kit de Medicina no catálogo inclui ervas medicinais, sem alteração de nome, preço, carga, propriedades ou identificadores. NÃO IMPLEMENTADO: Debilitante (redução de 1 a 6 Graus por doença/clima; 1 Grau de Conhecimento por aplicação de veneno debilitante, acumulável e combinável), tratamento, duração, recuperação e efeitos derivados. Não migrar fichas nem alterar rolagens, combate ou Foundry.
+
+NÃO IMPLEMENTADO: persistência de veneno debilitante até antídoto, doenças geralmente até tratamento, clima até resolver a causa ambiental, contagem de 2 turnos próprios por acúmulo de veneno-base e 1 turno para Bênção/Aflição, neutralização/atenuação por Sagrado + Veneno e restrição da Aflição a Atributos e de Veneno a Conhecimentos, inclusive na mistura. Nenhuma alteração de código, fichas, rolagens, descanso, requisitos ou simulador nesta revisão.
+
+NÃO IMPLEMENTADO: produção de medicamentos por Alquimia e aplicação mediante Medicina. A fabricação e as receitas são livres, a critério do Narrador; sem catálogo obrigatório. Combinação Alquimia + Medicina com Alquimia Avançada ou Medicina Avançada, conforme regras de fontes; a habilitação específica não foi validada em código nesta revisão. Apenas documentação; nenhuma receita, item comprável, Perícia ou lógica de rolagem introduzida.
+
+NÃO IMPLEMENTADO: restrições de categorias da debilitação e trauma de Práticas condicionado a dano à Vida e Perícia futura; nenhum código, catálogo de Perícias, simulador ou Foundry alterado.
+
+Golpe Traumático: verbete documental PROPOSTO, não disponível no criador; NÃO IMPLEMENTADO para rolagens, aplicação de trauma ou tratamento. Nenhuma alteração de código.
+
+NÃO IMPLEMENTADO/VALIDADO nesta revisão: nova resolução de Hemomancia G2 como ataque que converte dano redirecionado à Vida pela tabela comum e habilita trauma de Práticas. Alterações exclusivamente documentais; nenhuma mudança de rolador, simulador, fichas ou Foundry.
+
+Golpe Traumático: conversão convencional de dano à Vida registrada; efeito de trauma ainda NÃO IMPLEMENTADO. Não alterar a escala geral de dano.
+
+NÃO IMPLEMENTADO: debilitação de Práticas proporcional à Vida efetivamente perdida (1 Grau por Vida), em Golpe Traumático e Hemomancia G2. Nenhuma alteração de código.
+
+NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Medicina + Disciplina + Destreza; tratamento dos traumas e redução proporcional à Vida. Alteração documental, sem alteração de rolador, catálogo comprável, simulador ou Foundry.

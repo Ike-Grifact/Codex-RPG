@@ -777,7 +777,9 @@ Astronomia estuda os astros, os ciclos celestes e os fenômenos do céu. Você a
 
 *Compreender o corpo e cuidar da vida.*
 
-Medicina estuda o funcionamento do corpo, os ferimentos, as enfermidades e os procedimentos de atendimento. Você aprende a reconhecer sintomas, avaliar a gravidade de lesões e escolher cuidados pertinentes. Tratar um personagem depende das regras de Saúde e das habilitações específicas; Medicina Avançada permite tentar remover Sangrando conforme suas regras.
+Medicina estuda o funcionamento do corpo, os ferimentos, as enfermidades e os procedimentos de atendimento. Você aprende a reconhecer sintomas, avaliar a gravidade de lesões e escolher cuidados pertinentes. Medicina orienta a escolha e a aplicação de medicamentos produzidos por Alquimia no tratamento das enfermidades. Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos. Tratar um personagem depende das regras de Saúde e das habilitações específicas; Medicina Avançada permite tentar remover Sangrando conforme suas regras.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
 > **Possibilidades em jogo:** Medicina + Inteligência para investigar a causa de sintomas; Medicina + Destreza para executar um cuidado delicado.
 
@@ -786,7 +788,7 @@ Medicina estuda o funcionamento do corpo, os ferimentos, as enfermidades e os pr
 
 *Compreender a transformação da matéria.*
 
-Alquimia estuda as propriedades das substâncias, as misturas e suas transformações. Você aprende a analisar componentes desconhecidos e investigar suas reações, preparando-se para criar substâncias e aplicações especializadas. A fabricação exige os reagentes e procedimentos pertinentes. Perícia em Elemento Veneno exige Alquimia 2 e Medicina 2, além de Disciplina 2 e Inteligência 2.
+Alquimia estuda as propriedades das substâncias, as misturas e suas transformações. Você aprende a analisar componentes desconhecidos e investigar suas reações, preparando-se para criar substâncias e aplicações especializadas. Alquimia também permite produzir medicamentos destinados ao tratamento de enfermidades, além de venenos e antídotos, respeitando as habilitações pertinentes. Os medicamentos são aplicados por meio de Medicina. A fabricação exige os reagentes e procedimentos pertinentes. Perícia em Elemento Veneno exige Alquimia 2 e Medicina 2, além de Disciplina 2 e Inteligência 2.
 
 > **Possibilidades em jogo:** Alquimia + Inteligência para investigar um líquido estranho; Alquimia + Destreza para manipular uma preparação delicada.
 
@@ -1029,7 +1031,7 @@ Todas as opções incluem o conjunto básico. Os valores entre parênteses são 
 | <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 
@@ -1416,6 +1418,44 @@ O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativaç
 
 <a id="resumo-atributos-ficha"></a>
 
+## Afecções e debilitação
+
+<a id="debilitante"></a>
+
+### Debilitante
+
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+
+### Doenças e condições climáticas
+
+ o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+
+### Venenos debilitantes
+
+ cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
+
+### Traumas físicos
+
+ a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos. Não conceder o efeito automaticamente.
+
+### Tratamento e medicamentos
+
+O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+
+Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
+
+A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. A duração de uma doença depende da enfermidade, em geral até ser efetivamente tratada com Medicina e medicamentos apropriados. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
+
+### Duração e efeitos mágicos
+
+O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
+
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+
 ## Parte IV — Combate e conflitos
 
 ## Turnos e rodadas
@@ -1527,7 +1567,7 @@ Após acertar um ataque, o dano básico à Integridade da armadura é **E válid
 
 ##### Dano à Vida
 
-Para um ataque acertado, queda ou outro perigo ambiental, converta o dano positivo que atinge a Vida pela escala abaixo, seja contra um alvo sem armadura equipada ou após esgotar a Integridade. Dano zero não retira Vida. Efeitos que causam dano direto à Vida seguem suas próprias regras.
+Para um ataque acertado, queda ou outro perigo ambiental, converta o dano positivo que atinge a Vida pela escala abaixo, seja contra um alvo sem armadura equipada ou após esgotar a Integridade. Dano zero não retira Vida. Efeitos que causam dano direto à Vida seguem suas próprias regras. Hemomancia G2 é um ataque que converte o dano redirecionado à Vida pela escala comum abaixo.
 
 | Dano restante | Vida perdida |
 |---|---|
@@ -1642,6 +1682,8 @@ Monstros extraordinários não humanoides seguem suas regras próprias de defesa
 | Ação de Sorte | −2E |
 
 **Não confundir Vantagem com +1E**: a Vantagem comum concede **Antecipar**, não Êxito automático. Estado situacional e afinidade de peso/arma são fontes distintas e podem interagir conforme as regras; condições ambientais iguais não se acumulam livremente.
+
+**Debilitante** reduz Graus de Aptidões em vez de modificar diretamente os símbolos da rolagem. Veja [Afecções e debilitação](#debilitante). Traumas de Práticas exigem dano efetivo à Vida e Perícia habilitadora; consulte [Golpe Traumático](../pericias/golpe-traumatico.html).
 
 ### Afinidade entre peso do ataque e armadura do alvo [DEFINIDO — SRD v0.68]
 
@@ -1780,7 +1822,7 @@ Leia Armas, alcance e efeitos para aprender a resolver ataques e característica
 **Catálogo de armas e projéteis [DEFINIDO — SRD v0.116, 24/11/2026]:** Katana (Cortante, Ruptura) e Naginata (Longa, Cortante) são Médias, com carga convencional de 2 e preço de 5 VT cada. Espada Longa e Lança são as referências de preço, respectivamente. A Naginata mantém 2 m por Longa. Dado e empunhadura de ambas ainda pendentes; d10 e 2M são propostos, assim como 1 m para Katana. Os tipos de projéteis definidos nesta etapa são Cortante e Ruptura. Efeitos, distribuição por família, preços e procedimento de ativação próprios ainda pendentes. [SRD v0.116](srd-continuidade-v0.116.md).
 
 
-**DEFINIDO — Zarabatana:** seus dardos não possuem Cortante nem Ruptura. Não causam dano à Integridade de armaduras nem dano direto à Vida, inclusive no crítico. Com a Perícia em Armas de Longo Alcance (Disciplina 1 + Destreza 2), o personagem pode declarar Envenenar por 1 Coragem antes da rolagem; ao atingir a DE com dardo preparado, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem exigir Sangramento prévio. A falha não devolve o gasto; recuperação crítica normal, sem gratuidade adicional da Especialização para esta ativação de custo fixo. Sem Perícia, dardo preparado ou pagamento, não aplica o efeito. Não concede veneno gratuito; doses, munição e duração individual permanecem sob controle manual.
+**DEFINIDO — Zarabatana:** seus dardos não possuem Cortante nem Ruptura. Não causam dano à Integridade de armaduras nem dano direto à Vida, inclusive no crítico. Com a Perícia em Armas de Longo Alcance (Disciplina 1 + Destreza 2), o personagem pode declarar Envenenar por 1 Coragem antes da rolagem; ao atingir a DE com dardo preparado, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem exigir Sangramento prévio. A falha não devolve o gasto; recuperação crítica normal, sem gratuidade adicional da Especialização para esta ativação de custo fixo. Sem Perícia, dardo preparado ou pagamento, não aplica o efeito. Não concede veneno gratuito; doses, munição e duração individual permanecem sob controle manual.
 
 
 
@@ -2004,7 +2046,7 @@ Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos 
 | 4 | Efeitos avançados | +2 Graus temporários | 3 |
 | 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 2, 4 ou 6 |
 
-A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
+A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar, Bênção e Aflição, conforme suas durações próprias). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
 
 ### Progressão temporária de Inteligência
 
@@ -2122,6 +2164,8 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporár
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
 ### Veneno — acúmulo e combinação
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
@@ -2132,7 +2176,7 @@ Fogo exige fonte válida. Queimar substitui a contribuição convencional de Tem
 | G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
 | G5 | Combinações por Maestria, por exemplo Ácido. |
 
-No acerto contra alvo Sangrando, aplica um acúmulo por duas rodadas, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
+No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
 
 ### Sagrado — fortalecimento e purificação
 
@@ -2147,7 +2191,9 @@ Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz a
 | G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
 | G4 | Dano normal e possibilidade de anular Temor. |
 
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura uma ação do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Trevas — enfraquecimento e Temor
 
@@ -2160,7 +2206,9 @@ Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1
 | G3 | Divisão das Sombras: +2T e ataque múltiplo. |
 | G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
 
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição termina após uma ação do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Sangue — sacrifício e amplificação
 
@@ -2169,12 +2217,16 @@ Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE ind
 | Grau | Técnica | Aplicação |
 |---|---|---|
 | G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Dano direto à Vida de alvo Sangrando ou que já perdeu Vida, consumindo marcas. |
+| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
 | G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
 | G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
 | G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
+
+ Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
 ### Peso e natureza da manifestação
 
@@ -2217,6 +2269,8 @@ Na formação da barreira, a habilidade racial pode converter **2T em 1E**, sem 
 As habilitações e efeitos específicos de Perícias de conjuração estão no aprofundamento.
 
 ## Parte V — Aprofundamento das Perícias
+
+**[Golpe Traumático](../pericias/golpe-traumatico.html) — pré-Perícia [PROPOSTO]:** Perícia marcial em elaboração: debilitação de Práticas mediante dano efetivo à Vida com arma física. Tratamento por Medicina. Não disponível para aquisição; requisitos, custo, ativação e duração ainda não definidos.
 
 ## Mapa do Codex Genético
 
@@ -2541,6 +2595,10 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 
 **Medicina Avançada [DEFINIDO]:** custa **1 XP** e requer **Medicina 3**. Em tratamento de **Sangrando**, Medicina deve ser a fonte predominante; fazer teste contra a **DE defensiva do alvo tratado**, com **Desvantagem (−1A)**. Em sucesso, remover Sangrando; em falha, manter. Sangramento não expira automaticamente. Esta habilidade foi adicionada ao criador na branch da revisão v0.79, mas sua remoção automática no alvo ainda não foi implementada.
 
+Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
 **Encantar com Elemento [DEFINIDO — 20/11/2026]:** custa **1 XP**; requisitos **uma Perícia Elemental adquirida + Criar Item de Foco e Magia**. Em **armaduras e escudos**, paga **1 Coragem** para aplicar resistência ao elemento habilitado. Em **armas**, muda temporariamente o elemento da arma para o escolhido. **Todas as modalidades duram E − T, somente quando E − T > 0**, com símbolos válidos e sem duração-base adicional. Resistência: o elemento correspondente causa metade do dano dos Êxitos, e Temor não acrescenta dano desse elemento, embora conserve seus riscos. Não concede imunidade, dano extra ou efeitos elementais adicionais. **PENDENTE:** duração em turnos/rodadas, fontes/DE, custo específico para arma, resistências preexistentes e automação.
 
 
@@ -2771,6 +2829,8 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporár
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
 
 ### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]
 
@@ -2783,7 +2843,9 @@ Fogo exige fonte válida. Queimar substitui a contribuição convencional de Tem
 | G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
 | G4 | Dano normal e possibilidade de anular Temor. |
 
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura uma ação do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 
 ### Hemomancia e Transfusão Sanguinária
@@ -2793,12 +2855,16 @@ Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1
 | Grau | Técnica | Aplicação |
 |---|---|---|
 | G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Dano direto à Vida de alvo Sangrando ou que já perdeu Vida, consumindo marcas. |
+| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
 | G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
 | G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
 | G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes. Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
+
+ Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
@@ -2819,7 +2885,7 @@ Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magi
 | G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
 | G5 | Combinações por Maestria, por exemplo Ácido. |
 
-No acerto contra alvo Sangrando, aplica um acúmulo por duas rodadas, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
+No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
 
@@ -2830,7 +2896,9 @@ No acerto contra alvo Sangrando, aplica um acúmulo por duas rodadas, sem renova
 | G3 | Divisão das Sombras: +2T e ataque múltiplo. |
 | G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
 
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição termina após uma ação do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Transformação Elemental e Perícias de antimagia
 
@@ -2864,7 +2932,7 @@ Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE ind
 
 ### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
 
-- **Perícia em Armas de Longo Alcance:** 2 XP, Disciplina 1 + Destreza 2. Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico. Tabela natural (leve/médio/pesado): arco curto −1A/+1A/neutro; arco longo 2 mãos −1A/neutro/+1A; besta de uma mão neutra em todos; besta de duas mãos −1A/neutro/+1A. [Afinidades de longo alcance](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
+- **Perícia em Armas de Longo Alcance:** 2 XP, Disciplina 1 + Destreza 2. Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico. Tabela natural (leve/médio/pesado): arco curto −1A/+1A/neutro; arco longo 2 mãos −1A/neutro/+1A; besta de uma mão neutra em todos; besta de duas mãos −1A/neutro/+1A. [Afinidades de longo alcance](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
 - **Arremesso é ação geral:** qualquer personagem pode arremessar armas, passar armas a aliados e lançar armas inimigas para longe. **Perícia em Arremesso de Armas** (antiga Maestria; ID salvo preservado) custa 1 XP, exige Força 2 + Destreza 2 + Agilidade 1 e Perícia em Armas Leves OU Médias OU Pesadas. Por 1 Coragem no acerto, ativa os efeitos especiais da arma arremessada além do dano básico. Alcance efetivo leve 12 m, médio 8 m, pesado 4 m; exceder 1 m dá Desvantagem (−1A), 2 m Desvantagem Absoluta (−1E), 3 m Acerto de Sorte (−2E); além do terceiro metro, escalonamento PENDENTE. Não sofre Desvantagem por proximidade, mas aliados próximos do alvo geram Desvantagem. Arma se aloja no alvo com penalidade pertinente. Acerto limpo pode permitir nova jogada, avanço, retirada e ataque corpo a corpo; acerto com Temor pode permitir ao inimigo utilizar a arma. Falha limpa: cai no caminho, pode gastar 1A para correr e recuperar; falha com Temor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Distância da queda em falha (metros) = E mantidos + T mantidos NÃO anulados + 1E por 2A convertidos; A restante não soma. Retirar arma alojada testa Armas + Força + Atletismo contra resistência Força + Vigor + Atletismo do alvo; conversão da dificuldade ainda PENDENTE.
 - **Disparo Fulminante:** compra 1 XP; Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance OU Arremesso). Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor válido causa 1 dano por T no alvo principal; crítico não dispensa. NÃO aplica a armas de fogo.
 - **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Longo Alcance OU Arremesso). Cada 1 Coragem cobre até dois alvos adicionais num raio de 3 m ao redor do ALVO PRINCIPAL; rolagem única vs DE individual, custo pago mesmo se errar. Alvo principal dano integral; adicionais metade dos Êxitos arredondada para baixo e 0,5 por Temor válido, mesmo se Fulminante estiver ativado no principal.
@@ -2880,7 +2948,8 @@ Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE ind
 ### Veneno e Antídoto [DEFINIDO / evolução PENDENTE]
 
 - **Criar Veneno:** compra 1 XP, Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2. Preparação alquímica, NÃO concede conjuração. Cria doses não diluídas de materiais venenosos. Cada dose ingerida provoca 1 acúmulo. Máximo de UMA dose por arma; para aplicar com golpe, alvo deve estar em Sangramento, **mesmo que a armadura tenha absorvido o dano do ataque que aplicou o estado**. A possibilidade autoral de transmitir veneno por magia de Sangue depende de procedimento e habilitações ainda PENDENTES. Duas armas envenenadas com Manejo Duplo podem aplicar 2 acúmulos no mesmo ataque (um por arma, se ambos os efeitos forem ativados).
-- **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 rodadas individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
+- **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 turnos próprios do afetado individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
+- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos. A debilitação por veneno exige antídoto ou medicamento apropriado; não expira naturalmente. A interação com o Envenenamento por acúmulos ainda não está definida.
 - **Criar Antídoto:** 1 XP; Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno. Produz antídoto de materiais venenosos coletados; uma dose não diluída remove 1 acúmulo, ingerida ou aplicada ao alvo em Sangramento. Duas doses removem dois acúmulos. Transfusão mantém regra própria sem aquisição definida.
 
 ---

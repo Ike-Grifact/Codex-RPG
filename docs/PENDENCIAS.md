@@ -80,3 +80,24 @@ Preços e taxa de indenização/recompensa definidos; não reabrir. Duração do
 
 ## ECO-05 — Alcance comercial
 DEFINIDO: somente grandes cidades possuem mecanismo de transação de Selos de Troca; pequenos povoados usam escambo e serviços. Não reabrir essa distinção. Não especificados valores regionais exatos, remuneração de serviços locais, critérios de aceitação de mercadorias ou procedimento bancário distinto de uma compra de bens. Não presumir pagamento garantido nem alterar preços ou cargas de pedras elementais.
+
+## Medicina e afecções — detalhamento v0.214
+DEFINIDO: Debilitante unifica as manifestações; doenças e clima reduzem de 1 a 6 Graus a critério do Narrador; venenos debilitantes reduzem 1 Grau de Conhecimento por aplicação, acumulável e combinável entre tipos. Não reabrir. PENDENTE: limite inferior, procedimentos de aplicação e resistência, detalhes de aplicação de ervas, medicamentos e antídotos ainda não definidos, propriedades e fabricação dos tipos específicos de veneno, quantidade de acúmulos neutralizados por Sagrado + Veneno, intensidade e procedimento das misturas mágicas, interação com valores derivados e com Envenenamento histórico. Não inferir perda de XP, preços, doses, consumo, DE ou aplicação simultânea de efeitos diferentes por uma única dose.
+
+RESOLVIDO: venenos debilitantes exigem antídotos; doenças geralmente persistem até tratamento; clima até resolver a causa ambiental. Veneno-base dura 2 turnos próprios do afetado por acúmulo; Bênção e Aflição duram 1 turno do beneficiário/alvo. Sagrado + Veneno reduz acúmulos ou atenua doença temporariamente; Trevas + Veneno respeita a divisão: Aflição afeta Atributos, Veneno afeta Conhecimentos; Práticas não são habilitadas pela mistura. Não reabrir esses conceitos.
+
+DEFINIDO: medicamentos são produzidos por Alquimia e aplicados por Medicina. Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa. FUTURO — fora do escopo atual por decisão autoral: detalhar raridades de itens e componentes; não tratar a ausência de catálogo fixo de receitas como bloqueio. Preservar a liberdade do Narrador.
+
+**Critério de escopo:** catálogos não exaustivos são uma escolha de design. A criação livre de componentes, itens, inimigos e conflitos pelo Narrador não deve ser registrada como lacuna a preencher; registrar somente decisões mecânicas efetivamente em aberto. Raridades de itens e componentes: detalhamento futuro, fora do escopo desta etapa.
+
+DEFINIDO: Bênção/Aflição limitadas a Atributos; veneno debilitante a Conhecimentos; debilitação de Práticas por armas físicas exige dano efetivo à Vida e Perícia específica. PROPOSTO: Golpe Traumático. PENDENTE: requisitos, custo, redução, duração, tratamento, resolução e efeitos específicos de combinações. Doenças e clima mantêm escopo a critério do Narrador.
+
+RESOLVIDO: Medicina é responsável pelo tratamento dos traumas físicos. PENDENTE: protocolo de tratamento, recuperação e demais parâmetros da pré-Perícia Golpe Traumático; não reabrir o Conhecimento responsável.
+
+RESOLVIDO: Hemomancia G2 conta como ataque, converte dano redirecionado à Vida pela escala comum e é exceção mágica para trauma de Práticas. PENDENTE: parâmetros de trauma, consumo exato de marcas e eventual pagamento em Vida, já registrados. Não reabrir a escala de dano nem inferir custo.
+
+RESOLVIDO: Golpe Traumático segue a escala comum de dano à Vida; demais parâmetros do trauma continuam pendentes; redução de Graus definida posteriormente.
+
+RESOLVIDO: quantidade de Graus do trauma de Golpe Traumático e Hemomancia G2 — 1 Grau por Vida efetivamente perdida. Limite inferior e demais parâmetros ainda pendentes.
+
+DEFINIDO: cauterização terapêutica de Fogo remove Sangrando sem dano, via Medicina + Disciplina + Destreza. Não criar Perícia separada. PENDENTE: eventual procedimento específico de Grau, custo, DE e modificadores, se distinto dos procedimentos vigentes; não inventar valores. Trauma por Vida perdida confirmado pelo autor.

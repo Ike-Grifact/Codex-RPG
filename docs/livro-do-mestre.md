@@ -1,5 +1,13 @@
 # Codex RPG — Livro do Mestre
 
+## Crie o mundo com as ferramentas do sistema
+
+O Codex RPG oferece ferramentas para o Narrador criar componentes, itens, inimigos e conflitos sem depender de um catálogo exaustivo. A ausência de uma entrada pronta não impede que algo exista no mundo.
+
+Use as regras vigentes como base para atribuir propriedades, Graus, efeitos, custos e dificuldades pertinentes. Os catálogos e exemplos são referências para criação, não listas fechadas. A liberdade de criar conteúdo não exige redefinir a mecânica central nem autoriza alterar regras estabelecidas durante a resolução de uma ação.
+
+Receitas, doenças, materiais e outras particularidades podem ser construídos conforme a realidade da campanha. Na fabricação de medicamentos, considere a raridade dos componentes e a intensidade da enfermidade. O detalhamento geral de raridades de itens e componentes fica para uma etapa futura.
+
 ## Divulgação da Dificuldade de Êxito
 
 Fora de conflitos, informe aos jogadores a DE do teste antes da rolagem. Em conflitos, mantenha a DE dos inimigos em segredo, inclusive a DE coordenada quando aplicável. Resolva a ação contra a defesa vigente, comunique acerto ou falha e descreva as consequências sem revelar automaticamente o valor numérico. Os jogadores devem descobrir o potencial defensivo pelas tentativas e podem reunir esforços em ações conjuntas. A DE oculta não autoriza alterá-la arbitrariamente após observar a rolagem. Testes defensivos contra perigos ambientais com procedimento específico de informar a DE não são divulgação da defesa de um inimigo.
@@ -136,6 +144,34 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 
 **<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
 
+### Debilitante — doenças, venenos e condições climáticas
+
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+
+Doenças e condições climáticas: o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+
+Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
+
+Traumas físicos: a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, duração e procedimento ainda não definidos. Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos. Não conceder o efeito automaticamente.
+
+O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+
+Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
+
+A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. A duração de uma doença depende da enfermidade, em geral até ser efetivamente tratada com Medicina e medicamentos apropriados. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
+
+O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
+
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+
+O Narrador determina a natureza, as Aptidões afetadas e a intensidade de doenças e clima; para venenos, respeita o efeito próprio de cada tipo e a redução de 1 Grau por aplicação. Não converter redução de Graus em perda de XP ou compra perdida por inferência.
+
 ### Água e comida
 
 | Suprimento | Carga no inventário | Usos |
@@ -208,7 +244,7 @@ Fora de conflitos, solicite testes quando a falha, o grau de eficiência ou o Te
 
 Não existe teto geral de Êxitos por Perícia ou ação; respeite as condições, custos e tetos específicos. O critério de dano colossal de ao menos 3 × Vida máxima após proteção permanece inalterado.
 
-A escala de dano à Vida vale para ataques acertados, quedas e outros perigos ambientais: contra alvo sem armadura equipada ou para o excedente após esgotar a Integridade, use 1–4 de dano para 1 Vida e 5–8 para 2 Vida. A partir de 9, cada bloco completo de 9 dano causa 3 Vida. Desconsidere o resto: 10 a 17 ainda causam 3 Vida; 18 a 26 causam 6 Vida. Não há teto geral de 3 Vida nessa escala. O dano básico e o desgaste de Integridade continuam sendo calculados pelas regras vigentes; efeitos que causem dano direto à Vida mantêm seus procedimentos próprios. Quedas e perigos ambientais conservam seus procedimentos específicos de teste e cálculo, mas seguem a mesma aplicação de dano à Integridade e à Vida. Dano zero não retira Vida.
+A escala de dano à Vida vale para ataques acertados, quedas e outros perigos ambientais: contra alvo sem armadura equipada ou para o excedente após esgotar a Integridade, use 1–4 de dano para 1 Vida e 5–8 para 2 Vida. A partir de 9, cada bloco completo de 9 dano causa 3 Vida. Desconsidere o resto: 10 a 17 ainda causam 3 Vida; 18 a 26 causam 6 Vida. Não há teto geral de 3 Vida nessa escala. O dano básico e o desgaste de Integridade continuam sendo calculados pelas regras vigentes; efeitos que causem dano direto à Vida mantêm seus procedimentos próprios. Hemomancia G2, por decisão posterior, aplica a escala comum ao dano redirecionado à Vida, sem duplicá-lo na Integridade, e poderá debilitar Práticas se efetivamente retirar Vida. Quedas e perigos ambientais conservam seus procedimentos específicos de teste e cálculo, mas seguem a mesma aplicação de dano à Integridade e à Vida. Dano zero não retira Vida.
 
 | Dano | Vida perdida |
 |---:|---:|
