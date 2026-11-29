@@ -206,7 +206,7 @@ Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e
 
 Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
 
-> **Exemplo:** Uma armadura Pesada de 12 VT, com 3/12 de Integridade, exige 6 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
+> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
 
 [Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
 
@@ -537,13 +537,13 @@ Os procedimentos específicos de criação de fichas coletivas são tratados na 
 
 ## Armaduras por tipo — orientação ao Mestre [DEFINIDO / PENDENTE]
 
-O **tipo é independente do Grau**. Muito Leve tem Integridade 2 no catálogo G1 e não altera a DE; Leve impõe −1 DE; Média −2 DE; Pesada −3 DE; Muito Pesada −4 DE, exige **Vigor 6 e Atletismo 6 em qualquer Grau** e possui imunidade natural a todo dano físico comum.
+O **tipo é independente do Grau**. Leve 0 DE e 4 de Integridade G1; Média −1 DE e 8; Pesada −2 DE e 12; Muito Pesada −3 DE e 17. Muito Leve é legado. Muito Pesada pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6; Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A redução protege a Integridade da armadura, não concede resistência geral à Vida. Ataques mágicos e manobras como Derrubar, Agarrar e Desarmar seguem suas próprias regras; não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. Preços G1: Leve 5 VT, Média 10 VT, Pesada 15 VT e Muito Pesada 40 VT.
 
-**Progressão:** G2 só a partir do nível 5, G3 nível 10 e G4 nível 20. Muito Leve e Leve podem ter resistência elemental desde G3; Média desde G2; Pesada uma desde G2 e duas diferentes desde G3; Muito Pesada imune ao físico desde G1, resistência elemental desde G2 e **imunidade elemental adicional em G4 que se soma à resistência de G2**. A imunidade física não cancela condições de armas ou Pavor.
+**Progressão:** G2 só a partir do nível 5, G3 nível 10 e G4 nível 20. Muito Leve e Leve podem ter resistência elemental desde G3; Média desde G2; Pesada uma desde G2 e duas diferentes desde G3; Muito Pesada resistente a Ruptura e imune a Sangramento desde G1, resistência elemental desde G2 e **imunidade elemental adicional em G4 que se soma à resistência de G2**. As demais condições e Temor seguem suas regras próprias.
 
-**Psíquico é elemento neutro, não físico.** Seus efeitos psicológicos e telecinéticos respeitam a ordem de dano Integridade → Vida; a imunidade física da Muito Pesada não o bloqueia automaticamente. Interações com elementos combinados seguem suas habilitações.
+**Psíquico é elemento neutro, não físico.** Seus efeitos psicológicos e telecinéticos respeitam a ordem de dano Integridade → Vida; a Muito Pesada não o bloqueia automaticamente. Interações com elementos combinados seguem suas habilitações.
 
-**Valores de Integridade [PENDENTE]:** deliberadamente adiados até medir o dano das Perícias iniciais. **Criação [DEFINIDO]:** ao menos um Atributo grau 1 e um Conhecimento ou Prática grau 1; o XP restante pode ser investido livremente, inclusive em Perícias, sem reservas por categoria. **DEFINIDO:** a ferramenta usa 15 XP iniciais compartilhados. Ver [SRD v0.39](srd-continuidade-v0.39.md), seções 0-V e 0-U, para os requisitos revisados, a separação dos ramos de golpe/disparo e a fila de pendências.
+**Valores de Integridade:** G1 conforme v0.151 e v0.215; escala geral dos Graus superiores permanece pendente. **Criação [DEFINIDO]:** ao menos um Atributo grau 1 e um Conhecimento ou Prática grau 1; o XP restante pode ser investido livremente, inclusive em Perícias, sem reservas por categoria. **DEFINIDO:** a ferramenta usa 15 XP iniciais compartilhados. Ver [SRD v0.39](srd-continuidade-v0.39.md), seções 0-V e 0-U, para os requisitos revisados, a separação dos ramos de golpe/disparo e a fila de pendências.
 
 
 ## Criação de inimigos, monstros e criaturas
