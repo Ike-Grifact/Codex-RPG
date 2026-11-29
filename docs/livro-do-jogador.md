@@ -1368,11 +1368,13 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 
 ##### Debilitante — doenças, venenos e condições climáticas
 
-Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças, venenos e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
 
 Doenças e condições climáticas: o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
 
-Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas.
+Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
+
+Traumas físicos: a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é nome proposto para uma futura Perícia; requisitos, custo, redução, duração, tratamento e procedimento ainda não definidos. Não conceder o efeito automaticamente.
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
 
@@ -1382,9 +1384,9 @@ A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo
 
 O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
 
-Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico; quando realizada por Bênção, a atenuação dura 1 turno do beneficiário.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
 
-Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar; a Aflição dura 1 turno do alvo.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
 
 O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
@@ -2171,7 +2173,7 @@ Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz a
 
 Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
 
-Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico; quando realizada por Bênção, a atenuação dura 1 turno do beneficiário. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Trevas — enfraquecimento e Temor
 
@@ -2186,7 +2188,7 @@ Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulo
 
 Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
 
-Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar; a Aflição dura 1 turno do alvo. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Sangue — sacrifício e amplificação
 
@@ -2811,7 +2813,7 @@ Fogo exige fonte válida. Queimar substitui a contribuição convencional de Tem
 
 Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
 
-Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico; quando realizada por Bênção, a atenuação dura 1 turno do beneficiário. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 
 ### Hemomancia e Transfusão Sanguinária
@@ -2860,7 +2862,7 @@ No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do al
 
 Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
 
-Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar; a Aflição dura 1 turno do alvo. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Transformação Elemental e Perícias de antimagia
 
@@ -2911,7 +2913,7 @@ Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas a
 
 - **Criar Veneno:** compra 1 XP, Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2. Preparação alquímica, NÃO concede conjuração. Cria doses não diluídas de materiais venenosos. Cada dose ingerida provoca 1 acúmulo. Máximo de UMA dose por arma; para aplicar com golpe, alvo deve estar em Sangramento, **mesmo que a armadura tenha absorvido o dano do ataque que aplicou o estado**. A possibilidade autoral de transmitir veneno por magia de Sangue depende de procedimento e habilitações ainda PENDENTES. Duas armas envenenadas com Manejo Duplo podem aplicar 2 acúmulos no mesmo ataque (um por arma, se ambos os efeitos forem ativados).
 - **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 turnos próprios do afetado individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
-- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas. A debilitação por veneno exige antídoto ou medicamento apropriado; não expira naturalmente. A interação com o Envenenamento por acúmulos ainda não está definida.
+- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos. A debilitação por veneno exige antídoto ou medicamento apropriado; não expira naturalmente. A interação com o Envenenamento por acúmulos ainda não está definida.
 - **Criar Antídoto:** 1 XP; Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno. Produz antídoto de materiais venenosos coletados; uma dose não diluída remove 1 acúmulo, ingerida ou aplicada ao alvo em Sangramento. Duas doses removem dois acúmulos. Transfusão mantém regra própria sem aquisição definida.
 
 ---

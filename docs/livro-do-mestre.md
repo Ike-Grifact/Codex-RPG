@@ -146,11 +146,13 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 
 ### Debilitante — doenças, venenos e condições climáticas
 
-Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças, venenos e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
 
 Doenças e condições climáticas: o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
 
-Venenos debilitantes: cada aplicação reduz em 1 Grau a Aptidão afetada pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Aptidões distintas.
+Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
+
+Traumas físicos: a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é nome proposto para uma futura Perícia; requisitos, custo, redução, duração, tratamento e procedimento ainda não definidos. Não conceder o efeito automaticamente.
 
 O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
 
@@ -160,9 +162,9 @@ A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo
 
 O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
 
-Sagrado + Veneno: a combinação permite neutralizar venenos, reduzindo acúmulos, ou atenuar temporariamente os efeitos de doenças até que sejam efetivamente tratadas com Medicina. A intervenção sobre doenças não substitui o tratamento médico; quando realizada por Bênção, a atenuação dura 1 turno do beneficiário.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
 
-Trevas + Veneno: a combinação permite que maldições e Aflições de Trevas atinjam também Conhecimentos e Práticas, além de seu efeito-base sobre Atributos. Essa debilitação mágica, como um envenenamento da alma, é temporária e não exige tratamento para expirar; a Aflição dura 1 turno do alvo.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
 
 O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
