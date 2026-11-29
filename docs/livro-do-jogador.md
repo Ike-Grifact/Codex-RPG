@@ -1189,6 +1189,8 @@ Agora que você conhece as características do personagem e escolheu sua origem,
 
 <a id="como-começar-a-montar-sua-ficha"></a>
 
+<a id="resumo-atributos-ficha"></a>
+
 ## Construindo seu personagem
 
 Com as Aptidões, os equipamentos e as linhagens em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
@@ -1390,8 +1392,6 @@ O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativaç
 
 [Consultar detalhes e pendências no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
 
-<a id="resumo-atributos-ficha"></a>
-
 ## Afecções e debilitação
 
 <a id="debilitante"></a>
@@ -1516,6 +1516,8 @@ Efeitos de dano direto à Vida e procedimentos especiais seguem suas próprias r
 
 <a id="equipamentos-integridade-e-dano"></a>
 
+<a id="integridade-das-armaduras-e-dano-de-ataques"></a>
+
 ##### Dano à Integridade
 
 Consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras) para a Integridade por peso, modificadores de DE e afinidades de ataque.
@@ -1603,6 +1605,8 @@ Some a base 2 e os pares completos de Graus de Agilidade + Vigor: **DE natural =
 Aplique os modificadores da única armadura equipada depois de calcular a defesa natural, independentemente do Grau da armadura. Essas alterações valem também para a esquiva, sem repetir o bônus. Elas não reduzem o Grau de Agilidade nem o movimento. A Maestria em Escudos, com escudo físico equipado, acrescenta +1 DE uma única vez. O máximo natural é 8, sem armadura ou com Leve. O teto absoluto de 9 inclui o +1 da Maestria em Escudos com escudo físico equipado. O mínimo final é 0, mesmo quando os modificadores resultariam em valor negativo.
 
 **Exemplo:** Eldric tem Agilidade 2, Destreza 1 e Vigor 1: DE natural 3. Com Leve, fica 3; com Média, 2; com Pesada, 1.
+
+<a id="integridade-das-armaduras"></a>
 
 ### Peso, DE e Integridade das armaduras
 
