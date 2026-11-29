@@ -19,3 +19,8 @@ Fonte: lista e orientação autoral nesta conversa. Apresentar categorias e exem
 
 ## Estado
 Decisão registrada em branch documental. Não alterar o catálogo, o rolador, o simulador, as fichas, o Foundry ou a main durante a análise. Redação de revisão do Livro do Jogador preparada; automação da durabilidade de armas ainda não implementada. Referências: Livro do Jogador v0.207, catálogo G1, verbete Ferreiro, SRD v0.151 e decisões de escudos.
+
+## DEFINIDO — Pacotes de Aprendiz (28/11/2026)
+Fonte autoral: pacote inicial de profissão por 20 VT, básico comum de 5 VT com pederneira, materiais para produzir tochas, cordas e saco de dormir, incluindo armaduras nas variações. Nome público Pacote de Aprendiz (não kit). Não constitui classe nem concede habilidades. A redação de revisão do Livro do Jogador contém 11 composições de referência. Os preços avulsos de catálogo não mudam.
+
+**PROPOSTO:** composições específicas, Carga compacta 3 para o básico, desconto de 4 VT próprio do pacote Arqueiro. Conjurador condicionado à resolução de classificação e aquisição do foco inicial Leve de 10 VT; não criar preço de foco pronto nem habilitação automática. Quantidade de material de tochas, decomposição e tratamento comercial de pacotes ainda não definidos. Todos os pacotes possuem armadura, custam 20 VT pela composição proposta. Três opções de combate ficam em 8 Cargas com conjunto compacto e exigem capacidade superior à base para evitar sobrecarga.
