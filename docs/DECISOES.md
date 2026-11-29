@@ -61,3 +61,6 @@ Fonte: decisão autoral nesta conversa, [v0.208](srd-continuidade-v0.208.md). Du
 
 ## EQP-02 — Pacotes de Aprendiz (28/11/2026)
 DEFINIDO: conjunto básico comum 5 VT (pederneira, material de tochas, corda, saco de dormir), variações profissionais com armadura; orçamento inicial de 25 VT (substitui 20), básico 5 VT e até 20 VT para profissão, saldo conservado. Nome Pacote de Aprendiz; não são classes. PROPOSTO: composições específicas, ajustes de preço de conjunto e carga compacta. Fonte: decisão autoral nesta conversa e [v0.208](srd-continuidade-v0.208.md).
+
+## FOC-07 — DEFINIDO (28/11/2026)
+Fonte: decisão autoral nesta conversa, [v0.208](srd-continuidade-v0.208.md). Psique é parte da alma na Pedra da Alma, não pedra independente. Veneno usa ervas, bolsas de peçonha e insetos, sem pedra elemental. Trevas usa itens amaldiçoados de 20 VT, sem pedra elemental. Substitui FOC-06 e FOC-03 no escopo conflitante; não inferir preço de Psique, escala por peso ou receitas e não modificar outras regras de magia.
