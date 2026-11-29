@@ -88,3 +88,6 @@ MAG-15: Pedra da Alma compatível com Psique/Sangue e foco ambiental −1 turno 
 MAG-15 — acúmulo da redução ambiental com cargas, aplicação simétrica e recarga inalterada: DEFINIDO, NÃO IMPLEMENTADO/VALIDADO nas ferramentas nesta etapa. Não criar cargas ambientais no inventário. Preservar regra específica de G5.
 
 MAG-16: tempo variável de G5 registrado no Livro do Jogador (tabelas e visualização) e adendo. NÃO IMPLEMENTADO/VALIDADO nas ferramentas. Preservar tempo G1–G4, regras de dados, Maestria e aceleração; não automatizar mistura de intensidade diferente ou piso não aprovados.
+
+## Organização editorial do livro (28/11/2026)
+Mapas estáticos e índice por Aptidão gerados a partir do catálogo público e das afinidades do criador. Nenhuma automação alterada; não constitui validação dos requisitos, benefícios, compra ou mapa interativo.
