@@ -855,30 +855,36 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 
 ### Desenvolvendo suas Aptidões
 
-No Codex RPG, sua profissão nasce da combinação de Atributos, Práticas, Conhecimentos, equipamentos e Perícias. Você pode distribuir seus investimentos entre diferentes capacidades ou se aprofundar nas atividades que deseja dominar.
-
-Observe dois personagens que investiram os mesmos 5 XP em Aptidões diferentes, considerando os custos normais:
+Ao escolher suas Aptidões, considere quais ações deseja realizar e o potencial dos dados que elas oferecem. Dois personagens podem investir os mesmos 5 XP e desenvolver capacidades diferentes, considerando os custos normais:
 
 | Investimento | Personagem A | Personagem B |
 | --- | --- | --- |
-| Atributo | Força 2 — 3 XP | Destreza 2 — 3 XP |
-| Prática | Atletismo 1 — 2 XP | Furtividade 1 — 2 XP |
-| Dados rolados | 2d6 + 1d10 | 2d6 + 1d10 |
-| Máximo de E + T mantendo 2 dados | 4 | 4 |
-| Máximo de E + T mantendo 3 dados | 5 | 5 |
-| Investimento total | 5 XP | 5 XP |
+| Atributo | Força 2 | Destreza 2 |
+| Prática | Atletismo 1 | Furtividade 1 |
+| Pilha | 2d6 + 1d10 | 2d6 + 1d10 |
+| XP investido | 5 | 5 |
 
-Ambos possuem o mesmo potencial bruto de resultado, antes de críticos, conversões de Antecipar e outros benefícios, mas utilizam suas capacidades de maneiras diferentes. Os máximos não garantem acerto; manter três dados exige 1 Coragem para um Aprendiz no Marco I.
+#### Qual dificuldade consigo alcançar?
 
-O personagem A pode utilizar **Força + Atletismo** para escalar uma muralha carregando equipamentos, enquanto o personagem B pode utilizar **Destreza + Furtividade** para atravessar um depósito sem derrubar objetos e chamar atenção.
+Antes de rolar, identifique os maiores valores de Êxito e de Êxito + Temor de cada dado. Some os maiores valores entre os dados que poderá manter. Para os dados comuns:
 
-Em combate, o personagem A pode combinar sua Força com Disciplina para executar um golpe potente, mesmo quando Atletismo não participa da rolagem. Já o personagem B pode combinar Destreza com Disciplina para realizar um disparo preciso, aproveitando o Atributo que desenvolveu para suas ações furtivas.
+| Dado | Máximo de E | Máximo de E + T |
+| --- | --- | --- |
+| d4 | 1 | 1 |
+| d6 | 1 | 1 |
+| d10 | 2 | 3 |
+| d12 | 3 | 3 |
 
-Isso significa que desenvolver um Atributo também amplia suas possibilidades em diferentes Práticas e Conhecimentos. Sua especialização não precisa limitar seu personagem a uma única atividade.
+**Exemplo — 2d6 + 1d10:** o d10 pode oferecer 2E ou 2E + 1T; cada d6 pode oferecer 1E. Um Aprendiz mantém naturalmente dois dados e pode gastar 1 Coragem para manter o terceiro.
 
-Durante um conflito, a DE dos inimigos permanece desconhecida. Conhecer o potencial de suas Aptidões ajuda a decidir quando agir individualmente, gastar Coragem ou reunir aliados em uma ação em conjunto.
+| Retenção | Máximo sem Temor | Máximo com Temor |
+| --- | --- | --- |
+| 2 dados | DE 3 (2 + 1) | DE 4 (3 + 1) |
+| 3 dados (1 Coragem) | DE 4 (2 + 1 + 1) | DE 5 (3 + 1 + 1) |
 
-Pense nas atividades que deseja realizar, nos equipamentos que pretende utilizar e nas capacidades que gostaria de desenvolver. Sua profissão não precisa estar definida no início da jornada: ela será construída e transformada pelas suas escolhas.
+Uma DE 4 exige Temor com dois dados, mas pode ser alcançada apenas com Êxitos ao manter três. Uma DE 5 está além da retenção natural dessa pilha. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, usar uma habilidade pertinente ou agir em conjunto. Esses são máximos brutos, não garantias de acerto, antes de críticos, conversões de Antecipar e outros modificadores. Em combate, a DE inimiga permanece oculta; o potencial da pilha não revela a defesa do alvo.
+
+Com o mesmo potencial, o personagem A pode escalar uma muralha com Força + Atletismo, enquanto o B pode infiltrar-se em um depósito com Destreza + Furtividade. Ao combinar Força + Disciplina para um golpe, o primeiro aproveita a Força que desenvolveu, sem incluir Atletismo. O segundo pode aproveitar Destreza + Disciplina para um disparo preciso. Assim, desenvolver um Atributo beneficia diferentes combinações pertinentes, não apenas a sua especialidade.
 
 ## Equipamentos, compras e Valor de Troca (VT)
 

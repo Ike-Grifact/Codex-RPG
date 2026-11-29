@@ -86,3 +86,6 @@ DEFINIDO: decisão autoral desta conversa de apresentar Provocar no verbete de I
 
 ## Revisão do exemplo Desenvolvendo suas Aptidões — 28/11/2026
 Fonte: solicitação autoral desta conversa. Revisão exclusivamente editorial do exemplo da v0.206: comparar Força 2 + Atletismo 1 a Destreza 2 + Furtividade 1, ambas 5 XP nos custos normais, 2d6 + 1d10 e máximo bruto E+T de 4/5 mantendo dois/três dados. Exemplificar reaproveitamento de Atributos em Disciplina sem acrescentar automaticamente as Práticas anteriores. Não concede Vantagem mecânica nem altera custos, faces, retenção, requisitos de combinação ou DE oculta. Detalhamento de progressão permanece no capítulo de evolução. HTML e Markdown sincronizados; sem mudança nas automações.
+
+### Refinamento didático — potencial da pilha
+Solicitação autoral desta conversa: reduzir redundância e ensinar o jogador a estimar a DE alcançável antes de rolar. O exemplo acima passa a explicitar o cálculo pelos máximos das faces dos dados comuns e pelo limite de retenção, distinguindo máximos brutos com e sem Temor (2d6+1d10: E 3/4 e E+T 4/5 para dois/três dados). Não confundir potencial com probabilidade, acerto garantido ou conhecimento da DE inimiga. Não altera regras, não cria faixa de DE, não altera evolução nem automações. Substitui somente a redação do exemplo editorial.
