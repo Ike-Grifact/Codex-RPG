@@ -79,3 +79,7 @@ Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Dete
 
 ## Estrutura do Livro e Furtividade conjunta — v0.207 (28/11/2026)
 [v0.207](srd-continuidade-v0.207.md) — DEFINIDO: itens/VT antes da criação; narrativa e combate em partes após a criação; ocultação com transferência de dados mantendo resultados individuais; busca conjunta por correspondências; dados superiores podem localizar inferiores com os mesmos símbolos; d4 possui 1A isolado exclusivo. Revisão documental separada. Ressalvas operacionais registradas sem alterar código.
+
+
+## Durabilidade — v0.208 (28/11/2026)
+[v0.208](srd-continuidade-v0.208.md) — DEFINIDO: Durabilidade material de armas e escudos; Integridade das armaduras e proteção simbólica preservadas. Armas não desgastam por uso comum; habilidades específicas, falhas com Temor e acertos com muito Temor são os gatilhos admitidos. Quantificação ainda em proposta. Registro em revisão.
