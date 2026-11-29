@@ -42,9 +42,9 @@ test("v0.150: Leve 0, Média -1, Pesada -2, Muito Pesada -3",()=>{
  assert.equal(deDodge(character("muito_leve")),3);
  assert.equal(deDefense(character("medio")),2);
  assert.equal(deDefense(character("alto")),1);
- const denied=character("extremo");
- assert.equal(canEquipArmor(denied,denied.items[0]),false,"Muito Pesada requer Vigor 6 e Atletismo 6");
- assert.equal(deDefense(denied),3,"armadura não permitida não concede modificador");
+ const early=character("extremo");
+ assert.equal(canEquipArmor(early,early.items[0]),true,"Muito Pesada G1 disponível desde nível 1");
+ assert.equal(deDefense(early),0,"Muito Pesada concede −3 DE");
  const allowed=character("extremo",true,{attributes:{agilidade:1,destreza:0,vigor:6},practices:{atletismo:6}});
  assert.equal(canEquipArmor(allowed,allowed.items[0]),true);
  assert.equal(deNatural(allowed),5);

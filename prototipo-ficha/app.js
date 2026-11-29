@@ -1874,6 +1874,7 @@ function equipmentFamily(item){
 }
 function equipmentWeight(item){
  const c=String(item.category||"").replace(/-/g,"_");
+ if(c==="muito_pesado")return "extremo";
  if(["muito_leve","leve","medio","pesado","extremo"].includes(c))return c;
  if(item.weight==="muito_leve")return "muito_leve";
  if(item.weight==="leve")return "leve";
@@ -5420,7 +5421,7 @@ function renderInventory(){
    (it.weight==="leve"?'<div class="fp-item-hint"><strong>Leve:</strong> 0 DE em todas as defesas; resistência disponível desde Grau 3.</div>':"")+
    (it.weight==="medio"?'<div class="fp-item-hint"><strong>Média:</strong> −1 DE; resistência específica desde Grau 2.</div>':"")+
    (it.weight==="alto"?'<div class="fp-item-hint"><strong>Pesada:</strong> −2 DE; resistência no Grau 2, segunda resistência no Grau 3.</div>':"")+
-   (it.weight==="extremo"?'<div class="fp-item-hint"><strong>Muito Pesada:</strong> −3 DE; G1: 17 de Integridade, resistente a Ruptura e imune a Sangramento; sem imunidade física. Disponível desde nível 1. G4 pode acumular imunidade elemental sobre a resistência de G2.</div>':"")+
+   (it.weight==="extremo"?'<div class="fp-item-hint"><strong>Muito Pesada:</strong> −3 DE; G1: 17 de Integridade, metade do dano físico dos Êxitos; Temor não causa dano físico, inclusive Ruptura; imune a Sangramento. Disponível desde nível 1, 40 VT. G4 pode acumular imunidade elemental sobre a resistência de G2.</div>':"")+
    (canResist1?`<div class="fp-item-hint"><label>Resistência elemental da peça: <input type="text" data-item-field="elementalResistance" data-id="${esc(it.id)}" value="${esc(it.elementalResistance)}" maxlength="70" placeholder="Elemento autorizado"></label></div>`:"")+
    (canResist2?`<div class="fp-item-hint"><label>Segunda resistência (Pesada Grau 3+): <input type="text" data-item-field="secondResistance" data-id="${esc(it.id)}" value="${esc(it.secondResistance)}" maxlength="70" placeholder="Outro elemento da peça"></label></div>`:"")+
    (canImmunize?`<div class="fp-item-hint"><label>Imunidade elemental adicional (Muito Pesada G4): <input type="text" data-item-field="specificImmunity" data-id="${esc(it.id)}" value="${esc(it.specificImmunity)}" maxlength="70" placeholder="Elemento específico; soma à resistência"></label></div>`:"")+

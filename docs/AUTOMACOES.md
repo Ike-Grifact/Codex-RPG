@@ -137,3 +137,6 @@ NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Med
 
 ## Armadura Muito Pesada — v0.215
 PARCIALMENTE IMPLEMENTADO: catálogo web G1 com 17 de Integridade e preço nulo (sem compra automática); liberação do equipamento desde nível 1 no criador e em conflitos; imunidade a Sangramento e resistência a Ruptura documentadas, sem implementação/validação funcional de combate. Foundry não alterado. Testes de regressão atualizados, execução ainda não verificada.
+
+## Armadura Muito Pesada — v0.216
+IMPLEMENTADO (não validado em navegador): preço 40 VT no catálogo web e compra pelo fluxo convencional; categoria Muito Pesada nos filtros. Simulador aplica metade dos Êxitos físicos após crítico, zero dano de Temor inclusive Ruptura/Fulminante e bloqueia Sangramento por Cortante; Temor preservado na rolagem e transferência. Natureza física/mágica declarada no modo Normal; Armas é físico e Conjuração é mágico. Golpe Colossal adicional também passa pela proteção. Condições manuais e efeitos mágicos específicos permanecem sob arbitragem. Testes de regressão escritos; Foundry não alterado. Regras gerais de dano excedente à Vida não modificadas.

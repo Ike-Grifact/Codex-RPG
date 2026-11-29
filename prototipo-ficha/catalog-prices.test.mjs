@@ -19,7 +19,7 @@ test("v0.65: preços e propriedades dos itens compartilhados são iguais no site
   assert.deepEqual(byName(item.name),item,"Divergência no catálogo: "+item.name);
  }
  assert.equal(siteCatalog.filter(x=>x.name!=="Armadura Muito Pesada").length,foundryCatalog.length,"Catálogo compartilhado preservado; v0.215 é exceção web enquanto Foundry não for atualizado");
- assert.equal(byName("Armadura Muito Pesada").priceVT,null);
+ assert.equal(byName("Armadura Muito Pesada").priceVT,40);
 });
 
 test("v0.65: armas G1 com uma característica têm VT de playtest ajustado",()=>{
@@ -119,7 +119,7 @@ test("Ferramentas e kits básicos são leves; kits não dão armas",()=>{
  }
  const explorer=byName("Kit de Explorador");assert.equal(explorer.priceVT,9);assert.equal(explorer.category,"medio");
  assert.equal(explorer.includedItems.length,6);
- assert.equal(siteCatalog.length,99);
+ assert.equal(siteCatalog.length,100);
 });
 test("Aventureiro: preços proporcionais, a maioria leve",()=>{
  for(const name of ["Mochila","Bolsa de Cintura","Corda","Gancho de Escalada","Tocha","Lampião","Óleo para Lampião","Pederneira","Cantil","Ração de Viagem","Cobertor","Frasco Vazio","Bolsa de Componentes","Papel ou Pergaminho","Tinta e Pena"]){
