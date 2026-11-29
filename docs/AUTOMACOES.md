@@ -143,3 +143,10 @@ IMPLEMENTADO (não validado em navegador): preço 40 VT no catálogo web e compr
 
 ## Armaduras — v0.217
 IMPLEMENTADO: preços avulsos web G1 Leve 5 / Média 10 / Pesada 15 / Muito Pesada 40 VT; preço de referência em fichas G1 identificadas pelo catálogo atualizado sem cobrar novamente; redução física no comparador limitada à Integridade disponível; manobras preservadas. Excedente/dano à Vida permanece manual conforme estado anterior do comparador. Foundry preservado, diferença de preços web registrada nos testes de paridade. Testes de regressão escritos; validar execução antes de integrar.
+
+## Consulta do Codex Genético — revisão didática 29/11/2026
+IMPLEMENTADO: mapa-consulta.html reutiliza gene-graph.js e catálogo da ficha, sem executar inicialização, compra ou salvamento da ficha em modo consulta. Validação estática realizada; testar navegação, zoom, pesquisa e celular no navegador antes de classificar como VALIDADO. Modo narrativo por faixas documentado, sem conversão automática de alcance/área/deslocamento.
+
+
+## Blocos Em revisão — 29/11/2026
+IMPLEMENTADO (estático): listas, tags e material de comparação HTML expansível nos dois livros. NÃO VALIDADO em navegador; sem alteração de rolagens, fichas, simulador ou Foundry.

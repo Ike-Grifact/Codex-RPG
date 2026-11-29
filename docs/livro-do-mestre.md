@@ -236,6 +236,35 @@ Este é o capítulo do **Livro do Mestre** para conduzir Provocação, Lideranç
 
 Fora de conflitos, solicite testes quando a falha, o grau de eficiência ou o Temor puderem interferir significativamente na narrativa. Se não houver incerteza relevante, narre o resultado sem exigir rolagem; se a ação for inviável, explicite a limitação e permita outra abordagem. Considere as Aptidões, condições e recursos disponíveis. Não transforme o potencial máximo de uma pilha em sucesso garantido. A escala de DE por nível, composição e cooperação do grupo ainda será revisada.
 
+### Resolvendo ações e conflitos narrativos
+
+Escolha o modelo que melhor representa a cena. Se uma única ação pode resolver o problema, peça um teste simples contra uma DE. Se a cena tem obstáculos distintos, organize etapas, cada qual com sua DE. Quando o objetivo exige progresso acumulado, estabeleça uma meta de Êxitos e descreva as contribuições pertinentes dos personagens.
+
+| Modelo | Estrutura | Exemplo |
+|---|---|---|
+| Teste simples | Uma DE | Abrir uma fechadura |
+| Conflito por etapas | Superar DEs sucessivas | Fugir de uma fortaleza |
+| Conflito por acúmulo | Acumular Êxitos | Reparar uma máquina tecnomágica sob pressão |
+
+Em testes comuns, compare Êxitos + Temor válido não anulado à DE. Não trate Temor como Êxito para a meta de acúmulo. Preserve as consequências narrativas do Temor e a regra de divulgação da DE. Os procedimentos quantitativos de acúmulo (meta, condições de avanço, duração, interação com falhas e Temor) ainda serão detalhados: os exemplos não criam custos ou número obrigatório de rolagens.
+
+### Dificuldade de Êxito narrativa (1–30)
+
+A escala narrativa vai de DE 1 a 30. A tabela completa de classificações e descrições ainda está sendo recuperada; a referência abaixo é apenas experimental para Aprendizes e não substitui essa escala.
+
+| DE | Dificuldade de referência |
+|---:|---|
+| 1–2 | Desafio comum |
+| 3 | Exige treinamento |
+| 4 | Feito excepcional |
+
+Fonte: referência experimental já presente em narrador.html, seção Preparar dificuldades e desafios. Não substituir DE defensiva de alvo com ficha nem tratar valores acima como escala definitiva. A calibração por progressão e cooperação continua em revisão.
+
+### Distâncias no modo narrativo
+
+Use Perto (0 m), Médio (8 m), Longe (16 m) e Muito Longe (acima de 16 m até 32 m) e Fora de alcance (acima de 32 m) para representar posições relativas sem precisar de mapa ou VTT. No modo tático, use distâncias exatas. Não converter automaticamente alcance, deslocamento ou áreas de efeito até a revisão de seus procedimentos narrativos.
+
+
 ## Dados de armas
 
 **DEFINIDO — SRD v0.162:** arma Leve adiciona 1d6, Média 1d10 e Pesada 1d12 com a Perícia correspondente. Sem a Perícia, ainda adiciona um dado, reduzido para 1d4, 1d6 ou 1d10, respectivamente. A categoria, peso físico, alcance e propriedades não mudam; características continuam exigindo habilitações aplicáveis. Preservar regras especiais de munição, armas de fogo e demais exceções até revisão específica.

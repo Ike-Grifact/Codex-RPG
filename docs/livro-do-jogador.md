@@ -1,4 +1,4 @@
-# Codex RPG — Livro do Jogador
+Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.# Codex RPG — Livro do Jogador
 
 Descubra um mundo de fantasia sombria e tecnomagia, construa seu Aprendiz e aprenda a transformar as possibilidades dos dados em escolhas durante a aventura. Este livro apresenta o universo, as regras de jogo, a criação de personagens e as possibilidades de especialização.
 
@@ -664,6 +664,45 @@ Disciplina representa o treinamento para executar técnicas marciais e mágicas 
 
 Consulte [Armas, alcance e efeitos](#armas-alcance-e-efeitos) e [Conjuração, elementos e possibilidades](#conjuração-elementos-e-possibilidades) para os procedimentos completos.
 
+##### Aplicações marciais — armas
+
+As armas oferecem diferentes maneiras de enfrentar um adversário. Escolha a arma conforme o alcance, a categoria de ataque e as características que deseja explorar. Uma arma acrescenta seu dado à pilha, além dos dados das Aptidões. A Perícia de manejo correspondente permite utilizar o dado pleno e habilita características conforme suas regras.
+
+| Categoria de ataque | Com Perícia | Sem Perícia |
+|---|---|---|
+| Leve | 1d6 | 1d4 |
+| Média | 1d10 | 1d6 |
+| Pesada | 1d12 | 1d10 |
+
+Sem a Perícia, o dado da arma diminui um passo, mas sua categoria de ataque, alcance e carga física não mudam. Armas de fogo e outras exceções seguem suas regras específicas. Cortante, Ruptura e Cravar são exemplos de características: possuir uma arma não ativa automaticamente essas propriedades. Combate desarmado e escudos têm habilitações próprias.
+
+Leia [Armas, alcance e efeitos](#armas-alcance-e-efeitos) para aprender a resolver ataques e características.
+
+
+##### Aplicações mágicas
+
+Disciplina e Inteligência permitem desenvolver a conjuração com as habilitações correspondentes. Criar Item de Foco e Magia é obrigatória para conjurar; adquirir uma Perícia elemental não concede conjuração por si só. As armas e manifestações podem ter diferentes alcances; as regras completas de posicionamento, efeitos e preparação ficam no combate tático.
+
+<a id="disciplina-nove-elementos"></a>
+
+##### Os nove elementos
+
+| Elemento | Identidade e aplicações |
+|---|---|
+| Psique | Manipular objetos e interagir com a mente. |
+| Ar | Deslocar, controlar correntes e amortecer quedas. |
+| Água | Congelar, Empurrar e Ruptura. |
+| Terra | Moldar terreno, detectar vibrações e comprometer proteções. |
+| Fogo | Conduzir chamas, queimar armaduras e derreter proteções. |
+| Veneno | Acumular condições e explorar combinações. |
+| Sagrado | Recuperar Coragem, fortalecer aliados e purificar. |
+| Trevas | Manipular Temor e enfraquecer adversários. |
+| Sangue | Consumir sangue para amplificar a si mesmo e atacar a Vida. |
+
+Leia Conjuração, elementos e possibilidades para os efeitos por Grau, custos, focos e procedimentos. A capacidade elemental de Inteligência continua em estudo. As descrições são exemplos das possibilidades habilitadas, não concessões gratuitas de efeitos.
+
+
+
 #### ⚔ Atletismo
 
 *O corpo em movimento.*
@@ -1089,39 +1128,64 @@ Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Peq
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
 
-Antes de escolher a proteção, compare [DE, Integridade e afinidades de peso contra armas](#defesa-natural-e-armaduras). O peso da armadura, e não a Carga transportada, determina a afinidade defensiva.
+Antes de escolher a proteção, compare [DE e Integridade](#integridade-das-armaduras); as [afinidades de ataque](#afinidade-peso) ficam no combate tático. O peso da armadura, e não a Carga transportada, determina a afinidade defensiva.
 
 Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
-
-### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Pacotes de Aprendiz
-
-Os Pacotes de Aprendiz são sugestões opcionais para a criação. Dos 25 VT iniciais, 5 VT pagam o conjunto básico de viagem e até 20 VT podem ser utilizados na composição de uma profissão. O saldo não utilizado permanece com o Aprendiz. Escolher um pacote não concede Graus, Perícias, dados adicionais nem obriga o personagem a seguir aquela profissão. Você também pode escolher os itens individualmente.
-
-#### Conjunto básico — 5 VT
-
-Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 10 m e um saco de dormir. O preço do conjunto não altera os preços avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de material para tochas e a decomposição ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
-
-#### Variações de profissão — proposta para playtest
-
-Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador depende da confirmação da aquisição do foco Leve pronto por 10 VT; não concede Perícias nem foco automaticamente. Preços avulsos e estimativas de playtest permanecem como referência.
-
-| Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
-|---|---|---:|---:|---:|---:|---|
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (10), Punhal (2) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
-| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (10) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 7 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (10), Bastão Leve (2) | 17 | 3 | 22 VT | 7,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 
 ### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
 
 Armas e escudos físicos possuem Durabilidade, que representa a resistência material do objeto. No Grau 1, a Durabilidade-base é 2 para Leves, 3 para Médios e 4 para Pesados. A característica **Resistente** aumenta a Durabilidade máxima em 2. A arma não perde Durabilidade pelo uso comum: habilidades específicas, falhas com Temor e acertos com muito Temor podem danificá-la. O procedimento de desgaste está em definição. Armaduras possuem Integridade, utilizada para absorver dano; a proteção simbólica de escudos é um recurso distinto.
+
+### Como a armadura modifica sua defesa
+
+Aplique os modificadores da única armadura equipada depois de calcular a defesa natural, independentemente do Grau da armadura. Essas alterações valem também para a esquiva, sem repetir o bônus. Elas não reduzem o Grau de Agilidade nem o movimento. A Maestria em Escudos, com escudo físico equipado, acrescenta +1 DE uma única vez. O máximo natural é 8, sem armadura ou com Leve. O teto absoluto de 9 inclui o +1 da Maestria em Escudos com escudo físico equipado. O mínimo final é 0, mesmo quando os modificadores resultariam em valor negativo.
+
+**Exemplo:** Eldric tem Agilidade 2, Destreza 1 e Vigor 1: DE natural 3. Com Leve, fica 3; com Média, 2; com Pesada, 1.
+
+<a id="integridade-das-armaduras"></a>
+
+### Peso, DE e Integridade das armaduras
+
+A DE indica o quanto é difícil acertar o personagem. A Integridade indica quanto desgaste a armadura suporta: são valores diferentes. Uma armadura mais pesada pode tornar o personagem mais fácil de acertar e, ao mesmo tempo, absorver mais desgaste antes de ser destruída. Os valores abaixo são os do catálogo de playtest para peças de Grau 1; não representam uma progressão automática por Grau.
+
+| Tipo de armadura | Carga convencional | Mod. de DE | Integridade G1 (playtest) |
+|---|---:|---:|---:|
+| Leve | 1 | 0 | 4 |
+| Média | 2 | −1 | 8 |
+| Pesada | 3 | −2 | 12 |
+| Muito Pesada | 4 | −3 | 17 |
+
+A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A redução protege a Integridade da armadura, não concede resistência geral à Vida. Ataques mágicos e manobras como Derrubar, Agarrar e Desarmar seguem suas próprias regras; não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+
+### Reparando armaduras
+
+Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e materiais compatíveis no valor de metade do preço da armadura. Role Destreza + Artesão e compare os Êxitos aos Temores válidos não anulados.
+
+| Resultado <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> E − <img src="../assets/icons/codex/status-pavor.svg" width="18" height="18" alt=""> T | Consequência |
+| --- | --- |
+| Positivo | Restaura toda a Integridade. |
+| Zero | Não altera a Integridade. |
+| Negativo | Perde T − E de <img src="../assets/icons/codex/status-integridade.svg" width="18" height="18" alt=""> Integridade (mínimo zero). |
+
+Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
+
+> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
+
+[Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
+
+### Pedras elementais e itens de foco
+
+O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em 1 turno o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância. O Narrador avalia a cena; a redução não concede dados nem elimina requisitos ou custos de Coragem. A redução ambiental acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não consome, recupera ou altera a capacidade de cargas dos focos, nem modifica seu ritmo de recarga. Um foco comum continua recuperando 1 carga a cada dois turnos próprios; a Pedra da Alma continua sem recarga natural.
+
+| Peso | Capacidade elemental | Carga física |
+|---|---:|---:|
+| Leve | 1 | 1 |
+| Médio | 2 | 2 |
+| Pesado | 3 | 3 |
+
+Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue a lógica de uma carga compatível por turno reduzido, até a conjuração instantânea; em G5, uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão. O peso físico não diminui ao gastar cargas. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Fixar Alma ainda está em desenvolvimento.
+
+**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, que pode servir de foco tanto para Psique quanto para Sangue; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
 ### Kits de armas de longo alcance (24/11/2026)
 
@@ -1190,1069 +1254,16 @@ Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem 
 
 ## Perícias, ramos e especializações
 
-Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e aprofunde-se depois das mecânicas.
+Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e explore o mapa do Codex Genético a seguir.
 
 
-### Sugestões de builds iniciais
-
-Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
-
-#### Armas corpo a corpo — Eldric
-
-**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
-
-**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
-
-**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
-
-#### Armas a distância — arqueiro
-
-**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
-
-**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
-
-**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
-
-#### Conjuração — aprendiz de Psique
-
-**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
-
-**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
-
-**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
-
-<a id="como-começar-a-montar-sua-ficha"></a>
-
-<a id="resumo-atributos-ficha"></a>
-
-## Construindo seu personagem
-
-Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
-
-Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
-
-[Abra a ficha imprimível A4](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/).
-
-### 1. Identidade
-
-Vamos preencher a ficha de Eldric, um Aprendiz humano de nível 1, Marco I, que protege caravanas. Virtude: lealdade; personalidade: cauteloso. O conceito orienta suas escolhas, mas não concede bônus.
-
-### 2. Escolhas iniciais de Aptidões
-
-Ordem de criação: identidade, escolhas mínimas de Aptidões, compra de itens com VT, distribuição livre de XP (incluindo Perícias) e revisão. Volte às etapas anteriores se precisar ajustar carga ou requisitos; XP e VT continuam separados.
-
-### 3. Equipamentos, peso e carga
-
-Eldric escolhe Espada Curta G1 (Leve, 1d6, Cortante, alcance 1 m) e Armadura Leve G1 (0 DE, Integridade 4). Com a armadura equipada, a DE final é 3 e seu peso é Leve. A espada custa 2 VT e a armadura 5 VT no catálogo de playtest; registre as compras separadamente do XP. Cada peça ocupa 1 Carga: juntas, 2 no corpo. Eldric começa com um Selo de Troca de 25 VT e gasta 7 VT nessas duas peças. O selo mantém os 18 VT restantes e ocupa 0,5 Carga. Ele transporta 2,5 Cargas de um limite de 10: 7 no corpo e 3 na mochila. Registre também o peso dos demais itens e recursos físicos. Não some a capacidade da mochila aos espaços de acesso rápido ou às mãos.
-
-### 4. Distribuição livre de Aptidões e Perícias
-
-Registre o Grau, os dados e o XP acumulado em cada Aptidão. Eldric desenvolve as capacidades abaixo. As demais ficam no Grau 0, com os dados iniciais da categoria. Ele investe 13 XP em Aptidões e 2 XP na Perícia em Armas Leves (requer Disciplina 1). A Perícia é anotada na seção de Perícias e não fornece uma pilha própria. Concessões gratuitas de linhagem não consomem XP.
-
-| Aptidão / Perícia | Grau | Dados | XP |
-|---|---|---|---|
-| Força | 2 | 2d6 | 3 |
-| Agilidade | 2 | 2d6 | 3 |
-| Destreza | 1 | 1d6 | 1 |
-| Inteligência | 1 | 1d6 | 1 |
-| Vigor | 1 | 1d6 | 1 |
-| Disciplina | 1 | 1d10 | 2 |
-| Atletismo | 1 | 1d10 | 2 |
-| Perícia em Armas Leves | — | — | 2 |
-
-### 5. Vida, Coragem, defesa e movimento
-
-Aplicando as regras apresentadas após os Atributos: Eldric tem Vida 6/6 (faixas 2/2/1/1), Coragem 10/10, DE natural 3 e movimento 9 m. Anote esses valores na ficha; o equipamento altera sua DE para 3.
-
-### 6. Dano e Integridade
-
-Em um acerto comum de 1E e 2T não anulados, Eldric sofre 2 de dano à Integridade. Registre a armadura de 4/4 para 2/4; a Vida permanece 6/6. Após dedicar 1 hora exclusivamente ao reparo, se possuir as ferramentas adequadas, gastar materiais equivalentes à metade do valor da peça e obtiver E − T > 0 no teste de Destreza + Artesão, a armadura Leve volta a 4/4.
-
-
-### Entendendo seu personagem
-
-Com a ficha preenchida, observe quais dados suas Aptidões fornecem e quantos você pode manter. Isso ajuda a avaliar o que seu personagem consegue tentar antes de rolar.
-
-Para estimar o potencial bruto de uma ação, some os maiores valores possíveis de Êxito (sem Temor) ou de Êxito + Temor entre os dados que pode manter.
-
-| Dado comum | Máximo de E | Máximo de E + T |
-| --- | --- | --- |
-| d4 | 1 | 1 |
-| d6 | 1 | 1 |
-| d10 | 2 | 3 |
-| d12 | 3 | 3 |
-
-**Exemplo — Eldric:** sua Força 2 oferece 2d6 e seu Atletismo 1 oferece 1d10. Para escalar uma muralha, a pilha é 2d6 + 1d10. Mantendo dois dados, o d10 pode oferecer 2E ou 2E + 1T; o d6 pode oferecer 1E. Gastando 1 Coragem para manter o terceiro dado, acrescenta-se o outro d6.
-
-| Retenção | Máximo bruto sem Temor | Máximo bruto de E + T |
-| --- | --- | --- |
-| 2 dados | DE 3 (2 + 1) | DE 4 (3 + 1) |
-| 3 dados (1 Coragem) | DE 4 (2 + 1 + 1) | DE 5 (3 + 1 + 1) |
-
-Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
-
-A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
-
-## Evolução, níveis, Marcos e XP
-
-**Coragem:** inicia com teto 10, recebe +1 nos níveis 5, 10 e 20; bônus de Maestria respeitam o máximo absoluto 15. Maestrias especializadas ainda dependem de implementação própria.
-
-O Grau 7 e as Maestrias extraordinárias de Atributo estão em estudo. Não são necessários para a criação de nível 1.
-
-A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
-
-### Materiais para públicos diferentes
-
-Este documento concentra regras necessárias **aos jogadores**. Para a ficha jogável unificada, use o [Criador de personagem e ficha](../prototipo-ficha/); o antigo endereço `criador.html` encaminha para essa ferramenta. Procedimentos exclusivos de inimigos, gerenciamento de reservas do Narrador, preparação de conflitos e análises de balanceamento estão no [Guia do Narrador](../narrador.html). Regras históricas ou em teste são distinguidas das **DEFINIDAS**.
-
-## Parte III — Jogo narrativo
-
-### Como jogar narrativamente
-
-Declare **o que deseja alcançar** e **como seu personagem tenta fazê-lo**. Escolha as fontes pertinentes à abordagem, role a pilha e interprete os símbolos. Um Êxito pode representar a realização do objetivo; Antecipar permite reagir ou cooperar; Temor introduz tensão e oportunidade para a situação mudar. A **falha limpa** não precisa causar dano ou humilhação narrativa. Não é obrigatório usar todas as opções de posicionamento, peso ou equipamentos em toda cena. Em desafios conjuntos, as ações dos aliados podem ser coordenadas conforme as regras específicas.
-
-## Recuperando Vida e Armadura
-
-##### Descanso curto
-
-Uma pausa de 1 hora para comer, beber, conversar ou dedicar toda a hora ao reparo de uma armadura. Não recupera Vida nem Coragem naturalmente. Com [Recobrar Coragem](../pericias/recobrar-coragem.html), recupere 2 Coragens após o descanso e uma cena narrativa pertinente, respeitando suas condições.
-
-##### Descanso longo
-
-Um descanso de 8 horas, com pelo menos 6 horas de sono. Fora de um ambiente seguro, organize o acampamento e divida as tarefas sem comprometer o sono mínimo.
-
-- Dormir e recuperar-se.
-- Comer e beber água.
-- Fazer a guarda enquanto os aliados descansam.
-- Reparar a armadura durante 1 hora exclusiva.
-
-##### Sono, fome e sede
-
-| Necessidade | Mínimo diário | Privação |
-| --- | --- | --- |
-| <img src="../assets/icons/codex/necessidade-sono.svg" width="18" height="18" alt=""> Sono | 6 horas | Fadiga |
-| <img src="../assets/icons/codex/necessidade-comida.svg" width="18" height="18" alt=""> Alimentação | 1 unidade de comida | Fome |
-| <img src="../assets/icons/codex/necessidade-agua.svg" width="18" height="18" alt=""> Hidratação | 1 unidade de água | Sede |
-
-Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cada necessidade não atendida soma um nível de Desvantagem.** Use apenas o nível resultante, até −2E; considere também as demais circunstâncias desfavoráveis.
-
-| Privações | Condição | Efeito |
-| --- | --- | --- |
-| 0 | Normal | — |
-| 1 | Desvantagem | <img src="../assets/icons/codex/status-antecipar.svg" width="18" height="18" alt=""> −1A |
-| 2 | Desvantagem Absoluta | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −1E |
-| 3 ou mais | Golpe de Sorte | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −2E |
-
-**<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
-
-##### Água e comida
-
-| Suprimento | Carga no inventário | Usos |
-| --- | --- | --- |
-| <img src="../assets/icons/codex/necessidade-agua.svg" width="18" height="18" alt=""> Cantil | 1 (Leve), cheio ou vazio | 2; reabastecível |
-| <img src="../assets/icons/codex/necessidade-comida.svg" width="18" height="18" alt=""> Ração | 1 (Leve) | 1; consumida |
-
-Um cantil cheio e duas rações sustentam um personagem por dois dias e ocupam inicialmente 3 Cargas. Reabasteça o cantil em uma fonte apropriada. [Consultar suprimentos e carga](../mecanicas/capacidade-de-carga.html#suprimentos).
-
-##### Recuperação após descanso
-
-| Recurso | Recuperação no descanso longo |
-| --- | --- |
-| <img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Vida | 1 por dia; 2 com Recuperação Vigorosa |
-| <img src="../assets/icons/codex/status-coragem.svg" width="18" height="18" alt=""> Coragem | Grau de Vigor + 1, ou optar pelo reparo durante o descanso |
-
-Se estiver Saudável ou Ferido, recupere Vida pelo descanso quando permitido. Se estiver Incapacitado ou Inconsciente, primeiro receba tratamento bem-sucedido em Medicina; o tratamento pode exigir vários testes e não recupera Vida automaticamente. A dificuldade, a quantidade e a duração dos testes ainda estão em estudo; não há uma regra fixa de tratamento para esses detalhes.
-
-A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando permitida. Respeite os limites máximos dos recursos. Um reparo em uma pausa separada de 1 hora não exige descanso longo nem recupera Vida ou Coragem naturalmente.
-
-> **Resumo do descanso longo:** 8 horas, com pelo menos 6 horas de sono. Recupere Vida quando permitido e escolha entre recuperar Vigor + 1 Coragem ou reparar a armadura em 1 hora exclusiva, com materiais, ferramentas e teste.
-
-> **Exemplo:** Eldric, Ferido com 4/6 de Vida, recupera 1 e chega a 5/6. Com 2/6, Incapacitado, precisaria primeiro de tratamento.
-
-[Consultar recuperação e tratamento no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
-
-##### Reparando armaduras
-
-Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e materiais compatíveis no valor de metade do preço da armadura. Role Destreza + Artesão e compare os Êxitos aos Temores válidos não anulados.
-
-| Resultado <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> E − <img src="../assets/icons/codex/status-pavor.svg" width="18" height="18" alt=""> T | Consequência |
-| --- | --- |
-| Positivo | Restaura toda a Integridade. |
-| Zero | Não altera a Integridade. |
-| Negativo | Perde T − E de <img src="../assets/icons/codex/status-integridade.svg" width="18" height="18" alt=""> Integridade (mínimo zero). |
-
-Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
-
-> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
-
-[Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
-
-##### Outros efeitos do descanso
-
-O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativação gratuita diária. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
-
-[Consultar detalhes e pendências no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
-
-## Afecções e debilitação
-
-<a id="debilitante"></a>
-
-### Debilitante
-
-Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
-
-### Doenças e condições climáticas
-
- o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
-
-### Venenos debilitantes
-
- cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
-
-### Traumas físicos
-
- a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos. Não conceder o efeito automaticamente.
-
-### Tratamento e medicamentos
-
-O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
-
-Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
-
-A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. A duração de uma doença depende da enfermidade, em geral até ser efetivamente tratada com Medicina e medicamentos apropriados. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
-
-### Duração e efeitos mágicos
-
-O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
-
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
-
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
-
-O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
-
-## Parte IV — Combate e conflitos
-
-## Turnos e rodadas
-
-### Turnos, rodadas e protagonismo
-
-Um **turno** corresponde a uma ação de personagem jogador ou inimigo. Uma **rodada** corresponde à passagem de tantos turnos quanto o total de combatentes presentes na cena. Com 3 PJs e 3 inimigos, são 6 turnos por rodada, independentemente de quem age ou da ordem. A rodada mede o tempo do conflito; não é uma fila de iniciativa.
-
-O **protagonismo** indica qual lado tem a oportunidade de agir. Acerto Limpo permite continuar ou ceder voluntariamente a oportunidade, respeitando as condições de continuidade. A Falha Limpa encerra a ação do personagem, mas não entrega automaticamente o protagonismo aos inimigos. A oportunidade passa a um aliado elegível se, na sequência de turnos do grupo, não tiver restado Temor em ações anteriores ou se as passagens válidas por Antecipar tiverem preservado o protagonismo apesar do Temor. A passagem não apaga Temor nem impede intervenções que já sejam válidas. Uma ação com Temor residual sem passagem válida por Antecipar pode entregar a oportunidade à oposição, conforme as regras de intervenção. Quando todos os jogadores já agiram, o grupo ainda pode continuar pagando a antecipação progressiva; se não puder fazê-lo, passa a oportunidade à oposição. Inimigos podem encadear ações conforme suas regras de Antecipar e, quando não puderem passar a oportunidade, devolvem o protagonismo aos jogadores.
-
-Temor pode abrir intervenção ou contra-ataque e alterar o protagonismo. Um contra-ataque que constitui ação conta como turno; transferência de símbolos, simples passagem de oportunidade e intervenção narrativa sem ação de combatente não acrescentam turnos. Mantêm-se os custos e oportunidades válidas da oposição: Temor disponível não concede ação gratuita.
-
-### Falha Limpa e continuidade do protagonismo
-
-**Turnos anteriores sem Temor:** Um aliado acerta sem Temor. Você tenta agir, mas obtém uma Falha Limpa. A oportunidade passa a outro aliado elegível, sem que o inimigo ganhe um turno apenas porque você falhou.
-
-**Temor com Antecipar:** Um aliado mantém Temor, mas utiliza Antecipar para passar validamente a oportunidade a você, preservando o protagonismo. Se você obtiver uma Falha Limpa, pode passar a oportunidade a outro aliado elegível. O Temor anterior não desaparece.
-
-**Quando o inimigo recupera a oportunidade:** Se a oposição receber uma oportunidade válida e agir, a sequência anterior se encerra. Uma Falha Limpa não cancela intervenções nem permite ignorar os custos de convocação de aliados que já participaram.
-
-### Por que agir em conjunto?
-
-Nem toda ameaça pode ser vencida por um personagem isolado. Uma criatura extraordinária, um inimigo muito bem protegido ou uma formação defensiva pode apresentar uma dificuldade superior ao que sua pilha de dados é capaz de alcançar. Nesses casos, insistir em ataques individuais pode não produzir resultado algum, por melhores que sejam as suas faces.
-
-Como a DE dos adversários é desconhecida, observe o resultado das tentativas do grupo. Se suas ações individuais não forem suficientes, considere reunir aliados em uma única ação. Os valores numéricos dos exemplos a seguir servem para ensinar a regra, não para indicar que o Narrador os revela durante a partida.
-
-A ação em conjunto permite unir esforços em uma única tentativa. Cada participante escolhe uma abordagem pertinente ao mesmo objetivo, rola sua própria pilha e mantém os dados dentro de seus limites. Os resultados válidos são reunidos para a resolução conjunta contra a dificuldade do alvo. Dessa forma, a cooperação permite alcançar dificuldades que seriam impossíveis individualmente, sem aumentar o limite de dados de uma ficha.
-
-Cooperar também exige escolhas. O grupo investe o turno de cada participante em uma única ação, precisa lidar com o Temor obtido e pode precisar gastar Antecipar para convocar aliados. Não é uma ação extra gratuita nem a soma de ataques independentes já resolvidos. Personagens de especialidades diferentes podem contribuir para um objetivo comum, desde que suas ações sejam pertinentes e respeitem as habilitações aplicáveis.
-
-#### Exemplo: uma defesa impossível de superar sozinho
-
-Imagine uma ameaça com DE 13. Três Aprendizes rolam suas próprias pilhas, incluindo a fonte de Atributo exigida. Para este exemplo, cada um pode manter dois d10, sem gastar Coragem para retenção extra e sem outros bônus. Cada participante pode alcançar no máximo seis símbolos válidos nessas condições. Um ataque individual não alcançaria 13, e dois participantes juntos chegariam no máximo a 12.
-
-| Participante | Resultado final individual | Contribuição para o acerto |
-|---|---|---:|
-| Aprendiz 1 | ᛋ 3E + ᚦ 1T | 4 |
-| Aprendiz 2 | ᛋ 3E + ᚦ 1T | 4 |
-| Aprendiz 3 | ᛋ 4E + ᚦ 1T | 5 |
-| **Total conjunto** | ᛋ 10E + ᚦ 3T | **13** |
-
-Os três resultados são reunidos: ᛋ 10E + ᚦ 3T = 13. O grupo alcança a DE e obtém um Acerto Misto, considerando esses símbolos finais. A defesa foi superada por uma única ação em conjunto, que conta três turnos. Os três Temores continuam trazendo risco.
-
-#### Ação em conjunto e custo progressivo de Antecipar
-
-Quando dois ou três personagens realizam uma ação em conjunto, cada um contribui com sua própria rolagem para uma única resolução. Cada participante investe um turno. Assim, uma dupla consome dois turnos e um trio consome três, sem realizar ataques sucessivos.
-
-**Começando a sequência.** A primeira ação em conjunto de cada sequência de protagonismo não exige Antecipar para reunir os participantes. Isso não dispensa os custos das Perícias, dos equipamentos ou de outras ativações.
-
-**Mantendo o protagonismo.** Para continuar a sequência, os participantes podem usar os símbolos Antecipar que obtiveram para chamar outros aliados. O custo depende de quantas vezes o aliado convocado já participou desde a última ação efetiva da oposição. A cada participação anterior, o custo dobra.
-
-| Participações anteriores do aliado | Custo para convocá-lo |
-|---|---:|
-| 0 | ᚨ 1A |
-| 1 | ᚨ 2A |
-| 2 | ᚨ 4A |
-| 3 | ᚨ 8A |
-| 4 | ᚨ 16A |
-
-**Formando o grupo.** A formação pode acontecer em etapas: os aliados convocados rolam e podem reunir seus próprios Antecipar para chamar outro personagem, até o limite de três participantes em ataques conjuntos. Ninguém pode antecipar a si mesmo. Cada símbolo gasto na convocação não pode também anular Temor, gerar Êxito ou financiar outra convocação.
-
-**Quando os custos reiniciam?** Quando um adversário age, a sequência do grupo termina e os custos de antecipação são reiniciados. O fim de uma rodada, ou a simples transferência de oportunidade sem ação efetiva do adversário, não reinicia esses custos. Passar a oportunidade não elimina o Temor restante.
-
-[Consultar o exemplo completo de cinco jogadores cooperando e a convocação em etapas](../mecanicas/index.html#turnos-rodadas).
-
-#### Como os inimigos agem?
-
-Os inimigos também podem cooperar, antecipar aliados e formar ações conjuntas, seguindo uma lógica semelhante à dos jogadores. O Narrador dispõe ainda de uma reserva pública de Temor, distinta das reservas locais dos inimigos, utilizada para convocar combatentes e administrar oportunidades conforme as regras da oposição. Os custos, exceções de Liderança e chefes compostos estão no [Guia do Narrador — intervenção e protagonismo](../narrador.html#intervencao).
-
-Perícias, magias e condições com duração em turnos contam ações; as que duram rodadas contam ciclos equivalentes ao total de combatentes presentes. Entradas e saídas durante a rodada, ações conjuntas que cruzam o limite de rodada e expirações específicas ainda precisam de definição.
-
-O uso de Coragem e técnicas continua sujeito a seus custos específicos; agir mais de uma vez não concede recursos extras.
-
-## Resolvendo dano
-
-Defesa, Integridade e Vida são recursos diferentes. Resolva um ataque comum nesta ordem:
-
-1. **Defesa.** Compare o resultado válido à DE do alvo. Falha não causa dano de ataque nem desgaste da armadura.
-2. **Dano do acerto.** Calcule o dano e aplique as reduções e proteções pertinentes.
-3. **Integridade.** Desconte primeiro a Integridade disponível da armadura.
-4. **Vida.** Converta apenas o excedente pela tabela de dano à Vida; sem armadura, converta o dano restante.
-
-Efeitos de dano direto à Vida e procedimentos especiais seguem suas próprias regras.
-
-<a id="equipamentos-integridade-e-dano"></a>
-
-<a id="integridade-das-armaduras-e-dano-de-ataques"></a>
-
-##### Dano à Integridade
-
-Consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras) para a Integridade por peso, modificadores de DE e afinidades de ataque.
-
-Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos. Contra armadura Muito Pesada, o dano físico dos Êxitos é reduzido à metade e o Temor não causa dano; consulte [Defesa natural e armaduras](#defesa-natural-e-armaduras).
-
-> **Exemplo — Dano à Integridade**
->
-> 2 Êxitos + 1 pelos dois Temores não anulados = **3 de dano à Integridade**.
->
-> Uma armadura Leve de 4/4 passa para **1/4**.
-
-##### Dano à Vida
-
-Para um ataque acertado, queda ou outro perigo ambiental, converta o dano positivo que atinge a Vida pela escala abaixo, seja contra um alvo sem armadura equipada ou após esgotar a Integridade. Dano zero não retira Vida. Efeitos que causam dano direto à Vida seguem suas próprias regras. Hemomancia G2 é um ataque que converte o dano redirecionado à Vida pela escala comum abaixo.
-
-| Dano restante | Vida perdida |
-|---|---|
-| 0 | 0 |
-| 1–4 | 1 |
-| 5–8 | 2 |
-| 9–17 | 3 |
-| 18–26 | 6 |
-| 27–35 | 9 |
-| 36–44 | 12 |
-
-A partir de 9 de dano inteiro, cada bloco completo de 9 causa 3 pontos de Vida; desconsidere o resto. Não há teto geral de 3 Vida. Exemplo: 18 causa 6 Vida; 26 também causa 6.
-
-Ataques que falham não desgastam a armadura. Após determinar o dano de um ataque, queda ou perigo ambiental e aplicar as reduções e demais proteções pertinentes, desconte primeiro o dano da Integridade disponível da armadura equipada. Se a Integridade chegar a zero e sobrar dano, converta somente o excedente pela tabela de dano à Vida. Sem armadura, converta todo o dano restante pela mesma tabela. Efeitos de dano direto à Vida mantêm suas regras próprias.
-
-> **Exemplo — Eldric recebe 8 de dano:** Eldric tem 6/6 de Vida e uma armadura Leve com 3/4 de Integridade. Após as proteções, recebe 8 de dano: a armadura perde seus 3 pontos restantes, chega a 0/4 e sobram 5 de dano. Pela tabela, perde 2 Vida e fica Ferido (4/6, −1A).
-
-##### Quedas e perigos ambientais
-
-Ar Leve (G2) reduz 4 m da altura considerada para o dano mesmo em falha; recompor a pilha conforme a altura efetiva. A queda progride 8 m por turno. O efeito de Ar não subtrai diretamente dano; a relação com redução defensiva convencional e valores superiores está em revisão. Uma queda de 24 m permite conjurar G3 (2 turnos totais) antes do impacto.
-
-Quando você corre o risco de cair ou aciona o gatilho de um perigo ambiental, o Narrador informa a dificuldade (DE) e solicita um teste defensivo conforme a reação descrita.
-
-A combinação defensiva deve corresponder à reação descrita e respeitar as regras gerais de composição de Aptidões. Atletismo + Agilidade pode servir para saltar para um local seguro; Atletismo + Destreza, para agarrar um apoio com precisão; Atletismo + Força, para sustentar o corpo ao segurar uma borda. São exemplos, não uma lista fechada. O Narrador valida a pertinência das Aptidões.
-
-Se alcançar a DE, você evita o perigo e não sofre dano. Se falhar, o Narrador rola o dano: aplique a redução do seu teste. Cada Êxito válido reduz 1 de dano; cada par completo de Temores válidos e não anulados reduz mais 1, até zero. Um Temor isolado não reduz dano.
-
-> **Exemplo — Uma caverna instável**
->
-> **Narrador:** Enquanto vocês atravessam a caverna, escutam um forte estalo vindo do teto. Pequenos fragmentos de pedra começam a cair. Eldric, como você reage?
->
-> **Eldric:** Vou tentar saltar para o lado!
->
-> **Narrador:** Faça um teste de Atletismo + Agilidade contra DE 6.
->
-> **Eldric:** Tirei dois Êxitos e um Temor.
->
-> **Narrador:** Você tenta se esquivar, mas uma estalactite se desprende do teto e atinge seu ombro. Rolei 5 de dano. Seu teste reduz 2, restando 3 de dano. Quanto de Integridade ainda possui sua armadura?
->
-> **Eldric:** Minha armadura leve está danificada. Só tenho 2 de Integridade.
->
-> **Narrador:** O impacto esgota a Integridade da sua armadura. Sobra 1 de dano, então você perde também 1 ponto de Vida.
-
-> **Resumo:** DE 6; teste 2E + 1T (falha); 5 de dano − 2 de redução = 3; 2 absorvidos pela Integridade; 1 excedente = 1 Vida perdida.
-
-Quedas e demais perigos ambientais utilizam a mesma regra de aplicação de dano dos ataques: a Integridade disponível da armadura absorve primeiro o dano restante, e somente o excedente é convertido pela tabela de dano à Vida.
-
-Consulte [Quedas](../mecanicas/quedas.html) e [Perigos ambientais](../mecanicas/perigos-ambientais.html) nas Mecânicas, ou os procedimentos no [Livro do Mestre](livro-do-mestre.md#quedas-e-perigos-ambientais).
-
-<a id="descansos"></a>
-<a id="descanso-curto-e-descanso-longo"></a>
-
-## Defesa natural e armaduras
-
-### Como calcular sua DE defensiva natural
-
-A DE defensiva natural representa a capacidade de um personagem humanoide de evitar ou resistir a um ataque antes dos modificadores de equipamento e outros efeitos.
-
-| Aptidão | Contribuição para sua defesa | Exemplo |
-|---|---|---|
-| ◇ Agilidade e ◇ Vigor | +1 DE a cada 2 Graus somados | 2 + 3 Graus = +2 DE |
-| Base natural | 2 DE | Todos os Atributos G0 = 2 |
-
-Some a base 2 e os pares completos de Graus de Agilidade + Vigor: **DE natural = mínimo(8; 2 + piso((Agilidade + Vigor)/2))**.
-
-**DE natural de 2 a 8 [DEFINIDO].** Atletismo não entra no cálculo. Aplique a armadura depois; mínimo final 0.
-
-### Como a armadura modifica sua defesa
-
-Aplique os modificadores da única armadura equipada depois de calcular a defesa natural, independentemente do Grau da armadura. Essas alterações valem também para a esquiva, sem repetir o bônus. Elas não reduzem o Grau de Agilidade nem o movimento. A Maestria em Escudos, com escudo físico equipado, acrescenta +1 DE uma única vez. O máximo natural é 8, sem armadura ou com Leve. O teto absoluto de 9 inclui o +1 da Maestria em Escudos com escudo físico equipado. O mínimo final é 0, mesmo quando os modificadores resultariam em valor negativo.
-
-**Exemplo:** Eldric tem Agilidade 2, Destreza 1 e Vigor 1: DE natural 3. Com Leve, fica 3; com Média, 2; com Pesada, 1.
-
-<a id="integridade-das-armaduras"></a>
-
-### Peso, DE e Integridade das armaduras
-
-A DE indica o quanto é difícil acertar o personagem. A Integridade indica quanto desgaste a armadura suporta: são valores diferentes. Uma armadura mais pesada pode tornar o personagem mais fácil de acertar e, ao mesmo tempo, absorver mais desgaste antes de ser destruída. Os valores abaixo são os do catálogo de playtest para peças de Grau 1; não representam uma progressão automática por Grau.
-
-| Tipo de armadura | Carga convencional | Mod. de DE | Integridade G1 (playtest) |
-|---|---:|---:|---:|
-| Leve | 1 | 0 | 4 |
-| Média | 2 | −1 | 8 |
-| Pesada | 3 | −2 | 12 |
-| Muito Pesada | 4 | −3 | 17 |
-
-A armadura Muito Pesada G1 pode ser adquirida e equipada desde o nível 1, sem a antiga exigência de Vigor 6 e Atletismo 6. Possui resistência a Ruptura e imunidade a Sangramento. Em ataques físicos, reduz à metade o dano dos Êxitos (após o multiplicador crítico, arredondado para baixo) e não recebe dano proveniente de Temor, inclusive por Ruptura física. O Temor continua válido para DE e transferência de recursos. Não possui imunidade total a dano físico nem redução automática de dano mágico. Custa 40 VT. A redução protege a Integridade da armadura, não concede resistência geral à Vida. Ataques mágicos e manobras como Derrubar, Agarrar e Desarmar seguem suas próprias regras; não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. A Integridade dos Graus superiores também não tem uma escala geral definida. O Grau permite propriedades adicionais conforme o tipo, sem alterar automaticamente o modificador de DE. A Vida e a Integridade são contabilizadas separadamente; consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
-
-<a id="afinidade-peso"></a>
-
-### Afinidade entre peso do ataque e armadura do alvo [DEFINIDO — SRD v0.68]
-
-| Ataque / Armadura equipada do alvo humanoide | Leve | Média | Pesada ou Muito Pesada |
-|---|---|---|---|
-| **Leve** | Normal | Vantagem (+1A) | Desvantagem (−1A) |
-| **Médio** | Vantagem (+1A) | Desvantagem (−1A) | Normal |
-| **Pesado** | Desvantagem (−1A) | Normal | Vantagem (+1A) |
-
-**Regra de referência:** contra humanoides, a coluna da matriz decorre **exclusivamente da armadura equipada**, não da carga do inventário. Peças Muito Leves legadas contam como Leves; Muito Pesada conta como Pesada. O peso tático de cada ataque depende de armas, Perícias e abordagem. Requisitos, efeitos, dados e Vantagens de especializações existentes não se alteram.
-
-O peso de combate depende da armadura, não da mochila. Runa Espinhos contam como Pesados. Sem armadura, o Narrador resolve a situação, pois não há uma categoria automática.
-
-**Criaturas:** o Narrador considera **tamanho/porte natural, Força e Vigor**, com a referência de 50% ainda sem fórmula operacional aprovada. Humanoides inimigos seguem a armadura. **PENDENTE:** tratamento de humanoides sem armadura, cálculo do peso natural de monstros e formas druídicas. Não conceder automaticamente bônus por um critério não decidido.
-
-### Afinidades específicas de armas de longo alcance
-
-| Arma | Leve | Média | Pesada ou Muito Pesada |
-|---|---|---|---|
-| Arco Curto | −1A | +1A | 0 |
-| Arco Longo | −1A | 0 | +1A |
-| Besta de uma mão | 0 | 0 | 0 |
-| Besta de duas mãos | −1A | 0 | +1A |
-
-Armas com tabela própria usam esta em vez da matriz geral. A Perícia em Armas de Longo Alcance remove apenas a Desvantagem natural de peso, mantendo as Vantagens. Besta Pesada e Zarabatana ainda têm afinidades específicas pendentes. Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
-
-### Defesas especiais e em conjunto
-
-Monstros extraordinários não humanoides seguem suas regras próprias de defesa. A DE conjunta também possui regras próprias e teto 30. Consulte o Guia do Narrador para a referência de desafios e defesas coletivas.
-
-## Vantagem, Desvantagem e peso
-
-**DE = Dificuldade de Êxito.** O tipo de ataque e a **armadura equipada do alvo humanoide** produzem condições de Vantagem ou Desvantagem, conforme a matriz abaixo. Contra criaturas não humanoides, o Narrador considera porte e classificação de peso natural, não carga do inventário.
-
-### Condições da ação
-
-| Condição | Efeito |
-|---|---|
-| **Golpe Certo** (somente quando habilitado) | **+2E totais**, substituindo o +1E da Vantagem Absoluta |
-| Vantagem absoluta | +1E |
-| Vantagem | +1A |
-| Normal | Nenhum |
-| Desvantagem | −1A |
-| Desvantagem absoluta | −1E |
-| Ação de Sorte | −2E |
-
-**Não confundir Vantagem com +1E**: a Vantagem comum concede **Antecipar**, não Êxito automático. Estado situacional e afinidade de peso/arma são fontes distintas e podem interagir conforme as regras; condições ambientais iguais não se acumulam livremente.
-
-**Debilitante** reduz Graus de Aptidões em vez de modificar diretamente os símbolos da rolagem. Veja [Afecções e debilitação](#debilitante). Traumas de Práticas exigem dano efetivo à Vida e Perícia habilitadora; consulte [Golpe Traumático](../pericias/golpe-traumatico.html).
-
-Consulte [Afinidade entre peso do ataque e armadura do alvo](#afinidade-peso) para a matriz de ataque e armadura.
-
-### Criatividade em combate e fora dele
-
-**No conflito**, um ataque leve pode explorar passagem estreita, um ataque pesado pode tentar deslocar um obstáculo, e o grupo pode combinar Força + Atletismo, Inteligência + Engenharia ou outros recursos pertinentes para atingir o objetivo. Uma terceira fonte depende da Perícia habilitadora.
-
-**Fora do conflito**, a mesma lógica permite construir proteções, investigar ruínas, negociar, atravessar terreno, improvisar ferramentas ou resgatar um aliado. **Nenhum exemplo concede bônus automático**; o Narrador avalia a Dificuldade de Êxito, a posição, as fontes e as consequências. O peso pode ser uma vantagem real para um objetivo e um inconveniente para outro.
-
-## Combate Coordenado
-
-### Combate Coordenado [DEFINIDO — SRD v0.120]
-
-**Combate Coordenado** é uma mecânica geral, disponível a jogadores e inimigos, não uma Perícia comprável. Para compartilhar defesa, os participantes devem declarar que estão unidos em uma dupla, trio ou grupo e atuar efetivamente de forma coordenada. Estar apenas na mesma cena ou pertencer ao mesmo lado não basta. A formação começa quando dois ou mais combatentes declaram que vão agir coordenadamente em combate. **Raio máximo da formação: 5 m.** O centro do raio é o combatente da formação que estiver mais ao meio dos demais, não um ponto fixo no terreno nem necessariamente o Líder. Se dois combatentes estiverem igualmente ao centro, escolha aquele que estiver mais próximo do integrante mais distante da formação. Sempre que o posicionamento dos integrantes mudar, considere novamente qual combatente está mais ao meio e meça o raio de 5 m a partir dele. A formação se dissolve quando qualquer integrante sai do raio de 5 m ou quando seus integrantes atacam alvos principais diferentes em ações que não sejam de área. Declarar, redeclarar ou dissolver a formação é gratuito: não consome Coragem, Antecipar, Temor, ação ou turno adicional. Os custos próprios de ações conjuntas, técnicas e convocações permanecem inalterados. A partir da dissolução, todos voltam às suas DE individuais; para voltar a compartilhar a defesa, os interessados declaram novamente a coordenação. A mudança do centro, por si só, não dissolve a formação se todos permanecem dentro do raio.
-
-#### Por que lutar em formação?
-
-Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a eficiência de uma ação individual. Ao protegerem uns aos outros, os personagens somam suas defesas; ao declararem uma ação conjunta, podem reunir seus resultados para superar uma DE elevada. Uma dupla com DE 6 e 7, por exemplo, passa a ter DE 13 enquanto permanecer coordenada. A cooperação exige atenção ao posicionamento, aos custos de Antecipar e aos riscos de Temor: reunir-se não garante acerto nem elimina consequências.
-
-**A oposição também reage.** Lembre-se de que os inimigos também podem reagir. Eles podem declarar suas próprias formações, somar suas DE, realizar ações conjuntas ou procurar separar os integrantes da formação adversária por meio de movimentação, condições e técnicas já habilitadas. Estar próximo também pode expor vários aliados ao mesmo efeito de área, conforme a área realmente atingida. Nenhuma dessas respostas concede ação, dano ou penalidade automática: respeitam-se as regras de protagonismo, Temor, alcance e resolução. Coordenar-se deve ser uma escolha tática, não uma obrigação permanente.
-
-**DE coordenada = mínimo(30; soma das DE defensivas dos participantes).** Use a DE defensiva individual vigente de cada integrante, com os modificadores aplicáveis, sem repetir bônus já incluídos. A soma é a defesa da formação; o teto absoluto é 30. A DE de cada ficha permanece distinta quando o combatente não está em formação. Se a formação se dissolver, a soma deixa de valer; uma nova formação declarada utiliza somente seus integrantes elegíveis.
-
-**Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados em uma única resolução, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
-
-**Ficha coletiva:** Uma ficha coletiva de inimigos representa um único combatente: uma rolagem, um turno e uma única Vida. Não confunda essa unidade com inimigos independentes em formação ou com um chefe excepcional que realiza ações conjuntas. A criação dessas fichas e a interpretação das baixas cabem ao Narrador. Consulte [Criação de inimigos, monstros e criaturas](livro-do-mestre.md#criação-de-inimigos-monstros-e-criaturas).
-
-| Formação | Fichas | DE defensiva | Rolagens |
-|---|---|---|---|
-| Três inimigos separados | 3 fichas | 4, 5 e 6 | Individuais |
-| Três inimigos em formação | 3 fichas | 15 (4 + 5 + 6) | Individuais; somadas se declararem ação conjunta |
-| Grupo de inimigos (ficha única) | 1 ficha | DE do grupo, até 30 | Uma rolagem e um turno por ação |
-| Dupla de jogadores | 2 fichas | Ex.: 7 + 8 = 15 | Uma rolagem por PJ, somadas na ação conjunta |
-
-**Exemplo:** três combatentes com DE 11, 10 e 12 declaram um trio. A soma é 33, mas a DE coordenada fica em 30. Dois jogadores com DE 7 e 8 declaram uma dupla: a DE da formação fica em 15. Ao atacar em conjunto, ambos rolam e somam os resultados pertinentes; a resolução simultânea conta dois turnos.
-
-**Dano e alvos:** preserva-se a regra de que um ataque de alvo único escolhe uma ficha alvo; área que alcance a DE coordenada e cubra combatentes separados pode afetar cada ficha atingida, enquanto uma ficha coletiva ou um chefe composto de uma única ficha recebe uma única aplicação de dano pela área. Combate Coordenado não concede dano, dados, Coragem, Temor ou ativações extras automaticamente. A declaração de formação não substitui as condições de convocação da ação conjunta.
-
-Os procedimentos específicos de criação de fichas coletivas são tratados no Livro do Mestre.
-
-Referências experimentais para preparar DE sem ficha pertencem ao [Guia do Narrador](../narrador.html#dificuldades).
-
-## Provocar
-
-### Provocar: ação tática básica
-
-Provocar é uma ação tática básica, acessível a qualquer personagem, sem comprar Perícia nem pagar um custo adicional próprio de Coragem. Declare a intenção de atrair a atenção de um inimigo e faça um teste de Influência, respeitando a composição normal da pilha. Compare o resultado à DE do inimigo, que permanece oculta durante o conflito.
-
-- Se igualar ou superar a DE, o inimigo fica provocado por você durante uma rodada. Se falhar, não estabelece novo foco; resolva o Temor e o protagonismo normalmente.
-- Enquanto provocado, o inimigo deve atacar o provocador sempre que puder realizar um ataque válido contra ele. Isso não concede alcance, deslocamento ou ação extra.
-- Ao atacar o provocador, o inimigo recebe Vantagem (+1A). Se atacar validamente um aliado do provocador, recebe Desvantagem (−1A). Aplique o modificador conforme o alvo real de cada ataque.
-- Uma nova provocação bem-sucedida por outro personagem substitui o foco anterior. Uma falha não desfaz o foco existente.
-
-**Exemplo:** Eldric tenta proteger um aliado. Obtém resultado 3 contra a DE 3 de um inimigo, portanto provoca. Durante a rodada, a criatura deve atacá-lo se puder realizar um ataque válido, com +1A. Se excepcionalmente puder atacar o aliado em vez dele, recebe −1A. Resultado 2 não estabeleceria novo foco.
-
-### Provocar e atacar
-
-Você também pode declarar que deseja provocar e atacar, combinando Influência com os dados da arma pertinente. O mesmo teste precisa alcançar a DE para que o ataque e a provocação funcionem; não é uma ação adicional.
-
-### Provocação em área
-
-A provocação em área combina Influência + Apresentação. Escolha a área antes de rolar: 8 × 8 sem penalidade, 16 × 16 com Desvantagem e 32 × 32 com Desvantagem Absoluta. Compare o mesmo resultado final à DE de cada inimigo na área. Os atingidos ficam provocados por uma rodada; o Temor não se multiplica pelo número de alvos. Unidade espacial, geometria e distribuição do Temor local entre alvos permanecem em revisão.
-
-A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
-
-Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SRD v0.44, seção 0-R](srd-continuidade-v0.44.md).
-
-## Características de armas, golpes e magias
-
-### Mecânicas de Combate — Características de Armas, Golpes e Magias [DEFINIDO / PENDENTE]
-
-**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Desvantagem de movimento; para se libertar, superar a DE de quem está agarrando. **Derrubar:** alvo caído; gastar 4 movimentos para levantar ou realizar golpe em Desvantagem (−1A). **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
-
-[Consultar características de combate](../mecanicas/caracteristicas-de-combate.html).
-
-## Armas, alcance e efeitos
-
-### Aplicações marciais — armas
-
-As armas oferecem diferentes maneiras de enfrentar um adversário. Escolha a arma conforme o alcance, a categoria de ataque e as características que deseja explorar. Uma arma acrescenta seu dado à pilha, além dos dados das Aptidões. A Perícia de manejo correspondente permite utilizar o dado pleno e habilita características conforme suas regras.
-
-| Categoria de ataque | Com Perícia | Sem Perícia |
-|---|---|---|
-| Leve | 1d6 | 1d4 |
-| Média | 1d10 | 1d6 |
-| Pesada | 1d12 | 1d10 |
-
-Sem a Perícia, o dado da arma diminui um passo, mas sua categoria de ataque, alcance e carga física não mudam. Armas de fogo e outras exceções seguem suas regras específicas. Cortante, Ruptura e Cravar são exemplos de características: possuir uma arma não ativa automaticamente essas propriedades. Combate desarmado e escudos têm habilitações próprias.
-
-Leia Armas, alcance e efeitos para aprender a resolver ataques e características.
-
-
-### Inventário e técnicas de combate
-
-**DEFINIDO — Saque Rápido e inventário:** Agilidade 2 + Destreza 1 + Disciplina 2, passiva. Arma empunhada: sem penalidade de saque. Acesso rápido: sem a Perícia, Desvantagem Absoluta (−1E); com Saque Rápido, gasta 1 Antecipar da ação para evitar a penalidade; se não houver Antecipar, mantém −1E. Dentro do inventário: sem Saque Rápido, Golpe de Sorte (−2E); com Saque Rápido, Desvantagem Absoluta (−1E), sem consumo adicional de Antecipar. Armas de acesso rápido não ocupam mãos, mas contam na carga; não há capacidade adicional. A carga de cada item conta para a capacidade total. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. **DEFINIDO:** aquisição de Saque Rápido por 1 XP. **PENDENTE:** procedimento detalhado de mãos, troca, armazenamento, coleta e automação; não inferir preço nem custos adicionais.
-
-[Referência de mecânica](../mecanicas/inventario-e-acesso-rapido.html) · [SRD v0.109](srd-continuidade-v0.109.md).
-
-
-**Saque Rápido [DEFINIDO — 24/11/2026]:** aquisição 1 XP, Agilidade 2 + Destreza 1 + Disciplina 2. Armas distinguem inventário, acesso rápido e mãos; arma de duas mãos ocupa ambas, arma de uma mão ocupa uma. Escudo empunhado ocupa uma mão. Por padrão, armas Leves e Médias ocupam uma mão e Pesadas ocupam duas; modelos com empunhadura específica prevalecem. Carga transportada não muda por posição. [SRD v0.110](srd-continuidade-v0.110.md).
-
-
-**Correção autoral — SRD v0.111 (24/11/2026):** Arma empunhada: sem penalidade de saque. Acesso rápido: sem a Perícia, Desvantagem Absoluta (−1E); com Saque Rápido, gasta 1 Antecipar da ação para evitar a penalidade; se não houver Antecipar, mantém −1E. Dentro do inventário: sem Saque Rápido, Golpe de Sorte (−2E); com Saque Rápido, Desvantagem Absoluta (−1E), sem consumo adicional de Antecipar. Substitui a regra anterior de Golpe de Sorte por ausência de Antecipar no saque. [SRD v0.111](srd-continuidade-v0.111.md).
-
-
-**Golpe Fulminante [DEFINIDO — 24/11/2026]:** 1 XP, Ativa. Requisitos: Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo. Gasta 1 Coragem antes da rolagem, elevando um dado da arma corpo a corpo habilitada (d6→d10; d10→d12; d12→2d12), até 9 dados rolados. No acerto cada Temor mantido não anulado causa 1 dano, sem cancelar transferência aos inimigos. Arremesso utiliza Disparo Fulminante. Pugilismo não cria dado de arma para socos sem equipamento. **Declaração de ataque:** somar e pagar antecipadamente as ativações de Perícias, características e recursos declarados (incluindo retenção adicional), respeitando saldo e teto de 5 Coragens gastas por turno do jogador. Ex.: Fulminante 1 + característica de Armas Médias 1 + Colossal 1 + retenção 1 = 4 Coragens. Falha não devolve; recuperação geral de crítico é creditada uma única vez e não restaura o teto de gasto. Manter gatilhos e custos de cada técnica, sem automatizar geometria pendente de Colossal.
-
-[SRD v0.112](srd-continuidade-v0.112.md).
-
-
-**Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
-
-[SRD v0.113](srd-continuidade-v0.113.md).
-
-
-**Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
-
-[SRD v0.114](srd-continuidade-v0.114.md).
-
-
-**Características de Armas, Golpes e Magias [DEFINIDO — SRD v0.115]:** Cravar segue as características ativas de armas físicas; nunca se ativa sem a Perícia de peso correspondente. A exceção histórica da v0.77 fica revogada. Características de armas, manobras de golpes e efeitos de magias possuem habilitações próprias; não transferir automaticamente gatilhos entre categorias. Consultar [mecânicas relacionadas](../mecanicas/caracteristicas-de-combate.html) e [SRD v0.115](srd-continuidade-v0.115.md).
-
-
-**Catálogo de armas e projéteis [DEFINIDO — SRD v0.116, 24/11/2026]:** Katana (Cortante, Ruptura) e Naginata (Longa, Cortante) são Médias, com carga convencional de 2 e preço de 5 VT cada. Espada Longa e Lança são as referências de preço, respectivamente. A Naginata mantém 2 m por Longa. Dado e empunhadura de ambas ainda pendentes; d10 e 2M são propostos, assim como 1 m para Katana. Os tipos de projéteis definidos nesta etapa são Cortante e Ruptura. Efeitos, distribuição por família, preços e procedimento de ativação próprios ainda pendentes. [SRD v0.116](srd-continuidade-v0.116.md).
-
-
-**DEFINIDO — Zarabatana:** seus dardos não possuem Cortante nem Ruptura. Não causam dano à Integridade de armaduras nem dano direto à Vida, inclusive no crítico. Com a Perícia em Armas de Longo Alcance (Disciplina 1 + Destreza 2), o personagem pode declarar Envenenar por 1 Coragem antes da rolagem; ao atingir a DE com dardo preparado, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem exigir Sangramento prévio. A falha não devolve o gasto; recuperação crítica normal, sem gratuidade adicional da Especialização para esta ativação de custo fixo. Sem Perícia, dardo preparado ou pagamento, não aplica o efeito. Não concede veneno gratuito; doses, munição e duração individual permanecem sob controle manual.
-
-
-
-O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance, sua composição e suas Perícias determinam a ação. A profissão do jogador não impõe um estilo fixo. Veja a matriz de Vantagem/Desvantagem do capítulo Vantagem, Desvantagem e peso.
-
-**Peso da arma e dados não são a mesma coisa [DEFINIDO].** O peso físico de inventário não determina a quantidade dos dados; a categoria de ataque determina o dado-base. O confronto favorável entre o peso do ataque e o peso do alvo concede **+1A pela Vantagem natural** sem a Perícia. **Manejo Perfeito [DEFINIDO — v0.104]:** Perícia passiva, sem custo de ativação; custa **1 XP**, exige **Especialização em Disciplina + Destreza 2**. Ao utilizar a arma correta contra oponente que tenha Desvantagem contra ela, aplica **Vantagem Absoluta (+1E)** em lugar do +1A do mesmo confronto; não acumula automaticamente ambos. Se a ação **já** estiver em Vantagem Absoluta, aplica **Golpe Certo (+2E no total)**. **Arma Certa foi removida como Perícia separada.** Ver [SRD v0.87](srd-continuidade-v0.87.md).
-
-**DEFINIDO — SRD v0.162:** arma Leve adiciona 1d6, Média 1d10 e Pesada 1d12 com a Perícia correspondente. Sem a Perícia, ainda adiciona um dado, reduzido para 1d4, 1d6 ou 1d10, respectivamente. A categoria, peso físico, alcance e propriedades não mudam; características continuam exigindo habilitações aplicáveis. Preservar regras especiais de munição, armas de fogo e demais exceções até revisão específica.
-
-### Armas físicas já documentadas [DEFINIDO no conceito / catálogo PENDENTE]
-
-| Tipo | Propriedade possível | Limite |
-|---|---|---|
-| **Cortante** | **Sangramento superficial** habilitado | Aplica o **estado Sangrando mesmo através da armadura**, exceto contra Muito Pesada; a condição **não reduz Vida** nem causa dano periódico por si só |
-| **Ruptura** | Em acerto, cada Temor não anulado vale **1 dano à Integridade** da armadura, substituindo `⌊T/2⌋` (não soma os dois) | Não ignora armadura nem acrescenta dano direto à Vida. Contra Muito Pesada, Temor não causa dano físico. Escudo Arcano Psíquico ativo ou bloqueio físico frontal anula essa propriedade, não o dano básico |
-| **Cravar** | Arma Média ou Pesada fica presa ao escudo físico após **acertar a DE** e **ativar a característica com a Perícia de arma correspondente, inclusive no crítico** | Declare **1 Coragem** por tentativa, respeitando Especialização e recuperação normal de crítico. Sem a Perícia, não ativa. Escudo Pesado exige arma Pesada. **Cada arma cravada aplica −1E cumulativo** em Levantar Escudo; o peso de cada arma presa é carregado com o escudo |
-| **Pesada** | Derrubar, com manobra ou crítico apropriado | Não derruba em toda rolagem |
-| **Longa** | Criar espaço, afastar ou desengajar com Antecipar especial | Custo e procedimento da técnica dependem de habilitação |
-| **Dupla empunhadura** | Combinar armas com Atributo, com Perícia | Não ganha Vantagem absoluta gratuitamente; dificulta uso de escudo |
-
-**Cravar [DEFINIDO — SRD v0.115]:** é uma característica ativa, não uma reação gratuita nem um acerto automático. A arma precisa possuir Cravar e ser Média/Pesada; o ataque precisa **alcançar a DE**; exige a **Perícia de Armas Médias/Pesadas pertinente, mesmo no crítico**. Declare a ativação e pague **1 Coragem antes da rolagem**, salvo benefício de Especialização aplicável. O crítico mantém a recuperação normal de Coragem, mas não substitui a Perícia. A arma não fere diretamente a Vida por Cravar: ela permanece presa ao escudo físico. Escudo pesado só pode ser cravado por arma pesada. **DEFINIDO — SRD v0.79:** a penalidade é **−1E por arma cravada e cumulativa**, aplicada somente quando o defensor executa **Levantar Escudo**, não nos demais testes. O peso extra acompanha o escudo até abandono ou retirada de cada arma. A retirada por teste combinado e DE conforme peso está definida na sequência. **DEFINIDO — v0.79, opções A e B:** o personagem pode tentar retirar uma arma cravada **mesmo com as duas mãos ocupadas**. Em sucesso, se tiver uma **mão livre**, recebe a arma diretamente nessa mão, sem nova ação de coleta; **sem mão livre, a arma cai no chão**. O resultado de falha não muda: ela permanece cravada. **DEFINIDO — SRD v0.79, opção A:** a retirada exige **uma ação própria do personagem**, separada de Levantar Escudo ou de qualquer outra ação, mesmo se o teste falhar. **PENDENTE DE IMPLEMENTAÇÃO:** vínculo automático entre fichas.
-
-**Retirar Cravar [DEFINIDO — SRD v0.79, corrige v0.78]:** para retirar do escudo a arma presa, o personagem deve **alcançar a DE correspondente ao peso da arma**, limitada a **DE 4**. **DEFINIDO — correção autoral SRD v0.79 (17/11/2026):** deve combinar **uma Prática — Disciplina ou Atletismo — com um Atributo — Força, Vigor ou Destreza**, conforme a ação. São válidos **Disciplina + Força, Disciplina + Vigor, Disciplina + Destreza, Atletismo + Força, Atletismo + Vigor ou Atletismo + Destreza**. Essa retirada específica não permite substituir essas fontes por outras nem rolar apenas uma delas. A escolha precisa ser pertinente e respeitar os graus/dados normais. Esta regra substitui o procedimento anterior mais aberto. Não exige Perícia em Armas Médias/Pesadas nem crítico adicional. **Sucesso:** a arma se desprende do escudo. **Se o personagem tiver uma mão livre, a arma passa imediatamente para essa mão**, sem ação adicional de coleta; **se estiver com as duas mãos ocupadas, a arma cai no chão**, sem passar automaticamente à sua posse. Em ambos os casos, elimina **apenas o −1E correspondente a essa arma** em Levantar Escudo e o peso da arma deixa de contar como preso ao escudo. As demais armas eventualmente cravadas continuam impondo −1E cada uma. **Falha:** a arma continua cravada. **DEFINIDO — SRD v0.79:** DE de retirada por peso da arma: **Leve 1; Média 2; Pesada 3**, teto geral de **DE 4**. A tabela de retirada para arma Leve não concede habilitação para aplicar Cravar com arma Leve; a aplicação continua restrita a arma Média/Pesada com os gatilhos aprovados. No protótipo, a ação é rolada na seção do escudo e a alteração de inventário só é confirmada após o sucesso. Custos adicionais não foram criados pela revisão. **DEFINIDO — opção A (SRD v0.79):** cada tentativa de retirar uma arma cravada exige **gastar uma ação própria do personagem**; não pode ser incorporada à ação de **Levantar Escudo** ou a outra ação, nem se torna gratuita em caso de falha. **DEFINIDO:** sem mão livre, a retirada pode ser tentada normalmente, mas a arma cai no chão em caso de sucesso; com mão livre, ela vai para a mão de quem a retirou. Não criar custo ou penalidade adicional pelo resultado sem mão livre.
-
-**Sangramento [DEFINIDO — SRD v0.70]:** a propriedade cortante habilitada aplica o **estado Sangrando ao alvo, ignorando a armadura apenas para estabelecer a condição**. Não reduz Vida, não acrescenta dano imediato nem periódico e não cria penalidade automática. O **dano normal do golpe**, se existir, continua passando por escudo, Integridade de armadura e eventual excedente; somente **o estado**, não o dano físico, ignora a armadura. A condição exige os gatilhos e habilitações do efeito, não é automática para todo ataque cortante.
-
-O estado Sangrando **permite aplicar veneno fisicamente** (por arma previamente envenenada e habilitada), pode viabilizar a **transmissão de veneno por magia de Sangue** e **habilita as aplicações pertinentes de magia de Sangue**. Nenhuma dessas interações é gratuita: permanecem os requisitos e custos das técnicas e os limites de doses. **PENDENTE:** procedimento e custo da transmissão de veneno com magia de Sangue, além da reconciliação entre a exigência autoral recente de que o próprio conjurador esteja Sangrando e os custos históricos de conjurar sem esse estado.
-
-**Exemplos de equipamentos presentes no projeto:** adagas/facas (perfuração e pontos vitais quando habilitados), espadas (efeito próprio de crítico pendente), machados cortantes-pesados (combinação em conceito), lanças longas e de duas mãos (manobras ainda propostas), arcos (crítico específico pendente), escudos e Punhos/desarmado (requisitos próprios). Não apresentar exemplos de propriedades como efeitos gratuitos já disponíveis.
-
-### Proximidade, armas longas e alcance efetivo [DEFINIDO]
-
-**Próximo / adjacente** significa **até 1 metro** do inimigo. Armas comuns de combate corpo a corpo atingem a **1 m**. Uma **arma longa** atinge a **2 m** e, enquanto mantém o inimigo a essa distância, impede um contra-ataque de quem só possui alcance de 1 m. Um oponente com **outra arma longa** pode responder normalmente no mesmo alcance. Esse efeito protege pela distância, **não anula Temor**.
-
-A distância máxima normal de uma arma ou técnica é **R**. Para além desse alcance, aplicam-se as condições seguintes:
-
-| Distância | Condição | Modificador |
-|---|---|---|
-| Até **R** | Normal por alcance | Nenhum |
-| **Acima de R** e **abaixo de R + 8 m** | Desvantagem | **−1A** |
-| De **R + 8 m** a menos de **R + 16 m** | Desvantagem absoluta | **−1E** |
-| A partir de **R + 16 m** | **Acerto de Sorte / Ação de Sorte** | **−2E** |
-
-Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −2E pela mesma fonte de distância. Outros riscos independentes, como aliados a até 1 m do alvo, podem acrescentar condições. A possibilidade e os limites de ataques muito além de R + 16 m continuam **PENDENTES**.
-
-### Armas de fogo — Graus atualizados [DEFINIDO / catálogo PENDENTE]
-
-Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
-
-| Arma | Grau definido | Características em desenvolvimento |
-|---|---|---|
-| Revólver | **G1** | Não trava; Perícia básica histórica 3 XP |
-| Pistola | **G2** | Carregador e travamento; Perícia básica 5 XP |
-| Metralhadora | G3 | Vários disparos/munição; alcance histórico 16 m; Perícia básica 5 XP |
-| Doze / escopeta | G3 | Cone, derrubada, não Ruptura; básica histórica 5 XP |
-| Rifle | G4 | Avançada pode derrubar ou atravessar dois alvos alinhados; básica histórica 6 XP |
-| Lança-granadas | **G5** | Área, recuo, risco de ferir aliados; Perícia básica histórica 10 XP |
-
-**PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite atual de até dois d20 por ação de jogador comum**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
-
-## Furtividade
-
-<a id="furtividade-pratica"></a>
-
-### Furtividade em jogo
-
-Com a Perícia adequada, 1E permite fugir mesmo após falhar na ação principal; Êxitos adicionais ampliam a distância ou favorecem nova ocultação conforme a DE. 1A pode permitir desvencilhar-se e 1E, correr.
-
-#### Ocultação
-
-Após superar a DE de Furtividade e se deslocar, todos os inimigos perdem sua posição, mesmo os de DE defensiva superior. Antes do deslocamento, essa comparação ainda pode ser relevante.
-
-Para localizar um alvo oculto, cada face original mantida na ocultação precisa de um correspondente distinto entre os dados mantidos da busca ou do ataque, respeitando as repetições. Um dado do mesmo tipo ou superior pode corresponder ao inferior quando apresentar exatamente os mesmos símbolos originais (E, A e T). Um dado inferior não substitui um superior. O d4 é uma particularidade: a face de 1 Antecipar isolado é exclusiva dele. O Êxito isolado do d4 (face 4) corresponde ao Êxito isolado de um dado superior (face 6), e não ao Temor da face 4 desse dado. A comparação não converte os símbolos nem exige que ambos os dados tenham a marca de crítico. Se localizar durante um ataque, resolva-o contra a DE com Golpe de Sorte (−2E), além dos modificadores de alcance aplicáveis.
-
-| Faces mantidas na Furtividade | Faces mantidas no ataque | Localização |
-|---|---|---|
-| d12 3E + d10 (1E + 1A) | d12 3E + d10 2E | Não corresponde |
-| d12 3E + d10 (1E + 1A) | d12 3E + d10 (1E + 1A) | Corresponde |
-
-**Exemplo:** Com as faces do exemplo, o atacante localiza o alvo, mas seus 4E passam a 2E; permanece 1A. Um d20 com 3E corresponde ao d12 com 3E; um d12 com 1E + 1A corresponde ao d10 com os mesmos símbolos. Para localizar um d4 com 1A isolado, é necessário manter outro d4 com essa face.
-
-#### Ocultação em conjunto
-
-Ao agir em conjunto para se ocultar, os participantes podem transferir dados para auxiliar a pilha de um aliado. Cada personagem respeita os limites de dados rolados e mantidos e conserva os resultados da própria rolagem. Não se reúne uma única rolagem de ocultação para todo o grupo.
-
-<a id="busca-ativa"></a>
-
-#### Busca ativa
-
-Dedique uma ação à busca e compare os mantidos, sem rerrolagem. Se localizar, você poderá atacar sem a penalidade da ocultação na próxima oportunidade, caso o alvo não se esconda novamente. Isso não revela sua posição aos demais automaticamente.
-
-#### Busca em conjunto
-
-Na busca em conjunto, cada participante mantém seus próprios dados e reúne com os aliados as correspondências necessárias para localizar o alvo. Cada face exigida precisa de um dado distinto; não se somam apenas os totais de Êxito e Temor. Os limites individuais de retenção continuam válidos.
-
-<a id="ataque-furtivo"></a>
-
-#### Ataque surpresa
-
-Ao atacar enquanto oculto, receba Vantagem Absoluta (+1E) e revele sua posição, mesmo na falha. Se acertar mantendo Temor, sem Antecipar para impedir o revide, o inimigo revida imediatamente sem a penalidade da ocultação. Com Temor ou falha, as Perícias pertinentes podem permitir nova ocultação em uma ação própria.
-
-<a id="ocultacao-elemental"></a>
-
-#### Furtividade Elemental
-
-Com [Furtividade Avançada](../pericias/furtividade-avancada.html) e [Transformação Elemental](../pericias/transformacao-elemental.html), você pode ocultar-se na forma de um elemento, seguindo as mesmas regras de Furtividade. O ambiente precisa favorecer a dissimulação: uma poça recém-surgida chama atenção, mas esconder-se como Água em um balde pode funcionar. Atacar revela sua posição, não encerra automaticamente a transformação.
-
-O Sentido Sísmico pode localizar furtivos convencionais por vibrações, mas não detecta Furtividade Elemental em outros elementos. Uma percepção compatível pode sentir a presença; com [Detecção Elemental](../pericias/deteccao-elemental.html), gaste 1 Coragem na busca para reservar faces correspondentes e rerrolar as demais uma vez, respeitando o limite de mantidos.
-
-Exemplos documentados de Perícias (não necessariamente disponíveis no nível 1):
-
-| Perícia | XP | Função |
-|---|---:|---|
-| Artes Marciais | 1 | Combinação desarmada com habilitação de Punhos; requisitos revisados ainda em teste |
-| **Criar Item de Foco e Magia** | **1** | Disciplina 1 + Inteligência 1 + Artesão 1; Psique e fabricação de focos, capacidade pelo peso. |
-| **Escudo Arcano** | **1** | Inteligência 2 + Criar Item de Foco e Magia; proteção pessoal ou área circular 3×3 m, duração 1 rodada |
-| **Conjuração Refinada** | **1** | Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2; especialização de alcance, metros e custo PENDENTES |
-| **Perícia em Elemento Ar** | **1** | Disciplina 1 + Inteligência 1; G2–G4: deslocamento 4/8/12 m, sufocar, rajadas; amortecimento G2 4 m mesmo em falha. |
-| **Perícia em Elemento Água** | **1** | Disciplina 1 + Inteligência 1; G2 Congelar, G3 Empurrar, G4 Ruptura. |
-| **Perícia em Elemento Terra** | **1** | Disciplina 1 + Inteligência 1; G2 Empurrar, Ruptura e Sentido Sísmico 18 × 18 m; G3 enraizar, imobilizar e Cravar; G4 área. |
-| **Perícia em Elemento Fogo** | **1** | Disciplina 1 + Inteligência 1; G3 Queimar E + T à Integridade; G4 Derreter acrescenta 1 Vida direta fixa. |
-| Perito Conjurador | 2 | Fontes pertinentes adicionais |
-| Extração Elemental | 1 | Elemento disponível no ambiente |
-| Mestre Elementalista | 5 | Segundo elemento criado conscientemente e +1A |
-| Conjuração Elemental (elemento básico) | 1 cada | Elemento adicional |
-| **Perícia em Elemento Sagrado** | **2** | Disciplina 2 + Inteligência 2; G2 recuperar Coragem, G3 Bênção, G4 anulação de Temor. |
-| Magia de Sangue / de Trevas / de Veneno | 3 cada | Habilitação especial, sujeita a graus |
-| Montar Animal | 2 | Requer Influência 2; concede **Vantagem** nos testes com montaria (**não +1A**) |
-| **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
-| **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
-| Combinação geral de fontes | 2 | Habilita fontes pertinentes, respeitando a ação |
-| **Recuperação Vigorosa** | **PENDENTE** | Vigor 3; passiva: recupera 2 Vida por dia após descanso longo válido |
-| **Maestria em Arremesso de Armas** | **1** | Força 2, Destreza 2, Agilidade 1; arremesso até 24 m; ativação 1 Coragem |
-
-**A Prática Punhos foi retirada da lista atual.** **EXPERIMENTAL/PENDENTE:** Artes Marciais exige Disciplina 1, sem Armas 1 nem foco Punhos obrigatório; demais regras do treino desarmado ainda em playtest.
-
-**Perícia de identificar fraquezas e imunidades [DEFINIDO em conceito / PENDENTE em regras]:** observar um inimigo pode permitir descobrir vulnerabilidades, resistências e imunidades. O nome final, o custo, os requisitos e o teste necessário ainda precisam de definição; não há identificação gratuita sem o procedimento apropriado.
-
-A lista completa ainda será desenhada pelo autor. A ferramenta de criação expõe somente as capacidades documentadas e não cria poderes inéditos.
-
-## Conjuração, elementos e possibilidades
-
-<a id="disciplina-elementos"></a>
-
-### Aplicações mágicas — conjuração e elementos
-
-A conjuração não cria elementos do nada. O conjurador move, modifica ou transforma elementos existentes, dentro de suas habilitações. As pedras elementais contêm o elemento em seu interior; manifestá-lo a partir da pedra é o fenômeno mais próximo da criação elemental.
-
-A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
-
-| Grau | Possibilidades | Inteligência | Tempo de conjuração sem aceleração |
-|---|---|---|---|
-| G1 | Manifestação e dano convencional | Sem elevação | Instantânea — ação inicial |
-| G2 | Primeiros efeitos | Sem elevação | Instantânea — ação inicial |
-| G3 | Efeitos superiores | +1 passo | 2 turnos — inicial + 1 |
-| G4 | Efeitos avançados | +2 passos | 3 turnos — inicial + 2 |
-| G5 | Mistura de propriedades por Maestria | +3 passos | 2, 4 ou 6 turnos, conforme intensidade |
-
-No livro digital, o número de estrelas da constelação identifica o Grau, não a quantidade de turnos. Consulte Conjuração e elementos para os procedimentos de preparação e aceleração por focos.
-
-O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Maestria Elemental permite a combinação de propriedades especiais habilitadas em G5.
-
-#### Combinando dois elementos — Grau 5
-
-Com Maestria Elemental, você pode combinar propriedades de dois elementos para produzir uma única manifestação de Grau 5. Ambos os efeitos precisam estar habilitados. A conjuração eleva temporariamente Inteligência em três Graus, e a mistura custa 1 Antecipar (1A), conforme a Perícia. O tempo natural varia entre 2, 4 e 6 turnos, de acordo com a intensidade dos efeitos escolhidos.
-
-A tabela apresenta a correspondência de intensidades como referência de interpretação, ainda sujeita à confirmação.
-
-| Intensidade da combinação | Tempo natural |
-| --- | --- |
-| G2 + G2 | 2 turnos |
-| G3 + G3 | 4 turnos |
-| G4 + G4 | 6 turnos |
-
-Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em até um turno. Essa redução acumula com as cargas físicas: para cada turno reduzido pelos focos, gaste uma carga compatível de cada um dos dois elementos.
-
-**Exemplo — Tornado flamejante.** Eldric combina um tornado de Ar G4 com Derreter de Fogo G4. Ele produz um tornado flamejante capaz de derreter armaduras, respeitando as regras de ambos os efeitos. O tempo natural deste exemplo é de seis turnos. A combinação não duplica automaticamente o dano nem amplia o alcance ou a área além das propriedades habilitadas.
-
-| Preparação do tornado | Tempo total |
-| --- | --- |
-| Sem aceleração | 6 turnos |
-| Abundância elemental | 5 turnos |
-| Abundância e 1 carga de cada elemento | 4 turnos |
-| Abundância e 2 cargas de cada elemento | 3 turnos |
-
-> Em revisão: a correspondência exata entre intensidades diferentes, o custo-base em Coragem e o menor tempo possível após a aceleração. A soma dos tempos para obter 3 ou 5 turnos em misturas desiguais é uma proposta, não uma regra vigente. Os tempos do exemplo não estabelecem um piso.
-
-Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
-
-<a id="disciplina-nove-elementos"></a>
-
-### Os nove elementos
-
-| Elemento | Identidade e aplicações |
-|---|---|
-| Psique | Manipular objetos e interagir com a mente. |
-| Ar | Deslocar, controlar correntes e amortecer quedas. |
-| Água | Congelar, Empurrar e Ruptura. |
-| Terra | Moldar terreno, detectar vibrações e comprometer proteções. |
-| Fogo | Conduzir chamas, queimar armaduras e derreter proteções. |
-| Veneno | Acumular condições e explorar combinações. |
-| Sagrado | Recuperar Coragem, fortalecer aliados e purificar. |
-| Trevas | Manipular Temor e enfraquecer adversários. |
-| Sangue | Consumir sangue para amplificar a si mesmo e atacar a Vida. |
-
-Leia Conjuração, elementos e possibilidades para os efeitos por Grau, custos, focos e procedimentos. A capacidade elemental de Inteligência continua em estudo. As descrições são exemplos das possibilidades habilitadas, não concessões gratuitas de efeitos.
-
-
-
-A conjuração combina normalmente Disciplina + Inteligência. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
-
-Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos substituídos. As regras novas substituem os dados mágicos adicionais, os antigos Graus elementais e os tempos anteriores. As automações da ficha e do simulador ainda utilizam regras anteriores; resolva manualmente os novos procedimentos. Onde há pendência, não invente valores ou benefícios.
-
-### Graus de conjuração
-
-| Grau | Efeito geral | Inteligência | Turnos totais sem foco |
-|---|---|---|---:|
-| 1 | Manifestar a natureza do elemento, sem efeito especial; Extração permite obter um elemento da cena por 1 Coragem, e Psique conserva suas aplicações simples | Inalterada | 1 |
-| 2 | Primeiros efeitos especiais do elemento habilitado | Inalterada | 1 |
-| 3 | Efeitos superiores | +1 Grau temporário | 2 |
-| 4 | Efeitos avançados | +2 Graus temporários | 3 |
-| 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 2, 4 ou 6 |
-
-A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar, Bênção e Aflição, conforme suas durações próprias). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
-
-### Progressão temporária de Inteligência
-
-| Inteligência original | Magia G1/G2 | Magia G3 | Magia G4 | Magia G5 |
-|---|---|---|---|---|
-| 1d4 | 1d4 | 1d6 | 2d6 | 3d6 |
-| 1d6 | 1d6 | 2d6 | 3d6 | 2d6 + 1d10 |
-| 2d6 | 2d6 | 3d6 | 2d6 + 1d10 | 1d6 + 2d10 |
-| 3d6 | 3d6 | 2d6 + 1d10 | 1d6 + 2d10 | 3d10 |
-| 2d6 + 1d10 | 2d6 + 1d10 | 1d6 + 2d10 | 3d10 | 2d10 + 1d12 |
-| 1d6 + 2d10 | 1d6 + 2d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 |
-| 3d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 | 3d12 |
-
-O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria comum: seu acesso extraordinário por Sangue está em revisão; não alterar suas faces. Elevações de Coragem, Bênção e Sangue podem acumular, sem criar automaticamente novos limites ou requisitos permanentes.
-
-### Itens de foco e preparação
-
-O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em 1 turno o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância. O Narrador avalia a cena; a redução não concede dados nem elimina requisitos ou custos de Coragem. A redução ambiental acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não consome, recupera ou altera a capacidade de cargas dos focos, nem modifica seu ritmo de recarga. Um foco comum continua recuperando 1 carga a cada dois turnos próprios; a Pedra da Alma continua sem recarga natural.
-
-| Peso | Capacidade elemental | Carga física |
-|---|---:|---:|
-| Leve | 1 | 1 |
-| Médio | 2 | 2 |
-| Pesado | 3 | 3 |
-
-Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue a lógica de uma carga compatível por turno reduzido, até a conjuração instantânea; em G5, uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão. O peso físico não diminui ao gastar cargas. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Fixar Alma ainda está em desenvolvimento.
-
-**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, que pode servir de foco tanto para Psique quanto para Sangue; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
-
-Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4 levam 2/3 turnos totais e G5 leva 2, 4 ou 6 turnos conforme a intensidade da combinação, sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
-
-### Extração e Maestria
-
-Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Criar Item de Foco e Magia. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
-
-Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
-
-<a id="capacidade-elemental"></a>
-
-### Capacidade elemental — em estudo
-
-Inteligência 1 representa o domínio da própria Psique, o elemento base, sem habilitar sua conjuração. A proposta em estudo limita a quantidade de outros elementos habilitados que podem ficar disponíveis entre descansos longos, até quatro adicionais no Grau 6. Ao concluir um descanso longo, o personagem poderá trocar sua seleção dentre os elementos que aprendeu. A progressão intermediária ainda aguarda confirmação. Os requisitos vigentes de conjuração permanecem aplicáveis.
-
-
-
-### Psique — domínio da mente
-
-Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
-
-Habilitação: Criar Item de Foco e Magia.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Telecinese simples de objetos Muito Leves. |
-| G2 | Mover objetos Leves, impacto físico Leve, leitura de pensamentos e influência mental. |
-| G3 | Mover objetos Médios e produzir impacto físico Médio. |
-| G4 | Levitar objetos e produzir impacto físico Pesado. |
-| G5 | Com Maestria, aplicar mentalmente propriedades de outro elemento habilitado, ignorando resistência elemental. |
-
-Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência + Influência, exigindo Disciplina Avançada (Especialização em Disciplina). Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
-
-### Ar — liberdade de movimento
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
-| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
-| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
-| G5 | Mistura de propriedades por Maestria. |
-
-Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Amortecimento G3/G4 de 8/12 m é proposta; geometria, sufocamento, Fôlego e interação com redução defensiva convencional ainda exigem fechamento.
-
-### Água — contenção e precisão
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
-| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
-| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
-| G5 | Mistura por Maestria. |
-
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. A duração do congelamento e detalhes de alcance seguem as regras vigentes; não criar valores por inferência.
-
-### Terra — terreno e proteção
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
-| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
-| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
-| G5 | Mistura por Maestria. |
-
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporárias duram uma ação do alvo. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
-
-### Fogo — desgaste e destruição
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Disparo convencional, conduzir e iluminar chamas. |
-| G3 | Queimar: E+T à Integridade, área 4×4. |
-| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
-| G5 | Mistura por Maestria, como Ácido. |
-
-Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
-
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
-
-### Veneno — acúmulo e combinação
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação sem efeito especial. |
-| G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
-| G5 | Combinações por Maestria, por exemplo Ácido. |
-
-No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
-
-### Sagrado — fortalecimento e purificação
-
-Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a redução depende da abundância efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza neutra sagrada. |
-| G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
-| G4 | Dano normal e possibilidade de anular Temor. |
-
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
-
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
-
-### Trevas — enfraquecimento e Temor
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza sombria. |
-| G2 | Amplificação Sinistra: +1T antes da DE. |
-| G3 | Divisão das Sombras: +2T e ataque múltiplo. |
-| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
-
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
-
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
-
-### Sangue — sacrifício e amplificação
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
-
-| Grau | Técnica | Aplicação |
-|---|---|---|
-| G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
-| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
-| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
-| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
-
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
-
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
-
- Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
-
-### Peso e natureza da manifestação
-
-Peso tático da manifestação e Grau da magia são distintos da carga física do foco. G2/G3/G4 correspondem às aplicações Leves/Médias/Pesadas apresentadas nos elementos, quando habilitadas. Não converter peso em acesso a efeitos superiores automaticamente. Ajustes de peso e custos específicos ainda precisam ser conciliados com o rework; Conjuração Refinada continua destinada a alcance, com valores pendentes.
-
-### Exemplos de combinação criativa em diferentes cenas
-
-| Elementos | Durante um conflito | Fora do conflito |
-|---|---|---|
-| Fogo + Ar | Calor, fumaça ou área perigosa quando habilitada | Forja, ventilação, sinalização |
-| Água + Terra | Lama, cobertura, alterar o caminho | Irrigação, moldagem de barro, travessia |
-| Água + Ar | Névoa como elemento de ocultação situacional | Refrescar, dispersar vapor |
-| Fogo + Terra | Trabalhar obstáculos e materiais | Cerâmica, forja, transformação |
-| Água com manifestação elétrica habilitada | Conduzir eletricidade na água, se a técnica e o ambiente permitirem | Investigar condução elétrica e fenômenos naturais |
-
-São **exemplos narrativos**, não um catálogo de bônus ou vulnerabilidades automáticas. O Narrador define DE, efeitos, risco, alvo, recursos, extensão, disponibilidade dos elementos e segurança de aliados. A criatividade deve incentivar **soluções dentro e fora de combate**, sem dispensar perícias e custos.
-
-### Defesas elementais [DEFINIDO / PENDENTE]
-
-**Escudo Rúnico [DEFINIDO — v0.85]:** a resistência a um elemento escolhido tem o mesmo coeficiente da resistência elemental comum: **cada E do ataque vale 0,5 de dano e cada T vale 0 dano desse elemento**, sem apagar o Temor e suas consequências. Não concede imunidade; arredondamento universal de frações continua pendente. [SRD v0.85](srd-continuidade-v0.85.md).
-
-- Resistência aos **dois** elementos: metade do dano dos Êxitos, Temor não causa dano.
-- Imunidade ao **principal**, mas não ao secundário: metade dos Êxitos, sem componente de dano de Temor.
-- Imunidade aos **dois** elementos: dano elemental zero.
-- Resistência apenas ao secundário, sem resistência ao principal: dano normal.
-- Vulnerabilidade **efetivamente explorada**: dobra o dano dos Êxitos, sem duplicar a DE.
-
-Sagrado e Trevas possuem vulnerabilidade mútua. Veneno e Psique não possuem fraquezas elementais universais. A matriz de fraquezas naturais, arredondamentos de metades e efeitos mistos ainda possui pendências.
-
-**Magia extraordinária:** o Grau 7 está em estudo. Técnicas específicas já definidas que usam d20 conservam suas próprias regras.
-
-
-### Escudo Rúnico e resistência elemental
-
-O **Escudo Rúnico (Escudo Arcano racial) + um elemento** protege a barreira contra **um elemento habilitado escolhido para aquele uso**. Nessa resistência, cada Êxito do ataque provoca **0,5 dano por E, 0 dano por T**; a parcela de Temor não causa dano elemental, mas seus símbolos continuam gerando Pressão, risco e demais consequências. Resistência não é imunidade e não se estende a outros elementos.
-
-Na formação da barreira, a habilidade racial pode converter **2T em 1E**, sem apagar os riscos da rolagem; essa conversão não cria uma segunda redução de dano. A primeira ativação diária é gratuita em Coragem e as demais custam **1 Coragem**, preservando ampliações próprias. Frações de dano são mantidas até existir um critério geral de arredondamento.
-
-
-As habilitações e efeitos específicos de Perícias de conjuração estão no aprofundamento.
-
-## Parte V — Aprofundamento das Perícias
+## Aprofundamento das Perícias
 
 **[Golpe Traumático](../pericias/golpe-traumatico.html) — pré-Perícia [PROPOSTO]:** Perícia marcial em elaboração: debilitação de Práticas mediante dano efetivo à Vida com arma física. Tratamento por Medicina. Não disponível para aquisição; requisitos, custo, ativação e duração ainda não definidos.
 
 ## Mapa do Codex Genético
 
-O Codex Genético ajuda a visualizar afinidades entre Aptidões e Perícias. As linhas indicam relações temáticas, não requisitos de aquisição, ordem obrigatória, bônus ou classes. Esta versão estática é organizada por Aptidão, com ligações às Perícias do catálogo; afinidades cruzadas podem aparecer em mais de um painel. A versão interativa permanece no criador. [Abrir criador digital](../prototipo-ficha/).
-
-![Atlas estático de afinidades](../assets/codex-mapa-livro.svg)
+O Codex Genético ajuda a visualizar afinidades entre Aptidões e Perícias. As ligações são temáticas, não requisitos de aquisição, ordem obrigatória, bônus ou classes. [Explore o mesmo mapa interativo do criador em modo de consulta](../prototipo-ficha/mapa-consulta.html), sem criar ficha nem gastar XP. O índice textual abaixo é uma alternativa de consulta.
 
 ## Índice de Perícias por Aptidão
 
@@ -2594,28 +1605,23 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 
 **Referência de precedência:** [SRD de Continuidade v0.79](srd-continuidade-v0.79.md). Este texto prevalece nas matérias expressamente corrigidas em relação a descrições históricas deste Livro.
 
-**Especializações para Golpe Fulminante:** Perícia em Armas Leves, Médias, Pesadas ou Pugilismo. Golpe Colossal exige Golpe Fulminante, Disciplina 2, Agilidade 1 e Destreza 1, sem outra Perícia como requisito direto. **Maestria em Arremesso de Armas não satisfaz mais esses dois requisitos**; os arremessos terão o ramo **Disparo Fulminante / Disparo Múltiplo**, com requisitos e custos de aquisição PENDENTES.
+**Golpe Fulminante e Golpe Colossal** são técnicas de combate corpo a corpo. Para ataques com arremesso habilitado, consulte [Disparo Fulminante](../pericias/disparo-fulminante.html) e [Disparo Múltiplo](../pericias/disparo-multiplo.html).
 
 **XP inicial remanescente [DEFINIDO]:** ao **concluir a criação**, o XP não gasto dos orçamentos iniciais torna-se **saldo livre** para comprar Atributos, Conhecimentos, Práticas ou Perícias sem se limitar à categoria em que sobrou. Ex.: comprar Força 1 (1 XP) e Atletismo 1 (2 XP) libera o uso dos outros 12 XP do orçamento experimental de 15, inclusive em Perícias quando os requisitos forem atendidos. O saldo não gasto na criação continua disponível após a conclusão; compras consolidadas não geram reembolso automático.
 
-**Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+<a id="golpe-colossal-regra"></a>
 
-| Alvos totais | Adicionais | Gastos de Espalhar Golpe | Equivalente só em Coragem |
-|---|---:|---:|---:|
-| 1 | 0 | 0 | 0 |
-| 2 | 1 | 1 Coragem | 1 |
-| 3 | 2 | 2 Coragens | 2 |
-| 4 | 3 | 3 Coragens | 3 |
+**Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
 
-**Golpe Fulminante:** além do requisito de **Força 2**, custa separadamente **1 Coragem** para aprimorar dano de Temor no alvo atingido. **Espalhar Golpe** custa seus próprios recursos por alvo adicional. A combinação pressiona a reserva de Coragem e não ignora Temor, Pressão ou Apavorado.
+Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de Coragem.
 
 **Custo-padrão de ativação:** **1 Coragem** quando explicitamente definido para a Perícia. **Exceção informada:** **Amplificar Atributo custa 4 Coragens**; seus demais requisitos/efeitos não são introduzidos nesta seção.
 
-**Disparo Múltiplo [DEFINIDO em geometria e DE / PENDENTE no restante]:** o círculo para os outros atingidos terá **2 metros de raio ao redor do alvo principal**; **o resultado do primeiro disparo é comparado à DE de cada alvo adicional, e erro ocorre se o resultado for inferior à DE individual**, sem nova rolagem. O ramo de arremesso é separado para evitar autorizar implicitamente que uma única arma arremessada produza ataques simultâneos; possibilidades como duas armas lançadas ou uma arma grande aguardam o detalhamento de requisitos pelo autor. A Maestria em Arremesso de Armas continua com seus próprios efeitos de alojamento e recuperação.
+**Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
 
 **Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional, sem exigir crítico. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Maestria em Manejo Duplo:** além de DES 2 e AGI 1 agora definidos, falta determinar os requisitos combinados de Maestrias/Especialização em Disciplina. **Manejo Perfeito:** 1 XP, Especialização em Disciplina + DES 2; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
 
-**PENDENTES para revisão um a um:** requisitos e custos de Disparo Fulminante / Disparo Múltiplo; proteção e efeitos nos alvos adicionais de Espalhar Golpe e Disparo Múltiplo (a comparação da rolagem única com cada DE já está definida; a metade do dano arredondada para baixo vale para Espalhar Golpe); agrupamento de requisitos e dados de Manejo Duplo; retirada de armas lançadas e riscos a aliados; custos de Recuperação Vigorosa, sua Maestria e Instinto de Sobrevivência; Especialização em Disciplina; frequência de Recobrar Coragem. **Integridade das armaduras será fixada depois da análise de dano.**
+Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
 
 ### Perícias de especialização: o que você pode aprender
 
@@ -2888,11 +1894,11 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 
 **Espelho Mágico (1 XP):** exige Cancelar Magia e é **passivo**. Reflete ao conjurador a parte do dano **mágico de Temor** mantido, calculada **antes da absorção da armadura** da vítima. **Exemplo:** uma magia causaria 3 de dano por Êxitos e 2 por Temor; a armadura absorve 5, a vítima perde 0 Vida, mas o conjurador recebe **reflexão de 2 de dano**, sujeita às próprias proteções ainda em definição. Não funciona contra ataques físicos e não reflete Êxitos.
 
-## Atualização das Perícias — 12/11/2026
+## Técnicas de combate e outras especializações
 
-> A referência consolidada de conjuração está no capítulo Conjuração e elementos. Textos anteriores de atualização são históricos nos pontos substituídos pelo rework v0.185–0.190. A resolução automatizada ainda não foi migrada.
+Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos e os verbetes individuais para as Perícias.
 
-**Precedência:** as decisões autorais desta seção substituem entradas históricas incompatíveis sobre Espalhar Golpe, Maestria em Arremesso, Maestria em Manejo Duplo, Disparo Múltiplo, Armas de Fogo e Veneno. Não misturar tabelas antigas. Os IDs internos das Perícias renomeadas são mantidos para preservar fichas antigas.
+
 
 ### Ladino e Furtividade [DEFINIDO]
 
@@ -2903,7 +1909,7 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 ### Ramo corpo a corpo [DEFINIDO / área PENDENTE]
 
 - **Golpe Fulminante:** Disciplina 2 + Força 2 + Armas Leves/Médias/Pesadas ou Pugilismo. Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor não anulado causa 1 dano por T; crítico não dispensa ativação. Maestria/Perícia em Arremesso não satisfaz esse requisito.
-- **Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+- **Golpe Colossal:** consulte a [regra de Golpe Colossal](#golpe-colossal-regra) e o [verbete individual](../pericias/golpe-colossal.html).
 - **Perícia em Manejo Duplo:** compra 1 XP, Especialização em Disciplina + Força 2 + Destreza 2 + Agilidade 1 e pelo menos uma das Perícias Leves, Médias, Pesadas, Arremesso, Armas de Fogo ou Armas de Longo Alcance. Permite equipar duas armas, rolar Armas + Armas + Atributo em um único golpe; dano básico não é duplicado. Crítico habilita UMA característica escolhida entre as armas da ação combinada gratuitamente; mediante mais 1 Coragem pode habilitar outra. Acerto normal por 1 Coragem habilita UMA característica escolhida.
 
 ### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
@@ -2938,7 +1944,1016 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 
 As **Maestrias por família de armas** foram renomeadas para **Especializações em Armas**, mantendo os identificadores `maestria-*` para compatibilidade com fichas existentes e o custo de **1 XP por aquisição**. A **Especialização em Armas de Punho** agora pode ser comprada com **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; **Pugilismo** não é requisito de compra, apenas de ativação das características da arma. **Arcos, Bestas, Armas Arremessadas e Longo Alcance Diversas** continuam com requisitos de compra pendentes. Consultar o [SRD de Continuidade v0.99](srd-continuidade-v0.99.md). Outras Maestrias fora das famílias de armas não foram renomeadas.
 
-## Parte VI — Crônicas e histórias do mundo
+## Criação de personagem — exemplos e equipamentos iniciais
+
+### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Pacotes de Aprendiz
+
+Os Pacotes de Aprendiz são sugestões opcionais para a criação. Dos 25 VT iniciais, 5 VT pagam o conjunto básico de viagem e até 20 VT podem ser utilizados na composição de uma profissão. O saldo não utilizado permanece com o Aprendiz. Escolher um pacote não concede Graus, Perícias, dados adicionais nem obriga o personagem a seguir aquela profissão. Você também pode escolher os itens individualmente.
+
+#### Conjunto básico — 5 VT
+
+Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 10 m e um saco de dormir. O preço do conjunto não altera os preços avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de material para tochas e a decomposição ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
+
+#### Variações de profissão — proposta para playtest
+
+Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador depende da confirmação da aquisição do foco Leve pronto por 10 VT; não concede Perícias nem foco automaticamente. Preços avulsos e estimativas de playtest permanecem como referência.
+
+| Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
+|---|---|---:|---:|---:|---:|---|
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Guerreiro | Espada Longa (5), Armadura Média (10), Punhal (2) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (10) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 7 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (10), Bastão Leve (2) | 17 | 3 | 22 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-recuperacao.svg" width="20" height="20" alt=""> Médico | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | 5 | 20 VT | 6,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
+
+### Sugestões de builds iniciais
+
+Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
+
+#### Armas corpo a corpo — Eldric
+
+**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
+
+**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
+
+**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
+
+#### Armas a distância — arqueiro
+
+**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
+
+**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
+
+**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
+
+#### Conjuração — aprendiz de Psique
+
+**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
+
+**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
+
+**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
+
+<a id="como-começar-a-montar-sua-ficha"></a>
+
+<a id="resumo-atributos-ficha"></a>
+
+## Construindo seu personagem — tutorial avançado
+
+Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
+
+Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
+
+[Abra a ficha imprimível A4](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/).
+
+### 1. Identidade
+
+Vamos preencher a ficha de Eldric, um Aprendiz humano de nível 1, Marco I, que protege caravanas. Virtude: lealdade; personalidade: cauteloso. O conceito orienta suas escolhas, mas não concede bônus.
+
+### 2. Escolhas iniciais de Aptidões
+
+Ordem de criação: identidade, escolhas mínimas de Aptidões, compra de itens com VT, distribuição livre de XP (incluindo Perícias) e revisão. Volte às etapas anteriores se precisar ajustar carga ou requisitos; XP e VT continuam separados.
+
+### 3. Equipamentos, peso e carga
+
+Eldric escolhe Espada Curta G1 (Leve, 1d6, Cortante, alcance 1 m) e Armadura Leve G1 (0 DE, Integridade 4). Com a armadura equipada, a DE final é 3 e seu peso é Leve. A espada custa 2 VT e a armadura 5 VT no catálogo de playtest; registre as compras separadamente do XP. Cada peça ocupa 1 Carga: juntas, 2 no corpo. Eldric começa com um Selo de Troca de 25 VT e gasta 7 VT nessas duas peças. O selo mantém os 18 VT restantes e ocupa 0,5 Carga. Ele transporta 2,5 Cargas de um limite de 10: 7 no corpo e 3 na mochila. Registre também o peso dos demais itens e recursos físicos. Não some a capacidade da mochila aos espaços de acesso rápido ou às mãos.
+
+### 4. Distribuição livre de Aptidões e Perícias
+
+Registre o Grau, os dados e o XP acumulado em cada Aptidão. Eldric desenvolve as capacidades abaixo. As demais ficam no Grau 0, com os dados iniciais da categoria. Ele investe 13 XP em Aptidões e 2 XP na Perícia em Armas Leves (requer Disciplina 1). A Perícia é anotada na seção de Perícias e não fornece uma pilha própria. Concessões gratuitas de linhagem não consomem XP.
+
+| Aptidão / Perícia | Grau | Dados | XP |
+|---|---|---|---|
+| Força | 2 | 2d6 | 3 |
+| Agilidade | 2 | 2d6 | 3 |
+| Destreza | 1 | 1d6 | 1 |
+| Inteligência | 1 | 1d6 | 1 |
+| Vigor | 1 | 1d6 | 1 |
+| Disciplina | 1 | 1d10 | 2 |
+| Atletismo | 1 | 1d10 | 2 |
+| Perícia em Armas Leves | — | — | 2 |
+
+### 5. Vida, Coragem, defesa e movimento
+
+Aplicando as regras apresentadas após os Atributos: Eldric tem Vida 6/6 (faixas 2/2/1/1), Coragem 10/10, DE natural 3 e movimento 9 m. Anote esses valores na ficha; o equipamento altera sua DE para 3.
+
+### 6. Dano e Integridade
+
+Em um acerto comum de 1E e 2T não anulados, Eldric sofre 2 de dano à Integridade. Registre a armadura de 4/4 para 2/4; a Vida permanece 6/6. Após dedicar 1 hora exclusivamente ao reparo, se possuir as ferramentas adequadas, gastar materiais equivalentes à metade do valor da peça e obtiver E − T > 0 no teste de Destreza + Artesão, a armadura Leve volta a 4/4.
+
+
+### Entendendo seu personagem
+
+Com a ficha preenchida, observe quais dados suas Aptidões fornecem e quantos você pode manter. Isso ajuda a avaliar o que seu personagem consegue tentar antes de rolar.
+
+Para estimar o potencial bruto de uma ação, some os maiores valores possíveis de Êxito (sem Temor) ou de Êxito + Temor entre os dados que pode manter.
+
+| Dado comum | Máximo de E | Máximo de E + T |
+| --- | --- | --- |
+| d4 | 1 | 1 |
+| d6 | 1 | 1 |
+| d10 | 2 | 3 |
+| d12 | 3 | 3 |
+
+**Exemplo — Eldric:** sua Força 2 oferece 2d6 e seu Atletismo 1 oferece 1d10. Para escalar uma muralha, a pilha é 2d6 + 1d10. Mantendo dois dados, o d10 pode oferecer 2E ou 2E + 1T; o d6 pode oferecer 1E. Gastando 1 Coragem para manter o terceiro dado, acrescenta-se o outro d6.
+
+| Retenção | Máximo bruto sem Temor | Máximo bruto de E + T |
+| --- | --- | --- |
+| 2 dados | DE 3 (2 + 1) | DE 4 (3 + 1) |
+| 3 dados (1 Coragem) | DE 4 (2 + 1 + 1) | DE 5 (3 + 1 + 1) |
+
+Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
+
+A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
+
+## Evolução, níveis, Marcos e XP
+
+**Coragem:** inicia com teto 10, recebe +1 nos níveis 5, 10 e 20; bônus de Maestria respeitam o máximo absoluto 15. Maestrias especializadas ainda dependem de implementação própria.
+
+O Grau 7 e as Maestrias extraordinárias de Atributo estão em estudo. Não são necessários para a criação de nível 1.
+
+A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
+
+### Materiais para públicos diferentes
+
+Este documento concentra regras necessárias **aos jogadores**. Para a ficha jogável unificada, use o [Criador de personagem e ficha](../prototipo-ficha/); o antigo endereço `criador.html` encaminha para essa ferramenta. Procedimentos exclusivos de inimigos, gerenciamento de reservas do Narrador, preparação de conflitos e análises de balanceamento estão no [Guia do Narrador](../narrador.html). Regras históricas ou em teste são distinguidas das **DEFINIDAS**.
+
+## Parte III — Jogo narrativo
+
+### Como jogar narrativamente
+
+Declare **o que deseja alcançar** e **como seu personagem tenta fazê-lo**. Escolha as fontes pertinentes à abordagem, role a pilha e interprete os símbolos. Um Êxito pode representar a realização do objetivo; Antecipar permite reagir ou cooperar; Temor introduz tensão e oportunidade para a situação mudar. A **falha limpa** não precisa causar dano ou humilhação narrativa. Não é obrigatório usar todas as opções de posicionamento, peso ou equipamentos em toda cena. Em desafios conjuntos, as ações dos aliados podem ser coordenadas conforme as regras específicas.
+
+### Distâncias no modo narrativo
+
+Quando o grupo joga sem mapa tático, use quatro categorias de distância em vez de medir cada metro. As referências são:
+
+| Distância | Referência |
+|---|---:|
+| Perto | 0 m |
+| Médio | 8 m |
+| Longe | 16 m |
+| Muito Longe | Acima de 16 m até 32 m |
+| Fora de alcance | Acima de 32 m |
+
+Acima de 32 m, o alvo está fora de alcance no modo narrativo. Estar dentro dessa distância não concede alcance a uma arma ou técnica que não o possua. O Narrador descreve a posição relativa de personagens e objetos. No modo tático, mantenha as medidas exatas de movimento, alcance e área. A conversão de alcances específicos, deslocamentos e áreas em mudanças de faixa ainda será detalhada; essas categorias não alteram automaticamente as regras táticas.
+
+## Recuperando Vida e Armadura
+
+Para reparo de equipamento, consulte [Reparando armaduras](#reparando-armaduras).
+
+##### Descanso curto
+
+Uma pausa de 1 hora para comer, beber, conversar ou dedicar toda a hora ao reparo de uma armadura. Não recupera Vida nem Coragem naturalmente. Com [Recobrar Coragem](../pericias/recobrar-coragem.html), recupere 2 Coragens após o descanso e uma cena narrativa pertinente, respeitando suas condições.
+
+##### Descanso longo
+
+Um descanso de 8 horas, com pelo menos 6 horas de sono. Fora de um ambiente seguro, organize o acampamento e divida as tarefas sem comprometer o sono mínimo.
+
+- Dormir e recuperar-se.
+- Comer e beber água.
+- Fazer a guarda enquanto os aliados descansam.
+- Reparar a armadura durante 1 hora exclusiva.
+
+##### Sono, fome e sede
+
+| Necessidade | Mínimo diário | Privação |
+| --- | --- | --- |
+| <img src="../assets/icons/codex/necessidade-sono.svg" width="18" height="18" alt=""> Sono | 6 horas | Fadiga |
+| <img src="../assets/icons/codex/necessidade-comida.svg" width="18" height="18" alt=""> Alimentação | 1 unidade de comida | Fome |
+| <img src="../assets/icons/codex/necessidade-agua.svg" width="18" height="18" alt=""> Hidratação | 1 unidade de água | Sede |
+
+Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cada necessidade não atendida soma um nível de Desvantagem.** Use apenas o nível resultante, até −2E; considere também as demais circunstâncias desfavoráveis.
+
+| Privações | Condição | Efeito |
+| --- | --- | --- |
+| 0 | Normal | — |
+| 1 | Desvantagem | <img src="../assets/icons/codex/status-antecipar.svg" width="18" height="18" alt=""> −1A |
+| 2 | Desvantagem Absoluta | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −1E |
+| 3 ou mais | Golpe de Sorte | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −2E |
+
+**<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
+
+##### Água e comida
+
+| Suprimento | Carga no inventário | Usos |
+| --- | --- | --- |
+| <img src="../assets/icons/codex/necessidade-agua.svg" width="18" height="18" alt=""> Cantil | 1 (Leve), cheio ou vazio | 2; reabastecível |
+| <img src="../assets/icons/codex/necessidade-comida.svg" width="18" height="18" alt=""> Ração | 1 (Leve) | 1; consumida |
+
+Um cantil cheio e duas rações sustentam um personagem por dois dias e ocupam inicialmente 3 Cargas. Reabasteça o cantil em uma fonte apropriada. [Consultar suprimentos e carga](../mecanicas/capacidade-de-carga.html#suprimentos).
+
+##### Recuperação após descanso
+
+| Recurso | Recuperação no descanso longo |
+| --- | --- |
+| <img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Vida | 1 por dia; 2 com Recuperação Vigorosa |
+| <img src="../assets/icons/codex/status-coragem.svg" width="18" height="18" alt=""> Coragem | Grau de Vigor + 1, ou optar pelo reparo durante o descanso |
+
+Se estiver Saudável ou Ferido, recupere Vida pelo descanso quando permitido. Se estiver Incapacitado ou Inconsciente, primeiro receba tratamento bem-sucedido em Medicina; o tratamento pode exigir vários testes e não recupera Vida automaticamente. A dificuldade, a quantidade e a duração dos testes ainda estão em estudo; não há uma regra fixa de tratamento para esses detalhes.
+
+A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando permitida. Respeite os limites máximos dos recursos. Um reparo em uma pausa separada de 1 hora não exige descanso longo nem recupera Vida ou Coragem naturalmente.
+
+> **Resumo do descanso longo:** 8 horas, com pelo menos 6 horas de sono. Recupere Vida quando permitido e escolha entre recuperar Vigor + 1 Coragem ou reparar a armadura em 1 hora exclusiva, com materiais, ferramentas e teste.
+
+> **Exemplo:** Eldric, Ferido com 4/6 de Vida, recupera 1 e chega a 5/6. Com 2/6, Incapacitado, precisaria primeiro de tratamento.
+
+[Consultar recuperação e tratamento no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
+
+##### Outros efeitos do descanso
+
+O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativação gratuita diária. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
+
+[Consultar detalhes e pendências no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
+
+## Afecções e debilitação
+
+<a id="debilitante"></a>
+
+### Debilitante
+
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+
+### Doenças e condições climáticas
+
+ o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+
+### Venenos debilitantes
+
+ cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
+
+### Traumas físicos
+
+ a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos. Não conceder o efeito automaticamente.
+
+### Tratamento e medicamentos
+
+O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+
+Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
+
+A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. A duração de uma doença depende da enfermidade, em geral até ser efetivamente tratada com Medicina e medicamentos apropriados. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
+
+### Duração e efeitos mágicos
+
+O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
+
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+
+## Parte IV — Combate avançado e tático
+
+## Turnos e rodadas
+
+### Turnos, rodadas e protagonismo
+
+Um **turno** corresponde a uma ação de personagem jogador ou inimigo. Uma **rodada** corresponde à passagem de tantos turnos quanto o total de combatentes presentes na cena. Com 3 PJs e 3 inimigos, são 6 turnos por rodada, independentemente de quem age ou da ordem. A rodada mede o tempo do conflito; não é uma fila de iniciativa.
+
+O **protagonismo** indica qual lado tem a oportunidade de agir. Acerto Limpo permite continuar ou ceder voluntariamente a oportunidade, respeitando as condições de continuidade. A Falha Limpa encerra a ação do personagem, mas não entrega automaticamente o protagonismo aos inimigos. A oportunidade passa a um aliado elegível se, na sequência de turnos do grupo, não tiver restado Temor em ações anteriores ou se as passagens válidas por Antecipar tiverem preservado o protagonismo apesar do Temor. A passagem não apaga Temor nem impede intervenções que já sejam válidas. Uma ação com Temor residual sem passagem válida por Antecipar pode entregar a oportunidade à oposição, conforme as regras de intervenção. Quando todos os jogadores já agiram, o grupo ainda pode continuar pagando a antecipação progressiva; se não puder fazê-lo, passa a oportunidade à oposição. Inimigos podem encadear ações conforme suas regras de Antecipar e, quando não puderem passar a oportunidade, devolvem o protagonismo aos jogadores.
+
+Temor pode abrir intervenção ou contra-ataque e alterar o protagonismo. Um contra-ataque que constitui ação conta como turno; transferência de símbolos, simples passagem de oportunidade e intervenção narrativa sem ação de combatente não acrescentam turnos. Mantêm-se os custos e oportunidades válidas da oposição: Temor disponível não concede ação gratuita.
+
+### Falha Limpa e continuidade do protagonismo
+
+**Turnos anteriores sem Temor:** Um aliado acerta sem Temor. Você tenta agir, mas obtém uma Falha Limpa. A oportunidade passa a outro aliado elegível, sem que o inimigo ganhe um turno apenas porque você falhou.
+
+**Temor com Antecipar:** Um aliado mantém Temor, mas utiliza Antecipar para passar validamente a oportunidade a você, preservando o protagonismo. Se você obtiver uma Falha Limpa, pode passar a oportunidade a outro aliado elegível. O Temor anterior não desaparece.
+
+**Quando o inimigo recupera a oportunidade:** Se a oposição receber uma oportunidade válida e agir, a sequência anterior se encerra. Uma Falha Limpa não cancela intervenções nem permite ignorar os custos de convocação de aliados que já participaram.
+
+### Por que agir em conjunto?
+
+Nem toda ameaça pode ser vencida por um personagem isolado. Uma criatura extraordinária, um inimigo muito bem protegido ou uma formação defensiva pode apresentar uma dificuldade superior ao que sua pilha de dados é capaz de alcançar. Nesses casos, insistir em ataques individuais pode não produzir resultado algum, por melhores que sejam as suas faces.
+
+Como a DE dos adversários é desconhecida, observe o resultado das tentativas do grupo. Se suas ações individuais não forem suficientes, considere reunir aliados em uma única ação. Os valores numéricos dos exemplos a seguir servem para ensinar a regra, não para indicar que o Narrador os revela durante a partida.
+
+A ação em conjunto permite unir esforços em uma única tentativa. Cada participante escolhe uma abordagem pertinente ao mesmo objetivo, rola sua própria pilha e mantém os dados dentro de seus limites. Os resultados válidos são reunidos para a resolução conjunta contra a dificuldade do alvo. Dessa forma, a cooperação permite alcançar dificuldades que seriam impossíveis individualmente, sem aumentar o limite de dados de uma ficha.
+
+Cooperar também exige escolhas. O grupo investe o turno de cada participante em uma única ação, precisa lidar com o Temor obtido e pode precisar gastar Antecipar para convocar aliados. Não é uma ação extra gratuita nem a soma de ataques independentes já resolvidos. Personagens de especialidades diferentes podem contribuir para um objetivo comum, desde que suas ações sejam pertinentes e respeitem as habilitações aplicáveis.
+
+#### Exemplo: uma defesa impossível de superar sozinho
+
+Imagine uma ameaça com DE 13. Três Aprendizes rolam suas próprias pilhas, incluindo a fonte de Atributo exigida. Para este exemplo, cada um pode manter dois d10, sem gastar Coragem para retenção extra e sem outros bônus. Cada participante pode alcançar no máximo seis símbolos válidos nessas condições. Um ataque individual não alcançaria 13, e dois participantes juntos chegariam no máximo a 12.
+
+| Participante | Resultado final individual | Contribuição para o acerto |
+|---|---|---:|
+| Aprendiz 1 | ᛋ 3E + ᚦ 1T | 4 |
+| Aprendiz 2 | ᛋ 3E + ᚦ 1T | 4 |
+| Aprendiz 3 | ᛋ 4E + ᚦ 1T | 5 |
+| **Total conjunto** | ᛋ 10E + ᚦ 3T | **13** |
+
+Os três resultados são reunidos: ᛋ 10E + ᚦ 3T = 13. O grupo alcança a DE e obtém um Acerto Misto, considerando esses símbolos finais. A defesa foi superada por uma única ação em conjunto, que conta três turnos. Os três Temores continuam trazendo risco.
+
+#### Ação em conjunto e custo progressivo de Antecipar
+
+Quando dois ou três personagens realizam uma ação em conjunto, cada um contribui com sua própria rolagem para uma única resolução. Cada participante investe um turno. Assim, uma dupla consome dois turnos e um trio consome três, sem realizar ataques sucessivos.
+
+**Começando a sequência.** A primeira ação em conjunto de cada sequência de protagonismo não exige Antecipar para reunir os participantes. Isso não dispensa os custos das Perícias, dos equipamentos ou de outras ativações.
+
+**Mantendo o protagonismo.** Para continuar a sequência, os participantes podem usar os símbolos Antecipar que obtiveram para chamar outros aliados. O custo depende de quantas vezes o aliado convocado já participou desde a última ação efetiva da oposição. A cada participação anterior, o custo dobra.
+
+| Participações anteriores do aliado | Custo para convocá-lo |
+|---|---:|
+| 0 | ᚨ 1A |
+| 1 | ᚨ 2A |
+| 2 | ᚨ 4A |
+| 3 | ᚨ 8A |
+| 4 | ᚨ 16A |
+
+**Formando o grupo.** A formação pode acontecer em etapas: os aliados convocados rolam e podem reunir seus próprios Antecipar para chamar outro personagem, até o limite de três participantes em ataques conjuntos. Ninguém pode antecipar a si mesmo. Cada símbolo gasto na convocação não pode também anular Temor, gerar Êxito ou financiar outra convocação.
+
+**Quando os custos reiniciam?** Quando um adversário age, a sequência do grupo termina e os custos de antecipação são reiniciados. O fim de uma rodada, ou a simples transferência de oportunidade sem ação efetiva do adversário, não reinicia esses custos. Passar a oportunidade não elimina o Temor restante.
+
+[Consultar o exemplo completo de cinco jogadores cooperando e a convocação em etapas](../mecanicas/index.html#turnos-rodadas).
+
+#### Como os inimigos agem?
+
+Os inimigos também podem cooperar, antecipar aliados e formar ações conjuntas, seguindo uma lógica semelhante à dos jogadores. O Narrador dispõe ainda de uma reserva pública de Temor, distinta das reservas locais dos inimigos, utilizada para convocar combatentes e administrar oportunidades conforme as regras da oposição. Os custos, exceções de Liderança e chefes compostos estão no [Guia do Narrador — intervenção e protagonismo](../narrador.html#intervencao).
+
+Perícias, magias e condições com duração em turnos contam ações; as que duram rodadas contam ciclos equivalentes ao total de combatentes presentes. Entradas e saídas durante a rodada, ações conjuntas que cruzam o limite de rodada e expirações específicas ainda precisam de definição.
+
+O uso de Coragem e técnicas continua sujeito a seus custos específicos; agir mais de uma vez não concede recursos extras.
+
+## Resolvendo dano
+
+Defesa, Integridade e Vida são recursos diferentes. Resolva um ataque comum nesta ordem:
+
+1. **Defesa.** Compare o resultado válido à DE do alvo. Falha não causa dano de ataque nem desgaste da armadura.
+2. **Dano do acerto.** Calcule o dano e aplique as reduções e proteções pertinentes.
+3. **Integridade.** Desconte primeiro a Integridade disponível da armadura.
+4. **Vida.** Converta apenas o excedente pela tabela de dano à Vida; sem armadura, converta o dano restante.
+
+Efeitos de dano direto à Vida e procedimentos especiais seguem suas próprias regras.
+
+<a id="equipamentos-integridade-e-dano"></a>
+
+<a id="integridade-das-armaduras-e-dano-de-ataques"></a>
+
+##### Dano à Integridade
+
+Consulte [Peso, DE e Integridade das armaduras](#integridade-das-armaduras) para Integridade e modificadores; [afinidades de ataque](#afinidade-peso) para Vantagens e Desvantagens.
+
+Após acertar um ataque, o dano básico à Integridade da armadura é **E válidos + 1 por par completo de T não anulados**, salvo efeitos específicos. Contra armadura Muito Pesada, o dano físico dos Êxitos à Integridade é reduzido à metade e o Temor não causa dano à Integridade; consulte [Peso, DE e Integridade das armaduras](#integridade-das-armaduras).
+
+> **Exemplo — Dano à Integridade**
+>
+> 2 Êxitos + 1 pelos dois Temores não anulados = **3 de dano à Integridade**.
+>
+> Uma armadura Leve de 4/4 passa para **1/4**.
+
+##### Dano à Vida
+
+Para um ataque acertado, queda ou outro perigo ambiental, converta o dano positivo que atinge a Vida pela escala abaixo, seja contra um alvo sem armadura equipada ou após esgotar a Integridade. Dano zero não retira Vida. Efeitos que causam dano direto à Vida seguem suas próprias regras. Hemomancia G2 é um ataque que converte o dano redirecionado à Vida pela escala comum abaixo.
+
+| Dano restante | Vida perdida |
+|---|---|
+| 0 | 0 |
+| 1–4 | 1 |
+| 5–8 | 2 |
+| 9–17 | 3 |
+| 18–26 | 6 |
+| 27–35 | 9 |
+| 36–44 | 12 |
+
+A partir de 9 de dano inteiro, cada bloco completo de 9 causa 3 pontos de Vida; desconsidere o resto. Não há teto geral de 3 Vida. Exemplo: 18 causa 6 Vida; 26 também causa 6.
+
+Ataques que falham não desgastam a armadura. Após determinar o dano de um ataque, queda ou perigo ambiental e aplicar as reduções e demais proteções pertinentes, desconte primeiro o dano da Integridade disponível da armadura equipada. Se a Integridade chegar a zero e sobrar dano, converta somente o excedente pela tabela de dano à Vida. Sem armadura, converta todo o dano restante pela mesma tabela. Efeitos de dano direto à Vida mantêm suas regras próprias.
+
+> **Exemplo — Eldric recebe 8 de dano:** Eldric tem 6/6 de Vida e uma armadura Leve com 3/4 de Integridade. Após as proteções, recebe 8 de dano: a armadura perde seus 3 pontos restantes, chega a 0/4 e sobram 5 de dano. Pela tabela, perde 2 Vida e fica Ferido (4/6, −1A).
+
+##### Quedas e perigos ambientais
+
+Ar Leve (G2) reduz 4 m da altura considerada para o dano mesmo em falha; recompor a pilha conforme a altura efetiva. A queda progride 8 m por turno. O efeito de Ar não subtrai diretamente dano; a relação com redução defensiva convencional e valores superiores está em revisão. Uma queda de 24 m permite conjurar G3 (2 turnos totais) antes do impacto.
+
+Quando você corre o risco de cair ou aciona o gatilho de um perigo ambiental, o Narrador informa a dificuldade (DE) e solicita um teste defensivo conforme a reação descrita.
+
+A combinação defensiva deve corresponder à reação descrita e respeitar as regras gerais de composição de Aptidões. Atletismo + Agilidade pode servir para saltar para um local seguro; Atletismo + Destreza, para agarrar um apoio com precisão; Atletismo + Força, para sustentar o corpo ao segurar uma borda. São exemplos, não uma lista fechada. O Narrador valida a pertinência das Aptidões.
+
+Se alcançar a DE, você evita o perigo e não sofre dano. Se falhar, o Narrador rola o dano: aplique a redução do seu teste. Cada Êxito válido reduz 1 de dano; cada par completo de Temores válidos e não anulados reduz mais 1, até zero. Um Temor isolado não reduz dano.
+
+> **Exemplo — Uma caverna instável**
+>
+> **Narrador:** Enquanto vocês atravessam a caverna, escutam um forte estalo vindo do teto. Pequenos fragmentos de pedra começam a cair. Eldric, como você reage?
+>
+> **Eldric:** Vou tentar saltar para o lado!
+>
+> **Narrador:** Faça um teste de Atletismo + Agilidade contra DE 6.
+>
+> **Eldric:** Tirei dois Êxitos e um Temor.
+>
+> **Narrador:** Você tenta se esquivar, mas uma estalactite se desprende do teto e atinge seu ombro. Rolei 5 de dano. Seu teste reduz 2, restando 3 de dano. Quanto de Integridade ainda possui sua armadura?
+>
+> **Eldric:** Minha armadura leve está danificada. Só tenho 2 de Integridade.
+>
+> **Narrador:** O impacto esgota a Integridade da sua armadura. Sobra 1 de dano, então você perde também 1 ponto de Vida.
+
+> **Resumo:** DE 6; teste 2E + 1T (falha); 5 de dano − 2 de redução = 3; 2 absorvidos pela Integridade; 1 excedente = 1 Vida perdida.
+
+Quedas e demais perigos ambientais utilizam a mesma regra de aplicação de dano dos ataques: a Integridade disponível da armadura absorve primeiro o dano restante, e somente o excedente é convertido pela tabela de dano à Vida.
+
+Consulte [Quedas](../mecanicas/quedas.html) e [Perigos ambientais](../mecanicas/perigos-ambientais.html) nas Mecânicas, ou os procedimentos no [Livro do Mestre](livro-do-mestre.md#quedas-e-perigos-ambientais).
+
+<a id="descansos"></a>
+<a id="descanso-curto-e-descanso-longo"></a>
+
+## Defesa natural e armaduras
+
+### Como calcular sua DE defensiva natural
+
+A DE defensiva natural representa a capacidade de um personagem humanoide de evitar ou resistir a um ataque antes dos modificadores de equipamento e outros efeitos.
+
+| Aptidão | Contribuição para sua defesa | Exemplo |
+|---|---|---|
+| ◇ Agilidade e ◇ Vigor | +1 DE a cada 2 Graus somados | 2 + 3 Graus = +2 DE |
+| Base natural | 2 DE | Todos os Atributos G0 = 2 |
+
+Some a base 2 e os pares completos de Graus de Agilidade + Vigor: **DE natural = mínimo(8; 2 + piso((Agilidade + Vigor)/2))**.
+
+**DE natural de 2 a 8 [DEFINIDO].** Atletismo não entra no cálculo. Aplique a armadura depois; mínimo final 0.
+
+<a id="afinidade-peso"></a>
+
+Consulte [Peso, DE e Integridade das armaduras](#integridade-das-armaduras) para os modificadores de equipamento e reparos.
+
+### Afinidade entre peso do ataque e armadura do alvo [DEFINIDO — SRD v0.68]
+
+| Ataque / Armadura equipada do alvo humanoide | Leve | Média | Pesada ou Muito Pesada |
+|---|---|---|---|
+| **Leve** | Normal | Vantagem (+1A) | Desvantagem (−1A) |
+| **Médio** | Vantagem (+1A) | Desvantagem (−1A) | Normal |
+| **Pesado** | Desvantagem (−1A) | Normal | Vantagem (+1A) |
+
+**Regra de referência:** contra humanoides, a coluna da matriz decorre **exclusivamente da armadura equipada**, não da carga do inventário. Peças Muito Leves legadas contam como Leves; Muito Pesada conta como Pesada. O peso tático de cada ataque depende de armas, Perícias e abordagem. Requisitos, efeitos, dados e Vantagens de especializações existentes não se alteram.
+
+O peso de combate depende da armadura, não da mochila. Runa Espinhos contam como Pesados. Sem armadura, o Narrador resolve a situação, pois não há uma categoria automática.
+
+**Criaturas:** o Narrador considera **tamanho/porte natural, Força e Vigor**, com a referência de 50% ainda sem fórmula operacional aprovada. Humanoides inimigos seguem a armadura. **PENDENTE:** tratamento de humanoides sem armadura, cálculo do peso natural de monstros e formas druídicas. Não conceder automaticamente bônus por um critério não decidido.
+
+### Afinidades específicas de armas de longo alcance
+
+| Arma | Leve | Média | Pesada ou Muito Pesada |
+|---|---|---|---|
+| Arco Curto | −1A | +1A | 0 |
+| Arco Longo | −1A | 0 | +1A |
+| Besta de uma mão | 0 | 0 | 0 |
+| Besta de duas mãos | −1A | 0 | +1A |
+
+Armas com tabela própria usam esta em vez da matriz geral. A Perícia em Armas de Longo Alcance remove apenas a Desvantagem natural de peso, mantendo as Vantagens. Besta Pesada e Zarabatana ainda têm afinidades específicas pendentes. Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
+
+### Defesas especiais e em conjunto
+
+Monstros extraordinários não humanoides seguem suas regras próprias de defesa. A DE conjunta também possui regras próprias e teto 30. Consulte o Guia do Narrador para a referência de desafios e defesas coletivas.
+
+## Vantagem, Desvantagem e peso
+
+**DE = Dificuldade de Êxito.** O tipo de ataque e a **armadura equipada do alvo humanoide** produzem condições de Vantagem ou Desvantagem, conforme a matriz abaixo. Contra criaturas não humanoides, o Narrador considera porte e classificação de peso natural, não carga do inventário.
+
+### Condições da ação
+
+| Condição | Efeito |
+|---|---|
+| **Golpe Certo** (somente quando habilitado) | **+2E totais**, substituindo o +1E da Vantagem Absoluta |
+| Vantagem absoluta | +1E |
+| Vantagem | +1A |
+| Normal | Nenhum |
+| Desvantagem | −1A |
+| Desvantagem absoluta | −1E |
+| Ação de Sorte | −2E |
+
+**Não confundir Vantagem com +1E**: a Vantagem comum concede **Antecipar**, não Êxito automático. Estado situacional e afinidade de peso/arma são fontes distintas e podem interagir conforme as regras; condições ambientais iguais não se acumulam livremente.
+
+**Debilitante** reduz Graus de Aptidões em vez de modificar diretamente os símbolos da rolagem. Veja [Afecções e debilitação](#debilitante). Traumas de Práticas exigem dano efetivo à Vida e Perícia habilitadora; consulte [Golpe Traumático](../pericias/golpe-traumatico.html).
+
+Consulte [Afinidade entre peso do ataque e armadura do alvo](#afinidade-peso) para a matriz de ataque e armadura.
+
+### Criatividade em combate e fora dele
+
+**No conflito**, um ataque leve pode explorar passagem estreita, um ataque pesado pode tentar deslocar um obstáculo, e o grupo pode combinar Força + Atletismo, Inteligência + Engenharia ou outros recursos pertinentes para atingir o objetivo. Uma terceira fonte depende da Perícia habilitadora.
+
+**Fora do conflito**, a mesma lógica permite construir proteções, investigar ruínas, negociar, atravessar terreno, improvisar ferramentas ou resgatar um aliado. **Nenhum exemplo concede bônus automático**; o Narrador avalia a Dificuldade de Êxito, a posição, as fontes e as consequências. O peso pode ser uma vantagem real para um objetivo e um inconveniente para outro.
+
+## Combate Coordenado
+
+### Combate Coordenado [DEFINIDO — SRD v0.120]
+
+**Combate Coordenado** é uma mecânica geral, disponível a jogadores e inimigos, não uma Perícia comprável. Para compartilhar defesa, os participantes devem declarar que estão unidos em uma dupla, trio ou grupo e atuar efetivamente de forma coordenada. Estar apenas na mesma cena ou pertencer ao mesmo lado não basta. A formação começa quando dois ou mais combatentes declaram que vão agir coordenadamente em combate. **Raio máximo da formação: 5 m.** O centro do raio é o combatente da formação que estiver mais ao meio dos demais, não um ponto fixo no terreno nem necessariamente o Líder. Se dois combatentes estiverem igualmente ao centro, escolha aquele que estiver mais próximo do integrante mais distante da formação. Sempre que o posicionamento dos integrantes mudar, considere novamente qual combatente está mais ao meio e meça o raio de 5 m a partir dele. A formação se dissolve quando qualquer integrante sai do raio de 5 m ou quando seus integrantes atacam alvos principais diferentes em ações que não sejam de área. Declarar, redeclarar ou dissolver a formação é gratuito: não consome Coragem, Antecipar, Temor, ação ou turno adicional. Os custos próprios de ações conjuntas, técnicas e convocações permanecem inalterados. A partir da dissolução, todos voltam às suas DE individuais; para voltar a compartilhar a defesa, os interessados declaram novamente a coordenação. A mudança do centro, por si só, não dissolve a formação se todos permanecem dentro do raio.
+
+#### Por que lutar em formação?
+
+Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a eficiência de uma ação individual. Ao protegerem uns aos outros, os personagens somam suas defesas; ao declararem uma ação conjunta, podem reunir seus resultados para superar uma DE elevada. Uma dupla com DE 6 e 7, por exemplo, passa a ter DE 13 enquanto permanecer coordenada. A cooperação exige atenção ao posicionamento, aos custos de Antecipar e aos riscos de Temor: reunir-se não garante acerto nem elimina consequências.
+
+**A oposição também reage.** Lembre-se de que os inimigos também podem reagir. Eles podem declarar suas próprias formações, somar suas DE, realizar ações conjuntas ou procurar separar os integrantes da formação adversária por meio de movimentação, condições e técnicas já habilitadas. Estar próximo também pode expor vários aliados ao mesmo efeito de área, conforme a área realmente atingida. Nenhuma dessas respostas concede ação, dano ou penalidade automática: respeitam-se as regras de protagonismo, Temor, alcance e resolução. Coordenar-se deve ser uma escolha tática, não uma obrigação permanente.
+
+**DE coordenada = mínimo(30; soma das DE defensivas dos participantes).** Use a DE defensiva individual vigente de cada integrante, com os modificadores aplicáveis, sem repetir bônus já incluídos. A soma é a defesa da formação; o teto absoluto é 30. A DE de cada ficha permanece distinta quando o combatente não está em formação. Se a formação se dissolver, a soma deixa de valer; uma nova formação declarada utiliza somente seus integrantes elegíveis.
+
+**Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados em uma única resolução, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
+
+**Ficha coletiva:** Uma ficha coletiva de inimigos representa um único combatente: uma rolagem, um turno e uma única Vida. Não confunda essa unidade com inimigos independentes em formação ou com um chefe excepcional que realiza ações conjuntas. A criação dessas fichas e a interpretação das baixas cabem ao Narrador. Consulte [Criação de inimigos, monstros e criaturas](livro-do-mestre.md#criação-de-inimigos-monstros-e-criaturas).
+
+| Formação | Fichas | DE defensiva | Rolagens |
+|---|---|---|---|
+| Três inimigos separados | 3 fichas | 4, 5 e 6 | Individuais |
+| Três inimigos em formação | 3 fichas | 15 (4 + 5 + 6) | Individuais; somadas se declararem ação conjunta |
+| Grupo de inimigos (ficha única) | 1 ficha | DE do grupo, até 30 | Uma rolagem e um turno por ação |
+| Dupla de jogadores | 2 fichas | Ex.: 7 + 8 = 15 | Uma rolagem por PJ, somadas na ação conjunta |
+
+**Exemplo:** três combatentes com DE 11, 10 e 12 declaram um trio. A soma é 33, mas a DE coordenada fica em 30. Dois jogadores com DE 7 e 8 declaram uma dupla: a DE da formação fica em 15. Ao atacar em conjunto, ambos rolam e somam os resultados pertinentes; a resolução simultânea conta dois turnos.
+
+**Dano e alvos:** preserva-se a regra de que um ataque de alvo único escolhe uma ficha alvo; área que alcance a DE coordenada e cubra combatentes separados pode afetar cada ficha atingida, enquanto uma ficha coletiva ou um chefe composto de uma única ficha recebe uma única aplicação de dano pela área. Combate Coordenado não concede dano, dados, Coragem, Temor ou ativações extras automaticamente. A declaração de formação não substitui as condições de convocação da ação conjunta.
+
+Os procedimentos específicos de criação de fichas coletivas são tratados no Livro do Mestre.
+
+Referências experimentais para preparar DE sem ficha pertencem ao [Guia do Narrador](../narrador.html#dificuldades).
+
+## Provocar
+
+### Provocar: ação tática básica
+
+Provocar é uma ação tática básica, acessível a qualquer personagem, sem comprar Perícia nem pagar um custo adicional próprio de Coragem. Declare a intenção de atrair a atenção de um inimigo e faça um teste de Influência, respeitando a composição normal da pilha. Compare o resultado à DE do inimigo, que permanece oculta durante o conflito.
+
+- Se igualar ou superar a DE, o inimigo fica provocado por você durante uma rodada. Se falhar, não estabelece novo foco; resolva o Temor e o protagonismo normalmente.
+- Enquanto provocado, o inimigo deve atacar o provocador sempre que puder realizar um ataque válido contra ele. Isso não concede alcance, deslocamento ou ação extra.
+- Ao atacar o provocador, o inimigo recebe Vantagem (+1A). Se atacar validamente um aliado do provocador, recebe Desvantagem (−1A). Aplique o modificador conforme o alvo real de cada ataque.
+- Uma nova provocação bem-sucedida por outro personagem substitui o foco anterior. Uma falha não desfaz o foco existente.
+
+**Exemplo:** Eldric tenta proteger um aliado. Obtém resultado 3 contra a DE 3 de um inimigo, portanto provoca. Durante a rodada, a criatura deve atacá-lo se puder realizar um ataque válido, com +1A. Se excepcionalmente puder atacar o aliado em vez dele, recebe −1A. Resultado 2 não estabeleceria novo foco.
+
+### Provocar e atacar
+
+Você também pode declarar que deseja provocar e atacar, combinando Influência com os dados da arma pertinente. O mesmo teste precisa alcançar a DE para que o ataque e a provocação funcionem; não é uma ação adicional.
+
+### Provocação em área
+
+A provocação em área combina Influência + Apresentação. Escolha a área antes de rolar: 8 × 8 sem penalidade, 16 × 16 com Desvantagem e 32 × 32 com Desvantagem Absoluta. Compare o mesmo resultado final à DE de cada inimigo na área. Os atingidos ficam provocados por uma rodada; o Temor não se multiplica pelo número de alvos. Unidade espacial, geometria e distribuição do Temor local entre alvos permanecem em revisão.
+
+A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
+
+Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SRD v0.44, seção 0-R](srd-continuidade-v0.44.md).
+
+## Características de armas, golpes e magias
+
+### Como ativar características
+
+Ao atacar com uma arma equipada, escolha uma característica que a arma possua e para a qual você tenha a Perícia correspondente. A ação deve atingir a DE. Em acerto comum, a ativação custa 1 Coragem; em crítico, uma característica é gratuita e uma segunda pode ser ativada pelo custo normal. Com a Especialização na família da arma e a Perícia habilitadora, uma característica é gratuita no acerto comum; no crítico, até duas características diferentes são gratuitas e uma terceira diferente pode custar 1 Coragem. Características passivas não exigem ativação; a mesma característica não é ativada duas vezes para acumular seu efeito. Respeite as exceções e os gatilhos específicos.
+
+**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Desvantagem de movimento; para se libertar, superar a DE de quem está agarrando. **Derrubar:** alvo caído; gastar 4 movimentos para levantar ou realizar golpe em Desvantagem (−1A). **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
+
+[Consultar características de combate](../mecanicas/caracteristicas-de-combate.html).
+
+## Armas, alcance e efeitos
+
+### Inventário e técnicas de combate
+
+Armas podem estar empunhadas, no acesso rápido ou no inventário. Armas de uma mão ocupam uma mão; armas de duas mãos ocupam ambas. Escudos empunhados ocupam uma mão. Por padrão, armas Leves e Médias ocupam uma mão e Pesadas ocupam duas, salvo empunhadura específica. A posição do item não altera a Carga; itens de acesso rápido não ocupam mãos nem ampliam a capacidade de Carga.
+
+| Posição da arma | Sem Saque Rápido | Com Saque Rápido |
+|---|---|---|
+| Empunhada | Sem penalidade | Sem penalidade |
+| Acesso rápido | −1E | Gaste 1A da ação para evitar −1E; sem A, mantém −1E |
+| Inventário | −2E | −1E, sem gastar A |
+
+[Saque Rápido](../pericias/saque-rapido.html) é uma Perícia passiva de 1 XP, com requisitos Agilidade 2, Destreza 1 e Disciplina 2. Para detalhes de troca, coleta e armazenamento, consulte [Inventário e acesso rápido](../mecanicas/inventario-e-acesso-rapido.html). Desarmar está descrito em Características de armas, golpes e magias.
+
+
+**Golpe Fulminante [DEFINIDO — 24/11/2026]:** 1 XP, Ativa. Requisitos: Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo. Gasta 1 Coragem antes da rolagem, elevando um dado da arma corpo a corpo habilitada (d6→d10; d10→d12; d12→2d12), até 9 dados rolados. No acerto cada Temor mantido não anulado causa 1 dano, sem cancelar transferência aos inimigos. Arremesso utiliza Disparo Fulminante. Pugilismo não cria dado de arma para socos sem equipamento. **Declaração de ataque:** somar e pagar antecipadamente as ativações de Perícias, características e recursos declarados (incluindo retenção adicional), respeitando saldo e teto de 5 Coragens gastas por turno do jogador. Ex.: Fulminante 1 + característica de Armas Médias 1 + Colossal 1 + retenção 1 = 4 Coragens. Falha não devolve; recuperação geral de crítico é creditada uma única vez e não restaura o teto de gasto. Manter gatilhos e custos de cada técnica, sem automatizar geometria pendente de Colossal.
+
+[SRD v0.112](srd-continuidade-v0.112.md).
+
+
+Consulte a [regra de Golpe Colossal](#golpe-colossal-regra) para ataques com alvos adicionais.
+
+
+
+
+
+Características de armas, manobras e efeitos de magia possuem habilitações próprias. Cravar exige a Perícia de peso correspondente mesmo em crítico. Consulte [Características de combate](../mecanicas/caracteristicas-de-combate.html).
+
+
+**Catálogo de armas e projéteis [DEFINIDO — SRD v0.116, 24/11/2026]:** Katana (Cortante, Ruptura) e Naginata (Longa, Cortante) são Médias, com carga convencional de 2 e preço de 5 VT cada. Espada Longa e Lança são as referências de preço, respectivamente. A Naginata mantém 2 m por Longa. Dado e empunhadura de ambas ainda pendentes; d10 e 2M são propostos, assim como 1 m para Katana. Os tipos de projéteis definidos nesta etapa são Cortante e Ruptura. Efeitos, distribuição por família, preços e procedimento de ativação próprios ainda pendentes. [SRD v0.116](srd-continuidade-v0.116.md).
+
+
+**DEFINIDO — Zarabatana:** seus dardos não possuem Cortante nem Ruptura. Não causam dano à Integridade de armaduras nem dano direto à Vida, inclusive no crítico. Com a Perícia em Armas de Longo Alcance (Disciplina 1 + Destreza 2), o personagem pode declarar Envenenar por 1 Coragem antes da rolagem; ao atingir a DE com dardo preparado, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem exigir Sangramento prévio. A falha não devolve o gasto; recuperação crítica normal, sem gratuidade adicional da Especialização para esta ativação de custo fixo. Sem Perícia, dardo preparado ou pagamento, não aplica o efeito. Não concede veneno gratuito; doses, munição e duração individual permanecem sob controle manual.
+
+
+
+O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance, sua composição e suas Perícias determinam a ação. A profissão do jogador não impõe um estilo fixo. Veja a matriz de Vantagem/Desvantagem do capítulo Vantagem, Desvantagem e peso.
+
+**Peso da arma e dados não são a mesma coisa [DEFINIDO].** O peso físico de inventário não determina a quantidade dos dados; a categoria de ataque determina o dado-base. O confronto favorável entre o peso do ataque e o peso do alvo concede **+1A pela Vantagem natural** sem a Perícia. **Manejo Perfeito [DEFINIDO — v0.104]:** Perícia passiva, sem custo de ativação; custa **1 XP**, exige **Especialização em Disciplina + Destreza 2**. Ao utilizar a arma correta contra oponente que tenha Desvantagem contra ela, aplica **Vantagem Absoluta (+1E)** em lugar do +1A do mesmo confronto; não acumula automaticamente ambos. Se a ação **já** estiver em Vantagem Absoluta, aplica **Golpe Certo (+2E no total)**. **Arma Certa foi removida como Perícia separada.** Ver [SRD v0.87](srd-continuidade-v0.87.md).
+
+**DEFINIDO — SRD v0.162:** arma Leve adiciona 1d6, Média 1d10 e Pesada 1d12 com a Perícia correspondente. Sem a Perícia, ainda adiciona um dado, reduzido para 1d4, 1d6 ou 1d10, respectivamente. A categoria, peso físico, alcance e propriedades não mudam; características continuam exigindo habilitações aplicáveis. Preservar regras especiais de munição, armas de fogo e demais exceções até revisão específica.
+
+### Características e usos das armas
+
+| Tipo | Propriedade possível | Limite |
+|---|---|---|
+| **Cortante** | **Sangramento superficial** habilitado | Aplica o **estado Sangrando mesmo através da armadura**, exceto contra Muito Pesada; a condição **não reduz Vida** nem causa dano periódico por si só |
+| **Ruptura** | Em acerto, cada Temor não anulado vale **1 dano à Integridade** da armadura, substituindo `⌊T/2⌋` (não soma os dois) | Não ignora armadura nem acrescenta dano direto à Vida. Contra Muito Pesada, Temor não causa dano físico. Escudo Arcano Psíquico ativo ou bloqueio físico frontal anula essa propriedade, não o dano básico |
+| **Cravar** | Arma Média ou Pesada fica presa ao escudo físico após **acertar a DE** e **ativar a característica com a Perícia de arma correspondente, inclusive no crítico** | Declare **1 Coragem** por tentativa, respeitando Especialização e recuperação normal de crítico. Sem a Perícia, não ativa. Escudo Pesado exige arma Pesada. **Cada arma cravada aplica −1E cumulativo** em Levantar Escudo; o peso de cada arma presa é carregado com o escudo |
+| **Pesada** | Derrubar, com manobra ou crítico apropriado | Não derruba em toda rolagem |
+| **Longa** | Criar espaço, afastar ou desengajar com Antecipar especial | Custo e procedimento da técnica dependem de habilitação |
+| **Dupla empunhadura** | Combinar armas com Atributo, com Perícia | Não ganha Vantagem absoluta gratuitamente; dificulta uso de escudo |
+
+**Cravar [DEFINIDO — SRD v0.115]:** é uma característica ativa, não uma reação gratuita nem um acerto automático. A arma precisa possuir Cravar e ser Média/Pesada; o ataque precisa **alcançar a DE**; exige a **Perícia de Armas Médias/Pesadas pertinente, mesmo no crítico**. Declare a ativação e pague **1 Coragem antes da rolagem**, salvo benefício de Especialização aplicável. O crítico mantém a recuperação normal de Coragem, mas não substitui a Perícia. A arma não fere diretamente a Vida por Cravar: ela permanece presa ao escudo físico. Escudo pesado só pode ser cravado por arma pesada. **DEFINIDO — SRD v0.79:** a penalidade é **−1E por arma cravada e cumulativa**, aplicada somente quando o defensor executa **Levantar Escudo**, não nos demais testes. O peso extra acompanha o escudo até abandono ou retirada de cada arma. A retirada por teste combinado e DE conforme peso está definida na sequência. **DEFINIDO — v0.79, opções A e B:** o personagem pode tentar retirar uma arma cravada **mesmo com as duas mãos ocupadas**. Em sucesso, se tiver uma **mão livre**, recebe a arma diretamente nessa mão, sem nova ação de coleta; **sem mão livre, a arma cai no chão**. O resultado de falha não muda: ela permanece cravada. **DEFINIDO — SRD v0.79, opção A:** a retirada exige **uma ação própria do personagem**, separada de Levantar Escudo ou de qualquer outra ação, mesmo se o teste falhar. **PENDENTE DE IMPLEMENTAÇÃO:** vínculo automático entre fichas.
+
+**Retirar Cravar [DEFINIDO — SRD v0.79, corrige v0.78]:** para retirar do escudo a arma presa, o personagem deve **alcançar a DE correspondente ao peso da arma**, limitada a **DE 4**. **DEFINIDO — correção autoral SRD v0.79 (17/11/2026):** deve combinar **uma Prática — Disciplina ou Atletismo — com um Atributo — Força, Vigor ou Destreza**, conforme a ação. São válidos **Disciplina + Força, Disciplina + Vigor, Disciplina + Destreza, Atletismo + Força, Atletismo + Vigor ou Atletismo + Destreza**. Essa retirada específica não permite substituir essas fontes por outras nem rolar apenas uma delas. A escolha precisa ser pertinente e respeitar os graus/dados normais. Esta regra substitui o procedimento anterior mais aberto. Não exige Perícia em Armas Médias/Pesadas nem crítico adicional. **Sucesso:** a arma se desprende do escudo. **Se o personagem tiver uma mão livre, a arma passa imediatamente para essa mão**, sem ação adicional de coleta; **se estiver com as duas mãos ocupadas, a arma cai no chão**, sem passar automaticamente à sua posse. Em ambos os casos, elimina **apenas o −1E correspondente a essa arma** em Levantar Escudo e o peso da arma deixa de contar como preso ao escudo. As demais armas eventualmente cravadas continuam impondo −1E cada uma. **Falha:** a arma continua cravada. **DEFINIDO — SRD v0.79:** DE de retirada por peso da arma: **Leve 1; Média 2; Pesada 3**, teto geral de **DE 4**. A tabela de retirada para arma Leve não concede habilitação para aplicar Cravar com arma Leve; a aplicação continua restrita a arma Média/Pesada com os gatilhos aprovados. No protótipo, a ação é rolada na seção do escudo e a alteração de inventário só é confirmada após o sucesso. Custos adicionais não foram criados pela revisão. **DEFINIDO — opção A (SRD v0.79):** cada tentativa de retirar uma arma cravada exige **gastar uma ação própria do personagem**; não pode ser incorporada à ação de **Levantar Escudo** ou a outra ação, nem se torna gratuita em caso de falha. **DEFINIDO:** sem mão livre, a retirada pode ser tentada normalmente, mas a arma cai no chão em caso de sucesso; com mão livre, ela vai para a mão de quem a retirou. Não criar custo ou penalidade adicional pelo resultado sem mão livre.
+
+**Sangramento:** a propriedade cortante habilitada aplica o **estado Sangrando ao alvo, ignorando a armadura apenas para estabelecer a condição, exceto contra armadura Muito Pesada, que é imune a Sangramento**. Não reduz Vida, não acrescenta dano imediato nem periódico e não cria penalidade automática. O **dano normal do golpe**, se existir, continua passando por escudo, Integridade de armadura e eventual excedente; somente **o estado**, não o dano físico, ignora a armadura. A condição exige os gatilhos e habilitações do efeito, não é automática para todo ataque cortante.
+
+O estado Sangrando **permite aplicar veneno fisicamente** (por arma previamente envenenada e habilitada), pode viabilizar a **transmissão de veneno por magia de Sangue** e **habilita as aplicações pertinentes de magia de Sangue**. Nenhuma dessas interações é gratuita: permanecem os requisitos e custos das técnicas e os limites de doses. **PENDENTE:** procedimento e custo da transmissão de veneno com magia de Sangue, além da reconciliação entre a exigência autoral recente de que o próprio conjurador esteja Sangrando e os custos históricos de conjurar sem esse estado.
+
+**Exemplos de equipamentos presentes no projeto:** adagas/facas (perfuração e pontos vitais quando habilitados), espadas (efeito próprio de crítico pendente), machados cortantes-pesados (combinação em conceito), lanças longas e de duas mãos (manobras ainda propostas), arcos (crítico específico pendente), escudos e Punhos/desarmado (requisitos próprios). Não apresentar exemplos de propriedades como efeitos gratuitos já disponíveis.
+
+### Proximidade, armas longas e alcance efetivo
+
+**Próximo / adjacente** significa **até 1 metro** do inimigo. Armas comuns de combate corpo a corpo atingem a **1 m**. Uma **arma longa** atinge a **2 m** e, enquanto mantém o inimigo a essa distância, impede um contra-ataque de quem só possui alcance de 1 m. Um oponente com **outra arma longa** pode responder normalmente no mesmo alcance. Esse efeito protege pela distância, **não anula Temor**.
+
+A distância máxima normal de uma arma ou técnica é **R**. Para além desse alcance, aplicam-se as condições seguintes:
+
+| Distância | Condição | Modificador |
+|---|---|---|
+| Até **R** | Normal por alcance | Nenhum |
+| **Acima de R** e **abaixo de R + 8 m** | Desvantagem | **−1A** |
+| De **R + 8 m** a menos de **R + 16 m** | Desvantagem absoluta | **−1E** |
+| A partir de **R + 16 m** | **Acerto de Sorte / Ação de Sorte** | **−2E** |
+
+Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −2E pela mesma fonte de distância. Outros riscos independentes, como aliados a até 1 m do alvo, podem acrescentar condições. A possibilidade e os limites de ataques muito além de R + 16 m continuam **PENDENTES**.
+
+### Armas de fogo
+
+Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
+
+| Arma | Grau definido | Características em desenvolvimento |
+|---|---|---|
+| Revólver | **G1** | Não trava; Perícia básica histórica 3 XP |
+| Pistola | **G2** | Carregador e travamento; Perícia básica 5 XP |
+| Metralhadora | G3 | Vários disparos/munição; alcance histórico 16 m; Perícia básica 5 XP |
+| Doze / escopeta | G3 | Cone, derrubada, não Ruptura; básica histórica 5 XP |
+| Rifle | G4 | Avançada pode derrubar ou atravessar dois alvos alinhados; básica histórica 6 XP |
+| Lança-granadas | **G5** | Área, recuo, risco de ferir aliados; Perícia básica histórica 10 XP |
+
+**PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite atual de até dois d20 por ação de jogador comum**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
+
+## Furtividade
+
+<a id="furtividade-pratica"></a>
+
+### Furtividade em jogo
+
+Com a Perícia adequada, 1E permite fugir mesmo após falhar na ação principal; Êxitos adicionais ampliam a distância ou favorecem nova ocultação conforme a DE. 1A pode permitir desvencilhar-se e 1E, correr.
+
+#### Ocultação
+
+Após superar a DE de Furtividade e se deslocar, todos os inimigos perdem sua posição, mesmo os de DE defensiva superior. Antes do deslocamento, essa comparação ainda pode ser relevante.
+
+Para localizar um alvo oculto, cada face original mantida na ocultação precisa de um correspondente distinto entre os dados mantidos da busca ou do ataque, respeitando as repetições. Um dado do mesmo tipo ou superior pode corresponder ao inferior quando apresentar exatamente os mesmos símbolos originais (E, A e T). Um dado inferior não substitui um superior. O d4 é uma particularidade: a face de 1 Antecipar isolado é exclusiva dele. O Êxito isolado do d4 (face 4) corresponde ao Êxito isolado de um dado superior (face 6), e não ao Temor da face 4 desse dado. A comparação não converte os símbolos nem exige que ambos os dados tenham a marca de crítico. Se localizar durante um ataque, resolva-o contra a DE com Golpe de Sorte (−2E), além dos modificadores de alcance aplicáveis.
+
+| Faces mantidas na Furtividade | Faces mantidas no ataque | Localização |
+|---|---|---|
+| d12 3E + d10 (1E + 1A) | d12 3E + d10 2E | Não corresponde |
+| d12 3E + d10 (1E + 1A) | d12 3E + d10 (1E + 1A) | Corresponde |
+
+**Exemplo:** Com as faces do exemplo, o atacante localiza o alvo, mas seus 4E passam a 2E; permanece 1A. Um d20 com 3E corresponde ao d12 com 3E; um d12 com 1E + 1A corresponde ao d10 com os mesmos símbolos. Para localizar um d4 com 1A isolado, é necessário manter outro d4 com essa face.
+
+#### Ocultação em conjunto
+
+Ao agir em conjunto para se ocultar, os participantes podem transferir dados para auxiliar a pilha de um aliado. Cada personagem respeita os limites de dados rolados e mantidos e conserva os resultados da própria rolagem. Não se reúne uma única rolagem de ocultação para todo o grupo.
+
+<a id="busca-ativa"></a>
+
+#### Busca ativa
+
+Dedique uma ação à busca e compare os mantidos, sem rerrolagem. Se localizar, você poderá atacar sem a penalidade da ocultação na próxima oportunidade, caso o alvo não se esconda novamente. Isso não revela sua posição aos demais automaticamente.
+
+#### Busca em conjunto
+
+Na busca em conjunto, cada participante mantém seus próprios dados e reúne com os aliados as correspondências necessárias para localizar o alvo. Cada face exigida precisa de um dado distinto; não se somam apenas os totais de Êxito e Temor. Os limites individuais de retenção continuam válidos.
+
+<a id="ataque-furtivo"></a>
+
+#### Ataque surpresa
+
+Ao atacar enquanto oculto, receba Vantagem Absoluta (+1E) e revele sua posição, mesmo na falha. Se acertar mantendo Temor, sem Antecipar para impedir o revide, o inimigo revida imediatamente sem a penalidade da ocultação. Com Temor ou falha, as Perícias pertinentes podem permitir nova ocultação em uma ação própria.
+
+<a id="ocultacao-elemental"></a>
+
+#### Furtividade Elemental
+
+Com [Furtividade Avançada](../pericias/furtividade-avancada.html) e [Transformação Elemental](../pericias/transformacao-elemental.html), você pode ocultar-se na forma de um elemento, seguindo as mesmas regras de Furtividade. O ambiente precisa favorecer a dissimulação: uma poça recém-surgida chama atenção, mas esconder-se como Água em um balde pode funcionar. Atacar revela sua posição, não encerra automaticamente a transformação.
+
+O Sentido Sísmico pode localizar furtivos convencionais por vibrações, mas não detecta Furtividade Elemental em outros elementos. Uma percepção compatível pode sentir a presença; com [Detecção Elemental](../pericias/deteccao-elemental.html), gaste 1 Coragem na busca para reservar faces correspondentes e rerrolar as demais uma vez, respeitando o limite de mantidos.
+
+Exemplos documentados de Perícias (não necessariamente disponíveis no nível 1):
+
+| Perícia | XP | Função |
+|---|---:|---|
+| Artes Marciais | 1 | Combinação desarmada com habilitação de Punhos; requisitos revisados ainda em teste |
+| **Criar Item de Foco e Magia** | **1** | Disciplina 1 + Inteligência 1 + Artesão 1; Psique e fabricação de focos, capacidade pelo peso. |
+| **Escudo Arcano** | **1** | Inteligência 2 + Criar Item de Foco e Magia; proteção pessoal ou área circular 3×3 m, duração 1 rodada |
+| **Conjuração Refinada** | **1** | Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2; especialização de alcance, metros e custo PENDENTES |
+| **Perícia em Elemento Ar** | **1** | Disciplina 1 + Inteligência 1; G2–G4: deslocamento 4/8/12 m, sufocar, rajadas; amortecimento G2 4 m mesmo em falha. |
+| **Perícia em Elemento Água** | **1** | Disciplina 1 + Inteligência 1; G2 Congelar, G3 Empurrar, G4 Ruptura. |
+| **Perícia em Elemento Terra** | **1** | Disciplina 1 + Inteligência 1; G2 Empurrar, Ruptura e Sentido Sísmico 18 × 18 m; G3 enraizar, imobilizar e Cravar; G4 área. |
+| **Perícia em Elemento Fogo** | **1** | Disciplina 1 + Inteligência 1; G3 Queimar E + T à Integridade; G4 Derreter acrescenta 1 Vida direta fixa. |
+| Perito Conjurador | 2 | Fontes pertinentes adicionais |
+| Extração Elemental | 1 | Elemento disponível no ambiente |
+| Mestre Elementalista | 5 | Segundo elemento criado conscientemente e +1A |
+| Conjuração Elemental (elemento básico) | 1 cada | Elemento adicional |
+| **Perícia em Elemento Sagrado** | **2** | Disciplina 2 + Inteligência 2; G2 recuperar Coragem, G3 Bênção, G4 anulação de Temor. |
+| Magia de Sangue / de Trevas / de Veneno | 3 cada | Habilitação especial, sujeita a graus |
+| Montar Animal | 2 | Requer Influência 2; concede **Vantagem** nos testes com montaria (**não +1A**) |
+| **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
+| **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
+| Combinação geral de fontes | 2 | Habilita fontes pertinentes, respeitando a ação |
+| **Recuperação Vigorosa** | **PENDENTE** | Vigor 3; passiva: recupera 2 Vida por dia após descanso longo válido |
+| **Maestria em Arremesso de Armas** | **1** | Força 2, Destreza 2, Agilidade 1; arremesso até 24 m; ativação 1 Coragem |
+
+**A Prática Punhos foi retirada da lista atual.** **EXPERIMENTAL/PENDENTE:** Artes Marciais exige Disciplina 1, sem Armas 1 nem foco Punhos obrigatório; demais regras do treino desarmado ainda em playtest.
+
+**Perícia de identificar fraquezas e imunidades [DEFINIDO em conceito / PENDENTE em regras]:** observar um inimigo pode permitir descobrir vulnerabilidades, resistências e imunidades. O nome final, o custo, os requisitos e o teste necessário ainda precisam de definição; não há identificação gratuita sem o procedimento apropriado.
+
+A lista completa ainda será desenhada pelo autor. A ferramenta de criação expõe somente as capacidades documentadas e não cria poderes inéditos.
+
+## Conjuração, elementos e possibilidades
+
+<a id="disciplina-elementos"></a>
+
+### Aplicações mágicas — conjuração e elementos
+
+A conjuração não cria elementos do nada. O conjurador move, modifica ou transforma elementos existentes, dentro de suas habilitações. As pedras elementais contêm o elemento em seu interior; manifestá-lo a partir da pedra é o fenômeno mais próximo da criação elemental.
+
+A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
+
+| Grau | Possibilidades | Inteligência | Tempo de conjuração sem aceleração |
+|---|---|---|---|
+| G1 | Manifestação e dano convencional | Sem elevação | Instantânea — ação inicial |
+| G2 | Primeiros efeitos | Sem elevação | Instantânea — ação inicial |
+| G3 | Efeitos superiores | +1 passo | 2 turnos — inicial + 1 |
+| G4 | Efeitos avançados | +2 passos | 3 turnos — inicial + 2 |
+| G5 | Mistura de propriedades por Maestria | +3 passos | 2, 4 ou 6 turnos, conforme intensidade |
+
+No livro digital, o número de estrelas da constelação identifica o Grau, não a quantidade de turnos. Consulte Conjuração e elementos para os procedimentos de preparação e aceleração por focos.
+
+O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Maestria Elemental permite a combinação de propriedades especiais habilitadas em G5.
+
+#### Combinando dois elementos — Grau 5
+
+Com Maestria Elemental, você pode combinar propriedades de dois elementos para produzir uma única manifestação de Grau 5. Ambos os efeitos precisam estar habilitados. A conjuração eleva temporariamente Inteligência em três Graus, e a mistura custa 1 Antecipar (1A), conforme a Perícia. O tempo natural varia entre 2, 4 e 6 turnos, de acordo com a intensidade dos efeitos escolhidos.
+
+A tabela apresenta a correspondência de intensidades como referência de interpretação, ainda sujeita à confirmação.
+
+| Intensidade da combinação | Tempo natural |
+| --- | --- |
+| G2 + G2 | 2 turnos |
+| G3 + G3 | 4 turnos |
+| G4 + G4 | 6 turnos |
+
+Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em até um turno. Essa redução acumula com as cargas físicas: para cada turno reduzido pelos focos, gaste uma carga compatível de cada um dos dois elementos.
+
+**Exemplo — Tornado flamejante.** Eldric combina um tornado de Ar G4 com Derreter de Fogo G4. Ele produz um tornado flamejante capaz de derreter armaduras, respeitando as regras de ambos os efeitos. O tempo natural deste exemplo é de seis turnos. A combinação não duplica automaticamente o dano nem amplia o alcance ou a área além das propriedades habilitadas.
+
+| Preparação do tornado | Tempo total |
+| --- | --- |
+| Sem aceleração | 6 turnos |
+| Abundância elemental | 5 turnos |
+| Abundância e 1 carga de cada elemento | 4 turnos |
+| Abundância e 2 cargas de cada elemento | 3 turnos |
+
+> Em revisão: a correspondência exata entre intensidades diferentes, o custo-base em Coragem e o menor tempo possível após a aceleração. A soma dos tempos para obter 3 ou 5 turnos em misturas desiguais é uma proposta, não uma regra vigente. Os tempos do exemplo não estabelecem um piso.
+
+Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
+
+A conjuração combina normalmente Disciplina + Inteligência. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
+
+Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos substituídos. As regras novas substituem os dados mágicos adicionais, os antigos Graus elementais e os tempos anteriores. As automações da ficha e do simulador ainda utilizam regras anteriores; resolva manualmente os novos procedimentos. Onde há pendência, não invente valores ou benefícios.
+
+### Graus de conjuração
+
+| Grau | Efeito geral | Inteligência | Turnos totais sem foco |
+|---|---|---|---:|
+| 1 | Manifestar a natureza do elemento, sem efeito especial; Extração permite obter um elemento da cena por 1 Coragem, e Psique conserva suas aplicações simples | Inalterada | 1 |
+| 2 | Primeiros efeitos especiais do elemento habilitado | Inalterada | 1 |
+| 3 | Efeitos superiores | +1 Grau temporário | 2 |
+| 4 | Efeitos avançados | +2 Graus temporários | 3 |
+| 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 2, 4 ou 6 |
+
+A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar, Bênção e Aflição, conforme suas durações próprias). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
+
+### Progressão temporária de Inteligência
+
+| Inteligência original | Magia G1/G2 | Magia G3 | Magia G4 | Magia G5 |
+|---|---|---|---|---|
+| 1d4 | 1d4 | 1d6 | 2d6 | 3d6 |
+| 1d6 | 1d6 | 2d6 | 3d6 | 2d6 + 1d10 |
+| 2d6 | 2d6 | 3d6 | 2d6 + 1d10 | 1d6 + 2d10 |
+| 3d6 | 3d6 | 2d6 + 1d10 | 1d6 + 2d10 | 3d10 |
+| 2d6 + 1d10 | 2d6 + 1d10 | 1d6 + 2d10 | 3d10 | 2d10 + 1d12 |
+| 1d6 + 2d10 | 1d6 + 2d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 |
+| 3d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 | 3d12 |
+
+O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria comum: seu acesso extraordinário por Sangue está em revisão; não alterar suas faces. Elevações de Coragem, Bênção e Sangue podem acumular, sem criar automaticamente novos limites ou requisitos permanentes.
+
+Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4 levam 2/3 turnos totais e G5 leva 2, 4 ou 6 turnos conforme a intensidade da combinação, sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
+
+### Extração e Maestria
+
+Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Criar Item de Foco e Magia. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
+
+Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
+
+<a id="capacidade-elemental"></a>
+
+### Capacidade elemental — em estudo
+
+Inteligência 1 representa o domínio da própria Psique, o elemento base, sem habilitar sua conjuração. A proposta em estudo limita a quantidade de outros elementos habilitados que podem ficar disponíveis entre descansos longos, até quatro adicionais no Grau 6. Ao concluir um descanso longo, o personagem poderá trocar sua seleção dentre os elementos que aprendeu. A progressão intermediária ainda aguarda confirmação. Os requisitos vigentes de conjuração permanecem aplicáveis.
+
+
+
+### Psique — domínio da mente
+
+Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
+
+Habilitação: Criar Item de Foco e Magia.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Telecinese simples de objetos Muito Leves. |
+| G2 | Mover objetos Leves, impacto físico Leve, leitura de pensamentos e influência mental. |
+| G3 | Mover objetos Médios e produzir impacto físico Médio. |
+| G4 | Levitar objetos e produzir impacto físico Pesado. |
+| G5 | Com Maestria, aplicar mentalmente propriedades de outro elemento habilitado, ignorando resistência elemental. |
+
+Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência + Influência, exigindo Disciplina Avançada (Especialização em Disciplina). Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
+
+### Ar — liberdade de movimento
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
+| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
+| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
+| G5 | Mistura de propriedades por Maestria. |
+
+Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Amortecimento G3/G4 de 8/12 m é proposta; geometria, sufocamento, Fôlego e interação com redução defensiva convencional ainda exigem fechamento.
+
+### Água — contenção e precisão
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
+| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
+| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
+| G5 | Mistura por Maestria. |
+
+Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. A duração do congelamento e detalhes de alcance seguem as regras vigentes; não criar valores por inferência.
+
+### Terra — terreno e proteção
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
+| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
+| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
+| G5 | Mistura por Maestria. |
+
+Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporárias duram uma ação do alvo. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+
+### Fogo — desgaste e destruição
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Disparo convencional, conduzir e iluminar chamas. |
+| G3 | Queimar: E+T à Integridade, área 4×4. |
+| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
+| G5 | Mistura por Maestria, como Ácido. |
+
+Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
+### Veneno — acúmulo e combinação
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação sem efeito especial. |
+| G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
+| G5 | Combinações por Maestria, por exemplo Ácido. |
+
+No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
+
+### Sagrado — fortalecimento e purificação
+
+Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a redução depende da abundância efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Dano convencional de natureza neutra sagrada. |
+| G2 | Recuperar Coragem, suporte e purificação. |
+| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
+| G4 | Dano normal e possibilidade de anular Temor. |
+
+Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+
+### Trevas — enfraquecimento e Temor
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Dano convencional de natureza sombria. |
+| G2 | Amplificação Sinistra: +1T antes da DE. |
+| G3 | Divisão das Sombras: +2T e ataque múltiplo. |
+| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
+
+Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+
+### Sangue — sacrifício e amplificação
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
+
+| Grau | Técnica | Aplicação |
+|---|---|---|
+| G1 | Manifestação | Dano convencional. |
+| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
+| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
+| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
+| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
+
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
+
+ Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+
+### Peso e natureza da manifestação
+
+Peso tático da manifestação e Grau da magia são distintos da carga física do foco. G2/G3/G4 correspondem às aplicações Leves/Médias/Pesadas apresentadas nos elementos, quando habilitadas. Não converter peso em acesso a efeitos superiores automaticamente. Ajustes de peso e custos específicos ainda precisam ser conciliados com o rework; Conjuração Refinada continua destinada a alcance, com valores pendentes.
+
+### Exemplos de combinação criativa em diferentes cenas
+
+| Elementos | Durante um conflito | Fora do conflito |
+|---|---|---|
+| Fogo + Ar | Calor, fumaça ou área perigosa quando habilitada | Forja, ventilação, sinalização |
+| Água + Terra | Lama, cobertura, alterar o caminho | Irrigação, moldagem de barro, travessia |
+| Água + Ar | Névoa como elemento de ocultação situacional | Refrescar, dispersar vapor |
+| Fogo + Terra | Trabalhar obstáculos e materiais | Cerâmica, forja, transformação |
+| Água com manifestação elétrica habilitada | Conduzir eletricidade na água, se a técnica e o ambiente permitirem | Investigar condução elétrica e fenômenos naturais |
+
+São **exemplos narrativos**, não um catálogo de bônus ou vulnerabilidades automáticas. O Narrador define DE, efeitos, risco, alvo, recursos, extensão, disponibilidade dos elementos e segurança de aliados. A criatividade deve incentivar **soluções dentro e fora de combate**, sem dispensar perícias e custos.
+
+### Defesas elementais [DEFINIDO / PENDENTE]
+
+**Escudo Rúnico [DEFINIDO — v0.85]:** a resistência a um elemento escolhido tem o mesmo coeficiente da resistência elemental comum: **cada E do ataque vale 0,5 de dano e cada T vale 0 dano desse elemento**, sem apagar o Temor e suas consequências. Não concede imunidade; arredondamento universal de frações continua pendente. [SRD v0.85](srd-continuidade-v0.85.md).
+
+- Resistência aos **dois** elementos: metade do dano dos Êxitos, Temor não causa dano.
+- Imunidade ao **principal**, mas não ao secundário: metade dos Êxitos, sem componente de dano de Temor.
+- Imunidade aos **dois** elementos: dano elemental zero.
+- Resistência apenas ao secundário, sem resistência ao principal: dano normal.
+- Vulnerabilidade **efetivamente explorada**: dobra o dano dos Êxitos, sem duplicar a DE.
+
+Sagrado e Trevas possuem vulnerabilidade mútua. Veneno e Psique não possuem fraquezas elementais universais. A matriz de fraquezas naturais, arredondamentos de metades e efeitos mistos ainda possui pendências.
+
+**Magia extraordinária:** o Grau 7 está em estudo. Técnicas específicas já definidas que usam d20 conservam suas próprias regras.
+
+
+### Escudo Rúnico e resistência elemental
+
+O **Escudo Rúnico (Escudo Arcano racial) + um elemento** protege a barreira contra **um elemento habilitado escolhido para aquele uso**. Nessa resistência, cada Êxito do ataque provoca **0,5 dano por E, 0 dano por T**; a parcela de Temor não causa dano elemental, mas seus símbolos continuam gerando Pressão, risco e demais consequências. Resistência não é imunidade e não se estende a outros elementos.
+
+Na formação da barreira, a habilidade racial pode converter **2T em 1E**, sem apagar os riscos da rolagem; essa conversão não cria uma segunda redução de dano. A primeira ativação diária é gratuita em Coragem e as demais custam **1 Coragem**, preservando ampliações próprias. Frações de dano são mantidas até existir um critério geral de arredondamento.
+
+
+As habilitações e efeitos específicos de Perícias de conjuração estão no aprofundamento.
+
+## Parte V — Crônicas e histórias do mundo
 
 ### Um continente de muitas eras
 
@@ -3040,7 +3055,7 @@ Um grupo pode acompanhar uma expedição às cavernas das Espinhas do Mundo, pro
 
 Estas crônicas não encerram a história do Codex. Há seres angelicais, elementais, golens, monstros e vestígios de épocas esquecidas além do que estas páginas descrevem. O mundo está aberto à descoberta; as respostas que ainda faltam pertencem às aventuras.
 
-## Parte VII — Interpretando seu personagem
+## Parte VI — Interpretando seu personagem
 
 A origem e a história de um Aprendiz ajudam a construir sua identidade, seus vínculos e seu modo de agir. Use as tradições como inspiração, não como uma obrigação de personalidade. Os traços narrativos não criam benefícios mecânicos adicionais.
 

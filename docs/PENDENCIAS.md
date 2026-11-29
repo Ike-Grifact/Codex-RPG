@@ -104,3 +104,11 @@ DEFINIDO: cauterização terapêutica de Fogo remove Sangrando sem dano, via Med
 
 ## Armadura Muito Pesada — v0.215
 RESOLVIDO: Integridade G1 = 17; acesso no nível 1; retirada de imunidade física e da exigência Vigor 6/Atletismo 6; resistência a Ruptura e imunidade a Sangramento. RESOLVIDO na v0.216: preço 40 VT; dano físico dos Êxitos reduzido à metade e Temor não causa dano, inclusive Ruptura física. Escala de Integridade dos Graus superiores não alterada.
+
+
+## Narrativo — continuação editorial
+NÃO RECUPERADO: classificações, exemplos e intervalos da tabela narrativa DE 1–30. DEFINIDO: acima de 32 m é fora de alcance no modo narrativo. Revisar equivalência de alcances específicos, deslocamento entre faixas, áreas, aproximação, armas arremessadas e efeitos especiais; não aplicar limite narrativo ao tático. Não reabrir os valores aprovados. Revisão de redação e sincronização HTML/Markdown não são pendências normativas.
+
+
+## Revisão do site — esclarecimento posterior
+O autor confirmou apenas o máximo 30 para DE narrativa; não tratar a tabela original como nova pendência de design. A verificação de materiais está nas listas de revisão do site e na auditoria editorial.
