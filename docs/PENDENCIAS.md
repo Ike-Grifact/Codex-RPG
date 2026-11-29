@@ -61,3 +61,10 @@ Fontes mágicas v0.208: classificação de Psique, Veneno e Trevas e 20 VT de it
 Psique sem foco obrigatório; Pedra da Alma compatível com Psique e Sangue: DEFINIDO. Foco ambiental reduz no máximo 1 turno: DEFINIDO. Não reabrir. RESOLVIDO: acumula com foco físico, vale para jogadores e inimigos e todos os elementos, não altera recarga. Critério de abundância e mudança de ambiente durante preparação ainda não detalhados. Interação com aceleração de misturas G5 envolvendo Psique não foi detalhada. Preservar demais requisitos e efeitos.
 
 MAG-16: tempo natural variável de G5 DEFINIDO (2/4/6), não reabrir tempo fixo. Confirmar correspondência dos efeitos por intensidade e regra de intensidades diferentes (proposta 3/5); piso após aceleração e custo-base permanecem pendentes (DIV-03). Não inventar dano acumulado, área ou alcance.
+
+## Revisão editorial do catálogo (28/11/2026)
+Trabalho editorial, não nova pendência autoral: conferir individualmente requisitos, custos, estados e benefícios dos 104 verbetes e resolver divergências documentais antes de transferir os textos completos e a ordem exata ao livro impresso. Mapas estáticos não substituem nem alteram o mapa interativo. Arquétipos em desenvolvimento não são classes.
+
+
+## Influência — revisão editorial
+Resolvida a divergência do Livro do Jogador e do verbete público de Provocação com a v0.44, seção 0-R; duração e sucessão não são novas pendências. Alcance e condições não especificadas, geometria/unidade e distribuição de Temor local da provocação em área não foram inventados. Verificar nomenclatura e comportamento das ferramentas separadamente.

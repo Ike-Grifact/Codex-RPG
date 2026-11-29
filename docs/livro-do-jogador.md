@@ -504,6 +504,8 @@ Influência representa sua capacidade de transmitir intenções, conquistar conf
 
 Enquanto Inteligência ajuda a elaborar estratégias, Influência ajuda a comunicá-las e mobilizar o grupo. A disposição e a compreensão do interlocutor importam; o Narrador determina se há teste e qual é a DE. Um teste não torna obediente uma criatura incapaz de compreender a proposta.
 
+**Provocar.** Em combate, qualquer personagem pode usar Influência para atrair a atenção de um inimigo, sem comprar Perícia. Se o resultado igualar ou superar a DE do inimigo, ele deve atacar você durante uma rodada, sempre que puder realizar um ataque válido contra você. Ao atacar você, o inimigo recebe Vantagem (+1A); se puder atacar validamente um aliado seu em vez de você, recebe Desvantagem (−1A). Você protege o grupo ao se tornar um alvo mais fácil. Consulte [Provocar](#provocar) para o procedimento completo.
+
 Para a oposição, consulte [Liderança e coordenação no Guia do Narrador](../narrador.html#lideranca).
 
 > **Em jogo**
@@ -1114,6 +1116,34 @@ Em um acerto comum de 1E e 2T não anulados, Eldric sofre 2 de dano à Integrida
 Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e aprofunde-se depois das mecânicas.
 
 
+### Sugestões de builds iniciais
+
+Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT iniciais. Os benefícios gratuitos de origem são anotados separadamente. Não são classes, não impõem progressão e podem ser alteradas livremente respeitando os requisitos. Os itens são compras avulsas, sem pressupor as composições de Pacotes de Aprendiz ainda propostas; registre também suprimentos, peso e carga antes de finalizar a ficha.
+
+#### Armas corpo a corpo — Eldric
+
+**Aptidões e Perícias (XP):** Força 2 (3), Agilidade 2 (3), Destreza 1 (1), Inteligência 1 (1), Vigor 1 (1), Disciplina 1 (2), Atletismo 1 (2), Perícia em Armas Leves (2). **Total: 15 XP.**
+
+**Equipamentos:** Espada Curta (2 VT), Armadura Leve (5 VT); 18 VT restantes.
+
+**Como jogar:** Disciplina + Força; também pode explorar Atletismo.
+
+#### Armas a distância — arqueiro
+
+**Aptidões e Perícias (XP):** Força 1 (1), Agilidade 2 (3), Destreza 2 (3), Inteligência 1 (1), Vigor 1 (1), Disciplina 2 (4), Perícia em Armas de Longo Alcance (2). **Total: 15 XP.**
+
+**Equipamentos:** Arco Curto (4 VT), Aljava Pequena (5 VT), 20 flechas (5 VT), Armadura Leve (5 VT); 6 VT restantes.
+
+**Como jogar:** Disciplina + Atributo pertinente ao disparo; desenvolve mobilidade.
+
+#### Conjuração — aprendiz de Psique
+
+**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
+
+**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
+
+**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
+
 ## Kits de armas de longo alcance (24/11/2026)
 
 **DEFINIDO:** compra inicial de arma de projétil inclui recipiente compatível e lote inicial; cada aljava/estojo comporta no máximo 20 projéteis no total, misturando tipos compatíveis. Recipiente ocupa espaço no acesso rápido e conta na carga; não cria capacidade extra. Reposição compra só munição, sem recipiente obrigatório. Flechas de arco curto e virotes de besta de uma mão são Muito Leves; flechas de arco longo e virotes de besta de duas mãos são Leves. Dardos de Zarabatana tratados como Muito Leves (interpretação de “também”). Zarabatana não usa Cortante/Ruptura, dardo não inclui veneno.
@@ -1563,16 +1593,28 @@ Referências experimentais para preparar DE sem ficha pertencem ao [Guia do Narr
 
 ## Provocar
 
-### Provocar: ação tática básica [DEFINIDO]
+### Provocar: ação tática básica
 
-**Qualquer personagem pode Provocar**, sem comprar Perícia. Declare que deseja atrair a atenção de **um inimigo** e realize um teste normal de **Influência** contra a **DE do inimigo**:
+Provocar é uma ação tática básica, acessível a qualquer personagem, sem comprar Perícia nem pagar um custo adicional próprio de Coragem. Declare a intenção de atrair a atenção de um inimigo e faça um teste de Influência, respeitando a composição normal da pilha. Compare o resultado à DE do inimigo, que permanece oculta durante o conflito.
 
-- **Resultado maior ou igual à DE:** o inimigo **fica provocado por você**. Resultado igual **é sucesso**.
-- **Resultado inferior à DE:** a provocação **falha**, sem impor Vantagem ou Desvantagem ao inimigo.
-- **Enquanto provocado, nos ataques do turno desse inimigo**, atacar **um aliado seu** impõe **Desvantagem (−1 Antecipar)**; atacar **você** concede **Vantagem (+1 Antecipar)** ao inimigo.
-- O bônus ou a penalidade dependem de **quem o inimigo realmente escolhe atacar**, não do mero anúncio do ataque. Não se aplica custo adicional de Coragem à ação básica sem uma regra que o defina.
+- Se igualar ou superar a DE, o inimigo fica provocado por você durante uma rodada. Se falhar, não estabelece novo foco; resolva o Temor e o protagonismo normalmente.
+- Enquanto provocado, o inimigo deve atacar o provocador sempre que puder realizar um ataque válido contra ele. Isso não concede alcance, deslocamento ou ação extra.
+- Ao atacar o provocador, o inimigo recebe Vantagem (+1A). Se atacar validamente um aliado do provocador, recebe Desvantagem (−1A). Aplique o modificador conforme o alvo real de cada ataque.
+- Uma nova provocação bem-sucedida por outro personagem substitui o foco anterior. Uma falha não desfaz o foco existente.
 
-**Exemplo:** se sua ação de Influência resultar em 3 contra **DE 3**, você provocou o inimigo. No turno afetado, atacar um aliado concede −1A ao inimigo; atacar você concede +1A. Resultado 2 não provoca.
+**Exemplo:** Eldric tenta proteger um aliado. Obtém resultado 3 contra a DE 3 de um inimigo, portanto provoca. Durante a rodada, a criatura deve atacá-lo se puder realizar um ataque válido, com +1A. Se excepcionalmente puder atacar o aliado em vez dele, recebe −1A. Resultado 2 não estabeleceria novo foco.
+
+### Provocar e atacar
+
+Você também pode declarar que deseja provocar e atacar, combinando Influência com os dados da arma pertinente. O mesmo teste precisa alcançar a DE para que o ataque e a provocação funcionem; não é uma ação adicional.
+
+### Provocação em área
+
+A provocação em área combina Influência + Apresentação. Escolha a área antes de rolar: 8 × 8 sem penalidade, 16 × 16 com Desvantagem e 32 × 32 com Desvantagem Absoluta. Compare o mesmo resultado final à DE de cada inimigo na área. Os atingidos ficam provocados por uma rodada; o Temor não se multiplica pelo número de alvos. Unidade espacial, geometria e distribuição do Temor local entre alvos permanecem em revisão.
+
+A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
+
+Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SRD v0.44, seção 0-R](srd-continuidade-v0.44.md).
 
 ## Características de armas, golpes e magias
 
@@ -1763,7 +1805,7 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 | Magia de Sangue / de Trevas / de Veneno | 3 cada | Habilitação especial, sujeita a graus |
 | Montar Animal | 2 | Requer Influência 2; concede **Vantagem** nos testes com montaria (**não +1A**) |
 | **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
-| **Provocação Sofisticada** | **1** | Influência 2; efeito adicional pendente. Provocar é ação básica gratuita |
+| **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
 | Combinação geral de fontes | 2 | Habilita fontes pertinentes, respeitando a ação |
 | **Recuperação Vigorosa** | **PENDENTE** | Vigor 3; passiva: recupera 2 Vida por dia após descanso longo válido |
 | **Maestria em Arremesso de Armas** | **1** | Força 2, Destreza 2, Agilidade 1; arremesso até 24 m; ativação 1 Coragem |
@@ -2071,6 +2113,267 @@ As habilitações e efeitos específicos de Perícias de conjuração estão no 
 
 ## Parte V — Aprofundamento das Perícias
 
+## Mapa do Codex Genético
+
+O Codex Genético ajuda a visualizar afinidades entre Aptidões e Perícias. As linhas indicam relações temáticas, não requisitos de aquisição, ordem obrigatória, bônus ou classes. Esta versão estática é organizada por Aptidão, com ligações às Perícias do catálogo; afinidades cruzadas podem aparecer em mais de um painel. A versão interativa permanece no criador. [Abrir criador digital](../prototipo-ficha/).
+
+![Atlas estático de afinidades](../assets/codex-mapa-livro.svg)
+
+## Índice de Perícias por Aptidão
+
+O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Práticas, depois os Conhecimentos; em cada grupo, as combinações com Atributos seguem a ordem Força, Agilidade, Destreza, Inteligência, Influência e Vigor. As Perícias básicas sem Atributo específico aparecem antes. Dentro de cada combinação, a ordem de complexidade é editorial e aproximada, baseada nos requisitos registrados nas ferramentas; ela não substitui a leitura do verbete nem indica disponibilidade. † indica alguma ressalva experimental, proposta ou pendente no catálogo público. Afinidades cruzadas não exigem aquisição duplicada. O texto completo vigente deve ser conferido no verbete e nas decisões posteriores; esta etapa não reescreve nem valida todos os benefícios.
+
+#### Disciplina
+
+**Base e outras afinidades**
+
+- [Perícia em Armas Leves](../pericias/pericia-em-armas-leves.html)
+- [Disciplina Avançada](../pericias/disciplina-avancada.html)
+- [Perícia em Elemento Sangue](../pericias/pericia-em-elemento-sangue.html)
+- [Perícia em Elemento Trevas](../pericias/pericia-em-elemento-trevas.html)
+- [Perícia em Elemento Veneno](../pericias/pericia-em-elemento-veneno.html)
+- [Transfusão Sanguinária](../pericias/transfusao-sanguinaria.html)
+- [Concentração Refinada](../pericias/concentracao-refinada.html) †
+- [Transfusão](../pericias/transfusao.html) †
+
+**Disciplina + Força**
+
+- [Especialização em Armas — Cajados e Bastões](../pericias/maestria-em-cajados.html)
+- [Perícia em Armas Médias](../pericias/pericia-em-armas-medias.html)
+- [Especialização em Armas — Machados](../pericias/maestria-em-machados.html)
+- [Perícia em Armas de Longo Alcance](../pericias/pericia-em-armas-de-longo-alcance.html)
+- [Especialização em Armas — Adagas e Facas](../pericias/maestria-em-adagas.html)
+- [Especialização em Armas — Espadas](../pericias/maestria-em-espadas.html)
+- [Perícia em Armas de Fogo](../pericias/pericia-em-armas-de-fogo.html)
+- [Perícia em Armas Pesadas](../pericias/pericia-em-armas-pesadas.html)
+- [Especialização em Armas — Lanças e Hastes](../pericias/maestria-em-hastes.html)
+- [Pugilismo](../pericias/pugilismo.html)
+- [Especialização em Armas — Martelos, Maças e Clavas](../pericias/maestria-em-martelos.html)
+- [Especialização em Armas de Punho](../pericias/maestria-em-punhos.html)
+- [Escudo Bumerangue](../pericias/escudo-bumerangue.html)
+- [Disparo Fulminante](../pericias/disparo-fulminante.html)
+- [Disparo Múltiplo](../pericias/disparo-multiplo.html)
+- [Disparo Violento](../pericias/disparo-violento.html)
+- [Golpe Fulminante](../pericias/golpe-fulminante.html)
+- [Perícia em Arremesso de Armas](../pericias/pericia-em-arremesso-de-armas.html)
+- [Perícia em Manejo Duplo](../pericias/pericia-em-manejo-duplo.html)
+- [Disparo Tático](../pericias/disparo-tatico.html) †
+- [Especialização em Armas Arremessadas](../pericias/maestria-em-arremessos.html) †
+
+**Disciplina + Agilidade**
+
+- [Saque Rápido](../pericias/saque-rapido.html)
+- [Golpe Colossal](../pericias/golpe-colossal.html)
+- [Cancelar Magia](../pericias/cancelar-magia.html) †
+
+**Disciplina + Destreza**
+
+- [Absorver Esferas](../pericias/absorver-esferas.html)
+- [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html)
+- [Passo Etéreo](../pericias/passo-etereo.html)
+- [Extração Elemental](../pericias/improviso-elemental.html)
+- [Manejo Perfeito — Armas Corpo a Corpo](../pericias/manejo-perfeito-armas-corpo-a-corpo.html)
+- [Olhos de Águia](../pericias/olhos-de-aguia.html)
+- [Artista Marcial](../pericias/artista-marcial.html)
+- [Conjuração Refinada](../pericias/conjuracao-refinada.html)
+- [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html)
+- [Especialização em Armas de Fogo](../pericias/maestria-em-armas-fogo.html)
+- [Maestria Elemental](../pericias/maestria-elemental.html)
+- [Especialização em Armas — Arcos](../pericias/maestria-em-arcos.html) †
+- [Especialização em Armas — Bestas](../pericias/maestria-em-bestas.html) †
+- [Especialização em Armas de Longo Alcance Diversas](../pericias/maestria-em-longo-alcance.html) †
+
+**Disciplina + Inteligência**
+
+- [Encantar com Elemento](../pericias/encantar-com-elemento.html)
+- [Impacto Psíquico](../pericias/impacto-psiquico.html)
+- [Perícia Druídica](../pericias/pericia-druidica.html)
+- [Transformação Elemental](../pericias/transformacao-elemental.html)
+- [Perícia em Elemento Água](../pericias/pericia-em-elemento-agua.html)
+- [Perícia em Elemento Ar](../pericias/pericia-em-elemento-ar.html)
+- [Perícia em Elemento Fogo](../pericias/pericia-em-elemento-fogo.html)
+- [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html)
+- [Sentido Elemental](../pericias/sentido-elemental.html)
+- [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html)
+- [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html)
+- [Escudo Arcano](../pericias/escudo-arcano.html)
+- [Detecção Elemental](../pericias/deteccao-elemental.html)
+- [Espelho Mágico](../pericias/espelho-magico.html) †
+
+**Disciplina + Vigor**
+
+- [Corpo Fechado](../pericias/corpo-fechado.html)
+- [Dilema](../pericias/dilema.html)
+
+**Afinidades cruzadas:** [Golpe Furtivo](../pericias/golpe-furtivo.html); [Mãos Leves](../pericias/maos-leves.html); [Perícia em Armadilha](../pericias/pericia-armadilha.html); [Ferreiro Elemental](../pericias/ferreiro-elemental.html); [Desencantar](../pericias/desencantar.html); [Invocação Elemental](../pericias/invocacao-elemental.html); [Resistência a Fogo](../pericias/resistencia-a-fogo.html).
+
+#### Atletismo
+
+**Base e outras afinidades**
+
+- [Atletismo Avançado](../pericias/atletismo-avancado.html)
+
+**Atletismo + Vigor**
+
+- [Sacrifício Heroico](../pericias/sacrificio-heroico.html)
+- [Maestria em Recuperação Vigorosa em Movimento](../pericias/maestria-em-recuperacao-vigorosa-em-movimento.html) †
+
+#### Furtividade
+
+**Base e outras afinidades**
+
+- [Golpe Furtivo](../pericias/golpe-furtivo.html)
+- [Mãos Leves](../pericias/maos-leves.html)
+- [Perícia em Armadilha](../pericias/pericia-armadilha.html)
+
+**Furtividade + Agilidade**
+
+- [Furtividade Avançada](../pericias/furtividade-avancada.html)
+- [Perícia em Furtividade](../pericias/pericia-em-furtividade.html)
+
+#### Artesão
+
+**Base e outras afinidades**
+
+- [Artesão Avançado](../pericias/artesao-avancado.html)
+
+**Artesão + Força**
+
+- [Ferreiro](../pericias/ferreiro.html)
+
+**Artesão + Destreza**
+
+- [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html)
+- [Ferreiro Elemental](../pericias/ferreiro-elemental.html)
+
+**Artesão + Inteligência**
+
+- [Criar Antídoto](../pericias/criar-antidoto.html)
+- [Desencantar](../pericias/desencantar.html) †
+
+**Artesão + Vigor**
+
+- [Resistência a Fogo](../pericias/resistencia-a-fogo.html)
+
+**Afinidades cruzadas:** [Perícia Druídica](../pericias/pericia-druidica.html); [Transformação Elemental](../pericias/transformacao-elemental.html); [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html).
+
+#### Apresentação
+
+**Base e outras afinidades**
+
+- [Apresentação Avançada](../pericias/apresentacao-avancada.html)
+
+**Apresentação + Destreza**
+
+- [Maestria em Apresentação](../pericias/maestria-em-apresentacao.html) †
+- [Perícia em Instrumentos](../pericias/pericia-em-instrumentos.html) †
+
+**Apresentação + Inteligência**
+
+- [Domar Criatura Média](../pericias/domar-criatura-media.html)
+- [Domar Criatura Grande](../pericias/domar-criatura-grande.html)
+- [Invocação Elemental](../pericias/invocacao-elemental.html) †
+
+**Apresentação + Influência**
+
+- [Provocação Planejada](../pericias/provocacao-sofisticada.html)
+- [Recobrar Coragem](../pericias/recobrar-coragem.html)
+- [Voz Encantadora](../pericias/voz-encantadora.html) †
+
+#### Coleta
+
+**Base e outras afinidades**
+
+- [Coleta Avançada](../pericias/coleta-avancada.html)
+
+#### Proteção
+
+**Base e outras afinidades**
+
+- [Proteção Avançada](../pericias/protecao-avancada.html)
+
+**Proteção + Força**
+
+- [Maestria em Escudos](../pericias/maestria-em-escudos.html)
+
+**Proteção + Destreza**
+
+- [Escudo Refletor](../pericias/escudo-refletor.html)
+
+**Proteção + Vigor**
+
+- [Instinto de Sobrevivência](../pericias/instinto-de-sobrevivencia.html) †
+
+**Afinidades cruzadas:** [Golpe Furtivo](../pericias/golpe-furtivo.html); [Mãos Leves](../pericias/maos-leves.html); [Perícia em Armadilha](../pericias/pericia-armadilha.html); [Escudo Bumerangue](../pericias/escudo-bumerangue.html); [Espelho Mágico](../pericias/espelho-magico.html); [Sacrifício Heroico](../pericias/sacrificio-heroico.html).
+
+#### Astronomia
+
+**Base e outras afinidades**
+
+- [Astronomia Avançada](../pericias/astronomia-avancada.html)
+
+#### Medicina
+
+**Base e outras afinidades**
+
+- [Medicina Avançada](../pericias/medicina-avancada.html)
+
+**Medicina + Vigor**
+
+- [Recuperação Vigorosa](../pericias/recuperacao-vigorosa.html) †
+
+**Afinidades cruzadas:** [Perícia em Elemento Sangue](../pericias/pericia-em-elemento-sangue.html); [Criar Veneno](../pericias/criar-veneno.html); [Transfusão Sanguinária](../pericias/transfusao-sanguinaria.html); [Transfusão](../pericias/transfusao.html); [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html); [Criar Antídoto](../pericias/criar-antidoto.html); [Maestria em Recuperação Vigorosa em Movimento](../pericias/maestria-em-recuperacao-vigorosa-em-movimento.html).
+
+#### Alquimia
+
+**Base e outras afinidades**
+
+- [Alquimia Avançada](../pericias/alquimia-avancada.html)
+- [Criar Veneno](../pericias/criar-veneno.html)
+
+**Alquimia + Destreza**
+
+- [Bioética](../pericias/bioetica.html)
+
+**Afinidades cruzadas:** [Perícia em Elemento Veneno](../pericias/pericia-em-elemento-veneno.html); [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html); [Perícia em Elemento Fogo](../pericias/pericia-em-elemento-fogo.html); [Criar Antídoto](../pericias/criar-antidoto.html).
+
+#### Engenharia
+
+**Base e outras afinidades**
+
+- [Engenharia Avançada](../pericias/engenharia-avancada.html)
+
+**Afinidades cruzadas:** [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html).
+
+#### Erudição
+
+**Base e outras afinidades**
+
+- [Erudição Avançada](../pericias/erudicao-avancada.html)
+
+**Afinidades cruzadas:** [Sentido Elemental](../pericias/sentido-elemental.html).
+
+#### Atributos e outras afinidades
+
+**Força**
+
+- [Golpe Baixo](../pericias/golpe-baixo.html)
+
+**Destreza**
+
+- [Perícia em Montaria](../pericias/pericia-em-montaria.html) †
+- [Montaria Épica](../pericias/montaria-epica.html) †
+
+**Inteligência**
+
+- [Domar Criatura Pequena](../pericias/domar-criatura-pequena.html)
+
+**Influência**
+
+- [Montar Animal](../pericias/montar-animal.html)
+
+
+
 ### Combinações avançadas — Especializações
 
 À medida que seu personagem desenvolve uma Prática ou um Conhecimento, ele pode aprender a aplicar aquilo que sabe de maneiras mais elaboradas. As **Especializações** são Perícias que permitem reunir até três Aptidões em uma mesma rolagem, em vez das duas habituais. Assim, o personagem pode recorrer a outros talentos para realizar uma ação sem deixar de lado aquilo em que se especializou.
@@ -2240,11 +2543,10 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 
 **Requisito:** Vigor 3. **Tipo:** passiva. **Benefício:** recupera 2 Vida por dia, em vez de 1, após descanso longo válido. Respeita a Vida máxima. O custo de aquisição e a interação com tratamentos especializados e Maestria em Movimento permanecem pendentes.
 
-### Provocação Sofisticada [DEFINIDO: requisito e XP; efeito exclusivo PENDENTE]
+### Provocação Planejada
 
-A Perícia **Provocação Sofisticada** exige **Influência Grau 2** e custa **1 XP**. Sua descrição fornecida até aqui **repete o efeito da ação Provocar básica**. Portanto, **não há benefício adicional distinto aprovado**: não empilhar Vantagens ou Desvantagens, não ampliar automaticamente a duração e não adicionar outros alvos. **A compra não é exigida para usar Provocar.**
+A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
 
-**PENDENTE:** definir o que diferencia a Perícia, a duração além do turno afetado, alcance e conflito entre múltiplas provocações. Não importar essas propriedades de outros RPGs.
 
 ### Maestria em Arremesso de Armas [DEFINIDO / detalhes PENDENTES]
 
@@ -2827,6 +3129,34 @@ Antes de interpretar um Lucker, responda:
 **Evite estes equívocos:** interpretar todos os Puros como seres perfeitos; transformar todos os de Sangue em máquinas frias, vilões ou indivíduos desorganizados; tratar ausência de emoção como ausência de ética; presumir conhecimento de segredos antigos; usar a imortalidade narrativa para ignorar as consequências das regras.
 
 **Em resumo:** o Lucker Puro pode viver por eras, mas ainda pode morrer. O Lucker de Sangue pode continuar existindo por eras sem experimentar o que os outros chamam de viver. **Como cada um responde a isso é o que torna o personagem único.**
+
+
+
+## Apêndice — Resumo das mecânicas
+
+Use este resumo para recordar procedimentos durante a partida. As regras completas e exceções permanecem nos capítulos correspondentes e na seção independente de Mecânicas.
+
+**Rolagem e retenção.** Declare a intenção, combine duas Aptidões pertinentes de grupos diferentes, role a pilha e escolha os mantidos. Apenas os mantidos produzem símbolos; teto geral de 9 rolados e 4 mantidos.
+
+**Dificuldade de Êxito.** Após resolver Antecipar, E + Temor residual precisa alcançar a DE. Fora de conflitos, o Narrador informa a DE; durante conflitos, a defesa inimiga permanece oculta.
+
+**Resultados.** Sem Temor residual: limpo; Temor positivo até a quantidade de Êxitos: misto; mais Temor que Êxitos: arriscado. Acerto ou falha é verificado separadamente. Falha arriscada perde 1 Coragem.
+
+**Coragem e Antecipar.** Confira custos, oportunidades de ativação e limites antes da rolagem. Antecipar permite modificar resultados ou atuar conforme o procedimento pertinente; não é Êxito automático.
+
+**Defesa natural.** Humanoides: DE natural = mínimo(8; 2 + piso((Agilidade + Vigor)/2)). Aplique armadura e demais modificadores; teto final 9 e mínimo 0.
+
+**Dano.** Compare a rolagem com a DE; no acerto, calcule dano e reduções, desconte Integridade e converta o excedente pela tabela de Vida. Dano direto e efeitos especiais seguem suas regras.
+
+**Durabilidade.** Armas e escudos físicos G1: Leves 2, Médios 3, Pesados 4; Resistente +2 ao máximo. Desgaste comum de armas não é automático; o procedimento exato ainda está em revisão.
+
+**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas e abundância podem acelerar conforme as regras; custo-base e piso de G5 em revisão.
+
+**Descanso.** Curto: 1 hora, sem recuperação natural de Vida ou Coragem. Longo: 8 horas, com pelo menos 6 horas de sono. Consulte tratamento, alimentação, água e reparos.
+
+**Furtividade.** Compare faces originais mantidas por símbolos e tipos de dados, conforme as regras de ocultação e busca; uma correspondência distinta por face exigida.
+
+[Consultar a seção Mecânicas](../mecanicas/) · [Consultar a seção Perícias](../pericias/)
 
 ## Referência de continuidade
 
