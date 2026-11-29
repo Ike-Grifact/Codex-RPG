@@ -10,3 +10,5 @@
 | Média | 2 | −1 | 8 |
 | Pesada | 3 | −2 | 12 |
 | Muito Pesada | 4 | −3 | 17 |
+
+**Nota de continuidade:** preço e redução de dano físico definidos posteriormente na [v0.216](srd-continuidade-v0.216.md); prevalece a v0.216.
