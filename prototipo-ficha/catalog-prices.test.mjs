@@ -18,7 +18,8 @@ test("v0.65: preços e propriedades dos itens compartilhados são iguais no site
  for(const item of foundryCatalog){
   assert.deepEqual(byName(item.name),item,"Divergência no catálogo: "+item.name);
  }
- assert.equal(siteCatalog.length,foundryCatalog.length,"Site e Foundry devem possuir exatamente o mesmo catálogo");
+ assert.equal(siteCatalog.filter(x=>x.name!=="Armadura Muito Pesada").length,foundryCatalog.length,"Catálogo compartilhado preservado; v0.215 é exceção web enquanto Foundry não for atualizado");
+ assert.equal(byName("Armadura Muito Pesada").priceVT,null);
 });
 
 test("v0.65: armas G1 com uma característica têm VT de playtest ajustado",()=>{
@@ -57,7 +58,7 @@ test("Playtest: Martelo de Guerra Médio d10, Azagaia, cajados e bastões revisa
  for(const [name,vt] of [["Cajado Médio",6],["Bastão Médio",4],["Cajado Pesado",6],["Bastão Pesado",7]])assert.equal(byName(name).priceVT,vt,name);
 });
 test("Integridade corrigida: armaduras e escudos físicos",()=>{
- for(const [name,max] of [["Roupas Simples",2],["Armadura Leve",4],["Armadura Média",8],["Armadura Pesada",12],
+ for(const [name,max] of [["Roupas Simples",2],["Armadura Leve",4],["Armadura Média",8],["Armadura Pesada",12],["Armadura Muito Pesada",17],
   ["Escudo Leve",2],["Escudo Médio",3],["Escudo Pesado",4]]){
   assert.equal(byName(name).integrity.max,max,name);
   assert.equal(byName(name).integrity.value,max,name);

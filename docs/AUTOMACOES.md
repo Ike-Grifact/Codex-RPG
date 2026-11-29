@@ -134,3 +134,6 @@ Golpe Traumático: conversão convencional de dano à Vida registrada; efeito de
 NÃO IMPLEMENTADO: debilitação de Práticas proporcional à Vida efetivamente perdida (1 Grau por Vida), em Golpe Traumático e Hemomancia G2. Nenhuma alteração de código.
 
 NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Medicina + Disciplina + Destreza; tratamento dos traumas e redução proporcional à Vida. Alteração documental, sem alteração de rolador, catálogo comprável, simulador ou Foundry.
+
+## Armadura Muito Pesada — v0.215
+PARCIALMENTE IMPLEMENTADO: catálogo web G1 com 17 de Integridade e preço nulo (sem compra automática); liberação do equipamento desde nível 1 no criador e em conflitos; imunidade a Sangramento e resistência a Ruptura documentadas, sem implementação/validação funcional de combate. Foundry não alterado. Testes de regressão atualizados, execução ainda não verificada.

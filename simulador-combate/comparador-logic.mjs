@@ -9,7 +9,7 @@ const kinds={armadura:"armor",escudo:"shield",arma:"weapon"};
 const weightNumbers={"muito-leve":0.125,leve:0.125,medio:0.5,pesado:1,"muito-pesado":2};
 export function categoryOf(it={}){
  const raw=String(it.category||it.weightCategory||it.weightClass||(typeof it.weight==="string"?it.weight:"")||"").toLowerCase().replaceAll(" ","-");
- return alias[raw]||raw||({"Roupas Simples":"muito-leve","Armadura Leve":"leve","Armadura Média":"medio","Armadura Pesada":"pesado"})[it.name]||"";
+ return alias[raw]||raw||({"Roupas Simples":"muito-leve","Armadura Leve":"leve","Armadura Média":"medio","Armadura Pesada":"pesado","Armadura Muito Pesada":"muito-pesado"})[it.name]||"";
 }
 export function weaponHands(it){
  if(it?.kind==="shield")return 1;

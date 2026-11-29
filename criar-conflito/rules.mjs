@@ -108,7 +108,7 @@ export const enemyHumanoidFreeKeep=grade=>Number(grade)>=2?3:2;
 export const threatPlayerEquivalentLevel=grade=>Number(grade)===2?5:null;
 export const WEIGHT={leve:.125,medio:.5,pesado:1,"muito-leve":.0125,"muito-pesado":2};
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
-const ARMOR_NAMES=Object.freeze({"Roupas Simples":"muito-leve","Armadura Leve":"leve","Armadura Média":"medio","Armadura Pesada":"pesado"});
+const ARMOR_NAMES=Object.freeze({"Roupas Simples":"muito-leve","Armadura Leve":"leve","Armadura Média":"medio","Armadura Pesada":"pesado","Armadura Muito Pesada":"muito-pesado"});
 export function itemCategory(it={}){
  const raw=String(it.category|| (typeof it.weight==="string"?it.weight:"")||"").toLowerCase().replaceAll("_","-");
  const category=({alto:"pesado",extremo:"muito-pesado","muito-leve":"muito-leve",leve:"leve",medio:"medio",pesado:"pesado","muito-pesado":"muito-pesado"})[raw];
@@ -119,8 +119,6 @@ export function canEquipArmor(t,it){
  if(t.race==="runa_espinhos")return false;
  const minLevel=Number(it.grade)>=4?20:Number(it.grade)>=3?10:Number(it.grade)>=2?5:1;
  if(Number(t.level||1)<minLevel)return false;
- if(itemCategory(it)==="muito-pesado"&&
-   (Number(t.attributes?.vigor||0)<6||Number(t.practices?.atletismo||0)<6))return false;
  return true;
 }
 export function equippedArmor(t){
@@ -204,7 +202,7 @@ export function migrateArmorIntegrity(it){
  if(!it||typeof it!=="object")return it;
  const kind=it.kind||({armadura:"armor"})[it.type];
  if(kind!=="armor"||Number(it.grade??1)!==1)return it;
- const newValues={"Roupas Simples":[2,[0,3]],"Armadura Leve":[4,[3,5,7,10]],"Armadura Média":[8,[7,12,15]],"Armadura Pesada":[12,[17,20]]};
+ const newValues={"Roupas Simples":[2,[0,3]],"Armadura Leve":[4,[3,5,7,10]],"Armadura Média":[8,[7,12,15]],"Armadura Pesada":[12,[17,20]],"Armadura Muito Pesada":[17,[0]]};
  const spec=newValues[it.catalogId||it.name]||newValues[it.name];
  if(!spec)return it;
  const oldMax=Number(it.integrityMax??it.max??(typeof it.integrity==="object"?it.integrity.max:undefined)??0);
