@@ -853,46 +853,30 @@ Erudição reúne o estudo de história, culturas, tradições, documentos e sab
 > **Possibilidades em jogo:** Erudição + Inteligência para comparar crônicas e interpretar inscrições; Erudição + Influência para construir um argumento fundamentado em costumes ou precedentes.
 
 
-### Desenvolvendo suas Aptidões
-
-Ao escolher suas Aptidões, considere quais ações deseja realizar e o potencial dos dados que elas oferecem. Dois personagens podem investir os mesmos 5 XP e desenvolver capacidades diferentes, considerando os custos normais:
-
-| Investimento | Personagem A | Personagem B |
-| --- | --- | --- |
-| Atributo | Força 2 | Destreza 2 |
-| Prática | Atletismo 1 | Furtividade 1 |
-| Pilha | 2d6 + 1d10 | 2d6 + 1d10 |
-| XP investido | 5 | 5 |
-
-#### Qual dificuldade consigo alcançar?
-
-Antes de rolar, identifique os maiores valores de Êxito e de Êxito + Temor de cada dado. Some os maiores valores entre os dados que poderá manter. Para os dados comuns:
-
-| Dado | Máximo de E | Máximo de E + T |
-| --- | --- | --- |
-| d4 | 1 | 1 |
-| d6 | 1 | 1 |
-| d10 | 2 | 3 |
-| d12 | 3 | 3 |
-
-**Exemplo — 2d6 + 1d10:** o d10 pode oferecer 2E ou 2E + 1T; cada d6 pode oferecer 1E. Um Aprendiz mantém naturalmente dois dados e pode gastar 1 Coragem para manter o terceiro.
-
-| Retenção | Máximo sem Temor | Máximo com Temor |
-| --- | --- | --- |
-| 2 dados | DE 3 (2 + 1) | DE 4 (3 + 1) |
-| 3 dados (1 Coragem) | DE 4 (2 + 1 + 1) | DE 5 (3 + 1 + 1) |
-
-Uma DE 4 exige Temor com dois dados, mas pode ser alcançada apenas com Êxitos ao manter três. Uma DE 5 está além da retenção natural dessa pilha. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, usar uma habilidade pertinente ou agir em conjunto. Esses são máximos brutos, não garantias de acerto, antes de críticos, conversões de Antecipar e outros modificadores. Em combate, a DE inimiga permanece oculta; o potencial da pilha não revela a defesa do alvo.
-
-Com o mesmo potencial, o personagem A pode escalar uma muralha com Força + Atletismo, enquanto o B pode infiltrar-se em um depósito com Destreza + Furtividade. Ao combinar Força + Disciplina para um golpe, o primeiro aproveita a Força que desenvolveu, sem incluir Atletismo. O segundo pode aproveitar Destreza + Disciplina para um disparo preciso. Assim, desenvolver um Atributo beneficia diferentes combinações pertinentes, não apenas a sua especialidade.
 
 ## Equipamentos, compras e Valor de Troca (VT)
 
-VT (Valor de Troca) é a referência de escambo, distinta do XP. O Aprendiz inicia com 25 VT. Após escolher as Aptidões mínimas, compre equipamentos antes da distribuição livre de XP e Perícias. Consulte o catálogo do criador para preços, Cargas e requisitos.
+### A economia do mundo
+
+No mundo do Codex, não existe dinheiro convencional. O **Valor de Troca (VT)** representa a riqueza que você possui em materiais, mercadorias e outros bens que podem ser negociados. VT é distinto do XP.
+
+Nada é considerado desperdício quando ainda pode ser aproveitado. Madeira, tecidos, peles, minérios e componentes de criaturas podem servir à fabricação de ferramentas, alimentos, medicamentos, equipamentos e outros produtos. Possuir vários materiais de pequeno valor não impede que você os utilize para adquirir algo mais valioso. A raridade e as possibilidades de utilização de um material influenciam seu valor, independentemente de seu tamanho.
+
+As grandes cidades comerciais reúnem pessoas capazes de reconhecer o valor de materiais raros. Um objeto pouco valorizado em um vilarejo pode ser muito cobiçado em uma cidade que compreenda suas propriedades.
+
+### Bancos e Selos de Troca
+
+Transportar toda a sua riqueza em mercadorias nem sempre é conveniente ou seguro. Os bancos permitem depositar bens e receber **Selos de Troca**, que representam o valor mantido sob sua guarda. O banco cobra uma taxa única de **10% do valor depositado**, destinada ao serviço e à garantia dos bens. Essa taxa é cobrada uma única vez por depósito, não é recorrente e não é cobrada novamente pela utilização do selo. Os Selos de Troca podem ser utilizados em qualquer cidade que faça parte dos tratados humanos.
+
+**Exemplo:** ao depositar bens avaliados em 100 VT, a taxa é de 10 VT e você recebe um Selo de Troca representando 90 VT.
+
+O maior banco encontra-se em **Arcanum**. A riqueza acumulada em seus depósitos faz com que seja frequentemente alvo de ataques. Por consequência, conta com alguns dos melhores guardas e oferece boas recompensas a quem aceita escoltar suas mercadorias. Para muitos aventureiros, essas escoltas são oportunidades de conquistar riqueza e reconhecimento.
+
+Como Aprendiz, você inicia com **25 VT**. Após escolher as Aptidões mínimas, compre seus primeiros equipamentos antes da distribuição livre de XP e Perícias. Consulte o catálogo para preços, Cargas e requisitos.
 
 ### O que você pode adquirir
 
-Os equipamentos representam as possibilidades materiais do seu personagem. Antes de distribuir seu XP livre, pense nas ferramentas, proteções e recursos que gostaria de levar para a aventura. O catálogo de itens e compras reúne as opções completas; aqui estão algumas referências para o Aprendiz.
+O patrimônio de um personagem não se limita ao que consegue carregar consigo. Antes de distribuir seu XP livre, pense nos equipamentos e suprimentos que deseja levar para a aventura.
 
 | Categoria | Exemplos |
 |---|---|
@@ -904,9 +888,12 @@ Os equipamentos representam as possibilidades materiais do seu personagem. Antes
 | Cosméticos e adornos | Vestimentas e acessórios de aparência |
 | Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
 | Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
-| Bens de maior porte | Veículos, móveis e oficinas |
+| Transporte de maior porte | Veículos e montarias |
+| Propriedades | Casas, terrenos e oficinas |
+| Mobiliário | Móveis e equipamentos para propriedades |
+| Serviços e acompanhantes | Escudeiros, ajudantes e escoltas |
 
-As categorias ilustram o catálogo geral, não garantem que todos os itens estejam disponíveis na criação. Preços e disponibilidade de bens não cadastrados permanecem sujeitos às regras próprias.
+Ao longo da jornada, você poderá adquirir uma casa, estabelecer uma oficina, comprar terras ou contratar pessoas para auxiliá-lo. Essas possibilidades representam conquistas futuras e não são necessárias para começar a aventura. Preços e disponibilidade de bens e serviços não cadastrados seguem suas regras próprias.
 
 ### Exemplos de equipamentos iniciais
 
@@ -1120,6 +1107,30 @@ Aplicando as regras apresentadas após os Atributos: Eldric tem Vida 6/6 (faixas
 
 Em um acerto comum de 1E e 2T não anulados, Eldric sofre 2 de dano à Integridade. Registre a armadura de 4/4 para 2/4; a Vida permanece 6/6. Após dedicar 1 hora exclusivamente ao reparo, se possuir as ferramentas adequadas, gastar materiais equivalentes à metade do valor da peça e obtiver E − T > 0 no teste de Destreza + Artesão, a armadura Leve volta a 4/4.
 
+
+### Entendendo seu personagem
+
+Com a ficha preenchida, observe quais dados suas Aptidões fornecem e quantos você pode manter. Isso ajuda a avaliar o que seu personagem consegue tentar antes de rolar.
+
+Para estimar o potencial bruto de uma ação, some os maiores valores possíveis de Êxito (sem Temor) ou de Êxito + Temor entre os dados que pode manter.
+
+| Dado comum | Máximo de E | Máximo de E + T |
+| --- | --- | --- |
+| d4 | 1 | 1 |
+| d6 | 1 | 1 |
+| d10 | 2 | 3 |
+| d12 | 3 | 3 |
+
+**Exemplo — Eldric:** sua Força 2 oferece 2d6 e seu Atletismo 1 oferece 1d10. Para escalar uma muralha, a pilha é 2d6 + 1d10. Mantendo dois dados, o d10 pode oferecer 2E ou 2E + 1T; o d6 pode oferecer 1E. Gastando 1 Coragem para manter o terceiro dado, acrescenta-se o outro d6.
+
+| Retenção | Máximo bruto sem Temor | Máximo bruto de E + T |
+| --- | --- | --- |
+| 2 dados | DE 3 (2 + 1) | DE 4 (3 + 1) |
+| 3 dados (1 Coragem) | DE 4 (2 + 1 + 1) | DE 5 (3 + 1 + 1) |
+
+Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
+
+A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
 
 ## Perícias, ramos e especializações
 
@@ -2832,7 +2843,7 @@ Relatos provenientes de **Ruína**, cidade dos Luckers de Sangue, descrevem um p
 
 As cidades humanas nasceram dos destroços das antigas Arcas. A humanidade retornou a um mundo que não dominava mais; as diferentes respostas à sobrevivência moldaram comunidades com tradições e interesses próprios.
 
-**Arcanum.** A cidade mágica, construída com os restos de uma nave humana, tornou-se um ponto de convivência entre humanos, Luckers Puros e Pastores. Ali, a magia e o conhecimento técnico encontraram novas aplicações.
+**Arcanum.** A cidade mágica, construída com os restos de uma nave humana, tornou-se um ponto de convivência entre humanos, Luckers Puros e Pastores. Ali, a magia e o conhecimento técnico encontraram novas aplicações. A cidade abriga o maior banco, frequentemente atacado, protegido por guardas de excelência e conhecido pelas boas recompensas oferecidas a escoltas.
 
 **Arcrois.** Cidade de engenheiros, médicos e recuperadores de sucata. Sua população recorre ao conhecimento técnico e a aplicações da magia que não dependem necessariamente da conjuração convencional. Mantém relações com Arcanum, mas é mais reservada diante dos demais povos.
 

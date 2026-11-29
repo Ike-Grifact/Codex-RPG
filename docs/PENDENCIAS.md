@@ -68,3 +68,7 @@ Trabalho editorial, não nova pendência autoral: conferir individualmente requi
 
 ## Influência — revisão editorial
 Resolvida a divergência do Livro do Jogador e do verbete público de Provocação com a v0.44, seção 0-R; duração e sucessão não são novas pendências. Alcance e condições não especificadas, geometria/unidade e distribuição de Temor local da provocação em área não foram inventados. Verificar nomenclatura e comportamento das ferramentas separadamente.
+
+
+## ECO-01 — Detalhamento futuro
+Não reabrir taxa única de 10%, aceitação, existência dos bancos ou patrimônio. Não foram especificados: peso dos Selos de Troca, fracionamento, saque/resgate, arredondamento de frações, perda/roubo, autenticação, preços de propriedades e condições de contratação. Preservar carga vigente dos recursos físicos (10 VT por Carga), sem estendê-la automaticamente aos selos. Não criar valores ou procedimentos por inferência.

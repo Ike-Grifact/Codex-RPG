@@ -95,3 +95,7 @@ Mapas estáticos e índice por Aptidão gerados a partir do catálogo público e
 
 ## Provocar — revisão editorial (28/11/2026)
 Livro e verbete público atualizados conforme SRD v0.44. Nenhuma mudança de identificadores, compra, lógica de combate, ficha ou Foundry; estado funcional não revalidado. Publicação documental não implica automação validada.
+
+
+## ECO-01 — NÃO IMPLEMENTADO (28/11/2026)
+Economia e Selos de Troca definidos/documentados; nenhum campo de banco, depósito, taxa, selo, propriedade ou contratação automatizado nesta revisão. Não converter saldo inicial, retirar Carga de recursos físicos ou alterar fichas existentes. Peso dos selos e procedimentos operacionais não definidos.
