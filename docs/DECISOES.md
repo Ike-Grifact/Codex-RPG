@@ -57,4 +57,4 @@ Fonte: decisão autoral nesta conversa, [v0.207](srd-continuidade-v0.207.md). Li
 
 
 ## EQP-01 — DEFINIDO (28/11/2026)
-Fonte: decisão autoral nesta conversa, [v0.208](srd-continuidade-v0.208.md). Durabilidade é o nome do recurso material de armas e escudos; Integridade permanece nas armaduras e proteções simbólicas. Sem desgaste automático das armas por uso comum; apenas habilidades específicas, falhas com Temor ou acertos com muito Temor. Valores e resolução exata não aprovados. Preservar escudos G1 2/3/4, regras e campos internos existentes.
+Fonte: decisão autoral nesta conversa, [v0.208](srd-continuidade-v0.208.md). Durabilidade é o nome do recurso material de armas e escudos; Integridade permanece nas armaduras e proteções simbólicas. Sem desgaste automático das armas por uso comum; apenas habilidades específicas, falhas com Temor ou acertos com muito Temor. Durabilidade G1 das armas aprovada na mesma escala dos escudos (2/3/4). Resistente +2 de Durabilidade máxima. Resolução exata ainda não aprovada. Livro: categorias resumidas e exemplos iniciais; catálogo integral separado. Preservar escudos G1 2/3/4, regras e campos internos existentes.
