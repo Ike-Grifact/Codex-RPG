@@ -107,3 +107,7 @@ Preços de serviços, patrimônio, montarias, transporte por km e consequência 
 
 ## ECO-03 — NÃO IMPLEMENTADO (29/11/2026)
 Selo único inicial de 25 VT, peso fixo 0,5 Carga, documentado no livro e mecânica. Criador, inventário, compras, importação, fichas existentes e simulador não modificados. Não aplicar migração nem taxa inicial por inferência. Validar a separação entre saldo bancário e mercadorias antes de automatizar.
+
+
+## ECO-04 — NÃO IMPLEMENTADO (29/11/2026)
+Autenticação genética, desconto do saldo e substituição do selo único definidos documentalmente. Não há implementação de banco ou fluxo de pagamento nesta revisão; não coletar dados genéticos reais nas ferramentas. Preservar fichas existentes e não inventar procedimentos de segurança ou resgate.

@@ -890,13 +890,19 @@ Você pode reunir diversos materiais de pequeno valor para adquirir algo mais va
 
 ### <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Bancos e Selos de Troca
 
-Para evitar transportar grandes quantidades de materiais durante suas viagens, você pode depositar suas riquezas em um banco e receber **Selos de Troca**.
+O Selo de Troca é uma pequena placa metálica de baixo valor material que representa toda a riqueza depositada por seu portador no banco. Cada pessoa possui apenas um selo, independentemente da quantidade de VT acumulada. É um item Muito Leve, de 0,5 Carga.
 
-Os bancos cobram uma taxa única de 10% do valor depositado pelo serviço e pela garantia dos bens. Os selos representam o valor restante e são aceitos em todas as cidades pertencentes aos tratados humanos. Não há cobrança recorrente nem nova taxa pelo uso do selo. O Aprendiz recebe um único Selo de Troca com 25 VT disponíveis, sem nova cobrança de taxa bancária.
+Para comprovar sua identidade, utiliza-se uma amostra genética, normalmente obtida por meio de uma gota de sangue coletada no momento da transação.
+
+Sempre que utiliza o selo para realizar uma compra, o portador tem sua identidade e seu saldo verificados. O valor da negociação é descontado e um novo selo, atualizado com o saldo restante, substitui o anterior.
+
+Os Selos de Troca são aceitos nas cidades pertencentes aos tratados humanos. A taxa bancária única de 10% incide somente sobre os depósitos, não sobre as compras ou a substituição do selo. O Aprendiz recebe um único Selo de Troca com 25 VT disponíveis, sem nova cobrança de taxa bancária.
 
 | <img src="../assets/icons/codex/status-balanco.svg" width="20" height="20" alt=""> Bens depositados | Taxa única (10%) | <img src="../assets/icons/codex/status-inventario.svg" width="20" height="20" alt=""> Valor do selo |
 |---:|---:|---:|
 | 1.000 VT | −100 VT | **900 VT** |
+
+Exemplo de compra: Eldric apresenta seu selo de 25 VT, passa pela verificação genética e paga 7 VT por uma Espada Curta e uma Armadura Leve. Recebe um novo selo com 18 VT; a Carga permanece 0,5.
 
 O maior banco do mundo encontra-se em Arcanum. Suas riquezas atraem constantes ameaças, razão pela qual possui alguns dos melhores guardas e oferece generosas recompensas pela escolta de suas mercadorias.
 
