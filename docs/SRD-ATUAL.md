@@ -125,3 +125,7 @@ Fonte: decisão autoral desta conversa, [SRD v0.210](srd-continuidade-v0.210.md)
 
 ## Publicação editorial — economia e leitura da ficha (29/11/2026)
 Autor aprovou a redação final da seção Equipamentos, compras e Valor de Troca: economia do mundo, bancos e Selos de Troca, patrimônio, contratação, viagens, criaturas exóticas e primeiros equipamentos. Mantidos todos os valores de ECO-01 e ECO-02 ([v0.209](srd-continuidade-v0.209.md), [v0.210](srd-continuidade-v0.210.md)); exemplo de depósito de 1.000 VT com selo de 900 VT. Mantida a seção Entendendo seu personagem após a montagem da ficha, com Eldric e potencial bruto de DE. Aprovação para aplicação no livro; referências artísticas não são ilustrações oficiais e não foram incorporadas. Publicação documental na main autorizada, sem alteração do catálogo de ferramentas, automações ou Foundry. DE 30/18 de exóticas permanece EXPERIMENTAL.
+
+
+## Ordem editorial da Parte II — 29/11/2026
+Decisão autoral desta conversa: após os Conhecimentos, apresentar Equipamentos, compras e VT, depois Raças e linhagens, e finalmente a criação do personagem. Separadas as seções de linhagens e criação no HTML e Markdown; identidade e roteiro de preenchimento começam na criação. Mantidos os IDs de navegação legados. Notas de kits e carga já presentes apenas no Markdown foram deslocadas para o bloco de equipamentos, preservando integralmente seus valores, estados e ressalvas; divergência preexistente de conteúdo entre formatos não resolvida nesta revisão. Sem nova regra ou mudança nas ferramentas.

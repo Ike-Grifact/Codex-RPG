@@ -1003,11 +1003,74 @@ Armas e escudos físicos possuem Durabilidade, que representa a resistência mat
 
 Consulte [Capacidade de carga](#capacidade-de-carga) e [Sobrecarga](#sobrecarga) para organizar seus equipamentos e saber quando seu movimento é reduzido.
 
+### Kits de armas de longo alcance (24/11/2026)
+
+**DEFINIDO:** compra inicial de arma de projétil inclui recipiente compatível e lote inicial; cada aljava/estojo comporta no máximo 20 projéteis no total, misturando tipos compatíveis. Recipiente ocupa espaço no acesso rápido e conta na carga; não cria capacidade extra. Reposição compra só munição, sem recipiente obrigatório. Flechas de arco curto e virotes de besta de uma mão são Muito Leves; flechas de arco longo e virotes de besta de duas mãos são Leves. Dardos de Zarabatana tratados como Muito Leves (interpretação de “também”). Zarabatana não usa Cortante/Ruptura, dardo não inclui veneno.
+
+**Implementação / referências de playtest:** os preços existentes de arma, recipiente (5 VT) e lote de 20 (flechas/virotes 5 VT, dardos 2 VT) são mantidos; estojo novo de dardos 5 VT por analogia (PROPOSTO). Besta Pesada usa provisoriamente kit de besta de duas mãos (PROPOSTO). Arco Curto: 14 VT; Arco Longo: 16 VT; Besta 1M: 15 VT; Besta 2M: 16 VT; Besta Pesada: 19 VT; Zarabatana: 10 VT. Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos de troca: 10 VT ocupam 1 Carga, proporcionalmente. Compra seleciona a composição de 20; reposição em lote de 20 fica na reserva e pode ser transferida a recipiente compatível até 20. Sem arredondar ou criar preços unitários. Efeitos Cortante/Ruptura nos projéteis, consumo automático por ataque, teto numérico de espaços, recuperação, regras de Besta Pesada e integração do fluxo Foundry permanecem pendentes. Munição e recipientes genéricos legados preservados em fichas antigas, não vendidos em novas compras.
+
+### Carga por compartimento e disparos (24/11/2026)
+
+**DEFINIDO:** 3 espaços de saque rápido no corpo, 2 mãos, mochila. Aljava/estojo ocupa 1 dos 3 espaços. Carga corporal = 5 + Força + piso(Vigor/2). Mãos e acesso rápido compartilham essa tolerância; armadura e demais itens vestidos também contam no corpo. Mochila comporta 3 Cargas adicionais; capacidade total base 8. Uma arma Pesada ocupa 3 Cargas. A mochila não aumenta os espaços de saque rápido nem a capacidade das mãos. Sem perda automática de equipamentos antigos: apontar excesso e exigir reorganização.
+
+**DEFINIDO:** arco, besta ou Zarabatana consome um projétil compatível de recipiente em acesso rápido ao disparar, antes das faces, independentemente de acerto, falha, crítico ou Perícia. Sem Perícia, o dado da arma é reduzido conforme a categoria (v0.162), mas não habilita ativação de característica. Selecionar munição e, opcionalmente, declarar sua característica por 1 Coragem antes de rolar; efeito no acerto. Não devolver munição se a tentativa falhar ou for descartada após rolar. Cortante/Ruptura ainda sem efeito numérico aprovado; Envenenar preserva regra da v0.116. Reposição e recuperação seguem controle vigente. Revólver/calibres e quantidades de Disparo Múltiplo pendentes de revisão específica.
+
+**Interpretação de implementação:** mochila base como compartimento de capacidade 0,5, sem alterar peso/preço cadastral do item Mochila; recursos de troca ficam na mochila. Compra pode deixar excesso sinalizado, sem destruir itens. Transferência ao corpo sujeita aos limites. Foundry e criador de conflitos independentes ainda precisam de migração completa; comparador usa cópia local, não debita a ficha original do navegador automaticamente.
+
+#### Alcance cadastrado das armas G1
+
+| Arma | Alcance base |
+|---|---:|
+| Faca | 1 m |
+| Punhal | 1 m |
+| Espada Curta | 1 m |
+| Maça Curta | 1 m |
+| Chicote | 1 m |
+| Kunai | 12 m |
+| Shuriken | 12 m |
+| Adaga Ritualística | 1 m |
+| Espada Longa | 1 m |
+| Espada Larga | 1 m |
+| Lança | 2 m |
+| Machado Barbado | 1 m |
+| Lança de Arremesso | 8 m |
+| Martelo de Guerra | 1 m |
+| Machado de Guerra | 1 m |
+| Montante | 2 m |
+| Marreta | 1 m |
+| Arco Curto | 24 m |
+| Arco Longo | 32 m |
+| Besta de uma mão | 16 m |
+| Besta de duas mãos | 24 m |
+| Besta Pesada | 32 m |
+| Zarabatana | 12 m |
+| Cajado Leve | 1 m |
+| Cajado Médio | 1 m |
+| Cajado Pesado | 1 m |
+| Bastão Leve | 1 m |
+| Bastão Médio | 1 m |
+| Bastão Pesado | 1 m |
+| Luvas | 1 m |
+| Revólver | 16 m |
+| Katana | PENDENTE |
+| Naginata | 2 m |
+
+
+#### Capacidade de Carga — exemplos
+
+| Categoria | Carga |
+|---|---:|
+| Muito Leve | 0,5 |
+| Leve | 1 |
+| Médio | 2 |
+| Pesado | 3 |
+| Muito Pesado | 4 |
+
+Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
+
 <a id="crie-seu-aprendiz"></a>
 
-## Construindo seu personagem
-
-Comece pelo nome, conceito e identidade do seu Aprendiz. Pense no que deseja fazer durante a aventura; sua profissão surgirá de suas escolhas. Depois, escolha uma linhagem, faça as escolhas mínimas de Aptidões, compre seus equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
+## Raças e linhagens
 
 ### Escolha sua linhagem
 
@@ -1110,7 +1173,11 @@ Conheça mais sobre o cenário em Crônicas e histórias do mundo e veja como in
 
 Agora que você conhece as características do personagem e escolheu sua origem, siga o tutorial de preenchimento da ficha para construir seu Aprendiz.
 
-## Como começar a montar sua ficha
+<a id="como-começar-a-montar-sua-ficha"></a>
+
+## Construindo seu personagem
+
+Com as Aptidões, os equipamentos e as linhagens em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
 
 Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
@@ -1208,71 +1275,6 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 **Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
 
 **Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
-
-## Kits de armas de longo alcance (24/11/2026)
-
-**DEFINIDO:** compra inicial de arma de projétil inclui recipiente compatível e lote inicial; cada aljava/estojo comporta no máximo 20 projéteis no total, misturando tipos compatíveis. Recipiente ocupa espaço no acesso rápido e conta na carga; não cria capacidade extra. Reposição compra só munição, sem recipiente obrigatório. Flechas de arco curto e virotes de besta de uma mão são Muito Leves; flechas de arco longo e virotes de besta de duas mãos são Leves. Dardos de Zarabatana tratados como Muito Leves (interpretação de “também”). Zarabatana não usa Cortante/Ruptura, dardo não inclui veneno.
-
-**Implementação / referências de playtest:** os preços existentes de arma, recipiente (5 VT) e lote de 20 (flechas/virotes 5 VT, dardos 2 VT) são mantidos; estojo novo de dardos 5 VT por analogia (PROPOSTO). Besta Pesada usa provisoriamente kit de besta de duas mãos (PROPOSTO). Arco Curto: 14 VT; Arco Longo: 16 VT; Besta 1M: 15 VT; Besta 2M: 16 VT; Besta Pesada: 19 VT; Zarabatana: 10 VT. Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos de troca: 10 VT ocupam 1 Carga, proporcionalmente. Compra seleciona a composição de 20; reposição em lote de 20 fica na reserva e pode ser transferida a recipiente compatível até 20. Sem arredondar ou criar preços unitários. Efeitos Cortante/Ruptura nos projéteis, consumo automático por ataque, teto numérico de espaços, recuperação, regras de Besta Pesada e integração do fluxo Foundry permanecem pendentes. Munição e recipientes genéricos legados preservados em fichas antigas, não vendidos em novas compras.
-
-## Carga por compartimento e disparos (24/11/2026)
-
-**DEFINIDO:** 3 espaços de saque rápido no corpo, 2 mãos, mochila. Aljava/estojo ocupa 1 dos 3 espaços. Carga corporal = 5 + Força + piso(Vigor/2). Mãos e acesso rápido compartilham essa tolerância; armadura e demais itens vestidos também contam no corpo. Mochila comporta 3 Cargas adicionais; capacidade total base 8. Uma arma Pesada ocupa 3 Cargas. A mochila não aumenta os espaços de saque rápido nem a capacidade das mãos. Sem perda automática de equipamentos antigos: apontar excesso e exigir reorganização.
-
-**DEFINIDO:** arco, besta ou Zarabatana consome um projétil compatível de recipiente em acesso rápido ao disparar, antes das faces, independentemente de acerto, falha, crítico ou Perícia. Sem Perícia, o dado da arma é reduzido conforme a categoria (v0.162), mas não habilita ativação de característica. Selecionar munição e, opcionalmente, declarar sua característica por 1 Coragem antes de rolar; efeito no acerto. Não devolver munição se a tentativa falhar ou for descartada após rolar. Cortante/Ruptura ainda sem efeito numérico aprovado; Envenenar preserva regra da v0.116. Reposição e recuperação seguem controle vigente. Revólver/calibres e quantidades de Disparo Múltiplo pendentes de revisão específica.
-
-**Interpretação de implementação:** mochila base como compartimento de capacidade 0,5, sem alterar peso/preço cadastral do item Mochila; recursos de troca ficam na mochila. Compra pode deixar excesso sinalizado, sem destruir itens. Transferência ao corpo sujeita aos limites. Foundry e criador de conflitos independentes ainda precisam de migração completa; comparador usa cópia local, não debita a ficha original do navegador automaticamente.
-
-### Alcance cadastrado das armas G1
-
-| Arma | Alcance base |
-|---|---:|
-| Faca | 1 m |
-| Punhal | 1 m |
-| Espada Curta | 1 m |
-| Maça Curta | 1 m |
-| Chicote | 1 m |
-| Kunai | 12 m |
-| Shuriken | 12 m |
-| Adaga Ritualística | 1 m |
-| Espada Longa | 1 m |
-| Espada Larga | 1 m |
-| Lança | 2 m |
-| Machado Barbado | 1 m |
-| Lança de Arremesso | 8 m |
-| Martelo de Guerra | 1 m |
-| Machado de Guerra | 1 m |
-| Montante | 2 m |
-| Marreta | 1 m |
-| Arco Curto | 24 m |
-| Arco Longo | 32 m |
-| Besta de uma mão | 16 m |
-| Besta de duas mãos | 24 m |
-| Besta Pesada | 32 m |
-| Zarabatana | 12 m |
-| Cajado Leve | 1 m |
-| Cajado Médio | 1 m |
-| Cajado Pesado | 1 m |
-| Bastão Leve | 1 m |
-| Bastão Médio | 1 m |
-| Bastão Pesado | 1 m |
-| Luvas | 1 m |
-| Revólver | 16 m |
-| Katana | PENDENTE |
-| Naginata | 2 m |
-
-
-### Capacidade de Carga — exemplos
-
-| Categoria | Carga |
-|---|---:|
-| Muito Leve | 0,5 |
-| Leve | 1 |
-| Médio | 2 |
-| Pesado | 3 |
-| Muito Pesado | 4 |
-
-Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
 
 ## Evolução, níveis, Marcos e XP
 
