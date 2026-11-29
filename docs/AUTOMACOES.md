@@ -76,3 +76,5 @@ NÃO IMPLEMENTADO: desgaste material das armas, regras de reparo e mudança de r
 Escala aprovada 2/3/4 e Resistente +2: NÃO IMPLEMENTADO no catálogo e automações. Redação do Livro do Jogador em revisão, sem mudança de IDs ou dados persistidos.
 
 Pacotes de Aprendiz: NÃO IMPLEMENTADO no criador, apenas proposta editorial de composições. Não adicionar itens automaticamente, alterar preços avulsos, capacidade de carga ou concessões de Perícias.
+
+Orçamento inicial 25 VT: DEFINIDO, NÃO IMPLEMENTADO nas ferramentas. Atualização do livro em revisão; não alterar saldo de fichas existentes nem preços de catálogo.
