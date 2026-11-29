@@ -1,4 +1,4 @@
-# Codex RPG — Livro do Jogador
+Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.# Codex RPG — Livro do Jogador
 
 Descubra um mundo de fantasia sombria e tecnomagia, construa seu Aprendiz e aprenda a transformar as possibilidades dos dados em escolhas durante a aventura. Este livro apresenta o universo, as regras de jogo, a criação de personagens e as possibilidades de especialização.
 
@@ -1609,16 +1609,11 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 
 **XP inicial remanescente [DEFINIDO]:** ao **concluir a criação**, o XP não gasto dos orçamentos iniciais torna-se **saldo livre** para comprar Atributos, Conhecimentos, Práticas ou Perícias sem se limitar à categoria em que sobrou. Ex.: comprar Força 1 (1 XP) e Atletismo 1 (2 XP) libera o uso dos outros 12 XP do orçamento experimental de 15, inclusive em Perícias quando os requisitos forem atendidos. O saldo não gasto na criação continua disponível após a conclusão; compras consolidadas não geram reembolso automático.
 
-**Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+<a id="golpe-colossal-regra"></a>
 
-| Alvos totais | Adicionais | Gastos de Espalhar Golpe | Equivalente só em Coragem |
-|---|---:|---:|---:|
-| 1 | 0 | 0 | 0 |
-| 2 | 1 | 1 Coragem | 1 |
-| 3 | 2 | 2 Coragens | 2 |
-| 4 | 3 | 3 Coragens | 3 |
+**Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
 
-**Golpe Fulminante:** além do requisito de **Força 2**, custa separadamente **1 Coragem** para aprimorar dano de Temor no alvo atingido. **Espalhar Golpe** custa seus próprios recursos por alvo adicional. A combinação pressiona a reserva de Coragem e não ignora Temor, Pressão ou Apavorado.
+Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de Coragem.
 
 **Custo-padrão de ativação:** **1 Coragem** quando explicitamente definido para a Perícia. **Exceção informada:** **Amplificar Atributo custa 4 Coragens**; seus demais requisitos/efeitos não são introduzidos nesta seção.
 
@@ -1899,11 +1894,11 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 
 **Espelho Mágico (1 XP):** exige Cancelar Magia e é **passivo**. Reflete ao conjurador a parte do dano **mágico de Temor** mantido, calculada **antes da absorção da armadura** da vítima. **Exemplo:** uma magia causaria 3 de dano por Êxitos e 2 por Temor; a armadura absorve 5, a vítima perde 0 Vida, mas o conjurador recebe **reflexão de 2 de dano**, sujeita às próprias proteções ainda em definição. Não funciona contra ataques físicos e não reflete Êxitos.
 
-## Atualização das Perícias — 12/11/2026
+## Técnicas de combate e outras especializações
 
-> A referência consolidada de conjuração está no capítulo Conjuração e elementos. Textos anteriores de atualização são históricos nos pontos substituídos pelo rework v0.185–0.190. A resolução automatizada ainda não foi migrada.
+Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos e os verbetes individuais para as Perícias.
 
-**Precedência:** as decisões autorais desta seção substituem entradas históricas incompatíveis sobre Espalhar Golpe, Maestria em Arremesso, Maestria em Manejo Duplo, Disparo Múltiplo, Armas de Fogo e Veneno. Não misturar tabelas antigas. Os IDs internos das Perícias renomeadas são mantidos para preservar fichas antigas.
+
 
 ### Ladino e Furtividade [DEFINIDO]
 
@@ -1914,7 +1909,7 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 ### Ramo corpo a corpo [DEFINIDO / área PENDENTE]
 
 - **Golpe Fulminante:** Disciplina 2 + Força 2 + Armas Leves/Médias/Pesadas ou Pugilismo. Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor não anulado causa 1 dano por T; crítico não dispensa ativação. Maestria/Perícia em Arremesso não satisfaz esse requisito.
-- **Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+- **Golpe Colossal:** consulte a [regra de Golpe Colossal](#golpe-colossal-regra) e o [verbete individual](../pericias/golpe-colossal.html).
 - **Perícia em Manejo Duplo:** compra 1 XP, Especialização em Disciplina + Força 2 + Destreza 2 + Agilidade 1 e pelo menos uma das Perícias Leves, Médias, Pesadas, Arremesso, Armas de Fogo ou Armas de Longo Alcance. Permite equipar duas armas, rolar Armas + Armas + Atributo em um único golpe; dano básico não é duplicado. Crítico habilita UMA característica escolhida entre as armas da ação combinada gratuitamente; mediante mais 1 Coragem pode habilitar outra. Acerto normal por 1 Coragem habilita UMA característica escolhida.
 
 ### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
@@ -2104,9 +2099,10 @@ Quando o grupo joga sem mapa tático, use quatro categorias de distância em vez
 | Perto | 0 m |
 | Médio | 8 m |
 | Longe | 16 m |
-| Muito Longe | Acima de 16 m |
+| Muito Longe | Acima de 16 m até 32 m |
+| Fora de alcance | Acima de 32 m |
 
-O Narrador descreve a posição relativa de personagens e objetos. No modo tático, mantenha as medidas exatas de movimento, alcance e área. A conversão de alcances específicos, deslocamentos e áreas em mudanças de faixa ainda será detalhada; essas categorias não alteram automaticamente as regras táticas.
+Acima de 32 m, o alvo está fora de alcance no modo narrativo. Estar dentro dessa distância não concede alcance a uma arma ou técnica que não o possua. O Narrador descreve a posição relativa de personagens e objetos. No modo tático, mantenha as medidas exatas de movimento, alcance e área. A conversão de alcances específicos, deslocamentos e áreas em mudanças de faixa ainda será detalhada; essas categorias não alteram automaticamente as regras táticas.
 
 ## Recuperando Vida e Armadura
 
@@ -2505,7 +2501,9 @@ Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SR
 
 ## Características de armas, golpes e magias
 
-### Mecânicas de Combate — Características de Armas, Golpes e Magias [DEFINIDO / PENDENTE]
+### Como ativar características
+
+Ao atacar com uma arma equipada, escolha uma característica que a arma possua e para a qual você tenha a Perícia correspondente. A ação deve atingir a DE. Em acerto comum, a ativação custa 1 Coragem; em crítico, uma característica é gratuita e uma segunda pode ser ativada pelo custo normal. Com a Especialização na família da arma e a Perícia habilitadora, uma característica é gratuita no acerto comum; no crítico, até duas características diferentes são gratuitas e uma terceira diferente pode custar 1 Coragem. Características passivas não exigem ativação; a mesma característica não é ativada duas vezes para acumular seu efeito. Respeite as exceções e os gatilhos específicos.
 
 **Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Desvantagem de movimento; para se libertar, superar a DE de quem está agarrando. **Derrubar:** alvo caído; gastar 4 movimentos para levantar ou realizar golpe em Desvantagem (−1A). **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
 
@@ -2515,15 +2513,15 @@ Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SR
 
 ### Inventário e técnicas de combate
 
-**DEFINIDO — Saque Rápido e inventário:** Agilidade 2 + Destreza 1 + Disciplina 2, passiva. Arma empunhada: sem penalidade de saque. Acesso rápido: sem a Perícia, Desvantagem Absoluta (−1E); com Saque Rápido, gasta 1 Antecipar da ação para evitar a penalidade; se não houver Antecipar, mantém −1E. Dentro do inventário: sem Saque Rápido, Golpe de Sorte (−2E); com Saque Rápido, Desvantagem Absoluta (−1E), sem consumo adicional de Antecipar. Armas de acesso rápido não ocupam mãos, mas contam na carga; não há capacidade adicional. A carga de cada item conta para a capacidade total. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. **DEFINIDO:** aquisição de Saque Rápido por 1 XP. **PENDENTE:** procedimento detalhado de mãos, troca, armazenamento, coleta e automação; não inferir preço nem custos adicionais.
+Armas podem estar empunhadas, no acesso rápido ou no inventário. Armas de uma mão ocupam uma mão; armas de duas mãos ocupam ambas. Escudos empunhados ocupam uma mão. Por padrão, armas Leves e Médias ocupam uma mão e Pesadas ocupam duas, salvo empunhadura específica. A posição do item não altera a Carga; itens de acesso rápido não ocupam mãos nem ampliam a capacidade de Carga.
 
-[Referência de mecânica](../mecanicas/inventario-e-acesso-rapido.html) · [SRD v0.109](srd-continuidade-v0.109.md).
+| Posição da arma | Sem Saque Rápido | Com Saque Rápido |
+|---|---|---|
+| Empunhada | Sem penalidade | Sem penalidade |
+| Acesso rápido | −1E | Gaste 1A da ação para evitar −1E; sem A, mantém −1E |
+| Inventário | −2E | −1E, sem gastar A |
 
-
-**Saque Rápido [DEFINIDO — 24/11/2026]:** aquisição 1 XP, Agilidade 2 + Destreza 1 + Disciplina 2. Armas distinguem inventário, acesso rápido e mãos; arma de duas mãos ocupa ambas, arma de uma mão ocupa uma. Escudo empunhado ocupa uma mão. Por padrão, armas Leves e Médias ocupam uma mão e Pesadas ocupam duas; modelos com empunhadura específica prevalecem. Carga transportada não muda por posição. [SRD v0.110](srd-continuidade-v0.110.md).
-
-
-**Correção autoral — SRD v0.111 (24/11/2026):** Arma empunhada: sem penalidade de saque. Acesso rápido: sem a Perícia, Desvantagem Absoluta (−1E); com Saque Rápido, gasta 1 Antecipar da ação para evitar a penalidade; se não houver Antecipar, mantém −1E. Dentro do inventário: sem Saque Rápido, Golpe de Sorte (−2E); com Saque Rápido, Desvantagem Absoluta (−1E), sem consumo adicional de Antecipar. Substitui a regra anterior de Golpe de Sorte por ausência de Antecipar no saque. [SRD v0.111](srd-continuidade-v0.111.md).
+[Saque Rápido](../pericias/saque-rapido.html) é uma Perícia passiva de 1 XP, com requisitos Agilidade 2, Destreza 1 e Disciplina 2. Para detalhes de troca, coleta e armazenamento, consulte [Inventário e acesso rápido](../mecanicas/inventario-e-acesso-rapido.html). Desarmar está descrito em Características de armas, golpes e magias.
 
 
 **Golpe Fulminante [DEFINIDO — 24/11/2026]:** 1 XP, Ativa. Requisitos: Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo. Gasta 1 Coragem antes da rolagem, elevando um dado da arma corpo a corpo habilitada (d6→d10; d10→d12; d12→2d12), até 9 dados rolados. No acerto cada Temor mantido não anulado causa 1 dano, sem cancelar transferência aos inimigos. Arremesso utiliza Disparo Fulminante. Pugilismo não cria dado de arma para socos sem equipamento. **Declaração de ataque:** somar e pagar antecipadamente as ativações de Perícias, características e recursos declarados (incluindo retenção adicional), respeitando saldo e teto de 5 Coragens gastas por turno do jogador. Ex.: Fulminante 1 + característica de Armas Médias 1 + Colossal 1 + retenção 1 = 4 Coragens. Falha não devolve; recuperação geral de crítico é creditada uma única vez e não restaura o teto de gasto. Manter gatilhos e custos de cada técnica, sem automatizar geometria pendente de Colossal.
@@ -2531,17 +2529,13 @@ Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SR
 [SRD v0.112](srd-continuidade-v0.112.md).
 
 
-**Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
-
-[SRD v0.113](srd-continuidade-v0.113.md).
+Consulte a [regra de Golpe Colossal](#golpe-colossal-regra) para ataques com alvos adicionais.
 
 
-**Golpe Colossal [DEFINIDO — SRD v0.121, 24/11/2026]:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
-
-[SRD v0.114](srd-continuidade-v0.114.md).
 
 
-**Características de Armas, Golpes e Magias [DEFINIDO — SRD v0.115]:** Cravar segue as características ativas de armas físicas; nunca se ativa sem a Perícia de peso correspondente. A exceção histórica da v0.77 fica revogada. Características de armas, manobras de golpes e efeitos de magias possuem habilitações próprias; não transferir automaticamente gatilhos entre categorias. Consultar [mecânicas relacionadas](../mecanicas/caracteristicas-de-combate.html) e [SRD v0.115](srd-continuidade-v0.115.md).
+
+Características de armas, manobras e efeitos de magia possuem habilitações próprias. Cravar exige a Perícia de peso correspondente mesmo em crítico. Consulte [Características de combate](../mecanicas/caracteristicas-de-combate.html).
 
 
 **Catálogo de armas e projéteis [DEFINIDO — SRD v0.116, 24/11/2026]:** Katana (Cortante, Ruptura) e Naginata (Longa, Cortante) são Médias, com carga convencional de 2 e preço de 5 VT cada. Espada Longa e Lança são as referências de preço, respectivamente. A Naginata mantém 2 m por Longa. Dado e empunhadura de ambas ainda pendentes; d10 e 2M são propostos, assim como 1 m para Katana. Os tipos de projéteis definidos nesta etapa são Cortante e Ruptura. Efeitos, distribuição por família, preços e procedimento de ativação próprios ainda pendentes. [SRD v0.116](srd-continuidade-v0.116.md).
@@ -2557,7 +2551,7 @@ O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance,
 
 **DEFINIDO — SRD v0.162:** arma Leve adiciona 1d6, Média 1d10 e Pesada 1d12 com a Perícia correspondente. Sem a Perícia, ainda adiciona um dado, reduzido para 1d4, 1d6 ou 1d10, respectivamente. A categoria, peso físico, alcance e propriedades não mudam; características continuam exigindo habilitações aplicáveis. Preservar regras especiais de munição, armas de fogo e demais exceções até revisão específica.
 
-### Armas físicas já documentadas [DEFINIDO no conceito / catálogo PENDENTE]
+### Características e usos das armas
 
 | Tipo | Propriedade possível | Limite |
 |---|---|---|
@@ -2572,13 +2566,13 @@ O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance,
 
 **Retirar Cravar [DEFINIDO — SRD v0.79, corrige v0.78]:** para retirar do escudo a arma presa, o personagem deve **alcançar a DE correspondente ao peso da arma**, limitada a **DE 4**. **DEFINIDO — correção autoral SRD v0.79 (17/11/2026):** deve combinar **uma Prática — Disciplina ou Atletismo — com um Atributo — Força, Vigor ou Destreza**, conforme a ação. São válidos **Disciplina + Força, Disciplina + Vigor, Disciplina + Destreza, Atletismo + Força, Atletismo + Vigor ou Atletismo + Destreza**. Essa retirada específica não permite substituir essas fontes por outras nem rolar apenas uma delas. A escolha precisa ser pertinente e respeitar os graus/dados normais. Esta regra substitui o procedimento anterior mais aberto. Não exige Perícia em Armas Médias/Pesadas nem crítico adicional. **Sucesso:** a arma se desprende do escudo. **Se o personagem tiver uma mão livre, a arma passa imediatamente para essa mão**, sem ação adicional de coleta; **se estiver com as duas mãos ocupadas, a arma cai no chão**, sem passar automaticamente à sua posse. Em ambos os casos, elimina **apenas o −1E correspondente a essa arma** em Levantar Escudo e o peso da arma deixa de contar como preso ao escudo. As demais armas eventualmente cravadas continuam impondo −1E cada uma. **Falha:** a arma continua cravada. **DEFINIDO — SRD v0.79:** DE de retirada por peso da arma: **Leve 1; Média 2; Pesada 3**, teto geral de **DE 4**. A tabela de retirada para arma Leve não concede habilitação para aplicar Cravar com arma Leve; a aplicação continua restrita a arma Média/Pesada com os gatilhos aprovados. No protótipo, a ação é rolada na seção do escudo e a alteração de inventário só é confirmada após o sucesso. Custos adicionais não foram criados pela revisão. **DEFINIDO — opção A (SRD v0.79):** cada tentativa de retirar uma arma cravada exige **gastar uma ação própria do personagem**; não pode ser incorporada à ação de **Levantar Escudo** ou a outra ação, nem se torna gratuita em caso de falha. **DEFINIDO:** sem mão livre, a retirada pode ser tentada normalmente, mas a arma cai no chão em caso de sucesso; com mão livre, ela vai para a mão de quem a retirou. Não criar custo ou penalidade adicional pelo resultado sem mão livre.
 
-**Sangramento [DEFINIDO — SRD v0.70]:** a propriedade cortante habilitada aplica o **estado Sangrando ao alvo, ignorando a armadura apenas para estabelecer a condição**. Não reduz Vida, não acrescenta dano imediato nem periódico e não cria penalidade automática. O **dano normal do golpe**, se existir, continua passando por escudo, Integridade de armadura e eventual excedente; somente **o estado**, não o dano físico, ignora a armadura. A condição exige os gatilhos e habilitações do efeito, não é automática para todo ataque cortante.
+**Sangramento:** a propriedade cortante habilitada aplica o **estado Sangrando ao alvo, ignorando a armadura apenas para estabelecer a condição, exceto contra armadura Muito Pesada, que é imune a Sangramento**. Não reduz Vida, não acrescenta dano imediato nem periódico e não cria penalidade automática. O **dano normal do golpe**, se existir, continua passando por escudo, Integridade de armadura e eventual excedente; somente **o estado**, não o dano físico, ignora a armadura. A condição exige os gatilhos e habilitações do efeito, não é automática para todo ataque cortante.
 
 O estado Sangrando **permite aplicar veneno fisicamente** (por arma previamente envenenada e habilitada), pode viabilizar a **transmissão de veneno por magia de Sangue** e **habilita as aplicações pertinentes de magia de Sangue**. Nenhuma dessas interações é gratuita: permanecem os requisitos e custos das técnicas e os limites de doses. **PENDENTE:** procedimento e custo da transmissão de veneno com magia de Sangue, além da reconciliação entre a exigência autoral recente de que o próprio conjurador esteja Sangrando e os custos históricos de conjurar sem esse estado.
 
 **Exemplos de equipamentos presentes no projeto:** adagas/facas (perfuração e pontos vitais quando habilitados), espadas (efeito próprio de crítico pendente), machados cortantes-pesados (combinação em conceito), lanças longas e de duas mãos (manobras ainda propostas), arcos (crítico específico pendente), escudos e Punhos/desarmado (requisitos próprios). Não apresentar exemplos de propriedades como efeitos gratuitos já disponíveis.
 
-### Proximidade, armas longas e alcance efetivo [DEFINIDO]
+### Proximidade, armas longas e alcance efetivo
 
 **Próximo / adjacente** significa **até 1 metro** do inimigo. Armas comuns de combate corpo a corpo atingem a **1 m**. Uma **arma longa** atinge a **2 m** e, enquanto mantém o inimigo a essa distância, impede um contra-ataque de quem só possui alcance de 1 m. Um oponente com **outra arma longa** pode responder normalmente no mesmo alcance. Esse efeito protege pela distância, **não anula Temor**.
 
@@ -2593,7 +2587,7 @@ A distância máxima normal de uma arma ou técnica é **R**. Para além desse a
 
 Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −2E pela mesma fonte de distância. Outros riscos independentes, como aliados a até 1 m do alvo, podem acrescentar condições. A possibilidade e os limites de ataques muito além de R + 16 m continuam **PENDENTES**.
 
-### Armas de fogo — Graus atualizados [DEFINIDO / catálogo PENDENTE]
+### Armas de fogo
 
 Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
 

@@ -197,3 +197,7 @@ Fonte: decisão autoral nesta conversa, [v0.213](srd-continuidade-v0.213.md). Re
 
 ## Modo narrativo — decisão autoral de 29/11/2026
 **DEFINIDO:** Perto (0 m), Médio (8 m), Longe (16 m), Muito Longe (acima de 16 m) substituem medições exatas no modo narrativo. O modo tático mantém medidas em metros. O Livro do Mestre concentra a tabela de DE e os modelos de conflitos narrativos por superação de DEs ou acúmulo de Êxitos. A escala experimental recuperada de narrador.html (DE 1–2 comum, 3 treinamento, 4 excepcional) não é tabela definitiva. Conversões de alcance, deslocamento, área e procedimento quantitativo de acúmulo não foram definidos nesta decisão. Ver [plano didático](decisoes/plano-revisao-didatica-livro-2026-11-29.md).
+
+
+## Distâncias narrativas e tabela de DE — 29/11/2026
+**DEFINIDO — decisão autoral nesta conversa:** no modo narrativo, acima de 32 m é Fora de alcance; Muito Longe fica acima de 16 m até 32 m. Permanecem Perto 0 m, Médio 8 m e Longe 16 m. Não aplicar o limite ao modo tático nem alterar alcance cadastrado, custos, deslocamento ou áreas. A escala narrativa de DE é de 1 a 30; recuperar a tabela histórica integral (classificações e exemplos), sem confundir com DE coordenada ou intensidade ambiental. A tabela curta de Aprendizes é referência experimental, não substitui a escala. Fonte: correções autorais de 29/11/2026 na conversa de revisão. Livros HTML/Markdown ajustados na branch #239; automações não alteradas.

@@ -248,7 +248,9 @@ Escolha o modelo que melhor representa a cena. Se uma única ação pode resolve
 
 Em testes comuns, compare Êxitos + Temor válido não anulado à DE. Não trate Temor como Êxito para a meta de acúmulo. Preserve as consequências narrativas do Temor e a regra de divulgação da DE. Os procedimentos quantitativos de acúmulo (meta, condições de avanço, duração, interação com falhas e Temor) ainda serão detalhados: os exemplos não criam custos ou número obrigatório de rolagens.
 
-### Tabela de DE narrativa — referência experimental para Aprendizes
+### Dificuldade de Êxito narrativa (1–30)
+
+A escala narrativa vai de DE 1 a 30. A tabela completa de classificações e descrições ainda está sendo recuperada; a referência abaixo é apenas experimental para Aprendizes e não substitui essa escala.
 
 | DE | Dificuldade de referência |
 |---:|---|
@@ -260,7 +262,7 @@ Fonte: referência experimental já presente em narrador.html, seção Preparar 
 
 ### Distâncias no modo narrativo
 
-Use Perto (0 m), Médio (8 m), Longe (16 m) e Muito Longe (acima de 16 m) para representar posições relativas sem precisar de mapa ou VTT. No modo tático, use distâncias exatas. Não converter automaticamente alcance, deslocamento ou áreas de efeito até a revisão de seus procedimentos narrativos.
+Use Perto (0 m), Médio (8 m), Longe (16 m) e Muito Longe (acima de 16 m até 32 m) e Fora de alcance (acima de 32 m) para representar posições relativas sem precisar de mapa ou VTT. No modo tático, use distâncias exatas. Não converter automaticamente alcance, deslocamento ou áreas de efeito até a revisão de seus procedimentos narrativos.
 
 
 ## Dados de armas
