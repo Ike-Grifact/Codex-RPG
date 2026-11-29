@@ -84,4 +84,4 @@ Publicação seletiva: livros, catálogo público e verbetes de Água/Terra/Dete
 ## Durabilidade — v0.208 (28/11/2026)
 [v0.208](srd-continuidade-v0.208.md) — DEFINIDO: Durabilidade material de armas e escudos; Integridade das armaduras e proteção simbólica preservadas. Armas não desgastam por uso comum; habilidades específicas, falhas com Temor e acertos com muito Temor são os gatilhos admitidos. Durabilidade G1 de armas e escudos: 2/3/4; Resistente +2 de máximo. Classificação editorial e seleção inicial de itens no Livro do Jogador; catálogo integral separado. Resolução exata do desgaste ainda em proposta. Registro em revisão.
 
-Pacotes de Aprendiz: básico comum 5 VT, variações totalizam 20 VT com armadura; nome e estrutura DEFINIDOS. Composições, desconto específico e carga compacta PROPOSTOS; ver v0.208. Sem alteração dos preços avulsos.
+Pacotes de Aprendiz: básico comum 5 VT, orçamento inicial de 25 VT (substitui 20), até 20 VT para a profissão; nome e estrutura DEFINIDOS. Composições e carga compacta PROPOSTAS; desconto do Arqueiro revogado; ver v0.208. Sem alteração dos preços avulsos.
