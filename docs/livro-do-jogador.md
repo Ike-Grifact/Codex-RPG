@@ -922,7 +922,35 @@ Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Peq
 
 Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
 
-> **Exemplos de compras:** Espada Curta + Armadura Leve + Escudo Leve = 10 VT; Arco Curto com aljava e flechas + Armadura Leve = 19 VT; Instrumento Musical Médio + Armadura Leve + Punhal = 17 VT. Não são pacotes obrigatórios. Você pode conservar os VT restantes e escolher outros equipamentos, respeitando a capacidade de carga.
+### Pacotes de Aprendiz
+
+Os Pacotes de Aprendiz são sugestões opcionais para a criação. Cada pacote custa 20 VT: 5 VT pelo conjunto básico de viagem e 15 VT pela composição de uma profissão. Escolher um pacote não concede Graus, Perícias, dados adicionais nem obriga o personagem a seguir aquela profissão. Você também pode escolher os itens individualmente.
+
+#### Conjunto básico — 5 VT
+
+Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 10 m e um saco de dormir. O preço do conjunto não altera os preços avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de material para tochas e a decomposição ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
+
+#### Variações de profissão — proposta para playtest
+
+Todas as opções incluem o conjunto básico. Os valores entre parênteses são os preços avulsos de referência. Kits de ferramentas conservam seus nomes e preços experimentais; Pacote é o conjunto completo de criação.
+
+| Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | Ajuste do pacote | Total com básico | Carga total proposta |
+|---|---|---:|---:|---:|---:|
+| Guerreiro | Espada Longa (5), Armadura Média (8), Punhal (2) | 15 | — | 20 VT | 8 |
+| Guerreiro pesado | Marreta (7), Armadura Média (8) | 15 | — | 20 VT | 8 |
+| Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | — | 20 VT | 8 |
+| Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | −4 | 20 VT | 6,5 |
+| Conjurador | Foco inicial Leve (10, condicionado à classificação e aquisição), Armadura Leve (5) | 15 | — | 20 VT | 5 |
+| Ferreiro | Kit de Ferraria (5), Armadura Média (8), Bastão Leve (2) | 15 | — | 20 VT | 7 |
+| Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | — | 20 VT | 7 |
+| Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | — | 20 VT | 6,5 |
+| Curandeiro | Kit de Medicina (7), Armadura Leve (5), Bastão Leve (2), Frasco Vazio (1) | 15 | — | 20 VT | 7 |
+| Bardo | Instrumento Musical Médio (10), Armadura Leve (5) | 15 | — | 20 VT | 6 |
+| Explorador | Kit de Cartografia (5), Lança (5), Armadura Leve (5) | 15 | — | 20 VT | 7 |
+
+O Arqueiro requer um desconto de 4 VT próprio da composição, ainda proposto: arma, recipiente, munição e armadura somam 19 VT avulsos. Não reduzir o preço do conjunto de disparo no catálogo. O Conjurador é uma composição condicionada à confirmação de que o foco inicial Leve de 10 VT pode ser adquirido pronto na criação, conforme as regras de foco. Não disponibilizar automaticamente nem conceder Criar Item de Foco e Magia. Os demais pacotes usam os preços existentes, inclusive os experimentais de ferramentas e suprimentos.
+
+**Atenção à Carga:** a capacidade base é 5 no corpo e 3 na mochila; atingir 100% ou mais causa sobrecarga. Com a proposta de conjunto básico compacto de 3 Cargas, Guerreiro, Guerreiro pesado e Guardião totalizam 8 Cargas, exigindo ampliação da capacidade (por exemplo, Força 1) ou reorganização/compra individual para evitar sobrecarga. Não conceder Cargas extras por escolher um pacote. Conferir também distribuição corporal, mãos e acesso rápido. A posse de uma arma não concede sua Perícia.
 
 ### Durabilidade e Integridade
 
