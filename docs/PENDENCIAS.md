@@ -53,3 +53,5 @@ RESOLVIDO: a única face exclusiva do d4 é 1A isolado; correspondência por sí
 
 ## v0.208 — Durabilidade de armas
 Nomenclatura e direção DEFINIDAS. RESOLVIDO: escala G1 2/3/4 para armas e escudos e característica Resistente +2. PENDENTE: mínimo de Temor em acerto, custo ou acionamento pelo Narrador, perda por evento, efeito ao zerar, procedimento de reparo e atribuição/preço da característica nos modelos. [v0.208](srd-continuidade-v0.208.md).
+
+Pacotes de Aprendiz: aprovar composições, desconto do Arqueiro, Carga compacta e quantidade de material de tochas; recuperar regra de aquisição/classificação do foco para o Conjurador. Não reabrir preço total 20 VT e básico 5 VT. Preços avulsos preservados.
