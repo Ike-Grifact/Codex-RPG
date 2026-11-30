@@ -182,3 +182,7 @@ NÃO IMPLEMENTADO: projetos persistentes, progresso de fabricação, tempo míni
 
 ## Oficina, conserto e qualidade de materiais — 30/11/2026
 NÃO IMPLEMENTADO: proteção de oficina (anula ceil(T/2)), conserto em metade do tempo com mesma exigência de E, degradação 1 unidade por T, recuperação/refinamento e qualidade resultante. Sem alteração de reparo publicado, inventário, simulador ou Foundry.
+
+
+## Refinamento e Alquimia — 30/11/2026
+NÃO IMPLEMENTADO: transições de qualidade por 1h, fabricação alquímica por tempo correspondente de armas/armaduras e requisitos de ferramentas/estações. Kits existentes apenas inspecionados; nenhum item ou código alterado.
