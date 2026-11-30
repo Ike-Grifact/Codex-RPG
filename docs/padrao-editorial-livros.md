@@ -122,3 +122,7 @@ DEFINIDO: manter as páginas independentes de Mecânicas e Perícias; incluir re
 
 ## Refinamento visual de Defesa, Integridade e dano
 **DEFINIDO — editorial:** decisão autoral nesta conversa. Exibir resultados simbólicos dos dados nos exemplos didáticos, sem números de faces; a numeração pertence à tabela de consulta para dados convencionais. No exemplo contra Eldric, preservar d10 (1E+1A+1T), d10 (2E+1T), d6 (1E crítico em dourado), total 4E+2T+1A e todas as consequências. Substituir tabela introdutória de dano à Vida por três cartões de faixas com ícones oficiais e faixa compacta de dano elevado, preservando zero, todos os limites e regra de 3 Vida por grupo completo de 9. Incluir 36–44 = 12, já presente na tabela de combate. Layout estático, responsivo e restrito à seção. Não modificar regras, tabela de faces, ferramentas ou demais exemplos. Validação estrutural; renderização não verificada.
+
+
+## Aprovação editorial — Defesa, Integridade e dano
+Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): seção introdutória Defesa, Integridade e dano, escala visual de Vida e exemplo rúnico sem numeração de faces. Retirar somente a tag desta subseção; manter as demais marcações de Características, Equipamentos, Combate e material de revisão até aprovação específica. Não altera regras ou automações. Fonte: confirmação autoral nesta conversa.
