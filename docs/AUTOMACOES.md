@@ -182,3 +182,7 @@ NÃO IMPLEMENTADO no comparador/rolador/criador de conflitos: duração de Buff/
 
 ## Intensidade de controles elementais — 30/11/2026
 NÃO IMPLEMENTADO: intensidade própria por Grau e forma, conjuração focada/área, composição de penalidades de intensidades distintas. Exemplo interativo do livro representa controles básicos. HTML e referências em branch de revisão; simulador, ficha e Foundry não alterados.
+
+
+## Escala de intensidade e alvos das magias — 30/11/2026
+NÃO IMPLEMENTADO no simulador/rolador: seleção de intensidade e limite de alvos por Grau, validação individual dos alvos e controles com intensidade variável. Tabela editorial no Livro e Mecânicas; exemplo de libertação permanece restrito a controles básicos.
