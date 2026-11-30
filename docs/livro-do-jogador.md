@@ -1305,701 +1305,25 @@ Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros ele
 
 Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
 
-## Perícias, ramos e especializações
+## Perícias
 
-Perícias são compradas com XP e requisitos próprios. Elas habilitam técnicas, efeitos e combinações de Aptidões; podem ser passivas ou depender de ativação. Disciplina é uma única Prática, marcial e mágica. Consulte o [catálogo de Perícias](../pericias/) para requisitos e custos e explore o mapa do Codex Genético a seguir.
+Nas oficinas de Arcrois, aprendizes passam anos desmontando antigas máquinas, tentando compreender mecanismos que sobreviveram aos seus criadores. Em Triarca, caçadores aprendem a reconhecer os rastros de criaturas que jamais encontrariam nos arredores de uma cidade. Entre os conjuradores de Arcanum, o estudo dos elementos pode ocupar uma vida inteira.
 
+Ainda assim, nada impede que um artesão aprenda a manejar uma espada, que um médico estude conjuração ou que um caçador se dedique à fabricação dos próprios equipamentos.
 
-## Aprofundamento das Perícias
+No Codex RPG, essas especializações são representadas pelas Perícias.
 
-**[Golpe Traumático](../pericias/golpe-traumatico.html) — pré-Perícia [PROPOSTO]:** Perícia marcial em elaboração: debilitação de Práticas mediante dano efetivo à Vida com arma física. Tratamento por Medicina. Não disponível para aquisição; requisitos, custo, ativação e duração ainda não definidos.
+### Aprendendo novas Perícias
 
-## Mapa do Codex Genético
+Enquanto as Aptidões representam suas capacidades físicas, conhecimentos e práticas, as Perícias permitem desenvolver técnicas especializadas e novas formas de utilizar aquilo que você já aprendeu.
 
-O Codex Genético ajuda a visualizar afinidades entre Aptidões e Perícias. As ligações são temáticas, não requisitos de aquisição, ordem obrigatória, bônus ou classes. [Explore o mesmo mapa interativo do criador em modo de consulta](../prototipo-ficha/mapa-consulta.html), sem criar ficha nem gastar XP. O índice textual abaixo é uma alternativa de consulta.
+Elas estão entre os investimentos mais valiosos de Experiência. Algumas aprimoram suas capacidades, outras permitem combinar mais Aptidões, manipular elementos, dominar equipamentos ou realizar ações que exigem treinamento especializado.
 
-## Índice de Perícias por Aptidão
+Cada Perícia possui requisitos e um custo de aquisição em XP. Algumas oferecem benefícios passivos, enquanto outras precisam ser ativadas durante uma ação. Disciplina permanece uma única Prática, tanto para armas quanto para magia.
 
-O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Práticas, depois os Conhecimentos; em cada grupo, as combinações com Atributos seguem a ordem Força, Agilidade, Destreza, Inteligência, Influência e Vigor. As Perícias básicas sem Atributo específico aparecem antes. Dentro de cada combinação, a ordem de complexidade é editorial e aproximada, baseada nos requisitos registrados nas ferramentas; ela não substitui a leitura do verbete nem indica disponibilidade. † indica alguma ressalva experimental, proposta ou pendente no catálogo público. Afinidades cruzadas não exigem aquisição duplicada. O texto completo vigente deve ser conferido no verbete e nas decisões posteriores; esta etapa não reescreve nem valida todos os benefícios.
+Ao criar seu primeiro personagem, procure as Perícias relacionadas à profissão que deseja exercer. Não é necessário conhecer todas as possibilidades disponíveis: durante suas aventuras, você poderá desenvolver outras especializações, conforme seus interesses e as necessidades do grupo.
 
-#### Disciplina
-
-**Base e outras afinidades**
-
-- [Perícia em Armas Leves](../pericias/pericia-em-armas-leves.html)
-- [Disciplina Avançada](../pericias/disciplina-avancada.html)
-- [Perícia em Elemento Sangue](../pericias/pericia-em-elemento-sangue.html)
-- [Perícia em Elemento Trevas](../pericias/pericia-em-elemento-trevas.html)
-- [Perícia em Elemento Veneno](../pericias/pericia-em-elemento-veneno.html)
-- [Transfusão Sanguinária](../pericias/transfusao-sanguinaria.html)
-- [Concentração Refinada](../pericias/concentracao-refinada.html) †
-- [Transfusão](../pericias/transfusao.html) †
-
-**Disciplina + Força**
-
-- [Especialização em Armas — Cajados e Bastões](../pericias/maestria-em-cajados.html)
-- [Perícia em Armas Médias](../pericias/pericia-em-armas-medias.html)
-- [Especialização em Armas — Machados](../pericias/maestria-em-machados.html)
-- [Perícia em Armas de Longo Alcance](../pericias/pericia-em-armas-de-longo-alcance.html)
-- [Especialização em Armas — Adagas e Facas](../pericias/maestria-em-adagas.html)
-- [Especialização em Armas — Espadas](../pericias/maestria-em-espadas.html)
-- [Perícia em Armas de Fogo](../pericias/pericia-em-armas-de-fogo.html)
-- [Perícia em Armas Pesadas](../pericias/pericia-em-armas-pesadas.html)
-- [Especialização em Armas — Lanças e Hastes](../pericias/maestria-em-hastes.html)
-- [Pugilismo](../pericias/pugilismo.html)
-- [Especialização em Armas — Martelos, Maças e Clavas](../pericias/maestria-em-martelos.html)
-- [Especialização em Armas de Punho](../pericias/maestria-em-punhos.html)
-- [Escudo Bumerangue](../pericias/escudo-bumerangue.html)
-- [Disparo Fulminante](../pericias/disparo-fulminante.html)
-- [Disparo Múltiplo](../pericias/disparo-multiplo.html)
-- [Disparo Violento](../pericias/disparo-violento.html)
-- [Golpe Fulminante](../pericias/golpe-fulminante.html)
-- [Perícia em Arremesso de Armas](../pericias/pericia-em-arremesso-de-armas.html)
-- [Perícia em Manejo Duplo](../pericias/pericia-em-manejo-duplo.html)
-- [Disparo Tático](../pericias/disparo-tatico.html) †
-- [Especialização em Armas Arremessadas](../pericias/maestria-em-arremessos.html) †
-
-**Disciplina + Agilidade**
-
-- [Saque Rápido](../pericias/saque-rapido.html)
-- [Golpe Colossal](../pericias/golpe-colossal.html)
-- [Cancelar Magia](../pericias/cancelar-magia.html) †
-
-**Disciplina + Destreza**
-
-- [Absorver Esferas](../pericias/absorver-esferas.html)
-- [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html)
-- [Passo Etéreo](../pericias/passo-etereo.html)
-- [Extração Elemental](../pericias/improviso-elemental.html)
-- [Manejo Perfeito — Armas Corpo a Corpo](../pericias/manejo-perfeito-armas-corpo-a-corpo.html)
-- [Olhos de Águia](../pericias/olhos-de-aguia.html)
-- [Artista Marcial](../pericias/artista-marcial.html)
-- [Conjuração Refinada](../pericias/conjuracao-refinada.html)
-- [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html)
-- [Especialização em Armas de Fogo](../pericias/maestria-em-armas-fogo.html)
-- [Maestria Elemental](../pericias/maestria-elemental.html)
-- [Especialização em Armas — Arcos](../pericias/maestria-em-arcos.html) †
-- [Especialização em Armas — Bestas](../pericias/maestria-em-bestas.html) †
-- [Especialização em Armas de Longo Alcance Diversas](../pericias/maestria-em-longo-alcance.html) †
-
-**Disciplina + Inteligência**
-
-- [Encantar com Elemento](../pericias/encantar-com-elemento.html)
-- [Impacto Psíquico](../pericias/impacto-psiquico.html)
-- [Perícia Druídica](../pericias/pericia-druidica.html)
-- [Transformação Elemental](../pericias/transformacao-elemental.html)
-- [Perícia em Elemento Água](../pericias/pericia-em-elemento-agua.html)
-- [Perícia em Elemento Ar](../pericias/pericia-em-elemento-ar.html)
-- [Perícia em Elemento Fogo](../pericias/pericia-em-elemento-fogo.html)
-- [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html)
-- [Sentido Elemental](../pericias/sentido-elemental.html)
-- [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html)
-- [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html)
-- [Escudo Arcano](../pericias/escudo-arcano.html)
-- [Detecção Elemental](../pericias/deteccao-elemental.html)
-- [Espelho Mágico](../pericias/espelho-magico.html) †
-
-**Disciplina + Vigor**
-
-- [Corpo Fechado](../pericias/corpo-fechado.html)
-- [Dilema](../pericias/dilema.html)
-
-**Afinidades cruzadas:** [Golpe Furtivo](../pericias/golpe-furtivo.html); [Mãos Leves](../pericias/maos-leves.html); [Perícia em Armadilha](../pericias/pericia-armadilha.html); [Ferreiro Elemental](../pericias/ferreiro-elemental.html); [Desencantar](../pericias/desencantar.html); [Invocação Elemental](../pericias/invocacao-elemental.html); [Resistência a Fogo](../pericias/resistencia-a-fogo.html).
-
-#### Atletismo
-
-**Base e outras afinidades**
-
-- [Atletismo Avançado](../pericias/atletismo-avancado.html)
-
-**Atletismo + Vigor**
-
-- [Sacrifício Heroico](../pericias/sacrificio-heroico.html)
-- [Maestria em Recuperação Vigorosa em Movimento](../pericias/maestria-em-recuperacao-vigorosa-em-movimento.html) †
-
-#### Furtividade
-
-**Base e outras afinidades**
-
-- [Golpe Furtivo](../pericias/golpe-furtivo.html)
-- [Mãos Leves](../pericias/maos-leves.html)
-- [Perícia em Armadilha](../pericias/pericia-armadilha.html)
-
-**Furtividade + Agilidade**
-
-- [Furtividade Avançada](../pericias/furtividade-avancada.html)
-- [Perícia em Furtividade](../pericias/pericia-em-furtividade.html)
-
-#### Artesão
-
-**Base e outras afinidades**
-
-- [Artesão Avançado](../pericias/artesao-avancado.html)
-
-**Artesão + Força**
-
-- [Ferreiro](../pericias/ferreiro.html)
-
-**Artesão + Destreza**
-
-- [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html)
-- [Ferreiro Elemental](../pericias/ferreiro-elemental.html)
-
-**Artesão + Inteligência**
-
-- [Criar Antídoto](../pericias/criar-antidoto.html)
-- [Desencantar](../pericias/desencantar.html) †
-
-**Artesão + Vigor**
-
-- [Resistência a Fogo](../pericias/resistencia-a-fogo.html)
-
-**Afinidades cruzadas:** [Perícia Druídica](../pericias/pericia-druidica.html); [Transformação Elemental](../pericias/transformacao-elemental.html); [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html).
-
-#### Apresentação
-
-**Base e outras afinidades**
-
-- [Apresentação Avançada](../pericias/apresentacao-avancada.html)
-
-**Apresentação + Destreza**
-
-- [Maestria em Apresentação](../pericias/maestria-em-apresentacao.html) †
-- [Perícia em Instrumentos](../pericias/pericia-em-instrumentos.html) †
-
-**Apresentação + Inteligência**
-
-- [Domar Criatura Média](../pericias/domar-criatura-media.html)
-- [Domar Criatura Grande](../pericias/domar-criatura-grande.html)
-- [Invocação Elemental](../pericias/invocacao-elemental.html) †
-
-**Apresentação + Influência**
-
-- [Provocação Planejada](../pericias/provocacao-sofisticada.html)
-- [Recobrar Coragem](../pericias/recobrar-coragem.html)
-- [Voz Encantadora](../pericias/voz-encantadora.html) †
-
-#### Coleta
-
-**Base e outras afinidades**
-
-- [Coleta Avançada](../pericias/coleta-avancada.html)
-
-#### Proteção
-
-**Base e outras afinidades**
-
-- [Proteção Avançada](../pericias/protecao-avancada.html)
-
-**Proteção + Força**
-
-- [Maestria em Escudos](../pericias/maestria-em-escudos.html)
-
-**Proteção + Destreza**
-
-- [Escudo Refletor](../pericias/escudo-refletor.html)
-
-**Proteção + Vigor**
-
-- [Instinto de Sobrevivência](../pericias/instinto-de-sobrevivencia.html) †
-
-**Afinidades cruzadas:** [Golpe Furtivo](../pericias/golpe-furtivo.html); [Mãos Leves](../pericias/maos-leves.html); [Perícia em Armadilha](../pericias/pericia-armadilha.html); [Escudo Bumerangue](../pericias/escudo-bumerangue.html); [Espelho Mágico](../pericias/espelho-magico.html); [Sacrifício Heroico](../pericias/sacrificio-heroico.html).
-
-#### Astronomia
-
-**Base e outras afinidades**
-
-- [Astronomia Avançada](../pericias/astronomia-avancada.html)
-
-#### Medicina
-
-**Base e outras afinidades**
-
-- [Medicina Avançada](../pericias/medicina-avancada.html)
-
-**Medicina + Vigor**
-
-- [Recuperação Vigorosa](../pericias/recuperacao-vigorosa.html) †
-
-**Afinidades cruzadas:** [Perícia em Elemento Sangue](../pericias/pericia-em-elemento-sangue.html); [Criar Veneno](../pericias/criar-veneno.html); [Transfusão Sanguinária](../pericias/transfusao-sanguinaria.html); [Transfusão](../pericias/transfusao.html); [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html); [Criar Antídoto](../pericias/criar-antidoto.html); [Maestria em Recuperação Vigorosa em Movimento](../pericias/maestria-em-recuperacao-vigorosa-em-movimento.html).
-
-#### Alquimia
-
-**Base e outras afinidades**
-
-- [Alquimia Avançada](../pericias/alquimia-avancada.html)
-- [Criar Veneno](../pericias/criar-veneno.html)
-
-**Alquimia + Destreza**
-
-- [Bioética](../pericias/bioetica.html)
-
-**Afinidades cruzadas:** [Perícia em Elemento Veneno](../pericias/pericia-em-elemento-veneno.html); [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html); [Perícia em Elemento Fogo](../pericias/pericia-em-elemento-fogo.html); [Criar Antídoto](../pericias/criar-antidoto.html).
-
-#### Engenharia
-
-**Base e outras afinidades**
-
-- [Engenharia Avançada](../pericias/engenharia-avancada.html)
-
-**Afinidades cruzadas:** [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html).
-
-#### Erudição
-
-**Base e outras afinidades**
-
-- [Erudição Avançada](../pericias/erudicao-avancada.html)
-
-**Afinidades cruzadas:** [Sentido Elemental](../pericias/sentido-elemental.html).
-
-#### Atributos e outras afinidades
-
-**Força**
-
-- [Golpe Baixo](../pericias/golpe-baixo.html)
-
-**Destreza**
-
-- [Perícia em Montaria](../pericias/pericia-em-montaria.html) †
-- [Montaria Épica](../pericias/montaria-epica.html) †
-
-**Inteligência**
-
-- [Domar Criatura Pequena](../pericias/domar-criatura-pequena.html)
-
-**Influência**
-
-- [Montar Animal](../pericias/montar-animal.html)
-
-
-
-### Combinações avançadas — Especializações
-
-À medida que seu personagem desenvolve uma Prática ou um Conhecimento, ele pode aprender a aplicar aquilo que sabe de maneiras mais elaboradas. As **Especializações** são Perícias que permitem reunir até três Aptidões em uma mesma rolagem, em vez das duas habituais. Assim, o personagem pode recorrer a outros talentos para realizar uma ação sem deixar de lado aquilo em que se especializou.
-
-Cada Prática e cada Conhecimento possui sua própria Especialização. Para adquiri-la, você precisa alcançar o **Grau 3** na Aptidão correspondente e investir **1 XP** na Perícia. Algumas possuem requisitos adicionais, como Furtividade Avançada. Consulte o [catálogo de Perícias](../pericias/index.html) para conhecer cada uma delas. A combinação é passiva, sem custo adicional de ativação; atingir o Grau 3, por si só, não libera a terceira Aptidão.
-
-#### O que você está tentando fazer?
-
-Imagine que seu grupo esteja atravessando as ruínas de uma antiga fortaleza. Uma parte da ponte desabou, e um sentinela guarda a passagem do outro lado. Você carrega uma lança e precisa decidir como superar o obstáculo.
-
-**Atacar durante um salto.** Você toma impulso, salta sobre a abertura e tenta atingir o sentinela com a lança. Seu objetivo é acertar o ataque: **Disciplina** é a Aptidão principal, Atletismo contribui com a técnica do salto e Agilidade com o controle do movimento. Com a Especialização em Disciplina, você pode reunir **Disciplina + Atletismo + Agilidade**, desde que o ataque seja viável e a arma esteja habilitada.
-
-**Atravessar usando a lança como apoio.** Em vez de enfrentar o sentinela, você procura vencer a abertura da ponte. Usa a lança como apoio para ajudar a transpor o vão e tenta alcançar uma parte firme da estrutura. Agora o objetivo é a travessia, não o ataque. A Aptidão principal é **Atletismo**; Disciplina auxilia no manejo da lança e Agilidade no controle do corpo. Para reunir **Atletismo + Disciplina + Agilidade**, a Especialização pertinente é Atletismo Avançado.
-
-Nos dois casos, as três Aptidões são as mesmas, mas a intenção muda. Se você possui apenas a Especialização em Disciplina, ela não habilita a terceira Aptidão na travessia. A Especialização deve corresponder ao que você pretende realizar, não simplesmente à Aptidão que fornece os melhores dados.
-
-#### Especializar-se também é útil fora do combate
-
-Depois da travessia, o grupo encontra um companheiro ferido. Você examina a lesão para compreender o que aconteceu e precisa manipular o ferimento com cuidado. Com Medicina Avançada, pode combinar **Medicina + Inteligência + Destreza**: Medicina orienta o atendimento, Inteligência ajuda a interpretar os sinais e Destreza auxilia na execução precisa do procedimento. Nesse caso, dois Atributos diferentes complementam um Conhecimento. O tratamento ainda deve seguir as regras e habilitações aplicáveis.
-
-**Na hora de rolar:** escolha a Aptidão especializada como principal e até duas complementares pertinentes. Pelo menos um dado deve vir de um Atributo. Não repita Aptidões nem acumule Especializações para acrescentar uma quarta fonte; exceções expressamente habilitadas seguem seus próprios verbetes. Os limites continuam sendo de 9 dados rolados e até 4 mantidos, respeitando seu Marco. A Especialização amplia suas possibilidades de combinação, mas não concede sucesso automático, ações extras nem efeitos de outras Perícias.
-
-## Perícias e profissões emergentes
-
-Perícias têm preços e requisitos específicos; numerosas opções baratas podem se combinar em árvores abertas. Um ramo pode se conectar a outro sem exigir comprar toda uma sequência de uma “classe” tradicional.
-
-### Perícias autorais: corpo a corpo, disparos e recuperação [DEFINIDO / PENDENTE]
-
-O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra seus requisitos. Não há reserva exclusiva de 5 XP para esta categoria. Estes ramos são acessíveis por requisitos, não por classes obrigatórias. **Espadachim** é apenas uma inspiração de personagem.
-
-| Perícia | XP | Requisitos (decisões mais recentes) | Função |
-|---|---:|---|---|
-| **Perícia em Armas Leves** | **2** | **Disciplina 1** | Em acerto com arma Leve, **1 Coragem ativa uma característica**; no **crítico, uma característica é gratuita**. Contra alvo com armadura Pesada/Muito Pesada, ignora apenas o **−1A natural de peso**, sem anular outras penalidades. Efeitos e custos automatizados no rolador |
-| **Perícia em Armas Médias** | **2** | **Disciplina 1 + Força 1** | Em acerto com arma **Média**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Média**, mantendo outras penalidades. Automatizada nos roladores |
-| **Perícia em Armas Pesadas** | **2** | **Disciplina 2 + Força 2** | Em acerto com arma **Pesada**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Leve/Muito Leve**, mantendo outras penalidades. Automatizada nos roladores |
-| **Especialização em Disciplina** | **1** | **Disciplina 3** | **Somente em ação com Disciplina**, combina +1 Atributo, Conhecimento ou Prática pertinente |
-| **Manejo Perfeito — Armas Corpo a Corpo** | **1** | **Especialização em Disciplina (Disciplina 3) + Destreza 2** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Golpe Certo (+2E no total, não +3E)** |
-| **Golpe Fulminante** | **1** | **Disciplina 2 + Força 2 + Armas Leves, Médias, Pesadas ou Pugilismo** | **1 Coragem antes de rolar:** eleva um dado da arma (d6→d10; d10→d12; d12→2d12). No acerto, cada Temor não anulado causa 1 dano em vez de metade, respeitando 9 dados |
-| **Golpe Colossal** | **1** | **Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1** | Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+T válidos devem alcançar a soma das DE do principal e dos adicionais; se não alcançar a soma, apenas o principal pode ser atingido se superar sua DE. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Temor. Raio fixo; teto de 5 Coragens por turno. |
-| **Pugilismo** | **1** | **Disciplina 1 + Força 2 + Destreza 1** | Ativa; soco de peso Médio por padrão. Por 1 Coragem antes da rolagem, altere para Leve ou Pesado. |
-| **Artista Marcial** | **1** | **Disciplina 2 + Destreza 2 + Atletismo 1 + Pugilismo** | 1 Coragem por tentativa ou sem custo adicional ao ativar Pugilismo; no acerto, **uma** manobra: Empurrar, Agarrar, Derrubar ou Desarmar |
-| **Maestria em Arremesso de Armas** | **1** | **Perícia em Armas Leves + Força 2 + Destreza 2 + Agilidade 1** | Arremesso de Arma Leve a 24 m, alojamento e consequências por resultado (ver Armas) |
-| **Disparo Fulminante** | **1** | **Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance ou Arremesso)** | **1 Coragem antes de rolar:** eleva um dado de arco, besta ou arma arremessada habilitada (d6→d10; d10→d12; d12→2d12). No acerto, cada Temor não anulado vale 1 dano. Não se aplica a armas de fogo |
-| **Disparo Múltiplo** | **PENDENTE** | **PENDENTE — será definido pelo autor** | Ramo separado; **alvos adicionais até 2 m do alvo principal**, não do atacante |
-| **Recuperação Vigorosa** | **PENDENTE** | **Vigor 3** | Recupera 2 Vida por dia após descanso longo válido |
-| **Maestria em Recuperação Vigorosa em Movimento** | **PENDENTE** | **Recuperação Vigorosa + Vigor 6** | Recuperação natural em viagem após 8 h sem dano; demais prazos mantidos |
-| **Recobrar Coragem** | **1** | Não informado | Descanso curto/longo e cena narrativa proporcionam **2 Coragens** |
-| **Maestria em Manejo Duplo** | **1** | Requisitos anteriormente informados, **mais Destreza 2 + Agilidade 1** | Um golpe com duas armas, Armas + Armas + Atributo; dois efeitos em crítico; combinação dos requisitos antigos pendente |
-| **Instinto de Sobrevivência** | **PENDENTE** | **Vigor 3** | Ignora **−1A** de Incapacitado, sem apagar **−2E** |
-
-**Requisitos atualizados [DEFINIDO]:** toda menção de Armas 1 como requisito é substituída por Disciplina 1. Armas Leves exige Disciplina 1; Armas Médias e Pesadas mantêm seus requisitos específicos de Disciplina e Força. **Armas por peso [revisão autoral de 23/11/2026, SRD v0.97]:** gastar 1 Coragem após um acerto ativa **uma característica própria da arma da categoria habilitada**; no crítico, uma é gratuita. Uma segunda diferente, quando permitida, custa 1 Coragem. Não permite selecionar características não presentes no equipamento ou usar uma arma de outro peso como se fosse da categoria adquirida. **Leves** ignoram −1A contra armadura **Pesada/Muito Pesada**; **Médias** ignoram −1A contra armadura **Média**; **Pesadas** ignoram −1A contra armadura **Leve/Muito Leve**. Só é ignorada a Desvantagem natural da relação de peso, nunca as penalidades independentes. Os três grupos exigem seus graus e custos de XP próprios; a automatização não libera efeitos sem requisitos.
-
-**Golpe Certo [DEFINIDO — SRD v0.97]:** é uma mecânica de <a href="../mecanicas/golpe-certo.html">vantagem além da Absoluta</a>, não uma Perícia comprável. Quando **Manejo Perfeito** tem arma corpo a corpo apropriada, afinidade favorável contra a armadura do alvo e a ação **já estava em Vantagem Absoluta (+1E)**, o bônus final daquela condição com Manejo torna-se **+2E (ᛋ)**. O valor é **total**, não são +2E adicionais nem +3E; a Vantagem natural de peso (+1A) é substituída e não acumulada. Sem Vantagem Absoluta prévia, Manejo concede apenas +1E substituindo +1A. Consulte também [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html).
-
-**Disciplina e composição [DEFINIDO]:** Disciplina é a Prática compartilhada de Armas e Conjuração. O teste marcial básico **Disciplina + Atributo** pode ser rolado **sem Perícia de armas adicional**; as Perícias habilitam efeitos/especializações pertinentes. A conjuração especializada mantém suas habilitações próprias. **Especialização em Disciplina (1 XP, Disciplina 3; passiva, sem custo de ativação)** permite, **apenas ao realizar ação com Disciplina**, combinar mais **um Atributo, Conhecimento ou Prática** pertinente — inclusive um **segundo Atributo diferente**. A fonte adicional usa seus próprios dados, respeitando a pilha, o limite de retenção e a confirmação contextual do Narrador; não fornece +1 Êxito grátis. Combinação de mais de três fontes com Perícias simultâneas continua PENDENTE.
-
-### Conhecimentos e Práticas Avançadas [DEFINIDO — atualizado no SRD v0.96]
-
-**Atualização autoral de 23/11/2026 (SRD v0.96):** toda Perícia de **Conhecimento Avançado ou Prática Avançada** exige **Grau 3 na fonte especializada** e custa **1 XP**. A versão anterior exigia Grau 2; essa condição foi substituída. Quando o personagem possui a Perícia pertinente, pode usar **o Conhecimento ou Prática especializado como fonte principal** e **até duas fontes adicionais pertinentes**, formando uma rolagem de **até três fontes no total**. **DEFINIDO — esclarecimento adicional:** as duas fontes adicionais **podem ser dois Atributos diferentes**, como **Medicina + Inteligência + Destreza** ou **Disciplina + Força + Agilidade**, se pertinentes. Assim, não se exige que as três fontes pertençam a três categorias distintas. Apenas comprar um Conhecimento ou Prática, sem a habilitação da combinação de três fontes, **não dispensa os requisitos da Perícia Avançada**. É proibido repetir o mesmo Atributo. Uma das fontes deve fornecer dado de Atributo. Respeitar o máximo de 9 dados rolados, 4 mantidos e a pertinência da ação; não escolher novamente a fonte principal. Não há soma automática de duas Perícias Avançadas para uma quarta fonte.
-
-**Medicina Avançada [DEFINIDO]:** custa **1 XP** e requer **Medicina 3**. Em tratamento de **Sangrando**, Medicina deve ser a fonte predominante; fazer teste contra a **DE defensiva do alvo tratado**, com **Desvantagem (−1A)**. Em sucesso, remover Sangrando; em falha, manter. Sangramento não expira automaticamente. Esta habilidade foi adicionada ao criador na branch da revisão v0.79, mas sua remoção automática no alvo ainda não foi implementada.
-
-Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos.
-
-<a id="cauterizacao-fogo"></a>
-
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
-
-**Encantar com Elemento [DEFINIDO — 20/11/2026]:** custa **1 XP**; requisitos **uma Perícia Elemental adquirida + Criar Item de Foco e Magia**. Em **armaduras e escudos**, paga **1 Coragem** para aplicar resistência ao elemento habilitado. Em **armas**, muda temporariamente o elemento da arma para o escolhido. **Todas as modalidades duram E − T, somente quando E − T > 0**, com símbolos válidos e sem duração-base adicional. Resistência: o elemento correspondente causa metade do dano dos Êxitos, e Temor não acrescenta dano desse elemento, embora conserve seus riscos. Não concede imunidade, dano extra ou efeitos elementais adicionais. **PENDENTE:** duração em turnos/rodadas, fontes/DE, custo específico para arma, resistências preexistentes e automação.
-
-
-**Especializações por famílias de armas [DEFINIDO — 20/11/2026]:** Especializações individuais existem para **Adagas e Facas, Espadas, Machados, Martelos, Maças e Clavas (uma única família), Lanças e Hastes, Cajados e Bastões, Arcos, Bestas, Armas de Arremesso, Punhos, demais Armas de Longo Alcance e Armas de Fogo**. São Perícias **passivas, sem custo próprio de ativação**; eventuais gastos de Coragem são das características adicionais escolhidas, conforme a v0.101. Elas compartilham **um efeito da arma gratuito em acerto comum; dois diferentes gratuitos no crítico; terceiro diferente por 1 Coragem no crítico**, sempre limitado às características presentes no equipamento, à DE e à Perícia de Armas adequada. Para corpo a corpo, habilitação pelo peso; para longa distância, Armas de Longo Alcance; para arremesso, a habilitação de Arremesso; para Punhos, Pugilismo; para armas de fogo, Perícia em Armas de Fogo. **Especialização em Armas de Fogo é exclusiva da origem Humano e vem de graça**, sem conceder a Perícia em Armas de Fogo. **DEFINIDO:** todas as Maestrias de famílias de armas custam **1 XP nominal**. A aquisição de Adagas/Facas, Machados, Cajados/Bastões e Maças/Clavas tem requisitos próprios definidos na revisão v0.98; os graus para comprar Arcos, Bestas, Armas Arremessadas, Punhos e Armas de Longo Alcance Diversas continuam **PENDENTES**, mas o preço já não é pendente. A Perícia preexistente Maestria em Arremesso de Armas **não é renomeada nem substituída**.
-
-**Especialização em Armas — Martelos, Maças e Clavas [DEFINIDO — 23/11/2026]:** custa **1 XP** e exige **Força 3, Destreza 1 e Vigor 1**. Uma única compra habilita a família de martelos, marretas, maças e clavas, desde que o personagem possua também a Perícia em Armas correspondente ao peso da arma utilizada. Os benefícios de Especialização e a recuperação de Coragem por crítico seguem o SRD v0.101. Categorias de peso não padronizadas seguem sujeitas ao Narrador. A separação anterior entre Martelos e Maças e Clavas foi substituída pelo [SRD v0.102](srd-continuidade-v0.102.md).
-
-**Resistência a Fogo [DEFINIDO — 20/11/2026]:** **1 XP**, exige **Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2**. O portador sofre **metade do dano de ataques de Fogo que alcançaria a Vida**, sem proteção à Integridade da armadura. O dano direto à Vida de **Derreter G3 é 0** contra ele (o +1 fixo é anulado); **Derreter/Queimar continuam aplicando E + T à Integridade** normalmente. Não é imunidade e não há segunda redução cumulativa ao dano à Vida. Temor mantém seus riscos, outros elementos não recebem redução e não se alteram equipamentos. **PENDENTE:** arredondamento de frações na Vida e interações com outras resistências.
-
-**Ferreiro Elemental [DEFINIDO / PENDENTE — 20/11/2026]:** custa **1 XP** e exige **Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Criar Item de Foco e Magia + Encantar com Elemento**. A denominação «Criar magia + item de foco» foi interpretada como a Perícia vigente **Criar Item de Foco e Magia**, sem criar uma habilitação extra. A nova Perícia habilita **criar armas elementais e pedras elementais**, sem definir receita, Grau, custo, DE, propriedade ou bônus adicional por conta própria. **Encantar com Elemento já está cadastrada** (1 XP, uma Perícia Elemental + Criar Item de Foco e Magia), mas continua pré-requisito obrigatório, não concedido por Ferreiro Elemental. O +1E de Ferreiro não vira +1E genérico em qualquer criação elemental.
-
-**Ferreiro [DEFINIDO — 20/11/2026]:** 1 XP; requisitos **Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado** (que agora exige Artesão 3). Habilita criar armas e armaduras Médias e Pesadas Grau 1; consertar e modificar armas; preparar minérios e metais. Concede **+1 Êxito (E) somente nos testes de Forja**. Não transforma testes gerais de Artesão em Forja. Materiais, tempo, DE, resultados específicos de conserto/modificação e automação permanecem pendentes; comprar a Perícia não gera um item pronto.
-
-**Especialização em Disciplina [DEFINIDO]:** passa a exigir **Disciplina 3**, com custo de **1 XP** e Disciplina como fonte principal. **Furtividade Avançada [DEFINIDO]:** passa a exigir **Furtividade 3 + Perícia em Furtividade**, com custo de **1 XP** e Furtividade predominante. **Demais especializações, todas por 1 XP e Grau 3 da própria fonte:** Proteção Avançada, Astronomia Avançada, Alquimia Avançada, Engenharia Avançada, Erudição Avançada, Atletismo Avançado, Artesão Avançado, Apresentação Avançada e Coleta Avançada. Esses nomes identificam apenas a capacidade de combinação com até três fontes; **não conferem novos efeitos temáticos automáticos**. Medicina Avançada, Especialização em Disciplina e Furtividade Avançada completam as **12 especializações**, preservados os requisitos extras de Furtividade Avançada. Esta regra prevalece sobre os antigos requisitos de Grau 2 registrados na revisão v0.79. As fichas antigas mantêm o registro de compra, mas não habilitam a terceira fonte enquanto o Grau 3 não for cumprido.
-
-**Interrupção da Hemomancia em canalização com três alvos Sangrando [DEFINIDO — SRD v0.79]:** um ataque recebido só cancela a preparação se **acertar a DE defensiva do Hemomante** **e** se a sua força for **igual ou superior à força da magia** já rolada e mantida na declaração. Nas duas forças, calcular **E + piso(T/2)** com símbolos válidos; não usar E+T bruto. Um empate de força interrompe apenas se também houver acerto na DE defensiva. Se uma das exigências falhar, o ataque não interrompe a preparação. **DEFINIDO — opção A:** ocorrendo uma interrupção válida, **a conjuração é perdida**. O Hemomante precisa **declarar uma nova conjuração, rolar novamente e iniciar mais três turnos completos de preparação**; não pode retomar a rolagem ou a contagem anteriores. **DEFINIDO — opção A:** **Coragem ou cargas de foco já gastos na preparação interrompida são definitivamente consumidos**, sem restituição. A interrupção não cobra recursos adicionais ainda não pagos. A condição Sangrando dos três alvos usados como fonte não é consumida apenas por sustentar uma canalização.
-
-**Referência de precedência:** [SRD de Continuidade v0.79](srd-continuidade-v0.79.md). Este texto prevalece nas matérias expressamente corrigidas em relação a descrições históricas deste Livro.
-
-**Golpe Fulminante e Golpe Colossal** são técnicas de combate corpo a corpo. Para ataques com arremesso habilitado, consulte [Disparo Fulminante](../pericias/disparo-fulminante.html) e [Disparo Múltiplo](../pericias/disparo-multiplo.html).
-
-**XP inicial remanescente [DEFINIDO]:** ao **concluir a criação**, o XP não gasto dos orçamentos iniciais torna-se **saldo livre** para comprar Atributos, Conhecimentos, Práticas ou Perícias sem se limitar à categoria em que sobrou. Ex.: comprar Força 1 (1 XP) e Atletismo 1 (2 XP) libera o uso dos outros 12 XP do orçamento experimental de 15, inclusive em Perícias quando os requisitos forem atendidos. O saldo não gasto na criação continua disponível após a conclusão; compras consolidadas não geram reembolso automático.
-
-<a id="golpe-colossal-regra"></a>
-
-**Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
-
-Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.
-
-Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de Coragem.
-
-**Custo-padrão de ativação:** **1 Coragem** quando explicitamente definido para a Perícia. **Exceção informada:** **Amplificar Atributo custa 4 Coragens**; seus demais requisitos/efeitos não são introduzidos nesta seção.
-
-**Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
-
-**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional, sem exigir crítico. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Maestria em Manejo Duplo:** além de DES 2 e AGI 1 agora definidos, falta determinar os requisitos combinados de Maestrias/Especialização em Disciplina. **Manejo Perfeito:** 1 XP, Especialização em Disciplina + DES 2; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
-
-Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
-
-### Perícias de especialização: o que você pode aprender
-
-As **Perícias** detalham técnicas específicas e só produzem os efeitos de seus verbetes quando os requisitos e os gatilhos são atendidos. As seguintes Perícias custam **1 XP cada**, compradas individualmente; efeitos em que falta procedimento específico dependem do Narrador.
-
-| Perícia | Uso permitido |
-|---|---|
-| [Mãos Leves](../pericias/maos-leves.html) | Em combate, teste **Disciplina + Furtividade** para retirar item inimigo; DE do alvo + Grau do item + peso se equipado. É uma exceção específica à restrição de combinar duas Práticas. |
-| [Perícia em Armadilha](../pericias/pericia-armadilha.html) | **Vantagem** ao armar e desarmar armadilhas, usando Proteção como Conhecimento pertinente. |
-| [Golpe Furtivo](../pericias/golpe-furtivo.html) | Em ataque furtivo com arma habilitada, acrescenta **um dado da própria arma**, sem criar dano fixo ou +1E. |
-| [Bioética](../pericias/bioetica.html) | Com os requisitos de Alquimia, Sangue, elementos e Domar, pode criar homúnculos com **ficha própria**. |
-| [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html) | **+1E** ao criar poções, e permite poções elementais habilitadas. |
-| [Corpo Fechado](../pericias/corpo-fechado.html) | **1 Coragem** protege a Vitalidade contra golpes físicos de armas por uma rodada, sem conceder imunidade a magia. |
-| [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html) | Cada esfera custa **1 Coragem**; cria até **5 por rodada** e mantém até **5 armazenadas**. |
-| [Passo Etéreo](../pericias/passo-etereo.html) | Técnica especializada que consome uma esfera; demais condições seguem seu verbete. |
-| [Absorver Esferas](../pericias/absorver-esferas.html) | Consome todas as esferas armazenadas para o efeito próprio da Perícia, sem duplicar recursos. |
-| [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html) | Utiliza esfera espiritual conforme o ataque especializado e suas condições. |
-| [Dilema](../pericias/dilema.html) | Com a habilitação marcial, estabelece duelo sem deslocamento até que um combatente fique inconsciente; aplicação resistida permanece pendente. |
-| [Impacto Psíquico](../pericias/impacto-psiquico.html) | Por **1 Coragem**, permite golpes psíquicos com efeitos de armas quando habilitados, sem acrescentar dano fictício. |
-
-**Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Criar Item de Foco e Magia, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. Porte, tempo, materiais exatos e controle ainda dependem de procedimento.
-
-## Perícias de combate, escudos e arremesso
-
-### Especializações por família de arma [DEFINIDO — requisitos e nomenclatura v0.99]
-
-**Especialização em Armas — Lanças — 1 XP:** exige **Força 2, Agilidade 1 e Destreza 1** para comprar. A ficha atual agrupa essa Especialização na família **Lanças e Hastes**, conservando o ID `maestria-hastes`. Ao **acertar ataque com lança habilitada**, aplica **uma característica própria existente da arma gratuitamente**. Para ativação, exige a **Perícia em Armas Leves, Médias ou Pesadas correspondente ao peso** da lança utilizada; não concede essa Perícia automaticamente.
-
-**Especialização em Armas — Espadas — 1 XP:** exige **Força 2 e Destreza 2** para comprar. Ao **acertar ataque com espada habilitada**, aplica **uma característica própria existente da espada sem gastar Coragem**. Também requer a **Perícia em Armas do peso correspondente** para ativar o benefício.
-
-**Regra comum:** o preço nominal de todas as Especializações por família de armas é **1 XP**. A compra exige apenas os **Atributos aprovados para aquela Especialização**; a especialização de armas por **peso ou modalidade** condiciona seu **uso em combate**, não a compra. **Acerto comum:** uma característica gratuita. **Crítico com acerto:** até duas características distintas gratuitas, mais uma terceira diferente por **1 Coragem**, caso a arma tenha os efeitos elegíveis e os gatilhos sejam cumpridos. Não cria características ou bônus de DE/dano/dados automaticamente. Para famílias sem requisitos de aquisição informados, o custo está aprovado, mas **a compra permanece bloqueada até definição dos graus**. A Especialização em Armas de Fogo segue exclusiva de Humanos e concedida gratuitamente pela origem.
-
-
-
-**Requisitos das Especializações em Armas por família [DEFINIDO — SRD v0.99]:**
-
-| Maestria | Custo nominal | Requisitos para comprar |
-|---|---:|---|
-| Adagas e Facas | 1 XP | Agilidade 2 + Destreza 2 |
-| Espadas | 1 XP | Força 2 + Destreza 2 |
-| Machados | 1 XP | Força 2 + Destreza 1 |
-| Martelos, Maças e Clavas | 1 XP | Força 3 + Destreza 1 + Vigor 1 |
-| Lanças e Hastes | 1 XP | Força 2 + Agilidade 1 + Destreza 1 |
-| Cajados e Bastões | 1 XP | Destreza 2 |
-| Armas de Punho | 1 XP | **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; Pugilismo exigido somente para ativar efeitos |
-| Arcos, Bestas, Armas Arremessadas e demais Armas de Longo Alcance | 1 XP | **PENDENTE — não comprar antes dos graus serem definidos** |
-| Armas de Fogo | 1 XP nominal | Exclusiva de Humanos, **0 XP por concessão racial** |
-
-**Artista Marcial [DEFINIDO]:** acrescenta **Atletismo 1** aos requisitos já existentes de **Disciplina 2, Destreza 2 e Pugilismo**, mantendo **1 XP** e o funcionamento atual das manobras. O Codex Genético considera Atletismo 1 na compra automática.
-
-### Sacrifício Heroico e Escudo Refletor [DEFINIDO — 20/11/2026]
-
-**Sacrifício Heroico (1 XP, Vigor 4):** pode intervir para proteger outra pessoa em **raio de 8 metros** e **receber o dano em seu lugar**, mesmo que seu turno **não tenha sido antecipado**. O ataque causa dano somente a quem efetivamente o recebeu: o protetor. A proteção aplicável é a do protetor; o dano segue à **armadura ou Vida** conforme a regra normal. Sem custo adicional de Coragem definido. **PENDENTE:** atravessar obstáculos, posicionamento exato e simultaneidade; o Narrador confirma a intervenção antes da aplicação de dano.
-
-**Escudo Refletor (1 XP, exige Maestria em Escudos):** com **escudo físico equipado**, quando o personagem efetivamente **recebe dano**, reflete ao atacante **apenas a parcela de dano causada por Temor**. Não refletir os Êxitos nem contar Temor sem dano. No dano físico básico a parcela de Temor é **⌊Temor mantido não anulado ÷ 2⌋**; efeitos específicos do golpe podem alterar essa parcela. O dano original não é reduzido pela reflexão; o inimigo resolve proteções pertinentes normalmente. **PENDENTE:** alocação exata da parcela de Temor em bloqueios e resistências complexas — nesses casos, aplicar somente após confirmação do Narrador. Não gerar ação ou Pressão adicional.
-
-### Maestria em Escudos e Escudo Bumerangue [DEFINIDO — 20/11/2026]
-
-**Maestria em Escudos:** 1 XP, exige **Destreza 2 + Vigor 2 + Força 1 + Proteção 1**. Ao utilizar escudo físico equipado, **+1 DE defensiva** e **+1 de Durabilidade material desse escudo**. Um único bônus de DE, mesmo se houver vários escudos, respeitando o teto total 9. A Durabilidade-base permanece intacta: o ponto bônus acompanha o escudo equipado e não aumenta os E+T simbólicos de Levantar Escudo. O desgaste do ponto adicional precisa ser registrado, sem concedê-lo novamente por mera troca de equipamento.
-
-**Escudo Bumerangue [DEFINIDO — resolução posterior de 20/11/2026]:** 1 XP, exige **Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos**. Lança escudo físico até **8 m** com **Disciplina (Armas) + Atributo(s) escolhido(s) e rolado(s)**, respeitando a seleção de fontes, os limites de dados e os requisitos da combinação. **Acerto com ou sem Temor:** escudo retorna **no mesmo turno do lançamento**. **Falha limpa:** cai no caminho; **1A pode permitir correr e recuperá-lo**. **Falha com Temor:** cai próximo ao alvo ou pode atingir aliado próximo se alcançar a DE do aliado. **Distância da queda:** E mantidos + T não anulado mantido + E obtidos de 2A convertidos, em metros; A não usado não soma. Em falha, o escudo fica **no chão e deixa de estar equipado**, até recuperação confirmada. Consequências de Temor permanecem. Não usar as regras de arma alojada no alvo no acerto, pois o escudo retorna. **DEFINIDO (20/11/2026):** arremessar o escudo consome **1 Coragem**, inclusive se falhar. No acerto, causa **dano físico normal** da própria rolagem: **Êxitos válidos + ⌊Temor mantido não anulado ÷ 2⌋**, aplicando crítico e proteções como qualquer ataque físico. Escudos que **possuam características próprias de armas cadastradas** podem aplicá-las no lançamento, mediante requisitos, gatilhos e custos normais: no acerto comum, **+1 Coragem para ativar uma característica**; no crítico, a primeira é gratuita e a segunda custa **+1 Coragem**; características passivas seguem seus critérios. Nenhum escudo ganha características ou dados extras automaticamente, nem causa segundo golpe no retorno; **Cravar não é aplicável** ao escudo que retorna. Respeitar o teto de 5 Coragens por rolagem. **PENDENTE:** momento na ordem de ações, obstáculos e interação com Levantar Escudo durante o voo.
-
-### Perícia Recuperação Vigorosa [DEFINIDO — efeito e requisito; custo PENDENTE]
-
-**Requisito:** Vigor 3. **Tipo:** passiva. **Benefício:** recupera 2 Vida por dia, em vez de 1, após descanso longo válido. Respeita a Vida máxima. O custo de aquisição e a interação com tratamentos especializados e Maestria em Movimento permanecem pendentes.
-
-### Provocação Planejada
-
-A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
-
-
-### Maestria em Arremesso de Armas [DEFINIDO / detalhes PENDENTES]
-
-**Nome corrigido:** Maestria em Arremesso de Armas, não “Arremesso de Armas Leves”. **Compra: 1 XP. Requisitos: Perícia em Armas Leves, Força 2, Destreza 2, Agilidade 1. Ativação: 1 Coragem.** Arremessa **Armas Leves a 24 m**, causando dano e efeitos habilitados, e a arma fica alojada no alvo. Usa os patamares de armas à distância além do alcance, **sem Desvantagem por arremessar próximo do alvo**; aliados próximos do inimigo impõem Desvantagem.
-
-- **Acerto sem Temor:** pode realizar nova jogada, avançar até o inimigo, retirar a arma e atacar novamente corpo a corpo.
-- **Acerto com Temor:** o inimigo pode tentar pegar a arma alojada e utilizá-la ou arremessá-la.
-- **Falha sem Temor:** arma cai no meio do caminho; **1A** pode permitir correr e recuperá-la.
-- **Falha com Temor:** arma cai perto do alvo ou pode atingir aliado próximo, conforme comparação com a DE do aliado.
-- **Retirada resistida quando exigida:** teste **Armas + Força + Atletismo** contra dificuldade determinada por **Força + Vigor + Atletismo do inimigo**, considerando os dados comprados.
-
-**PENDENTE:** gatilho da retirada resistida versus avanço após acerto sem Temor, conversão de dados inimigos em DE, consequências de alojamento, comparação exata de DE do aliado e se nova jogada muda o fluxo normal. Para requisitos de outras Perícias, usar exclusivamente o nome **Maestria em Arremesso de Armas**.
-
-**Barulhenta [DEFINIDO — SRD v0.69]:** característica **passiva** que fornece **+1T**, inclusive em armas de fogo. **Não depende de crítico** nem de ativação paga. Mesmo no crítico, permanece +1T, não +2T. O Temor se sujeita aos mesmos riscos e gastos de Antecipar.
-
-**Ruptura em armas de fogo [DEFINIDO — SRD v0.69]:** armas de fogo que **possuem a propriedade Ruptura** utilizam seu dano adicional à Integridade **automaticamente em acertos**, sem gastar 1 Coragem para habilitar essa característica e sem precisar ativar a Perícia para esse efeito específico. A arma continua exigindo as habilitações normais para suas outras capacidades; não se atribui Ruptura à escopeta ou a outros modelos sem essa propriedade.
-
-## Perícias de conjuração e elementos
-
-### Criar Item de Foco e Magia [DEFINIDO / efeitos avançados PENDENTES]
-
-**Compra:** 1 XP (Lucker Puro conserva compra gratuita após requisitos). **Requisitos:** Disciplina 1, Inteligência 1 e Artesão 1.
-
-Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Habilita Psique e fabricação de itens de foco. Crie e descreva magias livremente no momento da conjuração, dentro das habilitações. Não exige memorização. Não é pré-requisito geral para aprender outros elementos. Um foco válido permite conjurar seu elemento habilitado sem depender de sua presença no ambiente e pode acelerar a preparação. O foco não fornece dados próprios.
-
-Fabricação com Artesão. Capacidade e carga física: Leve 1, Médio 2, Pesado 3. Cargas vinculadas ao elemento; consumir carga não reduz peso físico. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Preços e pendências na v0.188. Sem foco ou cristal físico gratuito na criação; compre o item. A concessão racial da Perícia permanece.
-
-Habilitação: Criar Item de Foco e Magia.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Telecinese simples de objetos Muito Leves. |
-| G2 | Mover objetos Leves, impacto físico Leve, leitura de pensamentos e influência mental. |
-| G3 | Mover objetos Médios e produzir impacto físico Médio. |
-| G4 | Levitar objetos e produzir impacto físico Pesado. |
-| G5 | Com Maestria, aplicar mentalmente propriedades de outro elemento habilitado, ignorando resistência elemental. |
-
-Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência + Influência, exigindo Disciplina Avançada (Especialização em Disciplina). Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
-
-
-### Escudo Arcano [DEFINIDO / detalhes de aplicação PENDENTES]
-
-**Custo de aquisição: 1 XP. Requisitos vigentes: Inteligência 2 + Vigor 1 + Criar Item de Foco e Magia.**
-
-**Ativação:** **1 Coragem** cria escudo pessoal, parede linear inicial de 3 m ou **área circular de 3×3 metros**, com **duração de 1 rodada**. A conjuração usa **Disciplina + Atributo pertinente** (mais uma fonte pertinente se houver Especialização em Disciplina). O total de **E + T válidos nos dados mantidos** forma a **DE inicial e a Integridade simbólica** da barreira. No desgaste, **1E do ataque anula 1E do escudo ou 2T; 1T anula 1T; 2T anulam 1E**. Não criar Vida extra para a proteção.
-
-**Direção:** o **círculo** e o **escudo pessoal/corpo a corpo** protegem de todas as direções; a **parede linear** protege segundo sua geometria. **Escudo Arcano Psíquico ativo anula a propriedade Ruptura de armas físicas**, não o acerto nem o dano: o excedente segue para outras proteções, armadura e Vida. **Ruptura de Água não perde seu efeito mágico** por esta anulação de Ruptura físico.
-
-**Hemomancia [DEFINIDO — v0.75]:** só o **Escudo Arcano com elemento Sangue** ativo e aplicável anula a propriedade de uma magia de Sangue amplificada de atravessar toda a armadura para atingir diretamente a Vida. **Escudos físicos e Escudos Arcanos de outros elementos, inclusive Psíquico, não anulam essa propriedade.** Neutralizado o efeito especial, resolver o ataque e o eventual excedente pelas regras comuns do Escudo Arcano, sem eliminar o acerto ou o dano convencional automaticamente. A defesa continua usando as mesmas habilitações, custos, rolagens, duração e formatos de Escudo Arcano; não é nova Perícia.
-
-**Elementos e interior:** aplicam-se as imunidades do elemento incorporado, não uma imunidade gratuita a todos os elementos. Se um inimigo entrar na área e atacar ou conjurar corpo a corpo **a partir de dentro**, ignora essa barreira na interação. Cada **1 Coragem adicional** amplia a parede em 3 m ou o círculo em mais 3×3 m, conforme a forma escolhida.
-
-**PENDENTE:** geometria exata da ampliação circular, resistência a efeitos reativos e mistos, convivência com escudo físico e interação detalhada do Ruptura de Água com os símbolos/Integridade. **Formato e duração já são DEFINIDOS.**
-
-### Conjuração Refinada [DEFINIDO no nome / alcance PENDENTE]
-
-**Compra histórica: 1 XP. Requisitos mantidos enquanto a técnica não for reescrita: Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2.**
-
-Substitui a antiga **Conjuração Equilibrada** sem perder a compra salva. Seu novo objetivo é **ampliar o alcance de disparos e efeitos de magias**. Os metros adicionais, custo e condições ainda serão escritos pelo autor. A antiga mudança de peso Leve/Pesada mediante esta Perícia está **revogada** e não habilita dados maiores automaticamente. **A amplificação comum de 1 Coragem da v0.43 não depende desta Perícia.** Consulte [verbete atual](../pericias/conjuracao-refinada.html).
-
-### Perícia em Elemento Ar [DEFINIDO / detalhamento PENDENTE]
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
-| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
-| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
-| G5 | Mistura de propriedades por Maestria. |
-
-Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Amortecimento G3/G4 de 8/12 m é proposta; geometria, sufocamento, Fôlego e interação com redução defensiva convencional ainda exigem fechamento.
-
-
-### Perícia em Elemento Água [DEFINIDO / detalhamento PENDENTE]
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
-| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
-| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
-| G5 | Mistura por Maestria. |
-
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. A duração do congelamento e detalhes de alcance seguem as regras vigentes; não criar valores por inferência.
-
-
-### Perícia em Elemento Terra [DEFINIDO / detalhamento PENDENTE]
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
-| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
-| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
-| G5 | Mistura por Maestria. |
-
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporárias duram uma ação do alvo. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
-
-
-### Perícia em Elemento Fogo [DEFINIDO / detalhamento PENDENTE]
-
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Disparo convencional, conduzir e iluminar chamas. |
-| G3 | Queimar: E+T à Integridade, área 4×4. |
-| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
-| G5 | Mistura por Maestria, como Ácido. |
-
-Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
-
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
-
-
-### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza neutra sagrada. |
-| G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
-| G4 | Dano normal e possibilidade de anular Temor. |
-
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
-
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
-
-
-### Hemomancia e Transfusão Sanguinária
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
-
-| Grau | Técnica | Aplicação |
-|---|---|---|
-| G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
-| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
-| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
-| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
-
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
-
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
-
- Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
-
-**Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
-
-
-**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. Não concede a Perícia Transfusão separadamente nem elimina os custos e condições de uso já definidos; a relação com a Perícia Transfusão prévia permanece pendente de esclarecimento.
-
-A geração de novas marcas por dano direto da Hemomancia não é automática, conforme v0.186. A coleta e sua elegibilidade para Transfusão exigem validação. As demais regras específicas de Transfusão permanecem conforme o SRD v0.132.
-
-Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Criar Item de Foco e Magia. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
-
-Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação sem efeito especial. |
-| G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
-| G5 | Combinações por Maestria, por exemplo Ácido. |
-
-No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
-
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza sombria. |
-| G2 | Amplificação Sinistra: +1T antes da DE. |
-| G3 | Divisão das Sombras: +2T e ataque múltiplo. |
-| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
-
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
-
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
-
-### Transformação Elemental e Perícias de antimagia
-
-**Aura Sagrada** não é uma Perícia adicional a comprar. Ao realizar uma **Transformação Elemental em Sagrado**, as pessoas a até **3 metros** recebem **1 Coragem**, respeitando seus tetos. O benefício ocorre pela transformação, não a cada turno de permanência na aura.
-
-**Cancelar Magia (1 XP):** requer Criar Item de Foco e Magia, Extração Elemental e Inteligência, Agilidade e Destreza **grau 4**. Se perceber a conjuração inimiga a até **8 metros**, com **Temor mantido** pelo conjurador, pode gastar **1 Coragem** e tentar anular a magia com a Perícia do elemento apropriado. O resultado deve ser **igual ou maior** que a DE da conjuração adversária: **Empate cancela**. A comparação e a interrupção seguem o procedimento definido pelo Narrador quando houver lacunas.
-
-**Mudança Elemental (1 XP):** com Transformação Elemental e Destreza 4 + Inteligência 4, permite alterar o elemento de uma criatura, armadura ou ambiente a até **8 metros**, para um elemento habilitado. A duração calculada é **E − T**, exigindo **E − T > 0**. Unidade temporal e custos não informados continuam pendentes.
-
-**Desencantar (1 XP):** exige Cancelar Magia e pode remover **elementos ou imunidades** presentes em um alvo a até 8 metros. Não apaga o elemento **natural constitutivo** de uma criatura realmente formada por aquele elemento. Isso não destrói a criatura ou o equipamento.
-
-**Espelho Mágico (1 XP):** exige Cancelar Magia e é **passivo**. Reflete ao conjurador a parte do dano **mágico de Temor** mantido, calculada **antes da absorção da armadura** da vítima. **Exemplo:** uma magia causaria 3 de dano por Êxitos e 2 por Temor; a armadura absorve 5, a vítima perde 0 Vida, mas o conjurador recebe **reflexão de 2 de dano**, sujeita às próprias proteções ainda em definição. Não funciona contra ataques físicos e não reflete Êxitos.
-
-## Técnicas de combate e outras especializações
-
-Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos e os verbetes individuais para as Perícias.
-
-
-
-### Ladino e Furtividade [DEFINIDO]
-
-- **Perícia em Furtividade:** compra 1 XP; Furtividade 2 + Destreza 2 + Agilidade 1. Vantagem passiva +1A em testes que usam Furtividade, cumulativa com outras Vantagens (como Concentrado). Inimigos imunes a Furtividade não são afetados pela ocultação.
-- **Furtividade Avançada:** compra 1 XP; Furtividade 3 + Perícia em Furtividade. Pode incluir mais um Atributo, Conhecimento ou Prática pertinente no teste com Furtividade, respeitando pilha, limites e pertinência da fonte.
-- **Golpe Baixo:** compra 1 XP; Destreza 2 + Força 1 + Agilidade 1; custa 1 Coragem ao acertar, aplica Desvantagem (−1A) por 1 rodada. Contra alvo de Inteligência grau 0, ignora Provocar e fixa o agressor até eliminação de um dos envolvidos; sem ações ou movimentos gratuitos.
-
-### Ramo corpo a corpo [DEFINIDO / área PENDENTE]
-
-- **Golpe Fulminante:** Disciplina 2 + Força 2 + Armas Leves/Médias/Pesadas ou Pugilismo. Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor não anulado causa 1 dano por T; crítico não dispensa ativação. Maestria/Perícia em Arremesso não satisfaz esse requisito.
-- **Golpe Colossal:** consulte a [regra de Golpe Colossal](#golpe-colossal-regra) e o [verbete individual](../pericias/golpe-colossal.html).
-- **Perícia em Manejo Duplo:** compra 1 XP, Especialização em Disciplina + Força 2 + Destreza 2 + Agilidade 1 e pelo menos uma das Perícias Leves, Médias, Pesadas, Arremesso, Armas de Fogo ou Armas de Longo Alcance. Permite equipar duas armas, rolar Armas + Armas + Atributo em um único golpe; dano básico não é duplicado. Crítico habilita UMA característica escolhida entre as armas da ação combinada gratuitamente; mediante mais 1 Coragem pode habilitar outra. Acerto normal por 1 Coragem habilita UMA característica escolhida.
-
-### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
-
-- **Perícia em Armas de Longo Alcance:** 2 XP, Disciplina 1 + Destreza 2. Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico. Tabela natural (leve/médio/pesado): arco curto −1A/+1A/neutro; arco longo 2 mãos −1A/neutro/+1A; besta de uma mão neutra em todos; besta de duas mãos −1A/neutro/+1A. [Afinidades de longo alcance](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
-- **Arremesso é ação geral:** qualquer personagem pode arremessar armas, passar armas a aliados e lançar armas inimigas para longe. **Perícia em Arremesso de Armas** (antiga Maestria; ID salvo preservado) custa 1 XP, exige Força 2 + Destreza 2 + Agilidade 1 e Perícia em Armas Leves OU Médias OU Pesadas. Por 1 Coragem no acerto, ativa os efeitos especiais da arma arremessada além do dano básico. Alcance efetivo leve 12 m, médio 8 m, pesado 4 m; exceder 1 m dá Desvantagem (−1A), 2 m Desvantagem Absoluta (−1E), 3 m Acerto de Sorte (−2E); além do terceiro metro, escalonamento PENDENTE. Não sofre Desvantagem por proximidade, mas aliados próximos do alvo geram Desvantagem. Arma se aloja no alvo com penalidade pertinente. Acerto limpo pode permitir nova jogada, avanço, retirada e ataque corpo a corpo; acerto com Temor pode permitir ao inimigo utilizar a arma. Falha limpa: cai no caminho, pode gastar 1A para correr e recuperar; falha com Temor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Distância da queda em falha (metros) = E mantidos + T mantidos NÃO anulados + 1E por 2A convertidos; A restante não soma. Retirar arma alojada testa Armas + Força + Atletismo contra resistência Força + Vigor + Atletismo do alvo; conversão da dificuldade ainda PENDENTE.
-- **Disparo Fulminante:** compra 1 XP; Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance OU Arremesso). Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor válido causa 1 dano por T no alvo principal; crítico não dispensa. NÃO aplica a armas de fogo.
-- **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Longo Alcance OU Arremesso). Cada 1 Coragem cobre até dois alvos adicionais num raio de 3 m ao redor do ALVO PRINCIPAL; rolagem única vs DE individual, custo pago mesmo se errar. Alvo principal dano integral; adicionais metade dos Êxitos arredondada para baixo e 0,5 por Temor válido, mesmo se Fulminante estiver ativado no principal.
-- **Disparo Violento:** compra 1 XP, Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Longo Alcance OU Arremesso). 1 Coragem no acerto derruba e empurra o inimigo 4 m. Arco longo ou besta de duas mãos; com Arremesso precisa arma MÉDIA ou PESADA. Crítico não dispensa.
-- **Disparo Tático:** compatível com Arremesso, demais regras de compra/ativação PENDENTES.
-- Técnicas somáticas independentes podem ser ativadas na mesma oportunidade pagando cada custo.
-
-### Armas de Fogo [DEFINIDO / dependência PENDENTE]
-
-- **Perícia em Armas de Fogo:** concessão inicial gratuita para Humanos; referência nominal de compra: 3 XP, Disciplina 2 + Destreza 2; crítico ativa gratuitamente **outras características**, e acerto normal custa 1 Coragem para essas ativações. **Ruptura da própria arma de fogo é passivo e não exige esse gasto.** Remove Desvantagem de peso natural. Valores naturais leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Os Graus existentes de arma de fogo permanecem.
-- **Descarregar Tambor:** modalidade de Disparo Múltiplo exclusivamente com arma automática ou semiautomática, alvo ÚNICO, um teste, consome todas as munições disponíveis, custa **1 Coragem por tiro**. Primeiro tiro dano integral de Êxitos; demais metade dos Êxitos cada (arredondar para baixo). Temor NÃO causa dano. Um Temor mantido e não anulado provoca travamento em arma sujeita; T anulado por A ou descartado não trava. O revólver não trava e não é automático. Disparo Fulminante não se aplica a armas de fogo. **PENDENTE:** exceção de acesso a Disparo Múltiplo para especialistas só em armas de fogo, pois seu requisito atual exige Fulminante/Longo Alcance/Arremesso.
-
-### Veneno e Antídoto [DEFINIDO / evolução PENDENTE]
-
-- **Criar Veneno:** compra 1 XP, Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2. Preparação alquímica, NÃO concede conjuração. Cria doses não diluídas de materiais venenosos. Cada dose ingerida provoca 1 acúmulo. Máximo de UMA dose por arma; para aplicar com golpe, alvo deve estar em Sangramento, **mesmo que a armadura tenha absorvido o dano do ataque que aplicou o estado**. A possibilidade autoral de transmitir veneno por magia de Sangue depende de procedimento e habilitações ainda PENDENTES. Duas armas envenenadas com Manejo Duplo podem aplicar 2 acúmulos no mesmo ataque (um por arma, se ambos os efeitos forem ativados).
-- **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 turnos próprios do afetado individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
-- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos. A debilitação por veneno exige antídoto ou medicamento apropriado; não expira naturalmente. A interação com o Envenenamento por acúmulos ainda não está definida.
-- **Criar Antídoto:** 1 XP; Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno. Produz antídoto de materiais venenosos coletados; uma dose não diluída remove 1 acúmulo, ingerida ou aplicada ao alvo em Sangramento. Duas doses removem dois acúmulos. Transfusão mantém regra própria sem aquisição definida.
-
----
-
-
-> **Decisão autoral posterior — 12/11/2026 [DEFINIDO]:** qualquer requisito Armas 1 é substituído por Disciplina 1, sem Perícia intermediária. Armas 1 e Combate não estão disponíveis para novas compras. IDs e custos antigos permanecem em fichas anteriores para compatibilidade, sem reembolso automático.
-
-
-### Atualização de nomenclatura — SRD v0.99 [DEFINIDO — 23/11/2026]
-
-As **Maestrias por família de armas** foram renomeadas para **Especializações em Armas**, mantendo os identificadores `maestria-*` para compatibilidade com fichas existentes e o custo de **1 XP por aquisição**. A **Especialização em Armas de Punho** agora pode ser comprada com **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; **Pugilismo** não é requisito de compra, apenas de ativação das características da arma. **Arcos, Bestas, Armas Arremessadas e Longo Alcance Diversas** continuam com requisitos de compra pendentes. Consultar o [SRD de Continuidade v0.99](srd-continuidade-v0.99.md). Outras Maestrias fora das famílias de armas não foram renomeadas.
+Consulte os [verbetes individuais](../pericias/) para escolher suas primeiras Perícias. Mais adiante, em [Aprofundando seu personagem](../livro.html#aprofundando-personagem), conheceremos o [Codex Genético](../livro.html#mapa-codex-genetico), as especializações e os diferentes caminhos de desenvolvimento.
 
 ## Criação de personagem — exemplos e equipamentos iniciais
 
@@ -2128,18 +1452,6 @@ Para estimar o potencial bruto de uma ação, some os maiores valores possíveis
 Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
 
 A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
-
-## Evolução, níveis, Marcos e XP
-
-**Coragem:** inicia com teto 10, recebe +1 nos níveis 5, 10 e 20; bônus de Maestria respeitam o máximo absoluto 15. Maestrias especializadas ainda dependem de implementação própria.
-
-O Grau 7 e as Maestrias extraordinárias de Atributo estão em estudo. Não são necessários para a criação de nível 1.
-
-A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
-
-### Materiais para públicos diferentes
-
-Este documento concentra regras necessárias **aos jogadores**. Para a ficha jogável unificada, use o [Criador de personagem e ficha](../prototipo-ficha/); o antigo endereço `criador.html` encaminha para essa ferramenta. Procedimentos exclusivos de inimigos, gerenciamento de reservas do Narrador, preparação de conflitos e análises de balanceamento estão no [Guia do Narrador](../narrador.html). Regras históricas ou em teste são distinguidas das **DEFINIDAS**.
 
 ## Parte III — Jogo narrativo
 
@@ -3010,7 +2322,712 @@ Na formação da barreira, a habilidade racial pode converter **2T em 1E**, sem 
 
 As habilitações e efeitos específicos de Perícias de conjuração estão no aprofundamento.
 
-## Parte V — Crônicas e histórias do mundo
+## Parte V — Aprofundando seu personagem
+
+## Aprofundamento das Perícias
+
+**[Golpe Traumático](../pericias/golpe-traumatico.html) — pré-Perícia [PROPOSTO]:** Perícia marcial em elaboração: debilitação de Práticas mediante dano efetivo à Vida com arma física. Tratamento por Medicina. Não disponível para aquisição; requisitos, custo, ativação e duração ainda não definidos.
+
+## Mapa do Codex Genético
+
+O Codex Genético ajuda a visualizar afinidades entre Aptidões e Perícias. As ligações são temáticas, não requisitos de aquisição, ordem obrigatória, bônus ou classes. [Explore o mesmo mapa interativo do criador em modo de consulta](../prototipo-ficha/mapa-consulta.html), sem criar ficha nem gastar XP. O índice textual abaixo é uma alternativa de consulta.
+
+## Índice de Perícias por Aptidão
+
+O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Práticas, depois os Conhecimentos; em cada grupo, as combinações com Atributos seguem a ordem Força, Agilidade, Destreza, Inteligência, Influência e Vigor. As Perícias básicas sem Atributo específico aparecem antes. Dentro de cada combinação, a ordem de complexidade é editorial e aproximada, baseada nos requisitos registrados nas ferramentas; ela não substitui a leitura do verbete nem indica disponibilidade. † indica alguma ressalva experimental, proposta ou pendente no catálogo público. Afinidades cruzadas não exigem aquisição duplicada. O texto completo vigente deve ser conferido no verbete e nas decisões posteriores; esta etapa não reescreve nem valida todos os benefícios.
+
+#### Disciplina
+
+**Base e outras afinidades**
+
+- [Perícia em Armas Leves](../pericias/pericia-em-armas-leves.html)
+- [Disciplina Avançada](../pericias/disciplina-avancada.html)
+- [Perícia em Elemento Sangue](../pericias/pericia-em-elemento-sangue.html)
+- [Perícia em Elemento Trevas](../pericias/pericia-em-elemento-trevas.html)
+- [Perícia em Elemento Veneno](../pericias/pericia-em-elemento-veneno.html)
+- [Transfusão Sanguinária](../pericias/transfusao-sanguinaria.html)
+- [Concentração Refinada](../pericias/concentracao-refinada.html) †
+- [Transfusão](../pericias/transfusao.html) †
+
+**Disciplina + Força**
+
+- [Especialização em Armas — Cajados e Bastões](../pericias/maestria-em-cajados.html)
+- [Perícia em Armas Médias](../pericias/pericia-em-armas-medias.html)
+- [Especialização em Armas — Machados](../pericias/maestria-em-machados.html)
+- [Perícia em Armas de Longo Alcance](../pericias/pericia-em-armas-de-longo-alcance.html)
+- [Especialização em Armas — Adagas e Facas](../pericias/maestria-em-adagas.html)
+- [Especialização em Armas — Espadas](../pericias/maestria-em-espadas.html)
+- [Perícia em Armas de Fogo](../pericias/pericia-em-armas-de-fogo.html)
+- [Perícia em Armas Pesadas](../pericias/pericia-em-armas-pesadas.html)
+- [Especialização em Armas — Lanças e Hastes](../pericias/maestria-em-hastes.html)
+- [Pugilismo](../pericias/pugilismo.html)
+- [Especialização em Armas — Martelos, Maças e Clavas](../pericias/maestria-em-martelos.html)
+- [Especialização em Armas de Punho](../pericias/maestria-em-punhos.html)
+- [Escudo Bumerangue](../pericias/escudo-bumerangue.html)
+- [Disparo Fulminante](../pericias/disparo-fulminante.html)
+- [Disparo Múltiplo](../pericias/disparo-multiplo.html)
+- [Disparo Violento](../pericias/disparo-violento.html)
+- [Golpe Fulminante](../pericias/golpe-fulminante.html)
+- [Perícia em Arremesso de Armas](../pericias/pericia-em-arremesso-de-armas.html)
+- [Perícia em Manejo Duplo](../pericias/pericia-em-manejo-duplo.html)
+- [Disparo Tático](../pericias/disparo-tatico.html) †
+- [Especialização em Armas Arremessadas](../pericias/maestria-em-arremessos.html) †
+
+**Disciplina + Agilidade**
+
+- [Saque Rápido](../pericias/saque-rapido.html)
+- [Golpe Colossal](../pericias/golpe-colossal.html)
+- [Cancelar Magia](../pericias/cancelar-magia.html) †
+
+**Disciplina + Destreza**
+
+- [Absorver Esferas](../pericias/absorver-esferas.html)
+- [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html)
+- [Passo Etéreo](../pericias/passo-etereo.html)
+- [Extração Elemental](../pericias/improviso-elemental.html)
+- [Manejo Perfeito — Armas Corpo a Corpo](../pericias/manejo-perfeito-armas-corpo-a-corpo.html)
+- [Olhos de Águia](../pericias/olhos-de-aguia.html)
+- [Artista Marcial](../pericias/artista-marcial.html)
+- [Conjuração Refinada](../pericias/conjuracao-refinada.html)
+- [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html)
+- [Especialização em Armas de Fogo](../pericias/maestria-em-armas-fogo.html)
+- [Maestria Elemental](../pericias/maestria-elemental.html)
+- [Especialização em Armas — Arcos](../pericias/maestria-em-arcos.html) †
+- [Especialização em Armas — Bestas](../pericias/maestria-em-bestas.html) †
+- [Especialização em Armas de Longo Alcance Diversas](../pericias/maestria-em-longo-alcance.html) †
+
+**Disciplina + Inteligência**
+
+- [Encantar com Elemento](../pericias/encantar-com-elemento.html)
+- [Impacto Psíquico](../pericias/impacto-psiquico.html)
+- [Perícia Druídica](../pericias/pericia-druidica.html)
+- [Transformação Elemental](../pericias/transformacao-elemental.html)
+- [Perícia em Elemento Água](../pericias/pericia-em-elemento-agua.html)
+- [Perícia em Elemento Ar](../pericias/pericia-em-elemento-ar.html)
+- [Perícia em Elemento Fogo](../pericias/pericia-em-elemento-fogo.html)
+- [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html)
+- [Sentido Elemental](../pericias/sentido-elemental.html)
+- [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html)
+- [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html)
+- [Escudo Arcano](../pericias/escudo-arcano.html)
+- [Detecção Elemental](../pericias/deteccao-elemental.html)
+- [Espelho Mágico](../pericias/espelho-magico.html) †
+
+**Disciplina + Vigor**
+
+- [Corpo Fechado](../pericias/corpo-fechado.html)
+- [Dilema](../pericias/dilema.html)
+
+**Afinidades cruzadas:** [Golpe Furtivo](../pericias/golpe-furtivo.html); [Mãos Leves](../pericias/maos-leves.html); [Perícia em Armadilha](../pericias/pericia-armadilha.html); [Ferreiro Elemental](../pericias/ferreiro-elemental.html); [Desencantar](../pericias/desencantar.html); [Invocação Elemental](../pericias/invocacao-elemental.html); [Resistência a Fogo](../pericias/resistencia-a-fogo.html).
+
+#### Atletismo
+
+**Base e outras afinidades**
+
+- [Atletismo Avançado](../pericias/atletismo-avancado.html)
+
+**Atletismo + Vigor**
+
+- [Sacrifício Heroico](../pericias/sacrificio-heroico.html)
+- [Maestria em Recuperação Vigorosa em Movimento](../pericias/maestria-em-recuperacao-vigorosa-em-movimento.html) †
+
+#### Furtividade
+
+**Base e outras afinidades**
+
+- [Golpe Furtivo](../pericias/golpe-furtivo.html)
+- [Mãos Leves](../pericias/maos-leves.html)
+- [Perícia em Armadilha](../pericias/pericia-armadilha.html)
+
+**Furtividade + Agilidade**
+
+- [Furtividade Avançada](../pericias/furtividade-avancada.html)
+- [Perícia em Furtividade](../pericias/pericia-em-furtividade.html)
+
+#### Artesão
+
+**Base e outras afinidades**
+
+- [Artesão Avançado](../pericias/artesao-avancado.html)
+
+**Artesão + Força**
+
+- [Ferreiro](../pericias/ferreiro.html)
+
+**Artesão + Destreza**
+
+- [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html)
+- [Ferreiro Elemental](../pericias/ferreiro-elemental.html)
+
+**Artesão + Inteligência**
+
+- [Criar Antídoto](../pericias/criar-antidoto.html)
+- [Desencantar](../pericias/desencantar.html) †
+
+**Artesão + Vigor**
+
+- [Resistência a Fogo](../pericias/resistencia-a-fogo.html)
+
+**Afinidades cruzadas:** [Perícia Druídica](../pericias/pericia-druidica.html); [Transformação Elemental](../pericias/transformacao-elemental.html); [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html).
+
+#### Apresentação
+
+**Base e outras afinidades**
+
+- [Apresentação Avançada](../pericias/apresentacao-avancada.html)
+
+**Apresentação + Destreza**
+
+- [Maestria em Apresentação](../pericias/maestria-em-apresentacao.html) †
+- [Perícia em Instrumentos](../pericias/pericia-em-instrumentos.html) †
+
+**Apresentação + Inteligência**
+
+- [Domar Criatura Média](../pericias/domar-criatura-media.html)
+- [Domar Criatura Grande](../pericias/domar-criatura-grande.html)
+- [Invocação Elemental](../pericias/invocacao-elemental.html) †
+
+**Apresentação + Influência**
+
+- [Provocação Planejada](../pericias/provocacao-sofisticada.html)
+- [Recobrar Coragem](../pericias/recobrar-coragem.html)
+- [Voz Encantadora](../pericias/voz-encantadora.html) †
+
+#### Coleta
+
+**Base e outras afinidades**
+
+- [Coleta Avançada](../pericias/coleta-avancada.html)
+
+#### Proteção
+
+**Base e outras afinidades**
+
+- [Proteção Avançada](../pericias/protecao-avancada.html)
+
+**Proteção + Força**
+
+- [Maestria em Escudos](../pericias/maestria-em-escudos.html)
+
+**Proteção + Destreza**
+
+- [Escudo Refletor](../pericias/escudo-refletor.html)
+
+**Proteção + Vigor**
+
+- [Instinto de Sobrevivência](../pericias/instinto-de-sobrevivencia.html) †
+
+**Afinidades cruzadas:** [Golpe Furtivo](../pericias/golpe-furtivo.html); [Mãos Leves](../pericias/maos-leves.html); [Perícia em Armadilha](../pericias/pericia-armadilha.html); [Escudo Bumerangue](../pericias/escudo-bumerangue.html); [Espelho Mágico](../pericias/espelho-magico.html); [Sacrifício Heroico](../pericias/sacrificio-heroico.html).
+
+#### Astronomia
+
+**Base e outras afinidades**
+
+- [Astronomia Avançada](../pericias/astronomia-avancada.html)
+
+#### Medicina
+
+**Base e outras afinidades**
+
+- [Medicina Avançada](../pericias/medicina-avancada.html)
+
+**Medicina + Vigor**
+
+- [Recuperação Vigorosa](../pericias/recuperacao-vigorosa.html) †
+
+**Afinidades cruzadas:** [Perícia em Elemento Sangue](../pericias/pericia-em-elemento-sangue.html); [Criar Veneno](../pericias/criar-veneno.html); [Transfusão Sanguinária](../pericias/transfusao-sanguinaria.html); [Transfusão](../pericias/transfusao.html); [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html); [Criar Antídoto](../pericias/criar-antidoto.html); [Maestria em Recuperação Vigorosa em Movimento](../pericias/maestria-em-recuperacao-vigorosa-em-movimento.html).
+
+#### Alquimia
+
+**Base e outras afinidades**
+
+- [Alquimia Avançada](../pericias/alquimia-avancada.html)
+- [Criar Veneno](../pericias/criar-veneno.html)
+
+**Alquimia + Destreza**
+
+- [Bioética](../pericias/bioetica.html)
+
+**Afinidades cruzadas:** [Perícia em Elemento Veneno](../pericias/pericia-em-elemento-veneno.html); [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html); [Perícia em Elemento Fogo](../pericias/pericia-em-elemento-fogo.html); [Criar Antídoto](../pericias/criar-antidoto.html).
+
+#### Engenharia
+
+**Base e outras afinidades**
+
+- [Engenharia Avançada](../pericias/engenharia-avancada.html)
+
+**Afinidades cruzadas:** [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html).
+
+#### Erudição
+
+**Base e outras afinidades**
+
+- [Erudição Avançada](../pericias/erudicao-avancada.html)
+
+**Afinidades cruzadas:** [Sentido Elemental](../pericias/sentido-elemental.html).
+
+#### Atributos e outras afinidades
+
+**Força**
+
+- [Golpe Baixo](../pericias/golpe-baixo.html)
+
+**Destreza**
+
+- [Perícia em Montaria](../pericias/pericia-em-montaria.html) †
+- [Montaria Épica](../pericias/montaria-epica.html) †
+
+**Inteligência**
+
+- [Domar Criatura Pequena](../pericias/domar-criatura-pequena.html)
+
+**Influência**
+
+- [Montar Animal](../pericias/montar-animal.html)
+
+
+
+### Combinações avançadas — Especializações
+
+À medida que seu personagem desenvolve uma Prática ou um Conhecimento, ele pode aprender a aplicar aquilo que sabe de maneiras mais elaboradas. As **Especializações** são Perícias que permitem reunir até três Aptidões em uma mesma rolagem, em vez das duas habituais. Assim, o personagem pode recorrer a outros talentos para realizar uma ação sem deixar de lado aquilo em que se especializou.
+
+Cada Prática e cada Conhecimento possui sua própria Especialização. Para adquiri-la, você precisa alcançar o **Grau 3** na Aptidão correspondente e investir **1 XP** na Perícia. Algumas possuem requisitos adicionais, como Furtividade Avançada. Consulte o [catálogo de Perícias](../pericias/index.html) para conhecer cada uma delas. A combinação é passiva, sem custo adicional de ativação; atingir o Grau 3, por si só, não libera a terceira Aptidão.
+
+#### O que você está tentando fazer?
+
+Imagine que seu grupo esteja atravessando as ruínas de uma antiga fortaleza. Uma parte da ponte desabou, e um sentinela guarda a passagem do outro lado. Você carrega uma lança e precisa decidir como superar o obstáculo.
+
+**Atacar durante um salto.** Você toma impulso, salta sobre a abertura e tenta atingir o sentinela com a lança. Seu objetivo é acertar o ataque: **Disciplina** é a Aptidão principal, Atletismo contribui com a técnica do salto e Agilidade com o controle do movimento. Com a Especialização em Disciplina, você pode reunir **Disciplina + Atletismo + Agilidade**, desde que o ataque seja viável e a arma esteja habilitada.
+
+**Atravessar usando a lança como apoio.** Em vez de enfrentar o sentinela, você procura vencer a abertura da ponte. Usa a lança como apoio para ajudar a transpor o vão e tenta alcançar uma parte firme da estrutura. Agora o objetivo é a travessia, não o ataque. A Aptidão principal é **Atletismo**; Disciplina auxilia no manejo da lança e Agilidade no controle do corpo. Para reunir **Atletismo + Disciplina + Agilidade**, a Especialização pertinente é Atletismo Avançado.
+
+Nos dois casos, as três Aptidões são as mesmas, mas a intenção muda. Se você possui apenas a Especialização em Disciplina, ela não habilita a terceira Aptidão na travessia. A Especialização deve corresponder ao que você pretende realizar, não simplesmente à Aptidão que fornece os melhores dados.
+
+#### Especializar-se também é útil fora do combate
+
+Depois da travessia, o grupo encontra um companheiro ferido. Você examina a lesão para compreender o que aconteceu e precisa manipular o ferimento com cuidado. Com Medicina Avançada, pode combinar **Medicina + Inteligência + Destreza**: Medicina orienta o atendimento, Inteligência ajuda a interpretar os sinais e Destreza auxilia na execução precisa do procedimento. Nesse caso, dois Atributos diferentes complementam um Conhecimento. O tratamento ainda deve seguir as regras e habilitações aplicáveis.
+
+**Na hora de rolar:** escolha a Aptidão especializada como principal e até duas complementares pertinentes. Pelo menos um dado deve vir de um Atributo. Não repita Aptidões nem acumule Especializações para acrescentar uma quarta fonte; exceções expressamente habilitadas seguem seus próprios verbetes. Os limites continuam sendo de 9 dados rolados e até 4 mantidos, respeitando seu Marco. A Especialização amplia suas possibilidades de combinação, mas não concede sucesso automático, ações extras nem efeitos de outras Perícias.
+
+## Perícias e profissões emergentes
+
+Perícias têm preços e requisitos específicos; numerosas opções baratas podem se combinar em árvores abertas. Um ramo pode se conectar a outro sem exigir comprar toda uma sequência de uma “classe” tradicional.
+
+### Perícias autorais: corpo a corpo, disparos e recuperação [DEFINIDO / PENDENTE]
+
+O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra seus requisitos. Não há reserva exclusiva de 5 XP para esta categoria. Estes ramos são acessíveis por requisitos, não por classes obrigatórias. **Espadachim** é apenas uma inspiração de personagem.
+
+| Perícia | XP | Requisitos (decisões mais recentes) | Função |
+|---|---:|---|---|
+| **Perícia em Armas Leves** | **2** | **Disciplina 1** | Em acerto com arma Leve, **1 Coragem ativa uma característica**; no **crítico, uma característica é gratuita**. Contra alvo com armadura Pesada/Muito Pesada, ignora apenas o **−1A natural de peso**, sem anular outras penalidades. Efeitos e custos automatizados no rolador |
+| **Perícia em Armas Médias** | **2** | **Disciplina 1 + Força 1** | Em acerto com arma **Média**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Média**, mantendo outras penalidades. Automatizada nos roladores |
+| **Perícia em Armas Pesadas** | **2** | **Disciplina 2 + Força 2** | Em acerto com arma **Pesada**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Leve/Muito Leve**, mantendo outras penalidades. Automatizada nos roladores |
+| **Especialização em Disciplina** | **1** | **Disciplina 3** | **Somente em ação com Disciplina**, combina +1 Atributo, Conhecimento ou Prática pertinente |
+| **Manejo Perfeito — Armas Corpo a Corpo** | **1** | **Especialização em Disciplina (Disciplina 3) + Destreza 2** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Golpe Certo (+2E no total, não +3E)** |
+| **Golpe Fulminante** | **1** | **Disciplina 2 + Força 2 + Armas Leves, Médias, Pesadas ou Pugilismo** | **1 Coragem antes de rolar:** eleva um dado da arma (d6→d10; d10→d12; d12→2d12). No acerto, cada Temor não anulado causa 1 dano em vez de metade, respeitando 9 dados |
+| **Golpe Colossal** | **1** | **Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1** | Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+T válidos devem alcançar a soma das DE do principal e dos adicionais; se não alcançar a soma, apenas o principal pode ser atingido se superar sua DE. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Temor. Raio fixo; teto de 5 Coragens por turno. |
+| **Pugilismo** | **1** | **Disciplina 1 + Força 2 + Destreza 1** | Ativa; soco de peso Médio por padrão. Por 1 Coragem antes da rolagem, altere para Leve ou Pesado. |
+| **Artista Marcial** | **1** | **Disciplina 2 + Destreza 2 + Atletismo 1 + Pugilismo** | 1 Coragem por tentativa ou sem custo adicional ao ativar Pugilismo; no acerto, **uma** manobra: Empurrar, Agarrar, Derrubar ou Desarmar |
+| **Maestria em Arremesso de Armas** | **1** | **Perícia em Armas Leves + Força 2 + Destreza 2 + Agilidade 1** | Arremesso de Arma Leve a 24 m, alojamento e consequências por resultado (ver Armas) |
+| **Disparo Fulminante** | **1** | **Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance ou Arremesso)** | **1 Coragem antes de rolar:** eleva um dado de arco, besta ou arma arremessada habilitada (d6→d10; d10→d12; d12→2d12). No acerto, cada Temor não anulado vale 1 dano. Não se aplica a armas de fogo |
+| **Disparo Múltiplo** | **PENDENTE** | **PENDENTE — será definido pelo autor** | Ramo separado; **alvos adicionais até 2 m do alvo principal**, não do atacante |
+| **Recuperação Vigorosa** | **PENDENTE** | **Vigor 3** | Recupera 2 Vida por dia após descanso longo válido |
+| **Maestria em Recuperação Vigorosa em Movimento** | **PENDENTE** | **Recuperação Vigorosa + Vigor 6** | Recuperação natural em viagem após 8 h sem dano; demais prazos mantidos |
+| **Recobrar Coragem** | **1** | Não informado | Descanso curto/longo e cena narrativa proporcionam **2 Coragens** |
+| **Maestria em Manejo Duplo** | **1** | Requisitos anteriormente informados, **mais Destreza 2 + Agilidade 1** | Um golpe com duas armas, Armas + Armas + Atributo; dois efeitos em crítico; combinação dos requisitos antigos pendente |
+| **Instinto de Sobrevivência** | **PENDENTE** | **Vigor 3** | Ignora **−1A** de Incapacitado, sem apagar **−2E** |
+
+**Requisitos atualizados [DEFINIDO]:** toda menção de Armas 1 como requisito é substituída por Disciplina 1. Armas Leves exige Disciplina 1; Armas Médias e Pesadas mantêm seus requisitos específicos de Disciplina e Força. **Armas por peso [revisão autoral de 23/11/2026, SRD v0.97]:** gastar 1 Coragem após um acerto ativa **uma característica própria da arma da categoria habilitada**; no crítico, uma é gratuita. Uma segunda diferente, quando permitida, custa 1 Coragem. Não permite selecionar características não presentes no equipamento ou usar uma arma de outro peso como se fosse da categoria adquirida. **Leves** ignoram −1A contra armadura **Pesada/Muito Pesada**; **Médias** ignoram −1A contra armadura **Média**; **Pesadas** ignoram −1A contra armadura **Leve/Muito Leve**. Só é ignorada a Desvantagem natural da relação de peso, nunca as penalidades independentes. Os três grupos exigem seus graus e custos de XP próprios; a automatização não libera efeitos sem requisitos.
+
+**Golpe Certo [DEFINIDO — SRD v0.97]:** é uma mecânica de <a href="../mecanicas/golpe-certo.html">vantagem além da Absoluta</a>, não uma Perícia comprável. Quando **Manejo Perfeito** tem arma corpo a corpo apropriada, afinidade favorável contra a armadura do alvo e a ação **já estava em Vantagem Absoluta (+1E)**, o bônus final daquela condição com Manejo torna-se **+2E (ᛋ)**. O valor é **total**, não são +2E adicionais nem +3E; a Vantagem natural de peso (+1A) é substituída e não acumulada. Sem Vantagem Absoluta prévia, Manejo concede apenas +1E substituindo +1A. Consulte também [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html).
+
+**Disciplina e composição [DEFINIDO]:** Disciplina é a Prática compartilhada de Armas e Conjuração. O teste marcial básico **Disciplina + Atributo** pode ser rolado **sem Perícia de armas adicional**; as Perícias habilitam efeitos/especializações pertinentes. A conjuração especializada mantém suas habilitações próprias. **Especialização em Disciplina (1 XP, Disciplina 3; passiva, sem custo de ativação)** permite, **apenas ao realizar ação com Disciplina**, combinar mais **um Atributo, Conhecimento ou Prática** pertinente — inclusive um **segundo Atributo diferente**. A fonte adicional usa seus próprios dados, respeitando a pilha, o limite de retenção e a confirmação contextual do Narrador; não fornece +1 Êxito grátis. Combinação de mais de três fontes com Perícias simultâneas continua PENDENTE.
+
+### Conhecimentos e Práticas Avançadas [DEFINIDO — atualizado no SRD v0.96]
+
+**Atualização autoral de 23/11/2026 (SRD v0.96):** toda Perícia de **Conhecimento Avançado ou Prática Avançada** exige **Grau 3 na fonte especializada** e custa **1 XP**. A versão anterior exigia Grau 2; essa condição foi substituída. Quando o personagem possui a Perícia pertinente, pode usar **o Conhecimento ou Prática especializado como fonte principal** e **até duas fontes adicionais pertinentes**, formando uma rolagem de **até três fontes no total**. **DEFINIDO — esclarecimento adicional:** as duas fontes adicionais **podem ser dois Atributos diferentes**, como **Medicina + Inteligência + Destreza** ou **Disciplina + Força + Agilidade**, se pertinentes. Assim, não se exige que as três fontes pertençam a três categorias distintas. Apenas comprar um Conhecimento ou Prática, sem a habilitação da combinação de três fontes, **não dispensa os requisitos da Perícia Avançada**. É proibido repetir o mesmo Atributo. Uma das fontes deve fornecer dado de Atributo. Respeitar o máximo de 9 dados rolados, 4 mantidos e a pertinência da ação; não escolher novamente a fonte principal. Não há soma automática de duas Perícias Avançadas para uma quarta fonte.
+
+**Medicina Avançada [DEFINIDO]:** custa **1 XP** e requer **Medicina 3**. Em tratamento de **Sangrando**, Medicina deve ser a fonte predominante; fazer teste contra a **DE defensiva do alvo tratado**, com **Desvantagem (−1A)**. Em sucesso, remover Sangrando; em falha, manter. Sangramento não expira automaticamente. Esta habilidade foi adicionada ao criador na branch da revisão v0.79, mas sua remoção automática no alvo ainda não foi implementada.
+
+Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos.
+
+<a id="cauterizacao-fogo"></a>
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
+**Encantar com Elemento [DEFINIDO — 20/11/2026]:** custa **1 XP**; requisitos **uma Perícia Elemental adquirida + Criar Item de Foco e Magia**. Em **armaduras e escudos**, paga **1 Coragem** para aplicar resistência ao elemento habilitado. Em **armas**, muda temporariamente o elemento da arma para o escolhido. **Todas as modalidades duram E − T, somente quando E − T > 0**, com símbolos válidos e sem duração-base adicional. Resistência: o elemento correspondente causa metade do dano dos Êxitos, e Temor não acrescenta dano desse elemento, embora conserve seus riscos. Não concede imunidade, dano extra ou efeitos elementais adicionais. **PENDENTE:** duração em turnos/rodadas, fontes/DE, custo específico para arma, resistências preexistentes e automação.
+
+
+**Especializações por famílias de armas [DEFINIDO — 20/11/2026]:** Especializações individuais existem para **Adagas e Facas, Espadas, Machados, Martelos, Maças e Clavas (uma única família), Lanças e Hastes, Cajados e Bastões, Arcos, Bestas, Armas de Arremesso, Punhos, demais Armas de Longo Alcance e Armas de Fogo**. São Perícias **passivas, sem custo próprio de ativação**; eventuais gastos de Coragem são das características adicionais escolhidas, conforme a v0.101. Elas compartilham **um efeito da arma gratuito em acerto comum; dois diferentes gratuitos no crítico; terceiro diferente por 1 Coragem no crítico**, sempre limitado às características presentes no equipamento, à DE e à Perícia de Armas adequada. Para corpo a corpo, habilitação pelo peso; para longa distância, Armas de Longo Alcance; para arremesso, a habilitação de Arremesso; para Punhos, Pugilismo; para armas de fogo, Perícia em Armas de Fogo. **Especialização em Armas de Fogo é exclusiva da origem Humano e vem de graça**, sem conceder a Perícia em Armas de Fogo. **DEFINIDO:** todas as Maestrias de famílias de armas custam **1 XP nominal**. A aquisição de Adagas/Facas, Machados, Cajados/Bastões e Maças/Clavas tem requisitos próprios definidos na revisão v0.98; os graus para comprar Arcos, Bestas, Armas Arremessadas, Punhos e Armas de Longo Alcance Diversas continuam **PENDENTES**, mas o preço já não é pendente. A Perícia preexistente Maestria em Arremesso de Armas **não é renomeada nem substituída**.
+
+**Especialização em Armas — Martelos, Maças e Clavas [DEFINIDO — 23/11/2026]:** custa **1 XP** e exige **Força 3, Destreza 1 e Vigor 1**. Uma única compra habilita a família de martelos, marretas, maças e clavas, desde que o personagem possua também a Perícia em Armas correspondente ao peso da arma utilizada. Os benefícios de Especialização e a recuperação de Coragem por crítico seguem o SRD v0.101. Categorias de peso não padronizadas seguem sujeitas ao Narrador. A separação anterior entre Martelos e Maças e Clavas foi substituída pelo [SRD v0.102](srd-continuidade-v0.102.md).
+
+**Resistência a Fogo [DEFINIDO — 20/11/2026]:** **1 XP**, exige **Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2**. O portador sofre **metade do dano de ataques de Fogo que alcançaria a Vida**, sem proteção à Integridade da armadura. O dano direto à Vida de **Derreter G3 é 0** contra ele (o +1 fixo é anulado); **Derreter/Queimar continuam aplicando E + T à Integridade** normalmente. Não é imunidade e não há segunda redução cumulativa ao dano à Vida. Temor mantém seus riscos, outros elementos não recebem redução e não se alteram equipamentos. **PENDENTE:** arredondamento de frações na Vida e interações com outras resistências.
+
+**Ferreiro Elemental [DEFINIDO / PENDENTE — 20/11/2026]:** custa **1 XP** e exige **Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Criar Item de Foco e Magia + Encantar com Elemento**. A denominação «Criar magia + item de foco» foi interpretada como a Perícia vigente **Criar Item de Foco e Magia**, sem criar uma habilitação extra. A nova Perícia habilita **criar armas elementais e pedras elementais**, sem definir receita, Grau, custo, DE, propriedade ou bônus adicional por conta própria. **Encantar com Elemento já está cadastrada** (1 XP, uma Perícia Elemental + Criar Item de Foco e Magia), mas continua pré-requisito obrigatório, não concedido por Ferreiro Elemental. O +1E de Ferreiro não vira +1E genérico em qualquer criação elemental.
+
+**Ferreiro [DEFINIDO — 20/11/2026]:** 1 XP; requisitos **Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado** (que agora exige Artesão 3). Habilita criar armas e armaduras Médias e Pesadas Grau 1; consertar e modificar armas; preparar minérios e metais. Concede **+1 Êxito (E) somente nos testes de Forja**. Não transforma testes gerais de Artesão em Forja. Materiais, tempo, DE, resultados específicos de conserto/modificação e automação permanecem pendentes; comprar a Perícia não gera um item pronto.
+
+**Especialização em Disciplina [DEFINIDO]:** passa a exigir **Disciplina 3**, com custo de **1 XP** e Disciplina como fonte principal. **Furtividade Avançada [DEFINIDO]:** passa a exigir **Furtividade 3 + Perícia em Furtividade**, com custo de **1 XP** e Furtividade predominante. **Demais especializações, todas por 1 XP e Grau 3 da própria fonte:** Proteção Avançada, Astronomia Avançada, Alquimia Avançada, Engenharia Avançada, Erudição Avançada, Atletismo Avançado, Artesão Avançado, Apresentação Avançada e Coleta Avançada. Esses nomes identificam apenas a capacidade de combinação com até três fontes; **não conferem novos efeitos temáticos automáticos**. Medicina Avançada, Especialização em Disciplina e Furtividade Avançada completam as **12 especializações**, preservados os requisitos extras de Furtividade Avançada. Esta regra prevalece sobre os antigos requisitos de Grau 2 registrados na revisão v0.79. As fichas antigas mantêm o registro de compra, mas não habilitam a terceira fonte enquanto o Grau 3 não for cumprido.
+
+**Interrupção da Hemomancia em canalização com três alvos Sangrando [DEFINIDO — SRD v0.79]:** um ataque recebido só cancela a preparação se **acertar a DE defensiva do Hemomante** **e** se a sua força for **igual ou superior à força da magia** já rolada e mantida na declaração. Nas duas forças, calcular **E + piso(T/2)** com símbolos válidos; não usar E+T bruto. Um empate de força interrompe apenas se também houver acerto na DE defensiva. Se uma das exigências falhar, o ataque não interrompe a preparação. **DEFINIDO — opção A:** ocorrendo uma interrupção válida, **a conjuração é perdida**. O Hemomante precisa **declarar uma nova conjuração, rolar novamente e iniciar mais três turnos completos de preparação**; não pode retomar a rolagem ou a contagem anteriores. **DEFINIDO — opção A:** **Coragem ou cargas de foco já gastos na preparação interrompida são definitivamente consumidos**, sem restituição. A interrupção não cobra recursos adicionais ainda não pagos. A condição Sangrando dos três alvos usados como fonte não é consumida apenas por sustentar uma canalização.
+
+**Referência de precedência:** [SRD de Continuidade v0.79](srd-continuidade-v0.79.md). Este texto prevalece nas matérias expressamente corrigidas em relação a descrições históricas deste Livro.
+
+**Golpe Fulminante e Golpe Colossal** são técnicas de combate corpo a corpo. Para ataques com arremesso habilitado, consulte [Disparo Fulminante](../pericias/disparo-fulminante.html) e [Disparo Múltiplo](../pericias/disparo-multiplo.html).
+
+**XP inicial remanescente [DEFINIDO]:** ao **concluir a criação**, o XP não gasto dos orçamentos iniciais torna-se **saldo livre** para comprar Atributos, Conhecimentos, Práticas ou Perícias sem se limitar à categoria em que sobrou. Ex.: comprar Força 1 (1 XP) e Atletismo 1 (2 XP) libera o uso dos outros 12 XP do orçamento experimental de 15, inclusive em Perícias quando os requisitos forem atendidos. O saldo não gasto na criação continua disponível após a conclusão; compras consolidadas não geram reembolso automático.
+
+<a id="golpe-colossal-regra"></a>
+
+**Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+
+Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.
+
+Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de Coragem.
+
+**Custo-padrão de ativação:** **1 Coragem** quando explicitamente definido para a Perícia. **Exceção informada:** **Amplificar Atributo custa 4 Coragens**; seus demais requisitos/efeitos não são introduzidos nesta seção.
+
+**Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
+
+**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional, sem exigir crítico. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Maestria em Manejo Duplo:** além de DES 2 e AGI 1 agora definidos, falta determinar os requisitos combinados de Maestrias/Especialização em Disciplina. **Manejo Perfeito:** 1 XP, Especialização em Disciplina + DES 2; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
+
+Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
+
+### Perícias de especialização: o que você pode aprender
+
+As **Perícias** detalham técnicas específicas e só produzem os efeitos de seus verbetes quando os requisitos e os gatilhos são atendidos. As seguintes Perícias custam **1 XP cada**, compradas individualmente; efeitos em que falta procedimento específico dependem do Narrador.
+
+| Perícia | Uso permitido |
+|---|---|
+| [Mãos Leves](../pericias/maos-leves.html) | Em combate, teste **Disciplina + Furtividade** para retirar item inimigo; DE do alvo + Grau do item + peso se equipado. É uma exceção específica à restrição de combinar duas Práticas. |
+| [Perícia em Armadilha](../pericias/pericia-armadilha.html) | **Vantagem** ao armar e desarmar armadilhas, usando Proteção como Conhecimento pertinente. |
+| [Golpe Furtivo](../pericias/golpe-furtivo.html) | Em ataque furtivo com arma habilitada, acrescenta **um dado da própria arma**, sem criar dano fixo ou +1E. |
+| [Bioética](../pericias/bioetica.html) | Com os requisitos de Alquimia, Sangue, elementos e Domar, pode criar homúnculos com **ficha própria**. |
+| [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html) | **+1E** ao criar poções, e permite poções elementais habilitadas. |
+| [Corpo Fechado](../pericias/corpo-fechado.html) | **1 Coragem** protege a Vitalidade contra golpes físicos de armas por uma rodada, sem conceder imunidade a magia. |
+| [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html) | Cada esfera custa **1 Coragem**; cria até **5 por rodada** e mantém até **5 armazenadas**. |
+| [Passo Etéreo](../pericias/passo-etereo.html) | Técnica especializada que consome uma esfera; demais condições seguem seu verbete. |
+| [Absorver Esferas](../pericias/absorver-esferas.html) | Consome todas as esferas armazenadas para o efeito próprio da Perícia, sem duplicar recursos. |
+| [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html) | Utiliza esfera espiritual conforme o ataque especializado e suas condições. |
+| [Dilema](../pericias/dilema.html) | Com a habilitação marcial, estabelece duelo sem deslocamento até que um combatente fique inconsciente; aplicação resistida permanece pendente. |
+| [Impacto Psíquico](../pericias/impacto-psiquico.html) | Por **1 Coragem**, permite golpes psíquicos com efeitos de armas quando habilitados, sem acrescentar dano fictício. |
+
+**Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Criar Item de Foco e Magia, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. Porte, tempo, materiais exatos e controle ainda dependem de procedimento.
+
+## Perícias de combate, escudos e arremesso
+
+### Especializações por família de arma [DEFINIDO — requisitos e nomenclatura v0.99]
+
+**Especialização em Armas — Lanças — 1 XP:** exige **Força 2, Agilidade 1 e Destreza 1** para comprar. A ficha atual agrupa essa Especialização na família **Lanças e Hastes**, conservando o ID `maestria-hastes`. Ao **acertar ataque com lança habilitada**, aplica **uma característica própria existente da arma gratuitamente**. Para ativação, exige a **Perícia em Armas Leves, Médias ou Pesadas correspondente ao peso** da lança utilizada; não concede essa Perícia automaticamente.
+
+**Especialização em Armas — Espadas — 1 XP:** exige **Força 2 e Destreza 2** para comprar. Ao **acertar ataque com espada habilitada**, aplica **uma característica própria existente da espada sem gastar Coragem**. Também requer a **Perícia em Armas do peso correspondente** para ativar o benefício.
+
+**Regra comum:** o preço nominal de todas as Especializações por família de armas é **1 XP**. A compra exige apenas os **Atributos aprovados para aquela Especialização**; a especialização de armas por **peso ou modalidade** condiciona seu **uso em combate**, não a compra. **Acerto comum:** uma característica gratuita. **Crítico com acerto:** até duas características distintas gratuitas, mais uma terceira diferente por **1 Coragem**, caso a arma tenha os efeitos elegíveis e os gatilhos sejam cumpridos. Não cria características ou bônus de DE/dano/dados automaticamente. Para famílias sem requisitos de aquisição informados, o custo está aprovado, mas **a compra permanece bloqueada até definição dos graus**. A Especialização em Armas de Fogo segue exclusiva de Humanos e concedida gratuitamente pela origem.
+
+
+
+**Requisitos das Especializações em Armas por família [DEFINIDO — SRD v0.99]:**
+
+| Maestria | Custo nominal | Requisitos para comprar |
+|---|---:|---|
+| Adagas e Facas | 1 XP | Agilidade 2 + Destreza 2 |
+| Espadas | 1 XP | Força 2 + Destreza 2 |
+| Machados | 1 XP | Força 2 + Destreza 1 |
+| Martelos, Maças e Clavas | 1 XP | Força 3 + Destreza 1 + Vigor 1 |
+| Lanças e Hastes | 1 XP | Força 2 + Agilidade 1 + Destreza 1 |
+| Cajados e Bastões | 1 XP | Destreza 2 |
+| Armas de Punho | 1 XP | **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; Pugilismo exigido somente para ativar efeitos |
+| Arcos, Bestas, Armas Arremessadas e demais Armas de Longo Alcance | 1 XP | **PENDENTE — não comprar antes dos graus serem definidos** |
+| Armas de Fogo | 1 XP nominal | Exclusiva de Humanos, **0 XP por concessão racial** |
+
+**Artista Marcial [DEFINIDO]:** acrescenta **Atletismo 1** aos requisitos já existentes de **Disciplina 2, Destreza 2 e Pugilismo**, mantendo **1 XP** e o funcionamento atual das manobras. O Codex Genético considera Atletismo 1 na compra automática.
+
+### Sacrifício Heroico e Escudo Refletor [DEFINIDO — 20/11/2026]
+
+**Sacrifício Heroico (1 XP, Vigor 4):** pode intervir para proteger outra pessoa em **raio de 8 metros** e **receber o dano em seu lugar**, mesmo que seu turno **não tenha sido antecipado**. O ataque causa dano somente a quem efetivamente o recebeu: o protetor. A proteção aplicável é a do protetor; o dano segue à **armadura ou Vida** conforme a regra normal. Sem custo adicional de Coragem definido. **PENDENTE:** atravessar obstáculos, posicionamento exato e simultaneidade; o Narrador confirma a intervenção antes da aplicação de dano.
+
+**Escudo Refletor (1 XP, exige Maestria em Escudos):** com **escudo físico equipado**, quando o personagem efetivamente **recebe dano**, reflete ao atacante **apenas a parcela de dano causada por Temor**. Não refletir os Êxitos nem contar Temor sem dano. No dano físico básico a parcela de Temor é **⌊Temor mantido não anulado ÷ 2⌋**; efeitos específicos do golpe podem alterar essa parcela. O dano original não é reduzido pela reflexão; o inimigo resolve proteções pertinentes normalmente. **PENDENTE:** alocação exata da parcela de Temor em bloqueios e resistências complexas — nesses casos, aplicar somente após confirmação do Narrador. Não gerar ação ou Pressão adicional.
+
+### Maestria em Escudos e Escudo Bumerangue [DEFINIDO — 20/11/2026]
+
+**Maestria em Escudos:** 1 XP, exige **Destreza 2 + Vigor 2 + Força 1 + Proteção 1**. Ao utilizar escudo físico equipado, **+1 DE defensiva** e **+1 de Durabilidade material desse escudo**. Um único bônus de DE, mesmo se houver vários escudos, respeitando o teto total 9. A Durabilidade-base permanece intacta: o ponto bônus acompanha o escudo equipado e não aumenta os E+T simbólicos de Levantar Escudo. O desgaste do ponto adicional precisa ser registrado, sem concedê-lo novamente por mera troca de equipamento.
+
+**Escudo Bumerangue [DEFINIDO — resolução posterior de 20/11/2026]:** 1 XP, exige **Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos**. Lança escudo físico até **8 m** com **Disciplina (Armas) + Atributo(s) escolhido(s) e rolado(s)**, respeitando a seleção de fontes, os limites de dados e os requisitos da combinação. **Acerto com ou sem Temor:** escudo retorna **no mesmo turno do lançamento**. **Falha limpa:** cai no caminho; **1A pode permitir correr e recuperá-lo**. **Falha com Temor:** cai próximo ao alvo ou pode atingir aliado próximo se alcançar a DE do aliado. **Distância da queda:** E mantidos + T não anulado mantido + E obtidos de 2A convertidos, em metros; A não usado não soma. Em falha, o escudo fica **no chão e deixa de estar equipado**, até recuperação confirmada. Consequências de Temor permanecem. Não usar as regras de arma alojada no alvo no acerto, pois o escudo retorna. **DEFINIDO (20/11/2026):** arremessar o escudo consome **1 Coragem**, inclusive se falhar. No acerto, causa **dano físico normal** da própria rolagem: **Êxitos válidos + ⌊Temor mantido não anulado ÷ 2⌋**, aplicando crítico e proteções como qualquer ataque físico. Escudos que **possuam características próprias de armas cadastradas** podem aplicá-las no lançamento, mediante requisitos, gatilhos e custos normais: no acerto comum, **+1 Coragem para ativar uma característica**; no crítico, a primeira é gratuita e a segunda custa **+1 Coragem**; características passivas seguem seus critérios. Nenhum escudo ganha características ou dados extras automaticamente, nem causa segundo golpe no retorno; **Cravar não é aplicável** ao escudo que retorna. Respeitar o teto de 5 Coragens por rolagem. **PENDENTE:** momento na ordem de ações, obstáculos e interação com Levantar Escudo durante o voo.
+
+### Perícia Recuperação Vigorosa [DEFINIDO — efeito e requisito; custo PENDENTE]
+
+**Requisito:** Vigor 3. **Tipo:** passiva. **Benefício:** recupera 2 Vida por dia, em vez de 1, após descanso longo válido. Respeita a Vida máxima. O custo de aquisição e a interação com tratamentos especializados e Maestria em Movimento permanecem pendentes.
+
+### Provocação Planejada
+
+A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a provocação de uma rodada, elimina a Vantagem (+1A) que o inimigo receberia ao atacar o provocador e concede ao provocador +1A ao atacar o inimigo provocado, inclusive no ataque declarado junto da provocação quando suas condições forem satisfeitas. Repetir a provocação não acumula esse bônus. A ação básica não exige esta Perícia.
+
+
+### Maestria em Arremesso de Armas [DEFINIDO / detalhes PENDENTES]
+
+**Nome corrigido:** Maestria em Arremesso de Armas, não “Arremesso de Armas Leves”. **Compra: 1 XP. Requisitos: Perícia em Armas Leves, Força 2, Destreza 2, Agilidade 1. Ativação: 1 Coragem.** Arremessa **Armas Leves a 24 m**, causando dano e efeitos habilitados, e a arma fica alojada no alvo. Usa os patamares de armas à distância além do alcance, **sem Desvantagem por arremessar próximo do alvo**; aliados próximos do inimigo impõem Desvantagem.
+
+- **Acerto sem Temor:** pode realizar nova jogada, avançar até o inimigo, retirar a arma e atacar novamente corpo a corpo.
+- **Acerto com Temor:** o inimigo pode tentar pegar a arma alojada e utilizá-la ou arremessá-la.
+- **Falha sem Temor:** arma cai no meio do caminho; **1A** pode permitir correr e recuperá-la.
+- **Falha com Temor:** arma cai perto do alvo ou pode atingir aliado próximo, conforme comparação com a DE do aliado.
+- **Retirada resistida quando exigida:** teste **Armas + Força + Atletismo** contra dificuldade determinada por **Força + Vigor + Atletismo do inimigo**, considerando os dados comprados.
+
+**PENDENTE:** gatilho da retirada resistida versus avanço após acerto sem Temor, conversão de dados inimigos em DE, consequências de alojamento, comparação exata de DE do aliado e se nova jogada muda o fluxo normal. Para requisitos de outras Perícias, usar exclusivamente o nome **Maestria em Arremesso de Armas**.
+
+**Barulhenta [DEFINIDO — SRD v0.69]:** característica **passiva** que fornece **+1T**, inclusive em armas de fogo. **Não depende de crítico** nem de ativação paga. Mesmo no crítico, permanece +1T, não +2T. O Temor se sujeita aos mesmos riscos e gastos de Antecipar.
+
+**Ruptura em armas de fogo [DEFINIDO — SRD v0.69]:** armas de fogo que **possuem a propriedade Ruptura** utilizam seu dano adicional à Integridade **automaticamente em acertos**, sem gastar 1 Coragem para habilitar essa característica e sem precisar ativar a Perícia para esse efeito específico. A arma continua exigindo as habilitações normais para suas outras capacidades; não se atribui Ruptura à escopeta ou a outros modelos sem essa propriedade.
+
+## Perícias de conjuração e elementos
+
+### Criar Item de Foco e Magia [DEFINIDO / efeitos avançados PENDENTES]
+
+**Compra:** 1 XP (Lucker Puro conserva compra gratuita após requisitos). **Requisitos:** Disciplina 1, Inteligência 1 e Artesão 1.
+
+Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Habilita Psique e fabricação de itens de foco. Crie e descreva magias livremente no momento da conjuração, dentro das habilitações. Não exige memorização. Não é pré-requisito geral para aprender outros elementos. Um foco válido permite conjurar seu elemento habilitado sem depender de sua presença no ambiente e pode acelerar a preparação. O foco não fornece dados próprios.
+
+Fabricação com Artesão. Capacidade e carga física: Leve 1, Médio 2, Pesado 3. Cargas vinculadas ao elemento; consumir carga não reduz peso físico. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Preços e pendências na v0.188. Sem foco ou cristal físico gratuito na criação; compre o item. A concessão racial da Perícia permanece.
+
+Habilitação: Criar Item de Foco e Magia.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Telecinese simples de objetos Muito Leves. |
+| G2 | Mover objetos Leves, impacto físico Leve, leitura de pensamentos e influência mental. |
+| G3 | Mover objetos Médios e produzir impacto físico Médio. |
+| G4 | Levitar objetos e produzir impacto físico Pesado. |
+| G5 | Com Maestria, aplicar mentalmente propriedades de outro elemento habilitado, ignorando resistência elemental. |
+
+Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência + Influência, exigindo Disciplina Avançada (Especialização em Disciplina). Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
+
+
+### Escudo Arcano [DEFINIDO / detalhes de aplicação PENDENTES]
+
+**Custo de aquisição: 1 XP. Requisitos vigentes: Inteligência 2 + Vigor 1 + Criar Item de Foco e Magia.**
+
+**Ativação:** **1 Coragem** cria escudo pessoal, parede linear inicial de 3 m ou **área circular de 3×3 metros**, com **duração de 1 rodada**. A conjuração usa **Disciplina + Atributo pertinente** (mais uma fonte pertinente se houver Especialização em Disciplina). O total de **E + T válidos nos dados mantidos** forma a **DE inicial e a Integridade simbólica** da barreira. No desgaste, **1E do ataque anula 1E do escudo ou 2T; 1T anula 1T; 2T anulam 1E**. Não criar Vida extra para a proteção.
+
+**Direção:** o **círculo** e o **escudo pessoal/corpo a corpo** protegem de todas as direções; a **parede linear** protege segundo sua geometria. **Escudo Arcano Psíquico ativo anula a propriedade Ruptura de armas físicas**, não o acerto nem o dano: o excedente segue para outras proteções, armadura e Vida. **Ruptura de Água não perde seu efeito mágico** por esta anulação de Ruptura físico.
+
+**Hemomancia [DEFINIDO — v0.75]:** só o **Escudo Arcano com elemento Sangue** ativo e aplicável anula a propriedade de uma magia de Sangue amplificada de atravessar toda a armadura para atingir diretamente a Vida. **Escudos físicos e Escudos Arcanos de outros elementos, inclusive Psíquico, não anulam essa propriedade.** Neutralizado o efeito especial, resolver o ataque e o eventual excedente pelas regras comuns do Escudo Arcano, sem eliminar o acerto ou o dano convencional automaticamente. A defesa continua usando as mesmas habilitações, custos, rolagens, duração e formatos de Escudo Arcano; não é nova Perícia.
+
+**Elementos e interior:** aplicam-se as imunidades do elemento incorporado, não uma imunidade gratuita a todos os elementos. Se um inimigo entrar na área e atacar ou conjurar corpo a corpo **a partir de dentro**, ignora essa barreira na interação. Cada **1 Coragem adicional** amplia a parede em 3 m ou o círculo em mais 3×3 m, conforme a forma escolhida.
+
+**PENDENTE:** geometria exata da ampliação circular, resistência a efeitos reativos e mistos, convivência com escudo físico e interação detalhada do Ruptura de Água com os símbolos/Integridade. **Formato e duração já são DEFINIDOS.**
+
+### Conjuração Refinada [DEFINIDO no nome / alcance PENDENTE]
+
+**Compra histórica: 1 XP. Requisitos mantidos enquanto a técnica não for reescrita: Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2.**
+
+Substitui a antiga **Conjuração Equilibrada** sem perder a compra salva. Seu novo objetivo é **ampliar o alcance de disparos e efeitos de magias**. Os metros adicionais, custo e condições ainda serão escritos pelo autor. A antiga mudança de peso Leve/Pesada mediante esta Perícia está **revogada** e não habilita dados maiores automaticamente. **A amplificação comum de 1 Coragem da v0.43 não depende desta Perícia.** Consulte [verbete atual](../pericias/conjuracao-refinada.html).
+
+### Perícia em Elemento Ar [DEFINIDO / detalhamento PENDENTE]
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
+| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
+| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
+| G5 | Mistura de propriedades por Maestria. |
+
+Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Amortecimento G3/G4 de 8/12 m é proposta; geometria, sufocamento, Fôlego e interação com redução defensiva convencional ainda exigem fechamento.
+
+
+### Perícia em Elemento Água [DEFINIDO / detalhamento PENDENTE]
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
+| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
+| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
+| G5 | Mistura por Maestria. |
+
+Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. A duração do congelamento e detalhes de alcance seguem as regras vigentes; não criar valores por inferência.
+
+
+### Perícia em Elemento Terra [DEFINIDO / detalhamento PENDENTE]
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
+| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
+| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
+| G5 | Mistura por Maestria. |
+
+Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporárias duram uma ação do alvo. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+
+
+### Perícia em Elemento Fogo [DEFINIDO / detalhamento PENDENTE]
+
+**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação elemental; dano convencional no acerto. |
+| G2 | Disparo convencional, conduzir e iluminar chamas. |
+| G3 | Queimar: E+T à Integridade, área 4×4. |
+| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
+| G5 | Mistura por Maestria, como Ácido. |
+
+Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
+
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+
+
+### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Dano convencional de natureza neutra sagrada. |
+| G2 | Recuperar Coragem, suporte e purificação. |
+| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
+| G4 | Dano normal e possibilidade de anular Temor. |
+
+Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+
+
+### Hemomancia e Transfusão Sanguinária
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
+
+| Grau | Técnica | Aplicação |
+|---|---|---|
+| G1 | Manifestação | Dano convencional. |
+| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
+| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
+| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
+| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
+
+Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
+
+ Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+
+**Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
+
+
+**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. Não concede a Perícia Transfusão separadamente nem elimina os custos e condições de uso já definidos; a relação com a Perícia Transfusão prévia permanece pendente de esclarecimento.
+
+A geração de novas marcas por dano direto da Hemomancia não é automática, conforme v0.186. A coleta e sua elegibilidade para Transfusão exigem validação. As demais regras específicas de Transfusão permanecem conforme o SRD v0.132.
+
+Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Criar Item de Foco e Magia. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
+
+Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Manifestação sem efeito especial. |
+| G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
+| G5 | Combinações por Maestria, por exemplo Ácido. |
+
+No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
+
+**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
+
+| Grau | Aplicações |
+|---|---|
+| G1 | Dano convencional de natureza sombria. |
+| G2 | Amplificação Sinistra: +1T antes da DE. |
+| G3 | Divisão das Sombras: +2T e ataque múltiplo. |
+| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
+
+Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+
+### Transformação Elemental e Perícias de antimagia
+
+**Aura Sagrada** não é uma Perícia adicional a comprar. Ao realizar uma **Transformação Elemental em Sagrado**, as pessoas a até **3 metros** recebem **1 Coragem**, respeitando seus tetos. O benefício ocorre pela transformação, não a cada turno de permanência na aura.
+
+**Cancelar Magia (1 XP):** requer Criar Item de Foco e Magia, Extração Elemental e Inteligência, Agilidade e Destreza **grau 4**. Se perceber a conjuração inimiga a até **8 metros**, com **Temor mantido** pelo conjurador, pode gastar **1 Coragem** e tentar anular a magia com a Perícia do elemento apropriado. O resultado deve ser **igual ou maior** que a DE da conjuração adversária: **Empate cancela**. A comparação e a interrupção seguem o procedimento definido pelo Narrador quando houver lacunas.
+
+**Mudança Elemental (1 XP):** com Transformação Elemental e Destreza 4 + Inteligência 4, permite alterar o elemento de uma criatura, armadura ou ambiente a até **8 metros**, para um elemento habilitado. A duração calculada é **E − T**, exigindo **E − T > 0**. Unidade temporal e custos não informados continuam pendentes.
+
+**Desencantar (1 XP):** exige Cancelar Magia e pode remover **elementos ou imunidades** presentes em um alvo a até 8 metros. Não apaga o elemento **natural constitutivo** de uma criatura realmente formada por aquele elemento. Isso não destrói a criatura ou o equipamento.
+
+**Espelho Mágico (1 XP):** exige Cancelar Magia e é **passivo**. Reflete ao conjurador a parte do dano **mágico de Temor** mantido, calculada **antes da absorção da armadura** da vítima. **Exemplo:** uma magia causaria 3 de dano por Êxitos e 2 por Temor; a armadura absorve 5, a vítima perde 0 Vida, mas o conjurador recebe **reflexão de 2 de dano**, sujeita às próprias proteções ainda em definição. Não funciona contra ataques físicos e não reflete Êxitos.
+
+## Técnicas de combate e outras especializações
+
+Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos e os verbetes individuais para as Perícias.
+
+
+
+### Ladino e Furtividade [DEFINIDO]
+
+- **Perícia em Furtividade:** compra 1 XP; Furtividade 2 + Destreza 2 + Agilidade 1. Vantagem passiva +1A em testes que usam Furtividade, cumulativa com outras Vantagens (como Concentrado). Inimigos imunes a Furtividade não são afetados pela ocultação.
+- **Furtividade Avançada:** compra 1 XP; Furtividade 3 + Perícia em Furtividade. Pode incluir mais um Atributo, Conhecimento ou Prática pertinente no teste com Furtividade, respeitando pilha, limites e pertinência da fonte.
+- **Golpe Baixo:** compra 1 XP; Destreza 2 + Força 1 + Agilidade 1; custa 1 Coragem ao acertar, aplica Desvantagem (−1A) por 1 rodada. Contra alvo de Inteligência grau 0, ignora Provocar e fixa o agressor até eliminação de um dos envolvidos; sem ações ou movimentos gratuitos.
+
+### Ramo corpo a corpo [DEFINIDO / área PENDENTE]
+
+- **Golpe Fulminante:** Disciplina 2 + Força 2 + Armas Leves/Médias/Pesadas ou Pugilismo. Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor não anulado causa 1 dano por T; crítico não dispensa ativação. Maestria/Perícia em Arremesso não satisfaz esse requisito.
+- **Golpe Colossal:** consulte a [regra de Golpe Colossal](#golpe-colossal-regra) e o [verbete individual](../pericias/golpe-colossal.html).
+- **Perícia em Manejo Duplo:** compra 1 XP, Especialização em Disciplina + Força 2 + Destreza 2 + Agilidade 1 e pelo menos uma das Perícias Leves, Médias, Pesadas, Arremesso, Armas de Fogo ou Armas de Longo Alcance. Permite equipar duas armas, rolar Armas + Armas + Atributo em um único golpe; dano básico não é duplicado. Crítico habilita UMA característica escolhida entre as armas da ação combinada gratuitamente; mediante mais 1 Coragem pode habilitar outra. Acerto normal por 1 Coragem habilita UMA característica escolhida.
+
+### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
+
+- **Perícia em Armas de Longo Alcance:** 2 XP, Disciplina 1 + Destreza 2. Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico. Tabela natural (leve/médio/pesado): arco curto −1A/+1A/neutro; arco longo 2 mãos −1A/neutro/+1A; besta de uma mão neutra em todos; besta de duas mãos −1A/neutro/+1A. [Afinidades de longo alcance](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
+- **Arremesso é ação geral:** qualquer personagem pode arremessar armas, passar armas a aliados e lançar armas inimigas para longe. **Perícia em Arremesso de Armas** (antiga Maestria; ID salvo preservado) custa 1 XP, exige Força 2 + Destreza 2 + Agilidade 1 e Perícia em Armas Leves OU Médias OU Pesadas. Por 1 Coragem no acerto, ativa os efeitos especiais da arma arremessada além do dano básico. Alcance efetivo leve 12 m, médio 8 m, pesado 4 m; exceder 1 m dá Desvantagem (−1A), 2 m Desvantagem Absoluta (−1E), 3 m Acerto de Sorte (−2E); além do terceiro metro, escalonamento PENDENTE. Não sofre Desvantagem por proximidade, mas aliados próximos do alvo geram Desvantagem. Arma se aloja no alvo com penalidade pertinente. Acerto limpo pode permitir nova jogada, avanço, retirada e ataque corpo a corpo; acerto com Temor pode permitir ao inimigo utilizar a arma. Falha limpa: cai no caminho, pode gastar 1A para correr e recuperar; falha com Temor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Distância da queda em falha (metros) = E mantidos + T mantidos NÃO anulados + 1E por 2A convertidos; A restante não soma. Retirar arma alojada testa Armas + Força + Atletismo contra resistência Força + Vigor + Atletismo do alvo; conversão da dificuldade ainda PENDENTE.
+- **Disparo Fulminante:** compra 1 XP; Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance OU Arremesso). Por 1 Coragem antes da rolagem, eleva um dado da arma d6→d10, d10→d12 ou d12→2d12 (máximo 9 rolados). No acerto, cada Temor válido causa 1 dano por T no alvo principal; crítico não dispensa. NÃO aplica a armas de fogo.
+- **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Longo Alcance OU Arremesso). Cada 1 Coragem cobre até dois alvos adicionais num raio de 3 m ao redor do ALVO PRINCIPAL; rolagem única vs DE individual, custo pago mesmo se errar. Alvo principal dano integral; adicionais metade dos Êxitos arredondada para baixo e 0,5 por Temor válido, mesmo se Fulminante estiver ativado no principal.
+- **Disparo Violento:** compra 1 XP, Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Longo Alcance OU Arremesso). 1 Coragem no acerto derruba e empurra o inimigo 4 m. Arco longo ou besta de duas mãos; com Arremesso precisa arma MÉDIA ou PESADA. Crítico não dispensa.
+- **Disparo Tático:** compatível com Arremesso, demais regras de compra/ativação PENDENTES.
+- Técnicas somáticas independentes podem ser ativadas na mesma oportunidade pagando cada custo.
+
+### Armas de Fogo [DEFINIDO / dependência PENDENTE]
+
+- **Perícia em Armas de Fogo:** concessão inicial gratuita para Humanos; referência nominal de compra: 3 XP, Disciplina 2 + Destreza 2; crítico ativa gratuitamente **outras características**, e acerto normal custa 1 Coragem para essas ativações. **Ruptura da própria arma de fogo é passivo e não exige esse gasto.** Remove Desvantagem de peso natural. Valores naturais leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Os Graus existentes de arma de fogo permanecem.
+- **Descarregar Tambor:** modalidade de Disparo Múltiplo exclusivamente com arma automática ou semiautomática, alvo ÚNICO, um teste, consome todas as munições disponíveis, custa **1 Coragem por tiro**. Primeiro tiro dano integral de Êxitos; demais metade dos Êxitos cada (arredondar para baixo). Temor NÃO causa dano. Um Temor mantido e não anulado provoca travamento em arma sujeita; T anulado por A ou descartado não trava. O revólver não trava e não é automático. Disparo Fulminante não se aplica a armas de fogo. **PENDENTE:** exceção de acesso a Disparo Múltiplo para especialistas só em armas de fogo, pois seu requisito atual exige Fulminante/Longo Alcance/Arremesso.
+
+### Veneno e Antídoto [DEFINIDO / evolução PENDENTE]
+
+- **Criar Veneno:** compra 1 XP, Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2. Preparação alquímica, NÃO concede conjuração. Cria doses não diluídas de materiais venenosos. Cada dose ingerida provoca 1 acúmulo. Máximo de UMA dose por arma; para aplicar com golpe, alvo deve estar em Sangramento, **mesmo que a armadura tenha absorvido o dano do ataque que aplicou o estado**. A possibilidade autoral de transmitir veneno por magia de Sangue depende de procedimento e habilitações ainda PENDENTES. Duas armas envenenadas com Manejo Duplo podem aplicar 2 acúmulos no mesmo ataque (um por arma, se ambos os efeitos forem ativados).
+- **Envenenamento (alquímico e elemental):** cada acúmulo dura 2 turnos próprios do afetado individualmente e não é renovado por aplicação posterior. Usa **Vida ATUAL, nunca Vida máxima**. 2/3 da Vida atual em acúmulos ativa Ferido. Acúmulos iguais à Vida atual ativam Incapacitado. Se estiver envenenado com **exatamente 2 de Vida atual**, ou se houver **12 acúmulos ativos**, ativa Inconsciente. Graus 2 e 3 elementais exigem combinação. **Amplificar Veneno** fica PENDENTE para futura decisão, sem multiplicar doses por arma agora.
+- **Venenos debilitantes (v0.214):** Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos. A debilitação por veneno exige antídoto ou medicamento apropriado; não expira naturalmente. A interação com o Envenenamento por acúmulos ainda não está definida.
+- **Criar Antídoto:** 1 XP; Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno. Produz antídoto de materiais venenosos coletados; uma dose não diluída remove 1 acúmulo, ingerida ou aplicada ao alvo em Sangramento. Duas doses removem dois acúmulos. Transfusão mantém regra própria sem aquisição definida.
+
+---
+
+
+> **Decisão autoral posterior — 12/11/2026 [DEFINIDO]:** qualquer requisito Armas 1 é substituído por Disciplina 1, sem Perícia intermediária. Armas 1 e Combate não estão disponíveis para novas compras. IDs e custos antigos permanecem em fichas anteriores para compatibilidade, sem reembolso automático.
+
+
+### Atualização de nomenclatura — SRD v0.99 [DEFINIDO — 23/11/2026]
+
+As **Maestrias por família de armas** foram renomeadas para **Especializações em Armas**, mantendo os identificadores `maestria-*` para compatibilidade com fichas existentes e o custo de **1 XP por aquisição**. A **Especialização em Armas de Punho** agora pode ser comprada com **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; **Pugilismo** não é requisito de compra, apenas de ativação das características da arma. **Arcos, Bestas, Armas Arremessadas e Longo Alcance Diversas** continuam com requisitos de compra pendentes. Consultar o [SRD de Continuidade v0.99](srd-continuidade-v0.99.md). Outras Maestrias fora das famílias de armas não foram renomeadas.
+
+## Evolução, níveis, Marcos e XP
+
+**Coragem:** inicia com teto 10, recebe +1 nos níveis 5, 10 e 20; bônus de Maestria respeitam o máximo absoluto 15. Maestrias especializadas ainda dependem de implementação própria.
+
+O Grau 7 e as Maestrias extraordinárias de Atributo estão em estudo. Não são necessários para a criação de nível 1.
+
+A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
+
+### Materiais para públicos diferentes
+
+Este documento concentra regras necessárias **aos jogadores**. Para a ficha jogável unificada, use o [Criador de personagem e ficha](../prototipo-ficha/); o antigo endereço `criador.html` encaminha para essa ferramenta. Procedimentos exclusivos de inimigos, gerenciamento de reservas do Narrador, preparação de conflitos e análises de balanceamento estão no [Guia do Narrador](../narrador.html). Regras históricas ou em teste são distinguidas das **DEFINIDAS**.
+
+## Parte VII — Crônicas e histórias do mundo
 
 ### Um continente de muitas eras
 
@@ -3112,7 +3129,7 @@ Um grupo pode acompanhar uma expedição às cavernas das Espinhas do Mundo, pro
 
 Estas crônicas não encerram a história do Codex. Há seres angelicais, elementais, golens, monstros e vestígios de épocas esquecidas além do que estas páginas descrevem. O mundo está aberto à descoberta; as respostas que ainda faltam pertencem às aventuras.
 
-## Parte VI — Interpretando seu personagem
+## Parte VIII — Interpretando seu personagem
 
 A origem e a história de um Aprendiz ajudam a construir sua identidade, seus vínculos e seu modo de agir. Use as tradições como inspiração, não como uma obrigação de personalidade. Os traços narrativos não criam benefícios mecânicos adicionais.
 
