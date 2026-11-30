@@ -604,9 +604,20 @@ Eldric tem Vigor 1 e Força 2, totalizando 6 pontos (2/2/1/1). Apague os ícones
 
 #### Defesa, Integridade e dano
 
-Defesa (DE) determina se o ataque acerta. Após um acerto comum e as reduções/proteções pertinentes, a Integridade disponível da armadura absorve o dano. Converta somente o excedente em Vida perdida; sem armadura, converta todo o dano restante. Uma falha em ataque comum não causa dano à Integridade ou à Vida. 1–4 de dano restante retira 1 Vida; 5–8 retira 2. A escala completa e exceções ficam em [Resolvendo dano](#resolvendo-dano).
+Defesa (DE) determina se o ataque acerta. Após um acerto comum e as reduções/proteções pertinentes, a Integridade disponível da armadura absorve o dano. Converta somente o excedente em Vida perdida; sem armadura, converta todo o dano restante. Uma falha em ataque comum não causa dano à Integridade ou à Vida.
 
-**Exemplo:** Eldric tem 6 Vida e armadura Leve com 4/4 Integridade. Recebe 5 de dano após as proteções aplicáveis: consome 4 Integridade (0/4), sobra 1 de dano, perde 1 Vida (5/6, Saudável). Sem armadura, o mesmo dano retiraria 2 Vida. Compare os tipos em [Equipamentos](#integridade-das-armaduras).
+| Dano que chega à Vida | Vida perdida |
+|---:|---:|
+| 0 | 0 |
+| 1–4 | 1 |
+| 5–8 | 2 |
+| 9–17 | 3 |
+| 18–26 | 6 |
+| 27–35 | 9 |
+
+A partir de 9, cada grupo completo de 9 de dano restante retira 3 Vida; desconsidere a sobra. Não há teto geral de 3 Vida. Consulte [Resolvendo dano](#resolvendo-dano).
+
+**Exemplo:** Eldric tem DE 3, 6 Vida e armadura Leve com 4/4 Integridade. O atacante mantém d10 face 9 (1E+1A+1T), d10 face 10 (2E+1T) e d6 face 6 (1E, crítica). Total: 4E+2T+1A, sem crítico na ação. Respeite a retenção: nível 1 pode manter três com 1 Coragem. Usa 1A na primeira passagem de ação a um aliado apto, sem anular T. A soma 4E+2T=6 supera a DE 3 (Acerto Misto). Cada E vale 1 dano; cada par completo de T não anulado vale 1 dano; A não soma dano diretamente. Dano = 4+1=5. Os 2T também são transferidos a Eldric como Coragem, até seu teto. Sem outras proteções, consome 4 Integridade (0/4), sobra 1 dano, perde 1 Vida (5/6, Saudável). Sem armadura, perderia 2 Vida. Se anulasse 1T com 1A, obteria 4E+1T, 5 símbolos para DE e 4 dano, sem perda de Vida neste exemplo. Compare os tipos em [Equipamentos](#integridade-das-armaduras).
 
 <a id="coragem-atributos"></a>
 
