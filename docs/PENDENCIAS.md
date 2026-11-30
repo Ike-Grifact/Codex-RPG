@@ -132,3 +132,7 @@ RESOLVIDO: duração de Buff/Debuff, Integridade de CC, reaplicação pelo maior
 
 ## Intensidade de controles elementais — 30/11/2026
 RESOLVIDO: Grau e forma alteram intensidade; exemplo autoral Terra máxima focada −2E, área −1A por alvo atingido; Integridade independente. A escala por quantidade vale para controles básicos. PENDENTE: tabela exata por Grau/elemento/forma, composição de intensidades diferentes, reaplicação com intensidades diferentes. Não reabrir o procedimento de Integridade e libertação.
+
+
+## Escala de intensidade e alvos das magias — 30/11/2026
+RESOLVIDO: G2–G5, intensidade e quantidade de alvos conforme DECISOES e SRD-ATUAL; G5 aumenta apenas as duas intensidades inferiores (interpretação: 3 alvos −1E e 4 alvos −1A). Ação de Sorte permanece um alvo. PENDENTE: combinação numérica de controles de intensidades diferentes, reaplicação com intensidade diferente e detalhes próprios de área/alcance e habilitações que já estavam pendentes. Não reabrir a escala geral.
