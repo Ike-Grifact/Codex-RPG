@@ -210,3 +210,7 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Coragem — apresentação visual no Livro do Jogador (29/11/2026)
 **DEFINIDO — editorial:** solicitação autoral nesta conversa: substituir as duas tabelas introdutórias de Coragem por composição visual com ícones oficiais. Progressão neutra 10/11/12/13 nos níveis 1/5/10/20 e teto absoluto 15 preservados; separar os quatro gastos e quatro recuperações, manter todos os custos, condições e referências; separar links de dano, descanso e afecções. HTML `livro.html` na main, commit `063be77`; CSS responsivo local e validação estrutural dos cartões, ícones por nível e âncoras. Renderização e publicação no GitHub Pages não verificadas. Sem alteração normativa, ferramentas ou automações.
+
+
+## Medicina — condensação editorial (29/11/2026)
+**IMPLEMENTADO — revisão editorial solicitada pelo autor:** reduzir o verbete introdutório a função de Medicina, medicamentos, tratamento de traumas, Medicina Avançada e aplicação terapêutica de Queimar com Medicina + Disciplina + Destreza e habilitações pertinentes. Preservar exemplos de combinação, ícone e identidade visual. Procedimentos, proporção de debilitação e lacunas de design continuam nas seções de Afecções e conjuração de Fogo, com referências diretas. Sem alteração normativa, de custo, requisito, automação ou estado de revisão. HTML main `dcc9923`, Markdown `f2f46e2`; validação estrutural, renderização não verificada. Fonte: solicitação autoral nesta conversa.
