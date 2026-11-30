@@ -244,3 +244,7 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Ficha física — marcador de Grau e dados (30/11/2026)
 **DEFINIDO — editorial, decisão autoral:** substituir as caixas Grau/Buff/Debuff por um único marcador de Grau adquirido em losango e quatro contornos ampliados de d6, d10, d12 e d20 em cada Aptidão. Quantidades efetivas são registradas manualmente nos dados; efeitos temporários permanecem anotáveis no campo de afecções/estimulantes, sem alterar o Grau adquirido. Substitui as instruções anteriores de colunas Buff e Debuff. Preservados dados-base, regras de acesso ao d20, 18 Aptidões, 72 contornos, demais campos e três páginas. Ficha em branco `7fce9c4`, Eldric `7463fb6`. Conferência estrutural realizada; renderização e impressão A4 não verificadas. Sem alterações de regras ou automações.
+
+
+## Ficha física — ajuste de impressão da segunda página (30/11/2026)
+**IMPLEMENTADO — editorial:** após relato autoral de corte do Controle de descanso no PDF, compactados espaçamentos verticais de Perícias, equipamentos e inventário apenas na página 2; descanso e anotações agrupados, rodapé reposicionado no fluxo normal para evitar sobreposição. Preservados três páginas, oito espaços de Perícias, três equipamentos, todos os campos, dados e regras. Commits `3f77011` (em branco) e `88569b6` (Eldric). Conferência estrutural após gravação realizada; renderização/impressão efetiva não verificada no ambiente. Nenhuma alteração de automações ou mecânicas.
