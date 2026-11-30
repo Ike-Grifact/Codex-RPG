@@ -1198,7 +1198,25 @@ Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas
 
 ### Pedras elementais e itens de foco
 
-O foco do elemento habilitado pode permanecer no inventário; não precisa estar empunhado. Permite conjurar sem a presença ambiental do elemento. Não concede dados. Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em 1 turno o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância. O Narrador avalia a cena; a redução não concede dados nem elimina requisitos ou custos de Coragem. A redução ambiental acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não consome, recupera ou altera a capacidade de cargas dos focos, nem modifica seu ritmo de recarga. Um foco comum continua recuperando 1 carga a cada dois turnos próprios; a Pedra da Alma continua sem recarga natural.
+O foco do elemento habilitado pode permanecer no inventário, sem precisar estar empunhado. Permite conjurar sem a presença ambiental do elemento e **não concede dados**.
+
+**Pedras elementais:** Ar, Água, Terra, Fogo e Sagrado.
+
+| Focos especiais | Elementos e fontes |
+|---|---|
+| Pedra da Alma | Sangue e Psique; sem recarga natural |
+| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
+| Itens amaldiçoados | Trevas: 20 VT |
+
+Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
+
+#### Foco ambiental
+
+Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em **1 turno** o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância; o Narrador avalia a cena.
+
+A redução acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não concede dados, não elimina requisitos ou custos de Coragem, nem consome, recupera ou altera a capacidade ou o ritmo de recarga dos focos.
+
+#### Capacidade por peso
 
 | Peso | Capacidade elemental | Carga física |
 |---|---:|---:|
@@ -1206,9 +1224,21 @@ O foco do elemento habilitado pode permanecer no inventário; não precisa estar
 | Médio | 2 | 2 |
 | Pesado | 3 | 3 |
 
-Cargas do foco são vinculadas ao seu elemento. Em G3 e G4, a aceleração segue a lógica de uma carga compatível por turno reduzido, até a conjuração instantânea; em G5, uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão. O peso físico não diminui ao gastar cargas. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Fixar Alma ainda está em desenvolvimento.
+O peso físico não diminui ao gastar cargas.
 
-**Comércio e fontes:** Psique corresponde à parte da alma na Pedra da Alma, que pode servir de foco tanto para Psique quanto para Sangue; não há pedra elemental de Psique independente. Veneno utiliza fontes orgânicas, como ervas, bolsas de peçonha e insetos, sem pedra elemental própria. Trevas utiliza itens amaldiçoados, no valor de 20 VT, e não pedras elementais de Trevas. Permanecem as referências anteriores de foco inicial Leve 10 VT, outros elementos 30 VT e Pedra da Alma de Sangue Leve 10.000 VT (Pesada 30.000 VT), naquilo que não foi substituído. A classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados ainda precisam de confirmação. Não alterar comércio automático. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+#### Cargas e aceleração
+
+As cargas do foco são vinculadas ao seu elemento. Em **G3 e G4**, uma carga compatível reduz um turno, até a conjuração instantânea. Em **G5**, use uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão.
+
+**Foco comum:** +1 carga a cada 2 turnos próprios, até o máximo. **Pedra da Alma:** sem recarga natural.
+
+O início exato da contagem da recarga ainda está em revisão. Fixar Alma ainda está em desenvolvimento.
+
+#### Comércio e fontes
+
+Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens amaldiçoados de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+
+**Em revisão:** classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
 
 ### Kits de armas de longo alcance (24/11/2026)
 
