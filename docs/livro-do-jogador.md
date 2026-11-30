@@ -1391,7 +1391,7 @@ Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar 
 
 Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
-[Abra a ficha imprimível A4](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/).
+[Abra a ficha imprimível A4 — 3 páginas](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/). A terceira página reúne Graus, dados, XP e elementos por Grau para consulta durante o jogo.
 
 ### 1. Identidade
 
@@ -1457,7 +1457,7 @@ A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem ac
 
 ### Conferindo a ficha
 
-Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo sem custo de XP. Anote afecções e estimulantes separadamente dos Graus adquiridos. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
+Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo sem custo de XP. Anote afecções e estimulantes nos campos Buff e Debuff, separados do Grau adquirido. A ficha reúne a DE base, modificador da armadura, outros modificadores e DE final; as faixas de Saúde são contornos de Vida. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
 
 ## Parte III — Jogo narrativo
 
