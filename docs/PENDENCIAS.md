@@ -132,3 +132,7 @@ RESOLVIDO em design: liberdade de composição por materiais essenciais/acabamen
 
 ## Oficina, conserto e qualidade de materiais — 30/11/2026
 RESOLVIDO: conserto reduz tempo à metade sem reduzir E; oficina anula ceil(T/2); cada T remanescente degrada uma unidade empregada, não apaga material; uso degradado reduz qualidade; recuperação custa tempo; 2 brutos → 1 refinado; refinado degradado → 1 inferior ao bruto. Substitui a pendência de quantificação 1T/1 unidade no registro anterior. DIVERGÊNCIA DOCUMENTAL: reparo de armaduras publicado ainda usa 1h, metade do valor e E−T; detalhar transição para a nova fabricação, sem inferir custo ou regra de Integridade defensiva. PENDENTE: seleção de unidade, ordem com A, excedente de T, procedimento de refinamento/recuperação, efeito quantitativo de qualidade, frequência dos testes.
+
+
+## Refinamento e Alquimia — 30/11/2026
+RESOLVIDO: 1h por transição com ferramentas adequadas; fabricação alquímica segue mecânica comum; tempo de venenos igual a armas e de poções de bônus igual a armaduras. PENDENTE: proporção de recuperação de inferiores, teste de refinamento, lotes e doses, efeito da oficina no tempo de transição, E e ingredientes por Grau (proposta 4E/8E), classificação e capacidade de ferramentas e estações móveis. Kits de viagem já cadastrados no catálogo como PROPOSTO; não equiparar Kit de Ferraria à forja completa. Não reabrir tempos definidos nem inventar efeitos de poções.
