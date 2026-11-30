@@ -166,3 +166,7 @@ Retiradas do livro as duas demonstrações opcionais de Defesa/Movimento e perda
 
 ## Afecções e ficha de criação — 30/11/2026
 NÃO IMPLEMENTADO: doenças individualizadas somente nos dados, recuperação por dias/Grau, recuperação de trauma 1:1 com Vida, proteção Sagrado/Sangue contra trauma e estimulantes temporários. Registro manual adicionado às fichas imprimíveis, sem alterar o criador, rolador, simulador ou Foundry. Revisão editorial e validação estrutural das fichas não equivalem a validação funcional.
+
+
+## Ficha de três páginas — 30/11/2026
+IMPLEMENTADO editorialmente: layout imprimível e referência de mesa. NÃO VALIDADO visualmente/na impressão A4. Sem alteração no criador digital, rolador, simulador ou Foundry; posicionamento do ponto opcional da criatura pequena e efeitos temporários continuam sem migração de automação.
