@@ -1896,7 +1896,7 @@ Buffs e Debuffs duram 1 turno. Controles persistem até serem removidos. A Integ
 
 **Reaplicação:** compare o valor restante à nova aplicação válida e mantenha o maior. Congelado 5 com nova aplicação 8 fica 8, não 13; nova aplicação válida 4 preserva 5. A mesma condição não adiciona penalidade.
 
-**Penalidades:** condições distintas acumulam níveis de Desvantagem (1: −1A; 2: −1E; 3 ou mais: −2E), sem somar os níveis entre si. A intensidade depende do número de controles ativos, não de sua Integridade total.
+**Penalidades:** condições distintas acumulam penalidades; a escala 1: −1A, 2: −1E, 3 ou mais: −2E se refere a controles básicos. Controles elementais podem ter intensidade própria mais alta. No Grau máximo de Terra, imobilização focada quase total pode impor −2E a um alvo; em área, −1A a cada alvo atingido. Congelamento e Terra variam conforme Grau e forma da conjuração, dentro das habilitações. A Integridade não determina a intensidade.
 
 **Libertação:** descreva a tentativa e combine Aptidões pertinentes. Aplique as penalidades atuais à rolagem. Reduza cada Integridade pelo resultado válido inteiro, sem dividir e sem outra DE de libertação. Remova as condições que chegam a zero e recalcule a penalidade.
 
