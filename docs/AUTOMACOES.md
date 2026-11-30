@@ -170,3 +170,7 @@ NÃO IMPLEMENTADO: doenças individualizadas somente nos dados, recuperação po
 
 ## Ficha de três páginas — 30/11/2026
 IMPLEMENTADO editorialmente: layout imprimível e referência de mesa. NÃO VALIDADO visualmente/na impressão A4. Sem alteração no criador digital, rolador, simulador ou Foundry; posicionamento do ponto opcional da criatura pequena e efeitos temporários continuam sem migração de automação.
+
+
+## Controle tático — 30/11/2026
+NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recuperação de Caído/Atordoado/buracos por movimento (8 m de referência) ou auxílio. Comparador antigo usa DE do agressor e levantamento por 4 movimentos com −1A enquanto caído. Atualização normativa/editorial concluída, automação e validação funcional pendentes. Não modificar efeitos próprios de afecções ou outras condições.
