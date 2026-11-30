@@ -206,3 +206,7 @@ DEFINIDO — decisão autoral: site é o produto editorial; os livros são livro
 
 ## Aprovação editorial — Defesa, Integridade e dano
 Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): seção introdutória Defesa, Integridade e dano, escala visual de Vida e exemplo rúnico sem numeração de faces. Retirar somente a tag desta subseção; manter as demais marcações de Características, Equipamentos, Combate e material de revisão até aprovação específica. Não altera regras ou automações. Fonte: confirmação autoral nesta conversa.
+
+
+## Coragem — apresentação visual no Livro do Jogador (29/11/2026)
+**DEFINIDO — editorial:** solicitação autoral nesta conversa: substituir as duas tabelas introdutórias de Coragem por composição visual com ícones oficiais. Progressão neutra 10/11/12/13 nos níveis 1/5/10/20 e teto absoluto 15 preservados; separar os quatro gastos e quatro recuperações, manter todos os custos, condições e referências; separar links de dano, descanso e afecções. HTML `livro.html` na main, commit `063be77`; CSS responsivo local e validação estrutural dos cartões, ícones por nível e âncoras. Renderização e publicação no GitHub Pages não verificadas. Sem alteração normativa, ferramentas ou automações.
