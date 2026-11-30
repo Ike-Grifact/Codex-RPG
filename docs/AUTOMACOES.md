@@ -178,3 +178,7 @@ NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recupe
 
 ## Fabricação modular — 30/11/2026
 NÃO IMPLEMENTADO: projetos persistentes, progresso de fabricação, tempo mínimo, perdas e consumo de materiais, melhoria de itens, composição mista, integração dos dados de arma à fonte Disciplina e elevação por Grau. Aguardam detalhamento operacional. Não alterar simulador, inventário, IDs ou Foundry nesta etapa de design.
+
+
+## Oficina, conserto e qualidade de materiais — 30/11/2026
+NÃO IMPLEMENTADO: proteção de oficina (anula ceil(T/2)), conserto em metade do tempo com mesma exigência de E, degradação 1 unidade por T, recuperação/refinamento e qualidade resultante. Sem alteração de reparo publicado, inventário, simulador ou Foundry.
