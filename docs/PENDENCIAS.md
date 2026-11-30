@@ -128,3 +128,7 @@ RESOLVIDO: teste de libertação supera própria DE e remove controles abrangido
 
 ## Buffs, Debuffs e Controles por Integridade — 30/11/2026
 RESOLVIDO: duração de Buff/Debuff, Integridade de CC, reaplicação pelo maior valor, acúmulo por condições diferentes, libertação simultânea com penalidades vigentes, Agarrado por Integridade e Caído por 8 m. Não reabrir essas decisões. Detalhes operacionais não definidos nesta conversa: instante de expiração, momento/custo da tentativa e auxílio, caso de movimento insuficiente; parâmetros próprios de Sufocar e Arremessar criaturas permanecem nos registros anteriores. Migração de automações e verificação visual são tarefas de implementação.
+
+
+## Intensidade de controles elementais — 30/11/2026
+RESOLVIDO: Grau e forma alteram intensidade; exemplo autoral Terra máxima focada −2E, área −1A por alvo atingido; Integridade independente. A escala por quantidade vale para controles básicos. PENDENTE: tabela exata por Grau/elemento/forma, composição de intensidades diferentes, reaplicação com intensidades diferentes. Não reabrir o procedimento de Integridade e libertação.
