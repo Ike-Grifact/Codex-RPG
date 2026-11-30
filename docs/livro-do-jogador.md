@@ -1457,7 +1457,7 @@ A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem ac
 
 ### Conferindo a ficha
 
-Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo sem custo de XP. Anote afecções e estimulantes nos campos Buff e Debuff, separados do Grau adquirido. A ficha reúne a DE base, modificador da armadura, outros modificadores e DE final; as faixas de Saúde são contornos de Vida. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
+Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo sem custo de XP. Registre o Grau adquirido no marcador em losango e a quantidade efetiva de cada dado nos contornos d6, d10, d12 e d20. Ajuste as quantidades em caso de efeitos temporários, registrando a condição no campo de afecções e estimulantes, sem alterar o Grau adquirido. A ficha reúne a DE base, modificador da armadura, outros modificadores e DE final; as faixas de Saúde são contornos de Vida. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
 
 ## Parte III — Jogo narrativo
 
