@@ -600,6 +600,14 @@ Eldric tem Vigor 1 e Força 2, totalizando 6 pontos (2/2/1/1). Apague os ícones
 | 1/6 | □□ | □□ | □ | ■ | Inconsciente | −2E; +2T; 2 Coragens para agir |
 | 0/6 | □□ | □□ | □ | □ | Morto | Não pode agir |
 
+<a id="defesa-integridade-dano"></a>
+
+#### Defesa, Integridade e dano
+
+Defesa (DE) determina se o ataque acerta. Após um acerto comum e as reduções/proteções pertinentes, a Integridade disponível da armadura absorve o dano. Converta somente o excedente em Vida perdida; sem armadura, converta todo o dano restante. Uma falha em ataque comum não causa dano à Integridade ou à Vida. 1–4 de dano restante retira 1 Vida; 5–8 retira 2. A escala completa e exceções ficam em [Resolvendo dano](#resolvendo-dano).
+
+**Exemplo:** Eldric tem 6 Vida e armadura Leve com 4/4 Integridade. Recebe 5 de dano após as proteções aplicáveis: consome 4 Integridade (0/4), sobra 1 de dano, perde 1 Vida (5/6, Saudável). Sem armadura, o mesmo dano retiraria 2 Vida. Compare os tipos em [Equipamentos](#integridade-das-armaduras).
+
 <a id="coragem-atributos"></a>
 
 #### Coragem
@@ -1150,12 +1158,7 @@ Aplique os modificadores da única armadura equipada depois de calcular a defesa
 
 A DE indica o quanto é difícil acertar o personagem. A Integridade indica quanto desgaste a armadura suporta: são valores diferentes. Uma armadura mais pesada pode tornar o personagem mais fácil de acertar e, ao mesmo tempo, absorver mais desgaste antes de ser destruída. Os valores abaixo são os do catálogo de playtest para peças de Grau 1; não representam uma progressão automática por Grau.
 
-| Tipo de armadura | Carga convencional | Mod. de DE | Integridade G1 (playtest) |
-|---|---:|---:|---:|
-| Leve | 1 | 0 | 4 |
-| Média | 2 | −1 | 8 |
-| Pesada | 3 | −2 | 12 |
-| Muito Pesada | 4 | −3 | 17 |
+Consulte a tabela de proteções G1 acima (VT, Carga, modificador de DE e Integridade/Durabilidade).
 
 A armadura Muito Pesada G1 está disponível desde o nível 1, mas, para equipá-la, você precisa ter espaço para suas 4 Cargas na capacidade corporal, incluindo os demais equipamentos vestidos, empunhados e de acesso rápido. A mochila não amplia esse limite. Consulte [Capacidade de carga](#capacidade-de-carga).
 
