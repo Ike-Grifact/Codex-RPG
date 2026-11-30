@@ -122,5 +122,9 @@ DEFINIDO: capacidade corporal exigida ao equipar; não reabrir valores de Carga 
 RESOLVIDO: doença afeta individualmente um Atributo apenas nos dados, não valores investidos/derivados; recuperação em dias conforme Grau; trauma recupera 1 Grau por Vida recuperada; estimulantes elevam temporariamente Graus de Conhecimentos/Práticas. Proteção aplicável de Sagrado/Sangue reduz trauma pela perda efetiva de Vida. PENDENTE: correspondência exata Grau/dias, limite inferior, distribuição de cura entre múltiplos traumas, intensidade/duração/acúmulo/produção/custos de estimulantes, parâmetros específicos da proteção ainda não recuperados, requisitos/custo/ativação de Golpe Traumático, aplicação e resistência. Não reabrir definições resolvidas; automações são tarefa de implementação.
 
 
-## Controle tático — 30/11/2026
+## Controle tático — 30/11/2026 (histórico; substituído pelo registro abaixo)
 RESOLVIDO: teste de libertação supera própria DE e remove controles abrangidos de uma vez; auxílio e contramedidas elementais; Atordoar equivale a Derrubar, somente movimento, 8 m de referência/toda movimentação ou auxílio; buracos de Terra seguem essa exceção. PENDENTE: operacionalizar movimento maior/menor que 8 m ou já gasto, momento/custo de libertação e auxílio, incidência da Desvantagem no teste de libertação, Sufocar e Arremessar criaturas. Automação antiga divergente; não reabrir decisões aprovadas.
+
+
+## Buffs, Debuffs e Controles por Integridade — 30/11/2026
+RESOLVIDO: duração de Buff/Debuff, Integridade de CC, reaplicação pelo maior valor, acúmulo por condições diferentes, libertação simultânea com penalidades vigentes, Agarrado por Integridade e Caído por 8 m. Não reabrir essas decisões. Detalhes operacionais não definidos nesta conversa: instante de expiração, momento/custo da tentativa e auxílio, caso de movimento insuficiente; parâmetros próprios de Sufocar e Arremessar criaturas permanecem nos registros anteriores. Migração de automações e verificação visual são tarefas de implementação.
