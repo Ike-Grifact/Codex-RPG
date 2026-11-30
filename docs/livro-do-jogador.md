@@ -1886,7 +1886,11 @@ Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SR
 
 Ao atacar com uma arma equipada, escolha uma característica que a arma possua e para a qual você tenha a Perícia correspondente. A ação deve atingir a DE. Em acerto comum, a ativação custa 1 Coragem; em crítico, uma característica é gratuita e uma segunda pode ser ativada pelo custo normal. Com a Especialização na família da arma e a Perícia habilitadora, uma característica é gratuita no acerto comum; no crítico, até duas características diferentes são gratuitas e uma terceira diferente pode custar 1 Coragem. Características passivas não exigem ativação; a mesma característica não é ativada duas vezes para acumular seu efeito. Respeite as exceções e os gatilhos específicos.
 
-**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Desvantagem de movimento; para se libertar, superar a DE de quem está agarrando. **Derrubar:** alvo caído; gastar 4 movimentos para levantar ou realizar golpe em Desvantagem (−1A). **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
+**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Desvantagem; para se libertar, superar a própria DE defensiva. **Derrubar/Atordoar:** Caído, apenas compromete o movimento; gastar toda a movimentação para sair da condição (8 m de referência) ou receber auxílio de aliado; sem −1A de ataque por si só. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
+
+### Efeitos de controle e libertação
+
+Agarrado, Congelado, Enraizado e Imobilizado impõem Desvantagem (−1A). Um teste com Aptidões pertinentes que supere a própria DE defensiva atual encerra todos os controles sujeitos a essa regra. Igualar a DE não basta. Aliados podem prestar auxílio pertinente, inclusive anular a condição com um elemento compatível. Caído e Atordoado seguem a regra de movimento; buracos de Terra também. Não remove deslocamento já ocorrido, Desarmar, Cravar, Sangramento, Envenenamento, doenças ou traumas. Custos, gatilhos e habilitações das fontes permanecem.
 
 [Consultar características de combate](../mecanicas/caracteristicas-de-combate.html).
 
@@ -2200,7 +2204,7 @@ Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso r
 | G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
 | G5 | Mistura por Maestria. |
 
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. A duração do congelamento e detalhes de alcance seguem as regras vigentes; não criar valores por inferência.
+Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de libertação de controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
 
 ### Terra — terreno e proteção
 
@@ -2214,7 +2218,7 @@ Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. 
 | G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
 | G5 | Mistura por Maestria. |
 
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporárias duram uma ação do alvo. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de libertação de controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
 
 ### Fogo — desgaste e destruição
 
@@ -2862,7 +2866,7 @@ Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso r
 | G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
 | G5 | Mistura por Maestria. |
 
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. A duração do congelamento e detalhes de alcance seguem as regras vigentes; não criar valores por inferência.
+Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de libertação de controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
 
 
 ### Perícia em Elemento Terra [DEFINIDO / detalhamento PENDENTE]
@@ -2877,7 +2881,7 @@ Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. 
 | G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
 | G5 | Mistura por Maestria. |
 
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Condições temporárias duram uma ação do alvo. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de libertação de controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
 
 
 ### Perícia em Elemento Fogo [DEFINIDO / detalhamento PENDENTE]
