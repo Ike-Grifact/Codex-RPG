@@ -1385,7 +1385,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 <a id="resumo-atributos-ficha"></a>
 
-## Construindo seu personagem — tutorial avançado
+## Construindo seu personagem — passo a passo
 
 Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
 
@@ -1398,6 +1398,8 @@ Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 
 Vamos preencher a ficha de Eldric, um Aprendiz humano de nível 1, Marco I, que protege caravanas. Virtude: lealdade; personalidade: cauteloso. O conceito orienta suas escolhas, mas não concede bônus.
 
 ### 2. Escolhas iniciais de Aptidões
+
+Eldric investe 1 XP em Força 1 e 2 XP em Disciplina 1: dos 15 XP iniciais, restam 12 XP para completar a construção. Esses 3 XP integram o total da distribuição final.
 
 Ordem de criação: identidade, escolhas mínimas de Aptidões, compra de itens com VT, distribuição livre de XP (incluindo Perícias) e revisão. Volte às etapas anteriores se precisar ajustar carga ou requisitos; XP e VT continuam separados.
 
@@ -1452,6 +1454,10 @@ Para estimar o potencial bruto de uma ação, some os maiores valores possíveis
 Com essa pilha, uma DE 4 exige Temor na retenção natural, mas pode ser alcançada apenas com Êxitos mantendo três dados. Se a dificuldade ultrapassar seu potencial, considere elevar uma fonte com Coragem, utilizar uma habilidade pertinente ou agir em conjunto. Os valores são máximos brutos, não garantias de acerto; não incluem críticos, conversões de Antecipar ou outros modificadores. Em combate, o potencial da pilha não revela a DE inimiga.
 
 A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem acrescentar Atletismo à rolagem. Examine outras combinações pertinentes da sua ficha e inclua os dados de equipamento e Perícias quando habilitados.
+
+### Conferindo a ficha
+
+Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo sem custo de XP. Anote afecções e estimulantes separadamente dos Graus adquiridos. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
 
 ## Parte III — Jogo narrativo
 
@@ -1547,19 +1553,19 @@ O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativaç
 
 ### Debilitante
 
-Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças debilitam Atributos individualmente: cada doença afeta um Atributo, não todos. A redução altera somente os dados da rolagem, preservando Graus adquiridos, XP e valores derivados da ficha. Condições climáticas adversas mantêm seu escopo próprio, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
 
 ### Doenças e condições climáticas
 
- o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+ Para doenças, o Narrador determina o Atributo afetado e a redução de 1 a 6 Graus conforme a intensidade. A recuperação ocorre ao longo de dias, conforme o Grau da doença, seguindo os procedimentos de tratamento e recuperação de Vida. Para clima, o Narrador determina as Aptidões afetadas e a intensidade de 1 a 6 Graus; a debilitação persiste até resolver a causa ambiental.
 
-### Venenos debilitantes
+### Venenos debilitantes (entorpecentes)
 
  cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
 
 ### Traumas físicos
 
- a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; a recuperação de Graus e seus prazos ainda não foram definidos. Não conceder o efeito automaticamente.
+ a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior ainda precisa de definição. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma, seguindo as regras de recuperação de Vida. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Uma fratura nos dedos que comprometa Artesão é um exemplo narrativo. Golpe Traumático é uma pré-Perícia marcial em proposta; requisitos, custo, duração e procedimento ainda não definidos. [Consultar pré-Perícia](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não conceder o efeito automaticamente.
 
 ### Tratamento e medicamentos
 
@@ -1567,9 +1573,15 @@ O tratamento médico não é uma cura instantânea nem recupera Vida automaticam
 
 Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
 
-A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. A duração de uma doença depende da enfermidade, em geral até ser efetivamente tratada com Medicina e medicamentos apropriados. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
+A debilitação por venenos debilitantes não se recupera naturalmente, nem pelo descanso; exige antídoto apropriado. Doenças recuperam-se ao longo de dias, conforme seu Grau, com Medicina e medicamentos apropriados quando pertinentes. O procedimento segue as regras de recuperação de Vida; a correspondência exata entre Grau e dias ainda precisa de detalhamento. A debilitação climática persiste até que seja resolvida a condição climática responsável, não exigindo medicamento automaticamente. As aplicações dessas afecções exigem procedimentos mais complexos, ainda a detalhar.
+
+### Estimulantes
+
+Poções estimulantes elevam temporariamente os Graus utilizados nas rolagens de Conhecimentos ou Práticas, sem investimento permanente de XP. Intensidade, duração, fabricação e custos específicos em revisão.
 
 ### Duração e efeitos mágicos
+
+**Sagrado e Sangue:** as proteções habilitadas que impedem ou reduzem perda de Vida por Sangue também impedem ou reduzem o trauma correspondente. Calcule o trauma apenas pela Vida efetivamente perdida. Parâmetros específicos da ativação em conferência.
 
 O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
 
@@ -1577,7 +1589,7 @@ Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo ac�
 
 Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
 
-O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas e os efeitos sobre valores derivados ainda serão definidos. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
+O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas ainda serão definidos. Doenças não alteram valores derivados; a interação dos demais efeitos com esses valores permanece em revisão. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
 ## Parte IV — Combate avançado e tático
 
@@ -2278,7 +2290,7 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 
 Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
 
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior ainda precisa de definição. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma, seguindo as regras de recuperação de Vida. Os requisitos, ativação e demais parâmetros de Golpe Traumático permanecem em definição; a recuperação do trauma segue a recuperação de Vida.
 
  Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
@@ -2649,7 +2661,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 
 **Medicina Avançada [DEFINIDO]:** custa **1 XP** e requer **Medicina 3**. Em tratamento de **Sangrando**, Medicina deve ser a fonte predominante; fazer teste contra a **DE defensiva do alvo tratado**, com **Desvantagem (−1A)**. Em sucesso, remover Sangrando; em falha, manter. Sangramento não expira automaticamente. Esta habilidade foi adicionada ao criador na branch da revisão v0.79, mas sua remoção automática no alvo ainda não foi implementada.
 
-Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos.
+Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma.
 
 <a id="cauterizacao-fogo"></a>
 
@@ -2915,7 +2927,7 @@ Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo ac�
 
 Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
 
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior e a recuperação ainda precisam de definição. A duração, ativação e demais parâmetros do trauma dependem da futura definição de Golpe Traumático.
+Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa pré-Perícia marcial como requisito adicional. A lesão deve ser pertinente à Prática. Medicina trata esses traumas. A redução da Prática afetada é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, tanto em Golpe Traumático quanto em Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. O limite inferior ainda precisa de definição. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma, seguindo as regras de recuperação de Vida. Os requisitos, ativação e demais parâmetros de Golpe Traumático permanecem em definição; a recuperação do trauma segue a recuperação de Vida.
 
  Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
 
