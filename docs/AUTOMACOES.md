@@ -162,3 +162,7 @@ IMPLEMENTADO (inspeção estática): o criador de personagens já verifica bodyL
 
 ## Demonstrações editoriais de Atributos
 Retiradas do livro as duas demonstrações opcionais de Defesa/Movimento e perda de Vida e a carga do script isolado de demonstração; preservadas as tabelas, exemplos estáticos e ferramentas de ficha. Nenhuma mudança na automação de regras.
+
+
+## Afecções e ficha de criação — 30/11/2026
+NÃO IMPLEMENTADO: doenças individualizadas somente nos dados, recuperação por dias/Grau, recuperação de trauma 1:1 com Vida, proteção Sagrado/Sangue contra trauma e estimulantes temporários. Registro manual adicionado às fichas imprimíveis, sem alterar o criador, rolador, simulador ou Foundry. Revisão editorial e validação estrutural das fichas não equivalem a validação funcional.
