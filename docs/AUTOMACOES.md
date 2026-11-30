@@ -178,3 +178,7 @@ NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recupe
 
 ## Buffs, Debuffs e Controles por Integridade — 30/11/2026
 NÃO IMPLEMENTADO no comparador/rolador/criador de conflitos: duração de Buff/Debuff, Integridade por controle, reaplicação por máximo, penalidades por condições distintas e libertação conjunta por redução. IMPLEMENTADO editorialmente em branch de revisão: exemplo didático isolado com resultado informado manualmente, sem alterar fichas ou rolagens. Validação funcional e publicação ainda não verificadas. Foundry não alterado.
+
+
+## Intensidade de controles elementais — 30/11/2026
+NÃO IMPLEMENTADO: intensidade própria por Grau e forma, conjuração focada/área, composição de penalidades de intensidades distintas. Exemplo interativo do livro representa controles básicos. HTML e referências em branch de revisão; simulador, ficha e Foundry não alterados.
