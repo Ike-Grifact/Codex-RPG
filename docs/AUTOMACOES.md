@@ -174,3 +174,7 @@ IMPLEMENTADO editorialmente: layout imprimível e referência de mesa. NÃO VALI
 
 ## Controle tático — 30/11/2026
 NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recuperação de Caído/Atordoado/buracos por movimento (8 m de referência) ou auxílio. Comparador antigo usa DE do agressor e levantamento por 4 movimentos com −1A enquanto caído. Atualização normativa/editorial concluída, automação e validação funcional pendentes. Não modificar efeitos próprios de afecções ou outras condições.
+
+
+## Fabricação modular — 30/11/2026
+NÃO IMPLEMENTADO: projetos persistentes, progresso de fabricação, tempo mínimo, perdas e consumo de materiais, melhoria de itens, composição mista, integração dos dados de arma à fonte Disciplina e elevação por Grau. Aguardam detalhamento operacional. Não alterar simulador, inventário, IDs ou Foundry nesta etapa de design.
