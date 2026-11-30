@@ -1890,7 +1890,19 @@ Ao atacar com uma arma equipada, escolha uma característica que a arma possua e
 
 ### Buffs, Debuffs e Controles (CC)
 
-Buffs e Debuffs duram 1 turno. Um controle é aplicado quando o ataque alcança a DE do alvo; sua Integridade corresponde ao resultado válido. Reaplicar mantém o maior valor entre a Integridade restante e a nova. Condições diferentes acumulam níveis de Desvantagem (1: −1A; 2: −1E; 3 ou mais: −2E). Uma única rolagem com as penalidades vigentes reduz simultaneamente todas as Integridades pelo resultado válido. Ao chegar a zero, a condição acaba e as penalidades diminuem. Agarrado, Congelado, Emaranhado, Enraizado e Imobilizado seguem essa regra. Aliados podem ajudar ou aplicar contramedidas pertinentes. Caído, Atordoado e buracos seguem a regra de movimento; deslocamento instantâneo, Desarmar, Cravar e afecções mantêm resolução própria. Exemplo: Integridades 8/5/3, resultado 3, restam 5/2/0.
+Buffs e Debuffs duram 1 turno. Controles persistem até serem removidos. A Integridade de cada controle representa o esforço restante para desfazê-lo, não Vida, Integridade da armadura nem turnos.
+
+**Aplicação:** quando um ataque habilitado alcança a DE do alvo, a Integridade inicial corresponde a todo o resultado válido (E + T residuais), não ao excedente. Contra DE 4, resultado 5 gera Integridade 5; resultado 3 não aplica o controle.
+
+**Reaplicação:** compare o valor restante à nova aplicação válida e mantenha o maior. Congelado 5 com nova aplicação 8 fica 8, não 13; nova aplicação válida 4 preserva 5. A mesma condição não adiciona penalidade.
+
+**Penalidades:** condições distintas acumulam níveis de Desvantagem (1: −1A; 2: −1E; 3 ou mais: −2E), sem somar os níveis entre si. A intensidade depende do número de controles ativos, não de sua Integridade total.
+
+**Libertação:** descreva a tentativa e combine Aptidões pertinentes. Aplique as penalidades atuais à rolagem. Reduza cada Integridade pelo resultado válido inteiro, sem dividir e sem outra DE de libertação. Remova as condições que chegam a zero e recalcule a penalidade.
+
+Exemplo: Eldric tem Congelado 8, Emaranhado 5, Agarrado 3. Com −2E, obtém resultado válido 3; restam 5, 2 e 0. Com dois controles, passa a −1E. Outra tentativa com resultado 2 elimina Emaranhado, resta Congelado 3 e penalidade −1A.
+
+Aliados podem auxiliar ou usar contramedidas pertinentes. Caído, Atordoado e buracos seguem a resolução por 8 m de movimento ou auxílio. Deslocamento instantâneo, Desarmar, Cravar e afecções mantêm resolução própria.
 
 [Consultar características de combate](../mecanicas/caracteristicas-de-combate.html).
 
