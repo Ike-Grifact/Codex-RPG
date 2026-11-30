@@ -116,3 +116,7 @@ O autor confirmou apenas o máximo 30 para DE narrativa; não tratar a tabela or
 
 ## Revisão editorial — Muito Pesada
 DEFINIDO: capacidade corporal exigida ao equipar; não reabrir valores de Carga nem requisitos de nível. Demais incorreções do parágrafo apontadas pelo autor sem especificação: confirmar quais propriedades estão em desacordo antes de alterar regras aprovadas. Revisão de paridade do criador de conflitos quanto à Carga corporal é tarefa de implementação, não pendência de design.
+
+
+## Afecções — atualização autoral 30/11/2026
+RESOLVIDO: doença afeta individualmente um Atributo apenas nos dados, não valores investidos/derivados; recuperação em dias conforme Grau; trauma recupera 1 Grau por Vida recuperada; estimulantes elevam temporariamente Graus de Conhecimentos/Práticas. Proteção aplicável de Sagrado/Sangue reduz trauma pela perda efetiva de Vida. PENDENTE: correspondência exata Grau/dias, limite inferior, distribuição de cura entre múltiplos traumas, intensidade/duração/acúmulo/produção/custos de estimulantes, parâmetros específicos da proteção ainda não recuperados, requisitos/custo/ativação de Golpe Traumático, aplicação e resistência. Não reabrir definições resolvidas; automações são tarefa de implementação.
