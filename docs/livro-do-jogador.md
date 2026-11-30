@@ -814,9 +814,11 @@ Astronomia estuda os astros, os ciclos celestes e os fenômenos do céu. Você a
 
 *Compreender o corpo e cuidar da vida.*
 
-Medicina estuda o funcionamento do corpo, os ferimentos, as enfermidades e os procedimentos de atendimento. Você aprende a reconhecer sintomas, avaliar a gravidade de lesões e escolher cuidados pertinentes. Medicina orienta a escolha e a aplicação de medicamentos produzidos por Alquimia no tratamento das enfermidades. Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos. Tratar um personagem depende das regras de Saúde e das habilitações específicas; Medicina Avançada permite tentar remover Sangrando conforme suas regras.
+Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
 
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+**Cauterização com Fogo:** com as habilitações necessárias, você pode combinar Medicina + Disciplina + Destreza para estancar Sangrando com Queimar, sem causar dano.
+
+Consulte [Afecções e debilitação](#debilitante) e [Cauterização com Fogo](#cauterizacao-fogo) para os procedimentos específicos.
 
 > **Possibilidades em jogo:** Medicina + Inteligência para investigar a causa de sintomas; Medicina + Destreza para executar um cuidado delicado.
 
@@ -1604,6 +1606,8 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 **Medicina Avançada [DEFINIDO]:** custa **1 XP** e requer **Medicina 3**. Em tratamento de **Sangrando**, Medicina deve ser a fonte predominante; fazer teste contra a **DE defensiva do alvo tratado**, com **Desvantagem (−1A)**. Em sucesso, remover Sangrando; em falha, manter. Sangramento não expira automaticamente. Esta habilidade foi adicionada ao criador na branch da revisão v0.79, mas sua remoção automática no alvo ainda não foi implementada.
 
 Medicina também trata os traumas de Práticas causados por Golpe Traumático ou Hemomancia G2. A debilitação é de 1 Grau por ponto de Vida efetivamente perdido pelo ataque, não por dano bruto ou perda de Integridade. Os procedimentos e prazos específicos de recuperação ainda não foram definidos.
+
+<a id="cauterizacao-fogo"></a>
 
 Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
