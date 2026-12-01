@@ -399,7 +399,7 @@ const SKILLS=[
  [
   "golpe-fulminante",
   "Golpe Fulminante",
-  "Ativa: 1 Coragem paga antes de rolar. Eleva um dado da arma corpo a corpo (d6→d10; d10→d12; d12→2d12), máximo 9 dados. No acerto, cada Pavor mantido não anulado causa 1 dano e continua sendo transferido aos inimigos. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por turno.",
+  "Ativa: 1 Coragem antes de rolar. Eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma habilitada, se houver; com Pugilismo funciona desarmado. Máximo 9 dados. No acerto, cada Temor mantido não anulado causa 1 dano e mantém a transferência. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por turno.",
   1
  ],
  [
@@ -453,7 +453,7 @@ const SKILLS=[
  [
   "disparo-fulminante",
   "Disparo Fulminante",
-  "Técnica somática de arco, besta ou arremesso, exceto armas de fogo. Ativação 1 Coragem (inclusive no crítico): eleva UM dado da arma antes da rolagem (d6→d10, d10→d12 ou d12→2d12); no acerto, cada Pavor não anulado causa 1 dano, preservando risco. Combina com outras técnicas pagas, respeitando 9 dados e 5 Coragens por rodada.",
+  "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.",
   1
  ],
  [
@@ -1452,10 +1452,10 @@ const CARD_EFFECTS={
  "transfusao": "Transfere 1 Vida ou aplica Antídoto à distância.",
  "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, mantendo custo 1 XP e requisitos Transfusão + Elemento Sangue.",
  "armas-longo-alcance": "Ignora Desvantagens naturais de peso passivamente; ativa a característica do projétil declarado por 1 Coragem.",
- "golpe-fulminante": "Por 1 Coragem: eleva um dado de arma d6→d10, d10→d12 ou d12→2d12; no acerto Pavor válido vale 1 dano por P",
+ "golpe-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Ativa Sangramento, Perfuração, Veneno etc. da arma arremessada; arremessar é ação básica",
- "disparo-fulminante": "Por 1 Coragem: eleva um dado de arma d6→d10, d10→d12 ou d12→2d12; no acerto Pavor válido vale 1 dano por P",
+ "disparo-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "disparo-multiplo": "Principal recebe dano integral; adicionais no raio de 3 m recebem metade dos Êxitos e 0,5 por P",
  "disparo-violento": "Derruba inimigo atingido e empurra 4 m",
  "disparo-tatico": "Técnica futura, com compatibilidade com Arremesso definida",
@@ -1540,10 +1540,10 @@ const CARD_BRIEFS={
  "vento": "Manipula deslocamento e correntes de ar, incluindo autoempurrão, formas em L e X e outras curvas por caminhos abertos para tirar alvos de cobertura; alcance, DE e procedimentos pendentes.",
  "terra": "Manipula terreno, dificulta movimentação e ajuda a detectar ameaças pelo sentido sísmico.",
  "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
- "golpe-fulminante": "1 Coragem antes de rolar; eleva um dado de arma corpo a corpo e cada Pavor válido causa 1 dano no acerto, sem impedir sua transferência aos inimigos.",
+ "golpe-fulminante": "1 Coragem antes de rolar; Disciplina +1 Grau temporário, com ou sem arma (Pugilismo); cada Temor válido causa 1 dano no acerto.",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Al…",
- "disparo-fulminante": "Técnica somática de arco, besta ou arremesso, exceto armas de fogo. Ativação 1 Coragem (inclusive no crítico): eleva UM dado da arma antes da rolagem (d6→d10, d10→d12 ou d12→2d12); no acerto, cada Pavor não anulado causa 1 dano, preservando risco. Combina com outras técnicas pagas, respeitando 9 dados e 5 Coragens por rodada.…",
+ "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.…",
  "disparo-multiplo": "A mesma rolagem é comparada à DE de cada alvo. O raio de 3 m é centrado no ALVO PRINCIPAL; cada 1 Coragem permite até dois alvos adicionais, e o custo é consumido mesmo que não se alcance a DE de um deles. O adicional recebe metade do dano de Êxitos, arredondada para baixo, e some…",
  "disparo-violento": "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso de Armas. Não aceita arremesso leve. Ativação própria é paga inclusive em crític…",
  "disparo-tatico": "O autor confirmou compatibilidade com Perícia em Arremesso de Armas. Requisitos completos, custo, efeitos e ativação ainda PENDENTES. Não habilitar compra nem automatizar efeitos.…",
@@ -1675,7 +1675,7 @@ const CARD_ACTIVATIONS={
 const PLAYER_SKILL_COPY={
  "armas-longo-alcance":{type:"Ativa + benefício passivo","intro":"Você domina o disparo de projéteis e sabe explorar suas características contra as defesas do oponente.","benefits":["Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício.","Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem.","Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação."],"note":"Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.","mechanics":[["vantagens-e-desvantagens","Vantagens e Desvantagens"],["caracteristicas-de-combate","Características de Armas, Golpes e Magias"],["declaracao-de-ataque","Declaração de ataque e Coragem"],["inventario-e-acesso-rapido","Inventário e acesso rápido"]]},
  "espalhar-golpe":{type:"Ativa",intro:"Você executa um golpe de grande amplitude, capaz de atingir diversos adversários ao seu redor.",benefits:["Potência colossal. Cada Coragem investida nesta Perícia concede +1E na rolagem de ataque.","Espalhar golpe. Além do alvo principal, escolha até dois alvos adicionais em um raio de 3 metros centrado em você. Compare E+P válidos com a soma da DE do principal e de todos os adicionais, contando cada formação coordenada uma única vez. Se não alcançar a soma completa, atinja progressivamente os adicionais cuja DE acumulada com a do principal seja alcançada por E+T válidos; se a DE do principal não for alcançada, nenhum alvo adicional é atingido.","Dano em área. O alvo principal recebe o dano integral. Os alvos adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo. O Pavor válido continua contribuindo para superar a DE total, mas não causa dano aos alvos adicionais, mesmo com Golpe Fulminante ativo. O dano de Pavor de Golpe Fulminante permanece restrito ao alvo principal.","Ampliação. Antes de rolar, você pode gastar mais 1 Coragem para incluir até dois outros alvos dentro da mesma área, respeitando o teto de 5 Coragens por turno. Cada Coragem adicional também concede +1E. O raio permanece fixo."],mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
- "golpe-fulminante":{type:"Ativa",intro:"Você concentra sua força em um golpe corpo a corpo, elevando o potencial da arma e convertendo o risco em dano.",benefits:["Elevação da arma. Antes de rolar, gaste 1 Coragem para elevar um dado da arma habilitada: d6 → d10, d10 → d12 ou d12 → 2d12. Respeite o limite de 9 dados rolados.","Dano de Pavor. No acerto, cada Pavor mantido e não anulado causa 1 dano em vez da contribuição normal de metade. Esse Pavor continua sendo transferido aos inimigos conforme a regra de transferência.","Combinação de técnicas. Declare e pague esta Perícia junto às demais ativações e recursos antes de rolar. O custo da tentativa permanece na falha; o crítico não dispensa a ativação, mas mantém a recuperação normal de Coragem. Respeite o teto de 5 Coragens por turno."],note:"Para usar: ataque corpo a corpo com dado de arma habilitado. Para arremesso de armas, utilize Disparo Fulminante. Pugilismo satisfaz o requisito de compra, mas não cria um dado de arma para socos sem equipamento.",mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
+ "golpe-fulminante":{type:"Ativa",intro:"Você concentra sua força em um golpe corpo a corpo, transformando o Temor em poder ofensivo.",benefits:["Elevação de Disciplina. Antes de rolar, eleve Disciplina em 1 Grau temporário, até G6. Some os dados normais da arma habilitada, se houver. Com Pugilismo, use também desarmado. Respeite 9 dados rolados.","Dano de Pavor. No acerto, cada Pavor mantido e não anulado causa 1 dano em vez da contribuição normal de metade. Esse Pavor continua sendo transferido aos inimigos conforme a regra de transferência.","Combinação de técnicas. Declare e pague esta Perícia junto às demais ativações e recursos antes de rolar. O custo da tentativa permanece na falha; o crítico não dispensa a ativação, mas mantém a recuperação normal de Coragem. Respeite o teto de 5 Coragens por turno."],note:"Para usar: ataque corpo a corpo com arma habilitada ou desarmado com Pugilismo. Arremesso utiliza Disparo Fulminante.",mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
  "saque-rapido":{type:"Passiva",intro:"Você desenvolveu a habilidade de sacar e trocar suas armas durante o combate sem perder o ritmo de seus golpes.",benefits:["Troca de arma. Ao sacar ou trocar para uma arma de acesso rápido durante um ataque, gaste 1 Antecipar obtido na própria rolagem para atacar sem a penalidade do saque. Sem esse símbolo, aplica-se a Desvantagem Absoluta normal do saque (−1 Êxito).","Arma guardada. Sacar uma arma de dentro do inventário para atacar causa Desvantagem Absoluta (−1 Êxito), mesmo com esta Perícia. Sem Saque Rápido, esse ataque é um Golpe de Sorte (−2 Êxitos).","Acesso rápido. Distribua armas pelo corpo sem ocupar as mãos, respeitando a capacidade de carga. Os itens continuam contando no peso do personagem."],mechanics:[["inventario-e-acesso-rapido","Inventário e armas de acesso rápido"]]},
  "artista-marcial":{
   type:"Ativa + benefício passivo",
@@ -4537,21 +4537,21 @@ function buildPool(){
   const weapon=state.items.find(it=>it.id===draft.equipmentId);
   const ranged=!!weapon&&(weapon.properties||[]).includes("À Distância")||
    /^(arco|besta|zarabatana)/i.test(weapon?.name||"");
-  const valid=weapon?.type==="arma"&&weapon.equipped&&!weapon.firearm&&
-   weaponTrained(weapon)&&!!combatItem(weapon,"armas").length&&draft.mode==="armas"&&usingDiscipline()&&
-   (draft.fulminante==="golpe-fulminante"?!ranged&&!draft.attackThrown:
-    draft.fulminante==="disparo-fulminante"&&(ranged||(draft.attackThrown&&ownsSkill("maestria-arremesso-armas"))));
+  const armed=weapon?.type==="arma"&&weapon.equipped&&!weapon.firearm&&weaponTrained(weapon)&&!!combatItem(weapon,"armas").length;
+  const unarmed=!draft.equipmentId&&ownsSkill("pugilismo")&&!draft.attackThrown;
+  const valid=draft.mode==="armas"&&usingDiscipline()&&!draft.shieldThrowId&&!draft.shieldRaise&&!draft.maosLeves&&!draft.cravarRemovalShieldId&&
+   (draft.fulminante==="golpe-fulminante"?(unarmed||(armed&&!ranged&&!draft.attackThrown)):
+    draft.fulminante==="disparo-fulminante"&&armed&&(ranged||(draft.attackThrown&&ownsSkill("maestria-arremesso-armas"))));
   if(!ownsSkill(draft.fulminante)||!valid||skillReq(draft.fulminante))
-   errors.push("Fulminante exige Perícia adquirida, Disciplina e arma equipada compatível; arremesso exige confirmação própria.");
+   errors.push("Fulminante exige Disciplina e Perícia adquirida, arma compatível ou Pugilismo desarmado.");
   else{
-   const target=pool.find(d=>d.group==="equipment"&&d.id.startsWith("equipment:"+weapon.id+":"));
-   if(!target||![6,10,12].includes(target.sides))errors.push("Fulminante exige um dado da arma d6/d10/d12.");
-   else{
-    const original=target.sides;
-    target.sides=original===6?10:12;target.fulminante=true;target.baseSides=original;
-    if(original===12)pool.push({id:"fulminante:"+weapon.id,group:"equipment",
-     key:weapon.name+" · Fulminante",sides:12,baseSides:12,fulminante:true});
-   }
+   const source=draft.base,grade=Number(state[SOURCE_PROPS[source.group]]?.[source.key]||0);
+   const step=!!draft.step&&key(source)===selectedStep&&grade<6;
+   const effective=Math.min(6,grade+Number(step)+1);
+   const first=pool.findIndex(d=>d.group===source.group&&d.key===source.key);
+   const count=pool.filter(d=>d.group===source.group&&d.key===source.key).length;
+   const raised=dataDice(source.group,effective).map((sides,index)=>({id:key(source)+":"+index,group:source.group,key:source.key,sides,baseSides:sides,temporaryStep:step,fulminante:true}));
+   pool.splice(first,count,...raised);
   }
  }
  if(draft.domarActivate&&(!state.smallCompanion?.present||!ownsSkill("domar-criatura-pequena")))
@@ -4673,7 +4673,7 @@ function renderComposer(){
   ["golpe-fulminante","Golpe Fulminante"],["disparo-fulminante","Disparo Fulminante"]
  ].filter(([id])=>ownsSkill(id));
  const fulminanteControls=fulminanteSkills.length&&isShared&&draft.mode==="armas"?
-  '<label class="fp-form-field full">Técnica Fulminante (1 Coragem, eleva 1 dado da arma) '+
+  '<label class="fp-form-field full">Técnica Fulminante (1 Coragem, Disciplina +1 Grau) '+
   select("fulminante",[["","Não ativar"],...fulminanteSkills],draft.fulminante)+'</label>'+
   (ownsSkill("maestria-arremesso-armas")?
    '<label class="fp-checkline full"><input type="checkbox" data-option="attackThrown"'+

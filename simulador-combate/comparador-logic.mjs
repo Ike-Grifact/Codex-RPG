@@ -1,5 +1,5 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
 import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261129-v0216-armadura";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
@@ -205,13 +205,7 @@ export function selectedActiveSkill(c,id){
  const row=SKILLS.find(x=>x.id===id);
  return row?{id,name:row.name,detail:row.detail}:null;
 }
-/** Técnica Fulminante: melhora um ÚNICO dado de arma por ativação.
- * Não extrapola automaticamente para d20, Perícias de armas de fogo ou magia.
- */
-export function fulminanteWeaponDice(die){
- if(![6,10,12].includes(Number(die)))return null;
- return Number(die)===6?[10]:Number(die)===10?[12]:[12,12];
-}
+/** Fulminante eleva a fonte Disciplina, preservando os dados da arma. */
 export function validFulminanteForWeapon(weapon,skill,thrown=false){
  if(!weapon||weapon.kind==="firearm")return false;
  const ranged=/(?:^arco\b|^besta\b|zarabatana)/i.test(weapon.name||"")||
@@ -220,19 +214,20 @@ export function validFulminanteForWeapon(weapon,skill,thrown=false){
  if(skill==="disparo-fulminante")return ranged||thrown;
  return false;
 }
-export function applyFulminanteToPool(pool,weapon,skill,thrown=false){
- if(!validFulminanteForWeapon(weapon,skill,thrown))return {ok:false,error:"Fulminante incompatível com arma/modo de ataque."};
- const index=(pool||[]).findIndex(d=>d.group==="equipment"&&d.key===weapon.id);
- if(index<0)return {ok:false,error:"O dado da arma deve estar na pilha."};
- const base=pool[index],elevated=fulminanteWeaponDice(base.sides);
- if(!elevated)return {ok:false,error:"Só é possível elevar um dado de arma d6, d10 ou d12."};
- const output=pool.map(d=>({...d}));
- output[index].sides=elevated[0];output[index].fulminante=true;output[index].originalSides=base.sides;
- if(elevated.length===2){
-  if(output.length>=9)return {ok:false,error:"O segundo d12 ultrapassaria o teto de 9 dados rolados."};
-  output.push({...base,id:base.id+".fulminante",sides:12,fulminante:true,originalSides:12});
- }
- return {ok:true,pool:output,before:[base.sides],after:elevated};
+export function applyFulminanteToPool(pool,weapon,skill,thrown=false,grade,unarmed=false){
+ if(!(weapon?validFulminanteForWeapon(weapon,skill,thrown):unarmed&&skill==="golpe-fulminante"&&!thrown))
+  return {ok:false,error:"Fulminante incompatível com arma/modo de ataque."};
+ if(weapon&&!pool.some(d=>d.group==="equipment"&&d.key===weapon.id))return {ok:false,error:"O dado da arma deve estar na pilha."};
+ if(!Number.isInteger(grade)||grade<0||grade>6)return {ok:false,error:"Grau de Disciplina inválido."};
+ const isDiscipline=d=>d.group==="practice"&&d.key==="armas_conjuracao";
+ const previous=pool.filter(isDiscipline);
+ if(!previous.length)return {ok:false,error:"Fulminante exige Disciplina na pilha."};
+ const after=[...TRAINING_DICE[Math.min(6,grade+1)]];
+ const first=pool.findIndex(isDiscipline);
+ const output=pool.filter(d=>!isDiscipline(d)).map(d=>({...d}));
+ output.splice(first,0,...after.map((sides,i)=>({...previous[0],id:previous[0].id+".fulminante."+i,sides,fulminante:true})));
+ if(output.length>9)return {ok:false,error:"A elevação de Disciplina ultrapassaria 9 dados rolados."};
+ return {ok:true,pool:output,before:previous.map(d=>d.sides),after};
 }
 /** Características reais da arma, com efeitos condicionados ao acerto e à Perícia. */
 export const ACTIVE_WEAPON_PROPERTIES=Object.freeze(["Cortante","Perfurante","Cravar","Contundente","Enganchar","Longa","Empurrar","Agarrar","Derrubar","Desarmar"]);

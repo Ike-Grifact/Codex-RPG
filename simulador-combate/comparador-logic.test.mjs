@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {normalizeCombatant,normalizeEquipment,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,planDraw,disarmTransfer,heldHands,planMartialAttack,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,armorOf,defense,equippedWeapons,
- weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,fulminanteWeaponDice,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
+ weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
 import {resolveRoll} from "../criar-conflito/codex-rules.mjs";
 
 const bare=()=>normalizeCombatant({
@@ -296,24 +296,20 @@ test("Perícia ativa só pode ser registrada se adquirida na ficha",()=>{
 });
 
 
-test("Buff Fulminante: UM dado de arma d6→d10, d10→d12, d12→2d12; sem d20",()=>{
- assert.deepEqual(fulminanteWeaponDice(6),[10]);
- assert.deepEqual(fulminanteWeaponDice(10),[12]);
- assert.deepEqual(fulminanteWeaponDice(12),[12,12]);
- assert.equal(fulminanteWeaponDice(20),null);
- for(const [before,after] of [[6,[10]],[10,[12]],[12,[12,12]]]){
-  const weapon={id:"adaga",name:"Adaga",kind:"weapon",die:before,category:"leve"};
-  const pool=[{id:"p",group:"practice",key:"armas_conjuracao",sides:10},
-   {id:"a",group:"attribute",key:"forca",sides:6},
-   {id:"w",group:"equipment",key:"adaga",sides:before}];
-  const result=applyFulminanteToPool(pool,weapon,"golpe-fulminante");
-  assert.equal(result.ok,true);
-  assert.deepEqual(result.pool.filter(d=>d.group==="equipment").map(d=>d.sides),after);
-  assert.equal(pool[2].sides,before,"Nunca alterar a pilha original");
- }
- const busy=Array.from({length:9},(_,i)=>({id:String(i),group:i===0?"equipment":"attribute",
-   key:i===0?"adaga":"forca",sides:12}));
- assert.equal(applyFulminanteToPool(busy,{id:"adaga",name:"Adaga",kind:"weapon"},"golpe-fulminante").ok,false);
+test("Fulminante eleva Disciplina inteira e preserva arma; Pugilismo desarmado",()=>{
+ const weapon={id:"adaga",name:"Adaga",kind:"weapon",die:6};
+ const pool=[{id:"p0",group:"practice",key:"armas_conjuracao",sides:10},{id:"p1",group:"practice",key:"armas_conjuracao",sides:10},{id:"a",group:"attribute",key:"forca",sides:6},{id:"w",group:"equipment",key:"adaga",sides:6}];
+ const result=applyFulminanteToPool(pool,weapon,"golpe-fulminante",false,2);
+ assert.equal(result.ok,true);
+ assert.deepEqual(result.pool.filter(d=>d.group==="practice").map(d=>d.sides),[10,10,10]);
+ assert.deepEqual(result.pool.filter(d=>d.group==="equipment").map(d=>d.sides),[6]);
+ assert.equal(pool.length,4);
+ const unarmed=pool.filter(d=>d.group!=="equipment");
+ assert.equal(applyFulminanteToPool(unarmed,null,"golpe-fulminante",false,2,true).ok,true);
+ assert.equal(applyFulminanteToPool(unarmed,null,"disparo-fulminante",false,2,true).ok,false);
+ assert.equal(applyFulminanteToPool(unarmed,null,"golpe-fulminante",false,2,false).ok,false);
+ const busy=[...pool,...Array.from({length:5},(_,i)=>({id:"a"+i,group:"attribute",key:"forca",sides:6}))];
+ assert.equal(applyFulminanteToPool(busy,weapon,"golpe-fulminante",false,2).ok,false);
 });
 test("Disparo Fulminante só para arco/besta/arremesso habilitado, não arma de fogo",()=>{
  const bow={id:"b",name:"Arco Curto",kind:"weapon",category:"leve",die:6};

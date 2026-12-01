@@ -607,7 +607,7 @@ function renderDice(){
   pre.stealth?"Perícia em Furtividade: +1A":null,
   pre.companion?"Companheiro Pequeno presente e ativado: +1A":null,
   pending.colossal?"Golpe Colossal: +"+pending.colossal.cost+"E · DE total da área "+(pending.colossal.areaDE??(pending.declarationOptions.de+pending.colossal.targets.reduce((sum,t)=>sum+t.de,0)))+"; resolução progressiva na ordem exibida (DE total manual sem decomposição exige arbitragem para acerto parcial).":null,
-  pending.fulminanteId?"Dado de arma elevado por "+pending.fulminanteId+": d6→d10, d10→d12 ou d12→2d12":null,
+  pending.fulminanteId?"Disciplina elevada em 1 Grau temporário por "+pending.fulminanteId+"; dados da arma preservados":null,
   pending.boosted?"Elevação temporária de fonte "+pending.boosted+": +1 Grau (dados já mostrados)":null,
   pre.result.critical?"CRÍTICO "+pre.result.critical+": "+critInfo.faces.map(x=>"d"+x.sides+" face "+x.face).join(", ")+
    (actor()?.side==="jogadores"?" · recupera "+pre.result.criticalRefundCourage+" Coragem":" · gera "+pre.result.monsterCriticalPavor+" Pavor (teto aplicado ao confirmar)"):null,
@@ -678,14 +678,16 @@ function roll(){
   pool.pool.push({id:"equipment.0",group:"equipment",key:w.id,sides:w.die});}
  }
  const fulminants=declared.skills.filter(x=>["golpe-fulminante","disparo-fulminante"].includes(x.id));
- if(fulminants.length>1)return notice("Escolha apenas uma técnica Fulminante por dado de arma.");
+ if(fulminants.length>1)return notice("Escolha apenas uma técnica Fulminante por ataque.");
  const thrown=$("attack-thrown").checked;
  if(thrown&&(!w||!a.skills.includes("maestria-arremesso-armas")))
   return notice("Arremesso exige arma equipada e Perícia em Arremesso de Armas.");
  let fulminanteId="";
  if(fulminants.length){
-  if(!w||!w.trained)return notice("Fulminante exige dado de arma habilitada e equipada.");
-  const changed=applyFulminanteToPool(pool.pool,w,fulminants[0].id,thrown);
+  if(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||(w&&!w.trained))
+   return notice("Fulminante exige Disciplina, arma habilitada ou Pugilismo desarmado.");
+  const effectiveGrade=Number((boosted?.unit||a).practices?.armas_conjuracao||0);
+  const changed=applyFulminanteToPool(pool.pool,w,fulminants[0].id,thrown,effectiveGrade,!w&&a.skills.includes("pugilismo"));
   if(!changed.ok)return notice(changed.error);
   pool.pool=changed.pool;fulminanteId=fulminants[0].id;
  }
