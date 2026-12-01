@@ -2092,7 +2092,8 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 | Mestre Elementalista | 5 | Segundo elemento criado conscientemente e +1A |
 | Conjuração Elemental (elemento básico) | 1 cada | Elemento adicional |
 | **Perícia em Elemento Sagrado** | **2** | Disciplina 2 + Inteligência 2; G2 recuperar Coragem, G3 Bênção, G4 anulação de Temor. |
-| Magia de Sangue / de Trevas / de Veneno | 3 cada | Habilitação especial, sujeita a graus |
+| **Perícia em Elemento Trevas** | **3** | Habilitação especial; Disciplina 2 + Inteligência 2. |
+| Perícia em Elemento Sangue / Veneno | 2 cada | Habilitação especial, sujeita a requisitos e graus; Sangue gratuito aos Luckers de Sangue. |
 | Montar Animal | 2 | Requer Influência 2; concede **Vantagem** nos testes com montaria (**não +1A**) |
 | **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
 | **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
