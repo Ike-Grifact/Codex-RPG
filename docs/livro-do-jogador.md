@@ -1208,7 +1208,7 @@ Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. E
 
 #### Aptidões e habilitações
 
-Na forja convencional de armas e armaduras, Artesão é a única fonte técnica obrigatória: combine Artesão com um Atributo pertinente. Não exija um Conhecimento adicional apenas por ser uma armadura. As habilitações específicas de Ferreiro e Ferreiro Elemental continuam valendo, inclusive seus requisitos de compra. Nos demais projetos de fabricação especializados, utilize Artesão Avançado para combinar Artesão, um Atributo e o Conhecimento ou Prática pertinente. A especialização não concede a terceira Aptidão nem substitui habilitações específicas de fabricação.
+Na forja convencional de armas e armaduras, Artesão é a única fonte técnica obrigatória: combine Artesão com um Atributo pertinente. Não exija um Conhecimento adicional apenas por ser uma armadura. As habilitações específicas de Ferreiro e Ferreiro Elemental continuam valendo, inclusive seus requisitos de compra. Nos demais projetos de fabricação especializados, utilize Artesão Avançado para combinar Artesão, um Atributo e o Conhecimento técnico pertinente. A especialização não concede a terceira Aptidão nem substitui habilitações específicas de fabricação.
 
 Escolha as três fontes conforme a etapa executada, sem repetir categoria de Aptidão ou dispensar o Atributo. Se o projeto requer Engenharia, Alquimia e Medicina em etapas distintas, não role todas ao mesmo tempo: a fabricação continua com os mesmos registros de progresso, respeitando as regras gerais de combinação, os tetos de dados e as habilitações de cada etapa. Outros especialistas podem contribuir pelas regras de cooperação vigentes, sem criar dados, tempo ou progresso duplicados.
 
