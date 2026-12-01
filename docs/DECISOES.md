@@ -299,3 +299,6 @@ DEFINIDO — organização editorial autorizada pelo autor: apêndice Fabricaç�
 
 ## Esclarecimento editorial — catálogo de Equipamentos Gerais
 Esclarecimento autoral: Equipamentos Gerais no apêndice significa o catálogo completo de itens cadastrados, não deslocar as regras e exemplos de equipamento da sequência de criação anteriormente concebida. Restaurado o bloco didático original integralmente; Fabricação e Projetos continua em apêndice após Narrador, antes do catálogo.
+
+## Revisão editorial — materiais e crafts básicos
+Organização editorial solicitada pelo autor: detalhar qualidades e tipos de materiais e separar procedimentos básicos de fabricação no apêndice. Manter tabela geral para projetos mais genéricos. Sem nova decisão numérica; preservar todas as regras e pendências.

@@ -214,3 +214,6 @@ IMPLEMENTADO editorialmente: apêndices separados no HTML unificado, sumário e 
 
 ## Esclarecimento editorial — catálogo de Equipamentos Gerais
 Correção editorial: restaurada a sequência anterior dos equipamentos, armaduras, reparos e focos no HTML do livro. Apêndice Equipamentos Gerais contém 100 registros (95 não legados e cinco legados) derivados de prototipo-ficha/catalog.js; exibição estática, sem modificar o catálogo, os preços, a loja, fichas ou automações. Verificação de ordem, preservação de âncoras e contagem de registros realizada; publicação do Pages e renderização ainda não verificadas.
+
+## Revisão editorial — materiais e crafts básicos
+IMPLEMENTADO editorialmente no HTML e no espelho interno: materiais, qualidade, propriedades, refinamento, oficinas, procedimento comum, armas, armaduras, consertos, preparados, focos e tabela geral. Verificação estática de 217 IDs anteriores, cinco figuras e preservação integral dos blocos de inventário e catálogo. Sem mudanças nas automações, fichas, preços, catálogo cadastrado ou Foundry. Publicação e renderização não confirmadas.

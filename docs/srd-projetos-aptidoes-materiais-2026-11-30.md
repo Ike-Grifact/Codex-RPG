@@ -33,3 +33,6 @@ Decisão editorial do autor: separar Fabricação e Projetos do capítulo de equ
 
 ## Esclarecimento editorial — catálogo de Equipamentos Gerais
 Correção editorial posterior: a orientação de mover tabelas detalhadas de equipamento, reparos e focos foi substituída pelo esclarecimento do autor. Esses blocos voltam à sua ordem anterior no capítulo de criação, sem mudanças de regras. Equipamentos Gerais passa a reunir os 100 registros do catálogo do criador, com cinco legados separados. A lista é um retrato do cadastro, não uma nova fonte normativa; divergências devem ser conferidas com SRD vigente.
+
+## Revisão editorial — materiais e crafts básicos
+Revisão editorial solicitada: explicitar qualidades Inferior/Bruto/Refinado e tipos/propriedades Resistente/Frágil/Elemental/Relíquia, exemplos de famílias de materiais e processo de refinamento/recuperação. Separar os crafts base: armas convencionais, armaduras, conserto/aprimoramento, venenos/antídotos/poções e fabricação de focos. Armas de fogo, criaturas artificiais, veículos e demais projetos mantêm a tabela geral. Não há novos efeitos, Graus, preços, receitas ou requisitos. Exemplos de uso dos materiais são ilustrativos; efeitos quantitativos continuam pendentes. O inventário e o catálogo de Equipamentos Gerais permanecem intactos.
