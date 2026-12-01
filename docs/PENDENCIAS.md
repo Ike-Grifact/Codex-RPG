@@ -155,3 +155,6 @@ Seção HTML criada em branch revisável. Oficina portátil e mini bigorna apres
 
 ## Companheiros, invocações e Ataque Feral — 30/11/2026
 [Decisão autoral consolidada](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). PENDENTE: XP de aquisição de Ataque Feral (compra indisponível); tabela de características naturais por espécie, Grau e peso; progressão entre Marcos; Coragem das domesticadas; aplicação do +1 Vida histórico das Médias/Grandes; primeira ação conjunta gratuita e comando; recuperação de Coragem das invocações; efeitos que dependam de DE/Vida; elevações temporárias herdadas; sustentação conjunta; divisão/recombinação de Integridade; duração regular; habilitação Gigante/G5.
+
+## Vida fixa das criaturas Pequenas — 30/11/2026
+[Decisão autoral](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). RESOLVIDO no design: Vida máxima da Pequena é 4 fixa, independentemente de Atributos. DE pode evoluir com 15 XP de nível 1. Não reabrir a fórmula de Vida; migração de fichas e cálculo da DE nas ferramentas ainda não validados.

@@ -205,3 +205,6 @@ IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela
 
 ## Companheiros, invocações e Ataque Feral — 30/11/2026
 [Decisão autoral consolidada](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). IMPLEMENTADO editorialmente em branch: livro HTML, verbetes, catálogo e mecânicas. NÃO IMPLEMENTADO/VALIDADO: ficha por Marco/porte, auxílio corporal, Ataque Feral pós-rolagem e características naturais com custos/gatilhos, invocação com fontes herdadas, Integridade sem DE/Vida, Coragem própria, imunidades e destruição. Sem migração de fichas, alteração de Foundry ou validação visual.
+
+## Vida fixa das criaturas Pequenas — 30/11/2026
+[Decisão autoral](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). IMPLEMENTADO editorialmente: livro HTML, Domar Pequena, catálogo e aviso na ficha independente legada. NÃO IMPLEMENTADO no cálculo da ficha independente (companion-small.mjs), criador e simulador: Vida máxima 4 fixa, XP próprio 15 e DE conforme Atributos. Sem migração ou alteração de fichas salvas; sem validação visual.

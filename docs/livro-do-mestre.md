@@ -650,3 +650,6 @@ Compra **1 XP**, requer **Disciplina 1 + Criar Item de Foco e Magia + Inteligên
 
 ## Progressão elemental e Detecção Elemental — v0.196–v0.203
 Água: G1 dano convencional, G2 Congelar instantaneamente sem custo-base, G3 Empurrar, G4 Ruptura. Terra: G1 dano convencional, G2 Empurrar/Ruptura/Sentido Sísmico (18×18 m), G3 enraizar/imobilizar/Cravar, G4 controle em área. G3/G4 preservam 1 Coragem e preparação vigente. Efeitos especiais não são automáticos. Detecção Elemental: 1 XP, Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental; 1 Coragem na busca compatível, reserva faces correspondentes e rerrola as demais uma vez. Ver [Livro do Jogador](livro-do-jogador.md#furtividade-pratica) e [verbete](../pericias/deteccao-elemental.html).
+
+## Vida fixa das criaturas Pequenas — 30/11/2026
+[Decisão autoral](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). Criaturas Pequenas naturais/domesticadas têm sempre 4 pontos de Vida máxima próprios, sem bônus de Força ou Vigor; seus 15 XP de nível 1 podem elevar a DE conforme as regras de Atributos. O +1 Vida do auxílio corporal é separado. A regra não se aplica às invocações, que possuem Integridade.

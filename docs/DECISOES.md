@@ -290,3 +290,6 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Companheiros, invocações e Ataque Feral — 30/11/2026
 [Decisão autoral consolidada](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). DEFINIDO: Pequena nível 1, auxílio corporal distinto de atuação separada; companheiros maiores por Marcos; Ataque Feral por 1 Coragem após rolar com Influência para +1A de convocação, características naturais conforme ficha, Grau, limites e custos de armas; invocação sem XP distribuível, DE ou Vida, com Integridade E−T, Coragem inicial/teto 1–4, fontes/perícias herdadas e sem reinvocação. Substitui MAG-07/10 nos pontos incompatíveis. Detalhes e ressalvas no registro.
+
+## Vida fixa das criaturas Pequenas — 30/11/2026
+[Decisão autoral](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). DEFINIDO — decisão autoral: Pequenas têm 4 Vida máxima próprias fixas, sem aumento por Força/Vigor. Podem elevar a DE com 15 XP de nível 1. Revoga base 1 e 1 + Vigor + piso(Força/2). Preserva auxílio corporal +1 Vida ao domador como benefício separado, retenção e demais custos.

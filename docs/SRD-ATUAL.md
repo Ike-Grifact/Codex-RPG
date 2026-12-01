@@ -281,3 +281,6 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Companheiros, invocações e Ataque Feral — 30/11/2026
 [Decisão autoral consolidada](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). Decisão autoral consolidada — progressão por Marcos, retenção por porte, Ataque Feral e características naturais, invocação com Integridade E−T e Coragem cheia; substitui XP/DE/Vida e reinvocação históricos. Custo XP e detalhes operacionais em revisão.
+
+## Vida fixa das criaturas Pequenas — 30/11/2026
+[Decisão autoral](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). DEFINIDO: criaturas Pequenas naturais/domesticadas têm 4 Vida máxima próprias fixas, sem bônus de Força ou Vigor. Seus 15 XP de nível 1 permitem elevar a DE conforme os Atributos. Substitui a antiga fórmula de Vida; invocações continuam com Integridade, não Vida.
