@@ -20,6 +20,8 @@ XP de referência dos níveis 1/5/10/20: 15/56/112/260. A retenção natural de 
 
 ### Companheiro Pequeno
 
+A criatura Pequena possui sempre 4 pontos de Vida máxima próprios, independentemente dos Graus de Força e Vigor. Seus 15 XP de nível 1 podem ser investidos nos Atributos para elevar sua DE defensiva conforme as regras vigentes. A Vida fixa não impede a evolução da DE nem recupera ferimentos. O +1 Vida concedido ao domador junto ao corpo é um benefício separado.
+
 Junto ao corpo, a Pequena concede +1 Vida máxima sem curar ferimentos. Ao participar diretamente do ataque do domador, este gasta 1 Coragem para receber +1A, sem segunda rolagem. Separada do corpo, deixa de conceder esses benefícios, usa ficha de nível 1 e mantém apenas 1 dado próprio. A regra de sacrifício para proteger o domador permanece. Esse auxílio corporal não é convocação de um companheiro independente.
 
 
@@ -80,3 +82,7 @@ XP de aquisição de Ataque Feral (compra indisponível); tabela de característ
 ## Implementação
 
 Implementado editorialmente em branch: HTML unificado de Jogador/Narrador, verbetes, catálogo e referência de características. Não implementado/validado nas ferramentas; nenhum dado de ficha, regra de compra, simulador ou Foundry alterado. Sem validação visual em navegador.
+
+## Esclarecimento autoral — Vida fixa da Pequena (30/11/2026)
+
+**DEFINIDO:** todas as criaturas naturais/domesticadas Pequenas têm 4 Vida máxima próprias fixas; Força e Vigor não aumentam esse valor. Seus 15 XP de nível 1 permitem elevar a DE pelas regras de Atributos. Substitui a Vida base 1 e a fórmula 1 + Vigor + piso(Força/2). Não altera o +1 Vida do auxílio corporal, os custos de compra de Atributos, a retenção ou a regra de invocações (que possuem Integridade, não Vida). A ficha independente antiga foi sinalizada como desatualizada; cálculos, migração e validação ainda não implementados.

@@ -2134,6 +2134,8 @@ XP de referência dos níveis 1/5/10/20: 15/56/112/260. A retenção natural de 
 
 ### Companheiro Pequeno
 
+A criatura Pequena possui sempre 4 pontos de Vida máxima próprios, independentemente dos Graus de Força e Vigor. Seus 15 XP de nível 1 podem ser investidos nos Atributos para elevar sua DE defensiva conforme as regras vigentes. A Vida fixa não impede a evolução da DE nem recupera ferimentos. O +1 Vida concedido ao domador junto ao corpo é um benefício separado.
+
 Junto ao corpo, a Pequena concede +1 Vida máxima sem curar ferimentos. Ao participar diretamente do ataque do domador, este gasta 1 Coragem para receber +1A, sem segunda rolagem. Separada do corpo, deixa de conceder esses benefícios, usa ficha de nível 1 e mantém apenas 1 dado próprio. A regra de sacrifício para proteger o domador permanece. Esse auxílio corporal não é convocação de um companheiro independente.
 
 
