@@ -80,35 +80,40 @@ A regra posterior prevalece sobre menções históricas de duração PENDENTE na
 
 A condição é **Vantagem**, não Vantagem Absoluta. **PENDENTE:** momento exato de crédito do 1E (na concentração ou na rolagem seguinte) e duração da condição. O Narrador anota a escolha até que haja procedimento definido; não autorizar automatismos para consumo/crédito em ambos os momentos. Não confundir com a passagem de protagonismo por Antecipar, que permanece regida pelas mecânicas gerais. Consulte [SRD v0.50](srd-continuidade-v0.50.md), seção 0-AM.
 
-## Improviso + Maestria, área e tokens separados [DEFINIDO / PENDENTE]
+## Companheiros e invocações no conflito
 
-A capacidade de Combinar Elementos na invocação é **Extração Elemental + Maestria Elemental**, ambas adquiridas. Com elementos habilitados, invocar criatura de dois elementos custa +1 Coragem além do custo base; efeitos especiais via Maestria custam +1 PP ou +1 Coragem adicional.
+Inclua no orçamento de referência do grupo o XP próprio dos companheiros permanentes presentes, contando cada ficha uma vez. Invocações não possuem XP distribuível; considere Integridade, imunidades, pilha, Coragem e oportunidades efetivas na avaliação tática. Não aumente automaticamente a dificuldade quando uma invocação for criada durante o conflito.
 
-Várias criaturas podem permanecer na mesma ficha. Se o jogador **separa os tokens**, divide o **XP total e a Vida total** entre eles e cada token passa a resolver como **ficha individual do nível de DE original**, mantendo a DE e o orçamento somado. **Dano de área funciona normalmente**: cada token que estiver dentro da área é afetado conforme as regras de área, sem multiplicar XP ou ações. Exemplo: **60 XP/12 Vida em três tokens => 20 XP/4 Vida para cada**, todos mantendo a DE original.
+Ataque Feral consome o turno do domador e o do companheiro independente em uma resolução. Não cobre duas vezes a mesma convocação. Ausência de DE da invocação não é DE zero a somar em formação. Efeitos dependentes de DE/Vida e a interação do comando com a primeira ação conjunta gratuita estão em revisão.
 
-**Invocação em ação conjunta [DEFINIDO]:** Invocação Pequena: em ataque conjunto concede apenas +1A, sem transferir dado. Separada da ficha do conjurador, tem quatro unidades de Vida, uma por faixa de Saúde, sem armadura; perder 1 Vida já a deixa Ferida. Ataque independente e conversão de dano bruto ainda em revisão. Média e Grande mantêm as regras anteriores. Média/Grande transferem até dois/três dados a um único aliado, respeitando limites e sem duplicar ações.
+[Companheiros](../livro.html#criaturas-companheiras) · [Invocações](../livro.html#invocacoes-elementais).
 
-O conjurador pode **Antecipar apenas um turno da invocação** no total. Pode escolher uma parte para agir isoladamente ou fazer as partes contribuírem com até três dados (Grande) para **um único personagem em uma ação conjunta**. Não conceder três turnos por dividir a ficha. **PENDENTE:** restos de divisão e recombinação de danos/recursos; não arredondar nem duplicar.
+Para progressão, retenção e Ataque Feral, consulte o [Livro do Jogador](../livro.html#criaturas-companheiras).
 
-## Limites de fichas — decisão autoral posterior [DEFINIDO]
+### Invocações elementais
 
-**Uma invocação ativa por conjurador**, com **uma ficha** de qualquer porte. Uma ficha Grande pode conter **três zumbis Médios reais na cena**, compartilhando **uma única Vida mecânica, uma economia de ações, XP contado uma vez e os dados da ficha Grande**. São vários corpos, mas não possuem fichas, turnos ou recursos independentes. Requer Domar Grande. Dano de área segue normalmente; a divisão em tokens separados é permitida, conforme acima. Restos de XP/Vida e recombinação seguem PENDENTES.
+Uma invocação é uma ficha temporária derivada da conjuração, sem XP distribuível. O Grau da magia determina o porte; respeite as habilitações de Domar e do elemento. G1/G2 são instantâneos; G3/G4 custam 1 Coragem de Grau e levam 2/3 turnos totais sem foco. A ativação específica de Invocação Elemental (1 Coragem) e outros custos permanecem distintos. G5 mistura elementos, sem criar quinto porte.
 
-**Domar permite até duas fichas domesticadas sob controle direto por domador**, respeitando uma criatura por categoria; um vínculo extra não desaparece automaticamente, mas suas ações sob controle direto não são liberadas. A contagem de criaturas presentes por categoria no orçamento do conflito não equivale à quantidade de fichas controladas; o Narrador verifica o domador de cada ficha.
 
-## Invocação Elemental — orientações ao Narrador (16/11/2026)
 
-A [seção 0-AL do SRD v0.49](srd-continuidade-v0.49.md) é a regra mais recente. **Comprar 1 XP** requer Criar Item de Foco e Magia, Domar Pequena e elemento habilitado; **Criar Item de Foco e Magia já habilita Psique**, sem Perícia própria adicional; outros elementos exigem Perícia específica; cada invocação custa **1 PP ou 1 Coragem**. Porte limitado por Domar Pequena/Média/Grande. Cada invocação Média ou Grande recebe ficha com XP total igual ao invocador e é imune ao elemento usado, causando dano daquele elemento, sem inventar efeitos automáticos especiais.
+| Grau / porte | Fontes herdadas | Retenção natural / máxima | Coragem inicial e máxima | Turnos sem foco |
+| --- | --- | --- | --- | --- |
+| G1 — Pequena | Atributo | 1 / 1 | 1 | 1 |
+| G2 — Média | Atributo + Disciplina | 1 / 2 | 2 | 1 |
+| G3 — Grande | Até 3 fontes usadas | 2 / 3 | 3 | 2 |
+| G4 — Gigante | Até 3 fontes usadas | 3 / 4 | 4 | 3 |
 
-**Perda de sustentação:** conjurador Incapacitado (debilitado) ou Inconsciente dissipa a magia. **Imbuir domesticada:** resistência elemental, não imunidade. Combinar dois elementos custa **+1 Coragem** e exige **Extração Elemental + Maestria Elemental** já adquiridos; Maestria ativada na invocação custa **+1 PP ou +1 Coragem** e permite efeitos elementais especiais conforme gatilhos existentes.
+Herde somente as fontes usadas na conjuração, incluindo a terceira quando habilitada por combinação avançada. A invocação nasce com Coragem cheia e recebe a Perícia do elemento e as Perícias mágicas utilizadas (Extração, Criar Item de Foco e Magia, Maestria, quando aplicáveis), com custos e gatilhos normais. Não pode criar outras invocações. Gaste 1 Coragem para manter o dado adicional, dentro do máximo do porte.
 
-**Sangue e Trevas:** Necromancia, criatura com Vida que não regenera, imune a Trevas; corpo reinvocável até dano de Fogo ou Sagrado reduzir Vida a zero. **Psique:** a invocação é a **projeção da mente do conjurador** e seu **corpo físico permanece parado** enquanto ela está ativa, inclusive em combinações Psique+Trevas ou Psique+Sagrado. As formas manifestadas incluem fantasmas imunes a neutro e sem dano neutro; Maestria pode habilitar assombrar/possuir com Desvantagem Absoluta. Ataques ao corpo e interrupção da projeção ainda são PENDENTES. Psique + Trevas = assombrações; Psique + Sagrado = seres angelicais e fantásticos.
+**Integridade:** resultado positivo de Êxitos menos Temores residuais (E − T) após Antecipar. A invocação não tem DE defensiva, Vida ou faixas de Saúde. Dano efetivo após imunidades e proteções reduz diretamente a Integridade; a zero ela é destruída. Não se reinvoca a mesma criatura, inclusive na necromancia. É imune ao elemento invocado e causa dano desse elemento quando aplicável.
 
-**DEFINIDO:** Psique é habilitada por Criar Item de Foco e Magia. **PENDENTE:** distinguir Sangue isolado/Trevas isolado de combinação dos dois, aplicar os requisitos já definidos de Improviso + Maestria, definir manutenção/controle pormenorizado, resistência/DE de possessão, posição dos corpos narrativos e as regras de ações especiais de invocações no conflito. O limite simultâneo já é DEFINIDO: uma invocação e ficha por conjurador. Incluir XP de invocações efetivamente presentes no orçamento do grupo para balanceamento, sem supor ações extras gratuitas.
+Auxílio comum não copia fontes à ficha. Quando dois magos conjuram efetivamente a mesma criatura, herde a melhor fonte correspondente de cada parte, sem juntar duas pilhas; não some DE. A invocação não dá +1A gratuito ao conjurador. Pode agir ou cooperar com um aliado sem duplicar ações; o conjurador pode antecipar apenas um turno dela. Uma ficha ativa por conjurador, mesmo se representar vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Imbuimento, Psique, Sangue e Trevas mantêm regras próprias compatíveis.
 
-## Atualização de 16/11/2026 — Narrador, companheiros e recuperação [DEFINIDO / PENDENTE]
+Em revisão: recuperação de Coragem, elevações temporárias herdadas, sustentação conjunta, divisão de Integridade entre corpos, condições e habilitação Gigante/G5.
 
-Prevalece o [SRD v0.48](srd-continuidade-v0.48.md). Domar Pequena/Média/Grande requer Influência 2/3/4, Apresentação 1, Inteligência 1; custo 1 XP na compra e 1 PP ou 1 Coragem na tentativa. Uma de cada porte. Cada companheiro presente aumenta o orçamento de XP do grupo e concede +1 Vida ao domador. Pequena sem ficha desenvolvida tem 1 Vida própria quando enviada a risco próprio. Com ficha independente opcional, a Vida máxima aumenta por `1 + Vigor + piso(Força/2)`, com **Força e Vigor custando o dobro desde o Grau 1**. A criatura recebe orçamento próprio igual ao XP total atualizado do jogador, sem consumir seu XP; subir Vida máxima não cura ferimentos. Aplicação de quatro faixas quando a Pequena tem menos de 4 Vida segue PENDENTE.
+[Formas especiais da invocação](../pericias/invocacao-elemental.html).
+
+Preserve as regras de imbuimento, Psique, Sangue e Trevas compatíveis; consultar o verbete. Não restaurar XP/DE/Vida ou PP históricos.
 
 Armadura Muito Leve G1 agora tem 3 de Integridade; demais armaduras G1 continuam 7/12/17. Dano prévio do druida reduz ponto por ponto a Vida atual inicial da forma animal. Pavor de ação sem alvo de ataque alimenta reserva pública; excedente permite intervenção da ameaça mais próxima do último jogador ativo, desempate por DE e Vida, salvo circunstância da cena. Múltiplos excedentes e custo exato ainda pendentes.
 
