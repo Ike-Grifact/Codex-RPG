@@ -136,3 +136,7 @@ RESOLVIDO: conserto reduz tempo à metade sem reduzir E; oficina anula ceil(T/2)
 
 ## Refinamento e Alquimia — 30/11/2026
 RESOLVIDO: 1h por transição com ferramentas adequadas; fabricação alquímica segue mecânica comum; tempo de venenos igual a armas e de poções de bônus igual a armaduras. PENDENTE: proporção de recuperação de inferiores, teste de refinamento, lotes e doses, efeito da oficina no tempo de transição, E e ingredientes por Grau (proposta 4E/8E), classificação e capacidade de ferramentas e estações móveis. Kits de viagem já cadastrados no catálogo como PROPOSTO; não equiparar Kit de Ferraria à forja completa. Não reabrir tempos definidos nem inventar efeitos de poções.
+
+
+## Fabricação — edição do livro
+Seção HTML criada em branch revisável. Oficina portátil e mini bigorna apresentadas como exemplos de ferramentas, sem valores ou vantagens novas. Pendências específicas preservadas na lista de revisão; distinguir publicação e automação de decisões de design.
