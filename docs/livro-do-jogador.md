@@ -1127,246 +1127,7 @@ Como Aprendiz, você começa sua jornada com **um Selo de Troca de 25 VT (0,5 Ca
 | <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
 | <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
 
-### <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Exemplos de equipamentos iniciais
-
-| Armas G1 | Categoria | VT | Durabilidade |
-|---|---|---:|---:|
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Curta | Leve | 2 | 2 |
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Longa | Média | 5 | 3 |
-| <img src="../assets/icons/codex/arma-lanca.svg" width="20" height="20" alt=""> Lança | Média | 5 | 3 |
-| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Marreta | Pesada | 7 | 4 |
-| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Montante | Pesada | 9 | 4 |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Curto | Leve | 4 | 2 |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Longo | Média | 6 | 3 |
-| <img src="../assets/icons/codex/arma-pistola.svg" width="20" height="20" alt=""> Revólver | Leve | 11 | 2 |
-
-Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Pequena e 20 flechas custa 14 VT; o conjunto Arco Longo, Aljava Longa e 20 flechas custa 16 VT.
-
-| Proteções G1 | VT | Carga | Mod. de DE da armadura | Recurso material |
-|---|---:|---:|---:|---|
-| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
-| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 10 | 2 | −1 | 8 Integridade |
-| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 15 | 3 | −2 | 12 Integridade |
-| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | 40 | 4 | −3 | 17 Integridade |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
-| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
-
-Antes de escolher a proteção, compare [DE e Integridade](#integridade-das-armaduras); as [afinidades de ataque](#afinidade-peso) ficam no combate tático. O peso da armadura, e não a Carga transportada, determina a afinidade defensiva.
-
-Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
-
-### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
-
-Armas e escudos físicos possuem Durabilidade, que representa a resistência material do objeto. No Grau 1, a Durabilidade-base é 2 para Leves, 3 para Médios e 4 para Pesados. A característica **Resistente** aumenta a Durabilidade máxima em 2. A arma não perde Durabilidade pelo uso comum: habilidades específicas, falhas com Temor e acertos com muito Temor podem danificá-la. O procedimento de desgaste está em definição. Armaduras possuem Integridade, utilizada para absorver dano; a proteção simbólica de escudos é um recurso distinto.
-
-### Como a armadura modifica sua defesa
-
-Aplique os modificadores da única armadura equipada depois de calcular a defesa natural, independentemente do Grau da armadura. Essas alterações valem também para a esquiva, sem repetir o bônus. Elas não reduzem o Grau de Agilidade nem o movimento. A Maestria em Escudos, com escudo físico equipado, acrescenta +1 DE uma única vez. O máximo natural é 8, sem armadura ou com Leve. O teto absoluto de 9 inclui o +1 da Maestria em Escudos com escudo físico equipado. O mínimo final é 0, mesmo quando os modificadores resultariam em valor negativo.
-
-**Exemplo:** Eldric tem Agilidade 2, Destreza 1 e Vigor 1: DE natural 3. Com Leve, fica 3; com Média, 2; com Pesada, 1.
-
-<a id="integridade-das-armaduras"></a>
-
-### Peso, DE e Integridade das armaduras
-
-A DE indica o quanto é difícil acertar o personagem. A Integridade indica quanto desgaste a armadura suporta: são valores diferentes. Uma armadura mais pesada pode tornar o personagem mais fácil de acertar e, ao mesmo tempo, absorver mais desgaste antes de ser destruída. Os valores abaixo são os do catálogo de playtest para peças de Grau 1; não representam uma progressão automática por Grau.
-
-Consulte a tabela de proteções G1 acima (VT, Carga, modificador de DE e Integridade/Durabilidade).
-
-A armadura Muito Pesada G1 está disponível desde o nível 1, mas, para equipá-la, você precisa ter espaço para suas 4 Cargas na capacidade corporal, incluindo os demais equipamentos vestidos, empunhados e de acesso rápido. A mochila não amplia esse limite. Consulte [Capacidade de carga](#capacidade-de-carga).
-
-**Proteção da armadura Muito Pesada.** Com Integridade disponível, a armadura Muito Pesada reduz à metade o dano físico dos Êxitos, após o multiplicador crítico e com arredondamento para baixo. O Temor não causa dano físico à sua Integridade, inclusive por Ruptura, mas continua contando para a DE e a transferência de recursos. A armadura é imune a Sangramento. Essa proteção não reduz diretamente o dano à Vida nem concede imunidade geral a ataques físicos, mágicos ou manobras. Não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. Consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
-
-O Grau pode acrescentar propriedades conforme o tipo da armadura; não altera automaticamente o modificador de DE. A escala geral de Integridade dos Graus superiores permanece em revisão.
-
-### Reparando armaduras
-
-**Procedimento anterior — em revisão:** a nova regra de conserto prevê metade do tempo de fabricação e mesmos E; a restauração de Integridade defensiva está em transição. Não combine os procedimentos.
-
-Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e materiais compatíveis no valor de metade do preço da armadura. Role Destreza + Artesão e compare os Êxitos aos Temores válidos não anulados.
-
-| Resultado <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> E − <img src="../assets/icons/codex/status-pavor.svg" width="18" height="18" alt=""> T | Consequência |
-| --- | --- |
-| Positivo | Restaura toda a Integridade. |
-| Zero | Não altera a Integridade. |
-| Negativo | Perde T − E de <img src="../assets/icons/codex/status-integridade.svg" width="18" height="18" alt=""> Integridade (mínimo zero). |
-
-Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
-
-> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
-
-[Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
-
-### Fabricação e projetos
-
-Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular: materiais essenciais, acabamentos e componentes especiais, com ferramentas e habilitações adequadas. Madeira, osso, metal, couro e elementos podem ser combinados. O tamanho e a densidade determinam o peso; uma lança pesada só de madeira exige cerca de três vezes a madeira de uma leve. Armaduras exigem o dobro de materiais de armas do Grau correspondente, sem obrigar a duplicar cada componente.
-
-**Materiais:** inferior (degradado), bruto e refinado; resistentes, frágeis, elementais e relíquias podem apresentar propriedades próprias. Cada transição de refinamento/recuperação exige 1h e ferramentas pertinentes. 2 brutos → 1 refinado; 1 refinado degradado → 1 inferior.
-
-**Integridade de Fabricação:** armas convencionais 4E × Grau; armaduras e armas de fogo 8E × Grau; golens, abominações, homúnculos e quimeras 16E × Grau; veículos 32E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
-
-#### Aptidões e habilitações
-
-Na forja convencional de armas e armaduras, Artesão é a única fonte técnica obrigatória: combine Artesão com um Atributo pertinente. Não exija um Conhecimento adicional apenas por ser uma armadura. As habilitações específicas de Ferreiro e Ferreiro Elemental continuam valendo, inclusive seus requisitos de compra. Nos demais projetos de fabricação especializados, utilize Artesão Avançado para combinar Artesão, um Atributo e o Conhecimento técnico pertinente. A especialização não concede a terceira Aptidão nem substitui habilitações específicas de fabricação.
-
-Escolha as três fontes conforme a etapa executada, sem repetir categoria de Aptidão ou dispensar o Atributo. Se o projeto requer Engenharia, Alquimia e Medicina em etapas distintas, não role todas ao mesmo tempo: a fabricação continua com os mesmos registros de progresso, respeitando as regras gerais de combinação, os tetos de dados e as habilitações de cada etapa. Outros especialistas podem contribuir pelas regras de cooperação vigentes, sem criar dados, tempo ou progresso duplicados.
-
-| Projeto / etapa | Fonte técnica complementar a Artesão | Habilitações e observações |
-| --- | --- | --- |
-| Forja convencional de armas e armaduras | Nenhuma obrigatória | Artesão + Atributo; Ferreiro quando exigido pelo item |
-| Arma de fogo e mecanismo | Engenharia | Artesão Avançado; requisitos do produto continuam aplicáveis |
-| Veneno | Alquimia | Artesão Avançado + Criar Veneno; regras do Grau e elemento preservadas |
-| Antídoto e poção de benefício | Medicina | Artesão Avançado; Criar Antídoto ou Pesquisa Avançada em Poções quando aplicável; Alquimia nas etapas pertinentes |
-| Golem, abominação, homúnculo ou quimera | Engenharia, Alquimia ou Medicina | Artesão Avançado; escolha conforme estrutura e etapa. Bioética e habilitações mágicas quando exigidas |
-| Veículo | Engenharia; Alquimia em componentes pertinentes | Artesão Avançado; o veículo voador é G4 |
-| Casa ou estrutura | Engenharia (referência de aplicação) | Artesão Avançado; Proteção para etapas defensivas quando pertinente |
-| Acampamento ou fortificação | Proteção (referência de aplicação); Engenharia quando pertinente | Artesão Avançado em projetos de fabricação; montar equipamento pronto não é necessariamente fabricá-lo |
-
-#### Tabela geral de projetos
-
-A fabricação não se limita a equipamentos: a mesma estrutura de projetos serve para abrigos, acampamentos, construções, mecanismos, criaturas artificiais e veículos. Determine o que será construído, a complexidade, o Grau pretendido, os materiais e as ferramentas disponíveis. Compare o projeto com referências da tabela geral; não confunda tamanho físico, Grau e complexidade.
-
-| Complexidade | Referência | Êxitos por Grau | Horas por Grau | Materiais relativos |
-| --- | --- | --- | --- | --- |
-| Simples | Arma convencional | 4E | 1 h | 1× |
-| Intermediária | Armadura / arma de fogo | 8E | 2 h | 2× |
-| Complexa | Golem / abominação / homúnculo / quimera | 16E | 4 h | 4× |
-| Grande | Veículo | 32E | 8 h | 8× |
-
-Use 1×, 2×, 4× e 8× como proporções de quantidade de materiais para projetos comparáveis do mesmo Grau, tomando como referência a quantidade-base de material apropriado ao projeto simples. Não equivalem a uma unidade física universal, preço em VT, Carga ou receita de componentes. A quantidade-base, as equivalências por densidade, os componentes e as dimensões são definidos conforme o projeto; não se usa literalmente o metal de uma espada para medir a madeira de uma casa. A regra já definida de armadura exigir o dobro de materiais da arma de mesmo Grau permanece. A extensão proporcional aos demais projetos é a referência geral de comparação.
-
-| Grau | Simples | Intermediária | Complexa | Grande |
-| --- | --- | --- | --- | --- |
-| G1 | 4E · 1 h | 8E · 2 h | 16E · 4 h | 32E · 8 h |
-| G2 | 8E · 2 h | 16E · 4 h | 32E · 8 h | 64E · 16 h |
-| G3 | 12E · 3 h | 24E · 6 h | 48E · 12 h | 96E · 24 h |
-| G4 | 16E · 4 h | 32E · 8 h | 64E · 16 h | 128E · 32 h |
-| G5 | 20E · 5 h | 40E · 10 h | 80E · 20 h | 160E · 40 h |
-| G6 | 24E · 6 h | 48E · 12 h | 96E · 24 h | 192E · 48 h |
-
-A tabela é uma régua de comparação, não um catálogo de Graus habilitados. Veículo voador G4: 128E e 32 h, com materiais em proporção 8×; G1–G3 de veículos e acesso a G5/G6 ainda não definidos. Venenos seguem o tempo de armas e poções de bônus o tempo de armaduras; Êxitos de preparados alquímicos, tempo de antídotos, doses e ingredientes continuam em revisão. Não atribua automaticamente a eles as quantidades de materiais ou Êxitos de uma arma.
-
-Referências de classificação para o Narrador: um abrigo improvisado ou uma peça simples de acampamento pode ser comparado à faixa simples; um acampamento estruturado ou uma estrutura reforçada, à intermediária; uma casa com múltiplas estruturas ou instalação complexa, à complexa ou grande, conforme dimensões. Para construções extensas, compare etapas ou módulos, em vez de presumir que toda casa custa o mesmo que um veículo. Esses exemplos não fixam Grau, quantidade de material, preço, área, capacidade ou tempo de uma construção inteira. O procedimento exato de somar módulos ainda está em revisão.
-
-O tempo considera materiais preparados e oficina adequada. A escala linear dos Graus intermediários permanece em revisão. Fora da oficina, o tempo dobra quando o trabalho for viável. Se o tempo mínimo acabar antes de obter os Êxitos necessários, continue trabalhando.
-
-Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
-
-**Ferramentas:** kit portátil, ferramentas específicas (mini bigorna, martelo, tenazes, limas, fole, alambique) e oficina adequada. A maleta de ferraria é exemplo de conjunto de ferramentas reais transportáveis, sem preço/Carga ou benefício de oficina definido. Consultar Ferreiro, Ferreiro Elemental, Artesão Avançado e demais habilitações.
-
-**Preparados:** venenos usam Alquimia; antídotos e poções de benefício usam Medicina, com Artesão Avançado e Atributo pertinente. Alquimia pode contribuir em etapas próprias. Tempos, Êxitos e materiais conforme a tabela geral e suas ressalvas. Preservar Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções.
-
-**Em revisão:** frequência de rolagem, resultados mistos, ordem de anulação com A, escolha e excesso de materiais degradados, quantidades e custos, recuperação, qualidade final, habilitação por Grau, reaproveitamento, estações móveis e transição do reparo. Não combinar o procedimento anterior de reparação com a regra nova.
-
-### Pedras elementais e itens de foco
-
-O foco do elemento habilitado pode permanecer no inventário, sem precisar estar empunhado. Permite conjurar sem a presença ambiental do elemento e **não concede dados**.
-
-**Pedras elementais:** Ar, Água, Terra, Fogo e Sagrado.
-
-| Focos especiais | Elementos e fontes |
-|---|---|
-| Pedra da Alma | Sangue e Psique; sem recarga natural |
-| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
-| Itens amaldiçoados | Trevas: 20 VT |
-
-Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
-
-#### Foco ambiental
-
-Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em **1 turno** o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância; o Narrador avalia a cena.
-
-A redução acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não concede dados, não elimina requisitos ou custos de Coragem, nem consome, recupera ou altera a capacidade ou o ritmo de recarga dos focos.
-
-#### Capacidade por peso
-
-| Peso | Capacidade elemental | Carga física |
-|---|---:|---:|
-| Leve | 1 | 1 |
-| Médio | 2 | 2 |
-| Pesado | 3 | 3 |
-
-O peso físico não diminui ao gastar cargas.
-
-#### Cargas e aceleração
-
-As cargas do foco são vinculadas ao seu elemento. Em **G3 e G4**, uma carga compatível reduz um turno, até a conjuração instantânea. Em **G5**, use uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão.
-
-**Foco comum:** +1 carga a cada 2 turnos próprios, até o máximo. **Pedra da Alma:** sem recarga natural.
-
-O início exato da contagem da recarga ainda está em revisão. Fixar Alma ainda está em desenvolvimento.
-
-#### Comércio e fontes
-
-Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens amaldiçoados de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
-
-**Em revisão:** classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
-
-### Kits de armas de longo alcance (24/11/2026)
-
-**DEFINIDO:** compra inicial de arma de projétil inclui recipiente compatível e lote inicial; cada aljava/estojo comporta no máximo 20 projéteis no total, misturando tipos compatíveis. Recipiente ocupa espaço no acesso rápido e conta na carga; não cria capacidade extra. Reposição compra só munição, sem recipiente obrigatório. Flechas de arco curto e virotes de besta de uma mão são Muito Leves; flechas de arco longo e virotes de besta de duas mãos são Leves. Dardos de Zarabatana tratados como Muito Leves (interpretação de “também”). Zarabatana não usa Cortante/Ruptura, dardo não inclui veneno.
-
-**Implementação / referências de playtest:** os preços existentes de arma, recipiente (5 VT) e lote de 20 (flechas/virotes 5 VT, dardos 2 VT) são mantidos; estojo novo de dardos 5 VT por analogia (PROPOSTO). Besta Pesada usa provisoriamente kit de besta de duas mãos (PROPOSTO). Arco Curto: 14 VT; Arco Longo: 16 VT; Besta 1M: 15 VT; Besta 2M: 16 VT; Besta Pesada: 19 VT; Zarabatana: 10 VT. Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos físicos de troca: 10 VT ocupam 1 Carga, proporcionalmente; o Selo de Troca único ocupa 0,5 Carga. Compra seleciona a composição de 20; reposição em lote de 20 fica na reserva e pode ser transferida a recipiente compatível até 20. Sem arredondar ou criar preços unitários. Efeitos Cortante/Ruptura nos projéteis, consumo automático por ataque, teto numérico de espaços, recuperação, regras de Besta Pesada e integração do fluxo Foundry permanecem pendentes. Munição e recipientes genéricos legados preservados em fichas antigas, não vendidos em novas compras.
-
-### Carga por compartimento e disparos (24/11/2026)
-
-**DEFINIDO:** 3 espaços de saque rápido no corpo, 2 mãos, mochila. Aljava/estojo ocupa 1 dos 3 espaços. Carga corporal = 5 + Força + piso(Vigor/2). Mãos e acesso rápido compartilham essa tolerância; armadura e demais itens vestidos também contam no corpo. Mochila comporta 3 Cargas adicionais; capacidade total base 8. Uma arma Pesada ocupa 3 Cargas. A mochila não aumenta os espaços de saque rápido nem a capacidade das mãos. Sem perda automática de equipamentos antigos: apontar excesso e exigir reorganização.
-
-**DEFINIDO:** arco, besta ou Zarabatana consome um projétil compatível de recipiente em acesso rápido ao disparar, antes das faces, independentemente de acerto, falha, crítico ou Perícia. Sem Perícia, o dado da arma é reduzido conforme a categoria (v0.162), mas não habilita ativação de característica. Selecionar munição e, opcionalmente, declarar sua característica por 1 Coragem antes de rolar; efeito no acerto. Não devolver munição se a tentativa falhar ou for descartada após rolar. Cortante/Ruptura ainda sem efeito numérico aprovado; Envenenar preserva regra da v0.116. Reposição e recuperação seguem controle vigente. Revólver/calibres e quantidades de Disparo Múltiplo pendentes de revisão específica.
-
-**Interpretação de implementação:** mochila base como compartimento de capacidade 0,5, sem alterar peso/preço cadastral do item Mochila; recursos de troca ficam na mochila. Compra pode deixar excesso sinalizado, sem destruir itens. Transferência ao corpo sujeita aos limites. Foundry e criador de conflitos independentes ainda precisam de migração completa; comparador usa cópia local, não debita a ficha original do navegador automaticamente.
-
-#### Alcance cadastrado das armas G1
-
-| Arma | Alcance base |
-|---|---:|
-| Faca | 1 m |
-| Punhal | 1 m |
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Curta | 1 m |
-| Maça Curta | 1 m |
-| Chicote | 1 m |
-| Kunai | 12 m |
-| Shuriken | 12 m |
-| Adaga Ritualística | 1 m |
-| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Longa | 1 m |
-| Espada Larga | 1 m |
-| <img src="../assets/icons/codex/arma-lanca.svg" width="20" height="20" alt=""> Lança | 2 m |
-| Machado Barbado | 1 m |
-| Lança de Arremesso | 8 m |
-| Martelo de Guerra | 1 m |
-| Machado de Guerra | 1 m |
-| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Montante | 2 m |
-| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Marreta | 1 m |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Curto | 24 m |
-| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Longo | 32 m |
-| Besta de uma mão | 16 m |
-| Besta de duas mãos | 24 m |
-| Besta Pesada | 32 m |
-| Zarabatana | 12 m |
-| Cajado Leve | 1 m |
-| Cajado Médio | 1 m |
-| Cajado Pesado | 1 m |
-| Bastão Leve | 1 m |
-| Bastão Médio | 1 m |
-| Bastão Pesado | 1 m |
-| Luvas | 1 m |
-| <img src="../assets/icons/codex/arma-pistola.svg" width="20" height="20" alt=""> Revólver | 16 m |
-| Katana | PENDENTE |
-| Naginata | 2 m |
-
-
-#### Capacidade de Carga — exemplos
-
-| Categoria | Carga |
-|---|---:|
-| Muito Leve | 0,5 |
-| Leve | 1 |
-| Médio | 2 |
-| Pesado | 3 |
-| Muito Pesado | 4 |
-
-Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
+Consulte o [Apêndice de Equipamentos Gerais](../livro.html#equipamentos-gerais) para valores e propriedades; para produzir ou aprimorar itens, consulte [Fabricação e Projetos](../livro.html#fabricacao).
 
 ## Perícias
 
@@ -3127,6 +2888,255 @@ A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulad
 ### Materiais para públicos diferentes
 
 Este documento concentra regras necessárias **aos jogadores**. Para a ficha jogável unificada, use o [Criador de personagem e ficha](../prototipo-ficha/); o antigo endereço `criador.html` encaminha para essa ferramenta. Procedimentos exclusivos de inimigos, gerenciamento de reservas do Narrador, preparação de conflitos e análises de balanceamento estão no [Guia do Narrador](../narrador.html). Regras históricas ou em teste são distinguidas das **DEFINIDAS**.
+
+## Apêndice — Fabricação e Projetos
+
+### Do material ao projeto
+
+Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular: materiais essenciais, acabamentos e componentes especiais, com ferramentas e habilitações adequadas. Madeira, osso, metal, couro e elementos podem ser combinados. O tamanho e a densidade determinam o peso; uma lança pesada só de madeira exige cerca de três vezes a madeira de uma leve. Armaduras exigem o dobro de materiais de armas do Grau correspondente, sem obrigar a duplicar cada componente.
+
+**Materiais:** inferior (degradado), bruto e refinado; resistentes, frágeis, elementais e relíquias podem apresentar propriedades próprias. Cada transição de refinamento/recuperação exige 1h e ferramentas pertinentes. 2 brutos → 1 refinado; 1 refinado degradado → 1 inferior.
+
+**Integridade de Fabricação:** armas convencionais 4E × Grau; armaduras e armas de fogo 8E × Grau; golens, abominações, homúnculos e quimeras 16E × Grau; veículos 32E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
+
+#### Aptidões e habilitações
+
+Na forja convencional de armas e armaduras, Artesão é a única fonte técnica obrigatória: combine Artesão com um Atributo pertinente. Não exija um Conhecimento adicional apenas por ser uma armadura. As habilitações específicas de Ferreiro e Ferreiro Elemental continuam valendo, inclusive seus requisitos de compra. Nos demais projetos de fabricação especializados, utilize Artesão Avançado para combinar Artesão, um Atributo e o Conhecimento técnico pertinente. A especialização não concede a terceira Aptidão nem substitui habilitações específicas de fabricação.
+
+Escolha as três fontes conforme a etapa executada, sem repetir categoria de Aptidão ou dispensar o Atributo. Se o projeto requer Engenharia, Alquimia e Medicina em etapas distintas, não role todas ao mesmo tempo: a fabricação continua com os mesmos registros de progresso, respeitando as regras gerais de combinação, os tetos de dados e as habilitações de cada etapa. Outros especialistas podem contribuir pelas regras de cooperação vigentes, sem criar dados, tempo ou progresso duplicados.
+
+| Projeto / etapa | Fonte técnica complementar a Artesão | Habilitações e observações |
+| --- | --- | --- |
+| Forja convencional de armas e armaduras | Nenhuma obrigatória | Artesão + Atributo; Ferreiro quando exigido pelo item |
+| Arma de fogo e mecanismo | Engenharia | Artesão Avançado; requisitos do produto continuam aplicáveis |
+| Veneno | Alquimia | Artesão Avançado + Criar Veneno; regras do Grau e elemento preservadas |
+| Antídoto e poção de benefício | Medicina | Artesão Avançado; Criar Antídoto ou Pesquisa Avançada em Poções quando aplicável; Alquimia nas etapas pertinentes |
+| Golem, abominação, homúnculo ou quimera | Engenharia, Alquimia ou Medicina | Artesão Avançado; escolha conforme estrutura e etapa. Bioética e habilitações mágicas quando exigidas |
+| Veículo | Engenharia; Alquimia em componentes pertinentes | Artesão Avançado; o veículo voador é G4 |
+| Casa ou estrutura | Engenharia (referência de aplicação) | Artesão Avançado; Proteção para etapas defensivas quando pertinente |
+| Acampamento ou fortificação | Proteção (referência de aplicação); Engenharia quando pertinente | Artesão Avançado em projetos de fabricação; montar equipamento pronto não é necessariamente fabricá-lo |
+
+#### Tabela geral de projetos
+
+A fabricação não se limita a equipamentos: a mesma estrutura de projetos serve para abrigos, acampamentos, construções, mecanismos, criaturas artificiais e veículos. Determine o que será construído, a complexidade, o Grau pretendido, os materiais e as ferramentas disponíveis. Compare o projeto com referências da tabela geral; não confunda tamanho físico, Grau e complexidade.
+
+| Complexidade | Referência | Êxitos por Grau | Horas por Grau | Materiais relativos |
+| --- | --- | --- | --- | --- |
+| Simples | Arma convencional | 4E | 1 h | 1× |
+| Intermediária | Armadura / arma de fogo | 8E | 2 h | 2× |
+| Complexa | Golem / abominação / homúnculo / quimera | 16E | 4 h | 4× |
+| Grande | Veículo | 32E | 8 h | 8× |
+
+Use 1×, 2×, 4× e 8× como proporções de quantidade de materiais para projetos comparáveis do mesmo Grau, tomando como referência a quantidade-base de material apropriado ao projeto simples. Não equivalem a uma unidade física universal, preço em VT, Carga ou receita de componentes. A quantidade-base, as equivalências por densidade, os componentes e as dimensões são definidos conforme o projeto; não se usa literalmente o metal de uma espada para medir a madeira de uma casa. A regra já definida de armadura exigir o dobro de materiais da arma de mesmo Grau permanece. A extensão proporcional aos demais projetos é a referência geral de comparação.
+
+| Grau | Simples | Intermediária | Complexa | Grande |
+| --- | --- | --- | --- | --- |
+| G1 | 4E · 1 h | 8E · 2 h | 16E · 4 h | 32E · 8 h |
+| G2 | 8E · 2 h | 16E · 4 h | 32E · 8 h | 64E · 16 h |
+| G3 | 12E · 3 h | 24E · 6 h | 48E · 12 h | 96E · 24 h |
+| G4 | 16E · 4 h | 32E · 8 h | 64E · 16 h | 128E · 32 h |
+| G5 | 20E · 5 h | 40E · 10 h | 80E · 20 h | 160E · 40 h |
+| G6 | 24E · 6 h | 48E · 12 h | 96E · 24 h | 192E · 48 h |
+
+A tabela é uma régua de comparação, não um catálogo de Graus habilitados. Veículo voador G4: 128E e 32 h, com materiais em proporção 8×; G1–G3 de veículos e acesso a G5/G6 ainda não definidos. Venenos seguem o tempo de armas e poções de bônus o tempo de armaduras; Êxitos de preparados alquímicos, tempo de antídotos, doses e ingredientes continuam em revisão. Não atribua automaticamente a eles as quantidades de materiais ou Êxitos de uma arma.
+
+Referências de classificação para o Narrador: um abrigo improvisado ou uma peça simples de acampamento pode ser comparado à faixa simples; um acampamento estruturado ou uma estrutura reforçada, à intermediária; uma casa com múltiplas estruturas ou instalação complexa, à complexa ou grande, conforme dimensões. Para construções extensas, compare etapas ou módulos, em vez de presumir que toda casa custa o mesmo que um veículo. Esses exemplos não fixam Grau, quantidade de material, preço, área, capacidade ou tempo de uma construção inteira. O procedimento exato de somar módulos ainda está em revisão.
+
+O tempo considera materiais preparados e oficina adequada. A escala linear dos Graus intermediários permanece em revisão. Fora da oficina, o tempo dobra quando o trabalho for viável. Se o tempo mínimo acabar antes de obter os Êxitos necessários, continue trabalhando.
+
+Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
+
+**Ferramentas:** kit portátil, ferramentas específicas (mini bigorna, martelo, tenazes, limas, fole, alambique) e oficina adequada. A maleta de ferraria é exemplo de conjunto de ferramentas reais transportáveis, sem preço/Carga ou benefício de oficina definido. Consultar Ferreiro, Ferreiro Elemental, Artesão Avançado e demais habilitações.
+
+**Preparados:** venenos usam Alquimia; antídotos e poções de benefício usam Medicina, com Artesão Avançado e Atributo pertinente. Alquimia pode contribuir em etapas próprias. Tempos, Êxitos e materiais conforme a tabela geral e suas ressalvas. Preservar Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções.
+
+**Em revisão:** frequência de rolagem, resultados mistos, ordem de anulação com A, escolha e excesso de materiais degradados, quantidades e custos, recuperação, qualidade final, habilitação por Grau, reaproveitamento, estações móveis e transição do reparo. Não combinar o procedimento anterior de reparação com a regra nova.
+
+
+## Apêndice — Equipamentos Gerais
+
+Consulte as regras de Carga, inventário e VT no capítulo de criação. A fabricação e o aprimoramento constam do apêndice anterior.
+
+### <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Exemplos de equipamentos iniciais
+
+| Armas G1 | Categoria | VT | Durabilidade |
+|---|---|---:|---:|
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Curta | Leve | 2 | 2 |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Longa | Média | 5 | 3 |
+| <img src="../assets/icons/codex/arma-lanca.svg" width="20" height="20" alt=""> Lança | Média | 5 | 3 |
+| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Marreta | Pesada | 7 | 4 |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Montante | Pesada | 9 | 4 |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Curto | Leve | 4 | 2 |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Longo | Média | 6 | 3 |
+| <img src="../assets/icons/codex/arma-pistola.svg" width="20" height="20" alt=""> Revólver | Leve | 11 | 2 |
+
+Armas de disparo exigem munição compatível. O conjunto Arco Curto, Aljava Pequena e 20 flechas custa 14 VT; o conjunto Arco Longo, Aljava Longa e 20 flechas custa 16 VT.
+
+| Proteções G1 | VT | Carga | Mod. de DE da armadura | Recurso material |
+|---|---:|---:|---:|---|
+| <img src="../assets/icons/codex/armadura-leve.svg" width="20" height="20" alt=""> Armadura Leve | 5 | 1 | 0 | 4 Integridade |
+| <img src="../assets/icons/codex/armadura-media.svg" width="20" height="20" alt=""> Armadura Média | 10 | 2 | −1 | 8 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Pesada | 15 | 3 | −2 | 12 Integridade |
+| <img src="../assets/icons/codex/armadura-pesada.svg" width="20" height="20" alt=""> Armadura Muito Pesada | 40 | 4 | −3 | 17 Integridade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Leve | 3 | 1 | — | 2 Durabilidade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Médio | 5 | 2 | — | 3 Durabilidade |
+| <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Escudo Pesado | 8 | 3 | — | 4 Durabilidade |
+
+Antes de escolher a proteção, compare [DE e Integridade](#integridade-das-armaduras); as [afinidades de ataque](#afinidade-peso) ficam no combate tático. O peso da armadura, e não a Carga transportada, determina a afinidade defensiva.
+
+Outras opções incluem instrumentos musicais Leves (5 VT), Médios (10 VT) e Grandes (15 VT), além de ferramentas e suprimentos do catálogo de playtest. Os focos e materiais elementais seguem suas próprias condições de aquisição.
+
+### <img src="../assets/icons/codex/status-integridade.svg" width="20" height="20" alt=""> Durabilidade e Integridade
+
+Armas e escudos físicos possuem Durabilidade, que representa a resistência material do objeto. No Grau 1, a Durabilidade-base é 2 para Leves, 3 para Médios e 4 para Pesados. A característica **Resistente** aumenta a Durabilidade máxima em 2. A arma não perde Durabilidade pelo uso comum: habilidades específicas, falhas com Temor e acertos com muito Temor podem danificá-la. O procedimento de desgaste está em definição. Armaduras possuem Integridade, utilizada para absorver dano; a proteção simbólica de escudos é um recurso distinto.
+
+### Como a armadura modifica sua defesa
+
+Aplique os modificadores da única armadura equipada depois de calcular a defesa natural, independentemente do Grau da armadura. Essas alterações valem também para a esquiva, sem repetir o bônus. Elas não reduzem o Grau de Agilidade nem o movimento. A Maestria em Escudos, com escudo físico equipado, acrescenta +1 DE uma única vez. O máximo natural é 8, sem armadura ou com Leve. O teto absoluto de 9 inclui o +1 da Maestria em Escudos com escudo físico equipado. O mínimo final é 0, mesmo quando os modificadores resultariam em valor negativo.
+
+**Exemplo:** Eldric tem Agilidade 2, Destreza 1 e Vigor 1: DE natural 3. Com Leve, fica 3; com Média, 2; com Pesada, 1.
+
+<a id="integridade-das-armaduras"></a>
+
+### Peso, DE e Integridade das armaduras
+
+A DE indica o quanto é difícil acertar o personagem. A Integridade indica quanto desgaste a armadura suporta: são valores diferentes. Uma armadura mais pesada pode tornar o personagem mais fácil de acertar e, ao mesmo tempo, absorver mais desgaste antes de ser destruída. Os valores abaixo são os do catálogo de playtest para peças de Grau 1; não representam uma progressão automática por Grau.
+
+Consulte a tabela de proteções G1 acima (VT, Carga, modificador de DE e Integridade/Durabilidade).
+
+A armadura Muito Pesada G1 está disponível desde o nível 1, mas, para equipá-la, você precisa ter espaço para suas 4 Cargas na capacidade corporal, incluindo os demais equipamentos vestidos, empunhados e de acesso rápido. A mochila não amplia esse limite. Consulte [Capacidade de carga](#capacidade-de-carga).
+
+**Proteção da armadura Muito Pesada.** Com Integridade disponível, a armadura Muito Pesada reduz à metade o dano físico dos Êxitos, após o multiplicador crítico e com arredondamento para baixo. O Temor não causa dano físico à sua Integridade, inclusive por Ruptura, mas continua contando para a DE e a transferência de recursos. A armadura é imune a Sangramento. Essa proteção não reduz diretamente o dano à Vida nem concede imunidade geral a ataques físicos, mágicos ou manobras. Não há dano físico mínimo obrigatório. Sem Integridade disponível, a redução não se aplica ao dano à Vida. Consulte [Resolvendo dano](#resolvendo-dano) e [Escudos e armaduras](../mecanicas/escudos-e-armaduras.html).
+
+O Grau pode acrescentar propriedades conforme o tipo da armadura; não altera automaticamente o modificador de DE. A escala geral de Integridade dos Graus superiores permanece em revisão.
+
+### Reparando armaduras
+
+**Procedimento anterior — em revisão:** a nova regra de conserto prevê metade do tempo de fabricação e mesmos E; a restauração de Integridade defensiva está em transição. Não combine os procedimentos.
+
+Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e materiais compatíveis no valor de metade do preço da armadura. Role Destreza + Artesão e compare os Êxitos aos Temores válidos não anulados.
+
+| Resultado <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> E − <img src="../assets/icons/codex/status-pavor.svg" width="18" height="18" alt=""> T | Consequência |
+| --- | --- |
+| Positivo | Restaura toda a Integridade. |
+| Zero | Não altera a Integridade. |
+| Negativo | Perde T − E de <img src="../assets/icons/codex/status-integridade.svg" width="18" height="18" alt=""> Integridade (mínimo zero). |
+
+Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas automaticamente. Não use a própria peça como fonte de materiais. Durante essa hora, não durma nem faça a guarda.
+
+> **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
+
+[Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
+
+### Pedras elementais e itens de foco
+
+O foco do elemento habilitado pode permanecer no inventário, sem precisar estar empunhado. Permite conjurar sem a presença ambiental do elemento e **não concede dados**.
+
+**Pedras elementais:** Ar, Água, Terra, Fogo e Sagrado.
+
+| Focos especiais | Elementos e fontes |
+|---|---|
+| Pedra da Alma | Sangue e Psique; sem recarga natural |
+| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
+| Itens amaldiçoados | Trevas: 20 VT |
+
+Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
+
+#### Foco ambiental
+
+Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em **1 turno** o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância; o Narrador avalia a cena.
+
+A redução acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não concede dados, não elimina requisitos ou custos de Coragem, nem consome, recupera ou altera a capacidade ou o ritmo de recarga dos focos.
+
+#### Capacidade por peso
+
+| Peso | Capacidade elemental | Carga física |
+|---|---:|---:|
+| Leve | 1 | 1 |
+| Médio | 2 | 2 |
+| Pesado | 3 | 3 |
+
+O peso físico não diminui ao gastar cargas.
+
+#### Cargas e aceleração
+
+As cargas do foco são vinculadas ao seu elemento. Em **G3 e G4**, uma carga compatível reduz um turno, até a conjuração instantânea. Em **G5**, use uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão.
+
+**Foco comum:** +1 carga a cada 2 turnos próprios, até o máximo. **Pedra da Alma:** sem recarga natural.
+
+O início exato da contagem da recarga ainda está em revisão. Fixar Alma ainda está em desenvolvimento.
+
+#### Comércio e fontes
+
+Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens amaldiçoados de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+
+**Em revisão:** classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
+
+### Kits de armas de longo alcance (24/11/2026)
+
+**DEFINIDO:** compra inicial de arma de projétil inclui recipiente compatível e lote inicial; cada aljava/estojo comporta no máximo 20 projéteis no total, misturando tipos compatíveis. Recipiente ocupa espaço no acesso rápido e conta na carga; não cria capacidade extra. Reposição compra só munição, sem recipiente obrigatório. Flechas de arco curto e virotes de besta de uma mão são Muito Leves; flechas de arco longo e virotes de besta de duas mãos são Leves. Dardos de Zarabatana tratados como Muito Leves (interpretação de “também”). Zarabatana não usa Cortante/Ruptura, dardo não inclui veneno.
+
+**Implementação / referências de playtest:** os preços existentes de arma, recipiente (5 VT) e lote de 20 (flechas/virotes 5 VT, dardos 2 VT) são mantidos; estojo novo de dardos 5 VT por analogia (PROPOSTO). Besta Pesada usa provisoriamente kit de besta de duas mãos (PROPOSTO). Arco Curto: 14 VT; Arco Longo: 16 VT; Besta 1M: 15 VT; Besta 2M: 16 VT; Besta Pesada: 19 VT; Zarabatana: 10 VT. Lotes de munição Muito Leves ocupam 0,5 Carga; Leves, 1. Ao usar parte de um lote, a carga acompanha a quantidade restante. Recursos físicos de troca: 10 VT ocupam 1 Carga, proporcionalmente; o Selo de Troca único ocupa 0,5 Carga. Compra seleciona a composição de 20; reposição em lote de 20 fica na reserva e pode ser transferida a recipiente compatível até 20. Sem arredondar ou criar preços unitários. Efeitos Cortante/Ruptura nos projéteis, consumo automático por ataque, teto numérico de espaços, recuperação, regras de Besta Pesada e integração do fluxo Foundry permanecem pendentes. Munição e recipientes genéricos legados preservados em fichas antigas, não vendidos em novas compras.
+
+### Carga por compartimento e disparos (24/11/2026)
+
+**DEFINIDO:** 3 espaços de saque rápido no corpo, 2 mãos, mochila. Aljava/estojo ocupa 1 dos 3 espaços. Carga corporal = 5 + Força + piso(Vigor/2). Mãos e acesso rápido compartilham essa tolerância; armadura e demais itens vestidos também contam no corpo. Mochila comporta 3 Cargas adicionais; capacidade total base 8. Uma arma Pesada ocupa 3 Cargas. A mochila não aumenta os espaços de saque rápido nem a capacidade das mãos. Sem perda automática de equipamentos antigos: apontar excesso e exigir reorganização.
+
+**DEFINIDO:** arco, besta ou Zarabatana consome um projétil compatível de recipiente em acesso rápido ao disparar, antes das faces, independentemente de acerto, falha, crítico ou Perícia. Sem Perícia, o dado da arma é reduzido conforme a categoria (v0.162), mas não habilita ativação de característica. Selecionar munição e, opcionalmente, declarar sua característica por 1 Coragem antes de rolar; efeito no acerto. Não devolver munição se a tentativa falhar ou for descartada após rolar. Cortante/Ruptura ainda sem efeito numérico aprovado; Envenenar preserva regra da v0.116. Reposição e recuperação seguem controle vigente. Revólver/calibres e quantidades de Disparo Múltiplo pendentes de revisão específica.
+
+**Interpretação de implementação:** mochila base como compartimento de capacidade 0,5, sem alterar peso/preço cadastral do item Mochila; recursos de troca ficam na mochila. Compra pode deixar excesso sinalizado, sem destruir itens. Transferência ao corpo sujeita aos limites. Foundry e criador de conflitos independentes ainda precisam de migração completa; comparador usa cópia local, não debita a ficha original do navegador automaticamente.
+
+#### Alcance cadastrado das armas G1
+
+| Arma | Alcance base |
+|---|---:|
+| Faca | 1 m |
+| Punhal | 1 m |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Curta | 1 m |
+| Maça Curta | 1 m |
+| Chicote | 1 m |
+| Kunai | 12 m |
+| Shuriken | 12 m |
+| Adaga Ritualística | 1 m |
+| <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Espada Longa | 1 m |
+| Espada Larga | 1 m |
+| <img src="../assets/icons/codex/arma-lanca.svg" width="20" height="20" alt=""> Lança | 2 m |
+| Machado Barbado | 1 m |
+| Lança de Arremesso | 8 m |
+| Martelo de Guerra | 1 m |
+| Machado de Guerra | 1 m |
+| <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Montante | 2 m |
+| <img src="../assets/icons/codex/categoria-armas.svg" width="20" height="20" alt=""> Marreta | 1 m |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Curto | 24 m |
+| <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arco Longo | 32 m |
+| Besta de uma mão | 16 m |
+| Besta de duas mãos | 24 m |
+| Besta Pesada | 32 m |
+| Zarabatana | 12 m |
+| Cajado Leve | 1 m |
+| Cajado Médio | 1 m |
+| Cajado Pesado | 1 m |
+| Bastão Leve | 1 m |
+| Bastão Médio | 1 m |
+| Bastão Pesado | 1 m |
+| Luvas | 1 m |
+| <img src="../assets/icons/codex/arma-pistola.svg" width="20" height="20" alt=""> Revólver | 16 m |
+| Katana | PENDENTE |
+| Naginata | 2 m |
+
+
+#### Capacidade de Carga — exemplos
+
+| Categoria | Carga |
+|---|---:|
+| Muito Leve | 0,5 |
+| Leve | 1 |
+| Médio | 2 |
+| Pesado | 3 |
+| Muito Pesado | 4 |
+
+Exemplo: 4 Cargas no corpo e 2 na mochila totalizam 6 de 8 Cargas. O personagem não está em sobrecarga. Sua armadura, e não a porcentagem de carga, determina seu peso. Com Força 2 e Vigor 1, a capacidade passa a 7 Cargas no corpo + 3 na mochila.
+
 
 ## Parte VII — Crônicas e histórias do mundo
 
