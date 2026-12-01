@@ -1198,7 +1198,7 @@ Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas
 
 [Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
 
-### Fabricação de equipamentos e materiais
+### Fabricação e projetos
 
 Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular: materiais essenciais, acabamentos e componentes especiais, com ferramentas e habilitações adequadas. Madeira, osso, metal, couro e elementos podem ser combinados. O tamanho e a densidade determinam o peso; uma lança pesada só de madeira exige cerca de três vezes a madeira de uma leve. Armaduras exigem o dobro de materiais de armas do Grau correspondente, sem obrigar a duplicar cada componente.
 
@@ -1206,26 +1206,56 @@ Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. E
 
 **Integridade de Fabricação:** armas convencionais 4E × Grau; armaduras e armas de fogo 8E × Grau; golens, abominações, homúnculos e quimeras 16E × Grau; veículos 32E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
 
-Armas de fogo seguem o tempo e a exigência de Êxitos das armaduras do mesmo Grau. Golens, abominações, homúnculos e quimeras exigem o dobro do tempo e dos Êxitos das armaduras. Veículos exigem quatro vezes o tempo e os Êxitos das armaduras. O veículo voador é G4. As categorias seguem a mesma Integridade de Fabricação acumulativa; não se trata da DE de uma rolagem única.
+#### Aptidões e habilitações
 
-| Grau | Armas convencionais | Armaduras e armas de fogo | Criaturas artificiais | Veículos |
+Na forja convencional de armas e armaduras, Artesão é a única fonte técnica obrigatória: combine Artesão com um Atributo pertinente. Não exija um Conhecimento adicional apenas por ser uma armadura. As habilitações específicas de Ferreiro e Ferreiro Elemental continuam valendo, inclusive seus requisitos de compra. Nos demais projetos de fabricação especializados, utilize Artesão Avançado para combinar Artesão, um Atributo e o Conhecimento ou Prática pertinente. A especialização não concede a terceira Aptidão nem substitui habilitações específicas de fabricação.
+
+Escolha as três fontes conforme a etapa executada, sem repetir categoria de Aptidão ou dispensar o Atributo. Se o projeto requer Engenharia, Alquimia e Medicina em etapas distintas, não role todas ao mesmo tempo: a fabricação continua com os mesmos registros de progresso, respeitando as regras gerais de combinação, os tetos de dados e as habilitações de cada etapa. Outros especialistas podem contribuir pelas regras de cooperação vigentes, sem criar dados, tempo ou progresso duplicados.
+
+| Projeto / etapa | Fonte técnica complementar a Artesão | Habilitações e observações |
+| --- | --- | --- |
+| Forja convencional de armas e armaduras | Nenhuma obrigatória | Artesão + Atributo; Ferreiro quando exigido pelo item |
+| Arma de fogo e mecanismo | Engenharia | Artesão Avançado; requisitos do produto continuam aplicáveis |
+| Veneno | Alquimia | Artesão Avançado + Criar Veneno; regras do Grau e elemento preservadas |
+| Antídoto e poção de benefício | Medicina | Artesão Avançado; Criar Antídoto ou Pesquisa Avançada em Poções quando aplicável; Alquimia nas etapas pertinentes |
+| Golem, abominação, homúnculo ou quimera | Engenharia, Alquimia ou Medicina | Artesão Avançado; escolha conforme estrutura e etapa. Bioética e habilitações mágicas quando exigidas |
+| Veículo | Engenharia; Alquimia em componentes pertinentes | Artesão Avançado; o veículo voador é G4 |
+| Casa ou estrutura | Engenharia (referência de aplicação) | Artesão Avançado; Proteção para etapas defensivas quando pertinente |
+| Acampamento ou fortificação | Proteção (referência de aplicação); Engenharia quando pertinente | Artesão Avançado em projetos de fabricação; montar equipamento pronto não é necessariamente fabricá-lo |
+
+#### Tabela geral de projetos
+
+A fabricação não se limita a equipamentos: a mesma estrutura de projetos serve para abrigos, acampamentos, construções, mecanismos, criaturas artificiais e veículos. Determine o que será construído, a complexidade, o Grau pretendido, os materiais e as ferramentas disponíveis. Compare o projeto com referências da tabela geral; não confunda tamanho físico, Grau e complexidade.
+
+| Complexidade | Referência | Êxitos por Grau | Horas por Grau | Materiais relativos |
+| --- | --- | --- | --- | --- |
+| Simples | Arma convencional | 4E | 1 h | 1× |
+| Intermediária | Armadura / arma de fogo | 8E | 2 h | 2× |
+| Complexa | Golem / abominação / homúnculo / quimera | 16E | 4 h | 4× |
+| Grande | Veículo | 32E | 8 h | 8× |
+
+Use 1×, 2×, 4× e 8× como proporções de quantidade de materiais para projetos comparáveis do mesmo Grau, tomando como referência a quantidade-base de material apropriado ao projeto simples. Não equivalem a uma unidade física universal, preço em VT, Carga ou receita de componentes. A quantidade-base, as equivalências por densidade, os componentes e as dimensões são definidos conforme o projeto; não se usa literalmente o metal de uma espada para medir a madeira de uma casa. A regra já definida de armadura exigir o dobro de materiais da arma de mesmo Grau permanece. A extensão proporcional aos demais projetos é a referência geral de comparação.
+
+| Grau | Simples | Intermediária | Complexa | Grande |
 | --- | --- | --- | --- | --- |
 | G1 | 4E · 1 h | 8E · 2 h | 16E · 4 h | 32E · 8 h |
 | G2 | 8E · 2 h | 16E · 4 h | 32E · 8 h | 64E · 16 h |
 | G3 | 12E · 3 h | 24E · 6 h | 48E · 12 h | 96E · 24 h |
-| G4 | 16E · 4 h | 32E · 8 h | 64E · 16 h | 128E · 32 h (voador) |
-| G5 | 20E · 5 h | 40E · 10 h | 80E · 20 h | — |
-| G6 | 24E · 6 h | 48E · 12 h | 96E · 24 h | — |
+| G4 | 16E · 4 h | 32E · 8 h | 64E · 16 h | 128E · 32 h |
+| G5 | 20E · 5 h | 40E · 10 h | 80E · 20 h | 160E · 40 h |
+| G6 | 24E · 6 h | 48E · 12 h | 96E · 24 h | 192E · 48 h |
 
-A tabela não habilita Graus, tipos, receitas, materiais, efeitos, voo ou Perícias por si só. Os Graus G1–G3 de veículos e a existência de G5/G6 permanecem em revisão. Os demais projetos usam a escala somente nos Graus efetivamente habilitados. Os tempos intermediários usam a referência linear ainda em revisão. Fora da oficina, o tempo dobra. As proporções não definem quantidades de materiais, custos em VT, estatísticas ou capacidades.
+A tabela é uma régua de comparação, não um catálogo de Graus habilitados. Veículo voador G4: 128E e 32 h, com materiais em proporção 8×; G1–G3 de veículos e acesso a G5/G6 ainda não definidos. Venenos seguem o tempo de armas e poções de bônus o tempo de armaduras; Êxitos de preparados alquímicos, tempo de antídotos, doses e ingredientes continuam em revisão. Não atribua automaticamente a eles as quantidades de materiais ou Êxitos de uma arma.
 
-Exemplo: arma de fogo G3, 24E e 6h; homúnculo G3, 48E e 12h; veículo voador G4, 128E e 32h.
+Referências de classificação para o Narrador: um abrigo improvisado ou uma peça simples de acampamento pode ser comparado à faixa simples; um acampamento estruturado ou uma estrutura reforçada, à intermediária; uma casa com múltiplas estruturas ou instalação complexa, à complexa ou grande, conforme dimensões. Para construções extensas, compare etapas ou módulos, em vez de presumir que toda casa custa o mesmo que um veículo. Esses exemplos não fixam Grau, quantidade de material, preço, área, capacidade ou tempo de uma construção inteira. O procedimento exato de somar módulos ainda está em revisão.
+
+O tempo considera materiais preparados e oficina adequada. A escala linear dos Graus intermediários permanece em revisão. Fora da oficina, o tempo dobra quando o trabalho for viável. Se o tempo mínimo acabar antes de obter os Êxitos necessários, continue trabalhando.
 
 Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
 
 **Ferramentas:** kit portátil, ferramentas específicas (mini bigorna, martelo, tenazes, limas, fole, alambique) e oficina adequada. A maleta de ferraria é exemplo de conjunto de ferramentas reais transportáveis, sem preço/Carga ou benefício de oficina definido. Consultar Ferreiro, Ferreiro Elemental, Artesão Avançado e demais habilitações.
 
-**Alquimia:** mesma mecânica; venenos seguem tempo de armas, poções de bônus seguem tempo de armaduras; doses, E e ingredientes por categoria pendentes. Preservar Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções.
+**Preparados:** venenos usam Alquimia; antídotos e poções de benefício usam Medicina, com Artesão Avançado e Atributo pertinente. Alquimia pode contribuir em etapas próprias. Tempos, Êxitos e materiais conforme a tabela geral e suas ressalvas. Preservar Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções.
 
 **Em revisão:** frequência de rolagem, resultados mistos, ordem de anulação com A, escolha e excesso de materiais degradados, quantidades e custos, recuperação, qualidade final, habilitação por Grau, reaproveitamento, estações móveis e transição do reparo. Não combinar o procedimento anterior de reparação com a regra nova.
 
