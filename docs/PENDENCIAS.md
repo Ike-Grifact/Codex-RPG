@@ -136,3 +136,19 @@ RESOLVIDO: Grau e forma alteram intensidade; exemplo autoral Terra máxima focad
 
 ## Escala de intensidade e alvos das magias — 30/11/2026
 RESOLVIDO: G2–G5, intensidade e quantidade de alvos conforme DECISOES e SRD-ATUAL; G5 aumenta apenas as duas intensidades inferiores (interpretação: 3 alvos −1E e 4 alvos −1A). Ação de Sorte permanece um alvo. PENDENTE: combinação numérica de controles de intensidades diferentes, reaplicação com intensidade diferente e detalhes próprios de área/alcance e habilitações que já estavam pendentes. Não reabrir a escala geral.
+
+
+## Fabricação modular — 30/11/2026
+RESOLVIDO em design: liberdade de composição por materiais essenciais/acabamentos, armas e armaduras mistas, Integridade de Fabricação 4E/Grau para armas e 8E/Grau para armaduras, trabalho contínuo, T causa perda de materiais, tempo mínimo arma G6 6h em oficina com materiais preparados, dobro fora e dobro para armaduras, evolução por Grau e dado integrado em Disciplina, máximo 9 rolados. Interpretação de tempo linear nos Graus menores e resolução de E em teste misto ainda a confirmar. PENDENTE: frequência de rolagens, quantificação de perda por T, unidades e equivalências dos materiais, custos/acabamentos, critérios de qualidade/Grau, limites de características, reaproveitamento no aprimoramento, Perícias para Graus superiores, algoritmo exato da elevação por meios passos e interação com as habilitações existentes. Preservar regras de reparo de armaduras. Não confundir ausência de catálogo completo com lacuna obrigatória. Nenhuma implementação publicada.
+
+
+## Oficina, conserto e qualidade de materiais — 30/11/2026
+RESOLVIDO: conserto reduz tempo à metade sem reduzir E; oficina anula ceil(T/2); cada T remanescente degrada uma unidade empregada, não apaga material; uso degradado reduz qualidade; recuperação custa tempo; 2 brutos → 1 refinado; refinado degradado → 1 inferior ao bruto. Substitui a pendência de quantificação 1T/1 unidade no registro anterior. DIVERGÊNCIA DOCUMENTAL: reparo de armaduras publicado ainda usa 1h, metade do valor e E−T; detalhar transição para a nova fabricação, sem inferir custo ou regra de Integridade defensiva. PENDENTE: seleção de unidade, ordem com A, excedente de T, procedimento de refinamento/recuperação, efeito quantitativo de qualidade, frequência dos testes.
+
+
+## Refinamento e Alquimia — 30/11/2026
+RESOLVIDO: 1h por transição com ferramentas adequadas; fabricação alquímica segue mecânica comum; tempo de venenos igual a armas e de poções de bônus igual a armaduras. PENDENTE: proporção de recuperação de inferiores, teste de refinamento, lotes e doses, efeito da oficina no tempo de transição, E e ingredientes por Grau (proposta 4E/8E), classificação e capacidade de ferramentas e estações móveis. Kits de viagem já cadastrados no catálogo como PROPOSTO; não equiparar Kit de Ferraria à forja completa. Não reabrir tempos definidos nem inventar efeitos de poções.
+
+
+## Fabricação — edição do livro
+Seção HTML criada em branch revisável. Oficina portátil e mini bigorna apresentadas como exemplos de ferramentas, sem valores ou vantagens novas. Pendências específicas preservadas na lista de revisão; distinguir publicação e automação de decisões de design.
