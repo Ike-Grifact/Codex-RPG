@@ -1674,7 +1674,7 @@ O uso de Coragem e técnicas continua sujeito a seus custos específicos; agir m
 Defesa, Integridade e Vida são recursos diferentes. Resolva um ataque comum nesta ordem:
 
 1. **Defesa.** Compare o resultado válido à DE do alvo. Falha não causa dano de ataque nem desgaste da armadura.
-2. **Dano do acerto.** Calcule o dano e aplique as reduções e proteções pertinentes.
+2. **Dano do acerto.** Calcule o dano, aplique a modalidade declarada quando houver CC por Integridade e depois as demais reduções e proteções pertinentes.
 3. **Integridade.** Desconte primeiro a Integridade disponível da armadura.
 4. **Vida.** Converta apenas o excedente pela tabela de dano à Vida; sem armadura, converta o dano restante.
 
@@ -1891,15 +1891,27 @@ Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SR
 
 Ao atacar com uma arma equipada, escolha uma característica que a arma possua e para a qual você tenha a Perícia correspondente. A ação deve atingir a DE. Em acerto comum, a ativação custa 1 Coragem; em crítico, uma característica é gratuita e uma segunda pode ser ativada pelo custo normal. Com a Especialização na família da arma e a Perícia habilitadora, uma característica é gratuita no acerto comum; no crítico, até duas características diferentes são gratuitas e uma terceira diferente pode custar 1 Coragem. Características passivas não exigem ativação; a mesma característica não é ativada duas vezes para acumular seu efeito. Respeite as exceções e os gatilhos específicos.
 
-**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Integridade igual ao resultado válido da aplicação; segue a libertação simultânea dos controles. **Derrubar/Atordoar:** Caído, apenas compromete o movimento; gastar 8 m de movimento para sair da condição ou receber auxílio de aliado; sem −1A de ataque por si só. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
+**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Integridade conforme a modalidade declarada e o resultado válido da aplicação; segue a libertação simultânea dos controles. **Derrubar/Atordoar:** Caído, apenas compromete o movimento; gastar 8 m de movimento para sair da condição ou receber auxílio de aliado; sem −1A de ataque por si só. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
 
 ### Buffs, Debuffs e Controles (CC)
 
 Buffs e Debuffs duram 1 turno. Controles persistem até serem removidos. A Integridade de cada controle representa o esforço restante para desfazê-lo, não Vida, Integridade da armadura nem turnos.
 
-**Aplicação:** quando um ataque habilitado alcança a DE do alvo, a Integridade inicial corresponde a todo o resultado válido (E + T residuais), não ao excedente. Contra DE 4, resultado 5 gera Integridade 5; resultado 3 não aplica o controle.
+**Modalidades de ataque:** declare antes da rolagem, respeitando os efeitos habilitados pela arma, magia ou Perícia.
 
-**Reaplicação:** compare o valor restante à nova aplicação válida e mantenha o maior. Congelado 5 com nova aplicação 8 fica 8, não 13; nova aplicação válida 4 preserva 5. A mesma condição não adiciona penalidade.
+| Modalidade | Dano | Integridade do CC |
+|---|---|---|
+| Ofensiva | Integral | Não aplica CC |
+| Controle puro | Nenhum | E + T residuais integrais |
+| Híbrida | Metade, arredondada para baixo | Metade de E + T residuais, arredondada para baixo |
+
+Compare o resultado válido inteiro à DE. Falha não aplica dano nem controle. No acerto, calcule o dano da técnica, aplique a redução da modalidade híbrida antes das proteções e da conversão em Vida e calcule separadamente a Integridade do CC, sem descontar a DE. A intensidade da penalidade permanece determinada pelo efeito habilitado. Os Temores residuais mantêm as consequências e transferência normais.
+
+**Exemplo:** 5E + 3T contra DE 4 resulta em 8 símbolos válidos e 6 de dano convencional. Ofensiva: 6 de dano e nenhum CC. Controle puro: 0 dano e 8 de Integridade. Híbrida: 3 de dano e 4 de Integridade. Os três Temores são transferidos normalmente. Contra DE 4, uma rolagem com resultado 3 não aplica controle.
+
+Controles por Integridade marciais e mágicos seguem o procedimento, preservadas habilitações e exceções expressas. Provocar dura uma rodada e não usa Integridade de CC. Caído, Atordoado, deslocamentos, Cravar, Desarmar e afecções mantêm suas regras próprias.
+
+**Reaplicação:** compare o valor restante à Integridade da nova aplicação (já considerando a modalidade) e mantenha o maior. Congelado 5 com nova Integridade 8 fica 8, não 13; nova Integridade 4 preserva 5. A mesma condição não adiciona penalidade.
 
 **Penalidades:** condições distintas acumulam penalidades; a escala 1: −1A, 2: −1E, 3 ou mais: −2E se refere a controles básicos. Controles elementais podem ter intensidade própria mais alta. A Integridade não determina a intensidade.
 
