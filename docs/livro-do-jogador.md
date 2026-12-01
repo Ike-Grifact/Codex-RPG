@@ -1198,7 +1198,6 @@ Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas
 
 [Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
 
-
 ### Fabricação de equipamentos e materiais
 
 Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular: materiais essenciais, acabamentos e componentes especiais, com ferramentas e habilitações adequadas. Madeira, osso, metal, couro e elementos podem ser combinados. O tamanho e a densidade determinam o peso; uma lança pesada só de madeira exige cerca de três vezes a madeira de uma leve. Armaduras exigem o dobro de materiais de armas do Grau correspondente, sem obrigar a duplicar cada componente.
@@ -1914,11 +1913,33 @@ Consulte [Provocação Planejada](../pericias/provocacao-sofisticada.html) e [SR
 
 Ao atacar com uma arma equipada, escolha uma característica que a arma possua e para a qual você tenha a Perícia correspondente. A ação deve atingir a DE. Em acerto comum, a ativação custa 1 Coragem; em crítico, uma característica é gratuita e uma segunda pode ser ativada pelo custo normal. Com a Especialização na família da arma e a Perícia habilitadora, uma característica é gratuita no acerto comum; no crítico, até duas características diferentes são gratuitas e uma terceira diferente pode custar 1 Coragem. Características passivas não exigem ativação; a mesma característica não é ativada duas vezes para acumular seu efeito. Respeite as exceções e os gatilhos específicos.
 
-**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Desvantagem; para se libertar, superar a própria DE defensiva. **Derrubar/Atordoar:** Caído, apenas compromete o movimento; gastar toda a movimentação para sair da condição (8 m de referência) ou receber auxílio de aliado; sem −1A de ataque por si só. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
+**Empurrar:** desloca o alvo em 4 metros, salvo distância específica da fonte. **Agarrar:** Integridade igual ao resultado válido da aplicação; segue a libertação simultânea dos controles. **Derrubar/Atordoar:** Caído, apenas compromete o movimento; gastar 8 m de movimento para sair da condição ou receber auxílio de aliado; sem −1A de ataque por si só. **Desarmar:** Remove a arma empunhada pelo alvo. Quem realiza o desarme pode guardá-la em seu inventário se possuir Saque Rápido, respeitando a carga; pode mantê-la em uma mão livre compatível com a arma ou deixá-la cair no chão. A arma deixa de estar empunhada pelo alvo. Os gatilhos e custos permanecem nas armas, golpes, magias e Perícias respectivas.
 
-### Efeitos de controle e libertação
+### Buffs, Debuffs e Controles (CC)
 
-Agarrado, Congelado, Enraizado e Imobilizado impõem Desvantagem (−1A). Um teste com Aptidões pertinentes que supere a própria DE defensiva atual encerra todos os controles sujeitos a essa regra. Igualar a DE não basta. Aliados podem prestar auxílio pertinente, inclusive anular a condição com um elemento compatível. Caído e Atordoado seguem a regra de movimento; buracos de Terra também. Não remove deslocamento já ocorrido, Desarmar, Cravar, Sangramento, Envenenamento, doenças ou traumas. Custos, gatilhos e habilitações das fontes permanecem.
+Buffs e Debuffs duram 1 turno. Controles persistem até serem removidos. A Integridade de cada controle representa o esforço restante para desfazê-lo, não Vida, Integridade da armadura nem turnos.
+
+**Aplicação:** quando um ataque habilitado alcança a DE do alvo, a Integridade inicial corresponde a todo o resultado válido (E + T residuais), não ao excedente. Contra DE 4, resultado 5 gera Integridade 5; resultado 3 não aplica o controle.
+
+**Reaplicação:** compare o valor restante à nova aplicação válida e mantenha o maior. Congelado 5 com nova aplicação 8 fica 8, não 13; nova aplicação válida 4 preserva 5. A mesma condição não adiciona penalidade.
+
+**Penalidades:** condições distintas acumulam penalidades; a escala 1: −1A, 2: −1E, 3 ou mais: −2E se refere a controles básicos. Controles elementais podem ter intensidade própria mais alta. A Integridade não determina a intensidade.
+
+A escala se aplica às magias que impõem Desvantagem, desde que a Perícia elemental e o Grau habilitem o efeito. Escolha uma das intensidades permitidas e respeite seu número máximo de alvos; as colunas são alternativas, não cumulativas. Cada alvo precisa ser atingido conforme as regras da conjuração. A escala não concede novos efeitos elementais, não altera custos, área, alcance ou preparação e não converte Debuffs de 1 turno em controles com Integridade.
+
+| Grau | Desvantagem (−1A) | Desvantagem Absoluta (−1E) | Ação de Sorte (−2E) |
+|---|---:|---:|---:|
+| G1 | — | — | — |
+| G2 | 1 alvo | — | — |
+| G3 | 2 alvos | 1 alvo | — |
+| G4 | 3 alvos | 2 alvos | 1 alvo |
+| G5 | 4 alvos | 3 alvos | 1 alvo |
+
+**Libertação:** descreva a tentativa e combine Aptidões pertinentes. Aplique as penalidades atuais à rolagem. Reduza cada Integridade pelo resultado válido inteiro, sem dividir e sem outra DE de libertação. Remova as condições que chegam a zero e recalcule a penalidade.
+
+Exemplo: Eldric tem Congelado 8, Emaranhado 5, Agarrado 3. Com −2E, obtém resultado válido 3; restam 5, 2 e 0. Com dois controles, passa a −1E. Outra tentativa com resultado 2 elimina Emaranhado, resta Congelado 3 e penalidade −1A.
+
+Aliados podem auxiliar ou usar contramedidas pertinentes. Caído, Atordoado e buracos seguem a resolução por 8 m de movimento ou auxílio. Deslocamento instantâneo, Desarmar, Cravar e afecções mantêm resolução própria.
 
 [Consultar características de combate](../mecanicas/caracteristicas-de-combate.html).
 
@@ -2232,7 +2253,7 @@ Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso r
 | G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
 | G5 | Mistura por Maestria. |
 
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de libertação de controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
+Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de Integridade e libertação simultânea dos controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
 
 ### Terra — terreno e proteção
 
@@ -2246,7 +2267,7 @@ Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. 
 | G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
 | G5 | Mistura por Maestria. |
 
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de libertação de controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de Integridade e libertação simultânea dos controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
 
 ### Fogo — desgaste e destruição
 
@@ -2894,7 +2915,7 @@ Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso r
 | G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
 | G5 | Mistura por Maestria. |
 
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de libertação de controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
+Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de Integridade e libertação simultânea dos controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
 
 
 ### Perícia em Elemento Terra [DEFINIDO / detalhamento PENDENTE]
@@ -2909,7 +2930,7 @@ Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. 
 | G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
 | G5 | Mistura por Maestria. |
 
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de libertação de controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de Integridade e libertação simultânea dos controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
 
 
 ### Perícia em Elemento Fogo [DEFINIDO / detalhamento PENDENTE]

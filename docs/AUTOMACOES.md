@@ -172,8 +172,20 @@ NÃO IMPLEMENTADO: doenças individualizadas somente nos dados, recuperação po
 IMPLEMENTADO editorialmente: layout imprimível e referência de mesa. NÃO VALIDADO visualmente/na impressão A4. Sem alteração no criador digital, rolador, simulador ou Foundry; posicionamento do ponto opcional da criatura pequena e efeitos temporários continuam sem migração de automação.
 
 
-## Controle tático — 30/11/2026
+## Controle tático — 30/11/2026 (histórico; substituído pelo registro abaixo)
 NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recuperação de Caído/Atordoado/buracos por movimento (8 m de referência) ou auxílio. Comparador antigo usa DE do agressor e levantamento por 4 movimentos com −1A enquanto caído. Atualização normativa/editorial concluída, automação e validação funcional pendentes. Não modificar efeitos próprios de afecções ou outras condições.
+
+
+## Buffs, Debuffs e Controles por Integridade — 30/11/2026
+NÃO IMPLEMENTADO no comparador/rolador/criador de conflitos: duração de Buff/Debuff, Integridade por controle, reaplicação por máximo, penalidades por condições distintas e libertação conjunta por redução. IMPLEMENTADO editorialmente em branch de revisão: exemplo didático isolado com resultado informado manualmente, sem alterar fichas ou rolagens. Validação funcional e publicação ainda não verificadas. Foundry não alterado.
+
+
+## Intensidade de controles elementais — 30/11/2026
+NÃO IMPLEMENTADO: intensidade própria por Grau e forma, conjuração focada/área, composição de penalidades de intensidades distintas. Exemplo interativo do livro representa controles básicos. HTML e referências em branch de revisão; simulador, ficha e Foundry não alterados.
+
+
+## Escala de intensidade e alvos das magias — 30/11/2026
+NÃO IMPLEMENTADO no simulador/rolador: seleção de intensidade e limite de alvos por Grau, validação individual dos alvos e controles com intensidade variável. Tabela editorial no Livro e Mecânicas; exemplo de libertação permanece restrito a controles básicos.
 
 
 ## Fabricação modular — 30/11/2026
