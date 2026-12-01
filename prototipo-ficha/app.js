@@ -3772,6 +3772,10 @@ function geneSkillStatus([id,,,baseCost],s=state){
  return geneAutoPlan(id,s)?"potential":"locked";
 }
 function geneDetailHTML(id,s=state){
+ if(id==="perseveranca-humana"){
+  const human=s.race==="humano";
+  return '<span class="fp-gene-detail-status is-'+(human?"owned":"locked")+'">'+(human?"Concedida pela origem":"Exclusiva de Humanos")+'</span><h4 class="fp-gene-detail-heading">'+codexIcon("status-coragem")+'<span>Perseverança Humana</span></h4><p>Você pode rolar novamente um teste uma vez por descanso longo.</p><dl><dt>Origem</dt><dd>Humano</dd><dt>Custo de aquisição</dt><dd>0 XP · benefício de origem</dd></dl>'+(human?'<p>'+(state.perseverancaUsed?"Já utilizada neste descanso.":"Disponível neste descanso.")+' Controle o uso no painel da linhagem.</p>':"");
+ }
  const src=sourceGeneInfo(id,s);
  if(src){
   const dice=src.dice.join(" + "),editable=geneCanAdjust(),canReduce=src.previewGrade>(src.minGrade||0)&&
@@ -3831,6 +3835,7 @@ function renderGenetic(){
   ...A.map(([k])=>({type:"attr",...sourceGeneInfo("attr:"+k,preview)})),
   ...K.map(([k])=>({type:"know",...sourceGeneInfo("know:"+k,preview)})),
   ...P.map(([k])=>({type:"practice",...sourceGeneInfo("practice:"+k,preview)})),
+  {type:"skill",id:"perseveranca-humana",name:"Perseverança Humana",state:preview.race==="humano"?"owned":"locked",label:"Benefício exclusivo de Humanos · 0 XP"},
   ...SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id)).map(row=>({
    type:"skill",id:row[0],name:row[1],state:geneSkillStatus(row,preview),
    label:ownsSkill(row[0],preview)?"Adquirida":skillReq(row[0],preview)||"Requisitos e XP"

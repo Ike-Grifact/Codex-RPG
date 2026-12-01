@@ -229,3 +229,7 @@ IMPLEMENTADO EDITORIALMENTE no livro; NÃO IMPLEMENTADO nas automações: seleç
 
 ## Fulminantes e mapa — 01/12/2026
 IMPLEMENTADO: ficha web e comparador elevam Disciplina, preservam contribuição da arma e permitem Golpe Fulminante desarmado com Pugilismo. Dano de Temor preservado. Catálogo compartilhado atualizado; Criar Conflito não tinha fluxo de ativação Fulminante específico, não foi acrescentado um fluxo novo. Teste isolado de composição armado/desarmado e layout do mapa aprovado; suíte completa, interação real e renderização pendentes. Foundry não alterado.
+
+
+## Constelação Raciais — 01/12/2026
+IMPLEMENTADO visualmente: ramo Raciais, Perseverança Humana consultável como benefício sem compra, referências de especializações e ícone. Não alteradas concessões, custos, uso de Perseverança ou salvamentos. DIVERGÊNCIA recuperada: concessões v0.132 de Armas de Fogo e Transfusão Sanguinária ainda não migradas aos criadores. Migração de compras legadas permanece pendente; Foundry preservado.

@@ -170,3 +170,7 @@ DEFINIDO: ofensiva, controle puro e híbrida (50% dano e 50% Integridade, arredo
 
 ## Fulminantes e mapa — 01/12/2026
 DEFINIDO: elevação de Disciplina (Golpe/Disparo Fulminante), incluindo Pugilismo desarmado; reorganização visual aprovada. Não reabrir a regra antiga do dado isolado. Pendente validação E2E e visual, sincronização do atlas estático do livro na próxima revisão editorial e progressão de dados das armas conforme fabricação modular (não alterada nesta etapa).
+
+
+## Auditoria de concessões raciais — 01/12/2026
+DIVERGÊNCIA DE IMPLEMENTAÇÃO (não design): v0.132 aprova Armas de Fogo e Transfusão Sanguinária gratuitas e automáticas, mas a ficha e Criar Conflito ainda concedem apenas Especialização em Armas de Fogo e Sangue, respectivamente. Corrigir na sincronização de criação; preservar compras anteriores até decidir migração/reembolso. Também conferir a isenção condicional de Foco do Lucker Puro no catálogo compartilhado (helper interno o inclui como concessão). Não alterar orçamento de criação sem aprovação. Pendente avaliação de XP líquido por build e benefícios exclusivos.

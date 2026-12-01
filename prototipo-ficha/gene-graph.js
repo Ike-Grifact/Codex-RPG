@@ -51,6 +51,7 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "armas-longo-alcance":"arma-arco","maestria-arremesso-armas":"arma-arremesso",
  "armas-fogo":"arma-pistola","pugilismo":"arma-punhos",
  "maestria-armas-fogo":"arma-pistola","maestria-punhos":"arma-punhos",
+ "perseveranca-humana":"status-coragem","transfusao-sanguinaria":"elemento-sangue","explosao-runica":"tecnica-fulminante",
  "maestria-espadas":"arma-espada","maestria-adagas":"arma-adaga",
  "maestria-machados":"arma-machado",
  "artista-marcial":"arma-punhos","golpe-fulminante":"tecnica-fulminante","disparo-fulminante":"tecnica-fulminante","espalhar-golpe":"tecnica-colossal","golpe-baixo":"arma-adaga","disciplina-avancada":"categoria-armas","manejo-perfeito":"arma-espada","maestria-manejo-duplo":"tecnica-manejo-duplo",
@@ -71,9 +72,11 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "fogo":"elemento-fogo","agua":"elemento-agua","vento":"elemento-ar","terra":"elemento-terra",
  "sagrado":"elemento-sagrado","sangue":"elemento-sangue","trevas":"elemento-trevas","veneno":"elemento-veneno"
 });
-// Disciplina Avançada tem três representações visuais da mesma Perícia; demais nós são únicos.
+// Disciplina Avançada e referências raciais em ramos temáticos compartilham o mesmo ID de aquisição.
 // Esta classificação é independente do catálogo e NÃO é pré-requisito de compra.
+const RACIAL_NODES=new Set(["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]);
 const GENE_CONSTELLATIONS=[
+ {id:"raciais",label:"RACIAIS",column:2,rowSizes:[2,2],skills:["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]},
  {id:"escudos",label:"PROTEÇÃO",column:0,skills:["maestria-escudos","escudo-refletor","escudo-bumerangue","sacrificio-heroico","corpo-fechado","dilema"]},
  {id:"armas",label:"CORPO A CORPO E ARMAS",column:0,rowSizes:[4,3,3,4,3],skills:["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-manejo-duplo","manejo-perfeito","disciplina-avancada"]},
  {id:"furtividade",label:"FURTIVIDADE",column:0,skills:["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
@@ -101,7 +104,7 @@ const ORBIT_LANES=Object.freeze([
  {x:44,ids:["armas","furtividade"]},
  {x:590,ids:["disparos","conjuracao","elementos"]},
  {x:2290,ids:["natureza","alquimia","apresentacao","artesao","coleta"]},
- {x:2836,ids:["conhecimentos-avancados","influencia","atletismo"]}
+ {x:2836,ids:["raciais","conhecimentos-avancados","influencia","atletismo"]}
 ]);
 const ORBIT_ARCS=Object.freeze([
  {id:"escudos",x:1150,y:240,side:"top"},
@@ -119,11 +122,11 @@ function position(nodes,branches=[]){
    if(node){node.x=sourceCenters[group];node.y=BASE_Y+i*ROW;}
   }
  }
- // Repetições de Disciplina Avançada são cópias de apresentação, sem compra duplicada. As famílias sem nós visíveis
+ // Repetições de Disciplina Avançada e referências raciais são cópias de apresentação, sem compra duplicada. As famílias sem nós visíveis
  // permanecem fora do SVG, mas os espaços de sua órbita são preservados.
  const seen=new Set();
  const definitions=GENE_CONSTELLATIONS.map(def=>{
-  const members=def.skills.filter(id=>(!seen.has(id)||id==="disciplina-avancada")&&byId.get(id)?.type==="skill").map(id=>{const node=byId.get(id),duplicate=seen.has(id);seen.add(id);return duplicate?{...node}:node;});
+  const members=def.skills.filter(id=>(!seen.has(id)||id==="disciplina-avancada"||id==="maestria-armas-fogo"||id==="transfusao-sanguinaria")&&byId.get(id)?.type==="skill").map(id=>{const node=byId.get(id),duplicate=seen.has(id);seen.add(id);return duplicate?{...node}:node;});
   return {...def,nodes:members};
  });
  const unknown=nodes.filter(n=>n.type==="skill"&&!seen.has(n.id)).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
@@ -261,7 +264,7 @@ function skill(n){
  const pictogram=GENE_SKILL_PICTOGRAMS[n.id]||window.CODEX_SKILL_PRESENTATION?.byId?.[n.id]?.icon;
  const smallIcon=pictogram?
   '<image class="fp-gene-skill-pictogram" href="../assets/icons/codex/'+pictogram+'.svg" x="'+(n.x-16)+'" y="'+(n.y-16)+'" width="32" height="32" pointer-events="none" aria-hidden="true"/>':"";
- return '<g class="fp-gene-node fp-gene-skill is-'+n.state+(n.selected?' is-selected':'')+'" data-gene-id="'+esc(n.id)+'" data-gene-family="'+esc(n.geneFamily||"outros")+'" data-gene-icon-key="'+esc(n.id)+'" role="button" tabindex="0" aria-label="'+esc(n.name)+' '+(n.state==="owned"?"adquirida":n.state==="available"?"disponível":n.state==="potential"?"XP suficiente, requisitos pendentes":"ramificação futura")+'">'+
+ return '<g class="fp-gene-node fp-gene-skill is-'+n.state+(n.selected?' is-selected':'')+'" data-gene-id="'+esc(n.id)+'" data-gene-family="'+esc(n.geneFamily||"outros")+'" data-gene-icon-key="'+esc(n.id)+'" role="button" tabindex="0" aria-label="'+esc(n.name)+' '+(n.state==="owned"?"adquirida":n.state==="available"?"disponível":n.state==="potential"?"XP suficiente, requisitos pendentes":RACIAL_NODES.has(n.id)?"benefício de origem indisponível":"ramificação futura")+'">'+
   '<title>'+esc(n.name+' — '+(n.label||""))+'</title>'+
   '<circle class="fp-gene-skill-hit" cx="'+n.x+'" cy="'+n.y+'" r="35"/>'+
   '<circle class="fp-gene-dot" cx="'+n.x+'" cy="'+n.y+'" r="20"/>'+smallIcon+
@@ -536,7 +539,7 @@ function render(root,{skills=[],branches=[],affinity={},selected="",filter="rela
  root.__geneActions={onSelect,onAdjust};
  const all=skills.filter(n=>n&&n.type&&n.type!=="hidden").map(n=>({...n,key:n.key||n.id?.split(":")[1]}));
  const term=clean(query);
- let visible=all.filter(n=>n.type!=="skill"||(!term||clean(n.name+" "+n.id).includes(term))&&(showFuture||n.state!=="locked"));
+ let visible=all.filter(n=>n.type!=="skill"||(!term||clean(n.name+" "+n.id).includes(term))&&(showFuture||n.state!=="locked"||RACIAL_NODES.has(n.id)));
  // No modo de ficha, os filtros clássicos continuam válidos, sem esconder as fontes.
  if(!edit){
   visible=visible.filter(n=>n.type!=="skill"||filter==="all"||filter==="related"||(
