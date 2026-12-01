@@ -186,3 +186,19 @@ NÃO IMPLEMENTADO: intensidade própria por Grau e forma, conjuração focada/á
 
 ## Escala de intensidade e alvos das magias — 30/11/2026
 NÃO IMPLEMENTADO no simulador/rolador: seleção de intensidade e limite de alvos por Grau, validação individual dos alvos e controles com intensidade variável. Tabela editorial no Livro e Mecânicas; exemplo de libertação permanece restrito a controles básicos.
+
+
+## Fabricação modular — 30/11/2026
+NÃO IMPLEMENTADO: projetos persistentes, progresso de fabricação, tempo mínimo, perdas e consumo de materiais, melhoria de itens, composição mista, integração dos dados de arma à fonte Disciplina e elevação por Grau. Aguardam detalhamento operacional. Não alterar simulador, inventário, IDs ou Foundry nesta etapa de design.
+
+
+## Oficina, conserto e qualidade de materiais — 30/11/2026
+NÃO IMPLEMENTADO: proteção de oficina (anula ceil(T/2)), conserto em metade do tempo com mesma exigência de E, degradação 1 unidade por T, recuperação/refinamento e qualidade resultante. Sem alteração de reparo publicado, inventário, simulador ou Foundry.
+
+
+## Refinamento e Alquimia — 30/11/2026
+NÃO IMPLEMENTADO: transições de qualidade por 1h, fabricação alquímica por tempo correspondente de armas/armaduras e requisitos de ferramentas/estações. Kits existentes apenas inspecionados; nenhum item ou código alterado.
+
+
+## Fabricação — edição do livro
+IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela de E/tempo, esquemas e medidores estáticos, sumário, lista de revisão e bloco Em revisão. NÃO IMPLEMENTADO em ferramentas: cálculo de progressão por Grau, inventário, consumo, projetos ou rolagens. Sem mudança no Foundry.
