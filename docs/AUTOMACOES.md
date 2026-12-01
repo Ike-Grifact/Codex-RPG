@@ -205,3 +205,6 @@ IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela
 
 ## Fabricação de projetos complexos — 30/11/2026
 [Registro autoral](srd-fabricacao-projetos-complexos-2026-11-30.md). IMPLEMENTADO editorialmente em branch: livro HTML, tabela de fabricação, referência de Bioética e registros. NÃO IMPLEMENTADO em ferramenta de fabricação, fichas, inventário, rolagens ou Foundry. Sem validação de navegador ou playtest.
+
+## Projetos, Aptidões e materiais relativos — 30/11/2026
+[Registro autoral](srd-projetos-aptidoes-materiais-2026-11-30.md). IMPLEMENTADO editorialmente: tabela geral, classificação e combinação de fontes no livro HTML, verbetes e SRD. NÃO IMPLEMENTADO nas ferramentas: projetos, validação de fontes por etapa, quantidades, cooperação, progresso persistente. Sem alteração de compras, inventário, Foundry ou fichas. Validação visual e playtest pendentes.

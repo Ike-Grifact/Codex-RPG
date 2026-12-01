@@ -281,3 +281,6 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Fabricação de projetos complexos — 30/11/2026
 [Registro autoral](srd-fabricacao-projetos-complexos-2026-11-30.md). DEFINIDO — armas de fogo seguem tempo e Êxitos das armaduras; golens, abominações, homúnculos/quimeras 2× armadura; veículos 4× armadura; veículo voador G4. Interpretação: multiplicadores de projetos complexos sobre tempo e Integridade de Fabricação acumulada. Mantém escala intermediária linear em revisão e não define custos/materiais.
+
+## Projetos, Aptidões e materiais relativos — 30/11/2026
+[Registro autoral](srd-projetos-aptidoes-materiais-2026-11-30.md). DEFINIDO — fabricação geral de projetos; forja convencional de armas/armaduras usa Artesão + Atributo sem Conhecimento adicional obrigatório; demais projetos especializados usam Artesão Avançado, Artesão + Atributo + fonte técnica pertinente. Engenharia para armas de fogo/veículos, Alquimia para venenos, Medicina para antídotos/poções de benefício; criaturas artificiais variam conforme etapa. Referência de complexidade e proporções relativas de materiais 1×/2×/4×/8×. Quantidade-base, classificação de construções e habilitações específicas em revisão.
