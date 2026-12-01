@@ -202,3 +202,9 @@ NÃO IMPLEMENTADO: transições de qualidade por 1h, fabricação alquímica por
 
 ## Fabricação — edição do livro
 IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela de E/tempo, esquemas e medidores estáticos, sumário, lista de revisão e bloco Em revisão. NÃO IMPLEMENTADO em ferramentas: cálculo de progressão por Grau, inventário, consumo, projetos ou rolagens. Sem mudança no Foundry.
+
+## Companheiros, invocações e Ataque Feral — 30/11/2026
+[Decisão autoral consolidada](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). IMPLEMENTADO editorialmente em branch: livro HTML, verbetes, catálogo e mecânicas. NÃO IMPLEMENTADO/VALIDADO: ficha por Marco/porte, auxílio corporal, Ataque Feral pós-rolagem e características naturais com custos/gatilhos, invocação com fontes herdadas, Integridade sem DE/Vida, Coragem própria, imunidades e destruição. Sem migração de fichas, alteração de Foundry ou validação visual.
+
+## Vida fixa das criaturas Pequenas — 30/11/2026
+[Decisão autoral](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md). IMPLEMENTADO editorialmente: livro HTML, Domar Pequena, catálogo e aviso na ficha independente legada. NÃO IMPLEMENTADO no cálculo da ficha independente (companion-small.mjs), criador e simulador: Vida máxima 4 fixa, XP próprio 15 e DE conforme Atributos. Sem migração ou alteração de fichas salvas; sem validação visual.

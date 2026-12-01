@@ -2116,7 +2116,47 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 
 A lista completa ainda será desenhada pelo autor. A ferramenta de criação expõe somente as capacidades documentadas e não cria poderes inéditos.
 
+## Companheiros, montarias e Ataque Feral
+
+Companheiros domesticados têm XP próprio, sem consumir o XP do domador, segundo os custos de Atributos do porte. Pequena permanece no nível 1; Média fica dois Marcos abaixo do domador; Grande, um Marco; Gigante, no mesmo Marco. Nenhuma fica abaixo do Marco I.
+
+
+
+| Marco do domador | Pequena | Média | Grande | Gigante |
+| --- | --- | --- | --- | --- |
+| I — nível 1 | 1 | 1 | 1 | 1 |
+| II — nível 5 | 1 | 1 | 1 | 5 |
+| III — nível 10 | 1 | 1 | 5 | 10 |
+| IV — nível 20 | 1 | 5 | 10 | 20 |
+
+XP de referência dos níveis 1/5/10/20: 15/56/112/260. A retenção natural de Pequena/Média/Grande/Gigante é 1/1/2/3; máxima 1/2/3/4, com 1 Coragem para o dado adicional quando permitido. Até duas fichas domesticadas sob controle direto, uma por porte habilitado. A progressão intermediária e a Coragem das domesticadas estão em revisão.
+
+
+### Companheiro Pequeno
+
+A criatura Pequena possui sempre 4 pontos de Vida máxima próprios, independentemente dos Graus de Força e Vigor. Seus 15 XP de nível 1 podem ser investidos nos Atributos para elevar sua DE defensiva conforme as regras vigentes. A Vida fixa não impede a evolução da DE nem recupera ferimentos. O +1 Vida concedido ao domador junto ao corpo é um benefício separado.
+
+Junto ao corpo, a Pequena concede +1 Vida máxima sem curar ferimentos. Ao participar diretamente do ataque do domador, este gasta 1 Coragem para receber +1A, sem segunda rolagem. Separada do corpo, deixa de conceder esses benefícios, usa ficha de nível 1 e mantém apenas 1 dado próprio. A regra de sacrifício para proteger o domador permanece. Esse auxílio corporal não é convocação de um companheiro independente.
+
+
+### Ataque Feral
+
+Após rolar um ataque com Influência e antes de resolver o resultado, gaste **1 Coragem** para receber **+1A** destinado a convocar um companheiro domesticado para a mesma ação conjunta. Complete o custo progressivo com outros Antecipares, se necessário. A criatura rola suas próprias Aptidões e mantém dados conforme seu porte. Reúna os símbolos válidos em uma única resolução, contando o turno de cada participante. Temor e demais custos continuam aplicáveis. A criatura pode agir sozinha ou cooperar com outros aliados pelas regras gerais.
+
+Ataque Feral habilita características naturais registradas na ficha da criatura, quando sua espécie, anatomia e ataque forem compatíveis: Cortante (Sangramento), Envenenar, Ruptura, Cravar e outras pertinentes. Respeite os limites das armas e seus Graus, peso quando aplicável, quantidade de ativações, custos, gatilhos e restrições. Declare e pague antes da rolagem pertinente as características que exigem isso; o custo do comando não paga as características. Não invente efeitos, não duplique características e não conceda automaticamente benefícios de Especialização em Armas. Cravar exige ataque natural compatível com peso Médio ou Pesado e escudo físico apropriado. Classificação natural por espécie, peso e Grau em revisão.
+
+Requisitos: Influência 2 + Domar Criatura Pequena. Custo de aquisição em XP em definição; compra bloqueada.
+
+[Consultar Ataque Feral](../pericias/ataque-feral.html) · [Características de combate](../mecanicas/caracteristicas-de-combate.html).
+
+
+### Montarias e cooperação
+
+Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar Animal concede Vantagem nos testes pertinentes; Perícia em Montaria concede +1A sem custo de Coragem em testes aplicáveis, gasto uma única vez pelas regras de Antecipar. Não há um segundo bônus gratuito pelo vínculo de domesticação. Companheiros independentes e invocações não geram Antecipar gratuito pelo vínculo.
+
 ## Conjuração, elementos e possibilidades
+
+
 
 <a id="disciplina-elementos"></a>
 
@@ -2180,6 +2220,29 @@ Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos 
 | 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 2, 4 ou 6 |
 
 A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar, Bênção e Aflição, conforme suas durações próprias). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
+
+### Invocações elementais
+
+Uma invocação é uma ficha temporária derivada da conjuração, sem XP distribuível. O Grau da magia determina o porte; respeite as habilitações de Domar e do elemento. G1/G2 são instantâneos; G3/G4 custam 1 Coragem de Grau e levam 2/3 turnos totais sem foco. A ativação específica de Invocação Elemental (1 Coragem) e outros custos permanecem distintos. G5 mistura elementos, sem criar quinto porte.
+
+
+
+| Grau / porte | Fontes herdadas | Retenção natural / máxima | Coragem inicial e máxima | Turnos sem foco |
+| --- | --- | --- | --- | --- |
+| G1 — Pequena | Atributo | 1 / 1 | 1 | 1 |
+| G2 — Média | Atributo + Disciplina | 1 / 2 | 2 | 1 |
+| G3 — Grande | Até 3 fontes usadas | 2 / 3 | 3 | 2 |
+| G4 — Gigante | Até 3 fontes usadas | 3 / 4 | 4 | 3 |
+
+Herde somente as fontes usadas na conjuração, incluindo a terceira quando habilitada por combinação avançada. A invocação nasce com Coragem cheia e recebe a Perícia do elemento e as Perícias mágicas utilizadas (Extração, Criar Item de Foco e Magia, Maestria, quando aplicáveis), com custos e gatilhos normais. Não pode criar outras invocações. Gaste 1 Coragem para manter o dado adicional, dentro do máximo do porte.
+
+**Integridade:** resultado positivo de Êxitos menos Temores residuais (E − T) após Antecipar. A invocação não tem DE defensiva, Vida ou faixas de Saúde. Dano efetivo após imunidades e proteções reduz diretamente a Integridade; a zero ela é destruída. Não se reinvoca a mesma criatura, inclusive na necromancia. É imune ao elemento invocado e causa dano desse elemento quando aplicável.
+
+Auxílio comum não copia fontes à ficha. Quando dois magos conjuram efetivamente a mesma criatura, herde a melhor fonte correspondente de cada parte, sem juntar duas pilhas; não some DE. A invocação não dá +1A gratuito ao conjurador. Pode agir ou cooperar com um aliado sem duplicar ações; o conjurador pode antecipar apenas um turno dela. Uma ficha ativa por conjurador, mesmo se representar vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Imbuimento, Psique, Sangue e Trevas mantêm regras próprias compatíveis.
+
+Em revisão: recuperação de Coragem, elevações temporárias herdadas, sustentação conjunta, divisão de Integridade entre corpos, condições e habilitação Gigante/G5.
+
+[Formas especiais da invocação](../pericias/invocacao-elemental.html).
 
 ### Progressão temporária de Inteligência
 
@@ -2645,6 +2708,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 **Inteligência**
 
 - [Domar Criatura Pequena](../pericias/domar-criatura-pequena.html)
+- [Ataque Feral](../pericias/ataque-feral.html) †
 
 **Influência**
 
