@@ -202,3 +202,6 @@ NÃO IMPLEMENTADO: transições de qualidade por 1h, fabricação alquímica por
 
 ## Fabricação — edição do livro
 IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela de E/tempo, esquemas e medidores estáticos, sumário, lista de revisão e bloco Em revisão. NÃO IMPLEMENTADO em ferramentas: cálculo de progressão por Grau, inventário, consumo, projetos ou rolagens. Sem mudança no Foundry.
+
+## Fabricação de projetos complexos — 30/11/2026
+[Registro autoral](srd-fabricacao-projetos-complexos-2026-11-30.md). IMPLEMENTADO editorialmente em branch: livro HTML, tabela de fabricação, referência de Bioética e registros. NÃO IMPLEMENTADO em ferramenta de fabricação, fichas, inventário, rolagens ou Foundry. Sem validação de navegador ou playtest.

@@ -152,3 +152,6 @@ RESOLVIDO: 1h por transição com ferramentas adequadas; fabricação alquímica
 
 ## Fabricação — edição do livro
 Seção HTML criada em branch revisável. Oficina portátil e mini bigorna apresentadas como exemplos de ferramentas, sem valores ou vantagens novas. Pendências específicas preservadas na lista de revisão; distinguir publicação e automação de decisões de design.
+
+## Fabricação de projetos complexos — 30/11/2026
+[Registro autoral](srd-fabricacao-projetos-complexos-2026-11-30.md). RESOLVIDO: equivalência de fabricação de armas de fogo e proporções de criaturas artificiais e veículos; veículo voador G4. PENDENTE: habilitações e Graus efetivamente disponíveis, tipos de veículo G1–G3, existência de G5/G6 de veículos, materiais/ingredientes, quantidades e preços, herança e controle das criaturas, capacidades e procedimentos de voo, frequência de trabalho e escala linear intermediária já em revisão. Não confundir Êxitos acumulados de fabricação com DE de combate.
