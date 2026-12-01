@@ -118,6 +118,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   courageRoundSpent:int(raw.courageRoundSpent||0,0,5)};
  for(const [field,defs] of [["attributes",ATTRIBUTES],["knowledges",KNOWLEDGES],["practices",PRACTICES]])
   for(const [key] of defs)out[field][key]=int(raw[field]?.[key],0,6);
+ if(out.race==="runa_espinhos"){out.statuses.sangramento=false;out.statuses.envenenado=false;}
  out.life=int(raw.life??(stats(out).life+Number(hasSmallCompanion(out))),0,999);
  out.courage=side==="inimigos"?0:int(raw.courage??10,0,maxCourage(out.level));
  out.pavorLocal=int(raw.pavorLocal??(kind==="monstro"?monsterCap(out.threatGrade):4),0,monsterCap(out.threatGrade));
@@ -162,7 +163,7 @@ export function combatantSheetData(c={}){
 /** Saúde segue os quatro estados do jogador (inclusive inimigos). */
 export function hasSmallCompanion(c){return !!(c?.smallCompanion?.present&&c?.skills?.includes("domar-criatura-pequena"));}
 export function combatHealth(c){
- const max=4+Number(c?.attributes?.vigor||0)+Math.floor(Number(c?.attributes?.forca||0)/2);
+ const max=4+2*Number(c?.race==="runa_espinhos")+Number(c?.attributes?.vigor||0)+Math.floor(Number(c?.attributes?.forca||0)/2);
  return healthByLife(c,Math.max(0,Math.min(max,Math.floor(Number(c?.life??max)))));
 }
 /** Elevação: uma fonte inteira, até G6, nunca o dado de equipamento. */
@@ -367,8 +368,12 @@ export function colossalOutcomes(result,targets=[],primaryDE=0,areaDE=null){
  const totalDE=areaDE===null||areaDE===undefined?baseDE+targets.reduce((sum,t)=>sum+Math.max(0,Number(t.de)||0),0):Math.max(baseDE,Number(areaDE)||0);
  const mult=result.critical===4?2:1;
  const damageE=Math.floor(e*mult/2);
- const success=result.success===true&&reached>=totalDE;
- return targets.map(t=>({...t,e,p,reached,totalDE,success,damageE:success?damageE:0,damageP:0,integrityDamage:success?damageE:0,integrityApplied:false}));
+ let accumulated=baseDE;
+ // Uma DE total manual não descreve o custo marginal de cada formação.
+ // Quando fornecida sem decomposição, preservar a validação integral da área;
+ // a resolução parcial coordenada exige arbitragem manual.
+ const override=areaDE!==null&&areaDE!==undefined;
+ return targets.map(t=>{accumulated+=Math.max(0,Number(t.de)||0);const threshold=override?totalDE:accumulated;const success=result.success===true&&reached>=threshold;return {...t,e,p,reached,totalDE:threshold,success,damageE:success?damageE:0,damageP:0,integrityDamage:success?damageE:0,integrityApplied:false};});
 }
 export function planCourageDeclaration(c,{activations=[],weaponCost=0,martialCost=0,extraKeep=false,step=false,healthCost=0}={}){
  const costs=[...activations.map(x=>x.cost),weaponCost,martialCost,Number(extraKeep),Number(step),healthCost];
@@ -515,6 +520,7 @@ export function bestKeepSelection(rolled,maxKeep,evaluateCandidate,mode="balance
 
 export function markCondition(c,id,value){
  if(!["sangramento","envenenado"].includes(id))return {ok:false,error:"Condição não reconhecida."};
+ if(c?.race==="runa_espinhos"&&value)return {ok:false,error:"Runa Espinhos é imune a Sangramento e Envenenamento."};
  return {ok:true,actor:{...c,statuses:{...c.statuses,[id]:!!value}}};
 }
 

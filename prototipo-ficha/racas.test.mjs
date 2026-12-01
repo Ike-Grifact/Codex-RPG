@@ -134,7 +134,7 @@ test("Livro e portal não apresentam opções raciais revogadas como gratuitas",
  const portal=readFileSync(new URL("../livro.html",import.meta.url),"utf8");
  assert.ok(!portal.includes("dois elementos diferentes entre Ar, Água, Terra e Fogo"));
  assert.ok(!portal.includes("Criar Item de Foco e Magia + Sangue, Trevas ou Veneno"));
- assert.ok(portal.includes("Escudo Rúnico"),"Escudo Rúnico precisa constar da tabela racial");
+ assert.ok(portal.includes("Explosão Rúnica"),"Explosão Rúnica precisa constar da tabela racial");
  assert.ok(book.includes("Uma Perícia elemental gratuita à escolha: Fogo, Água, Ar, Terra ou Sagrado."),"A lista positiva de escolhas de origem deve permanecer restrita às cinco opções aprovadas");
 });
 
@@ -169,15 +169,16 @@ test("ficha concluída com escolha racial antiga permite apenas uma regularizaç
  assert.equal(blocked.pureElement,"","Pendente de combate impede alteração racial");
 });
 
-test("Runa Espinhos recebe Pugilismo, Foco, Escudo Rúnico e somente um elemento gratuito",()=>{
+test("Runa Espinhos recebe Pugilismo, Foco, Explosão Rúnica e somente um elemento gratuito",()=>{
  const c=character("runa_espinhos",{runeElements:["vento","terra"]});
- assert.deepEqual(racialGrants(c),["pugilismo","criar-item-foco-magia","escudo-arcano","vento"]);
-  assert.equal(ownsSkill("escudo-arcano",c),true);
+ assert.deepEqual(racialGrants(c),["pugilismo","criar-item-foco-magia","explosao-runica","vento"]);
+  assert.equal(ownsSkill("escudo-arcano",c),false);
+  assert.equal(ownsSkill("explosao-runica",c),true);
   assert.equal(ownsSkill("terra",c),false,"O segundo elemento não é mais gratuito");
  assert.equal(raceChoicesComplete(c),true);
  assert.equal(raceChoicesComplete(character("runa_espinhos",{runeElements:["fogo","fogo"]})),true);
  assert.equal(raceChoicesComplete(character("runa_espinhos",{runeElements:["fogo",""]})),true);
- assert.deepEqual(racialGrants(character("runa_espinhos",{runeElements:["sangue","trevas"]})),["pugilismo","criar-item-foco-magia","escudo-arcano"]);
+ assert.deepEqual(racialGrants(character("runa_espinhos",{runeElements:["sangue","trevas"]})),["pugilismo","criar-item-foco-magia","explosao-runica"]);
 });
 
 test("v0.56: seis Graus, três faixas acumuladas por tipo de fonte",()=>{
@@ -255,7 +256,7 @@ test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
  assert.equal(pure.training,4,"Pré-requisitos de Foco permanecem pagos");
  assert.equal(pure.skills,0,"Foco do Lucker Puro só tem custo 0 depois da compra");
  const rune=calculate(character("runa_espinhos",{runeElements:["fogo","agua"]}));
- assert.equal(rune.skills,0); // Foco, Pugilismo, Escudo Rúnico e primeiro elemento são grátis
+ assert.equal(rune.skills,0); // Foco, Pugilismo, Explosão Rúnica e primeiro elemento são grátis
  const bought=calculate(character("humano",{skills:["pugilismo"]}));
  assert.equal(bought.skills,1);
  const build=calculate(character("humano",{

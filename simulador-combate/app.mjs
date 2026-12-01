@@ -541,7 +541,7 @@ function renderColossalControls(){
  const selected=new Set(pending?pending.colossal.targets.map(x=>x.id):[...el.selectedOptions].map(x=>x.value));
  const candidates=pending?pending.colossal.targets:state.combatants.filter(x=>x.id!==a?.id&&x.id!==t?.id&&x.side!==a?.side&&x.life!==0).map(x=>({id:x.id,name:x.name,de:defense(x)}));
  el.innerHTML=candidates.map(x=>'<option value="'+esc(x.id)+'"'+(selected.has(x.id)?' selected':'')+'>'+esc(x.name)+' · DE '+x.de+'</option>').join("");
- $("colossal-info").textContent="+"+active.cost+"E · até "+2*active.cost+" alvos adicionais · raio de 3 m centrado no atacante. Some as DE do principal e dos adicionais; se não alcançar a soma, só o principal pode ser atingido. Selecione somente quem está dentro da área, conforme a mesa. Em formações coordenadas, informe a DE total sem duplicar a defesa compartilhada.";
+ $("colossal-info").textContent="+"+active.cost+"E · até "+2*active.cost+" alvos adicionais · raio de 3 m centrado no atacante. Some as DE do principal e dos adicionais; os adicionais são atingidos progressivamente na ordem exibida até o limite de E+T. Selecione somente quem está dentro da área, conforme a mesa. Em formações coordenadas, informe a DE total sem duplicar a defesa compartilhada.";
 }
 function colossalRows(rows,confirmed=false){
  if(!rows?.length)return "";
@@ -606,7 +606,7 @@ function renderDice(){
   "Saúde "+pre.health.id+": "+pre.health.e+"E, "+pre.health.a+"A, +"+pre.health.p+"P",
   pre.stealth?"Perícia em Furtividade: +1A":null,
   pre.companion?"Companheiro Pequeno presente e ativado: +1A":null,
-  pending.colossal?"Golpe Colossal: +"+pending.colossal.cost+"E · DE total da área "+(pending.colossal.areaDE??(pending.declarationOptions.de+pending.colossal.targets.reduce((sum,t)=>sum+t.de,0)))+"; se não alcançar, apenas o principal pode ser atingido.":null,
+  pending.colossal?"Golpe Colossal: +"+pending.colossal.cost+"E · DE total da área "+(pending.colossal.areaDE??(pending.declarationOptions.de+pending.colossal.targets.reduce((sum,t)=>sum+t.de,0)))+"; resolução progressiva na ordem exibida (DE total manual sem decomposição exige arbitragem para acerto parcial).":null,
   pending.fulminanteId?"Dado de arma elevado por "+pending.fulminanteId+": d6→d10, d10→d12 ou d12→2d12":null,
   pending.boosted?"Elevação temporária de fonte "+pending.boosted+": +1 Grau (dados já mostrados)":null,
   pre.result.critical?"CRÍTICO "+pre.result.critical+": "+critInfo.faces.map(x=>"d"+x.sides+" face "+x.face).join(", ")+

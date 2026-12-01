@@ -30,7 +30,7 @@ const RACES={
  humano:["Humano","Perseverança Humana + Especialização em Armas de Fogo inicial gratuita (não concede Perícia em Armas de Fogo).","Sem custos raciais adicionais."],
  lucker_sangue:["Lucker de Sangue","Perícia em Elemento Sangue gratuita; linhagem exclusiva de Transfusão Sanguinária (que não é gratuita).","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
  lucker_puro:["Lucker Puro","Criar Item de Foco e Magia custa 0 XP somente após cumprir Disciplina 1, Inteligência 1 e Artesão 1; um elemento gratuito à escolha: Fogo, Água, Ar, Terra ou Sagrado. Veneno, Sangue e Trevas não são opções iniciais.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
- runa_espinhos:["Runa Espinhos","Pugilismo, Criar Item de Foco e Magia, um elemento (Ar/Água/Terra/Fogo) e Escudo Rúnico gratuitos. Não pode usar armadura física; pode equipar escudos físicos normalmente; 1 conjuração do Escudo Rúnico é gratuita por dia.","Vigor/Força: desconto; Agilidade/Destreza: faixa elevada."]
+ runa_espinhos:["Runa Espinhos","Pugilismo, Criar Item de Foco e Magia, um elemento (Ar/Água/Terra/Fogo) e Explosão Rúnica gratuitos. Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente. Não pode usar armadura física; pode equipar escudos físicos normalmente.","Vigor/Força: desconto; Agilidade/Destreza: faixa elevada."]
 };
 // v0.94: Lucker Puro escolhe um elemento básico ou Sagrado; especiais não são gratuitos.
 // Vento é o identificador interno da Perícia em Ar.
@@ -48,13 +48,14 @@ function racialGrants(s=state){
  if(s.race==="humano")return ["maestria-armas-fogo"];
  if(s.race==="lucker_sangue")return ["sangue"];
  if(s.race==="lucker_puro")return PURE_ELEMENTS.some(([id])=>id===s.pureElement)?[s.pureElement]:[];
- if(s.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","escudo-arcano",
+ if(s.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","explosao-runica",
   ...((s.runeElements||[]).slice(0,1).filter(id=>RUNE_ELEMENTS.some(([k])=>k===id)))];
  return [];
 }
 // Lucker Puro isenta somente o preço de Foco: requisitos e compra permanecem.
 function skillXpCost(id,baseCost,s=state){return (s.race==="lucker_puro"&&id==="criar-item-foco-magia")||(s.race==="humano"&&id==="maestria-armas-fogo")?0:baseCost;}
 function ownsSkill(id,s=state){
+ if(id==="explosao-runica")return s.race==="runa_espinhos";
  if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return false;
  if(id==="maestria-armas-fogo"&&s.race!=="humano")return false;
  return !!s.skills?.includes(id)||racialGrants(s).includes(id);
@@ -158,6 +159,7 @@ const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
  "maestria-punhos":"Força 1 + Agilidade 1 + Destreza 1 + Vigor 1"
 });
 const SKILLS=[
+ ["explosao-runica","Explosão Rúnica","Ativa racial gratuita. Pague 2 Coragens ao declarar; invista toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do teto de 5 por turno, respeitando os limites de dados. Focos aceleram conforme as regras normais. Ignore Desvantagens externas, exceto as do estado de Vida. Raio mínimo 5 m centrado no conjurador, ampliável pela magia. DE acumulada progressiva, principal prioritário, cada formação contada uma vez. Dano integral dos Êxitos e metade do Temor válido em todos os atingidos e no conjurador (sem comparar a própria DE). Proteções e Vida resolvidas individualmente; se não instantânea, alvos podem Antecipar com escudos. Resolução manual.",0],
  ["saque-rapido","Saque Rápido","Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",1],
  ["dueto-improvisado","Dueto Improvisado","PROPOSTO: transferir 1A musical ao parceiro de dueto sem duplicar símbolo. XP de compra PENDENTE.",null],
  ["contratempo","Contratempo","PROPOSTO: interferir na seleção de dados mantidos pelo inimigo; custos e procedimento pendentes. XP de compra PENDENTE.",null],
@@ -403,7 +405,7 @@ const SKILLS=[
  [
   "espalhar-golpe",
   "Golpe Colossal",
-  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma, apenas o principal pode ser atingido se alcançar a DE que o protege. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
+  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
   1
  ],
  [
@@ -704,6 +706,7 @@ const visibleSkillCount=()=>SKILLS.length-HIDDEN_CATALOG_SKILLS.size;
 
 // Facetas servem à navegação: uma associação temática nunca se torna pré-requisito.
 const SKILL_AFFINITY={
+ "explosao-runica":["attr:vigor","attr:inteligencia","practice:armas_conjuracao"],
  "saque-rapido":["attr:agilidade","attr:destreza","practice:armas_conjuracao"],
  "dueto-improvisado":["practice:apresentacao","attr:influencia"],
  "contratempo":["practice:apresentacao","attr:influencia"],
@@ -1026,6 +1029,7 @@ const SKILL_AFFINITY={
  ]
 };
 const SKILL_BRANCHES=[
+ ["criar-item-foco-magia","explosao-runica"],
  // Compra única de Maestria, com Voz e Instrumentos separados.
  ["apresentacao-avancada","pericia-em-instrumentos","maestria-em-apresentacao","voz-encantadora"],
  ["montar","pericia-montaria","montaria-epica"],
@@ -1449,7 +1453,7 @@ const CARD_EFFECTS={
  "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, mantendo custo 1 XP e requisitos Transfusão + Elemento Sangue.",
  "armas-longo-alcance": "Ignora Desvantagens naturais de peso passivamente; ativa a característica do projétil declarado por 1 Coragem.",
  "golpe-fulminante": "Por 1 Coragem: eleva um dado de arma d6→d10, d10→d12 ou d12→2d12; no acerto Pavor válido vale 1 dano por P",
- "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma, apenas o principal pode ser atingido se alcançar a DE que o protege. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
+ "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Ativa Sangramento, Perfuração, Veneno etc. da arma arremessada; arremessar é ação básica",
  "disparo-fulminante": "Por 1 Coragem: eleva um dado de arma d6→d10, d10→d12 ou d12→2d12; no acerto Pavor válido vale 1 dano por P",
  "disparo-multiplo": "Principal recebe dano integral; adicionais no raio de 3 m recebem metade dos Êxitos e 0,5 por P",
@@ -1537,7 +1541,7 @@ const CARD_BRIEFS={
  "terra": "Manipula terreno, dificulta movimentação e ajuda a detectar ameaças pelo sentido sísmico.",
  "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
  "golpe-fulminante": "1 Coragem antes de rolar; eleva um dado de arma corpo a corpo e cada Pavor válido causa 1 dano no acerto, sem impedir sua transferência aos inimigos.",
- "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma, apenas o principal pode ser atingido se alcançar a DE que o protege. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
+ "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Al…",
  "disparo-fulminante": "Técnica somática de arco, besta ou arremesso, exceto armas de fogo. Ativação 1 Coragem (inclusive no crítico): eleva UM dado da arma antes da rolagem (d6→d10, d10→d12 ou d12→2d12); no acerto, cada Pavor não anulado causa 1 dano, preservando risco. Combina com outras técnicas pagas, respeitando 9 dados e 5 Coragens por rodada.…",
  "disparo-multiplo": "A mesma rolagem é comparada à DE de cada alvo. O raio de 3 m é centrado no ALVO PRINCIPAL; cada 1 Coragem permite até dois alvos adicionais, e o custo é consumido mesmo que não se alcance a DE de um deles. O adicional recebe metade do dano de Êxitos, arredondada para baixo, e some…",
@@ -1670,7 +1674,7 @@ const CARD_ACTIVATIONS={
 // Ampliar após revisão autoral de cada Perícia, sem gerar benefícios automaticamente.
 const PLAYER_SKILL_COPY={
  "armas-longo-alcance":{type:"Ativa + benefício passivo","intro":"Você domina o disparo de projéteis e sabe explorar suas características contra as defesas do oponente.","benefits":["Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício.","Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem.","Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação."],"note":"Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.","mechanics":[["vantagens-e-desvantagens","Vantagens e Desvantagens"],["caracteristicas-de-combate","Características de Armas, Golpes e Magias"],["declaracao-de-ataque","Declaração de ataque e Coragem"],["inventario-e-acesso-rapido","Inventário e acesso rápido"]]},
- "espalhar-golpe":{type:"Ativa",intro:"Você executa um golpe de grande amplitude, capaz de atingir diversos adversários ao seu redor.",benefits:["Potência colossal. Cada Coragem investida nesta Perícia concede +1E na rolagem de ataque.","Espalhar golpe. Além do alvo principal, escolha até dois alvos adicionais em um raio de 3 metros centrado em você. Compare E+P válidos com a soma da DE do principal e de todos os adicionais, contando cada formação coordenada uma única vez. Se não alcançar a soma, apenas o principal pode ser atingido, desde que alcance sua DE.","Dano em área. O alvo principal recebe o dano integral. Os alvos adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo. O Pavor válido continua contribuindo para superar a DE total, mas não causa dano aos alvos adicionais, mesmo com Golpe Fulminante ativo. O dano de Pavor de Golpe Fulminante permanece restrito ao alvo principal.","Ampliação. Antes de rolar, você pode gastar mais 1 Coragem para incluir até dois outros alvos dentro da mesma área, respeitando o teto de 5 Coragens por turno. Cada Coragem adicional também concede +1E. O raio permanece fixo."],mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
+ "espalhar-golpe":{type:"Ativa",intro:"Você executa um golpe de grande amplitude, capaz de atingir diversos adversários ao seu redor.",benefits:["Potência colossal. Cada Coragem investida nesta Perícia concede +1E na rolagem de ataque.","Espalhar golpe. Além do alvo principal, escolha até dois alvos adicionais em um raio de 3 metros centrado em você. Compare E+P válidos com a soma da DE do principal e de todos os adicionais, contando cada formação coordenada uma única vez. Se não alcançar a soma completa, atinja progressivamente os adicionais cuja DE acumulada com a do principal seja alcançada por E+T válidos; se a DE do principal não for alcançada, nenhum alvo adicional é atingido.","Dano em área. O alvo principal recebe o dano integral. Os alvos adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo. O Pavor válido continua contribuindo para superar a DE total, mas não causa dano aos alvos adicionais, mesmo com Golpe Fulminante ativo. O dano de Pavor de Golpe Fulminante permanece restrito ao alvo principal.","Ampliação. Antes de rolar, você pode gastar mais 1 Coragem para incluir até dois outros alvos dentro da mesma área, respeitando o teto de 5 Coragens por turno. Cada Coragem adicional também concede +1E. O raio permanece fixo."],mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
  "golpe-fulminante":{type:"Ativa",intro:"Você concentra sua força em um golpe corpo a corpo, elevando o potencial da arma e convertendo o risco em dano.",benefits:["Elevação da arma. Antes de rolar, gaste 1 Coragem para elevar um dado da arma habilitada: d6 → d10, d10 → d12 ou d12 → 2d12. Respeite o limite de 9 dados rolados.","Dano de Pavor. No acerto, cada Pavor mantido e não anulado causa 1 dano em vez da contribuição normal de metade. Esse Pavor continua sendo transferido aos inimigos conforme a regra de transferência.","Combinação de técnicas. Declare e pague esta Perícia junto às demais ativações e recursos antes de rolar. O custo da tentativa permanece na falha; o crítico não dispensa a ativação, mas mantém a recuperação normal de Coragem. Respeite o teto de 5 Coragens por turno."],note:"Para usar: ataque corpo a corpo com dado de arma habilitado. Para arremesso de armas, utilize Disparo Fulminante. Pugilismo satisfaz o requisito de compra, mas não cria um dado de arma para socos sem equipamento.",mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
  "saque-rapido":{type:"Passiva",intro:"Você desenvolveu a habilidade de sacar e trocar suas armas durante o combate sem perder o ritmo de seus golpes.",benefits:["Troca de arma. Ao sacar ou trocar para uma arma de acesso rápido durante um ataque, gaste 1 Antecipar obtido na própria rolagem para atacar sem a penalidade do saque. Sem esse símbolo, aplica-se a Desvantagem Absoluta normal do saque (−1 Êxito).","Arma guardada. Sacar uma arma de dentro do inventário para atacar causa Desvantagem Absoluta (−1 Êxito), mesmo com esta Perícia. Sem Saque Rápido, esse ataque é um Golpe de Sorte (−2 Êxitos).","Acesso rápido. Distribua armas pelo corpo sem ocupar as mãos, respeitando a capacidade de carga. Os itens continuam contando no peso do personagem."],mechanics:[["inventario-e-acesso-rapido","Inventário e armas de acesso rápido"]]},
  "artista-marcial":{
@@ -1746,7 +1750,7 @@ function playerSkillGuide(id){
 }
 
 function skillCompactCard([id,baseName,detail,cost],wizard){
- const name=id==="escudo-arcano"&&state.race==="runa_espinhos"?"Escudo Rúnico":baseName;
+ const name=baseName;
  const racial=racialGrants(state).includes(id),owned=ownsSkill(id),req=skillReq(id),price=skillXpCost(id,cost),affordable=Number.isInteger(price)&&canAfford("skills",price);
  const disabled=racial||!!state.pending||(!owned&&(!!req||!affordable));
  const act=CARD_ACTIVATIONS[id]||(id==="olhos-de-aguia"?"Passiva · sem custo":(/1 Coragem/i.test(detail)?"1 Coragem (quando exigida)":"Passiva / consultar"));
@@ -2683,12 +2687,13 @@ function lifeBands(s=state){
  const extras=vigor+Math.floor(forca/2);
  // Exibir o bônus no segmento superior apenas como convenção técnica de interface.
  // Alocação normativa do +1 nas quatro faixas continua PENDENTE.
- return [1+Math.ceil(extras/2)+companionLifeBonus(s),1+Math.floor(extras/2),1,1];
+ const racial=Number(s.race==="runa_espinhos");
+ return [1+Math.ceil(extras/2)+companionLifeBonus(s),1+Math.floor(extras/2),1+racial,1+racial];
 }
 function maxLife(s=state){return lifeBands(s).reduce((n,k)=>n+k,0);}
 function lifeStage(s=state){
  const bands=lifeBands(s),life=clamp(s.life,0,maxLife(s));
- const id=life===0?"morto":life===1?"inconsciente":life===2?"incapacitado":life<=2+bands[1]?"ferido":"saudavel";
+ const id=life===0?"morto":life<=bands[3]?"inconsciente":life<=bands[3]+bands[2]?"incapacitado":life<=bands[3]+bands[2]+bands[1]?"ferido":"saudavel";
  return {...LIFE_STATES[id],bands,life};
 }
 function maxCourage(s=state){
@@ -2731,6 +2736,7 @@ function xpStepCost(group,k,delta){
 }
 function canAfford(group,cost){return Number.isFinite(cost)&&cost>=0&&xpCosts().free>=cost;}
 function skillReq(id,s=state){
+ if(id==="explosao-runica")return s.race==="runa_espinhos"?null:"Perícia exclusiva de Runa Espinhos.";
  if(id==="saque-rapido"){if((s.attributes.agilidade||0)<2||(s.attributes.destreza||0)<1||(s.practices.armas_conjuracao||0)<2)return "Requer Agilidade 2, Destreza 1 e Disciplina 2.";return null;}
  if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";
  if(id==="maestria-armas-fogo"&&s.race!=="humano")return"Especialização em Armas de Fogo é exclusiva dos Humanos, concedida gratuitamente pela origem.";
@@ -3205,15 +3211,13 @@ function renderRacePanel(){
  if(select)select.value=state.race;
  if(info)info.textContent=c[1]+" "+c[2]+" "+raceCaution();
  if(!panel)return;
- const names=racialGrants(state).map(id=>id==="escudo-arcano"&&state.race==="runa_espinhos"?"Escudo Rúnico":SKILLS.find(row=>row[0]===id)?.[1]||id);
+ const names=racialGrants(state).map(id=>SKILLS.find(row=>row[0]===id)?.[1]||id);
  panel.innerHTML='<strong>'+c[0]+'</strong><p>'+c[1]+'</p>'+(names.length?'<p>Perícias raciais gratuitas: '+esc(names.join(", "))+'.</p>':'')+
  (state.race==="lucker_puro"?'<p><strong>Criar Item de Foco e Magia:</strong> custo de aquisição 0 XP, mas exige Disciplina 1, Inteligência 1 e Artesão 1; deve ser comprado após cumprir os requisitos, não é concedido automaticamente.</p>':'')+
   (raceCaution()?'<p>XP PENDENTE: '+esc(raceCaution())+'</p>':'')+
  (state.race==="lucker_puro"&&!state.pureElement&&state.creationLocked?
   '<label class="fp-wiz-field">Atualizar elemento de origem (uma única escolha gratuita)<select data-race-element="pure"'+(state.pending?' disabled':'')+'>'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label><p><small>O elemento anterior foi preservado nas notas; não há cobrança de XP nem alteração das Perícias compradas.</small></p>':'')+
- (state.race==="runa_espinhos"?'<p><strong>Escudo Rúnico:</strong> Escudo Arcano racial; resistência elemental padrão (0,5 dano por E e 0 dano por P do elemento escolhido) e conversão defensiva de 2P em 1E (somente na barreira). <strong>'+(state.runeShieldFreeUsed?'Uso diário gasto':'1 uso gratuito disponível hoje')+'</strong>. Outras ativações custam 1 Coragem. Não pode equipar armaduras físicas; pode equipar escudos físicos.</p>'+
- '<button type="button" data-action="rune-shield-use"'+(state.runeShieldFreeUsed||!!state.pending?' disabled':'')+'>Marcar ativação gratuita</button> '+
- '<button type="button" data-action="rune-shield-reset"'+(!state.runeShieldFreeUsed||!!state.pending?' disabled':'')+'>Restaurar uso diário</button>'+
+ (state.race==="runa_espinhos"?'<p><strong>Explosão Rúnica:</strong> 2 Coragens; raio mínimo 5 m; amplificação com a Coragem restante e dano integral no conjurador e nos alvos atingidos. <a href="../pericias/explosao-runica.html">Consultar regra</a>. Resolução manual.</p>'+
  (state.runeElements?.[1]?'<p><small>Ficha legada: o segundo elemento '+esc(RUNE_ELEMENTS.find(([id])=>id===state.runeElements[1])?.[1]||state.runeElements[1])+' foi preservado apenas como dado histórico; não é mais gratuito e pode ser comprado separadamente.</small></p>':''):'')+
  (state.race==="humano"?'<p>Perseverança Humana: <strong>'+(state.perseverancaUsed?'Usada':'Disponível')+'</strong> (1 rerrolagem/teste por descanso longo).</p>'+
  '<button type="button" data-action="human-reroll-use"'+(state.perseverancaUsed?' disabled':'')+'>Marcar uso</button> '+
@@ -3787,9 +3791,8 @@ function geneDetailHTML(id,s=state){
  const skill=SKILLS.find(([sid])=>sid===id&&!HIDDEN_CATALOG_SKILLS.has(sid));
  if(!skill)return '<p>Selecione um nó para consultar seus graus e requisitos.</p>';
  const [sid,baseName,baseDetail,baseCost]=skill,cost=skillXpCost(sid,baseCost,s),owned=ownsSkill(sid),racial=racialGrants(state).includes(sid),staged=genePendingSkills.has(sid);
- const name=sid==="escudo-arcano"&&s.race==="runa_espinhos"?"Escudo Rúnico":baseName;
- const detail=sid==="escudo-arcano"&&s.race==="runa_espinhos"?
- "Escudo Rúnico racial: uma ativação gratuita por dia, resistência a um elemento, 2P mantidos para formar 1E de barreira; DE e Integridade E+P convertidos, duração 1 rodada; sem armadura física. Resistência elemental padrão contra o elemento escolhido: cada E do ataque vale 0,5 de dano e P vale 0 dano elemental, preservadas as consequências de Pavor. Arredondamento geral ainda pendente.":baseDetail;
+ const name=baseName;
+ const detail=baseDetail;
  const status=geneSkillStatus(skill,s),reason=skillReq(sid,s);
  const packagePlan=status==="potential"?geneAutoPlan(sid,s):null;
  const playerGuide=playerSkillGuide(sid);
@@ -3829,7 +3832,7 @@ function renderGenetic(){
   ...K.map(([k])=>({type:"know",...sourceGeneInfo("know:"+k,preview)})),
   ...P.map(([k])=>({type:"practice",...sourceGeneInfo("practice:"+k,preview)})),
   ...SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id)).map(row=>({
-   type:"skill",id:row[0],name:row[0]==="escudo-arcano"&&preview.race==="runa_espinhos"?"Escudo Rúnico":row[1],state:geneSkillStatus(row,preview),
+   type:"skill",id:row[0],name:row[1],state:geneSkillStatus(row,preview),
    label:ownsSkill(row[0],preview)?"Adquirida":skillReq(row[0],preview)||"Requisitos e XP"
   }))
  ];
@@ -5961,16 +5964,6 @@ function onClick(event){
  case "wizard-go":wizardSelectStep(Number(button.dataset.step));break;
  case "wizard-finish":wizardFinalize();break;
  case "wizard-portrait":$("portrait-input").click();break;
- case "rune-shield-use":{
-  if(state.race!=="runa_espinhos"||state.runeShieldFreeUsed||state.pending)return;
-  state.runeShieldFreeUsed=true;renderRacePanel();save();
-  toast("Escudo Rúnico: ativação gratuita diária registrada. Faça a rolagem de Disciplina normalmente.");break;
- }
- case "rune-shield-reset":{
-  if(state.race!=="runa_espinhos"||!state.runeShieldFreeUsed||state.pending)return;
-  if(!confirm("Confirmar a renovação do uso diário do Escudo Rúnico?"))return;
-  state.runeShieldFreeUsed=false;renderRacePanel();save();toast("Escudo Rúnico: uso diário restaurado.");break;
- }
  case "human-reroll-use":{
   if(state.race!=="humano"||state.perseverancaUsed||state.pending)return;
   state.perseverancaUsed=true;renderRacePanel();save();toast("Perseverança usada. Rerrole o teste manualmente.");break;

@@ -764,3 +764,6 @@ test("Golpe Colossal: DE coordenada compartilhada é contada uma vez",()=>{const
  assert.equal(manoeuvres.applied.agarradoPor,"a");
  assert.equal(manoeuvres.applied.disarm,true);
  });
+
+ test("Golpe Colossal: acerto progressivo dos adicionais independentes",()=>{const targets=[{id:"b",de:2},{id:"c",de:4},{id:"d",de:2}];assert.deepEqual(colossalOutcomes({e:6,p:2,critical:0,success:true},targets,2).map(x=>[x.success,x.totalDE,x.integrityDamage]),[[true,4,3],[true,8,3],[false,10,0]]);});
+ test("Runa Espinhos: imunidade a condições e faixas inferiores ampliadas",()=>{const c=normalizeCombatant({race:"runa_espinhos",attributes:{vigor:3,forca:2},life:2,statuses:{sangramento:true,envenenado:true}});assert.equal(c.statuses.sangramento,false);assert.equal(c.statuses.envenenado,false);assert.equal(combatHealth(c).id,"inconsciente");assert.equal(combatHealth({...c,life:4}).id,"incapacitado");assert.equal(markCondition(c,"sangramento",true).ok,false);});

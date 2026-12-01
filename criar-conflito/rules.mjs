@@ -65,7 +65,7 @@ export function humanoidRacialGrants(t){
  if(t.race==="humano")return ["maestria-armas-fogo"];
  if(t.race==="lucker_sangue")return ["sangue"];
  if(t.race==="lucker_puro")return PURE_ELEMENT_IDS.includes(t.pureElement)?[t.pureElement]:[];
- if(t.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","escudo-arcano",
+ if(t.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","explosao-runica",
   ...(RUNE_ELEMENT_IDS.includes(t.runeElements?.[0])?[t.runeElements[0]]:[])];
  return [];
 }

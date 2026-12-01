@@ -25,15 +25,15 @@ const shieldBarrier=new Function(
 const canEquipArmor=new Function("state",
  codeBetween("function canEquipArmor(","// Bônus de Maestria em Escudos:")+"\nreturn canEquipArmor;")({});
 
-test("Runa: uma Pericia Elemental gratuita, substituindo a segunda por Escudo Runico",()=>{
+test("Runa: uma Pericia Elemental gratuita, com Explosão Rúnica em vez do Escudo Rúnico",()=>{
  const state={race:"runa_espinhos",runeElements:["fogo","vento"]};
- assert.deepEqual(getGrants(state),["pugilismo","criar-item-foco-magia","escudo-arcano","fogo"]);
+ assert.deepEqual(getGrants(state),["pugilismo","criar-item-foco-magia","explosao-runica","fogo"]);
  for(const id of ["fogo","agua","terra","vento"]){
   const s={race:"runa_espinhos",runeElements:[id,"terra"]};
   const benefits=getGrants(s);
   assert.equal(benefits.length,4,"Tres Pericias preexistentes + 1 elemento");
   assert.equal(benefits.includes(id),true);
-  assert.equal(benefits.includes("escudo-arcano"),true);
+  assert.equal(benefits.includes("explosao-runica"),true);
   assert.equal(benefits.includes("terra"),id==="terra","A segunda escolha nunca gera outra gratuidade");
  }
  assert.equal(getGrants({race:"runa_espinhos",runeElements:["","veneno"]}).length,3,"Sem escolha valida nao recebe segundo elemento");
@@ -64,24 +64,7 @@ test("Escudo Runico: cada par de Pavores validos vira um Exito apenas na barreir
  assert.ok(srd.includes("PENDENTE — resistência do Escudo Rúnico"),"Sem coeficiente inventado");
 });
 
-test("Uso gratuito diario: um registro persistido e renovacao explicitamente manual",()=>{
- assert.ok(app.includes("runeShieldFreeUsed:false"));
- assert.ok(app.includes("s.runeShieldFreeUsed=!!v.runeShieldFreeUsed"));
- assert.ok(app.includes('case "rune-shield-use"'),"Acao de gastar o uso");
- assert.ok(app.includes('case "rune-shield-reset"'),"Acao de restaurar o uso");
- assert.ok(app.includes('data-action="rune-shield-use"'));
- assert.ok(app.includes('data-action="rune-shield-reset"'));
- assert.ok(srd.includes("uma ativação de Escudo Rúnico por dia"));
- assert.ok(srd.includes("1 Coragem"),"Demais ativacoes normais permanecem pagas");
- assert.ok(!app.includes('runeShieldFreeUsed=false;renderRacePanel();save();toast("Perseverança Humana'),"Recursos de outras racas independentes");
-});
-
-test("Codex Genetico e fichas exibem Escudo Runico so para sua origem",()=>{
- assert.ok(app.includes('name:row[0]==="escudo-arcano"&&preview.race==="runa_espinhos"?"Escudo Rúnico":row[1]'));
- assert.ok(app.includes('const name=sid==="escudo-arcano"&&s.race==="runa_espinhos"?"Escudo Rúnico":baseName;'));
- assert.ok(app.includes('const name=id==="escudo-arcano"&&state.race==="runa_espinhos"?"Escudo Rúnico":baseName;'));
- assert.ok(page("escudo-arcano").includes("Escudo Rúnico"));
-});
+test("A antiga variante racial não está disponível na interface",()=>{assert.ok(!app.includes('data-action="rune-shield-use"'));assert.ok(!app.includes('data-action="rune-shield-reset"'));assert.ok(!page("escudo-arcano").includes("Variante racial Escudo Rúnico"));assert.ok(page("explosao-runica").includes("2 Coragens"));});
 
 test("Acido mistura Fogo + Veneno sem compra ou dano extra arbitrario",()=>{
  for(const slug of ["pericia-em-elemento-fogo","pericia-em-elemento-veneno"]){
