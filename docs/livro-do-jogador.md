@@ -3073,11 +3073,51 @@ Este documento concentra regras necessárias **aos jogadores**. Para a ficha jog
 
 ### Do material ao projeto
 
-Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular: materiais essenciais, acabamentos e componentes especiais, com ferramentas e habilitações adequadas. Madeira, osso, metal, couro e elementos podem ser combinados. O tamanho e a densidade determinam o peso; uma lança pesada só de madeira exige cerca de três vezes a madeira de uma leve. Armaduras exigem o dobro de materiais de armas do Grau correspondente, sem obrigar a duplicar cada componente.
+Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular e não exige lista fechada de receitas.
 
-**Materiais:** inferior (degradado), bruto e refinado; resistentes, frágeis, elementais e relíquias podem apresentar propriedades próprias. Cada transição de refinamento/recuperação exige 1h e ferramentas pertinentes. 2 brutos → 1 refinado; 1 refinado degradado → 1 inferior.
+#### Qualidades e tipos de materiais
 
-**Integridade de Fabricação:** armas convencionais 4E × Grau; armaduras e armas de fogo 8E × Grau; golens, abominações, homúnculos e quimeras 16E × Grau; veículos 32E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
+Ao separar materiais para um projeto, identifique o que cada componente é, em que estado se encontra e quais propriedades apresenta. A qualidade (inferior, bruto ou refinado) não é a mesma coisa que o tipo do material, sua raridade, o Grau do produto ou a Durabilidade do equipamento.
+
+| Qualidade | Significado | Aplicação |
+| --- | --- | --- |
+| Inferior | Material degradado ou comprometido. | Pode ser empregado, mas compromete a qualidade do produto; pode ser recuperado. |
+| Bruto | Material coletado ou ainda não beneficiado. | Pode ser preparado ou refinado conforme o projeto. |
+| Refinado | Material preparado para uso. | Duas unidades brutas produzem uma refinada; quando degradada, torna-se inferior, não bruta. |
+
+#### Tipos e propriedades
+
+| Material | Usos possíveis, conforme o projeto |
+| --- | --- |
+| Madeira | Hastes, cabos, armações e estruturas. |
+| Osso | Pontas, empunhaduras e componentes compatíveis. |
+| Metal e minérios | Lâminas, placas, encaixes e mecanismos. |
+| Couro | Forros, tiras, fixações e revestimentos. |
+| Componentes orgânicos | Ingredientes de preparados e componentes vivos, conforme habilitação. |
+| Componentes elementais e relíquias | Aplicações especiais quando as Perícias e o projeto permitirem. |
+
+| Tipo ou propriedade | Como identificar | Exemplo narrativo |
+| --- | --- | --- |
+| Resistente | Material escolhido por sua resistência estrutural. | Metal ou madeira que suporte o esforço da peça. |
+| Frágil | Material suscetível a quebras ou danos. | Cristal que exige cuidado no manuseio. |
+| Elemental | Material associado a um elemento. | Pedra elemental ou componente vinculado a um elemento. |
+| Relíquia | Material ou componente de origem singular. | Fragmento de uma relíquia antiga. |
+
+Resistente, frágil, elemental e relíquia são classificações que podem coexistir com a qualidade. Um cristal elemental pode ser frágil e estar refinado. As descrições são referências narrativas, não conferem automaticamente bônus, novos efeitos ou imunidades. Os efeitos quantitativos dessas classificações e sua relação com as características finais estão em revisão.
+
+#### Refinamento e recuperação
+
+Cada transição de refinamento ou recuperação requer 1 hora de trabalho e ferramentas adequadas. Duas unidades brutas produzem uma refinada; uma unidade refinada degradada se torna inferior. A perda causada por Temor altera a qualidade de uma unidade efetivamente utilizada: não significa que ela desapareça. Utilizar material degradado sem tratamento reduz a qualidade final. A recuperação de inferiores requer ferramentas e tempo; ainda não há proporção definida para recuperá-los. Não reduza automaticamente Grau, dados ou Integridade defensiva do produto por causa da degradação.
+
+#### Planejando a peça
+
+Materiais essenciais, acabamentos e componentes especiais podem ser combinados conforme suas funções. Tamanho, densidade e distribuição influenciam peso e resistência; uma lança pesada só de madeira exige cerca de três vezes a madeira da leve. Armaduras exigem o dobro dos materiais de armas do Grau correspondente, sem duplicar cada componente. A composição não concede dano bruto fixo.
+
+#### Oficinas e ferramentas
+
+**Ferramentas:** kit portátil, ferramentas específicas (mini bigorna, martelo, tenazes, limas, fole, alambique) e oficina adequada. A maleta de ferraria é exemplo de conjunto de ferramentas reais transportáveis, sem preço/Carga ou benefício de oficina definido. Consultar Ferreiro, Ferreiro Elemental, Artesão Avançado e demais habilitações.
+
+A oficina anula metade dos Temores, arredondando o número anulado para cima. Cada Temor remanescente degrada uma unidade empregada; fora da oficina o tempo de fabricação dobra quando viável.
 
 #### Aptidões e habilitações
 
@@ -3096,9 +3136,54 @@ Escolha as três fontes conforme a etapa executada, sem repetir categoria de Apt
 | Casa ou estrutura | Engenharia (referência de aplicação) | Artesão Avançado; Proteção para etapas defensivas quando pertinente |
 | Acampamento ou fortificação | Proteção (referência de aplicação); Engenharia quando pertinente | Artesão Avançado em projetos de fabricação; montar equipamento pronto não é necessariamente fabricá-lo |
 
+#### Integridade de Fabricação
+
+Armas convencionais 4E × Grau; armaduras e armas de fogo 8E × Grau; golens, abominações, homúnculos e quimeras 16E × Grau; veículos 32E × Grau. Acumule Êxitos válidos e tempo trabalhado; Temor não progride e degrada material. Exemplo: 7E acumulados + 3E = 10/12E; 3T em oficina → 2 anulados → 1 unidade degradada. Declare projeto e Grau, escolha ferramentas e Aptidões, registre progresso e tempo, resolva Temores e continue até completar ambos os requisitos. Frequência de rolagens em revisão.
+
+#### Fabricando armas convencionais
+
+Escolha a arma, seu Grau habilitado, categoria de peso e características pretendidas. Defina os componentes essenciais (por exemplo, lâmina, haste ou cabeça), as fixações e os acabamentos; combine materiais conforme a função e densidade. Utilize Artesão + Atributo pertinente. A Perícia Ferreiro habilita as armas Médias e Pesadas G1 e concede +1E em testes de Forja, não em todo teste de Artesão; respeite também as demais habilitações do produto. Não trate a tabela de fabricação como acesso automático a G2–G6.
+
+Uma arma G3 usa 12E acumulados e, na referência linear, pelo menos 3 horas em oficina, com materiais preparados. Uma arma G6 exige 24E e pelo menos 6 horas. O peso resulta da composição, não de um bônus de dano fixo. Uma arma pesada inteiramente de madeira pode exigir cerca de três vezes a madeira da versão leve, sem transformar isso em receita universal.
+
+#### Fabricando armaduras
+
+Planeje a estrutura protetora, os revestimentos e as fixações. Mesmo uma armadura Muito Pesada pode combinar placas metálicas e tiras reforçadas de couro. Utilize Artesão + Atributo pertinente, sem Conhecimento adicional obrigatório para a forja convencional. Ferreiro habilita armaduras Médias e Pesadas G1; outras habilitações e Graus permanecem sujeitos às regras próprias.
+
+Armaduras exigem o dobro do tempo, dos Êxitos e dos materiais de uma arma do mesmo Grau. Uma armadura G3 exige 24E e, pela referência linear, 6 horas; isso não significa duplicar cada componente de uma arma. Integridade de Fabricação é progresso de trabalho, não a Integridade defensiva da peça pronta. Consulte as tabelas de defesa e proteção para suas propriedades em combate.
+
+| Grau | Armas: Êxitos | Armas: tempo mínimo | Armaduras: Êxitos | Armaduras: tempo mínimo |
+| --- | --- | --- | --- | --- |
+| G1 | 4E | 1 h | 8E | 2 h |
+| G2 | 8E | 2 h | 16E | 4 h |
+| G3 | 12E | 3 h | 24E | 6 h |
+| G4 | 16E | 4 h | 32E | 8 h |
+| G5 | 20E | 5 h | 40E | 10 h |
+| G6 | 24E | 6 h | 48E | 12 h |
+
+Tempo em oficina com materiais preparados. Escala linear intermediária em revisão.
+
+#### Conserto e aprimoramento
+
+Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
+
+#### Venenos, antídotos e poções
+
+| Preparado | Conhecimento da etapa de fabricação | Tempo de referência | Habilitação |
+| --- | --- | --- | --- |
+| Veneno | Alquimia | Igual ao das armas do Grau habilitado. | Criar Veneno |
+| Antídoto | Medicina | Em revisão. | Criar Antídoto |
+| Poção de benefício | Medicina | Igual ao das armaduras do Grau habilitado. | Pesquisa Avançada em Poções quando aplicável. |
+
+Utilize Artesão Avançado, Artesão + Atributo + Conhecimento pertinente; Alquimia pode contribuir em etapas próprias. O +1E de Pesquisa Avançada em Poções permanece. Medicamentos em geral: produção por Alquimia e aplicação por Medicina. Preservar requisitos e efeitos de Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções. Êxitos, doses, ingredientes e tempo de antídotos permanecem em revisão.
+
+#### Itens de foco e fabricação elemental
+
+A fabricação de itens de foco utiliza Artesão e requer Criar Item de Foco e Magia. Para armas elementais e pedras elementais, respeite Ferreiro Elemental e seus pré-requisitos, inclusive Extração Elemental e Encantar com Elemento. Escolha suporte e componente elemental adequados à função. A classificação do projeto, combinação técnica específica, tempo, Êxitos, materiais e critérios de Grau desses produtos ainda estão em revisão. Não conceda uma pedra, foco, Perícia elemental ou dados gratuitos ao comprar a Perícia.
+
 #### Tabela geral de projetos
 
-A fabricação não se limita a equipamentos: a mesma estrutura de projetos serve para abrigos, acampamentos, construções, mecanismos, criaturas artificiais e veículos. Determine o que será construído, a complexidade, o Grau pretendido, os materiais e as ferramentas disponíveis. Compare o projeto com referências da tabela geral; não confunda tamanho físico, Grau e complexidade.
+Para projetos sem procedimento próprio, compare a complexidade com as referências. Armas de fogo, criaturas artificiais e veículos conservam as proporções estabelecidas; demais projetos são classificados por comparação. Determine o que será construído, a complexidade, o Grau pretendido, os materiais e as ferramentas disponíveis. Compare o projeto com referências da tabela geral; não confunda tamanho físico, Grau e complexidade.
 
 | Complexidade | Referência | Êxitos por Grau | Horas por Grau | Materiais relativos |
 | --- | --- | --- | --- | --- |
@@ -3124,14 +3209,9 @@ Referências de classificação para o Narrador: um abrigo improvisado ou uma pe
 
 O tempo considera materiais preparados e oficina adequada. A escala linear dos Graus intermediários permanece em revisão. Fora da oficina, o tempo dobra quando o trabalho for viável. Se o tempo mínimo acabar antes de obter os Êxitos necessários, continue trabalhando.
 
-Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
 
-**Ferramentas:** kit portátil, ferramentas específicas (mini bigorna, martelo, tenazes, limas, fole, alambique) e oficina adequada. A maleta de ferraria é exemplo de conjunto de ferramentas reais transportáveis, sem preço/Carga ou benefício de oficina definido. Consultar Ferreiro, Ferreiro Elemental, Artesão Avançado e demais habilitações.
-
-**Preparados:** venenos usam Alquimia; antídotos e poções de benefício usam Medicina, com Artesão Avançado e Atributo pertinente. Alquimia pode contribuir em etapas próprias. Tempos, Êxitos e materiais conforme a tabela geral e suas ressalvas. Preservar Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções.
 
 **Em revisão:** frequência de rolagem, resultados mistos, ordem de anulação com A, escolha e excesso de materiais degradados, quantidades e custos, recuperação, qualidade final, habilitação por Grau, reaproveitamento, estações móveis e transição do reparo. Não combinar o procedimento anterior de reparação com a regra nova.
-
 
 ## Apêndice — Equipamentos Gerais
 
