@@ -174,3 +174,19 @@ IMPLEMENTADO editorialmente: layout imprimível e referência de mesa. NÃO VALI
 
 ## Controle tático — 30/11/2026
 NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recuperação de Caído/Atordoado/buracos por movimento (8 m de referência) ou auxílio. Comparador antigo usa DE do agressor e levantamento por 4 movimentos com −1A enquanto caído. Atualização normativa/editorial concluída, automação e validação funcional pendentes. Não modificar efeitos próprios de afecções ou outras condições.
+
+
+## Fabricação modular — 30/11/2026
+NÃO IMPLEMENTADO: projetos persistentes, progresso de fabricação, tempo mínimo, perdas e consumo de materiais, melhoria de itens, composição mista, integração dos dados de arma à fonte Disciplina e elevação por Grau. Aguardam detalhamento operacional. Não alterar simulador, inventário, IDs ou Foundry nesta etapa de design.
+
+
+## Oficina, conserto e qualidade de materiais — 30/11/2026
+NÃO IMPLEMENTADO: proteção de oficina (anula ceil(T/2)), conserto em metade do tempo com mesma exigência de E, degradação 1 unidade por T, recuperação/refinamento e qualidade resultante. Sem alteração de reparo publicado, inventário, simulador ou Foundry.
+
+
+## Refinamento e Alquimia — 30/11/2026
+NÃO IMPLEMENTADO: transições de qualidade por 1h, fabricação alquímica por tempo correspondente de armas/armaduras e requisitos de ferramentas/estações. Kits existentes apenas inspecionados; nenhum item ou código alterado.
+
+
+## Fabricação — edição do livro
+IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela de E/tempo, esquemas e medidores estáticos, sumário, lista de revisão e bloco Em revisão. NÃO IMPLEMENTADO em ferramentas: cálculo de progressão por Grau, inventário, consumo, projetos ou rolagens. Sem mudança no Foundry.
