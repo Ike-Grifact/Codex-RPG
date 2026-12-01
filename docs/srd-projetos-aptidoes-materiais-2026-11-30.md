@@ -30,3 +30,6 @@ HTML do livro e referência de Aptidões atualizados em branch do PR #244. Class
 
 ## Organização dos apêndices — 30/11/2026
 Decisão editorial do autor: separar Fabricação e Projetos do capítulo de equipamentos, em apêndice após Narrador, imediatamente antes de Equipamentos Gerais. Inventário, Carga, economia, VT e orientações de compra inicial permanecem na criação; tabelas detalhadas, reparos e focos passam para Equipamentos Gerais. Preservar âncoras antigas e novos atalhos no sumário. Autorizada integração à main do PR #244. Sem mudança de mecânicas.
+
+## Esclarecimento editorial — catálogo de Equipamentos Gerais
+Correção editorial posterior: a orientação de mover tabelas detalhadas de equipamento, reparos e focos foi substituída pelo esclarecimento do autor. Esses blocos voltam à sua ordem anterior no capítulo de criação, sem mudanças de regras. Equipamentos Gerais passa a reunir os 100 registros do catálogo do criador, com cinco legados separados. A lista é um retrato do cadastro, não uma nova fonte normativa; divergências devem ser conferidas com SRD vigente.

@@ -296,3 +296,6 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Organização dos apêndices — 30/11/2026
 DEFINIDO — organização editorial autorizada pelo autor: apêndice Fabricação e Projetos após Narrador, antes de Equipamentos Gerais; preservar orientações iniciais de compras e inventário na criação, mover tabelas de consulta e preservar âncoras. Integração à main autorizada para PR #244; PR #243 permanece separado.
+
+## Esclarecimento editorial — catálogo de Equipamentos Gerais
+Esclarecimento autoral: Equipamentos Gerais no apêndice significa o catálogo completo de itens cadastrados, não deslocar as regras e exemplos de equipamento da sequência de criação anteriormente concebida. Restaurado o bloco didático original integralmente; Fabricação e Projetos continua em apêndice após Narrador, antes do catálogo.

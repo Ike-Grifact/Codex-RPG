@@ -211,3 +211,6 @@ IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela
 
 ## Organização dos apêndices — 30/11/2026
 IMPLEMENTADO editorialmente: apêndices separados no HTML unificado, sumário e referência na criação; âncoras antigas preservadas. Sem automação de fabricação, validação visual ou mudança em fichas e Foundry.
+
+## Esclarecimento editorial — catálogo de Equipamentos Gerais
+Correção editorial: restaurada a sequência anterior dos equipamentos, armaduras, reparos e focos no HTML do livro. Apêndice Equipamentos Gerais contém 100 registros (95 não legados e cinco legados) derivados de prototipo-ficha/catalog.js; exibição estática, sem modificar o catálogo, os preços, a loja, fichas ou automações. Verificação de ordem, preservação de âncoras e contagem de registros realizada; publicação do Pages e renderização ainda não verificadas.
