@@ -52,7 +52,8 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "armas-fogo":"arma-pistola","pugilismo":"arma-punhos",
  "maestria-armas-fogo":"arma-pistola","maestria-punhos":"arma-punhos",
  "maestria-espadas":"arma-espada","maestria-adagas":"arma-adaga",
- "maestria-machados":"arma-montante",
+ "maestria-machados":"arma-machado",
+ "artista-marcial":"arma-punhos","golpe-fulminante":"tecnica-fulminante","disparo-fulminante":"tecnica-fulminante","espalhar-golpe":"tecnica-colossal","golpe-baixo":"arma-adaga","disciplina-avancada":"categoria-armas","manejo-perfeito":"arma-espada","maestria-manejo-duplo":"tecnica-manejo-duplo",
  "maestria-hastes":"arma-lanca","maestria-cajados":"arma-lanca",
  "maestria-arcos":"arma-arco","maestria-bestas":"arma-arco",
  "maestria-arremessos":"arma-arremesso","maestria-longo-alcance":"arma-arco",
@@ -70,16 +71,15 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "fogo":"elemento-fogo","agua":"elemento-agua","vento":"elemento-ar","terra":"elemento-terra",
  "sagrado":"elemento-sagrado","sangue":"elemento-sangue","trevas":"elemento-trevas","veneno":"elemento-veneno"
 });
-// Cada Perícia visualmente ativa pertence a uma única constelação temática.
+// Disciplina Avançada tem três representações visuais da mesma Perícia; demais nós são únicos.
 // Esta classificação é independente do catálogo e NÃO é pré-requisito de compra.
 const GENE_CONSTELLATIONS=[
- {id:"escudos",label:"ESCUDOS FÍSICOS",column:0,skills:["maestria-escudos","escudo-refletor","escudo-bumerangue","sacrificio-heroico"]},
- {id:"armas",label:"ARMAS E MANEJO",column:0,skills:["armas-leves","armas-medias","armas-pesadas","maestria-martelos","maestria-adagas","maestria-espadas","maestria-machados","maestria-hastes","maestria-cajados","disciplina-avancada","manejo-perfeito","maestria-manejo-duplo"]},
- {id:"corporal",label:"CORPO A CORPO",column:0,skills:["pugilismo","maestria-punhos","artista-marcial","golpe-fulminante","espalhar-golpe","golpe-baixo","corpo-fechado","dilema"]},
- {id:"furtividade",label:"FURTIVIDADE",column:0,skills:["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","pericia-armadilha"]},
- {id:"disparos",label:"ARMAS DE LONGO ALCANCE",column:0,skills:["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","armas-fogo","maestria-armas-fogo"]},
+ {id:"escudos",label:"PROTEÇÃO",column:0,skills:["maestria-escudos","escudo-refletor","escudo-bumerangue","sacrificio-heroico","corpo-fechado","dilema"]},
+ {id:"armas",label:"CORPO A CORPO E ARMAS",column:0,rowSizes:[4,3,3,4,3],skills:["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-manejo-duplo","manejo-perfeito","disciplina-avancada"]},
+ {id:"furtividade",label:"FURTIVIDADE",column:0,skills:["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
+ {id:"disparos",label:"ARMAS DE LONGO ALCANCE",column:0,skills:["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","armas-fogo","maestria-armas-fogo","disciplina-avancada"]},
  {id:"cavalaria",label:"CAVALARIA E MONTARIAS",column:0,skills:["montar","pericia-montaria","montaria-epica"]},
- {id:"conjuracao",label:"CONJURAÇÃO",column:1,skills:["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico"]},
+ {id:"conjuracao",label:"CONJURAÇÃO",column:1,skills:["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico","disciplina-avancada"]},
  {id:"elementos",label:"ELEMENTOS",column:1,skills:["fogo","agua","vento","terra","sagrado","veneno","sangue","trevas","improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental"]},
  {id:"psiquico",label:"PSÍQUICO E ESFERAS",column:1,skills:["invocar-esfera-espiritual","passo-etereo","absorver-esferas","disparo-esferas-espirituais","impacto-psiquico"]},
  {id:"natureza",label:"NATUREZA E DRUIDISMO",column:1,skills:["domar-criatura-pequena","domar-criatura-media","domar-criatura-grande","pericia-druidica"]},
@@ -98,7 +98,7 @@ const GENE_CONSTELLATIONS=[
 // Famílias maiores permanecem nas laterais; quatro grupos ocupam os espaços
 // acima e abaixo das fontes, fechando o anel sem cobrir as cartas centrais.
 const ORBIT_LANES=Object.freeze([
- {x:44,ids:["armas","corporal","furtividade"]},
+ {x:44,ids:["armas","furtividade"]},
  {x:590,ids:["disparos","conjuracao","elementos"]},
  {x:2290,ids:["natureza","alquimia","apresentacao","artesao","coleta"]},
  {x:2836,ids:["conhecimentos-avancados","influencia","atletismo"]}
@@ -119,17 +119,21 @@ function position(nodes,branches=[]){
    if(node){node.x=sourceCenters[group];node.y=BASE_Y+i*ROW;}
   }
  }
- // Cada Perícia pertence a uma única constelação. As famílias sem nós visíveis
+ // Repetições de Disciplina Avançada são cópias de apresentação, sem compra duplicada. As famílias sem nós visíveis
  // permanecem fora do SVG, mas os espaços de sua órbita são preservados.
  const seen=new Set();
  const definitions=GENE_CONSTELLATIONS.map(def=>{
-  const members=def.skills.filter(id=>!seen.has(id)&&byId.get(id)?.type==="skill").map(id=>{seen.add(id);return byId.get(id);});
+  const members=def.skills.filter(id=>(!seen.has(id)||id==="disciplina-avancada")&&byId.get(id)?.type==="skill").map(id=>{const node=byId.get(id),duplicate=seen.has(id);seen.add(id);return duplicate?{...node}:node;});
   return {...def,nodes:members};
  });
  const unknown=nodes.filter(n=>n.type==="skill"&&!seen.has(n.id)).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
  if(unknown.length)definitions.push({id:"outros",label:"OUTRAS PERÍCIAS",nodes:unknown});
  const byFamily=new Map(definitions.map(def=>[def.id,def]));
- const rowsFor=def=>Math.max(1,Math.ceil(def.skills?.length?def.skills.length/3:def.nodes.length/3));
+ const rowsFor=def=>def.rowSizes?.length||Math.max(1,Math.ceil(def.skills?.length?def.skills.length/3:def.nodes.length/3));
+ const rowLayout=(family)=>{
+  if(!family.rowSizes)return Array.from({length:Math.ceil(family.nodes.length/3)},(_,i)=>family.nodes.slice(i*3,i*3+3));
+  let offset=0;return family.rowSizes.map(size=>{const ids=family.skills.slice(offset,offset+size);offset+=size;return ids.map(id=>family.nodes.find(n=>n.id===id)).filter(Boolean);});
+ };
  const heightFor=def=>166+(rowsFor(def)-1)*ORBIT_ROW;
  const centerY=BASE_Y+ROW*2.5,groups=[];
  let bottom=BASE_Y+ROW*6+140;
@@ -141,13 +145,12 @@ function position(nodes,branches=[]){
    const fullHeight=heightFor(family);
    const visible=family.nodes;
    if(visible.length){
-    visible.forEach((node,i)=>{
-     const row=Math.floor(i/3),count=Math.min(3,visible.length-row*3),inRow=i-row*3;
-     node.x=Math.round(lane.x+ORBIT_WIDTH/2+(inRow-(count-1)/2)*160);
-     node.y=top+88+row*ORBIT_ROW;
-     node.geneFamily=family.id;
-    });
-    const activeHeight=Math.min(fullHeight,166+(Math.ceil(visible.length/3)-1)*ORBIT_ROW);
+    const rows=rowLayout(family).filter(row=>row.length);
+    rows.forEach((members,row)=>members.forEach((node,i)=>{
+     node.x=Math.round(lane.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===4?122:160));
+     node.y=top+88+row*ORBIT_ROW;node.geneFamily=family.id;
+    }));
+    const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
     groups.push({id:family.id,label:family.label,x:lane.x,y:top,width:ORBIT_WIDTH,height:activeHeight,nodes:visible});
    }
    top+=fullHeight+ORBIT_GAP;
@@ -255,7 +258,7 @@ function skill(n){
  // Letras pequenas e em até duas linhas; full name no title e aria-label.
  const lines=splitSkillLabel(n.name,16);
  const label=lines.map((line,i)=>'<tspan x="'+n.x+'" dy="'+(i?18:0)+'">'+esc(line)+'</tspan>').join("");
- const pictogram=GENE_SKILL_PICTOGRAMS[n.id];
+ const pictogram=GENE_SKILL_PICTOGRAMS[n.id]||window.CODEX_SKILL_PRESENTATION?.byId?.[n.id]?.icon;
  const smallIcon=pictogram?
   '<image class="fp-gene-skill-pictogram" href="../assets/icons/codex/'+pictogram+'.svg" x="'+(n.x-16)+'" y="'+(n.y-16)+'" width="32" height="32" pointer-events="none" aria-hidden="true"/>':"";
  return '<g class="fp-gene-node fp-gene-skill is-'+n.state+(n.selected?' is-selected':'')+'" data-gene-id="'+esc(n.id)+'" data-gene-family="'+esc(n.geneFamily||"outros")+'" data-gene-icon-key="'+esc(n.id)+'" role="button" tabindex="0" aria-label="'+esc(n.name)+' '+(n.state==="owned"?"adquirida":n.state==="available"?"disponível":n.state==="potential"?"XP suficiente, requisitos pendentes":"ramificação futura")+'">'+
@@ -285,12 +288,13 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
    '<text class="fp-gene-constellation-title" x="'+(family.x+65)+'" y="'+(family.y+34)+'">'+esc(family.label)+'</text></g>';
   const members=family.nodes;
   members.forEach((n,i)=>{
-   if(i%3>0&&Math.floor(i/3)===Math.floor((i-1)/3)){
+   if(i>0&&members[i-1].y===n.y){
     const prev=members[i-1],active=selected===prev.id||selected===n.id;
     svg+=edge(prev,n,"fp-gene-skill-link"+(active?" is-related":""));
    }
-   if(i>=3){
-    const prev=members[i-3],active=selected===prev.id||selected===n.id;
+   const previous=members.filter(p=>p.y<n.y).sort((a,b)=>b.y-a.y||Math.abs(a.x-n.x)-Math.abs(b.x-n.x))[0];
+   if(previous){
+    const prev=previous,active=selected===prev.id||selected===n.id;
     // Domar e Druídica ocupam a mesma área temática, mas são ramos independentes.
     if(family.id!=="natureza"||(![prev.id,n.id].includes("pericia-druidica")))
      svg+=edge(prev,n,"fp-gene-skill-link"+(active?" is-related":""));
@@ -307,11 +311,11 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
     if((sourcesAffinity[source.id]||[]).includes(active.key))svg+=edge(active,source,"active");
    }
   }else if(active.type==="skill"){
-   for(const source of (affinity[active.id]||[]).slice(0,4))svg+=edge(active,byId.get(source),"active");
+   for(const copy of groups.flatMap(f=>f.nodes).filter(n=>n.id===active.id))for(const source of (affinity[active.id]||[]).slice(0,4))svg+=edge(copy,byId.get(source),"active");
   }
  }
  for(const n of nodes.filter(n=>n.type!=="skill"))svg+=card({...n,selected:n.id===selected},edit);
- const skills=nodes.filter(n=>n.type==="skill");
+ const skills=groups.flatMap(family=>family.nodes);
  svg+='<text class="fp-gene-column-title is-skills" x="'+SOURCE_CENTER_X+'" y="'+(BASE_Y+ROW*6+3)+'" text-anchor="middle">PERÍCIAS · ÓRBITAS TEMÁTICAS</text>';
  if(!skills.length)svg+='<text class="fp-gene-empty-text" x="'+SOURCE_CENTER_X+'" y="'+(BASE_Y+ROW*6+170)+'" text-anchor="middle">Nenhuma Perícia disponível. Desenvolva fontes ou mostre as futuras.</text>';
  for(const n of skills)svg+=skill({...n,selected:n.id===selected});
