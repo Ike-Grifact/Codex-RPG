@@ -932,8 +932,9 @@ Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa 
 **Benefícios de origem**
 
 - Vigor 1 e Força 1 automáticos, sem custo de XP.
-- Pugilismo, Criar Item de Foco e Magia e Escudo Rúnico gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
-- Escudo Rúnico: uma ativação de custo-base zero por dia; as demais têm custo-base de 1 Coragem. A barreira concede resistência a um elemento habilitado por utilização, não imunidade; a rolagem e eventuais custos adicionais permanecem.
+- Pugilismo, Criar Item de Foco e Magia e Explosão Rúnica gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
+- **Sangue Elemental e fisiologia:** Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente.
+- **Explosão Rúnica:** Pague 2 Coragens ao declarar a Explosão Rúnica. Você pode investir toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do limite convencional de 5 por turno, respeitando os limites de dados. Cargas de foco aceleram a conjuração conforme as regras normais. Ignore Desvantagens externas da conjuração, exceto as decorrentes do estado de Vida. A explosão é centrada em você, com raio mínimo de 5 m, ampliável conforme a magia e o elemento. Priorize um alvo principal e acumule as DE dos demais alvos na área; se E+T válidos não alcançarem a soma completa, atinja apenas o subconjunto alcançado, sempre priorizando o principal. Cada formação coordenada conta uma vez. Você e todos os alvos atingidos recebem o dano integral dos Êxitos e metade do Temor válido; não compare sua própria DE. Resolva individualmente as proteções e a perda de Vida. Se a conjuração não for instantânea, os alvos podem Antecipar para tentar se proteger com escudos. O dano pode deixá-lo Inconsciente ou matá-lo; a morte não é automática. [Consultar Perícia](../pericias/explosao-runica.html).
 
 **Vantagens:** XP reduzido em Vigor e Força.
 
@@ -948,7 +949,7 @@ Use este resumo para comparar as origens depois de conhecer cada povo. As coluna
 | Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
 | Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; um elemento e Foco a 0 XP mediante requisitos. |
 | Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
-| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Escudo Rúnico; sem armadura física. |
+| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Explosão Rúnica; sem armadura física. |
 
 Os Graus 1 (primeiro dado aprimorado da Aptidão) indicados acima são adquiridos gratuitamente, por 0 XP. Uma Perícia de origem gratuita não concede outros graus ou Perícias automaticamente e não dispensa os custos de ativação ou as condições de utilização, salvo exceções expressamente descritas. As demais Aptidões seguem os custos normais.
 
@@ -1547,7 +1548,7 @@ A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando
 
 ##### Outros efeitos do descanso
 
-O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativação gratuita diária. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
+O descanso longo renova Perseverança Humana. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
 
 [Consultar detalhes e pendências no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
 
@@ -2342,8 +2343,6 @@ São **exemplos narrativos**, não um catálogo de bônus ou vulnerabilidades au
 
 ### Defesas elementais [DEFINIDO / PENDENTE]
 
-**Escudo Rúnico [DEFINIDO — v0.85]:** a resistência a um elemento escolhido tem o mesmo coeficiente da resistência elemental comum: **cada E do ataque vale 0,5 de dano e cada T vale 0 dano desse elemento**, sem apagar o Temor e suas consequências. Não concede imunidade; arredondamento universal de frações continua pendente. [SRD v0.85](srd-continuidade-v0.85.md).
-
 - Resistência aos **dois** elementos: metade do dano dos Êxitos, Temor não causa dano.
 - Imunidade ao **principal**, mas não ao secundário: metade dos Êxitos, sem componente de dano de Temor.
 - Imunidade aos **dois** elementos: dano elemental zero.
@@ -2353,13 +2352,6 @@ São **exemplos narrativos**, não um catálogo de bônus ou vulnerabilidades au
 Sagrado e Trevas possuem vulnerabilidade mútua. Veneno e Psique não possuem fraquezas elementais universais. A matriz de fraquezas naturais, arredondamentos de metades e efeitos mistos ainda possui pendências.
 
 **Magia extraordinária:** o Grau 7 está em estudo. Técnicas específicas já definidas que usam d20 conservam suas próprias regras.
-
-
-### Escudo Rúnico e resistência elemental
-
-O **Escudo Rúnico (Escudo Arcano racial) + um elemento** protege a barreira contra **um elemento habilitado escolhido para aquele uso**. Nessa resistência, cada Êxito do ataque provoca **0,5 dano por E, 0 dano por T**; a parcela de Temor não causa dano elemental, mas seus símbolos continuam gerando Pressão, risco e demais consequências. Resistência não é imunidade e não se estende a outros elementos.
-
-Na formação da barreira, a habilidade racial pode converter **2T em 1E**, sem apagar os riscos da rolagem; essa conversão não cria uma segunda redução de dano. A primeira ativação diária é gratuita em Coragem e as demais custam **1 Coragem**, preservando ampliações próprias. Frações de dano são mantidas até existir um critério geral de arredondamento.
 
 
 As habilitações e efeitos específicos de Perícias de conjuração estão no aprofundamento.
@@ -2667,7 +2659,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 | **Especialização em Disciplina** | **1** | **Disciplina 3** | **Somente em ação com Disciplina**, combina +1 Atributo, Conhecimento ou Prática pertinente |
 | **Manejo Perfeito — Armas Corpo a Corpo** | **1** | **Especialização em Disciplina (Disciplina 3) + Destreza 2** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Golpe Certo (+2E no total, não +3E)** |
 | **Golpe Fulminante** | **1** | **Disciplina 2 + Força 2 + Armas Leves, Médias, Pesadas ou Pugilismo** | **1 Coragem antes de rolar:** eleva um dado da arma (d6→d10; d10→d12; d12→2d12). No acerto, cada Temor não anulado causa 1 dano em vez de metade, respeitando 9 dados |
-| **Golpe Colossal** | **1** | **Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1** | Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+T válidos devem alcançar a soma das DE do principal e dos adicionais; se não alcançar a soma, apenas o principal pode ser atingido se superar sua DE. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Temor. Raio fixo; teto de 5 Coragens por turno. |
+| **Golpe Colossal** | **1** | **Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1** | Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+T válidos devem alcançar a soma das DE do principal e dos adicionais; se não alcançar a soma completa, acerta progressivamente os adicionais cuja DE acumulada seja alcançada, sempre priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Temor. Raio fixo; teto de 5 Coragens por turno. |
 | **Pugilismo** | **1** | **Disciplina 1 + Força 2 + Destreza 1** | Ativa; soco de peso Médio por padrão. Por 1 Coragem antes da rolagem, altere para Leve ou Pesado. |
 | **Artista Marcial** | **1** | **Disciplina 2 + Destreza 2 + Atletismo 1 + Pugilismo** | 1 Coragem por tentativa ou sem custo adicional ao ativar Pugilismo; no acerto, **uma** manobra: Empurrar, Agarrar, Derrubar ou Desarmar |
 | **Maestria em Arremesso de Armas** | **1** | **Perícia em Armas Leves + Força 2 + Destreza 2 + Agilidade 1** | Arremesso de Arma Leve a 24 m, alojamento e consequências por resultado (ver Armas) |
@@ -2722,7 +2714,7 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 
 <a id="golpe-colossal-regra"></a>
 
-**Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não atingir a soma, só o principal pode ser acertado, desde que alcance a DE que o protege. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
+**Golpe Colossal:** Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1; 1 XP; Ativa. Declare o alvo principal, os adicionais e todas as ativações antes de rolar. Cada Coragem investida nesta Perícia concede +1E e permite selecionar até dois alvos adicionais em um raio fixo de 3 m centrado no atacante. O gasto total de Coragem no turno continua limitado a 5. A mesma rolagem, com E+T válidos, deve alcançar a soma das DE do principal e de todos os adicionais declarados para atingir todos; se não alcançar essa soma, só o principal pode ser acertado, desde que o resultado alcance a DE que o protege, individual ou coordenada. Se falhar contra o principal, nenhum alvo é atingido. O principal conserva dano integral; cada adicional atingido recebe exclusivamente metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor, inclusive com Golpe Fulminante. Mantêm-se o multiplicador crítico antes do arredondamento, a declaração antecipada e a despesa mesmo em falha. Não duplicar Temor, recuperação crítica ou características da arma. Contra integrantes da mesma formação coordenada, utilize a DE coordenada uma única vez, inclusive se houver vários alvos daquela formação na área. Para atingir todos os alvos de formações ou fichas independentes distintas, some as respectivas DE sem duplicar a defesa de uma mesma formação. Se não alcançar a soma completa, atinja progressivamente os adicionais cuja DE acumulada com a do principal seja alcançada por E+T válidos; se a DE do principal não for alcançada, nenhum alvo adicional é atingido. Ao atingir a DE necessária, o principal sofre dano normal e os adicionais atingidos sofrem dano reduzido. Distribuição de Temor e dano à Vida dos adicionais permanecem pendentes.
 
 Golpe Fulminante e Golpe Colossal podem ser combinados, respeitando os custos de ativação de cada Perícia e o limite de gasto de Coragem por turno.
 
