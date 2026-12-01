@@ -27,14 +27,14 @@ const TRAIN_COST=[0,2,4,8,16,32,64];
 const TRAIN_DISCOUNT=[0,1,3,6,9,18,32];
 const TRAIN_ELEVATED=[0,3,6,12,24,48,96];
 const RACES={
- humano:["Humano","Perseverança Humana + Especialização em Armas de Fogo inicial gratuita (não concede Perícia em Armas de Fogo).","Sem custos raciais adicionais."],
- lucker_sangue:["Lucker de Sangue","Perícia em Elemento Sangue gratuita; linhagem exclusiva de Transfusão Sanguinária (que não é gratuita).","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
- lucker_puro:["Lucker Puro","Criar Item de Foco e Magia custa 0 XP somente após cumprir Disciplina 1, Inteligência 1 e Artesão 1; um elemento gratuito à escolha: Fogo, Água, Ar, Terra ou Sagrado. Veneno, Sangue e Trevas não são opções iniciais.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
- runa_espinhos:["Runa Espinhos","Pugilismo, Criar Item de Foco e Magia, um elemento (Ar/Água/Terra/Fogo) e Explosão Rúnica gratuitos. Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente. Não pode usar armadura física; pode equipar escudos físicos normalmente.","Vigor/Força: desconto; Agilidade/Destreza: faixa elevada."]
+ humano:["Humano","Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo gratuitas desde a criação.","Sem custos raciais adicionais."],
+ lucker_sangue:["Lucker de Sangue","Perícia em Elemento Sangue e Transfusão Sanguinária gratuitas desde a criação; Transfusão Sanguinária exclusiva desta linhagem.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
+ lucker_puro:["Lucker Puro","Criar Item de Foco e Magia custa 0 XP somente após cumprir Disciplina 1, Inteligência 1 e Artesão 1; Sagrado gratuito e mais um elemento básico gratuito à escolha: Fogo, Água, Ar ou Terra. Veneno, Sangue e Trevas não são opções iniciais.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
+ runa_espinhos:["Runa Espinhos","16 XP iniciais (1 XP adicional racial). Pugilismo, Criar Item de Foco e Magia, um elemento (Ar/Água/Terra/Fogo) e Explosão Rúnica gratuitos. Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente. Não pode usar armadura física; pode equipar escudos físicos normalmente.","Vigor/Força: desconto; Agilidade/Destreza: faixa elevada."]
 };
-// v0.94: Lucker Puro escolhe um elemento básico ou Sagrado; especiais não são gratuitos.
+// Lucker Puro: Sagrado automático + escolha de um elemento básico.
 // Vento é o identificador interno da Perícia em Ar.
-const PURE_ELEMENTS=[["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],["sagrado","Sagrado"]];
+const PURE_ELEMENTS=[["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"]];
 const RUNE_ELEMENTS=[["vento","Ar"],["agua","Água"],["terra","Terra"],["fogo","Fogo"]];
 // Regra racial: conversão dos símbolos que compõem a barreira; não modifica a
 // rolagem original, Pressão nem outros gastos de Pavor.
@@ -45,15 +45,15 @@ function runeShieldBarrier(successes,pavores){
  return {E:E+pairs,P:P%2,de:E+pairs+P%2,integrity:E+pairs+P%2,convertedPairs:pairs};
 }
 function racialGrants(s=state){
- if(s.race==="humano")return ["maestria-armas-fogo"];
- if(s.race==="lucker_sangue")return ["sangue"];
- if(s.race==="lucker_puro")return PURE_ELEMENTS.some(([id])=>id===s.pureElement)?[s.pureElement]:[];
+ if(s.race==="humano")return ["armas-fogo","maestria-armas-fogo"];
+ if(s.race==="lucker_sangue")return ["sangue","transfusao-sanguinaria"];
+ if(s.race==="lucker_puro")return ["sagrado",...(PURE_ELEMENTS.some(([id])=>id===s.pureElement)?[s.pureElement]:[])];
  if(s.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","explosao-runica",
   ...((s.runeElements||[]).slice(0,1).filter(id=>RUNE_ELEMENTS.some(([k])=>k===id)))];
  return [];
 }
 // Lucker Puro isenta somente o preço de Foco: requisitos e compra permanecem.
-function skillXpCost(id,baseCost,s=state){return (s.race==="lucker_puro"&&id==="criar-item-foco-magia")||(s.race==="humano"&&id==="maestria-armas-fogo")?0:baseCost;}
+function skillXpCost(id,baseCost,s=state){return racialGrants(s).includes(id)||(s.race==="lucker_puro"&&id==="criar-item-foco-magia")?0:baseCost;}
 function ownsSkill(id,s=state){
  if(id==="explosao-runica")return s.race==="runa_espinhos";
  if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return false;
@@ -133,7 +133,8 @@ function raceCaution(s=state){return "";} // Nenhum multiplicador racial pendent
 
 const CREATE_BUDGET={attr:15,training:15,skills:15,total:15}; // DEFINIDO PARA PLAYTEST (21/11/2026): 15 XP globais; após compras mínimas 1+2 XP, saldo livre.
 const XP_LEVEL_REFERENCE=[0,15,28,37,46,56,66,77,88,100,112,125,138,152,166,181,196,212,228,245,260]; // DEFINIDO PARA O PLAYTEST (21/11/2026): 15 XP no nível 1 e teto acumulado 260 XP no nível 20; demais níveis preservados.
-const MAX_EARNED_XP=XP_LEVEL_REFERENCE[20]-CREATE_BUDGET.total; // 245 XP novos concedíveis (260 totais − 15 iniciais).
+function initialXP(s=state){return CREATE_BUDGET.total+Number(s.race==="runa_espinhos");}
+function maxEarnedXP(s=state){return XP_LEVEL_REFERENCE[20]-initialXP(s);} // Preserva teto 260.
 // Todas as especializações Avançadas de Conhecimentos e Práticas exigem Grau 3
 // na respectiva fonte e custam 1 XP; outras exigências históricas permanecem.
 const ADVANCED_SOURCE_DEFS=[{"id":"disciplina-avancada","group":"practice","key":"armas_conjuracao","label":"Disciplina"},{"id":"furtividade-avancada","group":"practice","key":"furtividade","label":"Furtividade"},{"id":"medicina-avancada","group":"know","key":"medicina","label":"Medicina"},{"id":"protecao-avancada","name":"Proteção Avançada","group":"know","key":"protecao","label":"Proteção","ref":"k:protecao:3"},{"id":"astronomia-avancada","name":"Astronomia Avançada","group":"know","key":"astronomia","label":"Astronomia","ref":"k:astronomia:3"},{"id":"alquimia-avancada","name":"Alquimia Avançada","group":"know","key":"alquimia","label":"Alquimia","ref":"k:alquimia:3"},{"id":"engenharia-avancada","name":"Engenharia Avançada","group":"know","key":"engenharia","label":"Engenharia","ref":"k:engenharia:3"},{"id":"erudicao-avancada","name":"Erudição Avançada","group":"know","key":"erudicao","label":"Erudição","ref":"k:erudicao:3"},{"id":"atletismo-avancado","name":"Atletismo Avançado","group":"practice","key":"atletismo","label":"Atletismo","ref":"p:atletismo:3"},{"id":"artesao-avancado","name":"Artesão Avançado","group":"practice","key":"artesao","label":"Artesão","ref":"p:artesao:3"},{"id":"apresentacao-avancada","name":"Apresentação Avançada","group":"practice","key":"apresentacao","label":"Apresentação","ref":"p:apresentacao:3"},{"id":"coleta-avancada","name":"Coleta Avançada","group":"practice","key":"coleta","label":"Coleta","ref":"p:coleta:3"}];
@@ -219,8 +220,8 @@ const SKILLS=[
  ],
  ...WEAPON_MASTERY_TYPES.map(({id,name,family,activationReq})=>[
   id,name,
-  (family==="fogo"?"Custo nominal 1 XP; exclusiva de Humanos e concedida gratuitamente pela origem. ":APPROVED_WEAPON_MASTERY_PURCHASE[id]?"1 XP. Requisitos de compra: "+APPROVED_WEAPON_MASTERY_PURCHASE[id]+". ":"1 XP. Requisitos de compra ainda PENDENTES. ")+"Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige "+activationReq+" para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
-  1
+  (family==="fogo"?"0 XP; exclusiva de Humanos e concedida pela origem. ":APPROVED_WEAPON_MASTERY_PURCHASE[id]?"1 XP. Requisitos de compra: "+APPROVED_WEAPON_MASTERY_PURCHASE[id]+". ":"1 XP. Requisitos de compra ainda PENDENTES. ")+"Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige "+activationReq+" para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+  family==="fogo"?0:1
  ]),
  [
   "combate",
@@ -358,7 +359,7 @@ const SKILLS=[
   "trevas",
   "Perícia em Elemento Trevas",
   "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
-  2
+  3
  ],
  [
   "armas-leves",
@@ -513,8 +514,8 @@ const SKILLS=[
  [
   "transfusao-sanguinaria",
   "Transfusão Sanguinária (exclusiva Lucker de Sangue)",
-  "Exclusiva de Lucker de Sangue; compra 1 XP, exige Transfusão e Perícia em Elemento Sangue. Não é concedida pela origem. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
-  1
+  "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Não concede Transfusão separadamente; exigência de Transfusão prévia para uso permanece pendente. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+  0
  ],
  [
   "armas-longo-alcance",
@@ -1333,7 +1334,7 @@ const CARD_REQUIREMENTS={
  "sangue": "Disciplina 2, Inteligência 2",
  "trevas": "Disciplina 2, Inteligência 2",
  "criar-antidoto": "Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2 + Criar Veneno",
- "transfusao-sanguinaria": "Lucker de Sangue (exclusiva) + Transfusão + Perícia em Elemento Sangue",
+ "transfusao-sanguinaria": "Origem Lucker de Sangue (exclusiva); aquisição automática",
  "armas-longo-alcance": "Disciplina 1 + Destreza 2",
  "olhos-de-aguia": "Destreza 3 + Disciplina 3 + Armas de Longo Alcance OU Armas de Fogo",
  "golpe-fulminante": "Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo",
@@ -1368,7 +1369,7 @@ const CARD_REQUIREMENTS={
  "maestria-arremessos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-punhos":"1 XP; compra: Força 1 + Agilidade 1 + Destreza 1 + Vigor 1. Ativação exige Pugilismo.",
  "maestria-longo-alcance":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
- "maestria-armas-fogo":"Origem Humano: 0 XP por concessão racial (nominal 1 XP); Perícia em Armas de Fogo para ativar.",
+ "maestria-armas-fogo":"Origem Humano: 0 XP por concessão racial; Perícia em Armas de Fogo para ativar.",
  "ferreiro": "Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (exige Artesão 3)",
  "ferreiro-elemental": "Ferreiro + Inteligência 2 + Destreza 2 + Improviso Elemental + Criar Item de Foco e Magia + Encantar com Elemento",
  "resistencia-a-fogo": "Ferreiro Elemental + Perícia em Elemento Fogo + Vigor 2",
@@ -1450,7 +1451,7 @@ const CARD_EFFECTS={
  "criar-veneno": "Produz venenos; 1 dose por arma e 1 acúmulo por efeito ativado",
  "criar-antidoto": "Fabrica Antídoto; cada dose não diluída remove 1 acúmulo de Envenenamento",
  "transfusao": "Transfere 1 Vida ou aplica Antídoto à distância.",
- "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, mantendo custo 1 XP e requisitos Transfusão + Elemento Sangue.",
+ "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, concedida por 0 XP; condições de uso permanecem.",
  "armas-longo-alcance": "Ignora Desvantagens naturais de peso passivamente; ativa a característica do projétil declarado por 1 Coragem.",
  "golpe-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
@@ -1534,7 +1535,7 @@ const CARD_BRIEFS={
  "criar-antidoto": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos f…",
  "criar-veneno": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se…",
  "transfusao": "Perícia separada, utilizável em combate: transfere exatamente 1 Vida do Hemomante ao aliado ou leva Antídoto à distância consumindo doses.",
- "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 1 XP; exige Transfusão + Elemento Sangue. Conjuração ativa; 3 marcas inimigas por 1 Vida; compra prévia de Transfusão pendente.",
+ "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 0 XP; concedida na criação. Conjuração ativa; 3 marcas inimigas por 1 Vida; compra prévia de Transfusão pendente.",
  "fogo": "SRD v0.76: G1 disparo convencional; G2 Queimar causa E+P à Integridade; G3 Derreter mantém esse dano e acrescenta só 1 Vida direta, não dobrada no crítico. Áreas e custos mantidos; validação dos Graus pelo Narrador.",
  "agua": "Manipula água, produz congelamento leve e abre efeitos de perfuração nos Graus superiores, com os custos pertinentes.",
  "vento": "Manipula deslocamento e correntes de ar, incluindo autoempurrão, formas em L e X e outras curvas por caminhos abertos para tirar alvos de cobertura; alcance, DE e procedimentos pendentes.",
@@ -1571,7 +1572,7 @@ const CARD_BRIEFS={
  "maestria-arremessos":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-punhos":"1 XP; exige Força 1, Agilidade 1, Destreza 1 e Vigor 1 para comprar; Pugilismo para ativar. Acerto 1 efeito grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-longo-alcance":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
- "maestria-armas-fogo":"Concedida ao Humano (0 XP racial; nominal 1 XP). Acerto: 1 grátis; crítico: 2 grátis + terceira por 1 Coragem.",
+ "maestria-armas-fogo":"Concedida ao Humano (0 XP racial). Acerto: 1 grátis; crítico: 2 grátis + terceira por 1 Coragem.",
  "ferreiro": "1 XP; requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3). +1E somente em teste de Forja; armas e armaduras Médias/Pesadas G1, conserto/modificação de armas e preparação de minérios/metais. Fabricação automática pendente.",
  "ferreiro-elemental": "1 XP; requer Ferreiro, Inteligência 2, Destreza 2, Improviso Elemental, Criar Item de Foco e Magia e Encantar com Elemento. Cria armas elementais e pedras elementais; receitas e automação pendentes.",
  "resistencia-a-fogo": "1 XP. Exige Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2. O portador reduz à metade o dano de Fogo à Vida, sem proteger a armadura. O +1 de Vida direta de Derreter é 0, enquanto E+P à Integridade permanece normal. Frações e interações pendentes.",
@@ -2361,7 +2362,7 @@ function load(){
   // Persistir mudanças somente quando a ficha realmente precisou ser corrigida,
   // evitando repetir remoção/aviso sem necessidade. XP é recontado nas compras.
   save();
-  toast(racialElementMigrated?"Lucker Puro: Sangue, Trevas e Veneno não são mais elementos iniciais gratuitos. Escolha Fogo, Água, Ar, Terra ou Sagrado; Perícias compradas foram preservadas.":racialGrantMigrated?"Lucker Puro corrigido: Inteligência + Destreza G1 gratuitos; Influência manual preservada.":migrated?"Ficha do antigo criador migrada. Dados originais preservados; confira as anotações.":
+  toast(racialElementMigrated?"Lucker Puro: Sangue, Trevas e Veneno não são mais elementos iniciais gratuitos. Sagrado é gratuito; escolha Fogo, Água, Ar ou Terra; Perícias compradas foram preservadas.":racialGrantMigrated?"Lucker Puro corrigido: Inteligência + Destreza G1 gratuitos; Influência manual preservada.":migrated?"Ficha do antigo criador migrada. Dados originais preservados; confira as anotações.":
    "Perícia descontinuada removida da ficha. XP investido liberado para redistribuição.");
  }
 }
@@ -2706,13 +2707,13 @@ function rawCreationCosts(s=state){
   training:K.reduce((n,[k])=>n+racialCostTable("know",k,s)[s.knowledges[k]||0],0)+P.reduce((n,[k])=>n+racialCostTable("practice",k,s)[s.practices[k]||0],0),
   skills:s.skills.reduce((n,id)=>n+skillXpCost(id,SKILLS.find(x=>x[0]===id)?.[3]||0,s),0)};
 }
-function unusedInitialXP(spent){return Math.max(0,CREATE_BUDGET.total-(spent.attr+spent.training+spent.skills));}
+function unusedInitialXP(spent,s=state){return Math.max(0,initialXP(s)-(spent.attr+spent.training+spent.skills));}
 function xpCosts(s=state){
  const spent=rawCreationCosts(s),attributes=spent.attr,training=spent.training,skills=spent.skills,total=attributes+training+skills;
- const initialCarryover=s.creationLocked&&s.creationBudgetSnapshot?unusedInitialXP(s.creationBudgetSnapshot):
-  Math.max(0,CREATE_BUDGET.total-total);
- const free=s.creationLocked?CREATE_BUDGET.total+(s.xpEarned||0)+(s.legacyXPRefund||0)-total:CREATE_BUDGET.total-total;
- const generalSpent=Math.max(0,total-CREATE_BUDGET.total);
+ const initialCarryover=s.creationLocked&&s.creationBudgetSnapshot?unusedInitialXP(s.creationBudgetSnapshot,s):
+  Math.max(0,initialXP(s)-total);
+ const free=s.creationLocked?initialXP(s)+(s.xpEarned||0)+(s.legacyXPRefund||0)-total:initialXP(s)-total;
+ const generalSpent=Math.max(0,total-initialXP(s));
  return {attributes,training,skills,total,generalSpent,free,initialCarryover,
   initialRemaining:Math.max(0,initialCarryover-generalSpent),
   evolutionRemaining:Math.max(0,(s.xpEarned||0)+(s.legacyXPRefund||0)-generalSpent)};
@@ -2872,16 +2873,16 @@ function renderXP(){
  $("lock-creation").disabled=state.creationLocked||!!state.pending||x.free<0||!hasStarterSources()||!raceChoicesComplete();
  $("lock-creation").textContent=state.creationLocked?"Criação concluída ✓":"Concluir criação";
  $("level-up").disabled=state.level>=20||!!state.pending||x.free<0;
- $("xp-award").disabled=!!state.pending||(state.xpEarned||0)>=MAX_EARNED_XP;
+ $("xp-award").disabled=!!state.pending||(state.xpEarned||0)>=maxEarnedXP();
  $("xp-next-level").textContent=state.level>=20?"Nível máximo":XP_LEVEL_REFERENCE[state.level+1]+" XP*";
  for(const [type,used,id] of [["attr",x.attributes,"xp-attr"],["training",x.training,"xp-training"],["skills",x.skills,"xp-skill"]]){
-  const cap=CREATE_BUDGET.total;
-  $(id+"-caption").textContent=used+" XP (orçamento global: "+CREATE_BUDGET.total+" XP)";
+  const cap=initialXP();
+  $(id+"-caption").textContent=used+" XP (orçamento global: "+initialXP()+" XP)";
   const bar=$(id+"-bar");bar.style.width=Math.min(100,used/cap*100)+"%";bar.classList.toggle("over",used>cap);
  }
- $("xp-feedback").textContent=x.free<0?"Saldo excedido no orçamento do playtest de "+CREATE_BUDGET.total+" XP. Investimentos anteriores foram preservados: revise as compras antes de continuar.":
- CREATE_BUDGET.total+" XP iniciais compartilhados; teto de playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais no nível 20 ("+MAX_EARNED_XP+" XP de evolução). "+x.total+" investidos, "+x.free+" disponíveis. "+
-  ((state.xpEarned||0)>MAX_EARNED_XP?"Ficha legada acima do teto: XP preservado, novas concessões bloqueadas. ":"")+
+ $("xp-feedback").textContent=x.free<0?"Saldo excedido no orçamento do playtest de "+initialXP()+" XP. Investimentos anteriores foram preservados: revise as compras antes de continuar.":
+ initialXP()+" XP iniciais compartilhados; teto de playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais no nível 20 ("+maxEarnedXP()+" XP de evolução). "+x.total+" investidos, "+x.free+" disponíveis. "+
+  ((state.xpEarned||0)>maxEarnedXP()?"Ficha legada acima do teto: XP preservado, novas concessões bloqueadas. ":"")+
   (editMode?"Edição: correções dependem do Narrador.":"Os requisitos individuais permanecem válidos.");
  $("char-level").value=state.level;
 }
@@ -3132,7 +3133,7 @@ function raceBenefitsForm(){
  const sources=free.length?'<p><strong>Grau 1 de origem (0 XP): '+esc(free.join(" + "))+'</strong>. Outros Atributos devem ser comprados.</p>':'<p>Nenhum Atributo concedido automaticamente nesta raça.</p>';
  const extras=racialExtraG1(),repair=extras.length?
   '<div><p>Há '+extras.length+' Atributo(s) extra(s) em G1. Eles não são benefícios automáticos desta raça; podem ser compras ou resíduos de fichas anteriores.</p><button type="button" class="fp-secondary" data-action="wizard-racial-repair">Revisar graus extras</button></div>':"";
- const pure=state.race==="lucker_puro"?'<label class="fp-wiz-field">Elemento inicial gratuito (Fogo, Água, Ar, Terra ou Sagrado)<select data-race-element="pure">'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label>':'';
+ const pure=state.race==="lucker_puro"?'<label class="fp-wiz-field">Sagrado gratuito + escolha um elemento básico (Fogo, Água, Ar ou Terra)<select data-race-element="pure">'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label>':'';
  const rune=state.race==="runa_espinhos"?'<label class="fp-wiz-field">Elemento inicial (1 gratuito)<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'';
  return pure+rune+'<div class="fp-wiz-reminder fp-wiz-race-info"><b>'+c[0]+'</b><p>'+c[1]+'</p><p>'+c[2]+'</p>'+sources+'<p>Benefícios raciais em Perícias não concedem outros Graus; graus superiores seguem a tabela.</p>'+repair+'</div>';
 }
@@ -3200,8 +3201,7 @@ function changeRaceElement(key,value){
  if(key==="pure"&&state.race==="lucker_puro"&&(value===""||PURE_ELEMENTS.some(([id])=>id===value)))state.pureElement=value;
  else if(key==="rune-0"&&state.race==="runa_espinhos"&&(value===""||RUNE_ELEMENTS.some(([id])=>id===value)))state.runeElements[0]=value;
  else return;
- const duplicated=state.skills.some(id=>racialGrants(state).includes(id));
- if(duplicated||dependentsValid(state)){
+ if(dependentsValid(state)){
   state.pureElement=oldPure;state.runeElements=oldRune;toast("Elementos devem ser diferentes e não podem duplicar compras.");render();return;
  }
  render();save();
@@ -3216,7 +3216,7 @@ function renderRacePanel(){
  (state.race==="lucker_puro"?'<p><strong>Criar Item de Foco e Magia:</strong> custo de aquisição 0 XP, mas exige Disciplina 1, Inteligência 1 e Artesão 1; deve ser comprado após cumprir os requisitos, não é concedido automaticamente.</p>':'')+
   (raceCaution()?'<p>XP PENDENTE: '+esc(raceCaution())+'</p>':'')+
  (state.race==="lucker_puro"&&!state.pureElement&&state.creationLocked?
-  '<label class="fp-wiz-field">Atualizar elemento de origem (uma única escolha gratuita)<select data-race-element="pure"'+(state.pending?' disabled':'')+'>'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label><p><small>O elemento anterior foi preservado nas notas; não há cobrança de XP nem alteração das Perícias compradas.</small></p>':'')+
+  '<label class="fp-wiz-field">Escolher o elemento básico gratuito (Sagrado já concedido)<select data-race-element="pure"'+(state.pending?' disabled':'')+'>'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label><p><small>Sagrado é concedido automaticamente. Escolha o elemento básico; Perícias compradas permanecem na ficha e concessões não consomem XP.</small></p>':'')+
  (state.race==="runa_espinhos"?'<p><strong>Explosão Rúnica:</strong> 2 Coragens; raio mínimo 5 m; amplificação com a Coragem restante e dano integral no conjurador e nos alvos atingidos. <a href="../pericias/explosao-runica.html">Consultar regra</a>. Resolução manual.</p>'+
  (state.runeElements?.[1]?'<p><small>Ficha legada: o segundo elemento '+esc(RUNE_ELEMENTS.find(([id])=>id===state.runeElements[1])?.[1]||state.runeElements[1])+' foi preservado apenas como dado histórico; não é mais gratuito e pode ser comprado separadamente.</small></p>':''):'')+
  (state.race==="humano"?'<p>Perseverança Humana: <strong>'+(state.perseverancaUsed?'Usada':'Disponível')+'</strong> (1 rerrolagem/teste por descanso longo).</p>'+
@@ -3460,7 +3460,7 @@ function renderHemomancy(){
   h.spilled<3?"Exige 3 marcas de sangue inimigo disponível.":"Registrar conjuração já resolvida com o Narrador.";
  $("hemo-transfusion-state").textContent=state.race!=="lucker_sangue"?"Transfusão Sanguinária é exclusiva dos Luckers de Sangue, não disponível para esta origem.":ownsSkill("transfusao-sanguinaria")?
   "Perícia adquirida. Registro somente após resolver a conjuração com o Narrador.":
-  "Protótipo: 1 XP, requisitos Transfusão + Elemento Sangue; aquisição de Transfusão ainda pendente.";
+  "Concessão racial gratuita; procedimento de uso e relação com Transfusão permanecem pendentes.";
 }
 function geneLayout(mapId,detailId){
  return '<div class="fp-gene-layout fp-gene-creator-layout">'+
@@ -3985,8 +3985,8 @@ function wizardFinalize(){
  if(!hasStarterSources()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
   if(!raceChoicesComplete()){toast("Escolha os elementos raciais iniciais para concluir.");wizardStep=0;renderWizard();return;}
  const xp=xpCosts();
- if(xp.free<0){toast("O investimento ultrapassa "+CREATE_BUDGET.total+" XP.");return;}
- if(!confirm("Concluir a criação usando "+xp.total+" dos "+CREATE_BUDGET.total+" XP? "+xp.free+" XP restante ficará disponível para progressão."))return;
+ if(xp.free<0){toast("O investimento ultrapassa "+initialXP()+" XP.");return;}
+ if(!confirm("Concluir a criação usando "+xp.total+" dos "+initialXP()+" XP? "+xp.free+" XP restante ficará disponível para progressão."))return;
  const residual=lockCreation();if(residual===null)return;
  viewMode="sheet";sheetPage="play";wizardStep=4;wizardReached=4;wizardPersist();
  syncFields();render();save();toast("Aprendiz criado! XP livre: "+residual+".");
@@ -4071,7 +4071,7 @@ function wizardBuild(){
  const status='<div class="fp-wiz-starter-status" aria-label="Compras mínimas">'+
   '<span class="'+(attrOK?'is-ready':'')+'">'+(attrOK?'✓':'○')+' Atributo grau 1</span>'+
   '<span class="'+(trainingOK?'is-ready':'')+'">'+(trainingOK?'✓':'○')+' Conhecimento ou Prática grau 1</span>'+
-  '<span class="fp-wiz-starter-xp">Saldo <strong>'+xpCosts().free+'</strong> / '+CREATE_BUDGET.total+' XP (total experimental)</span></div>';
+  '<span class="fp-wiz-starter-xp">Saldo <strong>'+xpCosts().free+'</strong> / '+initialXP()+' XP (total experimental)</span></div>';
  const confirmedHint='<div class="fp-wiz-creation-confirmed" role="status"><strong>Etapa 3 · Distribuição livre de XP</strong><span>As escolhas iniciais já estão registradas no Codex Genético. Desenvolva outros graus e Perícias pelo mapa ou use as listas opcionais.</span></div>';
  if(wizardMode==="genetic")return confirmedHint+switcher+
   geneBudgetPanel()+
@@ -4142,7 +4142,7 @@ function wizardEquipment(){
    '</div></details>';
  }).join("");
  const owned=state.items.length?state.items.map(it=>'<div class="fp-wiz-owned-item"><span><strong>'+esc(it.name)+'</strong><small>G'+it.grade+' · '+esc(it.type)+' · '+(it.equipped?'Equipado':'No inventário')+'</small></span><button type="button" data-action="equip" data-id="'+esc(it.id)+'">'+(it.equipped?'Guardar':'Equipar')+'</button></div>').join(""):'<p>Nenhum equipamento comprado. Você pode continuar sem comprar itens.</p>';
- return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. São <strong>20 VT iniciais experimentais</strong>, separados dos '+CREATE_BUDGET.total+' XP.</p></div>'+
+ return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. São <strong>20 VT iniciais experimentais</strong>, separados dos '+initialXP()+' XP.</p></div>'+
  '<div class="fp-wiz-vt-stats"><div><small>VT INICIAIS</small><strong>'+STARTING_VT+'</strong></div><div><small>VT DISPONÍVEIS</small><strong>'+remaining+'</strong></div><div><small>VT GASTOS</small><strong>'+spent+'</strong></div></div>'+
  '<section class="fp-wiz-vt-section"><h4>Distribuição inicial dos recursos</h4><p>São cinco recursos de Grau 1; a distribuição inicial sugerida é de 4 unidades para cada. Você pode alterá-la antes da primeira compra.</p><div class="fp-wiz-vt-grid">'+resources+'</div>'+
  '<div class="fp-wiz-vt-actions"><strong>'+sum+(editable?' / '+STARTING_VT+' VT distribuídos':' VT restantes')+'</strong>'+(editable?'<button type="button" data-action="wizard-vt-allocate"'+(sum!==STARTING_VT?' disabled':'')+'>Confirmar distribuição</button>':'<span>Distribuição já consolidada.</span>')+'</div></section>'+
@@ -4168,7 +4168,7 @@ function wizardReview(){
   '<section data-source-group="know"><h4>Conhecimentos</h4><ul>'+sourceSummary("know",K)+'</ul></section>'+
   '<section data-source-group="practice"><h4>Práticas</h4><ul>'+sourceSummary("practice",P)+'</ul></section>'+
   '<section><h4>Perícias</h4><ul>'+skillList+'</ul></section></div>'+
-  '<div class="fp-wiz-reminder"><strong>'+CREATE_BUDGET.total+' XP iniciais · orçamento compartilhado</strong>'+
+  '<div class="fp-wiz-reminder"><strong>'+initialXP()+' XP iniciais · orçamento compartilhado</strong>'+
   '<p>Atributos: '+x.attributes+' XP · Formação: '+x.training+' XP · Perícias: '+x.skills+' XP · saldo: '+x.free+' XP. Ao menos um Atributo e um Conhecimento ou Prática precisam alcançar Grau 1.</p></div>'+
   '<div class="fp-wiz-reminder"><strong>Patrimônio inicial · '+walletValue()+' VT restantes</strong>'+
   '<p>20 VT experimentais para escambo. Itens adquiridos: '+(state.items.length?state.items.map(it=>esc(it.name)).join(", "):"nenhum")+'. É possível começar sem equipamentos comprados.</p></div>'+
@@ -4179,7 +4179,7 @@ function wizardOverview(){
  return '<div class="fp-wiz-summary-top"><small>SEU PERSONAGEM</small><strong>'+esc(state.name||"Novo Aprendiz")+'</strong>'+
   '<p>'+esc(state.concept||"Seu caminho ainda está por ser escrito")+' · '+esc(RACES[state.race]?.[0]||"Humano")+'</p></div>'+
   '<div class="fp-wiz-sidebar-title">XP · CODIFICAÇÃO</div>'+
-  '<div class="fp-wiz-summary-total"><span>INVESTIDOS</span><strong>'+x.total+' / '+CREATE_BUDGET.total+' XP</strong></div>'+
+  '<div class="fp-wiz-summary-total"><span>INVESTIDOS</span><strong>'+x.total+' / '+initialXP()+' XP</strong></div>'+
   '<div class="fp-wiz-budget-row"><span>Atributos</span><b>'+x.attributes+' XP</b></div>'+
   '<div class="fp-wiz-budget-row"><span>Conhecimentos e Práticas</span><b>'+x.training+' XP</b></div>'+
   '<div class="fp-wiz-budget-row"><span>Perícias</span><b>'+x.skills+' XP</b></div>'+
@@ -6415,7 +6415,7 @@ function bind(){
   if(state.pending){toast("Finalize a rolagem antes de conceder XP.");return;}
   const amount=Math.floor(Number($("xp-award-amount").value));
   if(!Number.isSafeInteger(amount)||amount<1||amount>9999){toast("Informe de 1 a 9999 XP.");return;}
-  if(state.xpEarned+amount>MAX_EARNED_XP){toast("Teto do playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais, com até "+MAX_EARNED_XP+" XP após a criação. Fichas antigas preservadas.");return;}
+  if(state.xpEarned+amount>maxEarnedXP()){toast("Teto do playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais, com até "+maxEarnedXP()+" XP após a criação. Fichas antigas preservadas.");return;}
   if(!state.creationLocked){lockCreation();toast("Criação concluída com saldo inicial não gasto livre.");}
   state.xpEarned+=amount;
   state.xpHistory.unshift({at:new Date().toISOString(),amount,note:"XP concedidos manualmente"});
