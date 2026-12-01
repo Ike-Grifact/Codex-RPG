@@ -152,16 +152,16 @@ test("ficha concluída com escolha racial antiga permite apenas uma regularizaç
  const end=source.indexOf("function renderRacePanel(",begin);
  assert.ok(begin>0&&end>begin);
  const fragment=source.slice(begin,end);
- const valid=[["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],["sagrado","Sagrado"]];
+ const valid=[["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"]];
  const original=character("lucker_puro",{pureElement:"",creationLocked:true,pending:null});
  let saves=0,renders=0;
  const edit=new Function("state","PURE_ELEMENTS","RUNE_ELEMENTS","racialGrants","dependentsValid","toast","render","save",
   fragment+";return changeRaceElement;")(original,valid,[],racialGrants,()=>null,()=>{},()=>{renders++;},()=>{saves++;});
- edit("pure","sagrado");
- assert.equal(original.pureElement,"sagrado");
+ edit("pure","terra");
+ assert.equal(original.pureElement,"terra");
  assert.equal(saves,1);assert.equal(renders,1);
  edit("pure","fogo");
- assert.equal(original.pureElement,"sagrado","Após regularização não pode trocar de benefício gratuito na ficha concluída");
+ assert.equal(original.pureElement,"terra","Após regularização não pode trocar de benefício gratuito na ficha concluída");
  const blocked=character("lucker_puro",{pureElement:"",creationLocked:true,pending:{roll:true}});
  const blockedEdit=new Function("state","PURE_ELEMENTS","RUNE_ELEMENTS","racialGrants","dependentsValid","toast","render","save",
   fragment+";return changeRaceElement;")(blocked,valid,[],racialGrants,()=>null,()=>{},()=>{},()=>{});
@@ -221,8 +221,8 @@ test("v0.79: 15 XP no nível 1, 260 XP no nível 20; níveis 2-20 preservados",(
  assert.equal(xp[20]-xp[1],245);
  assert.match(source,/const CREATE_BUDGET=\{attr:15,training:15,skills:15,total:15\}/);
  assert.ok(xp.every((n,i)=>i===0||n>xp[i-1]));
- assert.match(source,/MAX_EARNED_XP=XP_LEVEL_REFERENCE\[20\]-CREATE_BUDGET\.total/);
- assert.match(source,/state\.xpEarned\+amount>MAX_EARNED_XP/);
+ assert.match(source,/return XP_LEVEL_REFERENCE\[20\]-initialXP\(s\)/);
+ assert.match(source,/state\.xpEarned\+amount>maxEarnedXP\(\)/);
  assert.match(source,/s\.xpEarned=clamp\(Math\.floor\(v\.xpEarned\?\?v\.xp\?\?0\),0,1000000\)/);
 });
 test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
@@ -235,7 +235,7 @@ test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
   ["pugilismo","Pugilismo","",1],
   ["disciplina-avancada","Disciplina Avançada","",1],
   ["vento","Perícia em Elemento Ar","",1],
-  ["trevas","Perícia em Elemento Trevas","",2]
+  ["trevas","Perícia em Elemento Trevas","",3]
  ];
  const calculate=new Function("racialCostTable","SKILLS","skillXpCost",sourceLists+"\n"+accounting+"\nreturn rawCreationCosts;")(racialCostTable,SKILLS,skillXpCost);
  const sangue=calculate(character("lucker_sangue",{
@@ -263,9 +263,9 @@ test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
   attributes:{inteligencia:2},practices:{armas_conjuracao:2,artesao:1},
   skills:["criar-item-foco-magia","disciplina-avancada","vento","trevas"]
  }));
- assert.deepEqual(build,{attr:3,training:6,skills:5});
- assert.equal(build.attr+build.training+build.skills,14);
- assert.equal(15-(build.attr+build.training+build.skills),1); // build de 14 XP: sobra 1 XP atual
+ assert.deepEqual(build,{attr:3,training:6,skills:6});
+ assert.equal(build.attr+build.training+build.skills,15);
+ assert.equal(15-(build.attr+build.training+build.skills),0); // Trevas agora custa 3 XP
 });
 
 test("origem é a raça na etapa de identidade e na ficha final, sem seletor duplicado",()=>{

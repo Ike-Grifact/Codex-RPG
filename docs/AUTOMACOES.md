@@ -233,3 +233,7 @@ IMPLEMENTADO: ficha web e comparador elevam Disciplina, preservam contribuição
 
 ## Constelação Raciais — 01/12/2026
 IMPLEMENTADO visualmente: ramo Raciais, Perseverança Humana consultável como benefício sem compra, referências de especializações e ícone. Não alteradas concessões, custos, uso de Perseverança ou salvamentos. DIVERGÊNCIA recuperada: concessões v0.132 de Armas de Fogo e Transfusão Sanguinária ainda não migradas aos criadores. Migração de compras legadas permanece pendente; Foundry preservado.
+
+
+## Distribuição de XP racial — 01/12/2026
+IMPLEMENTADO: concessões automáticas de Humanos e Sangue conforme v0.132; Puros recebem Sagrado e um básico, Foco condicionado; Runa 16 XP iniciais, teto acumulado 260; Trevas 3 XP; exclusivas raciais 0 XP. Saldo recalculado sem remover compras de Trevas. Testes isolados de concessões, custo e teto; suíte completa, visual e migração de fichas reais não validadas. Foundry preservado.

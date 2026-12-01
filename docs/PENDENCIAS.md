@@ -174,3 +174,7 @@ DEFINIDO: elevação de Disciplina (Golpe/Disparo Fulminante), incluindo Pugilis
 
 ## Auditoria de concessões raciais — 01/12/2026
 DIVERGÊNCIA DE IMPLEMENTAÇÃO (não design): v0.132 aprova Armas de Fogo e Transfusão Sanguinária gratuitas e automáticas, mas a ficha e Criar Conflito ainda concedem apenas Especialização em Armas de Fogo e Sangue, respectivamente. Corrigir na sincronização de criação; preservar compras anteriores até decidir migração/reembolso. Também conferir a isenção condicional de Foco do Lucker Puro no catálogo compartilhado (helper interno o inclui como concessão). Não alterar orçamento de criação sem aprovação. Pendente avaliação de XP líquido por build e benefícios exclusivos.
+
+
+## Distribuição de XP racial — 01/12/2026
+A decisão acima resolve a divergência de concessões v0.132 nos criadores. PENDENTE: validação de fichas antigas (incluindo Sagrado como escolha única e novo custo de Trevas), conferência visual desktop/celular e política de migração no Foundry (fora do escopo). Testar equilíbrio assimétrico no nível 1. Relação entre Transfusão prévia e uso da Transfusão Sanguinária permanece pendente; a aquisição racial é DEFINIDA.
