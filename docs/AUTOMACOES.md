@@ -225,3 +225,7 @@ IMPLEMENTADO editorialmente no HTML e no espelho interno: materiais, qualidade, 
 
 ## Modalidades de ataque e CC — 01/12/2026
 IMPLEMENTADO EDITORIALMENTE no livro; NÃO IMPLEMENTADO nas automações: seleção da modalidade antes da rolagem, DE integral, dano e Integridade híbridos reduzidos separadamente, reaplicação pelo maior valor após modalidade, manutenção das penalidades na libertação. Foundry não alterado. Validação visual e integração com simulador pendentes.
+
+
+## Fulminantes e mapa — 01/12/2026
+IMPLEMENTADO: ficha web e comparador elevam Disciplina, preservam contribuição da arma e permitem Golpe Fulminante desarmado com Pugilismo. Dano de Temor preservado. Catálogo compartilhado atualizado; Criar Conflito não tinha fluxo de ativação Fulminante específico, não foi acrescentado um fluxo novo. Teste isolado de composição armado/desarmado e layout do mapa aprovado; suíte completa, interação real e renderização pendentes. Foundry não alterado.

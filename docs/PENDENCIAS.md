@@ -166,3 +166,7 @@ Seção HTML criada em branch revisável. Oficina portátil e mini bigorna apres
 
 ## Modalidades de ataque e CC — 01/12/2026
 DEFINIDO: ofensiva, controle puro e híbrida (50% dano e 50% Integridade, arredondados para baixo), DE integral e libertação com penalidades vigentes. Não reabrir durante revisão editorial. Pendente de validação em mesa: reaplicação de controle puro e economia de ações; sincronizar verbetes e automações durante revisão de Perícias e Mecânicas. Procedimentos próprios preservados.
+
+
+## Fulminantes e mapa — 01/12/2026
+DEFINIDO: elevação de Disciplina (Golpe/Disparo Fulminante), incluindo Pugilismo desarmado; reorganização visual aprovada. Não reabrir a regra antiga do dado isolado. Pendente validação E2E e visual, sincronização do atlas estático do livro na próxima revisão editorial e progressão de dados das armas conforme fabricação modular (não alterada nesta etapa).
