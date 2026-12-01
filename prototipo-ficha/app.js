@@ -4299,9 +4299,9 @@ function vitalHelpDetails(kind){
  const levelBonus=Number(state.level>=5)+Number(state.level>=10)+Number(state.level>=20);
  const entries={
  life:["Vida e estados","A Vida atual define a condição "+health.label+". Em zero, o personagem morre.",
- "Máxima: 4 + Vigor ("+(a.vigor||0)+") + ⌊Força ("+(a.forca||0)+") / 2⌋ = "+maxLife()+". Faixas: "+health.bands.join(" / ")+".",
+ "Máxima: 4 + Vigor ("+(a.vigor||0)+") + ⌊Força ("+(a.forca||0)+") / 2⌋"+(state.race==="runa_espinhos"?" + 2 racial":"")+" = "+maxLife()+". Faixas: "+health.bands.join(" / ")+".",
  "SRD Playtest Nível 1 v1.0 · Vida e estados."],
- courage:["Coragem","Reserva usada para preparar dados e ativar efeitos. Até 5 Coragens podem ser gastas numa única rolagem.",
+ courage:["Coragem","Reserva usada para preparar dados e ativar efeitos. Até 5 Coragens podem ser gastas numa única rolagem, exceto a amplificação da Explosão Rúnica, resolvida manualmente.",
  "Teto: 10 + "+levelBonus+" pelos níveis 5, 10 e 20 já alcançados = "+maxCourage()+". Críticos recuperam 1 ou 2; descanso longo recupera Vigor + 1, até o teto.",
  "SRD Playtest Nível 1 v1.0 · Seção 2."],
  defense:["DE Defensiva","Dificuldade que o atacante precisa alcançar em todas as defesas. Teto da DE base 8 e total com modificadores limitado a 9.",

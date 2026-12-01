@@ -214,7 +214,7 @@ Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas
 
 ### Outros efeitos do descanso
 
-O descanso longo renova Perseverança Humana. Escudo Rúnico mantém sua ativação gratuita diária. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
+O descanso longo renova Perseverança Humana. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
 
 PENDENTE: acúmulo de Recobrar Coragem com recuperação natural, interação com reparo exclusivo e recuperação geral de cargas de foco. Demais pendências nas páginas de Mecânicas e SRD v0.178.
 
