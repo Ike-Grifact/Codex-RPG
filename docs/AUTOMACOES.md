@@ -208,3 +208,6 @@ IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela
 
 ## Projetos, Aptidões e materiais relativos — 30/11/2026
 [Registro autoral](srd-projetos-aptidoes-materiais-2026-11-30.md). IMPLEMENTADO editorialmente: tabela geral, classificação e combinação de fontes no livro HTML, verbetes e SRD. NÃO IMPLEMENTADO nas ferramentas: projetos, validação de fontes por etapa, quantidades, cooperação, progresso persistente. Sem alteração de compras, inventário, Foundry ou fichas. Validação visual e playtest pendentes.
+
+## Organização dos apêndices — 30/11/2026
+IMPLEMENTADO editorialmente: apêndices separados no HTML unificado, sumário e referência na criação; âncoras antigas preservadas. Sem automação de fabricação, validação visual ou mudança em fichas e Foundry.

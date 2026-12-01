@@ -293,3 +293,6 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 
 ## Projetos, Aptidões e materiais relativos — 30/11/2026
 [Registro autoral](srd-projetos-aptidoes-materiais-2026-11-30.md). DEFINIDO — decisão autoral: requisitos de execução por tipo de projeto, Artesão Avançado para combinação técnica nos demais projetos, forja/armadura sem Conhecimento adicional obrigatório. Engenharia em armas de fogo e veículos, Alquimia em venenos e componentes pertinentes, Medicina em antídotos e poções; golens e outras criaturas artificiais admitem fontes variadas conforme a construção. Generalizar tabela a casas, acampamentos e demais projetos; proporções relativas de materiais seguem referências já citadas. Interpretação operacional: quatro faixas 1×/2×/4×/8×, sem fixar unidade universal; exemplos de classificação e módulos propostos. Preservar requisitos de compra e habilitações específicas.
+
+## Organização dos apêndices — 30/11/2026
+DEFINIDO — organização editorial autorizada pelo autor: apêndice Fabricação e Projetos após Narrador, antes de Equipamentos Gerais; preservar orientações iniciais de compras e inventário na criação, mover tabelas de consulta e preservar âncoras. Integração à main autorizada para PR #244; PR #243 permanece separado.

@@ -27,3 +27,6 @@ Casas e estruturas: Engenharia; Proteção para etapas defensivas pertinentes. A
 ## Estado editorial e implementação
 
 HTML do livro e referência de Aptidões atualizados em branch do PR #244. Classificação de construções e módulos, quantidade-base, equivalências, detalhes de focos e produtos, tempos intermediários e requisitos específicos em revisão. Não modificar compras, inventário, simuladores, Foundry ou automações. Validação estática apenas.
+
+## Organização dos apêndices — 30/11/2026
+Decisão editorial do autor: separar Fabricação e Projetos do capítulo de equipamentos, em apêndice após Narrador, imediatamente antes de Equipamentos Gerais. Inventário, Carga, economia, VT e orientações de compra inicial permanecem na criação; tabelas detalhadas, reparos e focos passam para Equipamentos Gerais. Preservar âncoras antigas e novos atalhos no sumário. Autorizada integração à main do PR #244. Sem mudança de mecânicas.
