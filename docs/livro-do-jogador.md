@@ -1182,6 +1182,8 @@ O Grau pode acrescentar propriedades conforme o tipo da armadura; não altera au
 
 ### Reparando armaduras
 
+**Procedimento anterior — em revisão:** a nova regra de conserto prevê metade do tempo de fabricação e mesmos E; a restauração de Integridade defensiva está em transição. Não combine os procedimentos.
+
 Dedique 1 hora exclusivamente ao reparo, com ferramentas de Artesão adequadas e materiais compatíveis no valor de metade do preço da armadura. Role Destreza + Artesão e compare os Êxitos aos Temores válidos não anulados.
 
 | Resultado <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> E − <img src="../assets/icons/codex/status-pavor.svg" width="18" height="18" alt=""> T | Consequência |
@@ -1195,6 +1197,31 @@ Os materiais são consumidos mesmo na falha; as ferramentas não são consumidas
 > **Exemplo:** Uma armadura Pesada de 15 VT, com 3/12 de Integridade, exige 7,5 VT em materiais. Com 3E e 1T volta a 12/12; com 2E e 2T permanece em 3/12; com 1E e 3T cai para 1/12.
 
 [Consultar ferramentas, materiais e regra completa de reparo](../mecanicas/escudos-e-armaduras.html#reparo).
+
+### Fabricação de equipamentos e materiais
+
+Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. Em vez de abandonar a arma, pode substituir a haste, aproveitar a ponta e trabalhar os encaixes. A fabricação é modular: materiais essenciais, acabamentos e componentes especiais, com ferramentas e habilitações adequadas. Madeira, osso, metal, couro e elementos podem ser combinados. O tamanho e a densidade determinam o peso; uma lança pesada só de madeira exige cerca de três vezes a madeira de uma leve. Armaduras exigem o dobro de materiais de armas do Grau correspondente, sem obrigar a duplicar cada componente.
+
+**Materiais:** inferior (degradado), bruto e refinado; resistentes, frágeis, elementais e relíquias podem apresentar propriedades próprias. Cada transição de refinamento/recuperação exige 1h e ferramentas pertinentes. 2 brutos → 1 refinado; 1 refinado degradado → 1 inferior.
+
+**Integridade de Fabricação:** armas 4E × Grau, armaduras 8E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
+
+| Grau | Arma (E) | Arma (tempo mínimo) | Armadura (E) | Armadura (tempo mínimo) |
+|---|---:|---:|---:|---:|
+| G1 | 4 | 1 h | 8 | 2 h |
+| G2 | 8 | 2 h | 16 | 4 h |
+| G3 | 12 | 3 h | 24 | 6 h |
+| G4 | 16 | 4 h | 32 | 8 h |
+| G5 | 20 | 5 h | 40 | 10 h |
+| G6 | 24 | 6 h | 48 | 12 h |
+
+Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
+
+**Ferramentas:** kit portátil, ferramentas específicas (mini bigorna, martelo, tenazes, limas, fole, alambique) e oficina adequada. A maleta de ferraria é exemplo de conjunto de ferramentas reais transportáveis, sem preço/Carga ou benefício de oficina definido. Consultar Ferreiro, Ferreiro Elemental, Artesão Avançado e demais habilitações.
+
+**Alquimia:** mesma mecânica; venenos seguem tempo de armas, poções de bônus seguem tempo de armaduras; doses, E e ingredientes por categoria pendentes. Preservar Criar Veneno, Criar Antídoto e Pesquisa Avançada em Poções.
+
+**Em revisão:** frequência de rolagem, resultados mistos, ordem de anulação com A, escolha e excesso de materiais degradados, quantidades e custos, recuperação, qualidade final, habilitação por Grau, reaproveitamento, estações móveis e transição do reparo. Não combinar o procedimento anterior de reparação com a regra nova.
 
 ### Pedras elementais e itens de foco
 
