@@ -889,7 +889,7 @@ Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a
 **Benefícios de origem**
 
 - Inteligência 1 e Destreza 1 automáticas, sem custo de XP.
-- Uma Perícia elemental gratuita à escolha: Fogo, Água, Ar, Terra ou Sagrado.
+- Perícia em Elemento Sagrado gratuita e mais uma Perícia elemental básica à escolha: Fogo, Água, Ar ou Terra.
 - Criar Item de Foco e Magia custa 0 XP, mas precisa ser adquirida após cumprir Disciplina 1, Inteligência 1 e Artesão 1. A Inteligência racial já satisfaz o segundo requisito.
 
 **Vantagens:** XP reduzido em Inteligência e Destreza.
@@ -931,7 +931,7 @@ Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa 
 
 **Benefícios de origem**
 
-- Vigor 1 e Força 1 automáticos, sem custo de XP.
+- Vigor 1 e Força 1 automáticos, sem custo de XP, e 1 XP adicional livre na criação (16 XP iniciais).
 - Pugilismo, Criar Item de Foco e Magia e Explosão Rúnica gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
 - **Sangue Elemental e fisiologia:** Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente.
 - **Explosão Rúnica:** Pague 2 Coragens ao declarar a Explosão Rúnica. Você pode investir toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do limite convencional de 5 por turno, respeitando os limites de dados. Cargas de foco aceleram a conjuração conforme as regras normais. Ignore Desvantagens externas da conjuração, exceto as decorrentes do estado de Vida. A explosão é centrada em você, com raio mínimo de 5 m, ampliável conforme a magia e o elemento. Priorize um alvo principal e acumule as DE dos demais alvos na área; se E+T válidos não alcançarem a soma completa, atinja apenas o subconjunto alcançado, sempre priorizando o principal. Cada formação coordenada conta uma vez. Você e todos os alvos atingidos recebem o dano integral dos Êxitos e metade do Temor válido; não compare sua própria DE. Resolva individualmente as proteções e a perda de Vida. Se a conjuração não for instantânea, os alvos podem Antecipar para tentar se proteger com escudos. O dano pode deixá-lo Inconsciente ou matá-lo; a morte não é automática. [Consultar Perícia](../pericias/explosao-runica.html).
@@ -947,7 +947,7 @@ Use este resumo para comparar as origens depois de conhecer cada povo. As coluna
 | Linhagem | Grau 1 gratuito | XP reduzido | XP elevado | Identidade mecânica |
 |---|---|---|---|---|
 | Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
-| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; um elemento e Foco a 0 XP mediante requisitos. |
+| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; Sagrado e um elemento básico gratuitos; Foco a 0 XP mediante requisitos. |
 | Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
 | Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Explosão Rúnica; sem armadura física. |
 
@@ -1394,7 +1394,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
 
-Você começa com 15 XP compartilhados. Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
+Você começa com 15 XP compartilhados (16 XP se for Runa Espinhos). Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
 [Abra a ficha imprimível A4 — 3 páginas](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/). A terceira página reúne Graus, dados, XP e elementos por Grau para consulta durante o jogo.
 
@@ -2769,7 +2769,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 
 **Especialização em Armas — Espadas — 1 XP:** exige **Força 2 e Destreza 2** para comprar. Ao **acertar ataque com espada habilitada**, aplica **uma característica própria existente da espada sem gastar Coragem**. Também requer a **Perícia em Armas do peso correspondente** para ativar o benefício.
 
-**Regra comum:** o preço nominal de todas as Especializações por família de armas é **1 XP**. A compra exige apenas os **Atributos aprovados para aquela Especialização**; a especialização de armas por **peso ou modalidade** condiciona seu **uso em combate**, não a compra. **Acerto comum:** uma característica gratuita. **Crítico com acerto:** até duas características distintas gratuitas, mais uma terceira diferente por **1 Coragem**, caso a arma tenha os efeitos elegíveis e os gatilhos sejam cumpridos. Não cria características ou bônus de DE/dano/dados automaticamente. Para famílias sem requisitos de aquisição informados, o custo está aprovado, mas **a compra permanece bloqueada até definição dos graus**. A Especialização em Armas de Fogo segue exclusiva de Humanos e concedida gratuitamente pela origem.
+**Regra comum:** o preço das Especializações por família de armas é **1 XP**, exceto a Especialização em Armas de Fogo, racial e gratuita. A compra exige apenas os **Atributos aprovados para aquela Especialização**; a especialização de armas por **peso ou modalidade** condiciona seu **uso em combate**, não a compra. **Acerto comum:** uma característica gratuita. **Crítico com acerto:** até duas características distintas gratuitas, mais uma terceira diferente por **1 Coragem**, caso a arma tenha os efeitos elegíveis e os gatilhos sejam cumpridos. Não cria características ou bônus de DE/dano/dados automaticamente. Para famílias sem requisitos de aquisição informados, o custo está aprovado, mas **a compra permanece bloqueada até definição dos graus**. A Especialização em Armas de Fogo segue exclusiva de Humanos e concedida gratuitamente pela origem.
 
 
 
@@ -2785,7 +2785,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 | Cajados e Bastões | 1 XP | Destreza 2 |
 | Armas de Punho | 1 XP | **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; Pugilismo exigido somente para ativar efeitos |
 | Arcos, Bestas, Armas Arremessadas e demais Armas de Longo Alcance | 1 XP | **PENDENTE — não comprar antes dos graus serem definidos** |
-| Armas de Fogo | 1 XP nominal | Exclusiva de Humanos, **0 XP por concessão racial** |
+| Armas de Fogo | 0 XP (racial) | Exclusiva de Humanos, **0 XP por concessão racial** |
 
 **Artista Marcial [DEFINIDO]:** acrescenta **Atletismo 1** aos requisitos já existentes de **Disciplina 2, Destreza 2 e Pugilismo**, mantendo **1 XP** e o funcionamento atual das manobras. O Codex Genético considera Atletismo 1 na compra automática.
 
@@ -3067,7 +3067,7 @@ As **Maestrias por família de armas** foram renomeadas para **Especializações
 
 O Grau 7 e as Maestrias extraordinárias de Atributo estão em estudo. Não são necessários para a criação de nível 1.
 
-A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
+A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução (Runa Espinhos: 16 iniciais e até 244 de evolução)**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
 
 ### Materiais para públicos diferentes
 
