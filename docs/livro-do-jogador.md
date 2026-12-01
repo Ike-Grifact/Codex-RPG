@@ -1204,16 +1204,22 @@ Ao retornar de uma expedição, Eldric encontra a haste de sua lança rachada. E
 
 **Materiais:** inferior (degradado), bruto e refinado; resistentes, frágeis, elementais e relíquias podem apresentar propriedades próprias. Cada transição de refinamento/recuperação exige 1h e ferramentas pertinentes. 2 brutos → 1 refinado; 1 refinado degradado → 1 inferior.
 
-**Integridade de Fabricação:** armas 4E × Grau, armaduras 8E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
+**Integridade de Fabricação:** armas convencionais 4E × Grau; armaduras e armas de fogo 8E × Grau; golens, abominações, homúnculos e quimeras 16E × Grau; veículos 32E × Grau. Acumule Êxitos válidos e tempo trabalhado; T não progride e degrada uma unidade utilizada por símbolo remanescente. Oficina anula metade dos T arredondada para cima. A qualidade final é comprometida se utilizar materiais degradados. Exemplo: G3 arma 12E; 7E anteriores + 3E = 10/12. Oficina: 3T → 2 anulados → 1 unidade degradada.
 
-| Grau | Arma (E) | Arma (tempo mínimo) | Armadura (E) | Armadura (tempo mínimo) |
-|---|---:|---:|---:|---:|
-| G1 | 4 | 1 h | 8 | 2 h |
-| G2 | 8 | 2 h | 16 | 4 h |
-| G3 | 12 | 3 h | 24 | 6 h |
-| G4 | 16 | 4 h | 32 | 8 h |
-| G5 | 20 | 5 h | 40 | 10 h |
-| G6 | 24 | 6 h | 48 | 12 h |
+Armas de fogo seguem o tempo e a exigência de Êxitos das armaduras do mesmo Grau. Golens, abominações, homúnculos e quimeras exigem o dobro do tempo e dos Êxitos das armaduras. Veículos exigem quatro vezes o tempo e os Êxitos das armaduras. O veículo voador é G4. As categorias seguem a mesma Integridade de Fabricação acumulativa; não se trata da DE de uma rolagem única.
+
+| Grau | Armas convencionais | Armaduras e armas de fogo | Criaturas artificiais | Veículos |
+| --- | --- | --- | --- | --- |
+| G1 | 4E · 1 h | 8E · 2 h | 16E · 4 h | 32E · 8 h |
+| G2 | 8E · 2 h | 16E · 4 h | 32E · 8 h | 64E · 16 h |
+| G3 | 12E · 3 h | 24E · 6 h | 48E · 12 h | 96E · 24 h |
+| G4 | 16E · 4 h | 32E · 8 h | 64E · 16 h | 128E · 32 h (voador) |
+| G5 | 20E · 5 h | 40E · 10 h | 80E · 20 h | — |
+| G6 | 24E · 6 h | 48E · 12 h | 96E · 24 h | — |
+
+A tabela não habilita Graus, tipos, receitas, materiais, efeitos, voo ou Perícias por si só. Os Graus G1–G3 de veículos e a existência de G5/G6 permanecem em revisão. Os demais projetos usam a escala somente nos Graus efetivamente habilitados. Os tempos intermediários usam a referência linear ainda em revisão. Fora da oficina, o tempo dobra. As proporções não definem quantidades de materiais, custos em VT, estatísticas ou capacidades.
+
+Exemplo: arma de fogo G3, 24E e 6h; homúnculo G3, 48E e 12h; veículo voador G4, 128E e 32h.
 
 Tempo em oficina com materiais preparados; escala linear intermediária em revisão, G6 6h para armas definido. Fora da oficina dobra. Conserto exige metade do tempo, mesmos E. A arma pode ser aprimorada de G1 até G6 com materiais e habilitações pertinentes; aproveitamento exato pendente. O dado da arma integra Disciplina, meio passo por Grau, três passos no G6, limite 9 rolados; G1 preserva d6/d10/d12 por categoria habilitada; demais composições e d20 em revisão. Características dependem de projeto, materiais, Grau e Perícias, não de bônus fixo de dano.
 
@@ -2778,7 +2784,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 | [Dilema](../pericias/dilema.html) | Com a habilitação marcial, estabelece duelo sem deslocamento até que um combatente fique inconsciente; aplicação resistida permanece pendente. |
 | [Impacto Psíquico](../pericias/impacto-psiquico.html) | Por **1 Coragem**, permite golpes psíquicos com efeitos de armas quando habilitados, sem acrescentar dano fictício. |
 
-**Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Criar Item de Foco e Magia, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. Porte, tempo, materiais exatos e controle ainda dependem de procedimento.
+**Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Criar Item de Foco e Magia, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. O tempo de fabricação e os Êxitos seguem a escala de criaturas artificiais do Grau correspondente (16E e 4h por Grau em oficina). Porte, materiais exatos, herança, controle e demais procedimentos continuam em revisão.
 
 ## Perícias de combate, escudos e arremesso
 
