@@ -1,9 +1,9 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-g6-formacao";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-g6-formacao";
-import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-g6-formacao";
-import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-formacao";
+ from "./comparador-logic.mjs?v=20261202-g6-crit4";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-g6-crit4";
+import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-g6-crit4";
+import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-crit4";
 
 const SAVE="codex-rpg-comparador-v1",MAX=36,$=key=>document.getElementById(key);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -217,7 +217,7 @@ function renderLast(){
  $("apply-integrity").disabled=!(current&&t&&last.integrityDamage>0&&!last.integrityApplied&&!last.lifeApplied);
  $("apply-life").disabled=true;
  $("last-action").innerHTML='<strong>'+esc(last.name)+' contra '+esc(t?.name||last.targetName)+'</strong>'+
-  (last.critical?'<div class="cc-critical-result"><strong>CRÍTICO · '+last.critical+' FACES CRÍTICAS</strong><small>'+esc(last.keptFaces||"")+
+  (last.critical?'<div class="cc-critical-result"><strong>CRÍTICO · '+last.critical+' · GRAU</strong><small>'+esc(last.keptFaces||"")+
    ' · '+(last.criticalRefund?'+'+last.criticalRefund+' Coragem':last.criticalPavor?'+'+last.criticalPavor+' Pavor (teto local/público)':'benefício já contabilizado')+'</small></div>':
    (last.keptFaces?'<small>Faces mantidas: '+esc(last.keptFaces)+'</small>':''))+
   '<p>'+last.e+'E + '+last.p+'P · DE '+last.de+' · '+esc(last.outcome)+'</p>'+
@@ -661,7 +661,7 @@ function renderDice(){
  if(pre.manoeuvres.applied.disarm){const weapons=(byId(pending.target)?.items||[]).filter(x=>x.equipped&&["weapon","firearm"].includes(x.kind));const old=$("disarm-weapon").value;$("disarm-controls").hidden=!weapons.length;$("disarm-weapon").innerHTML=weapons.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");if(weapons.some(x=>x.id===old))$("disarm-weapon").value=old; $("disarm-destination").querySelector('option[value="bag"]').disabled=!hasQuickDraw(byId(pending.actor));if($("disarm-destination").selectedOptions[0]?.disabled)$("disarm-destination").value="ground";}else $("disarm-weapon").innerHTML="";
  const r=pre.result;
  $("roll-result").innerHTML=(r.critical?
-  '<div class="cc-critical-result"><strong>CRÍTICO · '+r.critical+' DADOS NAS FACES CRÍTICAS</strong><small>'+
+  '<div class="cc-critical-result"><strong>CRÍTICO · '+r.critical+' · GRAU</strong><small>'+
    critInfo.faces.map(x=>'d'+x.sides+' face '+x.face).join(' · ')+'</small></div>':'')+
   '<strong>'+esc(r.outcome)+'</strong>'+
   '<p><span class="cc-e">'+r.e+' Êxitos</span> + <span class="cc-p">'+r.p+
