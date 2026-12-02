@@ -385,3 +385,6 @@ DEFINIDO: substituir requisito direto Disciplina 3 por **Especialização em Dis
 
 
 **CONFIRMAÇÃO AUTORAL — 02/12/2026:** ao executar Asura ou Disparo de Esferas Espirituais, a retenção aumenta automaticamente em um dado, sem o pagamento normal de 1 Coragem pela retenção. Um único benefício por golpe, independentemente da quantidade de esferas; máximo quatro dados mantidos. Consumo de todas as esferas e Força amplificada na rolagem preservados. Não confundir retenção gratuita com outras ativações. O custo separado anterior de Asura permanece em revisão, sem nova decisão expressa sobre sua revogação. 
+
+
+**Organização do ramo Psíquico e Esferas — decisão autoral de 02/12/2026:** Invocar Esfera Espiritual → Absorver Esferas → Impacto Psíquico → Disparo de Esferas Espirituais → Passo Etéreo. Ordem de apresentação no mapa, catálogo e ficha; não altera afinidades, requisitos, custos ou IDs. Integração à main autorizada pelo autor. 
