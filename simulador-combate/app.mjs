@@ -1,9 +1,9 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
-import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-g6-coord";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-g6-coord";
-import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-g6-coord";
-import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-coord";
+import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
+ from "./comparador-logic.mjs?v=20261202-g6-formacao";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-g6-formacao";
+import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-g6-formacao";
+import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-formacao";
 
 const SAVE="codex-rpg-comparador-v1",MAX=36,$=key=>document.getElementById(key);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -40,7 +40,7 @@ function log(kind,message,data={}){
 function add(raw,side,source){
  if(state.combatants.length>=MAX)return false;
  const item=normalizeCombatant(raw,side,source);
- item.id=unique();item.sourceId=String(raw.sourceId||raw.id||"");item.acted=false;
+ item.id=unique();item.sourceId=String(raw.sourceId||raw.id||"");item.acted=false;item.formationId="";item.coordinated=false;
  state.combatants.push(item);
  if(!state.actor&&side==="jogadores")state.actor=item.id;
  if(!state.target&&side==="inimigos")state.target=item.id;
@@ -84,7 +84,7 @@ function rosterSide(side){
    (c.statuses?.agarradoPor?'<small class="cc-used">Agarrado · Desvantagem de movimento</small>':'')+
    (c.acted?'<small class="cc-used">Já agiu nesta rodada</small>':'')+
    '<div class="cc-card-actions"><button type="button" data-inspect="'+esc(c.id)+'">Ver ficha</button>'+
-   '<button type="button" data-coordinate="'+esc(c.id)+'" aria-pressed="'+Boolean(c.coordinated)+'">'+(c.coordinated?"Sair da formação":"Em formação")+'</button>'+
+   '<button type="button" data-coordinate="'+esc(c.id)+'" aria-pressed="'+Boolean(c.coordinated)+'">'+(c.coordinated?"Sair da formação":"Formar com atacante")+'</button>'+
    '<button type="button" data-actor="'+esc(c.id)+'">Atacar</button>'+
    '<button type="button" data-target="'+esc(c.id)+'">Alvo</button>'+
    '<button type="button" data-remove="'+esc(c.id)+'">Retirar</button></div></article>';
@@ -241,10 +241,12 @@ function resolveJointUI(){
  const result=resolveJointContributions(t,parts,defense(t));if(!result.ok)return notice(result.error);
  if(!confirm("Resolver "+parts.length+" contribuições contra "+t.name+"? A ação conta "+result.turns+" turnos e será aplicada uma vez."))return;
  Object.assign(t,result.target);for(const p of parts){const c=byId(p.id);const moved=transferPavor(c,t,p.p,state.publicPavor);Object.assign(t,moved.target);c.acted=true;}
+ state.combatants=syncFormations(state.combatants);
  const msg=(result.success?"Acerto conjunto":"Falha conjunta")+" · "+result.reached+" / DE "+result.de+" · "+result.turns+" turnos. "+result.rows.map(r=>byId(r.id).name+": −"+r.integrity+" Integridade, −"+r.lifeLost+" Vida").join("; ");
  log("ação conjunta",msg,{participants:parts,target:t.id,success:result.success,turns:result.turns,rows:result.rows});$("joint-approved").checked=false;$("joint-rows").innerHTML="";persist();render(false);$("joint-result").textContent=msg;
 }
 function render(refresh=true){
+ state.combatants=syncFormations(state.combatants);
  renderRoster();renderChoices();
  if(refresh){lastActor="";renderSources();}
  renderTarget();renderCombatControls();renderResources();renderHistory();renderLast();renderDice();renderJointRows();
@@ -898,6 +900,7 @@ function change(field,delta,itemId=null){
  const result=updateResource(c,itemId,field,delta);
  if(!result.ok)return notice(result.error);
  Object.assign(c,result.actor);
+ state.combatants=syncFormations(state.combatants);
  const equipment=field==="integridade"?c.items.find(x=>x.id===itemId):null;
  log("recurso",c.name+": "+(delta>0?"+":"")+delta+" "+field+
   (equipment?" em "+equipment.name:"")+". Limites e tetos respeitados.");
@@ -917,7 +920,7 @@ function applyConfirmed(which){
  if(pending)return notice("Confirme ou encerre a rolagem antes de aplicar dano.");
  if(!last||last.damageRule!=="endgame"||last.integrityApplied||last.lifeApplied)return notice("Sem dano novo aplicável; registros antigos exigem conferência manual.");
  const t=byId(last.target);if(!t||last.integrityDamage<=0)return notice("Sem dano aplicável.");
- const r=applyDamageContribution(t,last.integrityDamage);Object.assign(t,r.target);last.integrityApplied=true;last.lifeApplied=true;
+ const r=applyDamageContribution(t,last.integrityDamage);Object.assign(t,r.target);state.combatants=syncFormations(state.combatants);last.integrityApplied=true;last.lifeApplied=true;
  log("dano",t.name+": −"+r.integrity+" Integridade; excedente "+r.overflow+"; −"+r.lifeLost+" Vida.");persist();render(false);
 }
 function nextRound(){
@@ -980,7 +983,15 @@ function bind(){
  document.addEventListener("change",()=>renderDeclarationBudget());
  document.addEventListener("click",event=>{
   const button=event.target.closest("button");if(!button)return;
-  if(button.dataset.coordinate){if(pending)return notice("Encerre a rolagem antes de mudar a formação.");const c=byId(button.dataset.coordinate);if(!c)return;if(!c.coordinated&&!confirm("Confirma formação real com outro combatente, raio de 5 m e alvos compatíveis? O mapa e a dissolução são controlados na mesa."))return;c.coordinated=!c.coordinated;log("formação",c.name+(c.coordinated?" entrou em formação.":" saiu da formação."));persist();render(false);if(target())$("difficulty").value=String(defense(target()));return;}
+  if(button.dataset.coordinate){
+   if(pending)return notice("Encerre a rolagem antes de mudar a formação.");
+   const c=byId(button.dataset.coordinate);if(!c)return;
+   if(c.coordinated){c.formationId="";c.coordinated=false;log("formação",c.name+" saiu da formação.");}
+   else {const partner=actor();if(!partner||partner.id===c.id||partner.side!==c.side||partner.life<=0||c.life<=0)return notice("Escolha como atacante outro aliado vivo desta ficha, então use Formar com atacante.");
+    if(!confirm("Confirma que "+c.name+" e "+partner.name+" estão em formação válida, com raio de 5 m e alvos compatíveis? A geometria e dissolução por movimento/alvo são conferidas na mesa."))return;
+    const id=partner.formationId||unique();partner.formationId=id;c.formationId=id;log("formação",c.name+" formou com "+partner.name+".");}
+   state.combatants=syncFormations(state.combatants);persist();render(false);if(target())$("difficulty").value=String(defense(target()));return;
+  }
   if(button.dataset.colossalIntegrity){applyColossalIntegrity(button.dataset.colossalIntegrity);return;}
   if(button.dataset.inspect){openCombatantSheet(button.dataset.inspect);return;}
   if(button.dataset.inspectSelected){
@@ -996,7 +1007,7 @@ function bind(){
    persist();render(false);$("difficulty").value=String(defense(target()));return;
   }
   if(button.dataset.remove){
-   state.combatants=state.combatants.filter(x=>x.id!==button.dataset.remove);
+   state.combatants=syncFormations(state.combatants.filter(x=>x.id!==button.dataset.remove));
    if(state.actor===button.dataset.remove)state.actor="";
    if(state.target===button.dataset.remove)state.target="";
    if(state.resourceActor===button.dataset.remove)state.resourceActor="";
