@@ -297,3 +297,5 @@ IMPLEMENTADO editorialmente em branch: verbetes, catálogo público e livro HTML
 
 
 IMPLEMENTADO em branch: requisito Especialização em Disciplina, elevação temporária de Força na pilha do criador, retirada da conversão arbitrária em d20, consumo total e retenção gratuita nos dois golpes. Entrada de Bênção manual. PARCIAL: manobras de Disparo e Impacto, alcance, comparador independente e visualização; sem validação de navegador/CI. Tabela temporária G7–G11 em revisão.
+
+Revisão de consistência: botão de gasto unitário do Disparo removido; a ação utiliza a preparação de Disciplina + Força. Retenção gratuita exibida na composição. Validação sintática do app: passed.
