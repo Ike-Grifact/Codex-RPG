@@ -99,14 +99,16 @@ A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica
 | 10 | — | — | 2ᛋ+ᚦ | 2ᛋ+ᚦ | 2ᛋ+ᚦ |
 | 11 | — | — | — | 3ᚦ | 3ᚦ |
 | 12 | — | — | — | **3ᛋ ★** | 3ᛋ |
-| 13 | — | — | — | — | 2ᛋ+ᚨ+2ᚦ |
-| 14 | — | — | — | — | ᛋ+ᚨ+4ᚦ |
-| 15 | — | — | — | — | 2ᛋ+ᚨ+3ᚦ |
-| 16 | — | — | — | — | 5ᚦ |
-| 17 | — | — | — | — | 3ᛋ+ᚨ+2ᚦ |
-| 18 | — | — | — | — | 4ᛋ+ᚨ+ᚦ |
-| 19 | — | — | — | — | 5ᛋ |
-| 20 | — | — | — | — | **5ᛋ+2ᚨ ★** |
+| 13 | — | — | — | — | 2ᛋ+ᚨ+ᚦ |
+| 14 | — | — | — | — | ᚨ+4ᚦ |
+| 15 | — | — | — | — | ᛋ+ᚨ+3ᚦ |
+| 16 | — | — | — | — | 4ᚦ |
+| 17 | — | — | — | — | 3ᛋ+ᚨ+ᚦ |
+| 18 | — | — | — | — | 4ᛋ+ᚨ |
+| 19 | — | — | — | — | 4ᛋ |
+| 20 | — | — | — | — | **4ᛋ+2ᚨ ★** |
+
+**Limite de d20:** jogador pode rolar no máximo um d20 por rolagem, independentemente do nível, fonte ou equipamento. Requisitos próprios preservados; monstros extraordinários seguem regras próprias.
 
 **★ = face crítica (dourada na versão do site).** O teto de DE permanece 30.
 
@@ -1871,24 +1873,26 @@ Consulte [Afinidade entre peso do ataque e armadura do alvo](#afinidade-peso) pa
 
 #### Por que lutar em formação?
 
-Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a eficiência de uma ação individual. Ao protegerem uns aos outros, os personagens somam suas defesas; ao declararem uma ação conjunta, podem reunir seus resultados para superar uma DE elevada. Uma dupla com DE 6 e 7, por exemplo, passa a ter DE 13 enquanto permanecer coordenada. A cooperação exige atenção ao posicionamento, aos custos de Antecipar e aos riscos de Temor: reunir-se não garante acerto nem elimina consequências.
+Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a eficiência de uma ação individual. Ao protegerem uns aos outros, os personagens duplicam a defesa individual de cada alvo. Uma dupla com DE 6 e 7 passa a ter DE 12 e 14, respectivamente. Ao declarar uma ação conjunta, os resultados de acerto podem ser reunidos. A cooperação exige atenção ao posicionamento, aos custos de Antecipar e aos riscos de Temor: reunir-se não garante acerto nem elimina consequências.
 
-**A oposição também reage.** Lembre-se de que os inimigos também podem reagir. Eles podem declarar suas próprias formações, somar suas DE, realizar ações conjuntas ou procurar separar os integrantes da formação adversária por meio de movimentação, condições e técnicas já habilitadas. Estar próximo também pode expor vários aliados ao mesmo efeito de área, conforme a área realmente atingida. Nenhuma dessas respostas concede ação, dano ou penalidade automática: respeitam-se as regras de protagonismo, Temor, alcance e resolução. Coordenar-se deve ser uma escolha tática, não uma obrigação permanente.
+**A oposição também reage.** Lembre-se de que os inimigos também podem reagir. Eles podem declarar suas próprias formações, duplicar suas defesas individuais, realizar ações conjuntas ou procurar separar os integrantes da formação adversária por meio de movimentação, condições e técnicas já habilitadas. Estar próximo também pode expor vários aliados ao mesmo efeito de área, conforme a área realmente atingida. Nenhuma dessas respostas concede ação, dano ou penalidade automática: respeitam-se as regras de protagonismo, Temor, alcance e resolução. Coordenar-se deve ser uma escolha tática, não uma obrigação permanente.
 
-**DE coordenada = mínimo(30; soma das DE defensivas dos participantes).** Use a DE defensiva individual vigente de cada integrante, com os modificadores aplicáveis, sem repetir bônus já incluídos. A soma é a defesa da formação; o teto absoluto é 30. A DE de cada ficha permanece distinta quando o combatente não está em formação. Se a formação se dissolver, a soma deixa de valer; uma nova formação declarada utiliza somente seus integrantes elegíveis.
+**DE coordenada = mínimo(30; 2 × DE defensiva individual do alvo).** Cada integrante conserva sua própria defesa e a duplica enquanto estiver em formação. Um jogador com DE 9 chega a DE 18. Não somar DE dos aliados nem multiplicar novamente por integrantes adicionais. Ao dissolver a formação, cada combatente retorna à sua DE individual.
 
-**Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados em uma única resolução, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
+**Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados apenas para o acerto; os danos são resolvidos individualmente, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
+
+**Acerto conjunto, dano individual:** some os Êxitos e Temores válidos apenas para comparar à DE. Se acertar, resolva as contribuições na ordem de rolagem e confirmação, calculando cada dano com seus próprios Temores, críticos, Perícias e proteções. Desgaste a Integridade restante; converta à Vida apenas o excedente de cada contribuição. Não reúna danos em um golpe colossal. Exemplo: 9E, 3E e 9E contra DE20 acertam (21). Sem armadura, retiram 7 Vida (3+1+3); se os 3E forem resolvidos primeiro com 3 de Integridade restante, esgotam a proteção e os dois golpes seguintes retiram 3 Vida cada.
 
 **Ficha coletiva:** Uma ficha coletiva de inimigos representa um único combatente: uma rolagem, um turno e uma única Vida. Não confunda essa unidade com inimigos independentes em formação ou com um chefe excepcional que realiza ações conjuntas. A criação dessas fichas e a interpretação das baixas cabem ao Narrador. Consulte [Criação de inimigos, monstros e criaturas](livro-do-mestre.md#criação-de-inimigos-monstros-e-criaturas).
 
 | Formação | Fichas | DE defensiva | Rolagens |
 |---|---|---|---|
 | Três inimigos separados | 3 fichas | 4, 5 e 6 | Individuais |
-| Três inimigos em formação | 3 fichas | 15 (4 + 5 + 6) | Individuais; somadas se declararem ação conjunta |
+| Três inimigos em formação | 3 fichas | 8, 10 e 12 | Individuais; somadas se declararem ação conjunta |
 | Grupo de inimigos (ficha única) | 1 ficha | DE do grupo, até 30 | Uma rolagem e um turno por ação |
-| Dupla de jogadores | 2 fichas | Ex.: 7 + 8 = 15 | Uma rolagem por PJ, somadas na ação conjunta |
+| Dupla de jogadores | 2 fichas | Ex.: 14 e 16 | Uma rolagem por PJ, somadas na ação conjunta |
 
-**Exemplo:** três combatentes com DE 11, 10 e 12 declaram um trio. A soma é 33, mas a DE coordenada fica em 30. Dois jogadores com DE 7 e 8 declaram uma dupla: a DE da formação fica em 15. Ao atacar em conjunto, ambos rolam e somam os resultados pertinentes; a resolução simultânea conta dois turnos.
+**Exemplo:** três combatentes com DE 11, 10 e 12 em formação têm DE 22, 20 e 24. Uma dupla de jogadores com DE 7 e 8 tem DE 14 e 16. Ao atacar em conjunto, ambos somam os resultados apenas para acertar; os danos permanecem individuais e a resolução conta dois turnos.
 
 **Dano e alvos:** preserva-se a regra de que um ataque de alvo único escolhe uma ficha alvo; área que alcance a DE coordenada e cubra combatentes separados pode afetar cada ficha atingida, enquanto uma ficha coletiva ou um chefe composto de uma única ficha recebe uma única aplicação de dano pela área. Combate Coordenado não concede dano, dados, Coragem, Temor ou ativações extras automaticamente. A declaração de formação não substitui as condições de convocação da ação conjunta.
 
@@ -2080,7 +2084,7 @@ Armas de fogo dependem de **munição por calibre, carregador, disparos consumid
 | Rifle | G4 | Avançada pode derrubar ou atravessar dois alvos alinhados; básica histórica 6 XP |
 | Lança-granadas | **G5** | Área, recuo, risco de ferir aliados e disparo indireto; Perícia básica histórica 10 XP |
 
-**PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite atual de até dois d20 por ação de jogador comum**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
+**PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite de um d20 por rolagem de jogador**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
 
 ## Furtividade
 
