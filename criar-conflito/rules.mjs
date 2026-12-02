@@ -2,7 +2,7 @@
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,XP_ATTRIBUTE,XP_TRAINING,SKILLS as BASE_SKILLS,
  sourceDice,lifeMax,naturalDE,keepLimit,monsterCap,narratorCap,loadCapacity,maxCourage}
  from "./codex-rules.mjs?v=20261126-v0161-critico";
-import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261201-xp-racial";
+import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261202-linhagens-15xp";
 export {isVisiblePlayerSkill};
 // Sincronização pontual com os dois IDs de custo definido na Ficha do jogador.
 // Perícias com custo XP pendente não são habilitadas nem ganham custo inventado.
@@ -62,20 +62,18 @@ const PURE_ELEMENT_IDS=["fogo","agua","vento","terra"];
 const RUNE_ELEMENT_IDS=["vento","agua","terra","fogo"];
 export function humanoidRacialGrants(t){
  if(t.kind!=="humanoide")return [];
- if(t.race==="humano")return ["armas-fogo","maestria-armas-fogo"];
- if(t.race==="lucker_sangue")return ["sangue","transfusao-sanguinaria"];
- if(t.race==="lucker_puro")return ["sagrado",...(PURE_ELEMENT_IDS.includes(t.pureElement)?[t.pureElement]:[])];
- if(t.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","explosao-runica",
-  ...(RUNE_ELEMENT_IDS.includes(t.runeElements?.[0])?[t.runeElements[0]]:[])];
+ if(t.race==="humano")return ["maestria-armas-fogo"];
+ if(t.race==="lucker_sangue")return ["transfusao-sanguinaria"];
+ if(t.race==="lucker_puro")return [];
+ if(t.race==="runa_espinhos")return ["explosao-runica"];
  return [];
 }
-// Preço racial de Perícia: isenção de Foco não concede sua aquisição.
+// Apenas Perícias exclusivamente raciais são concedidas por 0 XP.
 export function humanoidSkillCost(t,id){
  if(humanoidRacialGrants(t).includes(id))return 0;
- if(t.kind==="humanoide"&&t.race==="lucker_puro"&&id==="criar-item-foco-magia")return 0;
  return SKILLS.find(row=>row.id===id)?.cost??null;
 }
-// Foco do Lucker Puro só habilita a conjuração após compra e requisitos reais.
+// Preservar requisitos da conjuração comum.
 export function humanoidHasFocus(t){
  if(!isHumanoidKind(t?.kind)||!Array.isArray(t.skills)||!t.skills.includes("criar-item-foco-magia"))return false;
  return t.race!=="lucker_puro"||Number(t.attributes?.inteligencia||0)>=1&&
@@ -164,7 +162,7 @@ export function ledger(t){
   .reduce((n,[field,group,key])=>n+
    (t.kind==="humanoide"?humanoidSourceCost(t,group,key):XP_TRAINING)[clamp(s[field][key],0,6)],0):0;
  const skills=humanoid?s.skills.reduce((n,id)=>n+Number(humanoidSkillCost(t,id)||0),0):0;
- const spent=attrs+training+skills,grant=clamp(t.xp,0,50000)+(t.kind==="humanoide"?15+Number(t.race==="runa_espinhos"):0);
+ const spent=attrs+training+skills,grant=clamp(t.xp,0,50000)+(t.kind==="humanoide"?15:0);
  return {attrs,training,skills,spent,grant,remaining:grant-spent};
 }
 export function dice(t,key){return sourceDice("attribute",key,toSystem(t));}
