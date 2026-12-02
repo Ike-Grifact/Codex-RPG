@@ -320,3 +320,6 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Tratamento médico: IMPLEMENTADO na redação do Livro do Jogador, seção de Narrador incorporada ao livro, Medicina Avançada (como referência à Medicina comum) e documentação. NÃO IMPLEMENTADO: modo de teste E − T ≥ 5 com cooperação, aplicação de 1 Vida, limite diário por paciente, vínculo com tratamento e restauração simultânea de trauma. Preservar recuperação natural de descanso e demais tratamentos. Validação visual pendente.
+
+
+02/12/2026 — Atualizados textos de Medicina e Recuperação Vigorosa no site, catálogo e criador. NÃO IMPLEMENTADO: resolução automática dos dois limiares médicos, habilitação de descanso por tratamento, limite diário, trava por faixa de Saúde e restauração de trauma. XP de Recuperação Vigorosa continua indefinido, compra bloqueada. Validação visual pendente.

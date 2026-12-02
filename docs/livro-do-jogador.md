@@ -814,7 +814,7 @@ Astronomia estuda os astros, os ciclos celestes e os fenômenos do céu. Você a
 
 *Compreender o corpo e cuidar da vida.*
 
-Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. Com 5 Êxitos líquidos (E − T), o tratamento médico recupera 1 Vida por dia, no máximo, por paciente; admite auxílio. Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
+Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. O tratamento médico admite auxílio: 3 Êxitos líquidos habilitam a recuperação natural; 5 ou mais também recuperam 1 Vida (máximo diário de 1 por paciente pela via médica). Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
 
 **Cauterização com Fogo:** com as habilitações necessárias, você pode combinar Medicina + Disciplina + Destreza para estancar Sangrando com Queimar, sem causar dano.
 
@@ -1533,10 +1533,10 @@ Um cantil cheio e duas rações sustentam um personagem por dois dias e ocupam i
 
 | Recurso | Recuperação no descanso longo |
 | --- | --- |
-| <img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Vida | 1 por dia; 2 com Recuperação Vigorosa |
+| <img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Vida | 1 por dia quando permitido; 2 com Recuperação Vigorosa somente em Saudável ou Ferido |
 | <img src="../assets/icons/codex/status-coragem.svg" width="18" height="18" alt=""> Coragem | Grau de Vigor + 1, ou optar pelo reparo durante o descanso |
 
-Se estiver Saudável ou Ferido, recupere Vida pelo descanso quando permitido. Se estiver Incapacitado ou Inconsciente, primeiro receba tratamento bem-sucedido em Medicina. O tratamento recupera 1 Vida com 5 Êxitos líquidos (E − T), limitado a 1 Vida por dia por paciente; não altera a recuperação natural do descanso.
+Se estiver Saudável ou Ferido, recupere Vida pelo descanso quando permitido. Se estiver Incapacitado ou Inconsciente, primeiro receba tratamento bem-sucedido em Medicina: 3 Êxitos líquidos (E − T) habilitam a recuperação natural comum, e 5 ou mais também recuperam 1 Vida, até 1 Vida por dia por paciente pela via médica. Recuperação Vigorosa só acelera a recuperação natural nas faixas Saudável e Ferido. Não concede cura enquanto o personagem estiver Incapacitado ou Inconsciente; após tratamento bem-sucedido, nessas faixas aplica-se a recuperação natural comum, sem o bônus da Perícia.
 
 A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando permitida. Respeite os limites máximos dos recursos. Um reparo em uma pausa separada de 1 hora não exige descanso longo nem recupera Vida ou Coragem naturalmente.
 
@@ -1574,7 +1574,7 @@ Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenç
 
 ### Tratamento e medicamentos
 
-**Recuperação de Vida por Medicina.** Para recuperar Vida por tratamento médico, role Medicina com um Atributo pertinente, respeitando as combinações habilitadas. Subtraia dos Êxitos os Temores residuais não anulados (E − T). Com 5 Êxitos líquidos ou mais, o paciente recupera 1 ponto de Vida, até seu máximo. Aliados podem auxiliar pelas regras vigentes de cooperação. Cada paciente recupera no máximo 1 ponto de Vida por dia por tratamento médico, independentemente dos participantes ou dos Êxitos excedentes. Se o paciente estiver traumatizado, a Vida recuperada mediante tratamento restaura simultaneamente 1 Grau perdido de todas as Práticas, até os Graus adquiridos. A recuperação natural de Vida após tratamento continua seguindo as regras de descanso. Não há recuperação automática. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+**Recuperação de Vida por Medicina.** Para recuperar Vida por tratamento médico, role Medicina com um Atributo pertinente, respeitando as combinações habilitadas. Subtraia dos Êxitos os Temores residuais não anulados (E − T). Com 3 ou 4 Êxitos líquidos, o tratamento habilita a recuperação natural da Vida, sem cura imediata. Com 5 Êxitos líquidos ou mais, também recupera 1 ponto de Vida do paciente, até seu máximo. Abaixo de 3, o tratamento é insuficiente. Aliados podem auxiliar pelas regras vigentes de cooperação. Cada paciente recupera no máximo 1 ponto de Vida por dia por tratamento médico, independentemente dos participantes ou dos Êxitos excedentes. Se o paciente estiver traumatizado, a Vida recuperada mediante tratamento restaura simultaneamente 1 Grau perdido de todas as Práticas, até os Graus adquiridos. A recuperação natural de Vida após tratamento continua seguindo as regras de descanso. Não há recuperação automática. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
 
 Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
 
@@ -2098,7 +2098,7 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 | **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
 | **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
 | Combinação geral de fontes | 2 | Habilita fontes pertinentes, respeitando a ação |
-| **Recuperação Vigorosa** | **PENDENTE** | Vigor 3; passiva: recupera 2 Vida por dia após descanso longo válido |
+| **Recuperação Vigorosa** | **PENDENTE** | Vigor 3; passiva: recupera 2 Vida por dia após descanso longo válido somente em Saudável ou Ferido |
 | **Maestria em Arremesso de Armas** | **1** | Força 2, Destreza 2, Agilidade 1; arremesso até 24 m; ativação 1 Coragem |
 
 **A Prática Punhos foi retirada da lista atual.** **EXPERIMENTAL/PENDENTE:** Artes Marciais exige Disciplina 1, sem Armas 1 nem foco Punhos obrigatório; demais regras do treino desarmado ainda em playtest.
@@ -2680,7 +2680,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 | **Maestria em Arremesso de Armas** | **1** | **Perícia em Armas Leves + Força 2 + Destreza 2 + Agilidade 1** | Arremesso de Arma Leve a 24 m, alojamento e consequências por resultado (ver Armas) |
 | **Disparo Fulminante** | **1** | **Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance ou Arremesso)** | **1 Coragem antes de rolar:** eleva Disciplina em 1 Grau temporário (até G6), somando a contribuição de arco, besta ou arma arremessada habilitada. No acerto, cada Temor não anulado vale 1 dano. Não se aplica a armas de fogo |
 | **Disparo Múltiplo** | **PENDENTE** | **PENDENTE — será definido pelo autor** | Ramo separado; **alvos adicionais até 2 m do alvo principal**, não do atacante |
-| **Recuperação Vigorosa** | **PENDENTE** | **Vigor 3** | Recupera 2 Vida por dia após descanso longo válido |
+| **Recuperação Vigorosa** | **PENDENTE** | **Vigor 3** | Recupera 2 Vida por dia após descanso longo válido somente em Saudável ou Ferido |
 | **Maestria em Recuperação Vigorosa em Movimento** | **PENDENTE** | **Recuperação Vigorosa + Vigor 6** | Recuperação natural em viagem após 8 h sem dano; demais prazos mantidos |
 | **Recobrar Coragem** | **1** | Não informado | Descanso curto/longo e cena narrativa proporcionam **2 Coragens** |
 | **Ambidestria** | **1** | Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia) | Disciplina + Disciplina + Atributo; técnicas de combate e conjuração combinadas; resolução de efeitos mistos em revisão |
@@ -2806,7 +2806,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 
 ### Perícia Recuperação Vigorosa [DEFINIDO — efeito e requisito; custo PENDENTE]
 
-**Requisito:** Vigor 3. **Tipo:** passiva. **Benefício:** recupera 2 Vida por dia, em vez de 1, após descanso longo válido. Respeita a Vida máxima. O custo de aquisição e a interação com tratamentos especializados e Maestria em Movimento permanecem pendentes.
+**Requisito:** Vigor 3. **Tipo:** passiva. **Benefício:** recupera 2 Vida por dia, em vez de 1, após descanso longo válido somente em Saudável ou Ferido. Respeita a Vida máxima. Recuperação Vigorosa só acelera a recuperação natural nas faixas Saudável e Ferido. Não concede cura enquanto o personagem estiver Incapacitado ou Inconsciente; após tratamento bem-sucedido, nessas faixas aplica-se a recuperação natural comum, sem o bônus da Perícia. O custo de aquisição e a interação com Maestria em Movimento permanecem pendentes.
 
 ### Provocação Planejada
 

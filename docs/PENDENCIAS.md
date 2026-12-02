@@ -222,3 +222,6 @@ RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adici
 
 
 02/12/2026 — RESOLVIDO: tratamento médico recupera diretamente 1 Vida com E − T residual ≥ 5, admite auxílio e tem teto de 1 Vida por paciente por dia pela via médica. A cura natural mantém regra própria. Não reabrir o limiar do teste ou a recuperação simultânea de trauma. Permanecem sem definição específica duração, frequência de novas tentativas após falha, autocuidado e eventual custo de material; não inferir uma tentativa por dia. Automação do teste e do teto diário é tarefa de implementação.
+
+
+02/12/2026 — RESOLVIDO: tratamento médico suficiente a partir de 3 Êxitos líquidos (habilita descanso); 5+ também recuperam 1 Vida diretamente, limite médico diário preservado. Recuperação Vigorosa não se aplica a Incapacitado/Inconsciente; tratamento permite recuperação natural comum nessas faixas. XP e interação com Maestria em Movimento permanecem pendentes. Não reabrir limiares e condição de tratamento para trauma.
