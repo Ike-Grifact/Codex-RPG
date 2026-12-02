@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-auto";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-g6-auto";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-coord";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-g6-coord";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -127,6 +127,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
  out.pavorLocal=int(raw.pavorLocal??(kind==="monstro"?monsterCap(out.threatGrade):4),0,monsterCap(out.threatGrade));
  out.keep=int(raw.keep??2,2,stats(out).keepMax);
  out.acted=!!raw.acted;
+ out.coordinated=!!raw.coordinated;
  return out;
 }
 /** Os efeitos Psíquicos precisam de Foco no registro e, para Lucker Puro, requisitos cumpridos. */
@@ -543,7 +544,7 @@ export function armorDefense(c){
  const a=armorOf(c);
  return a?(ARMOR_DE[a.category]??0):0;
 }
-export function defense(c){
+export function individualDefense(c){
  if(!c)return 0;
  if(c.kind==="monstro")return stats(c).de;
  const attrs=c.attributes||{};
@@ -551,6 +552,7 @@ export function defense(c){
  const sh=(c.skills||[]).includes("maestria-escudos")&&Number(attrs.destreza||0)>=2&&Number(attrs.vigor||0)>=2&&Number(attrs.forca||0)>=1&&Number(c.knowledges?.protecao||0)>=1&&(c.items||[]).some(it=>it.kind==="shield"&&it.equipped)?1:0;
  return Math.min(9,Math.max(0,basic+(c.kind==="monstro"?0:armorDefense(c))+(c.kind==="monstro"?0:sh)));
 }
+export function defense(c){const de=individualDefense(c);return c?.coordinated?Math.min(30,2*de):de;}
 export function weightUsed(c){return (c.items||[]).reduce((v,it)=>v+itemLoadFor(c,it)*Number(it.qty||1),0);}
 export function equippedWeapons(c,catalog=[],includeCarried=false){
  return (c?.items||[]).filter(it=>["weapon","firearm"].includes(it.kind)&&(it.equipped||includeCarried)).map(it=>{
@@ -624,14 +626,28 @@ export function manejoPerfeitoBonus(attacker,weapon,affinity,{situation="normal"
  *  Abaixo de cinco: regra específica de Vida ainda não definida neste adendo.
  *  Com armadura: o patamar NÃO gera dano direto à Vida.
  */
+export function lifeDamageFromDamage(damage){
+ if(!Number.isSafeInteger(damage)||damage<0)throw Error("Dano deve ser inteiro não negativo.");
+ return damage===0?0:damage<5?1:damage<9?2:3*Math.floor(damage/9);
+}
+export function applyDamageContribution(target,damage){
+ const copy={...target,items:(target.items||[]).map(i=>({...i}))};
+ const armor=armorOf(copy),integrity=Math.min(Math.max(0,Number(armor?.integrity)||0),damage),overflow=damage-integrity,lifeDamage=lifeDamageFromDamage(overflow);
+ if(armor)armor.integrity-=integrity;
+ const before=Math.max(0,Number(copy.life)||0);copy.life=Math.max(0,before-lifeDamage);
+ return {target:copy,damage,integrity,overflow,lifeDamage,lifeLost:before-copy.life};
+}
+export function resolveJointContributions(target,participants,de=defense(target)){
+ if(!Array.isArray(participants)||participants.length<2||participants.length>3||new Set(participants.map(p=>p.id)).size!==participants.length)return {ok:false,error:"Informe dois ou três participantes distintos."};
+ if(!Number.isInteger(de)||de<0||de>31||participants.some(p=>!p.id||[p.e,p.p,p.damage].some(n=>!Number.isSafeInteger(n)||n<0)))return {ok:false,error:"DE, símbolos e danos devem ser inteiros válidos."};
+ const reached=participants.reduce((n,p)=>n+p.e+p.p,0),success=reached>=de;let current=target;
+ const rows=participants.map(p=>{const r=applyDamageContribution(current,success?p.damage:0);current=r.target;return {id:p.id,damage:r.damage,integrity:r.integrity,overflow:r.overflow,lifeDamage:r.lifeDamage,lifeLost:r.lifeLost};});
+ return {ok:true,success,reached,de,rows,target:current,turns:participants.length};
+}
 export function lifeAtFive(result,target,weapon=null){
- if(isPoisonOnlyWeapon(weapon))return {eligible:false,damage:0,reason:"Zarabatana: somente envenenamento; sem dano à Integridade ou à Vida. Aplicação de veneno manual."};
- if(!result?.success)return {eligible:false,damage:0,reason:"Não atingiu a DE."};
- const armor=armorOf(target);
- if(armor)return {eligible:false,damage:0,reason:"Existe armadura equipada: resolver Integridade primeiro, sem 2 Vida diretos pelo patamar."};
- const points=Number(result.e||0)+Number(result.p||0);
- if(points>=5)return {eligible:true,damage:2,reason:points+" pontos válidos (E + P), alvo sem armadura: 2 Vida."};
- return {eligible:false,damage:null,reason:points+" pontos válidos: dano à Vida abaixo de cinco permanece PENDENTE."};
+ if(isPoisonOnlyWeapon(weapon)||!result?.success)return {eligible:false,damage:0,reason:"Sem dano convencional aplicável."};
+ const r=applyDamageContribution(target,Math.max(0,Number(result.damage)||0));
+ return {eligible:r.lifeDamage>0,damage:r.lifeDamage,reason:"Integridade primeiro; excedente "+r.overflow+" → "+r.lifeDamage+" Vida."};
 }
 export function transferPavor(actor,target,pavor,publicPavor=0){
  const points=int(pavor,0,999),targetCopy={...target},notes=[];
