@@ -416,3 +416,7 @@ Fonte: decisões explícitas do autor nesta conversa; este registro prevalece so
 
 ## Aplicação editorial de endgame G6 — 02/12/2026
 Regras autorais da revisão acima incorporadas em `livro.html` (Jogador e Narrador, âncoras #combate-coordenado, #narrador-combate-coordenado, #criacao-inimigos e #atributos-monstruosos), nos dois livros Markdown e em `mecanicas/index.html`. `narrador.html` é redirecionamento existente, preservado. Escala ×3, 60 XP, G6 seis mantidos, regra de um d20 por PJ, DE coordenada individual ×2 (teto 30), acerto conjunto/dano individual e convocação progressiva exemplificados; manter teto natural monstruoso 30 em estudo. Áreas, barreiras e técnicas de DE acumulada envolvendo integrantes de uma mesma formação ainda exigem procedimento específico; não aplicar a antiga DE coletiva por inferência. Sem novas decisões de regra; publicação na main e automações não realizadas.
+
+
+## Continuidade de implementação G6 — 02/12/2026
+Criador de Conflitos e Comparador atualizados na branch: escala monstruosa ×3, conversão d20 60 XP, retenção G6 seis, um d20 por PJ, defesa coordenada e dano convencional com excedente à Vida. Painel de ação conjunta assistida soma os resultados para acerto e aplica danos individualmente; rolagens, convocação e custos integrados ainda pendentes. Ver AUTOMACOES.md. Não altera regras publicadas nem resolve teto natural, críticos >4, áreas e chefes compostos. Sem publicação na main ou Foundry.
