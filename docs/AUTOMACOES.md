@@ -333,3 +333,7 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 ## Trajetória e cobertura — 02/12/2026
 NÃO IMPLEMENTADO nesta revisão: seleção de criatura intermediária, disparo indireto exclusivo de arcos com alcance efetivo/ausência de Furtividade/cobertura livre, bloqueio de trajetória e precedência obrigatória de Golpe de Sorte sobre Vantagens. O comparador não contém mapa, distância nem cobertura estruturados; o seletor situacional não expõe o estado `luck` embora o motor comum o possua. A validação de vantagens automáticas, afinidade e bônus não classificados como Vantagem exige revisão transversal. Sem alterar o motor, catálogos de itens ou Foundry. Regra definida no Livro HTML e na página de Mecânicas; publicação e testes de navegador pendentes.
+
+
+## d20 — 02/12/2026
+IMPLEMENTADO na branch: tabelas de faces d20 do criador de ficha e motor compartilhado atualizadas, mantendo faces 1–12 e índice crítico 20. Livro HTML/Markdown sincronizados. Ataque indireto de lança-granadas permanece NÃO IMPLEMENTADO; geometria e condição de Golpe de Sorte também. Sem alteração de Foundry, acesso a dados ou parâmetros de equipamento. Validação isolada e navegador separadas.
