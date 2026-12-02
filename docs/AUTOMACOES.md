@@ -311,3 +311,6 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Golpe Traumático e Disparo Tático: IMPLEMENTADO na apresentação dos verbetes e requisitos no catálogo/criador; compra bloqueada por XP pendente. NÃO IMPLEMENTADO: seleção e consumo da ativação de 1 Coragem nos roladores, aplicação de trauma proporcional à Vida efetivamente perdida, redução temporária de dados e recuperação de trauma no comparador. Validação de navegador e regressão integral pendentes. Foundry fora do escopo.
+
+
+02/12/2026 — IMPLEMENTADO: custos de 1 XP em Golpe Traumático e Disparo Tático nos dois catálogos, removido bloqueio incondicional e mantidos os requisitos. Verificação estrutural dos custos e 88 combinações de requisitos por modelo em teste isolado equivalente. NÃO IMPLEMENTADO: ativação nos roladores, aplicação do trauma, piso 1d6 nas rolagens afetadas e restauração automática por cura. Navegador e regressão integral pendentes. Foundry não alterado.

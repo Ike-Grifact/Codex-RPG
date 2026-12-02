@@ -213,3 +213,6 @@ RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adici
 
 
 02/12/2026 — Requisitos e ativação das duas Perícias definidos (ver DECISOES.md); não reabrir. XP e limite inferior do trauma, distribuição/recuperação de múltiplos traumas permanecem pendentes. Compra bloqueada por XP indefinido; automação é tarefa distinta.
+
+
+02/12/2026 — RESOLVIDO: Golpe Traumático e Disparo Tático custam 1 XP cada; piso de Grau 0 (1d6); Medicina e recuperação normal da Vida restauram trauma na proporção 1 Grau por ponto efetivamente recuperado, até o Grau adquirido. As pendências anteriores de XP, limite inferior e recuperação estão encerradas. PENDENTE apenas quanto ao trauma: distribuição de recuperação em múltiplas Práticas afetadas. Automação e regressão são tarefas de implementação.
