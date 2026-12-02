@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261201-xp-racial";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-linhagens-15xp";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -104,7 +104,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   leader:!!raw.leader,race:String(raw.race||"").slice(0,70),
   attributes:{...base.attributes},knowledges:{...base.knowledges},practices:{...base.practices},
   // As Perícias compradas ficam no campo skills; concessões de origem são somadas
-   // sem transformar a isenção de Foco do Lucker Puro em aquisição automática.
+   // sem converter Perícias comuns em concessões gratuitas.
    skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string").map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
     ...humanoidRacialGrants({...raw,kind})])],
   items:Array.isArray(raw.items)?raw.items.slice(0,70).map(normalizeEquipment):[],
