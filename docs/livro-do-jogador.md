@@ -355,7 +355,7 @@ Depois de conhecer a rolagem e os dados mantidos, aprenda a reconhecer as faces 
 
 **Como conseguir um crítico?** Depois de rolar, escolha os dados que vai **manter**. Normalmente, vale a pena manter um dado que caiu na face crítica, pois ele traz um ótimo resultado. Mas a escolha continua sendo sua: **um dado crítico não é mantido automaticamente**.
 
-Você consegue um **crítico** quando mantém **pelo menos dois dados** e **todos os dados mantidos estão em suas respectivas faces críticas**. Se você rolou outros dados que não são críticos, pode descartá-los. Também pode escolher manter menos dados do que seu limite. O importante é que **nenhum dado mantido fique fora de sua face crítica**.
+Você consegue um **crítico** quando mantém **pelo menos dois dados** e **todos os dados mantidos estão em suas respectivas faces críticas**. Se você rolou outros dados que não são críticos, pode descartá-los. Também pode escolher manter menos dados do que seu limite. O importante é que **nenhum dado mantido fique fora de sua face crítica**. O grau máximo de crítico é 4. Monstros que podem manter mais de quatro dados seguem a mesma exigência de que todos os mantidos sejam críticos; o benefício não aumenta acima do Crítico 4.
 
 Você ainda precisa incluir um dado de **Atributo na pilha que rolou**, mas não precisa mantê-lo. E lembre-se: dados descartados não fornecem Êxito, Antecipar nem Temor.
 
