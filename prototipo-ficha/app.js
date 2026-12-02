@@ -3858,10 +3858,9 @@ function renderGenetic(){
    if(body)body.scrollTop=scroll;
   }
  }
- const sheetBudget=$("gene-sheet-budget"),sheetActions=$("gene-sheet-actions"),futureToggle=$("gene-sheet-future");
+ const sheetBudget=$("gene-sheet-budget"),sheetActions=$("gene-sheet-actions");
  if(sheetBudget)sheetBudget.innerHTML=geneBudgetPanel().replace('id="gene-build-budget"','id="gene-sheet-budget-content"');
  if(sheetActions)sheetActions.innerHTML=geneActionsPanel();
- if(futureToggle){futureToggle.textContent=geneShowFuture?"Ocultar futuras ramificações":"Mostrar futuras ramificações";futureToggle.setAttribute("aria-pressed",String(geneShowFuture));}
  const list=$("gene-list");
  if(list){list.hidden=!geneListOpen;
   if(geneListOpen)list.innerHTML=SKILLS.filter(row=>!HIDDEN_CATALOG_SKILLS.has(row[0])).map(row=>skillCompactCard(row,false)).join("");
@@ -4069,17 +4068,11 @@ function wizardBuild(){
   '<span class="fp-wiz-starter-xp">Saldo <strong>'+xpCosts().free+'</strong> / '+initialXP()+' XP (total experimental)</span></div>';
  const confirmedHint='<div class="fp-wiz-creation-confirmed" role="status"><strong>Etapa 3 · Distribuição livre de XP</strong><span>As escolhas iniciais já estão registradas no Codex Genético. Desenvolva outros graus e Perícias pelo mapa ou use as listas opcionais.</span></div>';
  if(wizardMode==="genetic")return confirmedHint+switcher+
-  geneBudgetPanel()+
-  '<div class="fp-gene-map-tools"><button type="button" data-action="gene-future" aria-pressed="'+geneShowFuture+'">'+
-  (geneShowFuture?'Ocultar futuras ramificações':'Mostrar futuras ramificações')+'</button>'+
-  '<span>Verde: adquirida · Azul: liberada · Roxo: compra completa com requisitos pagáveis.</span>'+
-  '<div class="fp-gene-zoom"><button type="button" data-gene-zoom="-1" aria-label="Diminuir zoom">−</button>'+
-  '<button type="button" data-gene-zoom="0">Centralizar</button><button type="button" data-gene-zoom="1" aria-label="Aumentar zoom">+</button></div></div>'+
-  
   '<div class="fp-gene-legend"><span class="owned">● Adquirido</span><span class="available">● Requisitos completos</span><span class="potential">● Requisitos compráveis com XP</span><span class="locked">● Futuro (opcional)</span></div>'+
   racialXpLegend()+
+  '<div class="fp-gene-stage" data-gene-fullscreen-host>'+geneBudgetPanel()+
   geneLayout("gene-builder-map","gene-builder-detail")+
-  '<div id="gene-build-actions">'+geneActionsPanel()+'</div>'+
+  '<div id="gene-build-actions">'+geneActionsPanel()+'</div></div>'+
   '<p class="fp-wiz-reminder">As ligações são afinidades, não bônus ou pré-requisitos automáticos. Alterações só entram na ficha após confirmar a evolução.</p>';
  const tabs=[["attr","Atributos"],["know","Conhecimentos"],["practice","Práticas"],["skills","Perícias"]];
  const current=tabs.some(([id])=>id===wizardTab)?wizardTab:"attr";
@@ -6352,8 +6345,6 @@ function bind(){
  document.addEventListener("click",event=>{
   const page=event.target.closest("button[data-sheet-page]");
   if(page){openSheetPage(page.dataset.sheetPage,page.dataset.geneSelect||"");return;}
-  const zoom=event.target.closest("button[data-gene-zoom]");
-  if(zoom){window.CodexGeneGraph?.zoom(zoom.closest(".fp-wizard")?.querySelector(".fp-gene-canvas")||$("gene-map"),Number(zoom.dataset.geneZoom));return;}
  });
  $("gene-filter")?.addEventListener("change",event=>{geneFilter=event.target.value;renderGenetic();});
  document.addEventListener("change",event=>{
