@@ -337,8 +337,11 @@ function syncCanvas(root){
  const svg=canvasSvg(root);if(!svg)return;
  // O mapa usa uma janela real. Todo o grafo continua no SVG e é visitável por arraste.
  const w=root.clientWidth,h=root.clientHeight;
- if(w&&h)svg.setAttribute("viewBox","0 0 "+W+" "+(W*h/w));
  const cam=getCamera(root);
+ if(w&&h){const screenH=W*h/w;
+  if(cam.initialized&&Number.isFinite(cam.screenH))cam.y+=(screenH-cam.screenH)/2;
+  cam.screenH=screenH;svg.setAttribute("viewBox","0 0 "+W+" "+screenH);
+ }
  if(!cam.initialized&&w&&h){
   cam.initialized=true;
   cam.zoom=clamp(W/w*(w<620?.76:.62),MIN_ZOOM,MAX_ZOOM);
@@ -391,13 +394,63 @@ function resetView(root){
  syncCanvas(root);
  applyTransform(root);
 }
+// A área expandida mantém o próprio mapa e seus controles: nenhum clone da ficha.
+let expandedHost=null,previousScroll=null;
+const fullscreenHost=root=>root.closest("[data-gene-fullscreen-host]");
+const isExpanded=host=>!!host&&(document.fullscreenElement===host||host.classList.contains("fp-gene-expanded"));
+function syncFullscreenButtons(host){
+ if(!host)return;
+ const active=isExpanded(host);
+ for(const b of host.querySelectorAll("[data-gene-fullscreen]")){
+  b.setAttribute("aria-pressed",String(active));
+  b.setAttribute("aria-label",active?"Sair da tela cheia":"Abrir mapa em tela cheia");
+  b.title=active?"Sair da tela cheia (Esc)":"Tela cheia";
+  b.innerHTML=active?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg>';
+ }
+}
+function finishFullscreen(host){
+ if(!host)return;
+ host.classList.remove("fp-gene-expanded");
+ syncFullscreenButtons(host);
+ if(expandedHost===host){expandedHost=null;
+  if(previousScroll){const {x,y}=previousScroll;previousScroll=null;requestAnimationFrame(()=>window.scrollTo(x,y));}
+ }
+}
+function exitFullscreen(host){
+ if(document.fullscreenElement===host&&document.exitFullscreen){document.exitFullscreen().catch(()=>{});}
+ else finishFullscreen(host);
+}
+function toggleFullscreen(root){
+ const host=fullscreenHost(root);if(!host)return;
+ if(isExpanded(host)){exitFullscreen(host);return;}
+ expandedHost=host;previousScroll={x:window.scrollX,y:window.scrollY};
+ const fallback=()=>{if(host.isConnected&&expandedHost===host){host.classList.add("fp-gene-expanded");syncFullscreenButtons(host);}};
+ if(host.requestFullscreen&&document.fullscreenEnabled){
+  try{Promise.resolve(host.requestFullscreen()).then(()=>syncFullscreenButtons(host),fallback);}catch{fallback();}
+ }else fallback();
+}
+document.addEventListener("fullscreenchange",()=>{
+ if(expandedHost&&!document.fullscreenElement&&!expandedHost.classList.contains("fp-gene-expanded"))finishFullscreen(expandedHost);
+ else if(expandedHost)syncFullscreenButtons(expandedHost);
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&expandedHost?.classList.contains("fp-gene-expanded")){event.preventDefault();finishFullscreen(expandedHost);}
+});
+function fitOverview(root){
+ const svg=canvasSvg(root);if(!svg)return;
+ const box=svg.viewBox.baseVal,cam=getCamera(root);
+ const graphHeight=root.__geneHeight||box.height;
+ cam.zoom=clamp(Math.min(box.width/(W+70),box.height/(graphHeight+100)),MIN_ZOOM,MAX_ZOOM);
+ cam.x=box.width/2-W*cam.zoom/2;cam.y=box.height/2-graphHeight*cam.zoom/2;
+ applyTransform(root);
+}
 function bind(root){
  if(listeners.has(root))return;
  listeners.add(root);
  root.tabIndex=0;
  root.setAttribute("aria-keyshortcuts","ArrowUp ArrowDown ArrowLeft ArrowRight + - 0");
  const nodePosition=node=>node.getBoundingClientRect().top-root.getBoundingClientRect().top;
- root.addEventListener("change",event=>{const picker=event.target.closest("[data-gene-family-jump]");if(picker){if(picker.value==="fontes")resetView(root);else jumpToFamily(root,picker.value);picker.value="";}});
+ root.addEventListener("change",event=>{const picker=event.target.closest("[data-gene-family-jump]");if(picker){if(picker.value==="fontes")resetView(root);else if(picker.value==="visao-geral")fitOverview(root);else jumpToFamily(root,picker.value);picker.value="";}});
  const pointers=new Map(),handledTouchNav=new WeakSet();
  let pinch=null,dragging=false,suppressClick=false;
  const setMoving=value=>{dragging=value;root.classList.toggle("is-dragging",value);};
@@ -411,10 +464,12 @@ function bind(root){
  root.addEventListener("click",event=>{
   if(!suppressClick)return;
   // Controles flutuantes são nova intenção; não herdar o bloqueio do arraste.
-  if(event.target.closest("[data-gene-nav],[data-action=gene-future],[data-gene-family-jump]")){suppressClick=false;return;}
+  if(event.target.closest("[data-gene-nav],[data-action=gene-future],[data-gene-family-jump],[data-gene-fullscreen]")){suppressClick=false;return;}
   event.preventDefault();event.stopImmediatePropagation();suppressClick=false;
  },true);
  root.addEventListener("click",event=>{
+  const full=event.target.closest("[data-gene-fullscreen]");
+  if(full){event.stopPropagation();toggleFullscreen(root);return;}
   const nav=event.target.closest("[data-gene-nav]");
   if(nav){event.stopPropagation();
    if(handledTouchNav.has(nav)){handledTouchNav.delete(nav);return;}
@@ -455,7 +510,7 @@ function bind(root){
   // O click originado no gesto anterior continua protegido até sua conclusão.
   if(!pointers.size)suppressClick=false;
   if(event.pointerType==="mouse"&&event.button!==0)return;
-  if(event.target.closest("[data-gene-nav],[data-gene-grade],[data-gene-family-jump],[data-action=gene-future]"))return;
+  if(event.target.closest("[data-gene-nav],[data-gene-grade],[data-gene-family-jump],[data-action=gene-future],[data-gene-fullscreen],[data-gene-fullscreen]"))return;
   pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,downX:event.clientX,downY:event.clientY});
   if(pointers.size===2){
    pinch=midpoint();setMoving(true);
@@ -512,14 +567,14 @@ function bind(root){
   if(!pointers.size){pinch=null;setMoving(false);}
  });
  root.addEventListener("wheel",event=>{
-  if(event.target.closest("[data-gene-family-jump],[data-action=gene-future]"))return;
+  if(event.target.closest("[data-gene-family-jump],[data-action=gene-future],[data-gene-fullscreen]"))return;
   if(!event.deltaY&&!event.deltaX)return;
   event.preventDefault();
   if(event.shiftKey&&event.deltaX)panBy(root,0,0,-event.deltaX,0);
   else zoomAt(root,Math.exp(-event.deltaY*.002),event.clientX,event.clientY);
  },{passive:false});
  root.addEventListener("dblclick",event=>{
-  if(event.target.closest("[data-gene-grade],[data-gene-nav],[data-action=gene-future],[data-gene-family-jump]"))return;
+  if(event.target.closest("[data-gene-grade],[data-gene-nav],[data-action=gene-future],[data-gene-family-jump],[data-gene-fullscreen],[data-gene-fullscreen]"))return;
   event.preventDefault();
   zoomAt(root,1.35,event.clientX,event.clientY);
  });
@@ -541,17 +596,19 @@ function render(root,{skills=[],branches=[],affinity={},selected="",filter="rela
    filter==="owned"?n.state==="owned":filter==="available"?n.state==="available":true));
  }
  const {height,groups}=position(visible,branches),cam=getCamera(root);
- root.__geneFamilies=groups;
+ root.__geneFamilies=groups;root.__geneHeight=height;
  root.innerHTML=draw(visible,height,selected,affinity,branches,groups,edit,cam)+
   '<div class="fp-gene-gesture-hint" aria-hidden="true">Arraste para mover · Roda do mouse ou pinça para zoom</div>'+
-  '<div class="fp-gene-family-jump"><label for="fp-gene-family-'+(root.id||"map")+'">Ir para ramo</label><select id="fp-gene-family-'+esc(root.id||"map")+'" data-gene-family-jump aria-label="Ir diretamente para um ramo temático do Codex Genético"><option value="">Escolher ramo…</option><option value="fontes">Fontes centrais</option>'+groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.label)+'</option>').join("")+'</select></div>'+ 
+  '<div class="fp-gene-family-jump"><label for="fp-gene-family-'+(root.id||"map")+'">Ir para ramo</label><select id="fp-gene-family-'+esc(root.id||"map")+'" data-gene-family-jump aria-label="Ir diretamente para um ramo temático do Codex Genético"><option value="">Escolher ramo…</option><option value="fontes">Fontes centrais</option><option value="visao-geral">Visão geral do mapa</option>'+groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.label)+'</option>').join("")+'</select></div>'+ 
   '<button type="button" class="fp-gene-future-float" data-action="gene-future" aria-pressed="'+showFuture+'" title="Mostrar ou ocultar Perícias futuras sem sair do mapa">'+(showFuture?'Ocultar futuras':'Mostrar futuras')+'</button>'+
   '<div class="fp-gene-nav-float" aria-label="Navegação do Codex Genético">'+
   '<button type="button" data-gene-nav="-1" aria-label="Afastar o mapa">−</button>'+
   '<button type="button" data-gene-nav="0" aria-label="Centralizar o mapa">⦿</button>'+
   '<button type="button" data-gene-nav="1" aria-label="Aproximar o mapa">+</button>'+
-  '<span data-gene-scale aria-live="off">100%</span></div>';
+  '<span data-gene-scale aria-live="off">100%</span>'+
+  (fullscreenHost(root)?'<button type="button" data-gene-fullscreen aria-label="Abrir mapa em tela cheia" aria-pressed="false" title="Tela cheia"></button>':"")+'</div>';
  bind(root);
+ syncFullscreenButtons(fullscreenHost(root));
  syncCanvas(root);applyTransform(root);
 }
 function zoom(root,dir){
