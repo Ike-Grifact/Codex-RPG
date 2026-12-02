@@ -219,3 +219,6 @@ RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adici
 
 
 02/12/2026 — RESOLVIDO: escopo generalizado do trauma (todas as Práticas) e recuperação simultânea de todas as Práticas, condicionada ao tratamento com Medicina, 1 Grau por Vida recuperada. Revogada a pendência de distribuição de recuperação. Não há escolha de Prática. A definição específica do procedimento/DE médico não foi modificada. Automação é tarefa de implementação.
+
+
+02/12/2026 — RESOLVIDO: tratamento médico recupera diretamente 1 Vida com E − T residual ≥ 5, admite auxílio e tem teto de 1 Vida por paciente por dia pela via médica. A cura natural mantém regra própria. Não reabrir o limiar do teste ou a recuperação simultânea de trauma. Permanecem sem definição específica duração, frequência de novas tentativas após falha, autocuidado e eventual custo de material; não inferir uma tentativa por dia. Automação do teste e do teto diário é tarefa de implementação.

@@ -317,3 +317,6 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Trauma generalizado: verbetes, Livro do Jogador e textos de catálogo/criador atualizados; aquisição de 1 XP e requisitos preservados. NÃO IMPLEMENTADO: ativação, debilitação simultânea de todas as Práticas, piso G0, estado de tratamento médico e recuperação simultânea por Vida recuperada. Não reduzir Graus comprados nem XP. Validar rolagens e simulador após implementar; Foundry inalterado.
+
+
+02/12/2026 — Tratamento médico: IMPLEMENTADO na redação do Livro do Jogador, seção de Narrador incorporada ao livro, Medicina Avançada (como referência à Medicina comum) e documentação. NÃO IMPLEMENTADO: modo de teste E − T ≥ 5 com cooperação, aplicação de 1 Vida, limite diário por paciente, vínculo com tratamento e restauração simultânea de trauma. Preservar recuperação natural de descanso e demais tratamentos. Validação visual pendente.
