@@ -3115,7 +3115,7 @@ function changeRace(id){
  // A seleção "Começar com" é específica da origem em que foi escolhida.
  // Desfazer somente esse investimento G1 registrado pelo assistente.
  if(wizardStarterPurchased&&(candidate.attributes[wizardStarterPurchased]||0)===1&&
-    true)
+    candidate.attributes[wizardStarterPurchased]===1)
   candidate.attributes[wizardStarterPurchased]=0;
  candidate.race=id;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
  // Nunca preservar a escolha do assistente entre origens: esse era o vazamento
@@ -5955,7 +5955,7 @@ function onClick(event){
   save();renderComposer();break;
  }
  case "hemo-record-damage":{
-  if(!ownsSkill("sangue")||state.pending)return;
+  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
   const amount=Number($("hemo-damage-points")?.value);
   if(!Number.isInteger(amount)||amount<1||amount>999){
    toast("Informe 1 a 999 pontos inteiros de dano real à Vida de inimigos.");return;
@@ -5974,7 +5974,7 @@ function onClick(event){
   toast("1 marca de Sangue inimigo consumida. Resolva o efeito com o Narrador.");break;
  }
  case "hemo-adjust":{
-  if(!ownsSkill("sangue")||state.pending)return;
+  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
   state.hemomancy.spilled=clamp(state.hemomancy.spilled+Number(delta),0,1998);
   renderHemomancy();save();break;
  }
