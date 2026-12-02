@@ -76,7 +76,7 @@ export function humanoidSkillCost(t,id){
 // Preservar requisitos da conjuração comum.
 export function humanoidHasFocus(t){
  if(!isHumanoidKind(t?.kind)||!Array.isArray(t.skills)||!t.skills.includes("criar-item-foco-magia"))return false;
- return t.race!=="lucker_puro"||Number(t.attributes?.inteligencia||0)>=1&&
+ return t.kind!=="humanoide"||Number(t.attributes?.inteligencia||0)>=1&&
   Number(t.practices?.armas_conjuracao||0)>=1&&Number(t.practices?.artesao||0)>=1;
 }
 export function humanoidSourceCost(t,group,key){
@@ -131,7 +131,7 @@ export const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number.isFinite(Number
 export function blank(kind="monstro"){
  const humanoid=isHumanoidKind(kind),monster=kind==="monstro";
  return {id:uid(),kind,name:kind==="humanoide-monstro"?"Novo humanoide monstro":humanoid?"Novo humanoide":monster?"Novo monstro":"Nova criatura",
- concept:"",notes:"",race:"",pureElement:"",runeElements:["",""],leader:false,threatGrade:1,level:1,
+ concept:"",notes:"",race:"",racialRulesRevision:"2026-12-02",pureElement:"",runeElements:["",""],leader:false,threatGrade:1,level:1,
  xp:0,attributes:Object.fromEntries(ATTRIBUTES.map(([k])=>[k,0])),
  knowledges:Object.fromEntries(KNOWLEDGES.map(([k])=>[k,0])),
  practices:Object.fromEntries(PRACTICES.map(([k])=>[k,0])),
@@ -215,6 +215,7 @@ export function normalize(raw){
  const kind=Object.hasOwn(KINDS,raw.kind)||Object.hasOwn(LEGACY_KINDS,raw.kind)?raw.kind:"monstro",t=blank(kind);
  for(const k of ["name","concept","notes","abilities"])t[k]=String(raw[k]||"").slice(0,k==="notes"||k==="abilities"?4000:160);
  t.race=String(raw.race||"").slice(0,80);
+ if(kind==="humanoide"&&t.race&&raw.racialRulesRevision!=="2026-12-02"&&!t.notes.includes("Revisão de linhagens (02/12/2026):"))t.notes=(t.notes+"\nRevisão de linhagens (02/12/2026): Perícias registradas preservadas e recalculadas pelo custo normal; antigas concessões comuns não são mais gratuitas. Revise saldo e requisitos.").trim().slice(0,4000);
  t.pureElement=PURE_ELEMENT_IDS.includes(raw.pureElement)?raw.pureElement:"";
  t.runeElements=Array.isArray(raw.runeElements)?
   [RUNE_ELEMENT_IDS.includes(raw.runeElements[0])?raw.runeElements[0]:"",
