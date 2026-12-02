@@ -348,7 +348,7 @@ const metadata={
  "maestria-em-chicotes": {
   "id": "maestria-chicotes",
   "type": "Passiva",
-  "cost": "Sem custo de ativação; aquisição em revisão",
+  "cost": "Sem custo de ativação",
   "icon": "arma-arremesso"
  },
  "maestria-em-arcos": {
