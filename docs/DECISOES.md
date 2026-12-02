@@ -462,3 +462,6 @@ Fonte: decisões explícitas do autor nesta conversa; este registro prevalece so
 
 ## Aplicação editorial do balanceamento G6 — 02/12/2026
 Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao capítulo do Mestre, incluindo alterações de Combate Coordenado. Redação do site e espelhos internos sincronizados no escopo; Mecânicas também atualizada. Exemplo de cinco aliados demonstra 2A para convocar D/E, 2A para convocar novamente A e 4A para nova convocação de A. Não altera economia de ações, custos, regras de área, teto natural em estudo ou critérios de dano. Publicação na main não realizada.
+
+
+02/12/2026 — Implementação autorizada pelo autor após aplicação editorial de endgame. Convenções operacionais (não novas regras): conversões registradas por Atributo e devolução explícita antes de reduzir Grau incompatível; bloqueio de pilhas de PJ com mais de um d20 sem apagar compras; grupo de formação confirmado na mesa, controle de geometria manual; ação conjunta assistida informa símbolos/dano final em ordem e confirma custos externamente. Teto natural de DE permanece em estudo; crítico monstruoso acima de quatro mantidos não recebe extrapolação. Sem publicação ou Foundry.
