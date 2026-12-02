@@ -2454,7 +2454,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Perícia em Arremesso](../pericias/pericia-em-arremesso-de-armas.html)
 - [Ambidestria](../pericias/pericia-em-manejo-duplo.html)
 - [Disparo Tático](../pericias/disparo-tatico.html)
-- [Especialização em Armas Arremessadas](../pericias/maestria-em-arremessos.html) †
+- [Especialização em Arremesso de Armas](../pericias/maestria-em-arremessos.html) †
 
 **Disciplina + Agilidade**
 
@@ -2477,9 +2477,9 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html)
 - [Especialização em Armas de Fogo](../pericias/maestria-em-armas-fogo.html)
 - [Maestria Elemental](../pericias/maestria-elemental.html)
-- [Especialização em Armas — Arcos](../pericias/maestria-em-arcos.html)
-- [Especialização em Armas — Bestas](../pericias/maestria-em-bestas.html)
-- [Especialização em Armas — Fundas e Zarabatanas](../pericias/maestria-em-longo-alcance.html)
+- [Especialização em Arcos](../pericias/maestria-em-arcos.html)
+- [Especialização em Bestas](../pericias/maestria-em-bestas.html)
+- [Especialização em Fundas e Zarabatanas](../pericias/maestria-em-longo-alcance.html)
 
 **Disciplina + Inteligência**
 

@@ -326,3 +326,6 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Organização editorial: tratamento médico em seção própria do Livro do Jogador, âncora tratamento-medico preservada, referências e tabela. Sem alteração nos roladores ou automações. Validação estrutural e visual são independentes.
+
+
+02/12/2026 — Nomes de exibição das quatro especializações de longo alcance/arremesso atualizados nos catálogos e no mapa genético; IDs, slugs, compra e mecânicas preservados. Validação estrutural, sem teste visual de navegador.

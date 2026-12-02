@@ -231,8 +231,9 @@ function splitSkillLabel(name,maxChars){
  const original=String(name||"").trim();
  if(original==="Perícia em Armas de Longo Alcance")return ["Perícia em Armas","de Longo Alcance"];
  if(original==="Perícia em Arremesso"||original==="Perícia em Arremesso de Armas")return ["Arremesso"];
- if(original==="Especialização em Armas — Fundas e Zarabatanas")return ["Fundas e","Zarabatanas"];
- const special=/^Especialização em (Soqueiras|Adagas e Facas|Espadas|Maças|Machados|Lanças e Hastes|Bastões|Chicotes)$/.exec(original);
+ if(original==="Especialização em Fundas e Zarabatanas")return ["Especialização","em Fundas e","Zarabatanas"];
+ if(original==="Especialização em Arremesso de Armas")return ["Especialização","em Arremesso","de Armas"];
+ const special=/^Especialização em (Soqueiras|Adagas e Facas|Espadas|Maças|Machados|Lanças e Hastes|Bastões|Chicotes|Arcos|Bestas)$/.exec(original);
  if(special){const family=special[1];return family==="Adagas e Facas"?["Especialização","em Adagas","e Facas"]:family==="Lanças e Hastes"?["Especialização","em Lanças","e Hastes"]:["Especialização","em "+family];}
  if(original==="Especialização em Disciplina")return ["Especialização","em Disciplina"];
  // Montar Animal (Vantagem) e Perícia em Montaria (+1A) são Perícias distintas;

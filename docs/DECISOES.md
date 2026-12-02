@@ -420,3 +420,7 @@ DEFINIDO: Disparo Múltiplo consome 3 munições na primeira Coragem e mais 2 po
 
 ## Organização editorial — Medicina no Livro do Jogador (02/12/2026)
 Por solicitação do autor, concentrar o procedimento médico na Parte III, junto à recuperação de Vida e descanso, com subtítulo próprio, entrada no índice, tabela de 3/5 Êxitos líquidos, exemplo e referência de Conhecimento, afecções e Perícias. Manter o conteúdo de medicamentos e doenças em Afecções, com link para o procedimento. Sem alteração normativa; valem as decisões de trauma generalizado, tratamento e Recuperação Vigorosa de 02/12.
+
+
+## Nomenclatura das especializações de longo alcance — 02/12/2026
+**DEFINIDO — decisão autoral:** nomes oficiais de exibição: Especialização em Arcos (maestria-arcos), Especialização em Bestas (maestria-bestas), Especialização em Fundas e Zarabatanas (maestria-longo-alcance), Especialização em Arremesso de Armas (maestria-arremessos). Substituem os nomes anteriores com prefixo redundante 'Especialização em Armas' e 'Armas Arremessadas'. Não confundir a última com Perícia em Arremesso (maestria-arremesso-armas), nem alterar Especialização em Armas de Fogo, nomes já simplificados das famílias corpo a corpo, requisitos, XP, efeitos, IDs ou URLs. Alteração nominal/editorial, sem mudança de automação de combate.
