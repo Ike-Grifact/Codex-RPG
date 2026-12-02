@@ -274,3 +274,10 @@ Decisão autoral visual: Corpo Fechado e Dilema pertencem ao ramo Vigor e Recupe
 **DEFINIDO (autor):** Artista Marcial concede +1 A (Antecipar) ao agarrar um alvo ou objeto; preservam-se requisitos, custo, manobras, sinergia com Pugilismo e crítico. Aplicação operacional adotada: bônus no teste destinado a agarrar, não durante a manutenção de Agarrado. No comparador, aplica-se à manobra Agarrar declarada antes da rolagem; não se recalcula retroativamente um crítico com manobra escolhida depois. Agarrar objetos e demais contextos sem declaração automatizada continuam manuais. A organização do mapa passa a seis linhas: Pugilismo e Artista Marcial; Armas Leves, Médias, Pesadas e Saque Rápido; Golpe Fulminante e Golpe Colossal; duas linhas de especializações; Ambidestria, Especialização em Disciplina e Manejo Perfeito. IDs e custos preservados.
 
 IMPLEMENTADO: bônus na declaração marcial do comparador, texto no site e catálogo compartilhado. Validação isolada de sete cenários de declaração; E2E e publicação ainda não confirmados.
+
+
+## Codex Genético — controles superiores e busca (02/12/2026)
+
+Decisão visual: zoom −/centralizar/+, porcentagem, tela cheia e mostrar/ocultar futuras no topo esquerdo; seletor de ramo e pesquisa por nome no topo direito. Em celular, duas faixas responsivas. Busca incremental por Aptidão ou Perícia, insensível a acentos e maiúsculas, sem rearranjar o grafo; selecionar resultado centraliza e consulta o nó, inclusive futuro individual sem liberar as demais ramificações. Enter escolhe o primeiro resultado; Esc fecha sugestões. Removidos campos de busca externos duplicados. Compartilhado por criador, evolução, consulta e Criar Conflito; nenhuma alteração em regras ou XP.
+
+IMPLEMENTADO: sintaxe e quatro verificações de pesquisa isolada aprovadas; teste de navegador ampliado, resultado ainda não confirmado.
