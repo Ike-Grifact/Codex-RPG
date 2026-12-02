@@ -25,11 +25,11 @@ const WEAPON_MASTERY_TYPES=Object.freeze([
  {id:"maestria-hastes",name:"Especialização em Lanças e Hastes",family:"hastes",activationReq:"Armas Leves/Médias/Pesadas conforme peso"},
  {id:"maestria-cajados",name:"Especialização em Bastões",family:"cajados",activationReq:"Armas Leves/Médias/Pesadas conforme peso"},
  {id:"maestria-chicotes",name:"Especialização em Chicotes",family:"chicotes",activationReq:"Perícia em Armas do peso do chicote"},
- {id:"maestria-arcos",name:"Especialização em Armas — Arcos",family:"arcos",activationReq:"Perícia em Armas de Longo Alcance"},
- {id:"maestria-bestas",name:"Especialização em Armas — Bestas",family:"bestas",activationReq:"Perícia em Armas de Longo Alcance"},
- {id:"maestria-arremessos",name:"Especialização em Armas Arremessadas",family:"arremessos",activationReq:"Perícia em Arremesso e Perícia de Armas do peso"},
+ {id:"maestria-arcos",name:"Especialização em Arcos",family:"arcos",activationReq:"Perícia em Armas de Longo Alcance"},
+ {id:"maestria-bestas",name:"Especialização em Bestas",family:"bestas",activationReq:"Perícia em Armas de Longo Alcance"},
+ {id:"maestria-arremessos",name:"Especialização em Arremesso de Armas",family:"arremessos",activationReq:"Perícia em Arremesso e Perícia de Armas do peso"},
  {id:"maestria-punhos",name:"Especialização em Soqueiras",family:"punhos",activationReq:"Pugilismo e Perícia em Armas do peso da soqueira"},
- {id:"maestria-longo-alcance",name:"Especialização em Armas — Fundas e Zarabatanas",family:"longo-alcance",activationReq:"Perícia em Armas de Longo Alcance"},
+ {id:"maestria-longo-alcance",name:"Especialização em Fundas e Zarabatanas",family:"longo-alcance",activationReq:"Perícia em Armas de Longo Alcance"},
  {id:"maestria-armas-fogo",name:"Especialização em Armas de Fogo",family:"fogo",activationReq:"Perícia em Armas de Fogo"},
 ]);
 const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
