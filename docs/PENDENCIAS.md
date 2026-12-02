@@ -187,3 +187,12 @@ Regra de crítico definida. Pendentes validação visual e E2E do seletor de man
 
 ## Ambidestria e especializações — 02/12/2026
 DEFINIDO: requisitos e nomes acima, incluindo alternativa Foco para Ambidestria. RESOLVIDO em 02/12/2026: Chicotes exige Destreza 3 + Agilidade 1 + uma Perícia de peso, 1 XP. PENDENTE: automação integral da ação combinada (duas mãos, dois usos de Disciplina, separação de dados e elevações, DE, efeito/dano/alcance de cada técnica e pagamento único de cada custo, sem duplicar crítico). A compra e o verbete estão definidos; não habilitar segunda fonte sem resolver efeitos. Validar fichas legadas, renderização desktop/celular e suíte completa; Foundry preservado.
+
+
+## Golpe Colossal e Domínio Psíquico — 02/12/2026
+
+**DEFINIDO (autor):** Golpe Colossal combinado com Golpe Fulminante causa também metade do dano de Pavor nos alvos adicionais atingidos. O principal conserva dano integral; os adicionais recebem metade do dano de Êxitos e, somente com Golpe Fulminante ativo, metade do dano de Pavor. Convenção: multiplicador crítico antes do arredondamento para baixo, por componente, preservando proteção Muito Pesada. DE acumulada progressiva por ordem declarada, principal prioritário; cada formação coordenada conta uma vez. Sem atingir o principal, nenhum adicional é atingido. Custos, raio, quantidade de alvos e transferência de Pavor preservados.
+
+**DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
+
+PENDENTE: escopo de Domínio Psíquico em G4 misto e decomposição automática de DE coordenada para acerto parcial no comparador.
