@@ -477,3 +477,6 @@ Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao
 
 
 02/12/2026 — DEFINIDO (editorial, autor): combinações explícitas de Perícias devem ser destacadas em seção Sinergias, com links, custos e condições, separada de requisitos e referências. Aplicado a nove verbetes na main; ver padrão editorial. Não autoriza novas combinações nem modifica as regras.
+
+
+02/12/2026 — revisão editorial autorizada diretamente na main dos três ramos (38 Perícias distintas). Novos destaques: Disparo de Esferas Espirituais ↔ Impacto Psíquico e Artista Marcial; Invocar Esfera Espiritual com Bênção (elevações válidas, interação extraordinária em revisão); Golpe Fulminante ↔ característica de arma habilitada pelos três pesos. Arremesso: técnicas compatíveis explicitamente separadas de combinação simultânea. Absorver Esferas/Passo Etéreo: referências à invocação, sem sinergia simultânea inferida. Nove blocos anteriores conferidos, dois ampliados; requisitos, custos e efeitos normativos preservados. Nenhuma decisão nova de design.
