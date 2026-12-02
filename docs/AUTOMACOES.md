@@ -290,3 +290,16 @@ IMPLEMENTADO: sintaxe e quatro verificações de pesquisa isolada aprovadas; tes
 **DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
 
 IMPLEMENTADO: comparador calcula dano adicional e progressão individual; DE coordenada total sem decomposição ainda depende de arbitragem parcial. Domínio Psíquico integrado ao catálogo, criador, mapa e concessão humanoide; tempo efetivo aplicado no compositor de magia da ficha, comparador mantém confirmação manual de preparo. Foundry não alterado. Validação de navegador pendente.
+
+
+## Esferas Espirituais — 02/12/2026
+IMPLEMENTADO editorialmente em branch: verbetes, catálogo público e livro HTML/Markdown. Automação deve ser atualizada separadamente; não considerar a revisão editorial validação de rolagens. Foundry preservado.
+
+
+IMPLEMENTADO em branch: requisito Especialização em Disciplina, elevação temporária de Força na pilha do criador, retirada da conversão arbitrária em d20, consumo total e retenção gratuita nos dois golpes. Entrada de Bênção manual. PARCIAL: manobras de Disparo e Impacto, alcance, comparador independente e visualização; sem validação de navegador/CI. Tabela temporária G7–G11 em revisão.
+
+Revisão de consistência: botão de gasto unitário do Disparo removido; a ação utiliza a preparação de Disciplina + Força. Retenção gratuita exibida na composição. Validação sintática do app: passed.
+
+Retenção espiritual automática: função comum para limite, custo de retenção (zero no golpe espiritual) e consumo total. Compositor substitui checkbox pago por aviso automático; finalização e descarte de rolagem já revelada consomem as esferas (proteção operacional contra re-rolagem gratuita). Sintaxe JS verificada e 72 asserções isoladas de retenção/custo/consumo aprovadas. Sem teste de navegador ou regressão integral.
+
+Organização autoral: mapa genético, catálogo público, catálogo da ficha, resumo do Livro e ações da ficha reorganizados; scripts do criador e mapa de consulta com versão de cache atualizada. Foundry preservado.

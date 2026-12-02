@@ -196,3 +196,13 @@ DEFINIDO: requisitos e nomes acima, incluindo alternativa Foco para Ambidestria.
 **DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
 
 PENDENTE: escopo de Domínio Psíquico em G4 misto e decomposição automática de DE coordenada para acerto parcial no comparador.
+
+
+## Esferas Espirituais — 02/12/2026
+EM REVISÃO: composição extraordinária G7–G11 provisória, progressão acima de G11, alcance e pilha do Disparo, momento de consumo no disparo, efeitos de Impacto Psíquico, passagem por obstáculos sólidos e economia de ação de Passo Etéreo. Não reabrir Disciplina 3, elevação por esfera, d12 antes de d20 com dois Graus, sinergias marciais ou esquiva de DE: definidos pelo autor.
+
+
+### Correções autorais subsequentes — 02/12/2026
+DEFINIDO: substituir requisito direto Disciplina 3 por **Especialização em Disciplina** (ID disciplina-avancada; exige Disciplina 3), mantendo Destreza 4, Inteligência 3, Vigor 3 e Criar Item de Foco e Magia. Golpe corpo a corpo espiritual e Disparo de Esferas de longo alcance consomem todas as esferas disponíveis, usam a Força elevada na rolagem e permitem manter um dado adicional gratuitamente, respeitando teto de quatro. Disparo preserva Artista Marcial e Impacto Psíquico. Substitui custo anterior de uma esfera por disparo e d20 automático. **Interpretação operacional em revisão:** mínimo uma esfera; manter custo anterior de 1 Coragem de ativação de Asura separado da retenção gratuita, não introduzir custo novo de Coragem no Disparo; preparação anterior preservada para Asura. Confirmar eventual unificação dos custos e momento de preparação. Nenhum novo alcance numérico. 
+
+Retenção automática dos dois golpes confirmada pelo autor em 02/12/2026; retirar da lista de dúvidas. Custo de ativação separado de Asura, alcance numérico e integração com comparador permanecem em revisão.
