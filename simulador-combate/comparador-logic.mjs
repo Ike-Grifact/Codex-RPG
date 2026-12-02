@@ -468,7 +468,7 @@ export function planMartialAttack(c,{unarmed=false,pugilism=false,weight="medio"
  if(pugilism&&(!canChangePunchWeight(c)||!["leve","pesado"].includes(weight)))return {ok:false,error:"Pugilismo exige habilitação e escolha de peso Leve ou Pesado."};
  if(manoeuvre&&(!selectedActiveSkill(c,"artista-marcial")||!MARTIAL_MANOEUVRES.includes(manoeuvre)))return {ok:false,error:"Escolha uma manobra válida de Artista Marcial adquirido."};
  const category=pugilism?weight:"medio";
- return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
+ return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,bonusA:Number(manoeuvre==="Agarrar"),active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
 }
 export function criticalFaces(rolled=[],ids=[]){
  const kept=new Set(ids);
