@@ -191,7 +191,7 @@ const SKILLS=[
   "corpo-fechado","Corpo Fechado","1 XP. Requisitos: Vigor 4 + Artista Marcial. Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",1
  ],
  [
-  "invocar-esfera-espiritual","Invocar Esfera Espiritual","1 XP. Requisitos: Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Criar Item de Foco e Magia. Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Dano neutro, sem d20 automático.",1
+  "invocar-esfera-espiritual","Invocar Esfera Espiritual","1 XP. Requisitos: Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Criar Item de Foco e Magia. Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Dano neutro, sem d20 automático.",1
  ],
  [
   "passo-etereo","Passo Etéreo","1 XP. 1 esfera; até 8 m em linha reta em qualquer direção, ignorando esquiva de DE.",1
@@ -200,7 +200,7 @@ const SKILLS=[
   "absorver-esferas","Absorver Esferas","1 XP. Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",1
  ],
  [
-  "disparo-esferas-espirituais","Disparo de Esferas Espirituais","1 XP. Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",1
+  "disparo-esferas-espirituais","Disparo de Esferas Espirituais","1 XP. Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",1
  ],
  [
   "dilema","Dilema","1 XP. Requisitos: Vigor 4 + Artista Marcial. Desafia um inimigo para pacto de combate que impede ambos de se moverem até que um dos dois fique inconsciente. Procedimentos de resistência, interrupção, distância e condição em caso de fuga não foram especificados.",1
@@ -1406,10 +1406,10 @@ const CARD_EFFECTS={
  "bioetica":"Permite criar homúnculos: criaturas elementais de carne formadas pela mistura do DNA de duas outras criaturas. Destreza 3 confirmada. O homúnculo usa ficha própria, separada da ficha do criador, com XP próprio igual ao XP total atual do criador, seguindo as regras e tabelas de Atributos das criaturas domadas conforme porte. A criação exige sangue e tecidos vivos. Porte e quantidades de materiais permanecem pendentes.",
  "pesquisa-avancada-pocoes":"Concede +1 Êxito (E) aos testes de criação de poções e habilita a criação de poções elementais. Receitas, custo de materiais, graus e efeitos específicos não foram definidos.",
  "corpo-fechado":"Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",
- "invocar-esfera-espiritual":"Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Dano neutro, sem d20 automático.",
+ "invocar-esfera-espiritual":"Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Dano neutro, sem d20 automático.",
  "passo-etereo":"1 esfera; até 8 m em linha reta em qualquer direção, ignorando esquiva de DE.",
  "absorver-esferas":"Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",
- "disparo-esferas-espirituais":"Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
+ "disparo-esferas-espirituais":"Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
  "dilema":"Desafia um inimigo para pacto de combate que impede ambos de se moverem até que um dos dois fique inconsciente. Procedimentos de resistência, interrupção, distância e condição em caso de fuga não foram especificados.",
  "impacto-psiquico":"1 Coragem; golpe psíquico com efeitos de armas, combinável com Disparo de Esferas Espirituais.",
  "sacrificio-heroico":"Intervém para proteger alguém até 8 m, mesmo fora da sua vez. Recebe o dano na própria armadura ou Vida, conforme Narrador.",
@@ -1494,10 +1494,10 @@ const CARD_BRIEFS={
  "bioetica":"1 XP; Destreza 3 confirmada. Cria homúnculo com sangue e tecidos vivos, ficha própria e XP igual ao total atual do criador, seguindo Domar Criaturas.",
  "pesquisa-avancada-pocoes":"1 XP; +1E em testes para criar poções; pode produzir poções elementais.",
  "corpo-fechado":"1 XP; 1 Coragem: sem efeitos ou dano na Vitalidade de golpes de armas físicas por 1 rodada.",
- "invocar-esfera-espiritual":"Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Dano neutro, sem d20 automático.",
+ "invocar-esfera-espiritual":"Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Dano neutro, sem d20 automático.",
  "passo-etereo":"1 XP; gasta 1 Esfera Espiritual para se projetar até 8 m.",
  "absorver-esferas":"Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",
- "disparo-esferas-espirituais":"Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
+ "disparo-esferas-espirituais":"Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
  "dilema":"1 XP; prende desafiante e alvo sem deslocamento até que um fique inconsciente.",
  "impacto-psiquico":"1 Coragem; golpe psíquico com efeitos de armas, combinável com Disparo de Esferas Espirituais.",
  "sacrificio-heroico":"1 XP; Vigor 4. Intervém por outro a até 8 m mesmo sem turno antecipado e recebe dano na própria armadura ou Vida.",
@@ -1584,10 +1584,10 @@ const CARD_ACTIVATIONS={
  "bioetica":"Cria homúnculo com ficha própria e XP como Domar Criaturas, conforme porte; materiais e procedimento pendentes.",
  "pesquisa-avancada-pocoes":"+1E na criação de poções; habilita poções elementais.",
  "corpo-fechado":"1 Coragem; protege Vitalidade de efeitos e danos de armas físicas por 1 rodada.",
- "invocar-esfera-espiritual":"Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Dano neutro, sem d20 automático.",
+ "invocar-esfera-espiritual":"Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Dano neutro, sem d20 automático.",
  "passo-etereo":"1 esfera; até 8 m em linha reta em qualquer direção, ignorando esquiva de DE.",
  "absorver-esferas":"Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",
- "disparo-esferas-espirituais":"Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
+ "disparo-esferas-espirituais":"Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
  "dilema":"Pacto impede movimento de ambos até um ficar inconsciente; custo de ativação não informado.",
  "impacto-psiquico":"1 Coragem; golpe psíquico com efeitos de armas, combinável com Disparo de Esferas Espirituais.",
  "sacrificio-heroico":"Intervenção protetora até 8 m mesmo fora do turno; ativação sem custo adicional informado",
@@ -3065,6 +3065,10 @@ function cargoGridMarkup(){
  }).join("");
 }
 function keepLimit(extra=false){return Math.min(4,(state.level>=10?3:2)+(extra?1:0));}
+function isSpiritualStrike(opts){return !!(opts?.asura||opts?.sphereShot);}
+function strikeKeepLimit(opts){return keepLimit(isSpiritualStrike(opts)||!!opts?.extraKeep);}
+function retentionCourage(opts){return Number(!!opts?.extraKeep&&!isSpiritualStrike(opts));}
+function consumeStrikeSpheres(s,opts){if(isSpiritualStrike(opts)&&opts.spiritualVersion===1){s.spiritualSpheres.count=0;}}
 const CRITICAL_FACES=Object.freeze({4:4,6:6,10:7,12:12,20:20});
 function isCriticalFace(sides,face){return CRITICAL_FACES[sides]===face&&Number.isInteger(face);}
 function face(sides,number){return FACES[sides]?.[number-1]||[0,0,0];}
@@ -4574,7 +4578,7 @@ function buildPool(){
  if(pool.length>9)errors.push("A pilha ultrapassa o limite de 9 dados rolados.");
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
- const totalPreparationCost=Number(shot.cost||0)+Number(draft.extraKeep)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
+ const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   (draft.mode==="conjuracao"&&draft.magicElement?lifeStage().coragem:0);
  if(totalPreparationCost>5)errors.push("Máximo de 5 Coragens por rolagem, incluindo Grau, amplificação e condição.");
  if(totalPreparationCost+Number(state.courageRoundSpent||0)>5)errors.push("Máximo de 5 Coragens por rodada. Confirme a próxima rodada antes de agir novamente.");
@@ -4626,7 +4630,7 @@ function renderComposer(){
   const eligible=state.items.filter(x=>combatItem(x,draft.mode).length>0);
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
- const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+Number(draft.extraKeep)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
+ const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  const removalShield=draft.cravarRemovalShieldId?
   state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
  const removalHint=draft.cravarRemovalShieldId?
@@ -4667,8 +4671,8 @@ function renderComposer(){
  const potionCheckbox=ownsSkill("pesquisa-avancada-pocoes")&&!draft.maosLeves&&draft.mode!=="conjuracao"?
   '<label class="fp-checkline full"><input type="checkbox" data-option="potionResearch"'+(draft.potionResearch?' checked':'')+'> Pesquisa Avançada em Poções: confirme criação de poção (+1E; não vale em outras ações)</label>':"";
  const asuraControls=ownsSkill("invocar-esfera-espiritual")&&isShared&&draft.mode==="armas"&&!draft.maosLeves&&!throwingShield?
-  '<label class="fp-checkline full"><input type="checkbox" data-option="asura"'+(draft.asura?' checked':'')+((sphereCount()<1||state.courage<1||state.spiritualSpheres.createdThisRound>0||draft.sphereShot)&&!draft.asura?' disabled':'')+'> Punho Supremo de Asura: todas as esferas + 1 Coragem de ativação; +1 dado mantido gratuito.</label>'+
-  (ownsSkill("disparo-esferas-espirituais")?'<label class="fp-checkline full"><input type="checkbox" data-option="sphereShot"'+(draft.sphereShot?' checked':'')+((sphereCount()<1||draft.asura)&&!draft.sphereShot?' disabled':'')+'> Disparo de Esferas Espirituais: todas as esferas, longo alcance e +1 dado mantido gratuito.</label>':""):"";
+  '<label class="fp-checkline full"><input type="checkbox" data-option="asura"'+(draft.asura?' checked':'')+((sphereCount()<1||state.courage<1||state.spiritualSpheres.createdThisRound>0||draft.sphereShot)&&!draft.asura?' disabled':'')+'> Punho Supremo de Asura: todas as esferas + 1 Coragem de ativação; +1 dado mantido automaticamente, sem custo de retenção.</label>'+
+  (ownsSkill("disparo-esferas-espirituais")?'<label class="fp-checkline full"><input type="checkbox" data-option="sphereShot"'+(draft.sphereShot?' checked':'')+((sphereCount()<1||draft.asura)&&!draft.sphereShot?' disabled':'')+'> Disparo de Esferas Espirituais: todas as esferas, longo alcance e +1 dado mantido automaticamente, sem custo de retenção.</label>':""):"";
  const strengthBlessingControl=[draft.base,draft.attribute,draft.third].some(s=>s?.group==="attr"&&s.key==="forca")?
   '<label class="fp-form-field full">Elevação externa de Força (Graus, confirmada pelo Narrador) <input type="number" min="0" max="11" data-option="strengthBlessing" value="'+Number(draft.strengthBlessing||0)+'"></label>':"";
  const fulminanteSkills=[
@@ -4684,7 +4688,7 @@ function renderComposer(){
   '<label class="fp-checkline full"><input type="checkbox" data-option="domarActivate"'+
   (draft.domarActivate?' checked':'')+'> Auxílio de '+esc(state.smallCompanion.name||"criatura Pequena")+
   ': 1 Coragem neste turno, +1A; serpente envenena alvo em Sangramento (estado manual)</label>':"";
- const checks=fulminanteControls+companionControl+asuraControls+strengthBlessingControl+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'<label class="fp-checkline"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+((draft.asura||draft.sphereShot)?" disabled":"")+'> Manter 1 dado adicional (1 Coragem)</label>'+
+ const checks=fulminanteControls+companionControl+asuraControls+strengthBlessingControl+potionCheckbox+stealthCheckbox+shieldRaiseChoice+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'> Manter 1 dado adicional (1 Coragem)</label>')+
  '<label class="fp-form-field full">Elevar fonte em 1 Grau nesta rolagem (1 Coragem) '+select("stepSourceId",[["","Não elevar"],...stepOptions],draft.stepSourceId)+'</label>'+
  (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'> Aplicar afinidade de peso do ataque × armadura do alvo / porte natural (se pertinente)</label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
@@ -4717,7 +4721,7 @@ function roll(){
  const health=lifeStage();
  if(health.id==="morto"){toast("Vida zero: personagem morto não pode agir.");return;}
  const shot=prepareShot();if(!shot.ok){toast(shot.error);return;}
- const precoPrevisto=Number(shot.cost||0)+health.coragem+Number(draft.extraKeep||0)+Number(draft.step||0)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
+ const precoPrevisto=Number(shot.cost||0)+health.coragem+retentionCourage(draft)+Number(draft.step||0)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   (draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0);
  if(precoPrevisto>5||precoPrevisto+Number(state.courageRoundSpent||0)>5){toast("Limite de 5 Coragens por rodada (e por rolagem) excedido.");return;}
  if(precoPrevisto>state.courage){toast("Coragem insuficiente: "+health.label+" e a preparação exigem "+precoPrevisto+" Coragem.");return;}
@@ -4726,7 +4730,7 @@ function roll(){
  const data=buildPool();
  if(data.errors.length){toast(data.errors[0]);renderComposer();return;}
  // Técnicas Fulminantes e retenção adicional física são pagas antes de gerar as faces.
- const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+Number(!!draft.extraKeep)+Number(!!draft.step)+Number(shot.cost||0):0;
+ const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):0;
  state.items=shot.items;
  state.courage-=prepaidCourage;state.courageRoundSpent=Number(state.courageRoundSpent||0)+prepaidCourage;
  state.pending={prepaidCourage,shot:shot.shot,shotEffect:shot.effect||"",shotCost:shot.cost||0,created:new Date().toISOString(),cravarRemovalShieldId:draft.cravarRemovalShieldId||"",
@@ -4791,7 +4795,7 @@ function score(){
  if(p.opts.trevas&&!(p.mode==="conjuracao"&&p.base.group==="practice"&&p.base.key==="armas_conjuracao"&&ownsSkill("trevas")))
   errs.push("A técnica de Trevas exige Disciplina em Conjuração e Perícia em Elemento Trevas.");
  if(dice.length===0)errs.push("Selecione os dados que deseja manter.");
- if(dice.length>keepLimit(p.opts.extraKeep||p.opts.asura||p.opts.sphereShot))errs.push("Limite de retenção excedido.");
+ if(dice.length>strikeKeepLimit(p.opts))errs.push("Limite de retenção excedido.");
  if(p.opts.potionResearch&&(!ownsSkill("pesquisa-avancada-pocoes")||skillReq("pesquisa-avancada-pocoes")||p.opts.maosLeves||p.mode==="conjuracao"))errs.push("Pesquisa de Poções inválida: +1E apenas no contexto de criar poções.");
  if(p.opts.maosLeves){
   if(!ownsSkill("maos-leves")||skillReq("maos-leves")||p.base?.group!=="practice"||p.base?.key!=="armas_conjuracao"||
@@ -4866,7 +4870,7 @@ function score(){
  const outcome=success?(P===0?"Acerto Limpo":P>E?"Acerto Pavoroso":"Acerto Misto"):(P===0?"Falha Limpa":P>E?"Falha Pavorosa":"Falha Mista");
  const shieldThrowOutcome=p.shieldThrowId?shieldBoomerangResult(success,P,raw[0],
   Math.max(0,raw[2]-criticalConverted-cancel),pairs):null;
- let courageCost=Number(p.opts.extraKeep)+Number(p.opts.step)+Number(!!p.opts.fulminante)+Number(!!p.opts.domarActivate)+health.coragem+Number(!!p.shieldThrowId)+Number(!!p.opts.asura);
+ let courageCost=retentionCourage(p.opts)+Number(p.opts.step)+Number(!!p.opts.fulminante)+Number(!!p.opts.domarActivate)+health.coragem+Number(!!p.shieldThrowId)+Number(!!p.opts.asura);
  if(p.mode==="conjuracao"&&p.opts.magicElement){
   const element=p.opts.magicElement,grade=Number(p.opts.magicGrade)||1;
   if(!magicKnownElements().some(([id])=>id===element))errs.push("Elemento da conjuração já não está habilitado.");
@@ -5001,7 +5005,7 @@ function renderPending(){
    'Confronto favorável com arma equipada: <strong>Vantagem Absoluta (+1E)</strong> aplicada no lugar do +1A natural de afinidade.')+'</div>':"";
  const weightSpecialtySummary=s.weightSpecialtyIgnored?'<div class="fp-alert"><strong>PERÍCIA EM ARMAS '+(s.lightWeightIgnored?'LEVES':s.mediumWeightIgnored?'MÉDIAS':'PESADAS')+':</strong> Desvantagem natural de peso (−1A) anulada pela especialização; demais penalidades permanecem.</div>':"";
   const asuraSummary=(p.opts.asura||p.opts.sphereShot)?
- '<div class="fp-alert"><strong>Golpe espiritual:</strong> Força elevada, todas as esferas consumidas na finalização, +1 dado mantido gratuito; sem d20 automático.</div>':"";
+ '<div class="fp-alert"><strong>Golpe espiritual:</strong> Força elevada, todas as esferas consumidas na finalização, +1 dado mantido automaticamente sem custo de Coragem; sem d20 automático.</div>':"";
  const magicWait=p.opts.magicElement&&!p.opts.magicTimeConfirmed?
    '<div class="fp-alert"><strong>Conjuração em preparação.</strong> Os dados já foram rolados e os símbolos são conhecidos. Pavor mantido oferece ao inimigo oportunidade de revidar, fugir ou tentar interromper, conforme o Narrador; não é cancelamento automático.</div>'+
    '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">Confirmar preparação cumprida com o Narrador</button>':"";
@@ -5096,7 +5100,7 @@ function renderPending(){
  (p.opts.trevas?'<p class="fp-caption"><strong>Trevas:</strong> +2P já incluídos na DE; se houver dois alvos, a mesma rolagem deve ser confrontada com cada DE. Divida o Pavor residual o mais igualmente possível (ponto ímpar a alvo escolhido) ou concentre tudo em um alvo; registre manualmente, sem duplicar pontos.</p>':'')+
  (s.active.length?'<p class="fp-caption"><strong>Característica(s) ativada(s):</strong> '+s.active.map(esc).join(", ")+'. Resolver efeitos com Narrador.</p>':'')+'</div>';
  return '<div class="fp-alert"><strong>Resultado já sorteado.</strong> '+desc+'. A rolagem ficará salva até ser finalizada ou descartada explicitamente.</div>'+magicSummary+magicWait+asuraSummary+manejoPerfeitoSummary+weightSpecialtySummary+
- '<p class="fp-caption" style="margin:11px 0">Mantenha até '+keepLimit(p.opts.extraKeep||p.opts.asura||p.opts.sphereShot)+' dados à sua escolha. Atributo é obrigatório na rolagem, não entre os mantidos. '+s.dice.length+' selecionado(s). Saúde: '+esc(s.health.label)+
+ '<p class="fp-caption" style="margin:11px 0">Mantenha até '+strikeKeepLimit(p.opts)+' dados à sua escolha. Atributo é obrigatório na rolagem, não entre os mantidos. '+s.dice.length+' selecionado(s). Saúde: '+esc(s.health.label)+
   ' ('+(s.health.e?s.health.e+'E ':'')+(s.health.a?s.health.a+'A ':'')+(s.health.p?'+'+s.health.p+'P':'')+
   '). Custo total: '+cost+' Coragem ('+s.prepaidCourage+' já pagas; '+s.remainingCourageCost+' restantes na ficha isolada).</p>'+dice+controls+
  (s.dice.length?stats:"<p class=\"fp-caption\" style=\"margin-top:10px\">Clique nos dados que deseja manter. Só eles geram símbolos.</p>")+
@@ -5108,7 +5112,7 @@ function renderPending(){
 function finalize(){
  const p=state.pending,s=score();
  if(!p||s.errors.length){toast(s?.errors?.[0]||"Rolagem inválida.");return;}
- if(p.opts.asura||p.opts.sphereShot)state.spiritualSpheres.count=0;
+ consumeStrikeSpheres(state,p.opts);
  state.courage=clamp(state.courage-s.remainingCourageCost,0,maxCourage());
  state.courageRoundSpent=clamp((state.courageRoundSpent||0)+s.remainingCourageCost,0,5);
  const oldCourage=state.courage;
@@ -6075,7 +6079,7 @@ function onClick(event){
   const p=state.pending;if(!p)return;
   const selected=new Set(p.selected);
   if(selected.has(id))selected.delete(id);
-  else if(selected.size>=keepLimit(p.opts.extraKeep||p.opts.asura||p.opts.sphereShot)){toast("Limite de dados mantidos atingido.");return;}
+  else if(selected.size>=strikeKeepLimit(p.opts)){toast("Limite de dados mantidos atingido.");return;}
   else selected.add(id);
   p.selected=[...selected];p.cancelP=0;p.pairs=0;p.pass=0;save();renderComposer();break;
  }
@@ -6087,7 +6091,8 @@ function onClick(event){
   case "finalize":finalize();break;
  case "discard":
   if(!state.pending)return;
-  if(confirm("Descartar a rolagem já revelada? Apenas por decisão do Narrador; os dados não serão reaproveitados e a Coragem já paga não será devolvida.")){
+  if(confirm("Descartar a rolagem já revelada? Apenas por decisão do Narrador; os dados não serão reaproveitados e a Coragem já paga não será devolvida. Golpes espirituais já rolados também consomem todas as esferas.")){
+   consumeStrikeSpheres(state,state.pending.opts);
    state.pending=null;save();render();toast("Rolagem descartada por confirmação.");
   }break;
  case "respec-skill":refundSkillForPlaytest(id);break;

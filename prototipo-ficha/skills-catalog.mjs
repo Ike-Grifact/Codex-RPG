@@ -85,7 +85,7 @@ const SKILLS=[
   "corpo-fechado","Corpo Fechado","1 XP. Requisitos: Vigor 4 + Artista Marcial. Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",1
  ],
  [
-  "invocar-esfera-espiritual","Invocar Esfera Espiritual","1 XP. Requisitos: Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Criar Item de Foco e Magia. Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Dano neutro, sem d20 automático.",1
+  "invocar-esfera-espiritual","Invocar Esfera Espiritual","1 XP. Requisitos: Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Criar Item de Foco e Magia. Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Dano neutro, sem d20 automático.",1
  ],
  [
   "passo-etereo","Passo Etéreo","1 XP. 1 esfera; até 8 m em linha reta em qualquer direção, ignorando esquiva de DE.",1
@@ -94,7 +94,7 @@ const SKILLS=[
   "absorver-esferas","Absorver Esferas","1 XP. Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",1
  ],
  [
-  "disparo-esferas-espirituais","Disparo de Esferas Espirituais","1 XP. Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",1
+  "disparo-esferas-espirituais","Disparo de Esferas Espirituais","1 XP. Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",1
  ],
  [
   "dilema","Dilema","1 XP. Requisitos: Vigor 4 + Artista Marcial. Desafia um inimigo para pacto de combate que impede ambos de se moverem até que um dos dois fique inconsciente. Procedimentos de resistência, interrupção, distância e condição em caso de fuga não foram especificados.",1
