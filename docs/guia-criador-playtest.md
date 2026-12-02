@@ -111,3 +111,8 @@ Conhecimentos à esquerda (Proteção, Alquimia e Conhecimentos Avançados, incl
 ## Codex Genético — largura e modo tela cheia (02/12/2026)
 
 Decisão visual do autor: aproveitar as bordas do navegador e retirar controles duplicados. Criador e evolução expandem a largura somente na visualização genética; barra única no mapa com zoom, centralização, futuras ramificações e tela cheia. O seletor oferece visão geral de todo o mapa. Tela cheia nativa quando disponível e modo expandido no navegador como fallback; Esc ou botão para sair. Orçamento e confirmação/descarte de XP permanecem no mesmo contêiner, sem clonar compras. Na criação, confirmar pode reconstruir a etapa e encerrar a tela cheia. Consulta do Livro e mapa de conflito usam a mesma navegação. Regras, IDs, persistência e Foundry inalterados.
+
+
+## Codex Genético — Corpo Fechado e Dilema (02/12/2026)
+
+Decisão autoral visual: Corpo Fechado e Dilema pertencem ao ramo Vigor e Recuperação, abaixo das Aptidões. Retirados do ramo Corpo a Corpo e Armas, preservando a sequência dos demais nós, IDs, custos, requisitos e benefícios. Substitui os agrupamentos anteriores em Proteção/Corpo a Corpo; não altera regras. As duas Perícias ocupam uma linha própria no ramo Vigor.

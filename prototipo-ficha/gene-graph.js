@@ -79,7 +79,7 @@ const RACIAL_NODES=new Set(["perseveranca-humana","maestria-armas-fogo","transfu
 const GENE_CONSTELLATIONS=[
  {"id":"raciais","label":"RACIAIS","rowSizes":[2,2],"skills":["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]},
  {"id":"escudos","label":"PROTEÇÃO","skills":["maestria-escudos","escudo-refletor","escudo-bumerangue"]},
- {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[4,4,2,4,4,3],"skills":["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","saque-rapido","golpe-fulminante","espalhar-golpe","corpo-fechado","dilema","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
+ {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[4,4,4,4,3],"skills":["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","saque-rapido","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
  {"id":"furtividade","label":"FURTIVIDADE","skills":["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
  {"id":"disparos","label":"ARMAS DE LONGO ALCANCE","skills":["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","disciplina-avancada"]},
  {"id":"armas-fogo","label":"ARMAS DE FOGO","icon":"disparos","skills":["armas-fogo","maestria-armas-fogo"]},
@@ -89,7 +89,7 @@ const GENE_CONSTELLATIONS=[
  {"id":"apresentacao","label":"APRESENTAÇÃO E BARDO","skills":["apresentacao-avancada","pericia-em-instrumentos","maestria-em-apresentacao","voz-encantadora"]},
  {"id":"artesao","label":"ARTESÃO, FORJA E ELEMENTOS","rowSizes":[3,1,4,4],"skills":["artesao-avancado","ferreiro","ferreiro-elemental","resistencia-a-fogo","fogo","agua","vento","terra","sagrado","veneno","sangue","trevas"]},
  {"id":"coleta","label":"COLETA","skills":["coleta-avancada"]},
- {"id":"recuperacao","label":"VIGOR E RECUPERAÇÃO","skills":["recuperacao-vigorosa","recuperacao-movimento","instinto-sobrevivencia","sacrificio-heroico","recobrar-coragem"]},
+ {"id":"recuperacao","label":"VIGOR E RECUPERAÇÃO","rowSizes":[3,2,2],"skills":["recuperacao-vigorosa","recuperacao-movimento","instinto-sobrevivencia","sacrificio-heroico","recobrar-coragem","corpo-fechado","dilema"]},
  {"id":"conhecimentos-avancados","label":"CONHECIMENTOS AVANÇADOS","skills":["protecao-avancada","medicina-avancada","astronomia-avancada","engenharia-avancada","erudicao-avancada"]},
  {"id":"influencia","label":"INFLUÊNCIA, MONTARIA E DOMAR","rowSizes":[1,3,3],"skills":["provocacao-sofisticada","montar","pericia-montaria","montaria-epica","domar-criatura-pequena","domar-criatura-media","domar-criatura-grande"]},
  {"id":"atletismo","label":"ATLETISMO","skills":["atletismo-avancado"]}
