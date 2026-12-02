@@ -763,3 +763,13 @@ test("Golpe Colossal: DE coordenada compartilhada é contada uma vez",()=>{const
 
  test("Golpe Colossal: acerto progressivo dos adicionais independentes",()=>{const targets=[{id:"b",de:2},{id:"c",de:4},{id:"d",de:2}];assert.deepEqual(colossalOutcomes({e:6,p:2,critical:0,success:true},targets,2).map(x=>[x.success,x.totalDE,x.integrityDamage]),[[true,4,3],[true,8,3],[false,10,0]]);});
  test("Runa Espinhos: imunidade a condições e faixas inferiores ampliadas",()=>{const c=normalizeCombatant({race:"runa_espinhos",attributes:{vigor:3,forca:2},life:2,statuses:{sangramento:true,envenenado:true}});assert.equal(c.statuses.sangramento,false);assert.equal(c.statuses.envenenado,false);assert.equal(combatHealth(c).id,"inconsciente");assert.equal(combatHealth({...c,life:4}).id,"incapacitado");assert.equal(markCondition(c,"sangramento",true).ok,false);});
+
+
+test("Colossal: DE acumulada e metade de Pavor apenas com Fulminante",()=>{
+ const targets=[{id:"a",de:2},{id:"b",de:4}],result={e:5,p:3,success:true,critical:0};
+ const rows=colossalOutcomes(result,targets,3,null,true);
+ assert.deepEqual(rows.map(r=>[r.totalDE,r.success,r.damageE,r.damageP,r.integrityDamage]),[[5,true,2,1,3],[9,false,0,0,0]]);
+ assert.equal(colossalOutcomes(result,targets,3)[0].damageP,0);
+ assert.equal(colossalOutcomes({...result,success:false},targets,3,null,true)[0].success,false);
+ assert.equal(colossalOutcomes({...result,critical:4},targets,3,null,true)[0].integrityDamage,8);
+});
