@@ -444,6 +444,43 @@ function fitOverview(root){
  cam.x=box.width/2-W*cam.zoom/2;cam.y=box.height/2-graphHeight*cam.zoom/2;
  applyTransform(root);
 }
+// Pesquisa por nome: não reorganiza o mapa durante a digitação, nem altera XP.
+const geneControlSelector=".fp-gene-controls-left,.fp-gene-family-jump";
+function searchMatches(nodes,query){
+ const term=clean(query).trim();if(!term)return [];
+ return nodes.filter(n=>clean(n.name).includes(term)).sort((a,b)=>
+  Number(!clean(a.name).startsWith(term))-Number(!clean(b.name).startsWith(term))||
+  a.name.localeCompare(b.name,"pt-BR"));
+}
+function updateSearch(root){
+ const input=root.querySelector("[data-gene-name-search]"),list=root.querySelector("[data-gene-search-results]");
+ if(!input||!list)return;
+ const term=input.value.trim(),matches=searchMatches(root.__geneSearchNodes||[],term);
+ root.__geneSearchText=input.value;
+ list.hidden=!term;
+ input.setAttribute("aria-expanded",String(!!term));
+ list.innerHTML=term?(matches.length?matches.slice(0,12).map(n=>'<button type="button" data-gene-search-result="'+esc(n.id)+'">'+esc(n.name)+(n.state==="locked"?'<small> · futura</small>':"")+'</button>').join("")+(matches.length>12?'<small>Refine a busca: '+matches.length+' resultados.</small>':""):'<small>Nenhum resultado encontrado.</small>'):"";
+}
+function closeSearch(root){
+ const list=root.querySelector("[data-gene-search-results]"),input=root.querySelector("[data-gene-name-search]");
+ if(list)list.hidden=true;if(input)input.setAttribute("aria-expanded","false");
+}
+function selectSearchResult(root,id){
+ const node=(root.__geneSearchNodes||[]).find(n=>n.id===id);
+ if(!node)return;
+ root.__geneSearchText=node.name;root.__geneSearchReveal=id;closeSearch(root);
+ // A seleção explicita permite consultar uma Perícia futura sem liberar as demais.
+ root.__geneActions?.onSelect?.(id);
+ // Renderizadores consumidores normalmente redesenham o mapa; fallback para os demais.
+ if(!root.querySelector('.fp-gene-node[data-gene-id="'+CSS.escape(id)+'"]')&&root.__geneRenderOptions)render(root,root.__geneRenderOptions);
+ const target=(root.__genePositionedNodes||[]).find(n=>n.id===id),svg=canvasSvg(root);
+ if(target&&svg){
+  const cam=getCamera(root),box=svg.viewBox.baseVal;
+  cam.zoom=clamp(Math.max(cam.zoom,root.clientWidth<620?3.5:1.5),MIN_ZOOM,MAX_ZOOM);
+  cam.x=box.width/2-target.x*cam.zoom;cam.y=box.height/2-target.y*cam.zoom;
+  applyTransform(root);
+ }
+}
 function bind(root){
  if(listeners.has(root))return;
  listeners.add(root);
@@ -451,6 +488,15 @@ function bind(root){
  root.setAttribute("aria-keyshortcuts","ArrowUp ArrowDown ArrowLeft ArrowRight + - 0");
  const nodePosition=node=>node.getBoundingClientRect().top-root.getBoundingClientRect().top;
  root.addEventListener("change",event=>{const picker=event.target.closest("[data-gene-family-jump]");if(picker){if(picker.value==="fontes")resetView(root);else if(picker.value==="visao-geral")fitOverview(root);else jumpToFamily(root,picker.value);picker.value="";}});
+ root.addEventListener("input",event=>{if(event.target.matches("[data-gene-name-search]"))updateSearch(root);});
+ root.addEventListener("focusin",event=>{if(event.target.matches("[data-gene-name-search]"))updateSearch(root);});
+ root.addEventListener("focusout",event=>{if(event.target.closest(".fp-gene-family-jump")&&!event.relatedTarget?.closest(".fp-gene-family-jump"))closeSearch(root);});
+ root.addEventListener("keydown",event=>{
+  if(!event.target.matches("[data-gene-name-search]"))return;
+  if(event.key==="Enter"){event.preventDefault();const first=root.querySelector("[data-gene-search-result]");if(first)selectSearchResult(root,first.dataset.geneSearchResult);}
+  if(event.key==="Escape"){event.stopPropagation();closeSearch(root);}
+  if(event.key==="ArrowDown"){event.preventDefault();root.querySelector("[data-gene-search-result]")?.focus();}
+ });
  const pointers=new Map(),handledTouchNav=new WeakSet();
  let pinch=null,dragging=false,suppressClick=false;
  const setMoving=value=>{dragging=value;root.classList.toggle("is-dragging",value);};
@@ -464,10 +510,14 @@ function bind(root){
  root.addEventListener("click",event=>{
   if(!suppressClick)return;
   // Controles flutuantes são nova intenção; não herdar o bloqueio do arraste.
-  if(event.target.closest("[data-gene-nav],[data-action=gene-future],[data-gene-family-jump],[data-gene-fullscreen]")){suppressClick=false;return;}
+  if(event.target.closest(geneControlSelector)){suppressClick=false;return;}
   event.preventDefault();event.stopImmediatePropagation();suppressClick=false;
  },true);
  root.addEventListener("click",event=>{
+  const result=event.target.closest("[data-gene-search-result]");
+  if(result){event.stopPropagation();selectSearchResult(root,result.dataset.geneSearchResult);return;}
+  if(event.target.closest("[data-action=gene-future]"))root.__geneSearchReveal="";
+  if(!event.target.closest(".fp-gene-family-jump"))closeSearch(root);
   const full=event.target.closest("[data-gene-fullscreen]");
   if(full){event.stopPropagation();toggleFullscreen(root);return;}
   const nav=event.target.closest("[data-gene-nav]");
@@ -484,7 +534,7 @@ function bind(root){
   if(node)root.__geneActions?.onSelect?.(node.dataset.geneId,nodePosition(node));
  });
  root.addEventListener("keydown",event=>{
-  if(event.altKey||event.metaKey||event.ctrlKey||event.target.closest("input,textarea,select"))return;
+  if(event.altKey||event.metaKey||event.ctrlKey||event.target.closest("input,textarea,select,button"))return;
   if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key)){
    event.preventDefault();
    const step=105/getCamera(root).zoom,cam=getCamera(root);
@@ -510,7 +560,7 @@ function bind(root){
   // O click originado no gesto anterior continua protegido até sua conclusão.
   if(!pointers.size)suppressClick=false;
   if(event.pointerType==="mouse"&&event.button!==0)return;
-  if(event.target.closest("[data-gene-nav],[data-gene-grade],[data-gene-family-jump],[data-action=gene-future],[data-gene-fullscreen]"))return;
+  if(event.target.closest(geneControlSelector+",[data-gene-grade]"))return;
   pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,downX:event.clientX,downY:event.clientY});
   if(pointers.size===2){
    pinch=midpoint();setMoving(true);
@@ -567,14 +617,14 @@ function bind(root){
   if(!pointers.size){pinch=null;setMoving(false);}
  });
  root.addEventListener("wheel",event=>{
-  if(event.target.closest("[data-gene-family-jump],[data-action=gene-future],[data-gene-fullscreen]"))return;
+  if(event.target.closest(geneControlSelector))return;
   if(!event.deltaY&&!event.deltaX)return;
   event.preventDefault();
   if(event.shiftKey&&event.deltaX)panBy(root,0,0,-event.deltaX,0);
   else zoomAt(root,Math.exp(-event.deltaY*.002),event.clientX,event.clientY);
  },{passive:false});
  root.addEventListener("dblclick",event=>{
-  if(event.target.closest("[data-gene-grade],[data-gene-nav],[data-action=gene-future],[data-gene-family-jump],[data-gene-fullscreen]"))return;
+  if(event.target.closest(geneControlSelector+",[data-gene-grade]"))return;
   event.preventDefault();
   zoomAt(root,1.35,event.clientX,event.clientY);
  });
@@ -587,26 +637,34 @@ function bind(root){
 function render(root,{skills=[],branches=[],affinity={},selected="",filter="related",query="",showFuture=false,edit=false,onSelect=()=>{},onAdjust=()=>{}}={}){
  if(!root)return;
  root.__geneActions={onSelect,onAdjust};
+ root.__geneRenderOptions={skills,branches,affinity,selected,filter,query,showFuture,edit,onSelect,onAdjust};
  const all=skills.filter(n=>n&&n.type&&n.type!=="hidden").map(n=>({...n,key:n.key||n.id?.split(":")[1]}));
- const term=clean(query);
+ root.__geneSearchNodes=all;
+ const term=clean(query),reveal=root.__geneSearchReveal;
  let visible=all.filter(n=>n.type!=="skill"||(!term||clean(n.name+" "+n.id).includes(term))&&(showFuture||n.state!=="locked"||RACIAL_NODES.has(n.id)));
  // No modo de ficha, os filtros clássicos continuam válidos, sem esconder as fontes.
  if(!edit){
   visible=visible.filter(n=>n.type!=="skill"||filter==="all"||filter==="related"||(
    filter==="owned"?n.state==="owned":filter==="available"?n.state==="available":true));
  }
+ if(reveal&&!visible.some(n=>n.id===reveal)){const found=all.find(n=>n.id===reveal);if(found)visible.push(found);}
  const {height,groups}=position(visible,branches),cam=getCamera(root);
+ root.__genePositionedNodes=visible;
  root.__geneFamilies=groups;root.__geneHeight=height;
  root.innerHTML=draw(visible,height,selected,affinity,branches,groups,edit,cam)+
-  '<div class="fp-gene-gesture-hint" aria-hidden="true">Arraste para mover · Roda do mouse ou pinça para zoom</div>'+
-  '<div class="fp-gene-family-jump"><label for="fp-gene-family-'+(root.id||"map")+'">Ir para ramo</label><select id="fp-gene-family-'+esc(root.id||"map")+'" data-gene-family-jump aria-label="Ir diretamente para um ramo temático do Codex Genético"><option value="">Escolher ramo…</option><option value="fontes">Fontes centrais</option><option value="visao-geral">Visão geral do mapa</option>'+groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.label)+'</option>').join("")+'</select></div>'+ 
-  '<button type="button" class="fp-gene-future-float" data-action="gene-future" aria-pressed="'+showFuture+'" title="Mostrar ou ocultar Perícias futuras sem sair do mapa">'+(showFuture?'Ocultar futuras':'Mostrar futuras')+'</button>'+
+  '<div class="fp-gene-controls-left">'+
   '<div class="fp-gene-nav-float" aria-label="Navegação do Codex Genético">'+
   '<button type="button" data-gene-nav="-1" aria-label="Afastar o mapa">−</button>'+
-  '<button type="button" data-gene-nav="0" aria-label="Centralizar o mapa">⦿</button>'+
+  '<button type="button" data-gene-nav="0" aria-label="Centralizar o mapa" title="Centralizar o mapa">⦿</button>'+
   '<button type="button" data-gene-nav="1" aria-label="Aproximar o mapa">+</button>'+
   '<span data-gene-scale aria-live="off">100%</span>'+
-  (fullscreenHost(root)?'<button type="button" data-gene-fullscreen aria-label="Abrir mapa em tela cheia" aria-pressed="false" title="Tela cheia"></button>':"")+'</div>';
+  (fullscreenHost(root)?'<button type="button" data-gene-fullscreen aria-label="Abrir mapa em tela cheia" aria-pressed="false" title="Tela cheia"></button>':"")+'</div>'+
+  '<button type="button" class="fp-gene-future-float" data-action="gene-future" aria-pressed="'+showFuture+'" title="Mostrar ou ocultar Perícias futuras sem sair do mapa">'+(showFuture?'Ocultar futuras':'Mostrar futuras')+'</button>'+
+  '<div class="fp-gene-gesture-hint" aria-hidden="true">Arraste para mover · Roda do mouse ou pinça para zoom</div></div>'+
+  '<div class="fp-gene-family-jump"><label for="fp-gene-family-'+(root.id||"map")+'">Ir para ramo</label><select id="fp-gene-family-'+esc(root.id||"map")+'" data-gene-family-jump aria-label="Ir diretamente para um ramo temático do Codex Genético"><option value="">Escolher ramo…</option><option value="fontes">Fontes centrais</option><option value="visao-geral">Visão geral do mapa</option>'+groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.label)+'</option>').join("")+'</select>'+
+  '<label for="fp-gene-search-'+esc(root.id||"map")+'">Buscar por nome</label>'+
+  '<input id="fp-gene-search-'+esc(root.id||"map")+'" type="search" data-gene-name-search placeholder="Nome da Aptidão ou Perícia…" maxlength="100" autocomplete="off" aria-expanded="false" aria-controls="fp-gene-results-'+esc(root.id||"map")+'" value="'+esc(root.__geneSearchText||"")+'">'+
+  '<div id="fp-gene-results-'+esc(root.id||"map")+'" class="fp-gene-search-results" data-gene-search-results hidden></div></div>';
  bind(root);
  syncFullscreenButtons(fullscreenHost(root));
  syncCanvas(root);applyTransform(root);
