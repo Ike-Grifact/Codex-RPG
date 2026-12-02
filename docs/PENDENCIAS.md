@@ -209,4 +209,7 @@ Retenção automática dos dois golpes confirmada pelo autor em 02/12/2026; reti
 
 Longo alcance: requisitos das três especializações definidos (não reabrir); munição de múltiplos alvos, modalidade Descarregar Tambor e validação integral do comparador permanecem em revisão.
 
-RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adicional), vínculo de Disparo Tático com trauma de Práticas. PENDENTE: compra/ativação de Golpe Traumático e Disparo Tático, limite inferior, Descarregar Tambor independente; suporte a múltiplos recipientes e famílias não parametrizadas.
+RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adicional), vínculo de Disparo Tático com trauma de Práticas. RESOLVIDO: requisitos e ativação de Golpe Traumático e Disparo Tático (1 Coragem). PENDENTE: XP de aquisição de ambas, limite inferior, Descarregar Tambor independente; suporte a múltiplos recipientes e famílias não parametrizadas.
+
+
+02/12/2026 — Requisitos e ativação das duas Perícias definidos (ver DECISOES.md); não reabrir. XP e limite inferior do trauma, distribuição/recuperação de múltiplos traumas permanecem pendentes. Compra bloqueada por XP indefinido; automação é tarefa distinta.

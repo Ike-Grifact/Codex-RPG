@@ -308,3 +308,6 @@ Longo alcance: requisitos, catálogo, verbetes, mapa e resolução de DE/dano em
 
 IMPLEMENTADO: consumo em lote para projéteis de recipiente rápido no rolador e comparador, bloqueio de estoque insuficiente, débito antes das faces. Comparador mantém confirmação manual de consumo para arremessos/famílias sem estoque automatizado. Rolador individual calcula bônus e custo; resolução de alvos adicionais no comparador. Golpe Traumático e Disparo Tático exibidos sem compra/automação. Verificações isoladas de munição; validação visual e regressão integral pendentes.
 Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0–C5, estoque suficiente/insuficiente, não mutação).
+
+
+02/12/2026 — Golpe Traumático e Disparo Tático: IMPLEMENTADO na apresentação dos verbetes e requisitos no catálogo/criador; compra bloqueada por XP pendente. NÃO IMPLEMENTADO: seleção e consumo da ativação de 1 Coragem nos roladores, aplicação de trauma proporcional à Vida efetivamente perdida, redução temporária de dados e recuperação de trauma no comparador. Validação de navegador e regressão integral pendentes. Foundry fora do escopo.
