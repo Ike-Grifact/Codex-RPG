@@ -298,6 +298,7 @@ export function canUseWeaponMastery(c,id){
   "maestria-machados":{forca:2,destreza:1},
   "maestria-hastes":{forca:2,agilidade:1,destreza:1},
   "maestria-cajados":{destreza:2},
+  "maestria-chicotes":{destreza:3,agilidade:1},
   "maestria-punhos":{forca:1,agilidade:1,destreza:1,vigor:1}
  };
  const req=requirements[id];
