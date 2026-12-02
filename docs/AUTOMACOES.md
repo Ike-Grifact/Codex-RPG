@@ -337,3 +337,7 @@ NÃO IMPLEMENTADO nesta revisão: seleção de criatura intermediária, disparo 
 
 ## d20 — 02/12/2026
 IMPLEMENTADO na branch: tabelas de faces d20 do criador de ficha e motor compartilhado atualizadas, mantendo faces 1–12 e índice crítico 20. Livro HTML/Markdown sincronizados. Ataque indireto de lança-granadas permanece NÃO IMPLEMENTADO; geometria e condição de Golpe de Sorte também. Sem alteração de Foundry, acesso a dados ou parâmetros de equipamento. Validação isolada e navegador separadas.
+
+
+## Endgame — 02/12/2026
+DEFINIDO em SRD-ATUAL: d20 final, limite de um d20 rolado por jogador, coordenação ×2 da DE individual do alvo, acerto conjunto com dano individual e Integridade compartilhada processada na ordem, G6 até 9 mantidos com custo normal. Tabela de faces: atualização nesta branch prevista nos dois motores web e Livro; verificar commits e validação. NÃO IMPLEMENTADO: limite transversal de d20 por pilha, seleção/pagamento até 9 mantidos G6, coordenação e resolução de dano conjunto (inclusive transição Integridade/Vida), XP e compra monstruosa de d20, áreas/chefes compostos. Não confundir regra definida com comportamento atual do comparador. Não alterar Foundry. Testes E2E e validação visual pendentes.
