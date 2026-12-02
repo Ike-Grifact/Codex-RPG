@@ -4598,6 +4598,7 @@ function buildPool(){
   if(force.length)force[force.length-1].asuraSpecial=true;
  }
  if(pool.length>9)errors.push("A pilha ultrapassa o limite de 9 dados rolados.");
+  if(pool.filter(d=>d.sides===20).length>1)errors.push("Máximo de um d20 por rolagem. Revise as fontes; nenhuma compra será removida.");
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
