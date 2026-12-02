@@ -225,3 +225,7 @@ RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adici
 
 
 02/12/2026 — RESOLVIDO: tratamento médico suficiente a partir de 3 Êxitos líquidos (habilita descanso); 5+ também recuperam 1 Vida diretamente, limite médico diário preservado. Recuperação Vigorosa não se aplica a Incapacitado/Inconsciente; tratamento permite recuperação natural comum nessas faixas. XP e interação com Maestria em Movimento permanecem pendentes. Não reabrir limiares e condição de tratamento para trauma.
+
+
+## Endgame — 02/12/2026
+DEFINIDO: d20 final, limite de 1 d20 rolado por PJ, DE coordenada individual ×2 (teto30), acerto conjunto com dano e excedente à Vida individuais na ordem de resolução, G6 até 9 mantidos pagando Temor, orçamento Normal equivalente ao grupo. Ver decisão prioritária em SRD-ATUAL/DECISOES. PENDENTE: revisão de Vida/DE monstruosa e Integridade G2–G4 sem inflação, validação de builds e economia de turnos, custo/efeito de múltiplos d20 excedentes, interação área/formação/barreiras, crítico >4 mantidos, humanoides monstruosos, implementação e testes E2E. Multiplicadores de Vida/DE e faixas percentuais de dificuldade não aprovados.
