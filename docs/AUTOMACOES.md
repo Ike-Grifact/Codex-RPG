@@ -290,3 +290,7 @@ IMPLEMENTADO: sintaxe e quatro verificações de pesquisa isolada aprovadas; tes
 **DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
 
 IMPLEMENTADO: comparador calcula dano adicional e progressão individual; DE coordenada total sem decomposição ainda depende de arbitragem parcial. Domínio Psíquico integrado ao catálogo, criador, mapa e concessão humanoide; tempo efetivo aplicado no compositor de magia da ficha, comparador mantém confirmação manual de preparo. Foundry não alterado. Validação de navegador pendente.
+
+
+## Esferas Espirituais — 02/12/2026
+IMPLEMENTADO editorialmente em branch: verbetes, catálogo público e livro HTML/Markdown. Automação deve ser atualizada separadamente; não considerar a revisão editorial validação de rolagens. Foundry preservado.

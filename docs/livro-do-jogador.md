@@ -417,7 +417,7 @@ Os termos abaixo são referências de interpretação, não títulos, requisitos
 | 5 | Capacidade extraordinária | Domínio refinado | Compreensão profunda |
 | 6 | Ápice da progressão comum | Domínio especializado | Referência no assunto |
 
-O Grau 6 é o limite da progressão comum. O Grau 7 e suas formas de acesso ao d20 ainda estão em estudo e não fazem parte das regras de criação ou elevação de Aptidões do playtest de nível 1.
+O Grau 6 é o limite da progressão comum. A compra comum termina no G6. Esferas Espirituais permitem elevação temporária extraordinária dos dados de Força. O d12 precede o d20, exigindo dois Graus para essa transição. Consulte [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html) para a progressão em revisão.
 
 <a id="atributos-ficha"></a>
 
@@ -2755,12 +2755,12 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 | [Bioética](../pericias/bioetica.html) | Com os requisitos de Alquimia, Sangue, elementos e Domar, pode criar homúnculos com **ficha própria**. |
 | [Pesquisa Avançada em Poções](../pericias/pesquisa-avancada-pocoes.html) | **+1E** ao criar poções, e permite poções elementais habilitadas. |
 | [Corpo Fechado](../pericias/corpo-fechado.html) | **1 Coragem** protege a Vitalidade contra golpes físicos de armas por uma rodada, sem conceder imunidade a magia. |
-| [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html) | Cada esfera custa **1 Coragem**; cria até **5 por rodada** e mantém até **5 armazenadas**. |
-| [Passo Etéreo](../pericias/passo-etereo.html) | Técnica especializada que consome uma esfera; demais condições seguem seu verbete. |
-| [Absorver Esferas](../pericias/absorver-esferas.html) | Consome todas as esferas armazenadas para o efeito próprio da Perícia, sem duplicar recursos. |
-| [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html) | Utiliza esfera espiritual conforme o ataque especializado e suas condições. |
+| [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html) | Converta 1 Coragem em 1 esfera, até 5 por rodada e 5 armazenadas. Cada esfera disponível eleva em 1 Grau temporário os dados de Força; ao consumir, perde a elevação correspondente. Punho Supremo de Asura: 5 esferas preparadas em rodada anterior + 1 Coragem, golpe corpo a corpo com Disciplina e Força elevada, dano neutro da mesma rolagem, sem d20 automático ou dano adicional. |
+| [Passo Etéreo](../pericias/passo-etereo.html) | Consome 1 esfera para deslocar-se até 8 m em linha reta, em qualquer direção, quase como um teleporte, ignorando a esquiva de DE. Obstáculos sólidos e economia de ação em revisão. |
+| [Absorver Esferas](../pericias/absorver-esferas.html) | Consome todas as esferas, recupera 1 Coragem por esfera até o teto e perde toda a elevação de Força concedida por elas. |
+| [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html) | Consome 1 esfera por ataque físico à distância; pode aplicar manobras de Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance e procedimento completo da rolagem em revisão. |
 | [Dilema](../pericias/dilema.html) | Com a habilitação marcial, estabelece duelo sem deslocamento até que um combatente fique inconsciente; aplicação resistida permanece pendente. |
-| [Impacto Psíquico](../pericias/impacto-psiquico.html) | Por **1 Coragem**, permite golpes psíquicos com efeitos de armas quando habilitados, sem acrescentar dano fictício. |
+| [Impacto Psíquico](../pericias/impacto-psiquico.html) | Por 1 Coragem, permite golpes psíquicos com efeitos de armas e pode ser combinado com Disparo de Esferas Espirituais. Efeitos elegíveis e resolução completa em revisão. |
 
 **Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Criar Item de Foco e Magia, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. O tempo de fabricação e os Êxitos seguem a escala de criaturas artificiais do Grau correspondente (16E e 4h por Grau em oficina). Porte, materiais exatos, herança, controle e demais procedimentos continuam em revisão.
 
