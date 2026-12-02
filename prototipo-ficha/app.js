@@ -206,7 +206,7 @@ const SKILLS=[
  ],
  ...WEAPON_MASTERY_TYPES.map(({id,name,family,activationReq})=>[
   id,name,
-  (family==="fogo"?"0 XP; exclusiva de Humanos e concedida pela origem. ":APPROVED_WEAPON_MASTERY_PURCHASE[id]?"1 XP. Requisitos de compra: "+APPROVED_WEAPON_MASTERY_PURCHASE[id]+(MELEE_MASTERY_IDS.includes(id)?" + uma Perícia em Armas Leves, Médias ou Pesadas"+(id==="maestria-punhos"?" + Pugilismo":""):"")+". ":"1 XP. Requisitos de compra ainda PENDENTES. ")+"Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige "+activationReq+" para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+  (family==="fogo"?"0 XP; exclusiva de Humanos e concedida pela origem. ":APPROVED_WEAPON_MASTERY_PURCHASE[id]?"1 XP. Requisitos de compra: "+APPROVED_WEAPON_MASTERY_PURCHASE[id]+(MELEE_MASTERY_IDS.includes(id)?" + uma Perícia em Armas Leves, Médias ou Pesadas":"")+". ":"1 XP. Requisitos de compra ainda PENDENTES. ")+"Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige "+activationReq+" para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
   family==="fogo"?0:1
  ]),
  [
@@ -1333,7 +1333,7 @@ const CARD_REQUIREMENTS={
  "disparo-tatico": "PENDENTE (compatível com Perícia em Arremesso de Armas)",
  "armas-fogo": "Disciplina 2 + Destreza 2",
  "golpe-baixo": "Destreza 2 + Força 1 + Agilidade 1",
- "maestria-manejo-duplo": "Disciplina Avançada + Destreza 4 + Agilidade 1 + uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance, ou Criar Item de Foco e Magia",
+ "maestria-manejo-duplo": "Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia)",
  "criar-veneno": "Artesão 1 + Inteligência 2 + Alquimia 2 + Medicina 2",
  "furtividade": "Furtividade 2 + Destreza 2 + Agilidade 1",
  "furtividade-avancada": "Furtividade 3 + Perícia em Furtividade",
@@ -1354,7 +1354,8 @@ const CARD_REQUIREMENTS={
  "maestria-arcos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-bestas":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-arremessos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
- "maestria-punhos":"1 XP; compra: Força 1 + Agilidade 1 + Destreza 1 + Vigor 1. Compra exige Pugilismo e uma Perícia de peso.",
+ "maestria-chicotes":"Uma Perícia de peso; requisitos específicos em revisão.",
+ "maestria-punhos":"1 XP; compra: Força 1 + Agilidade 1 + Destreza 1 + Vigor 1. Compra exige uma Perícia de peso; Pugilismo é exigido no uso.",
  "maestria-longo-alcance":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-armas-fogo":"Origem Humano: 0 XP por concessão racial; Perícia em Armas de Fogo para ativar.",
  "ferreiro": "Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (exige Artesão 3)",
@@ -1557,7 +1558,7 @@ const CARD_BRIEFS={
  "maestria-arcos":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-bestas":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-arremessos":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
- "maestria-punhos":"1 XP; exige Força 1, Agilidade 1, Destreza 1 e Vigor 1 para comprar; Pugilismo e Perícia de peso na compra e no uso. Acerto 1 efeito grátis; crítico 2 grátis e terceira por 1 Coragem.",
+ "maestria-punhos":"1 XP; exige Força 1, Agilidade 1, Destreza 1 e Vigor 1 para comprar; Perícia de peso na compra; Pugilismo e peso exato no uso. Acerto 1 efeito grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-longo-alcance":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-armas-fogo":"Concedida ao Humano (0 XP racial). Acerto: 1 grátis; crítico: 2 grátis + terceira por 1 Coragem.",
  "ferreiro": "1 XP; requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3). +1E somente em teste de Forja; armas e armaduras Médias/Pesadas G1, conserto/modificação de armas e preparação de minérios/metais. Fabricação automática pendente.",
@@ -1648,6 +1649,7 @@ const CARD_ACTIVATIONS={
  "maestria-bestas":"Passiva — sem custo de ativação",
  "maestria-arremessos":"Passiva — sem custo de ativação",
  "maestria-punhos":"Passiva — sem custo de ativação",
+ "maestria-chicotes":"Passiva — compra em revisão",
  "maestria-longo-alcance":"Passiva — sem custo de ativação",
  "maestria-armas-fogo":"Passiva — sem custo de ativação",
  "ferreiro": "Passiva no teste de Forja; produção/alterações aguardam procedimento",
@@ -1911,7 +1913,7 @@ function hammerMasteryRequiredSkill(item){
 }
 function hammerMasteryCanActivate(item,s=state){
  const required=hammerMasteryRequiredSkill(item);
- return !!required&&ownsSkill("maestria-martelos",s)&&ownsSkill(required,s);
+ return !!required&&ownsSkill("maestria-martelos",s)&&ownsSkill(required,s)&&!skillReq("maestria-martelos",s)&&!skillReq(required,s);
 }
 // Orçamento de características para um ATAQUE QUE ACERTOU, não executa efeitos ou gasta recursos.
 function hammerMasteryOnHit(item,critical=false,payExtra=false,s=state){
@@ -2728,7 +2730,6 @@ function skillReq(id,s=state){
  if(racialGrants(s).includes(id))return null;
  const has=x=>ownsSkill(x,s);
  if(MELEE_MASTERY_IDS.includes(id)&&!WEIGHT_SKILL_IDS.some(has))return "Requer uma Perícia em Armas Leves, Médias ou Pesadas para compra.";
- if(id==="maestria-punhos"&&!has("pugilismo"))return "Requer Pugilismo para compra.";
  if(id==="maestria-arremessos"&&!WEIGHT_SKILL_IDS.some(has))return "Requer uma Perícia em Armas do peso.";
 
  if(id==="invocacao-elemental"&&(!has("criar-item-foco-magia")||!has("domar-criatura-pequena")))
@@ -2787,7 +2788,7 @@ function skillReq(id,s=state){
   const advancedSource=ADVANCED_SOURCE_DEFS.find(row=>row.id===id);
   if(advancedSource&&(s[SOURCE_PROPS[advancedSource.group]][advancedSource.key]||0)<3)
    return"Requer "+advancedSource.label+" 3.";
- if(id==="maestria-punhos"&&(strength<1||agi<1||dex<1||vig<1))return"Requer Força 1, Agilidade 1, Destreza 1 e Vigor 1 + Pugilismo e uma Perícia de peso.";
+ if(id==="maestria-punhos"&&(strength<1||agi<1||dex<1||vig<1))return"Requer Força 1, Agilidade 1, Destreza 1 e Vigor 1 + uma Perícia de peso; Pugilismo é exigido para uso.";
   if(id==="maestria-martelos"&&(strength<3||dex<1||vig<1))return"Requer Força 3, Destreza 1 e Vigor 1 + uma Perícia de peso.";
   if(id==="maestria-adagas"&&(agi<2||dex<2))return"Requer Agilidade 2 e Destreza 2 + uma Perícia de peso.";
   if(id==="maestria-machados"&&(strength<2||dex<1))return"Requer Força 2 e Destreza 1 + uma Perícia de peso.";
@@ -2828,7 +2829,7 @@ function skillReq(id,s=state){
  if(["recuperacao-vigorosa","instinto-sobrevivencia"].includes(id)&&vig<3)return"Requer Vigor 3; custo XP pendente.";
  if(id==="recuperacao-movimento"&&(vig<6||!has("recuperacao-vigorosa")))return"Requer Recuperação Vigorosa e Vigor 6; custo XP pendente.";
  if(id==="manejo-perfeito"&&(!has("disciplina-avancada")||disc<3||dex<2||!WEIGHT_SKILL_IDS.some(has)||!MELEE_MASTERY_IDS.some(has)))return "Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo.";
- if(id==="maestria-manejo-duplo"&&(dex<4||agi<1||disc<3||!has("disciplina-avancada")||!["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance","criar-item-foco-magia"].some(has)))return "Requer Disciplina Avançada + Destreza 4 + Agilidade 1 + uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance, ou Criar Item de Foco e Magia.";
+ if(id==="maestria-manejo-duplo"&&(dex<4||agi<1||disc<3||!has("disciplina-avancada")||!["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance","criar-item-foco-magia"].some(has)))return "Requer Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia).";
  
  if(id==="montar"&&(s.attributes.influencia||0)<2)return"Requer Influência grau 2.";
  if(id==="pericia-montaria"&&((s.attributes.influencia||0)<1||dex<2))return"Requer Influência 1 e Destreza 2.";
@@ -3605,7 +3606,7 @@ const GENE_AUTO_REQUIREMENTS={
    ["p:armas_conjuracao:3","a:inteligencia:3","a:destreza:3","s:criar-item-foco-magia","s:improviso","s:"+id])]
 };
 // Alternativas de compra por peso; preservar os requisitos de atributo existentes.
-for(const id of MELEE_MASTERY_IDS){if(GENE_AUTO_REQUIREMENTS[id])GENE_AUTO_REQUIREMENTS[id]=GENE_AUTO_REQUIREMENTS[id].flatMap(row=>WEIGHT_SKILL_IDS.map(w=>[...row,"s:"+w,...(id==="maestria-punhos"?["s:pugilismo"]:[])]));}
+for(const id of MELEE_MASTERY_IDS){if(GENE_AUTO_REQUIREMENTS[id])GENE_AUTO_REQUIREMENTS[id]=GENE_AUTO_REQUIREMENTS[id].flatMap(row=>WEIGHT_SKILL_IDS.map(w=>[...row,"s:"+w]));}
 function geneCandidateCopy(s){
  return {...s,attributes:{...s.attributes},knowledges:{...s.knowledges},
   practices:{...s.practices},skills:[...s.skills]};
@@ -4829,7 +4830,7 @@ function score(){
  const manejoPerfeitoActive=ownsSkill("manejo-perfeito")&&!skillReq("manejo-perfeito")&&p.mode==="armas"&&
   item?.type==="arma"&&item.equipped&&!item.firearm&&
    !(item.properties||[]).includes("À Distância")&&!/^(arco|besta|zarabatana)/i.test(String(item.name||""))&&
-   !p.opts.maosLeves&&!p.shieldThrowId&&w>0;
+   !p.opts.maosLeves&&!p.shieldThrowId&&!p.opts.attackThrown&&w>0;
  const manejoPerfeitoGolpeCerto=manejoPerfeitoActive&&p.opts.situation==="absoluta";
  const eBase=Math.max(0,raw[0]+situation[1]+(manejoPerfeitoActive?1:0)+criticalConverted+(critTier>=3?1:0)+
   (critTier&&properties.includes("Precisa")?1:0)+(p.opts.potionResearch?1:0));
