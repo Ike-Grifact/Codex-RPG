@@ -267,3 +267,10 @@ IMPLEMENTADO; teste independente de navegador ampliado para verificar largura, t
 ## Codex Genético — Corpo Fechado e Dilema (02/12/2026)
 
 Decisão autoral visual: Corpo Fechado e Dilema pertencem ao ramo Vigor e Recuperação, abaixo das Aptidões. Retirados do ramo Corpo a Corpo e Armas, preservando a sequência dos demais nós, IDs, custos, requisitos e benefícios. Substitui os agrupamentos anteriores em Proteção/Corpo a Corpo; não altera regras. As duas Perícias ocupam uma linha própria no ramo Vigor.
+
+
+## Artista Marcial e organização do ramo Corpo a Corpo — 02/12/2026
+
+**DEFINIDO (autor):** Artista Marcial concede +1 A (Antecipar) ao agarrar um alvo ou objeto; preservam-se requisitos, custo, manobras, sinergia com Pugilismo e crítico. Aplicação operacional adotada: bônus no teste destinado a agarrar, não durante a manutenção de Agarrado. No comparador, aplica-se à manobra Agarrar declarada antes da rolagem; não se recalcula retroativamente um crítico com manobra escolhida depois. Agarrar objetos e demais contextos sem declaração automatizada continuam manuais. A organização do mapa passa a seis linhas: Pugilismo e Artista Marcial; Armas Leves, Médias, Pesadas e Saque Rápido; Golpe Fulminante e Golpe Colossal; duas linhas de especializações; Ambidestria, Especialização em Disciplina e Manejo Perfeito. IDs e custos preservados.
+
+IMPLEMENTADO: bônus na declaração marcial do comparador, texto no site e catálogo compartilhado. Validação isolada de sete cenários de declaração; E2E e publicação ainda não confirmados.

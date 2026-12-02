@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-chicotes-inspector";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-marcial";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -468,7 +468,7 @@ export function planMartialAttack(c,{unarmed=false,pugilism=false,weight="medio"
  if(pugilism&&(!canChangePunchWeight(c)||!["leve","pesado"].includes(weight)))return {ok:false,error:"Pugilismo exige habilitação e escolha de peso Leve ou Pesado."};
  if(manoeuvre&&(!selectedActiveSkill(c,"artista-marcial")||!MARTIAL_MANOEUVRES.includes(manoeuvre)))return {ok:false,error:"Escolha uma manobra válida de Artista Marcial adquirido."};
  const category=pugilism?weight:"medio";
- return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
+ return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,bonusA:Number(manoeuvre==="Agarrar"),active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
 }
 export function criticalFaces(rolled=[],ids=[]){
  const kept=new Set(ids);

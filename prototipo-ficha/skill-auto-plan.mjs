@@ -2,7 +2,7 @@
  * O mapa de alternativas abaixo é copiado de prototipo-ficha/app.js.
  * A CI compara as alternativas com o criador e impede divergências silenciosas.
  */
-import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261202-chicotes-inspector";
+import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261202-marcial";
 const MELEE_MASTERY_IDS=["maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes"];
 const WEIGHT_SKILL_IDS=["armas-leves","armas-medias","armas-pesadas"];
 export const GENE_AUTO_REQUIREMENTS={
