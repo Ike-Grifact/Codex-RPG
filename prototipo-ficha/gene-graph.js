@@ -81,8 +81,7 @@ const GENE_CONSTELLATIONS=[
  {"id":"escudos","label":"PROTEÇÃO","skills":["maestria-escudos","escudo-refletor","escudo-bumerangue"]},
  {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[2,4,2,4,4,3],"skills":["pugilismo","artista-marcial","armas-leves","armas-medias","armas-pesadas","saque-rapido","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
  {"id":"furtividade","label":"FURTIVIDADE","skills":["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
- {"id":"disparos","label":"ARMAS DE LONGO ALCANCE","skills":["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","disciplina-avancada"]},
- {"id":"armas-fogo","label":"ARMAS DE FOGO","icon":"disparos","skills":["armas-fogo","maestria-armas-fogo"]},
+ {"id":"disparos","label":"ARMAS DE LONGO ALCANCE E DE FOGO","skills":["armas-longo-alcance","armas-fogo","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","disciplina-avancada"]},
  {"id":"conjuracao","label":"CONJURAÇÃO E TÉCNICAS ELEMENTAIS","rowSizes":[3,3,3,3,3,1],"skills":["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico","disciplina-avancada","improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","pericia-druidica"]},
  {"id":"psiquico","label":"PSÍQUICO E ESFERAS","skills":["invocar-esfera-espiritual","absorver-esferas","impacto-psiquico","disparo-esferas-espirituais","passo-etereo"]},
  {"id":"alquimia","label":"ALQUIMIA E POÇÕES","skills":["alquimia-avancada","criar-veneno","criar-antidoto","pesquisa-avancada-pocoes","bioetica","transfusao","transfusao-sanguinaria"]},
@@ -100,7 +99,7 @@ const ORBIT_LANES=Object.freeze([
  {"x":44,"ids":["conhecimentos-avancados"]},
  {"x":590,"ids":["escudos","alquimia"]},
  {"x":2290,"ids":["atletismo","armas","psiquico","conjuracao"]},
- {"x":2836,"ids":["disparos","armas-fogo","furtividade","artesao","apresentacao","coleta"]}
+ {"x":2836,"ids":["disparos","furtividade","artesao","apresentacao","coleta"]}
 ]);
 const ORBIT_ARCS=Object.freeze([
  {"id":"raciais","x":1440,"y":240,"side":"top"},
