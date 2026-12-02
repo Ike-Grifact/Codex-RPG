@@ -81,7 +81,7 @@ const GENE_CONSTELLATIONS=[
  {"id":"escudos","label":"PROTEÇÃO","skills":["maestria-escudos","escudo-refletor","escudo-bumerangue"]},
  {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[2,4,3,4,4,3],"skills":["pugilismo","artista-marcial","armas-leves","armas-medias","armas-pesadas","saque-rapido","golpe-fulminante","espalhar-golpe","golpe-traumatico","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
  {"id":"furtividade","label":"FURTIVIDADE","skills":["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
- {"id":"disparos","label":"LONGO ALCANCE","rowSizes":[3,5,4,3],"skills":["armas-longo-alcance","maestria-arremesso-armas","armas-fogo","saque-rapido","disparo-fulminante","disparo-multiplo","disparo-tatico","disparo-violento","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremessos","olhos-de-aguia","disciplina-avancada","disparo-elemental"]},
+ {"id":"disparos","label":"LONGO ALCANCE","rowSizes":[3,2,4,4,2],"skills":["armas-longo-alcance","maestria-arremesso-armas","armas-fogo","saque-rapido","olhos-de-aguia","disparo-fulminante","disparo-multiplo","disparo-tatico","disparo-violento","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremessos","disciplina-avancada","disparo-elemental"]},
  {"id":"conjuracao","label":"CONJURAÇÃO E TÉCNICAS ELEMENTAIS","rowSizes":[3,3,3,3,3,1],"skills":["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico","disciplina-avancada","improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","pericia-druidica"]},
  {"id":"psiquico","label":"PSÍQUICO E ESFERAS","skills":["invocar-esfera-espiritual","absorver-esferas","impacto-psiquico","disparo-esferas-espirituais","passo-etereo"]},
  {"id":"alquimia","label":"ALQUIMIA E POÇÕES","skills":["alquimia-avancada","criar-veneno","criar-antidoto","pesquisa-avancada-pocoes","bioetica","transfusao","transfusao-sanguinaria"]},
@@ -144,7 +144,7 @@ function position(nodes,branches=[]){
    if(visible.length){
     const rows=rowLayout(family).filter(row=>row.length);
     rows.forEach((members,row)=>members.forEach((node,i)=>{
-     node.x=Math.round(lane.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===5?100:members.length===4?122:160));
+     node.x=Math.round(lane.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===4?122:160));
      node.y=top+88+row*ORBIT_ROW;node.geneFamily=family.id;
     }));
     const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
@@ -163,7 +163,7 @@ function position(nodes,branches=[]){
   if(!visible.length)continue;
   const rows=rowLayout(family).filter(row=>row.length);
   rows.forEach((members,row)=>members.forEach((node,i)=>{
-   node.x=Math.round(slot.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===5?100:members.length===4?122:160));
+   node.x=Math.round(slot.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===4?122:160));
    node.y=slot.y+88+row*ORBIT_ROW;node.geneFamily=family.id;
   }));
   const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
