@@ -2,10 +2,12 @@
  * O mapa de alternativas abaixo é copiado de prototipo-ficha/app.js.
  * A CI compara as alternativas com o criador e impede divergências silenciosas.
  */
-import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261124-colossal-v0114";
+import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261202-ambidestria";
+const MELEE_MASTERY_IDS=["maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes"];
+const WEIGHT_SKILL_IDS=["armas-leves","armas-medias","armas-pesadas"];
 export const GENE_AUTO_REQUIREMENTS={
  "saque-rapido":[["a:agilidade:2","a:destreza:1","p:armas_conjuracao:2"]],
- "manejo-perfeito":[["p:armas_conjuracao:3","a:destreza:2","s:disciplina-avancada"]],
+ "manejo-perfeito":WEIGHT_SKILL_IDS.flatMap(w=>MELEE_MASTERY_IDS.map(m=>["p:armas_conjuracao:3","a:destreza:2","s:disciplina-avancada","s:"+w,"s:"+m])),
  "maos-leves":[["p:furtividade:3","p:armas_conjuracao:3","k:protecao:2"]],
  "pericia-armadilha":[["p:artesao:1","p:armas_conjuracao:1","k:engenharia:1","a:destreza:1","a:inteligencia:1","k:protecao:2","p:furtividade:1"]],
  "golpe-furtivo":[["p:armas_conjuracao:2","p:furtividade:2"]],
@@ -45,7 +47,7 @@ export const GENE_AUTO_REQUIREMENTS={
  "atletismo-avancado":[["p:atletismo:3"]],
  "artesao-avancado":[["p:artesao:3"]],
  "maestria-martelos":[["a:forca:3","a:destreza:1","a:vigor:1"]],
- "maestria-punhos":[["a:forca:1","a:agilidade:1","a:destreza:1","a:vigor:1"]],
+  "maestria-punhos":[["a:forca:1","a:agilidade:1","a:destreza:1","a:vigor:1"]],
   "maestria-adagas":[["a:agilidade:2","a:destreza:2"]],
   "maestria-machados":[["a:forca:2","a:destreza:1"]],
   "maestria-cajados":[["a:destreza:2"]],
@@ -81,7 +83,7 @@ export const GENE_AUTO_REQUIREMENTS={
  "mudanca-elemental":[["s:transformacao-elemental","a:destreza:4","a:inteligencia:4"]],
  "desencantar":[["s:cancelar-magia"]],
  "espelho-magico":[["s:cancelar-magia"]],
- "maestria-escudos":[["a:destreza:2","a:vigor:2"]],
+ "maestria-escudos":[["a:destreza:2","a:vigor:2","a:forca:1","k:protecao:1"]],
  "escudo-bumerangue":[["a:destreza:2","a:forca:3","s:maestria-arremesso-armas","s:maestria-escudos"]],
  "maestria-arremesso-armas":[
   ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-leves"],
@@ -102,12 +104,14 @@ export const GENE_AUTO_REQUIREMENTS={
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:2","s:"+id],
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:1","p:atletismo:1","s:"+id]])],
  "maestria-manejo-duplo":[
-  ...["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance"].map(id=>
-   ["a:forca:2","a:destreza:2","a:agilidade:1","s:disciplina-avancada","s:"+id])],
+  ...["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance","criar-item-foco-magia"].map(id=>
+   ["a:destreza:4","a:agilidade:1","s:disciplina-avancada","s:"+id])],
  "mestre":[
   ...["vento","sangue","agua","fogo","terra","veneno","sagrado","trevas"].map(id=>
    ["p:armas_conjuracao:3","a:inteligencia:3","a:destreza:3","s:criar-item-foco-magia","s:improviso","s:"+id])]
 };
+// Alternativas de compra por peso; preservar os requisitos de atributo existentes.
+for(const id of MELEE_MASTERY_IDS){if(GENE_AUTO_REQUIREMENTS[id])GENE_AUTO_REQUIREMENTS[id]=GENE_AUTO_REQUIREMENTS[id].flatMap(row=>WEIGHT_SKILL_IDS.map(w=>[...row,"s:"+w]));}
 
 const HIDDEN_SKILLS=new Set(HIDDEN_PLAYER_SKILL_IDS);
 const FIELDS={attr:"attributes",know:"knowledges",practice:"practices"};
