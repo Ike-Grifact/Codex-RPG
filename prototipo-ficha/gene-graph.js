@@ -319,7 +319,7 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
  for(const n of skills)svg+=skill({...n,selected:n.id===selected});
  return svg+'</g></svg>';
 }
-const MIN_ZOOM=.55,MAX_ZOOM=12;
+const MIN_ZOOM=.25,MAX_ZOOM=12;
 function canvasSvg(root){return root?.querySelector(".fp-gene-overview");}
 function svgPoint(root,clientX,clientY){
  const svg=canvasSvg(root);
@@ -510,7 +510,7 @@ function bind(root){
   // O click originado no gesto anterior continua protegido até sua conclusão.
   if(!pointers.size)suppressClick=false;
   if(event.pointerType==="mouse"&&event.button!==0)return;
-  if(event.target.closest("[data-gene-nav],[data-gene-grade],[data-gene-family-jump],[data-action=gene-future],[data-gene-fullscreen],[data-gene-fullscreen]"))return;
+  if(event.target.closest("[data-gene-nav],[data-gene-grade],[data-gene-family-jump],[data-action=gene-future],[data-gene-fullscreen]"))return;
   pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,downX:event.clientX,downY:event.clientY});
   if(pointers.size===2){
    pinch=midpoint();setMoving(true);
@@ -574,7 +574,7 @@ function bind(root){
   else zoomAt(root,Math.exp(-event.deltaY*.002),event.clientX,event.clientY);
  },{passive:false});
  root.addEventListener("dblclick",event=>{
-  if(event.target.closest("[data-gene-grade],[data-gene-nav],[data-action=gene-future],[data-gene-family-jump],[data-gene-fullscreen],[data-gene-fullscreen]"))return;
+  if(event.target.closest("[data-gene-grade],[data-gene-nav],[data-action=gene-future],[data-gene-family-jump],[data-gene-fullscreen]"))return;
   event.preventDefault();
   zoomAt(root,1.35,event.clientX,event.clientY);
  });
