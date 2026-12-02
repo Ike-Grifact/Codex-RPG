@@ -45,9 +45,9 @@ test("DE mescla três runas e tem exclusivamente o azul de Ansuz",()=>{
 
 test("Cada categoria do mapa tem seu SVG de constelação",()=>{
  const section=graph.slice(graph.indexOf("const GENE_CONSTELLATIONS=["),graph.indexOf("function position("));
- const ids=[...section.matchAll(/\{id:"([^"]+)",label:/g)].map(x=>x[1]);
- assert.ok(ids.length>=12,"Todas as 12 constelações-base permanecem, mesmo com novos ramos");
- for(const id of [...ids,"outros"])assert.ok(existsSync(join(icons,"categoria-"+id+".svg")),id);
+ const defs=Function(section.slice(0,section.indexOf("];")+2)+"return GENE_CONSTELLATIONS;")();
+ assert.ok(defs.length>=12,"O mapa deve preservar as famílias temáticas");
+ for(const def of [...defs,{id:"outros"}])assert.ok(existsSync(join(icons,"categoria-"+(def.icon||def.id)+".svg")),def.id);
  assert.match(graph,/class="fp-gene-constellation-icon"/);
 });
 
