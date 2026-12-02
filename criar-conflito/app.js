@@ -1,7 +1,7 @@
 /* Codex RPG — Criar Conflito: editor local e independente de contas. */
 import {KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
  PRACTICES,SKILLS,humanoidSourceCost,humanoidSkillCost,humanoidHasFocus,humanoidRacialGrants,humanoidSkillRequirement,isPlayerCatalogSkill,isVisiblePlayerSkill,canBuyDomarMedium,canBuyDomarGrande,encounterSummary,narratorCap,maxCourage,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP,equippedArmor,canEquipArmor,itemCategory,chargePerItem,itemLoadFor}
- from "./rules.mjs?v=20261201-xp-racial";
+ from "./rules.mjs?v=20261202-linhagens-15xp";
 import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,isCriticalFace,SITUATIONS}
  from "./roll-engine.mjs?v=20261126-v0161-critico";
 import {planSkillPurchase} from "../prototipo-ficha/skill-auto-plan.mjs?v=20261126-v0154-carga";
@@ -227,10 +227,10 @@ function gradeCards(t,group,entries){
   const note=grade<6?"Próximo grau: "+(cost[grade+1]-cost[grade])+" XP":
    "Grau máximo";
   return '<div class="cf-grade is-'+group+'"><strong>'+esc(name)+' · Grau '+grade+'</strong>'+
-   '<div class="cf-grade-controls"><button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="-1"'+(grade===0||racialG1&&grade<=1?' disabled':'')+' aria-label="Diminuir '+esc(name)+'">−</button>'+
+   '<div class="cf-grade-controls"><button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="-1"'+(grade===0?' disabled':'')+' aria-label="Diminuir '+esc(name)+'">−</button>'+
    '<div class="cf-die-row">'+dieIcons(numbers)+'</div>'+
    '<button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="1"'+(grade===6?' disabled':'')+' aria-label="Aumentar '+esc(name)+'">+</button></div>'+
-   '<small>'+(racialG1&&grade===1?'Grau 1 gratuito de origem · ':'')+note+'</small></div>';
+   '<small>'+(racialG1&&grade===1?'Grau 1 adquirido por 0 XP · ':'')+note+'</small></div>';
  }).join("")+'</div>';
 }
 function canBuySkill(t,id){
@@ -296,7 +296,7 @@ function enemyGeneSource(t,id){
  const row=entry[1].find(([sid])=>sid===key);if(!row)return null;
  const grade=Number(t[entry[0]][key]||0),costs=humanoidSourceCost(t,group,key);
  const next=grade<6?costs[grade+1]-costs[grade]:null;
- const remaining=ledger(t).remaining,minimum=t.kind==="humanoide"&&group==="attr"&&costs[1]===0?1:0;
+ const remaining=ledger(t).remaining,minimum=0;
  const diceFaces=group==="attr"?dice(t,key):
   ([[6],[10],[10,10],[10,10,10],[10,10,12],[10,12,12],[12,12,12]][grade]);
  return {id,group,key,type:group,name:row[1],grade,previewGrade:grade,minGrade:minimum,
@@ -896,8 +896,7 @@ function gradeChange(group,key,delta){
  const prop={attr:"attributes",know:"knowledges",practice:"practices"}[group];
  if(!prop||(group!=="attr"&&!isHumanoidKind(t.kind))||!Object.hasOwn(t[prop],key))return;
  const prev=t[prop][key],next=Math.floor(clamp(prev+delta,0,6));
- if(t.kind==="humanoide"&&group==="attr"&&humanoidSourceCost(t,"attr",key)[1]===0&&next<1)
-  return notice("Grau 1 é gratuito pela origem e não pode ser removido.");if(prev===next)return;
+ if(prev===next)return;
  t[prop][key]=next;creatureRoll=null;
  if(delta>0&&ledger(t).remaining<0){t[prop][key]=prev;return notice("XP insuficiente. Ajuste o orçamento de XP antes de comprar o próximo grau.");}
  if(delta<0){
