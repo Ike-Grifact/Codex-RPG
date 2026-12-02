@@ -101,3 +101,8 @@ Criar as primeiras árvores abertas de Perícias com caminhos especializados e c
 Ordem de criação: identidade, escolhas mínimas de Aptidões, compra de itens com VT, distribuição livre de XP (incluindo Perícias) e revisão. Volte às etapas anteriores se precisar ajustar carga ou requisitos; XP e VT continuam separados.
 
 O criador retoma rascunhos anteriores na etapa de equipamentos, sem apagar compras. As duas visualizações do Codex Genético permanecem disponíveis.
+
+
+## Organização visual do Codex Genético — 02/12/2026
+
+Conhecimentos à esquerda (Proteção, Alquimia e Conhecimentos Avançados, incluindo Medicina); Práticas à direita (Atletismo, Corpo a Corpo, Longo Alcance, Armas de Fogo em ramo próprio, Psíquico, Conjuração, Furtividade, Artesão, Apresentação e Coleta). Raciais acima; Vigor/Recuperação e Influência abaixo. Influência em três linhas: Provocação, Montaria, Domar. Saque Rápido precede Golpe Fulminante; última linha de Corpo a Corpo preservada. Técnicas elementais e Druídica em Conjuração, oito Perícias de elemento em Artesão; Psíquico entre Corpo a Corpo e Conjuração. Especialização racial em Armas de Fogo conserva a cópia visual em Raciais. Ligações são afinidades, sem alterar XP, requisitos, IDs ou efeitos. Layout é independente das decisões de balanceamento.
