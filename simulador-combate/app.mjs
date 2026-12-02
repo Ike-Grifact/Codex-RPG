@@ -1,6 +1,6 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
-import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-linhagens-15xp";
+import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
+ from "./comparador-logic.mjs?v=20261202-artista-critico";
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-linhagens-15xp";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
@@ -435,7 +435,7 @@ function renderMartial(){
  const plan=martialDeclaration();
  $("martial-info").textContent=plan.ok?"Peso: "+({leve:"Leve",medio:"Médio",pesado:"Pesado"}[plan.category])+
   ". "+(plan.cost?"Custo antes da rolagem: 1 "+(a?.side==="inimigos"?"Pavor local":"Coragem")+". ":"")+
-  (art?($("pugilism-on").checked?"Uma manobra no acerto, sem custo adicional.":"Uma manobra no acerto por 1 Coragem."):""):plan.error;
+  (art?($("pugilism-on").checked?"Uma manobra no acerto, sem custo adicional.":"Uma manobra no acerto por 1 Coragem.")+" No acerto crítico, pode escolher uma manobra gratuita após a rolagem se ainda não declarou uma.":""):plan.error;
  renderAffinity();
 }
 function renderAffinity(){
@@ -490,7 +490,8 @@ function preview(opts=options(),selectedIds=pending?.kept){
  if(!weaponPlan.ok)return weaponPlan;
  const status=weaponEffectOutcome(weaponPlan.active,t,weapon);
  if(!status.ok)return status;
- const martialActive=pre.result.success&&pending.martial?.manoeuvre?[pending.martial.manoeuvre]:[];
+ const martialResult=resolveMartialAttack(a,pending.martial,{success:pre.result.success,critical:pre.result.critical,choice:pending.criticalMartialChoice||""});
+ const martialActive=martialResult.active;
  const manoeuvres=combatManoeuvreOutcome([...weaponPlan.active,...martialActive],a,t,pre.result.success);
  status.notes.push(...manoeuvres.notes);
  const propertySkills=(pending.weaponEffects||[]).length?
@@ -529,7 +530,7 @@ function preview(opts=options(),selectedIds=pending?.kept){
   const damage=Math.floor(row.damageE/2);
   return {...row,damageE:damage,integrityDamage:damage};
  });
- return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,manoeuvres,colossal,
+ return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,martialFreeChoice:martialResult.freeChoice,manoeuvres,colossal,
   integrityDamage:g1||poisonOnly?0:integrityDamage,extraP:protectedPhysical?0:extraP,extraPierce:protectedPhysical?0:extraPierce,perfuranteBlocked:blocked,life};
 }
 function renderColossalControls(){
@@ -575,7 +576,7 @@ function lockDeclaration(){
 function renderDice(){
  lockDeclaration();renderDeclarationBudget();
  const element=$("dice");
- $("confirm").disabled=true;$("suggest").disabled=!pending;$("disarm-controls").hidden=true;
+ $("confirm").disabled=true;$("suggest").disabled=!pending;$("disarm-controls").hidden=true;$("critical-martial-controls").hidden=true;
  if(!pending){
   element.innerHTML='<p>Selecione atacante e alvo antes de rolar.</p>';
   $("roll-result").textContent="Nenhuma rolagem pendente.";
@@ -628,6 +629,8 @@ function renderDice(){
   '<small>Dados descartados não geram E, A ou P. Cada símbolo de Antecipar é gasto uma única vez.</small>';
  if(!pre.ok){$("roll-result").textContent=pre.error;return;}
  $("confirm").disabled=false;
+ $("critical-martial-controls").hidden=!pre.martialFreeChoice;
+ $("critical-martial-choice").value=pre.martialFreeChoice?(pending.criticalMartialChoice||""):"";
  if(pre.manoeuvres.applied.disarm){const weapons=(byId(pending.target)?.items||[]).filter(x=>x.equipped&&["weapon","firearm"].includes(x.kind));const old=$("disarm-weapon").value;$("disarm-controls").hidden=!weapons.length;$("disarm-weapon").innerHTML=weapons.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");if(weapons.some(x=>x.id===old))$("disarm-weapon").value=old; $("disarm-destination").querySelector('option[value="bag"]').disabled=!hasQuickDraw(byId(pending.actor));if($("disarm-destination").selectedOptions[0]?.disabled)$("disarm-destination").value="ground";}else $("disarm-weapon").innerHTML="";
  const r=pre.result;
  $("roll-result").innerHTML=(r.critical?
@@ -1018,6 +1021,7 @@ function bind(){
   renderDice();
  });
  $("perfurante-blocked").addEventListener("change",()=>{if(pending)renderDice();});
+ $("critical-martial-choice").addEventListener("change",()=>{if(!pending)return;const pre=preview();if(!pre.ok||!pre.martialFreeChoice)return;pending.criticalMartialChoice=$("critical-martial-choice").value;renderDice();});
  for(const id of ["base-source","attribute-source","extra-source"]){
   $(id).addEventListener("change",()=>{pending=null;renderStepChoices();renderMartial();renderDice();});
  }
