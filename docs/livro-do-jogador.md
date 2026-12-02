@@ -2482,6 +2482,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Perícia em Arremesso](../pericias/pericia-em-arremesso-de-armas.html)
 - [Ambidestria](../pericias/pericia-em-manejo-duplo.html)
 - [Disparo Tático](../pericias/disparo-tatico.html)
+- [Disparo Elemental](../pericias/disparo-elemental.html)
 - [Especialização em Arremesso de Armas](../pericias/maestria-em-arremessos.html) †
 
 **Disciplina + Agilidade**
@@ -3104,6 +3105,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 - **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Longo Alcance OU Arremesso). Cada Coragem declarada concede +1 Êxito e até dois alvos adicionais a 3 m do principal. Some as DEs sem duplicar formações coordenadas; acerte progressivamente, priorizando o principal. Principal: dano integral; adicionais: metade do dano de Êxitos, arredondada para baixo, e metade do dano de Pavor arredondada para baixo somente com Disparo Fulminante. Disparo Múltiplo consome 3 munições na primeira Coragem e mais 2 por Coragem adicional, mesmo na falha; o consumo ocorre antes da rolagem. Descarregar Tambor: técnica exclusiva de armas de fogo em revisão, independente de Disparo Múltiplo. Requisitos, custo e resolução ainda não definidos.
 - **Disparo Violento:** compra 1 XP, Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Longo Alcance OU Arremesso). 1 Coragem no acerto derruba e empurra o inimigo 4 m. Arco longo ou besta de duas mãos; com Arremesso precisa arma MÉDIA ou PESADA. Crítico não dispensa.
 - **Disparo Tático:** Perícia ativa de ataque à distância com arma habilitada, incluindo armas de fogo e arremessos. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Mesmo efeito de Golpe Traumático; Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados.
+- **Disparo Elemental:** 1 XP; 1 Coragem antes de rolar. Requisitos: Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia. Focaliza a magia em alvo único, suprimindo área e preservando os demais efeitos, com +8 m de alcance mágico. Com arma de longo alcance habilitada, exceto arma de fogo, combina com Disparo Fulminante e Disparo Violento pagando seus custos e respeitando suas condições. Não se aplica a projéteis de armas de fogo.
 - Técnicas somáticas independentes podem ser ativadas na mesma oportunidade pagando cada custo.
 
 ### Armas de Fogo [DEFINIDO / dependência PENDENTE]
