@@ -2399,7 +2399,6 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 **Disciplina + Força**
 
 - [Especialização em Bastões](../pericias/maestria-em-cajados.html)
-- [Especialização em Chicotes](../pericias/maestria-em-chicotes.html) — em revisão
 - [Perícia em Armas Médias](../pericias/pericia-em-armas-medias.html)
 - [Especialização em Machados](../pericias/maestria-em-machados.html)
 - [Perícia em Armas de Longo Alcance](../pericias/pericia-em-armas-de-longo-alcance.html)
@@ -2422,6 +2421,8 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Especialização em Armas Arremessadas](../pericias/maestria-em-arremessos.html) †
 
 **Disciplina + Agilidade**
+
+- [Especialização em Chicotes](../pericias/maestria-em-chicotes.html) — Destreza 3, Agilidade 1, uma Perícia de peso; 1 XP
 
 - [Saque Rápido](../pericias/saque-rapido.html)
 - [Golpe Colossal](../pericias/golpe-colossal.html)
