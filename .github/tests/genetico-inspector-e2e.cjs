@@ -35,6 +35,20 @@ async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
  assert.equal(await map.locator('[data-gene-nav]').count(),3);
  assert.equal(await map.locator('[data-action="gene-future"]').count(),1);
  assert.equal(await page.locator('[data-gene-zoom]').count(),0);
+ const search=map.locator("[data-gene-name-search]");
+ const bar=await map.locator(".fp-gene-controls-left").boundingBox(),right=await map.locator(".fp-gene-family-jump").boundingBox(),bounds=await map.boundingBox();
+ assert.ok(bar.y-bounds.y<20&&right.y-bounds.y<90,"Controles não estão no topo");
+ assert.equal(await search.count(),1);
+ await search.fill("esfera espiritual");
+ const result=map.locator('[data-gene-search-result="invocar-esfera-espiritual"]');
+ await result.click();
+ assert.equal(await page.locator("#"+detailId).isVisible(),true);
+ assert.equal(await search.inputValue(),"Invocar Esfera Espiritual");
+ await page.locator("#"+detailId+' [data-action="gene-close-detail"]').click();
+ await search.fill("zzzzsemresultado");
+ assert.match(await map.locator("[data-gene-search-results]").innerText(),/Nenhum resultado/);
+ await search.fill("");
+
  const normal=await map.boundingBox();
  if(cfg.width>=981)assert.ok(normal.width>=cfg.width*.88,"Mapa desperdiça largura: "+JSON.stringify(normal));
  const fallback=cfg.mobile; // Emula browser móvel sem API de fullscreen.
@@ -42,6 +56,10 @@ async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
  await full.click();
  await page.waitForFunction(()=>document.fullscreenElement||document.querySelector(".fp-gene-expanded"));
  assert.equal(await full.getAttribute("aria-pressed"),"true");
+ await search.fill("influencia");
+ await search.press("Enter");
+ assert.equal(await search.inputValue(),"Influência");
+ await page.locator("#"+detailId+' [data-action="gene-close-detail"]').click();
  const expanded=await map.boundingBox();
  assert.ok(expanded.width>=cfg.width*.9,"Tela cheia não aproveita largura");
  assert.ok(expanded.height>normal.height-60,"Tela cheia não aproveita altura");
