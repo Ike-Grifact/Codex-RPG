@@ -319,3 +319,8 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 ## Especialização em Chicotes — decisão autoral de 02/12/2026
 
 **DEFINIDO:** Destreza 3 + Agilidade 1 e uma Perícia em Armas Leves, Médias ou Pesadas para aquisição; custo de aquisição 1 XP. Passiva, sem custo próprio de ativação. Para usar, exige a Perícia do peso exato do chicote, conforme a regra geral anterior de especializações corpo a corpo. Os benefícios e custos de características adicionais permanecem os mesmos. Substitui a pendência de graus e a referência provisória de XP da decisão anterior. ID `maestria-chicotes` preservado. Fonte: decisão explícita do autor nesta conversa. [Verbete](../pericias/maestria-em-chicotes.html).
+
+
+## Artista Marcial e organização do ramo Corpo a Corpo — 02/12/2026
+
+**DEFINIDO (autor):** Artista Marcial concede +1 A (Antecipar) ao agarrar um alvo ou objeto; preservam-se requisitos, custo, manobras, sinergia com Pugilismo e crítico. Aplicação operacional adotada: bônus no teste destinado a agarrar, não durante a manutenção de Agarrado. No comparador, aplica-se à manobra Agarrar declarada antes da rolagem; não se recalcula retroativamente um crítico com manobra escolhida depois. Agarrar objetos e demais contextos sem declaração automatizada continuam manuais. A organização do mapa passa a seis linhas: Pugilismo e Artista Marcial; Armas Leves, Médias, Pesadas e Saque Rápido; Golpe Fulminante e Golpe Colossal; duas linhas de especializações; Ambidestria, Especialização em Disciplina e Manejo Perfeito. IDs e custos preservados.
