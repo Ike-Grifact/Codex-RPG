@@ -2084,3 +2084,13 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-gene-nav-float [data-gene-fullscreen]{width:42px;height:42px}
  .fp-gene-nav-float{gap:4px}
 }
+
+/* Em tela cheia, o inspector de conflito não pode tomar toda a altura móvel. */
+[data-gene-fullscreen-host].cf-enemy-skill-layout.is-genetic:is(:fullscreen,.fp-gene-expanded) .cf-gene-inspector{
+ top:16px;right:16px;max-height:calc(100dvh - 32px);overflow:auto;
+}
+@media(max-width:1150px){
+ [data-gene-fullscreen-host].cf-enemy-skill-layout.is-genetic:is(:fullscreen,.fp-gene-expanded) .cf-gene-inspector{
+  position:static;flex:0 1 auto;width:100%;max-height:30dvh;margin:0;box-sizing:border-box;
+ }
+}
