@@ -1,9 +1,9 @@
 /* Codex RPG — Criar Conflito: editor local e independente de contas. */
 import {KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
  PRACTICES,SKILLS,humanoidSourceCost,humanoidSkillCost,humanoidHasFocus,humanoidRacialGrants,humanoidSkillRequirement,isPlayerCatalogSkill,isVisiblePlayerSkill,canBuyDomarMedium,canBuyDomarGrande,encounterSummary,narratorCap,maxCourage,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP,equippedArmor,canEquipArmor,itemCategory,chargePerItem,itemLoadFor}
- from "./rules.mjs?v=20261202-g6-auto";
+ from "./rules.mjs?v=20261202-g6-formacao";
 import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,isCriticalFace,SITUATIONS}
- from "./roll-engine.mjs?v=20261202-g6-auto";
+ from "./roll-engine.mjs?v=20261202-g6-formacao";
 import {planSkillPurchase} from "../prototipo-ficha/skill-auto-plan.mjs?v=20261202-colossal-psiquico";
 const KEY="codex-rpg-criar-conflito-v1";
 const HUMANOID_INBOX_KEY="codex-rpg-conflito-humanoide-inbox-v1";
@@ -717,7 +717,7 @@ function rollPane(t){
  return '<section class="cf-panel cf-roll-panel" id="cf-roll-panel"><h3>Rolagem de '+(human?'humanoide':'criatura')+'</h3>'+
   '<p class="cf-note">'+help+'</p>'+
   '<div class="cf-roll-config">'+sourceConfig+
-  '<label>DE (Dificuldade de Êxito)<input id="cf-roll-de"'+(r?' disabled':'')+' type="number" min="0" max="31" value="'+(r?.de??d.de)+'"></label>'+
+  '<label>DE (Dificuldade de Êxito)<input id="cf-roll-de"'+(r?' disabled':'')+' type="number" min="0" max="30" value="'+(r?.de??d.de)+'"></label>'+
   '<label>Situação<select id="cf-roll-situation"'+(r?' disabled':'')+'>'+Object.entries(SITUATIONS).map(([key,v])=>
    '<option value="'+key+'"'+((r?.situation||d.situation)===key?' selected':'')+'>'+esc(v.label)+'</option>').join("")+'</select></label></div>'+
   prepare+extraHint+'<div class="cf-roll-toolbar"><button class="cf-primary" type="button" data-roll-start>'+(r?'Rolar novamente':'Rolar dados')+'</button>'+
@@ -829,7 +829,7 @@ function editorHTML(t){
   '<section class="cf-panel"><h3>Pavor local e retenção</h3>'+
   '<div class="cf-local-row"><strong>Pavor '+t.pavorLocal+' / '+pLocal+'</strong>'+
   '<button type="button" data-local="-1"'+(t.pavorLocal===0?' disabled':'')+'>− P local</button>'+
-  '<button type="button" data-local="1"'+(t.pavorLocal>=pLocal?' disabled':'')+'>+ P local</button></div>'+
+  '<button type="button" data-local="1"'+(t.pavorLocal>=pLocal?' disabled':'')+'>+ P local</button><button type="button" data-local-full'+(t.pavorLocal>=pLocal?' disabled':'')+'>Iniciar conflito: preencher reserva</button></div>'+
   '<div class="cf-local-row"><span>'+(human?'Limite de retenção pelo Grau':'Dados mantidos planejados')+': <b>'+(human?x.keepMax:t.keep)+'</b></span>'+
   (human?'':'<button type="button" data-keep="-1"'+(t.keep<=2?' disabled':'')+'>−</button>')+
   (human?'':'<button type="button" data-keep="1"'+(t.keep>=x.keepMax?' disabled':'')+'>+</button>')+'</div>'+
@@ -1081,6 +1081,7 @@ document.addEventListener("click",event=>{
  if(b.dataset.public)return pavorDelta(Number(b.dataset.public));
  if(b.dataset.d20){const t=selected(),key=b.dataset.key,delta=Number(b.dataset.d20);if(!t||t.kind!=="monstro"||!Object.hasOwn(t.attributes,key)||![1,-1].includes(delta))return;const n=Number(t.d20Conversions?.[key]||0);if(delta===1&&(!dice(t,key).includes(12)||ledger(t).remaining<60)||delta===-1&&n<1)return notice("Conversão indisponível.");t.d20Conversions={...t.d20Conversions,[key]:n+delta};t.life=Math.min(t.life,stats(t).life);creatureRoll=null;rollDraft=null;save();render();return;}
  if(b.dataset.grade)return gradeChange(b.dataset.grade,b.dataset.key,Number(b.dataset.delta));
+ if(b.hasAttribute("data-local-full")){const t=selected();if(!t)return;if(!confirm("Preencher Pavor local para iniciar um novo conflito? Não use a cada rodada."))return;t.pavorLocal=stats(t).limitLocal;save();render();return;}
  if(b.dataset.local){const t=selected();if(!t)return;t.pavorLocal=Math.floor(clamp(t.pavorLocal+Number(b.dataset.local),0,stats(t).limitLocal));save();render();return;}
  if(b.dataset.keep){const t=selected();if(!t)return;t.keep=Math.floor(clamp(t.keep+Number(b.dataset.keep),2,stats(t).keepMax));save();render();return;}
  if(b.hasAttribute("data-add-catalog"))return addCatalogItem();
