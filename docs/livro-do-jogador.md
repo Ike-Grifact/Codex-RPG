@@ -81,7 +81,7 @@ Uma face pode mostrar uma ou várias runas. Uma face com dois Êxitos contém 2E
 
 ### Faces de referência — d4, d6, d10, d12 e d20
 
-A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica a quantidade de símbolos. Esta tabela inclui a distribuição **d20 reforçado G consolidada pelo autor em 9/11/2026**, substituindo o protótipo experimental anterior.
+A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica a quantidade de símbolos. Esta tabela inclui a distribuição vigente do **d20 simbólico**.
 
 **Runas e identidade cromática:** **ᛋ Êxito (E)** — verde `#267A45`; **ᚨ Antecipar (A)** — azul `#2369BB`; **ᚦ Temor (T)** — roxo `#542176`. ○ é uma face vazia; — indica face inexistente naquele dado.
 
@@ -99,14 +99,14 @@ A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica
 | 10 | — | — | 2ᛋ+ᚦ | 2ᛋ+ᚦ | 2ᛋ+ᚦ |
 | 11 | — | — | — | 3ᚦ | 3ᚦ |
 | 12 | — | — | — | **3ᛋ ★** | 3ᛋ |
-| 13 | — | — | — | — | 2ᛋ+ᚨ+ᚦ |
-| 14 | — | — | — | — | 2ᛋ+2ᚦ |
-| 15 | — | — | — | — | 3ᚦ+2ᚨ |
-| 16 | — | — | — | — | 4ᚦ |
-| 17 | — | — | — | — | 3ᛋ+ᚨ+ᚦ |
-| 18 | — | — | — | — | 4ᛋ+ᚨ+2ᚦ |
-| 19 | — | — | — | — | 5ᛋ+2ᚨ+ᚦ |
-| 20 | — | — | — | — | **6ᛋ+2ᚨ ★** |
+| 13 | — | — | — | — | 2ᛋ+ᚨ+2ᚦ |
+| 14 | — | — | — | — | ᛋ+ᚨ+4ᚦ |
+| 15 | — | — | — | — | 2ᛋ+ᚨ+3ᚦ |
+| 16 | — | — | — | — | 5ᚦ |
+| 17 | — | — | — | — | 3ᛋ+ᚨ+2ᚦ |
+| 18 | — | — | — | — | 4ᛋ+ᚨ+ᚦ |
+| 19 | — | — | — | — | 5ᛋ |
+| 20 | — | — | — | — | **5ᛋ+2ᚨ ★** |
 
 **★ = face crítica (dourada na versão do site).** O teto de DE permanece 30.
 
@@ -349,7 +349,7 @@ Depois de conhecer a rolagem e os dados mantidos, aprenda a reconhecer as faces 
 | d6 | **6 ★** | **1 Êxito (1E)** — ᛋ |
 | d10 | **7 ★** | **2 Êxitos (2E)** — ᛋᛋ |
 | d12 | **12 ★** | **3 Êxitos (3E)** — ᛋᛋᛋ |
-| d20 | **20 ★** | **6 Êxitos (6E) + 2 Antecipar (2A)** — ᛋᛋᛋᛋᛋᛋ + ᚨᚨ |
+| d20 | **20 ★** | **5 Êxitos (5E) + 2 Antecipar (2A)** — ᛋᛋᛋᛋᛋ + ᚨᚨ |
 
 **Como conseguir um crítico?** Depois de rolar, escolha os dados que vai **manter**. Normalmente, vale a pena manter um dado que caiu na face crítica, pois ele traz um ótimo resultado. Mas a escolha continua sendo sua: **um dado crítico não é mantido automaticamente**.
 
@@ -2051,11 +2051,11 @@ Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −
 
 Uma criatura entre você e o alvo dificulta o ataque à distância, mas não impede a tentativa: aplique **Desvantagem (−1A)**. Isso vale para arcos, bestas, fundas, zarabatanas, armas arremessadas e armas de fogo. As demais regras de alcance e de aliados próximos do alvo continuam valendo; não conte duas vezes a mesma circunstância.
 
-**Disparo indireto com arco:** somente arcos podem atingir um alvo atrás de uma construção por uma trajetória que passe sobre o obstáculo. O alvo deve estar dentro do alcance efetivo do arco e não pode estar furtivo. O disparo é sempre um **Golpe de Sorte (−2E)**, independentemente das Vantagens do atacante.
+**Disparo indireto com arco ou lança-granadas:** somente arcos e lança-granadas podem atingir um alvo atrás de uma construção por uma trajetória que passe sobre o obstáculo. O alvo deve estar dentro do alcance efetivo da arma e não pode estar furtivo. O disparo é sempre um **Golpe de Sorte (−2E)**, independentemente das Vantagens do atacante.
 
-A trajetória deve estar livre até o alvo. Um telhado que o proteja atrás da casa ou a proteção de uma árvore que impeça o disparo inviabiliza a tentativa. Bestas (balestras), fundas, zarabatanas, armas arremessadas e armas de fogo não podem usar essa modalidade de ataque sobre construções.
+A trajetória deve estar livre até o alvo. Um telhado que o proteja atrás da casa ou a proteção de uma árvore que impeça o disparo inviabiliza a tentativa. Bestas (balestras), fundas, zarabatanas, armas arremessadas e as demais armas de fogo não podem usar essa modalidade de ataque sobre construções.
 
-| Situação | Arcos | Demais armas à distância |
+| Situação | Arcos e lança-granadas | Demais armas à distância |
 |---|---|---|
 | Linha livre | Normal por trajetória | Normal por trajetória |
 | Criatura na linha do ataque | Desvantagem (−1A) | Desvantagem (−1A) |
@@ -2078,7 +2078,7 @@ Armas de fogo dependem de **munição por calibre, carregador, disparos consumid
 | Metralhadora | G3 | Vários disparos/munição; alcance histórico 16 m; Perícia básica 5 XP |
 | Doze / escopeta | G3 | Cone, derrubada, não Ruptura; básica histórica 5 XP |
 | Rifle | G4 | Avançada pode derrubar ou atravessar dois alvos alinhados; básica histórica 6 XP |
-| Lança-granadas | **G5** | Área, recuo, risco de ferir aliados; Perícia básica histórica 10 XP |
+| Lança-granadas | **G5** | Área, recuo, risco de ferir aliados e disparo indireto; Perícia básica histórica 10 XP |
 
 **PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite atual de até dois d20 por ação de jogador comum**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
 
@@ -2240,7 +2240,7 @@ A elevação usa a pilha inteira de Inteligência; não somar antigos dados mág
 | 1d6 + 2d10 | 1d6 + 2d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 |
 | 3d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 | 3d12 |
 
-O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria comum: seu acesso extraordinário por Sangue está em revisão; não alterar suas faces. Elevações de Coragem, Bênção e Sangue podem acumular, sem criar automaticamente novos limites ou requisitos permanentes.
+O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria comum: seu acesso extraordinário por Sangue está em revisão; consulte a tabela vigente de faces. Elevações de Coragem, Bênção e Sangue podem acumular, sem criar automaticamente novos limites ou requisitos permanentes.
 
 Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4 levam 2/3 turnos totais e G5 leva 2, 4 ou 6 turnos conforme a intensidade da combinação, sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
 
