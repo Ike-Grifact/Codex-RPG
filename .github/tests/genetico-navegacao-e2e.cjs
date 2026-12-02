@@ -79,7 +79,7 @@ const create=async page=>{
    "domar-criatura-grande":"influencia","montar":"influencia","pericia-montaria":"influencia","montaria-epica":"influencia",
    "disparo-tatico":"disparos","armas-fogo":"armas-fogo","saque-rapido":"armas",
    "medicina-avancada":"conhecimentos-avancados","criar-antidoto":"alquimia",
-   "furtividade-avancada":"furtividade","invocacao-elemental":"conjuracao"};
+   "furtividade-avancada":"furtividade","invocacao-elemental":"conjuracao","corpo-fechado":"recuperacao","dilema":"recuperacao"};
   for(const [id,family] of Object.entries(expected))
    assert(all.placements[id]===family,"Constelação incorreta: "+id+" -> "+all.placements[id]);
   const placement=await map.evaluate(root=>{
