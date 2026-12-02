@@ -67,10 +67,13 @@ test("Armas e elementos agora mostram ícones na loja, inventário, Perícias e 
  assert.match(css,/\.fp-element-icon \.fp-codex-icon\{/);
 });
 test("Druídica não se conecta visualmente ao ramo Domar",()=>{
- const internal=section(graph,'for(const family of groups){','// As afinidades aparecem apenas ao selecionar');
- assert.match(internal,/family\.id!=="natureza"/);
- assert.match(internal,/prev\.id,n\.id/);
- assert.match(internal,/pericia-druidica/);
+ const block=section(graph,"const GENE_CONSTELLATIONS=[","// Conhecimentos à esquerda");
+ const defs=Function(block+"return GENE_CONSTELLATIONS;")();
+ const conj=defs.find(d=>d.id==="conjuracao"),influencia=defs.find(d=>d.id==="influencia");
+ assert.ok(conj.skills.includes("pericia-druidica"));
+ assert.ok(influencia.skills.includes("domar-criatura-pequena"));
+ assert.ok(!conj.skills.some(id=>id.startsWith("domar-")));
+ assert.ok(!influencia.skills.includes("pericia-druidica"));
  assert.match(graph,/fp-gene-skill-pictogram/);
  assert.match(graph,/width="32" height="32"/);
 });
