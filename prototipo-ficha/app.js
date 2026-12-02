@@ -1375,7 +1375,7 @@ if(bookGeneRoot){
  const sourceNodes=Object.entries(GROUPS).flatMap(([type,rows])=>rows.map(([key,name])=>({type,key,id:type+":"+key,name,grade:"—",dice:[],label:"Aptidão; consulte os Graus no Livro do Jogador"})));
  const rows=SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id));
  const nodes=[...sourceNodes,...rows.map(([id,name,description,cost])=>({type:"skill",id,name,state:cost==null?"locked":"available",label:CARD_REQUIREMENTS[id]||"Consulte o verbete"}))];
- const detail=document.getElementById("book-gene-detail"),query=document.getElementById("book-gene-search");
+ const detail=document.getElementById("book-gene-detail");
  let selected="",showFuture=true;
  function describe(id){
   detail.replaceChildren();
@@ -1389,8 +1389,7 @@ if(bookGeneRoot){
   const desc=document.createElement("p");desc.textContent=row[2];detail.append(desc);
   const permalink=SKILL_PERMALINKS[id];if(permalink){const a=document.createElement("a");a.href="../pericias/"+permalink+".html";a.target="_blank";a.rel="noopener";a.textContent="Consultar verbete completo";detail.append(a);}
  }
- function render(){window.CodexGeneGraph.render(bookGeneRoot,{skills:nodes,branches:SKILL_BRANCHES,affinity:SKILL_AFFINITY,selected,filter:"all",query:query.value,showFuture,edit:false,onSelect:id=>{selected=id;describe(id);render();}});}
- query.addEventListener("input",render);
+ function render(){window.CodexGeneGraph.render(bookGeneRoot,{skills:nodes,branches:SKILL_BRANCHES,affinity:SKILL_AFFINITY,selected,filter:"all",showFuture,edit:false,onSelect:id=>{selected=id;describe(id);render();}});}
  bookGeneRoot.addEventListener("click",event=>{if(event.target.closest('[data-action="gene-future"]')){showFuture=!showFuture;render();}});
  render();describe("");return;
 }
