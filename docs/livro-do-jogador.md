@@ -2047,6 +2047,26 @@ A distância máxima normal de uma arma ou técnica é **R**. Para além desse a
 
 Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −2E pela mesma fonte de distância. Outros riscos independentes, como aliados a até 1 m do alvo, podem acrescentar condições. A possibilidade e os limites de ataques muito além de R + 16 m continuam **PENDENTES**.
 
+### Trajetória e cobertura nos ataques à distância
+
+Uma criatura entre você e o alvo dificulta o ataque à distância, mas não impede a tentativa: aplique **Desvantagem (−1A)**. Isso vale para arcos, bestas, fundas, zarabatanas, armas arremessadas e armas de fogo. As demais regras de alcance e de aliados próximos do alvo continuam valendo; não conte duas vezes a mesma circunstância.
+
+**Disparo indireto com arco:** somente arcos podem atingir um alvo atrás de uma construção por uma trajetória que passe sobre o obstáculo. O alvo deve estar dentro do alcance efetivo do arco e não pode estar furtivo. O disparo é sempre um **Golpe de Sorte (−2E)**, independentemente das Vantagens do atacante.
+
+A trajetória deve estar livre até o alvo. Um telhado que o proteja atrás da casa ou a proteção de uma árvore que impeça o disparo inviabiliza a tentativa. Bestas (balestras), fundas, zarabatanas, armas arremessadas e armas de fogo não podem usar essa modalidade de ataque sobre construções.
+
+| Situação | Arcos | Demais armas à distância |
+|---|---|---|
+| Linha livre | Normal por trajetória | Normal por trajetória |
+| Criatura na linha do ataque | Desvantagem (−1A) | Desvantagem (−1A) |
+| Construção; alvo não furtivo, dentro do alcance efetivo e sem cobertura na trajetória superior | Golpe de Sorte (−2E) | Não permitido |
+| Trajetória bloqueada por cobertura, como árvore ou telhado | Não permitido | Não permitido |
+
+**Golpe de Sorte obrigatório:** quando uma regra determina um Golpe de Sorte (também chamado Ação de Sorte), nenhuma quantidade de Vantagens ou Vantagens Absolutas melhora essa condição: aplique −2E. Os resultados dos dados e as demais regras independentes continuam sendo resolvidos normalmente.
+
+Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#trajetoria-cobertura).
+
+
 ### Armas de fogo
 
 Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
