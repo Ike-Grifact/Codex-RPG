@@ -64,7 +64,7 @@ export function humanoidRacialGrants(t){
  if(t.kind!=="humanoide")return [];
  if(t.race==="humano")return ["maestria-armas-fogo"];
  if(t.race==="lucker_sangue")return ["transfusao-sanguinaria"];
- if(t.race==="lucker_puro")return [];
+ if(t.race==="lucker_puro")return ["dominio-psiquico"];
  if(t.race==="runa_espinhos")return ["explosao-runica"];
  return [];
 }
