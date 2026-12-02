@@ -525,10 +525,10 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const normalDamage=pre.result.damage+extraP+extraPierce;
  const integrityDamage=veryHeavyPhysicalDamage(pre.result,t,physical,normalDamage);
  if(protectedPhysical&&pre.result.success)status.notes.push("Muito Pesada: metade do dano físico dos Êxitos à Integridade; zero dano de Temor à Integridade. Transferência de Temor e manobras preservadas.");
- const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE).map(row=>{
+ const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE,pending.fulminanteId==="golpe-fulminante").map(row=>{
   if(!physical||!hasVeryHeavyIntegrity(byId(row.id)))return row;
   const damage=Math.floor(row.damageE/2);
-  return {...row,damageE:damage,integrityDamage:damage};
+  return {...row,damageE:damage,damageP:0,integrityDamage:damage};
  });
  return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,martialFreeChoice:martialResult.freeChoice,manoeuvres,colossal,
   integrityDamage:g1||poisonOnly?0:integrityDamage,extraP:protectedPhysical?0:extraP,extraPierce:protectedPhysical?0:extraPierce,perfuranteBlocked:blocked,life};
@@ -548,7 +548,7 @@ function colossalRows(rows,confirmed=false){
  if(!rows?.length)return "";
  return '<div class="cc-origins"><strong>Golpe Colossal · alvos adicionais</strong><ul>'+rows.map(x=>{
   const t=byId(x.id),armor=armorOf(t),apply=confirmed&&t&&armor&&x.integrityDamage>0&&!x.integrityApplied;
-  return '<li>'+esc(x.name)+' · DE '+x.de+' · '+(x.success?"Acerto":"Falha")+' · '+(x.e??last?.e??0)+'E + '+(x.p??last?.p??0)+'P contra DE total '+(x.totalDE??x.de)+' · dano '+x.integrityDamage+' (somente Êxitos; Pavor não causa dano)'+
+  return '<li>'+esc(x.name)+' · DE '+x.de+' · '+(x.success?"Acerto":"Falha")+' · '+(x.e??last?.e??0)+'E + '+(x.p??last?.p??0)+'P contra DE total '+(x.totalDE??x.de)+' · dano '+x.integrityDamage+' ('+(x.damageE??0)+' de Êxitos + '+(x.damageP??0)+' de Pavor)'+
    (confirmed?(x.integrityApplied?" · Integridade aplicada":apply?' <button type="button" data-colossal-integrity="'+esc(x.id)+'">Aplicar à Integridade</button>':x.success&&!armor?" · Vida: resolver na mesa":""):"")+'</li>';
  }).join("")+'</ul></div>';
 }
