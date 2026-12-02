@@ -465,3 +465,7 @@ Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao
 
 
 02/12/2026 — Implementação autorizada pelo autor após aplicação editorial de endgame. Convenções operacionais (não novas regras): conversões registradas por Atributo e devolução explícita antes de reduzir Grau incompatível; bloqueio de pilhas de PJ com mais de um d20 sem apagar compras; grupo de formação confirmado na mesa, controle de geometria manual; ação conjunta assistida informa símbolos/dano final em ordem e confirma custos externamente. Teto natural de DE permanece em estudo; crítico monstruoso acima de quatro mantidos não recebe extrapolação. Sem publicação ou Foundry.
+
+
+## Crítico máximo — 02/12/2026
+**DEFINIDO (autor):** não existe crítico acima de 4; máximo 4 para qualquer combatente, inclusive monstro extraordinário G6. Preservar ROL-03 (mínimo 2 mantidos, todos em suas faces críticas). Interpretação operacional do teto: se todos os 5 ou 6 mantidos forem críticos, calcular grau=min(4, quantidade mantida); os símbolos naturais dos dados mantidos permanecem, os benefícios do Crítico 4 (dano dobrado uma vez, recuperação 2 e benefícios cumulativos existentes) não aumentam. Seleção mista não gera crítico convencional. Exceção ambiental preservada. Substitui a pendência e o bloqueio anterior de críticos acima de quatro mantidos.
