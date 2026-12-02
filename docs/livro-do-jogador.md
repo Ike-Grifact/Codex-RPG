@@ -868,7 +868,7 @@ Há cerca de 1.400 anos, os humanos retornaram a um mundo que já não dominavam
 **Benefícios de origem**
 
 - Perseverança Humana: pode rolar novamente um teste uma vez por descanso longo.
-- Perícia em Armas de Fogo e Especialização em Armas de Fogo, ambas concedidas gratuitamente na criação.
+- Especialização em Armas de Fogo gratuita pela origem. Para utilizar suas características, adquira a Perícia em Armas de Fogo (3 XP; Disciplina 2 + Destreza 2).
 
 **Vantagens:** Facilidade para construir personagens de longo alcance com armas de fogo ou combinar esse estilo com outras especialidades.
 
@@ -888,9 +888,9 @@ Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a
 
 **Benefícios de origem**
 
-- Inteligência 1 e Destreza 1 automáticas, sem custo de XP.
-- Perícia em Elemento Sagrado gratuita e mais uma Perícia elemental básica à escolha: Fogo, Água, Ar ou Terra.
-- Criar Item de Foco e Magia custa 0 XP, mas precisa ser adquirida após cumprir Disciplina 1, Inteligência 1 e Artesão 1. A Inteligência racial já satisfaz o segundo requisito.
+- Inteligência e Destreza têm custo reduzido: o Grau 1 de cada uma pode ser adquirido por 0 XP, à escolha do jogador.
+- Longevidade racial: não morrem naturalmente por envelhecimento.
+- Perícias comuns, inclusive Sagrado e Criar Item de Foco e Magia, são adquiridas normalmente.
 
 **Vantagens:** XP reduzido em Inteligência e Destreza.
 
@@ -910,8 +910,8 @@ O Infortúnio privou os Luckers de Sangue das sensações físicas e emocionais,
 
 **Benefícios de origem**
 
-- Vigor 1 e Agilidade 1 automáticos, sem custo de XP.
-- Perícia em Elemento Sangue e Transfusão Sanguinária, ambas gratuitas desde a criação. Transfusão Sanguinária é exclusiva da linhagem.
+- Vigor e Agilidade têm custo reduzido: o Grau 1 de cada um pode ser adquirido por 0 XP, à escolha do jogador.
+- Transfusão Sanguinária é exclusiva da linhagem e gratuita. Não exige aquisição de Transfusão, Elemento Sangue ou Criar Item de Foco e Magia; não habilita conjuração comum.
 
 **Vantagens:** XP reduzido em Vigor e Agilidade.
 
@@ -931,10 +931,10 @@ Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa 
 
 **Benefícios de origem**
 
-- Vigor 1 e Força 1 automáticos, sem custo de XP, e 1 XP adicional livre na criação (16 XP iniciais).
-- Pugilismo, Criar Item de Foco e Magia e Explosão Rúnica gratuitos, além de uma Perícia elemental à escolha entre Ar, Água, Terra e Fogo.
-- **Sangue Elemental e fisiologia:** Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente.
-- **Explosão Rúnica:** Pague 2 Coragens ao declarar a Explosão Rúnica. Você pode investir toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do limite convencional de 5 por turno, respeitando os limites de dados. Cargas de foco aceleram a conjuração conforme as regras normais. Ignore Desvantagens externas da conjuração, exceto as decorrentes do estado de Vida. A explosão é centrada em você, com raio mínimo de 5 m, ampliável conforme a magia e o elemento. Priorize um alvo principal e acumule as DE dos demais alvos na área; se E+T válidos não alcançarem a soma completa, atinja apenas o subconjunto alcançado, sempre priorizando o principal. Cada formação coordenada conta uma vez. Você e todos os alvos atingidos recebem o dano integral dos Êxitos e metade do Temor válido; não compare sua própria DE. Resolva individualmente as proteções e a perda de Vida. Se a conjuração não for instantânea, os alvos podem Antecipar para tentar se proteger com escudos. O dano pode deixá-lo Inconsciente ou matá-lo; a morte não é automática. [Consultar Perícia](../pericias/explosao-runica.html).
+- Vigor e Força têm custo reduzido: o Grau 1 de cada um pode ser adquirido por 0 XP, à escolha do jogador.
+- Explosão Rúnica é exclusiva da linhagem e gratuita. É uma manifestação inata, sem exigir Criar Item de Foco e Magia ou uma Perícia elemental.
+- **Sangue Elemental e fisiologia:** Você não possui sangue convencional: escolha Ar, Água, Terra ou Fogo para definir sua essência corporal (Sangue Elemental), sem receber a Perícia elemental correspondente. É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente.
+- **Explosão Rúnica:** A manifestação é inata e usa a essência corporal escolhida; não exige Perícias comuns. Pague 2 Coragens ao declarar a Explosão Rúnica. Você pode investir toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do limite convencional de 5 por turno, respeitando os limites de dados. Cargas de foco aceleram a conjuração conforme as regras normais. Ignore Desvantagens externas da conjuração, exceto as decorrentes do estado de Vida. A explosão é centrada em você, com raio mínimo de 5 m, ampliável conforme a magia e o elemento. Priorize um alvo principal e acumule as DE dos demais alvos na área; se E+T válidos não alcançarem a soma completa, atinja apenas o subconjunto alcançado, sempre priorizando o principal. Cada formação coordenada conta uma vez. Você e todos os alvos atingidos recebem o dano integral dos Êxitos e metade do Temor válido; não compare sua própria DE. Resolva individualmente as proteções e a perda de Vida. Se a conjuração não for instantânea, os alvos podem Antecipar para tentar se proteger com escudos. O dano pode deixá-lo Inconsciente ou matá-lo; a morte não é automática. [Consultar Perícia](../pericias/explosao-runica.html).
 
 **Vantagens:** XP reduzido em Vigor e Força.
 
@@ -944,14 +944,14 @@ Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa 
 
 Use este resumo para comparar as origens depois de conhecer cada povo. As colunas de XP indicam custos de evolução, e não modificadores de dados.
 
-| Linhagem | Grau 1 gratuito | XP reduzido | XP elevado | Identidade mecânica |
+| Linhagem | Grau 1 disponível por 0 XP | XP reduzido | XP elevado | Identidade mecânica |
 |---|---|---|---|---|
-| Humanos | — | — | — | Perseverança e armas de fogo; custos neutros. |
-| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Afinidade mágica; Sagrado e um elemento básico gratuitos; Foco a 0 XP mediante requisitos. |
-| Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Hemomancia; Sangue e Transfusão Sanguinária. |
-| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Pugilismo, Foco, elemento e Explosão Rúnica; sem armadura física. |
+| Humanos | — | — | — | Perseverança e Especialização em Armas de Fogo; custos neutros. |
+| Luckers Puros | Inteligência, Destreza | Inteligência, Destreza | Força, Atletismo | Longevidade; afinidades de Aptidões. |
+| Luckers de Sangue | Vigor, Agilidade | Vigor, Agilidade | Influência, Apresentação | Imortalidade e Transfusão Sanguinária. |
+| Runa Espinhos | Vigor, Força | Vigor, Força | Agilidade, Destreza | Fisiologia elemental e Explosão Rúnica; sem armadura física. |
 
-Os Graus 1 (primeiro dado aprimorado da Aptidão) indicados acima são adquiridos gratuitamente, por 0 XP. Uma Perícia de origem gratuita não concede outros graus ou Perícias automaticamente e não dispensa os custos de ativação ou as condições de utilização, salvo exceções expressamente descritas. As demais Aptidões seguem os custos normais.
+Todos começam com 15 XP. Os Atributos favorecidos podem ser desenvolvidos até o Grau 1 por 0 XP, mas não são concedidos automaticamente. Apenas benefícios e Perícias exclusivamente raciais são gratuitos; Perícias comuns seguem seus custos e requisitos. A origem não determina a profissão.
 
 Conheça mais sobre o cenário em Crônicas e histórias do mundo e veja como interpretar os Luckers em Interpretando seu personagem.
 
@@ -1394,7 +1394,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 Com as Aptidões, linhagens, equipamentos e Perícias em mente, comece a montar seu Aprendiz. Defina nome, conceito e identidade, confirme sua linhagem, faça as escolhas mínimas de Aptidões, compre os equipamentos com VT, distribua o XP livre em Graus e Perícias e revise a ficha.
 
-Você começa com 15 XP compartilhados (16 XP se for Runa Espinhos). Compre pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Se a origem já concedeu um Atributo G1, esse requisito está atendido. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
+Você começa com 15 XP compartilhados, independentemente da linhagem. Desenvolva pelo menos um Atributo no Grau 1 ou superior e um Conhecimento ou uma Prática no Grau 1 ou superior. Um Atributo favorecido adquirido por 0 XP atende ao requisito. Com os custos normais, o mínimo custa 3 XP e deixa 12 XP livres. Distribua o restante como preferir, respeitando os requisitos.
 
 [Abra a ficha imprimível A4 — 3 páginas](../ficha-imprimivel.html), veja a [ficha preenchida de Eldric](../ficha-exemplo.html) ou o [criador digital](../prototipo-ficha/). A terceira página reúne Graus, dados, XP e elementos por Grau para consulta durante o jogo.
 
@@ -1462,7 +1462,7 @@ A Força de Eldric também pode ser combinada com Disciplina em um golpe, sem ac
 
 ### Conferindo a ficha
 
-Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo sem custo de XP. Registre o Grau adquirido no marcador em losango e a quantidade efetiva de cada dado nos contornos d6, d10, d12 e d20. Ajuste as quantidades em caso de efeitos temporários, registrando a condição no campo de afecções e estimulantes, sem alterar o Grau adquirido. A ficha reúne a DE base, modificador da armadura, outros modificadores e DE final; as faixas de Saúde são contornos de Vida. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
+Eldric: 6/6 Vida, 10/10 Coragem, DE 3, Integridade 4/4, Movimento 9 m, 15 XP investidos, 18 VT no Selo de Troca e 2,5 de 10 Cargas. Como Humano, recebe Perseverança Humana e Especialização em Armas de Fogo sem custo de XP. Registre o Grau adquirido no marcador em losango e a quantidade efetiva de cada dado nos contornos d6, d10, d12 e d20. Ajuste as quantidades em caso de efeitos temporários, registrando a condição no campo de afecções e estimulantes, sem alterar o Grau adquirido. A ficha reúne a DE base, modificador da armadura, outros modificadores e DE final; as faixas de Saúde são contornos de Vida. [Ficha preenchida](../ficha-exemplo.html) · [Ficha em branco](../ficha-imprimivel.html).
 
 ## Parte III — Jogo narrativo
 
@@ -2115,7 +2115,7 @@ A lista completa ainda será desenhada pelo autor. A ferramenta de criação exp
 
 A conjuração não cria elementos do nada. O conjurador move, modifica ou transforma elementos existentes, dentro de suas habilitações. As pedras elementais contêm o elemento em seu interior; manifestá-lo a partir da pedra é o fenômeno mais próximo da criação elemental.
 
-A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
+A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Criar Item de Foco e Magia é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
 
 | Grau | Possibilidades | Inteligência | Tempo de conjuração sem aceleração |
 |---|---|---|---|
@@ -2156,7 +2156,7 @@ Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em at
 
 Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
 
-A conjuração combina normalmente Disciplina + Inteligência. Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
+A conjuração combina normalmente Disciplina + Inteligência. Criar Item de Foco e Magia é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
 
 Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos substituídos. As regras novas substituem os dados mágicos adicionais, os antigos Graus elementais e os tempos anteriores. As automações da ficha e do simulador ainda utilizam regras anteriores; resolva manualmente os novos procedimentos. Onde há pendência, não invente valores ou benefícios.
 
@@ -2831,11 +2831,11 @@ A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a pr
 
 ### Criar Item de Foco e Magia [DEFINIDO / efeitos avançados PENDENTES]
 
-**Compra:** 1 XP (Lucker Puro conserva compra gratuita após requisitos). **Requisitos:** Disciplina 1, Inteligência 1 e Artesão 1.
+**Compra:** 1 XP para todas as linhagens. **Requisitos:** Disciplina 1, Inteligência 1 e Artesão 1.
 
-Criar Item de Foco e Magia é obrigatória para conjurar qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Habilita Psique e fabricação de itens de foco. Crie e descreva magias livremente no momento da conjuração, dentro das habilitações. Não exige memorização. Não é pré-requisito geral para aprender outros elementos. Um foco válido permite conjurar seu elemento habilitado sem depender de sua presença no ambiente e pode acelerar a preparação. O foco não fornece dados próprios.
+Criar Item de Foco e Magia é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Habilita Psique e fabricação de itens de foco. Crie e descreva magias livremente no momento da conjuração, dentro das habilitações. Não exige memorização. Não é pré-requisito geral para aprender outros elementos. Um foco válido permite conjurar seu elemento habilitado sem depender de sua presença no ambiente e pode acelerar a preparação. O foco não fornece dados próprios.
 
-Fabricação com Artesão. Capacidade e carga física: Leve 1, Médio 2, Pesado 3. Cargas vinculadas ao elemento; consumir carga não reduz peso físico. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Preços e pendências na v0.188. Sem foco ou cristal físico gratuito na criação; compre o item. A concessão racial da Perícia permanece.
+Fabricação com Artesão. Capacidade e carga física: Leve 1, Médio 2, Pesado 3. Cargas vinculadas ao elemento; consumir carga não reduz peso físico. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Preços e pendências na v0.188. Sem foco ou cristal físico gratuito na criação; compre o item. Nenhuma linhagem recebe esta Perícia automaticamente.
 
 Habilitação: Criar Item de Foco e Magia.
 
@@ -2969,7 +2969,7 @@ Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vi
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
 
-**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. Não concede a Perícia Transfusão separadamente nem elimina os custos e condições de uso já definidos; a relação com a Perícia Transfusão prévia permanece pendente de esclarecimento.
+**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. É uma habilidade inata: não exige Transfusão, Perícia em Elemento Sangue ou Criar Item de Foco e Magia. Não concede essas Perícias nem altera as condições de consumo de marcas; procedimento, alcance e custos complementares permanecem em revisão.
 
 A geração de novas marcas por dano direto da Hemomancia não é automática, conforme v0.186. A coleta e sua elegibilidade para Transfusão exigem validação. As demais regras específicas de Transfusão permanecem conforme o SRD v0.132.
 
@@ -3042,7 +3042,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 
 ### Armas de Fogo [DEFINIDO / dependência PENDENTE]
 
-- **Perícia em Armas de Fogo:** concessão inicial gratuita para Humanos; referência nominal de compra: 3 XP, Disciplina 2 + Destreza 2; crítico ativa gratuitamente **outras características**, e acerto normal custa 1 Coragem para essas ativações. **Ruptura da própria arma de fogo é passivo e não exige esse gasto.** Remove Desvantagem de peso natural. Valores naturais leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Os Graus existentes de arma de fogo permanecem.
+- **Perícia em Armas de Fogo:** compra: 3 XP para todas as linhagens, Disciplina 2 + Destreza 2; crítico ativa gratuitamente **outras características**, e acerto normal custa 1 Coragem para essas ativações. **Ruptura da própria arma de fogo é passivo e não exige esse gasto.** Remove Desvantagem de peso natural. Valores naturais leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Os Graus existentes de arma de fogo permanecem.
 - **Descarregar Tambor:** modalidade de Disparo Múltiplo exclusivamente com arma automática ou semiautomática, alvo ÚNICO, um teste, consome todas as munições disponíveis, custa **1 Coragem por tiro**. Primeiro tiro dano integral de Êxitos; demais metade dos Êxitos cada (arredondar para baixo). Temor NÃO causa dano. Um Temor mantido e não anulado provoca travamento em arma sujeita; T anulado por A ou descartado não trava. O revólver não trava e não é automático. Disparo Fulminante não se aplica a armas de fogo. **PENDENTE:** exceção de acesso a Disparo Múltiplo para especialistas só em armas de fogo, pois seu requisito atual exige Fulminante/Longo Alcance/Arremesso.
 
 ### Veneno e Antídoto [DEFINIDO / evolução PENDENTE]
@@ -3068,7 +3068,7 @@ As **Maestrias por família de armas** foram renomeadas para **Especializações
 
 O Grau 7 e as Maestrias extraordinárias de Atributo estão em estudo. Não são necessários para a criação de nível 1.
 
-A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução (Runa Espinhos: 16 iniciais e até 244 de evolução)**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
+A referência **DEFINIDA PARA O PLAYTEST de 21/11/2026** é de **260 XP acumulados no nível 20, incluindo 15 XP iniciais e até 245 de evolução**, contra 664 XP antes. O aumento de nível permanece manual e não concede XP automaticamente. Mais detalhes no [SRD v0.58](srd-continuidade-v0.58.md) e nas tabelas da [v0.56](srd-continuidade-v0.56.md). Alternativas de balanceamento pertencem ao [Guia do Narrador](../narrador.html#encontros).
 
 ### Materiais para públicos diferentes
 
