@@ -185,7 +185,7 @@ export function resolveRoll(rolled,selectedIds,options={}){
  if(Number(extraKeep)+Number(step)>(monster?99:courage))errors.push("Coragem insuficiente.");
  const raw=[0,0,0];for(const d of kept)faceSymbols(d.sides,d.face).forEach((v,i)=>raw[i]+=v);
  const crit=kept.length>=2&&kept.every(d=>isCriticalFace(d.sides,d.face));
- if(monster&&crit&&kept.length>4)errors.push("Crítico monstruoso acima de quatro mantidos está em revisão; selecione outra combinação.");
+
  let convertedCrit=0,extraCritE=0,extraCritA=0;
  if(crit){convertedCrit=raw[2]>0?1:0;extraCritE=kept.length>=3?1:0;extraCritA=kept.length>=3?1:0;}
  const st=SITUATIONS[situation]||SITUATIONS.neutral;
@@ -198,8 +198,8 @@ export function resolveRoll(rolled,selectedIds,options={}){
  if(!Number.isInteger(convertPairs)||convertPairs<0||cancelP+2*convertPairs>a)errors.push("Conversão 2A → 1E inválida.");
  const e=Math.max(0,raw[0]+convertedCrit+extraCritE+st.e+convertPairs+Number(skillBonusE)+drawPenalty),p=Math.max(0,pBefore-cancelP),reached=e+p,success=reached>=de;
  const outcome=success?(p===0?"Acerto Limpo":p>e?"Acerto Pavoroso":"Acerto Misto"):(p===0?"Falha Limpa":p>e?"Falha Pavorosa":"Falha Mista");
- const rawDamage=e+Math.floor(p/2),damage=success?rawDamage*(crit&&kept.length===4?2:1):0;
- const critical=crit?kept.length:0,refund=crit?(kept.length>=3?2:1):0;
+ const rawDamage=e+Math.floor(p/2),damage=success?rawDamage*(crit&&kept.length>=4?2:1):0;
+ const critical=crit?Math.min(4,kept.length):0,refund=crit?(kept.length>=3?2:1):0;
  return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs,
   reached,de,success,outcome,damage,critical,drawSpent,drawPenalty,criticalRefundCourage:monster||hostile?0:refund,monsterCriticalPavor:monster||hostile?refund:0,
   freeCharacteristics:success&&crit?1:0,selected:kept};
