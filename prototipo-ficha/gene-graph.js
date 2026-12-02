@@ -51,7 +51,7 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "armas-longo-alcance":"arma-arco","maestria-arremesso-armas":"arma-arremesso",
  "armas-fogo":"arma-pistola","pugilismo":"arma-punhos",
  "maestria-armas-fogo":"arma-pistola","maestria-punhos":"arma-punhos",
- "perseveranca-humana":"status-coragem","transfusao-sanguinaria":"elemento-sangue","explosao-runica":"tecnica-fulminante",
+ "dominio-psiquico":"elemento-psiquico","perseveranca-humana":"status-coragem","transfusao-sanguinaria":"elemento-sangue","explosao-runica":"tecnica-fulminante",
  "maestria-chicotes":"arma-arremesso",
  "maestria-espadas":"arma-espada","maestria-adagas":"arma-adaga",
  "maestria-machados":"arma-machado",
@@ -75,9 +75,9 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
 });
 // Disciplina Avançada e referências raciais em ramos temáticos compartilham o mesmo ID de aquisição.
 // Esta classificação é independente do catálogo e NÃO é pré-requisito de compra.
-const RACIAL_NODES=new Set(["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]);
+const RACIAL_NODES=new Set(["dominio-psiquico","perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]);
 const GENE_CONSTELLATIONS=[
- {"id":"raciais","label":"RACIAIS","rowSizes":[2,2],"skills":["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]},
+ {"id":"raciais","label":"RACIAIS","rowSizes":[2,3],"skills":["perseveranca-humana","maestria-armas-fogo","dominio-psiquico","transfusao-sanguinaria","explosao-runica"]},
  {"id":"escudos","label":"PROTEÇÃO","skills":["maestria-escudos","escudo-refletor","escudo-bumerangue"]},
  {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[2,4,2,4,4,3],"skills":["pugilismo","artista-marcial","armas-leves","armas-medias","armas-pesadas","saque-rapido","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
  {"id":"furtividade","label":"FURTIVIDADE","skills":["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
