@@ -525,10 +525,10 @@ const SKILLS=[
  [
   "disparo-tatico",
   "Disparo Tático",
-  "Segue o efeito de Golpe Traumático em ataque à distância ou arremesso habilitado: Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão.",
+  "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes.",
   null
  ],
- ["golpe-traumatico","Golpe Traumático","Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão.",null
+ ["golpe-traumatico","Golpe Traumático","Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes.",null
  ],
  [
   "armas-fogo",
@@ -1265,7 +1265,7 @@ const SKILL_PERMALINKS={
  "coleta-avancada": "coleta-avancada"
 };
 const CARD_REQUIREMENTS={
- "golpe-traumatico":"Em revisão",
+ "golpe-traumatico":"Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4",
  "saque-rapido":"Agilidade 2, Destreza 1 e Disciplina 2",
  "artista-marcial":"Disciplina 2, Destreza 2, Atletismo 1 e Pugilismo",
  "pugilismo":"Disciplina 1, Força 2 e Destreza 1",
@@ -1344,7 +1344,7 @@ const CARD_REQUIREMENTS={
  "disparo-fulminante": "Destreza 2 + Força 1 + Disciplina 2 + (Armas de Longo Alcance OU Perícia em Arremesso)",
  "disparo-multiplo": "Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Armas de Longo Alcance OU Arremesso)",
  "disparo-violento": "Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Armas de Longo Alcance OU Arremesso)",
- "disparo-tatico": "PENDENTE (compatível com Perícia em Arremesso)",
+ "disparo-tatico": "Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas)",
  "armas-fogo": "Disciplina 2 + Destreza 2",
  "golpe-baixo": "Destreza 2 + Força 1 + Agilidade 1",
  "maestria-manejo-duplo": "Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia)",
@@ -1548,7 +1548,7 @@ const CARD_BRIEFS={
  "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.…",
  "disparo-multiplo": "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
  "disparo-violento": "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso. Não aceita arremesso leve. Ativação própria é paga inclusive em crític…",
- "disparo-tatico": "Segue o efeito de Golpe Traumático em ataque à distância ou arremesso habilitado: Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão.",
+ "disparo-tatico": "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes.",
  "armas-fogo": "Crítico ativa UMA característica escolhida gratuitamente; acerto normal custa 1 Coragem. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escope…",
  "golpe-baixo": "Técnica somática: chutar ponto vulnerável, jogar terra nos olhos e outros golpes desleais. Ao acertar aplica Desvantagem (−1A) por 1 rodada. Contra inimigos com Inteligência grau ZERO, o inimigo ignora Provocar e fixa quem aplicou Golpe Baixo como alvo até que um dos dois seja eliminado, m…",
  "maestria-manejo-duplo": "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas e focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
@@ -1583,6 +1583,7 @@ const CARD_BRIEFS={
 };
 
 const CARD_ACTIVATIONS={
+ "golpe-traumatico":"1 Coragem antes de rolar",
  "manejo-perfeito":"Passiva — sem custo de ativação",
  "disciplina-avancada":"Passiva — sem custo de ativação",
  "maos-leves":"Teste de Disciplina + Furtividade; confirmação do Narrador para inventário/DE.",
@@ -1638,7 +1639,7 @@ const CARD_ACTIVATIONS={
  "disparo-fulminante": "1 Coragem; crítico não dispensa",
  "disparo-multiplo": "1 Coragem a cada até 2 alvos adicionais",
  "disparo-violento": "1 Coragem; crítico não dispensa",
- "disparo-tatico": "PENDENTE",
+ "disparo-tatico": "1 Coragem antes de rolar",
  "armas-fogo": "1 Coragem no acerto comum; crítico gratuito para efeitos da arma",
  "golpe-baixo": "1 Coragem",
  "maestria-manejo-duplo": "Custos das técnicas declaradas; recuperação normal no crítico",
@@ -1676,8 +1677,8 @@ const CARD_ACTIVATIONS={
 // Texto de leitura do jogador. Regras de compra/combate continuam no catálogo e SRD.
 // Ampliar após revisão autoral de cada Perícia, sem gerar benefícios automaticamente.
 const PLAYER_SKILL_COPY={
- "golpe-traumatico":{intro:"Você causa lesões que comprometem as capacidades treinadas do adversário.",type:"Em revisão",benefits:["Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão."]},
- "disparo-tatico":{intro:"Você mira para comprometer uma capacidade treinada do adversário.",type:"Em revisão",benefits:["Segue o efeito de Golpe Traumático em ataque à distância ou arremesso habilitado: Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão."]},
+ "golpe-traumatico":{intro:"Você causa lesões que comprometem as capacidades treinadas do adversário.",type:"Ativa",benefits:["Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes."]},
+ "disparo-tatico":{intro:"Você mira para comprometer uma capacidade treinada do adversário.",type:"Ativa",benefits:["Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes."]},
  "olhos-de-aguia":{type:"Passiva — sem custo de ativação",intro:"Sua percepção e precisão permitem atingir alvos mais distantes.",benefits:["Aumente em 8 metros o alcance efetivo das armas à distância e armas de fogo habilitadas. Aplique as penalidades por distância somente além do novo alcance."],note:"Não se aplica a magias nem a arremessos fora dessas categorias."},
  "armas-longo-alcance":{type:"Ativa + benefício passivo","intro":"Você domina o disparo de projéteis e sabe explorar suas características contra as defesas do oponente.","benefits":["Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício.","Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem."],"note":"Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.","mechanics":[["vantagens-e-desvantagens","Vantagens e Desvantagens"],["caracteristicas-de-combate","Características de Armas, Golpes e Magias"],["declaracao-de-ataque","Declaração de ataque e Coragem"],["inventario-e-acesso-rapido","Inventário e acesso rápido"]]},
  "dominio-psiquico":{type:"Passiva",intro:"Seu domínio natural da Psique acelera a conjuração.",benefits:["Reduza em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata)."],note:"Não concede Foco ou outras Perícias, nem reduz Coragem ou cargas."},
@@ -2802,7 +2803,9 @@ function skillReq(id,s=state){
  if(id==="disparo-fulminante"&&(disc<2||dex<2||strength<1||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 1 e Armas Longo Alcance OU Arremesso.";
  if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!has("disparo-fulminante")||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2, Disparo Fulminante e Longo Alcance OU Arremesso.";
  if(id==="disparo-violento"&&(disc<2||dex<2||!(strength>=2||(strength>=1&&(s.practices.atletismo||0)>=1))||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 2 OU Força 1 + Atletismo 1, Longo Alcance OU Arremesso.";
- if(["disparo-tatico","golpe-traumatico"].includes(id))return"Requisitos, XP e ativação em revisão; compra indisponível.";
+ if(id==="golpe-traumatico"&&(strength<4||!["golpe-fulminante","manejo-perfeito","disciplina-avancada"].every(has)))return"Requer Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4.";
+ if(id==="disparo-tatico"&&(!["disparo-fulminante","olhos-de-aguia","disciplina-avancada"].every(has)||!["armas-fogo","armas-longo-alcance","maestria-arremesso-armas"].some(has)))return"Requer Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas).";
+ if(["disparo-tatico","golpe-traumatico"].includes(id))return"XP de aquisição em revisão; compra indisponível.";
  if(id==="golpe-baixo"&&(dex<2||strength<1||agi<1))return"Requer Destreza 2, Força 1 e Agilidade 1.";
  if(id==="furtividade"&&(stealth<2||dex<2||agi<1))return"Requer Furtividade 2, Destreza 2 e Agilidade 1.";
  if(id==="furtividade-avancada"&&(stealth<3||!has("furtividade")))return"Requer Furtividade 3 e Perícia em Furtividade.";

@@ -419,10 +419,10 @@ const SKILLS=[
  [
   "disparo-tatico",
   "Disparo Tático",
-  "Segue o efeito de Golpe Traumático em ataque à distância ou arremesso habilitado: Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão.",
+  "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes.",
   null
  ],
- ["golpe-traumatico","Golpe Traumático","Ao causar perda efetiva de Vida com uma lesão pertinente, debilita uma Prática do alvo em 1 Grau por Vida perdida, sem dano extra ou ignorar proteção. Cada Vida efetivamente recuperada remove 1 Grau de trauma. Requisitos, XP, ativação e limite inferior em revisão.",null
+ ["golpe-traumatico","Golpe Traumático","Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. Cada ponto de Vida efetivamente recuperado remove 1 Grau de trauma. Não concede dano adicional nem ignora proteções. XP e limite inferior pendentes.",null
  ],
  [
   "armas-fogo",
@@ -647,7 +647,9 @@ function skillReq(id,s){
  if(id==="disparo-fulminante"&&(disc<2||dex<2||strength<1||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 1 e Armas Longo Alcance OU Arremesso.";
  if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!has("disparo-fulminante")||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2, Disparo Fulminante e Longo Alcance OU Arremesso.";
  if(id==="disparo-violento"&&(disc<2||dex<2||!(strength>=2||(strength>=1&&(s.practices.atletismo||0)>=1))||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 2 OU Força 1 + Atletismo 1, Longo Alcance OU Arremesso.";
- if(["disparo-tatico","golpe-traumatico"].includes(id))return"Requisitos, XP e ativação em revisão; compra indisponível.";
+ if(id==="golpe-traumatico"&&(strength<4||!["golpe-fulminante","manejo-perfeito","disciplina-avancada"].every(has)))return"Requer Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4.";
+ if(id==="disparo-tatico"&&(!["disparo-fulminante","olhos-de-aguia","disciplina-avancada"].every(has)||!["armas-fogo","armas-longo-alcance","maestria-arremesso-armas"].some(has)))return"Requer Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas).";
+ if(["disparo-tatico","golpe-traumatico"].includes(id))return"XP de aquisição em revisão; compra indisponível.";
  if(id==="golpe-baixo"&&(dex<2||strength<1||agi<1))return"Requer Destreza 2, Força 1 e Agilidade 1.";
  if(id==="furtividade"&&(stealth<2||dex<2||agi<1))return"Requer Furtividade 2, Destreza 2 e Agilidade 1.";
  if(id==="furtividade-avancada"&&(stealth<3||!has("furtividade")))return"Requer Furtividade 3 e Perícia em Furtividade.";
