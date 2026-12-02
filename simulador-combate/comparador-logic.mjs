@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-longo-alcance";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-disparo-violento";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -215,6 +215,14 @@ export function validFulminanteForWeapon(weapon,skill,thrown=false){
  if(skill==="golpe-fulminante")return !ranged&&!thrown;
  if(skill==="disparo-fulminante")return ranged||thrown;
  return false;
+}
+/** Disparo Violento: compatibilidade específica, não a família de especialização inteira. */
+export function validViolentShot(c,weapon,thrown=false){
+ if(!weapon||weapon.kind!=="weapon"||isPoisonOnlyWeapon(weapon)||projectileFamily(weapon)==="zarabatana")return false;
+ const skills=c?.skills||[];
+ if(!skills.includes("disparo-violento"))return false;
+ if(thrown)return ["medio","pesado"].includes(categoryOf(weapon))&&weaponActivationSkill(c,weapon,{thrown:true}).ok;
+ return skills.includes("armas-longo-alcance")&&(["arco-longo","besta-2m"].includes(projectileFamily(weapon))||/^funda\b/i.test(weapon.name||""));
 }
 export function applyFulminanteToPool(pool,weapon,skill,thrown=false,grade,unarmed=false){
  if(!(weapon?validFulminanteForWeapon(weapon,skill,thrown):unarmed&&skill==="golpe-fulminante"&&!thrown))

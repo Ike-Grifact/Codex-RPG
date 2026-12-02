@@ -329,3 +329,7 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Nomes de exibição das quatro especializações de longo alcance/arremesso atualizados nos catálogos e no mapa genético; IDs, slugs, compra e mecânicas preservados. Validação estrutural, sem teste visual de navegador.
+
+
+## Disparo Violento — 02/12/2026
+IMPLEMENTADO na branch de revisão: validação de arma antes da rolagem, custo fixo 1, queda e aviso de empurrão de 4 m do alvo principal no acerto, utilizando as manobras existentes; a posição permanece manual. Bloqueio explícito de zarabatana, compatibilidade de funda, arcos longos, bestas de duas mãos e arremessos médios/pesados habilitados. Catálogo G1 não possui item Funda nesta revisão; não foram inventados seus dados, preço ou munição. Interação com alvos adicionais de Disparo Múltiplo não ampliada. Navegador e suíte integral ainda não verificados. Sem alteração do Foundry.

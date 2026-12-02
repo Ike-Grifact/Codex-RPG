@@ -413,7 +413,7 @@ const SKILLS=[
  [
   "disparo-violento",
   "Disparo Violento",
-  "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso. Não aceita arremesso leve. Ativação própria é paga inclusive em crítico.",
+  "Ao acertar, derrube o adversário e empurre-o 4 m. Use com arcos longos, bestas de duas mãos (incluindo bestas pesadas), fundas ou armas médias e pesadas arremessadas com a Perícia em Arremesso. Não se aplica a zarabatanas. Declare e pague 1 Coragem antes de rolar, inclusive em crítico. A falha não devolve o custo.",
   1
  ],
  [
