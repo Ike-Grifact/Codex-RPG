@@ -236,3 +236,6 @@ RESOLVIDO: G6 até 6 mantidos (2 naturais + até 4 por Temor), conversão perman
 
 
 02/12/2026 — Aplicação editorial G6 realizada na branch: livro HTML (ambos capítulos), livros Markdown e Mecânicas. Permanecem pendentes teto de DE natural monstruosa, críticos >4 mantidos, Integridade superior, escopo humanoide monstruoso, áreas/barreiras e técnicas de DE acumulada com DE individual duplicada de formação, testes de combate e automações. Não reabrir ×3, 60 XP, 6 mantidos, DE coordenada ×2 e dano individual. Conferência estrutural isolada realizada; publicação e revisão visual pendentes.
+
+
+02/12/2026 — Automação endgame G6: compra/conversões, Vida/DE, retenção e defesa coordenada implementadas em branch, bem como dano individual convencional. Ação conjunta PARCIALMENTE IMPLEMENTADA em painel assistido (E/T/dano informados, sem integração de rolagens ou convocação). Pendentes: fluxo automático de participantes/Antecipar/protagonismo e reaproveitamento de turnos, crítico >4, teto natural monstruoso, áreas/formações e chefes compostos, Integridade superior, escopo humanoide monstruoso, regressão E2E e validação visual. Ver AUTOMACOES.md para limites e testes. Não reabrir decisões de números.
