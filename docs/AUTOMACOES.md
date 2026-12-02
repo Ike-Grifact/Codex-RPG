@@ -355,3 +355,6 @@ IMPLEMENTADO na branch: Criar Conflito compra/devolve d20 por 60 XP para cada d1
 
 
 02/12/2026 — IMPLEMENTADO: crítico máximo 4 em resolveRoll e criticalFaces; retirado bloqueio de cinco/seis mantidos críticos, dano dobrado uma vez, recuperação 2, sem descartar símbolos. Rótulos indicam grau, não quantidade de faces. Livro HTML e espelhos internos sincronizados. Cache web renovado. Validação isolada dos graus 2–6 e seleção mista: seis testes aprovados; sem publicação na main, navegador ou Foundry.
+
+
+02/12/2026 — IMPLEMENTADO: Disparo Elemental no verbete, catálogo público, Livro, catálogo da ficha, catálogo compartilhado do Criador de Conflitos, metadados, requisitos cumulativos e mapa genético (cinco linhas 3/2/4/4/2, Saque Rápido e Olhos de Águia na segunda linha). Oito combinações de requisitos no catálogo compartilhado aprovadas; sintaxe JS isolada conferida. NÃO IMPLEMENTADO: aplicação automática de alcance, supressão de área, validação de arma na declaração e combinação de efeitos; usar resolução manual até sincronização. Sem testes visuais de navegador/Foundry/main.
