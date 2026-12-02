@@ -55,7 +55,7 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "maestria-chicotes":"arma-arremesso",
  "maestria-espadas":"arma-espada","maestria-adagas":"arma-adaga",
  "maestria-machados":"arma-machado",
- "artista-marcial":"arma-punhos","golpe-fulminante":"tecnica-fulminante","disparo-fulminante":"tecnica-fulminante","espalhar-golpe":"tecnica-colossal","golpe-baixo":"arma-adaga","disciplina-avancada":"categoria-armas","manejo-perfeito":"arma-espada","maestria-manejo-duplo":"tecnica-manejo-duplo",
+ "golpe-traumatico":"tecnica-colossal","artista-marcial":"arma-punhos","golpe-fulminante":"tecnica-fulminante","disparo-fulminante":"tecnica-fulminante","espalhar-golpe":"tecnica-colossal","golpe-baixo":"arma-adaga","disciplina-avancada":"categoria-armas","manejo-perfeito":"arma-espada","maestria-manejo-duplo":"tecnica-manejo-duplo",
  "maestria-hastes":"arma-lanca","maestria-cajados":"arma-lanca",
  "maestria-arcos":"arma-arco","maestria-bestas":"arma-arco",
  "maestria-arremessos":"arma-arremesso","maestria-longo-alcance":"arma-arco",
@@ -79,9 +79,9 @@ const RACIAL_NODES=new Set(["dominio-psiquico","perseveranca-humana","maestria-a
 const GENE_CONSTELLATIONS=[
  {"id":"raciais","label":"RACIAIS","rowSizes":[2,3],"skills":["perseveranca-humana","maestria-armas-fogo","dominio-psiquico","transfusao-sanguinaria","explosao-runica"]},
  {"id":"escudos","label":"PROTEÇÃO","skills":["maestria-escudos","escudo-refletor","escudo-bumerangue"]},
- {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[2,4,2,4,4,3],"skills":["pugilismo","artista-marcial","armas-leves","armas-medias","armas-pesadas","saque-rapido","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
+ {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[2,4,3,4,4,3],"skills":["pugilismo","artista-marcial","armas-leves","armas-medias","armas-pesadas","saque-rapido","golpe-fulminante","espalhar-golpe","golpe-traumatico","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
  {"id":"furtividade","label":"FURTIVIDADE","skills":["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
- {"id":"disparos","label":"ARMAS DE LONGO ALCANCE E DE FOGO","skills":["armas-longo-alcance","armas-fogo","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","disciplina-avancada"]},
+ {"id":"disparos","label":"LONGO ALCANCE","rowSizes":[3,3,2,3,2,1],"skills":["armas-longo-alcance","olhos-de-aguia","maestria-arremesso-armas","saque-rapido","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremessos","armas-fogo","disciplina-avancada"]},
  {"id":"conjuracao","label":"CONJURAÇÃO E TÉCNICAS ELEMENTAIS","rowSizes":[3,3,3,3,3,1],"skills":["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico","disciplina-avancada","improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","pericia-druidica"]},
  {"id":"psiquico","label":"PSÍQUICO E ESFERAS","skills":["invocar-esfera-espiritual","absorver-esferas","impacto-psiquico","disparo-esferas-espirituais","passo-etereo"]},
  {"id":"alquimia","label":"ALQUIMIA E POÇÕES","skills":["alquimia-avancada","criar-veneno","criar-antidoto","pesquisa-avancada-pocoes","bioetica","transfusao","transfusao-sanguinaria"]},
@@ -120,7 +120,7 @@ function position(nodes,branches=[]){
  // permanecem fora do SVG, mas os espaços de sua órbita são preservados.
  const seen=new Set();
  const definitions=GENE_CONSTELLATIONS.map(def=>{
-  const members=def.skills.filter(id=>(!seen.has(id)||id==="disciplina-avancada"||id==="maestria-armas-fogo"||id==="transfusao-sanguinaria")&&byId.get(id)?.type==="skill").map(id=>{const node=byId.get(id),duplicate=seen.has(id);seen.add(id);return duplicate?{...node}:node;});
+  const members=def.skills.filter(id=>(!seen.has(id)||id==="disciplina-avancada"||id==="saque-rapido"||id==="maestria-armas-fogo"||id==="transfusao-sanguinaria")&&byId.get(id)?.type==="skill").map(id=>{const node=byId.get(id),duplicate=seen.has(id);seen.add(id);return duplicate?{...node}:node;});
   return {...def,nodes:members};
  });
  const unknown=nodes.filter(n=>n.type==="skill"&&!seen.has(n.id)).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
@@ -229,6 +229,9 @@ function card(n,edit){
 }
 function splitSkillLabel(name,maxChars){
  const original=String(name||"").trim();
+ if(original==="Perícia em Armas de Longo Alcance")return ["Perícia em Armas","de Longo Alcance"];
+ if(original==="Perícia em Arremesso"||original==="Perícia em Arremesso de Armas")return ["Arremesso"];
+ if(original==="Especialização em Armas — Fundas e Zarabatanas")return ["Fundas e","Zarabatanas"];
  const special=/^Especialização em (Soqueiras|Adagas e Facas|Espadas|Maças|Machados|Lanças e Hastes|Bastões|Chicotes)$/.exec(original);
  if(special){const family=special[1];return family==="Adagas e Facas"?["Especialização","em Adagas","e Facas"]:family==="Lanças e Hastes"?["Especialização","em Lanças","e Hastes"]:["Especialização","em "+family];}
  if(original==="Especialização em Disciplina")return ["Especialização","em Disciplina"];

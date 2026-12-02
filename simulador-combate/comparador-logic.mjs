@@ -29,12 +29,14 @@ export function shotChoices(items,weapon){
  if(!family)return [];
  return items.filter(x=>x.ammoRole==="container"&&x.ammoFamily===family&&x.position==="quick").flatMap(x=>Object.entries(x.ammoMix||{}).filter(([type,n])=>(family==="zarabatana"?type==="Dardo":["Cortante","Perfurante"].includes(type))&&Number(n)>0).map(([type,n])=>({id:x.id,type,n:Number(n),label:x.name+" · "+type+" ("+n+")"})));
 }
-export function planShot(items,weapon,id,type){
+export function planShot(items,weapon,id,type,count=1){
+ if(!Number.isInteger(count)||count<1)return {ok:false,error:"Quantidade de munição inválida."};
  if(!projectileFamily(weapon))return {ok:true,items,shot:null};
  const choice=shotChoices(items,weapon).find(x=>x.id===id&&x.type===type);
  if(!choice)return {ok:false,error:"Sem projétil compatível selecionado em recipiente de acesso rápido."};
- const next=items.map(x=>x.id===id?{...x,weight:Math.max(0,Number(x.weight||0)-Number(x.ammoLotWeight||0)/20),load:Math.max(0,chargePerItem(x)-(Number(x.ammoLotWeight)===.0125?.5:Number(x.ammoLotWeight)===.125?1:0)/20),ammoMix:{...x.ammoMix,[type]:Number(x.ammoMix[type])-1}}:x);
- return {ok:true,items:next,shot:{id,type,remaining:choice.n-1}};
+ if(choice.n<count)return {ok:false,error:"Munição insuficiente: são necessários "+count+" projéteis do tipo selecionado."};
+ const next=items.map(x=>x.id===id?{...x,weight:Math.max(0,Number(x.weight||0)-count*Number(x.ammoLotWeight||0)/20),load:Math.max(0,chargePerItem(x)-count*(Number(x.ammoLotWeight)===.0125?.5:Number(x.ammoLotWeight)===.125?1:0)/20),ammoMix:{...x.ammoMix,[type]:Number(x.ammoMix[type])-count}}:x);
+ return {ok:true,items:next,shot:{id,type,count,remaining:choice.n-count}};
 }
 export function isHandEquipment(it){return ["weapon","firearm","shield"].includes(it?.kind);}
 export function equipmentPosition(it){return it?.equipped&&isHandEquipment(it)?"hands":it?.position==="quick"?"quick":"bag";}

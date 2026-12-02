@@ -721,11 +721,13 @@ function roll(){
  const martialCost=martial.cost,hostile=a.side==="inimigos",health=combatHealth(a);
  if(health.id==="morto")return notice("Combatente morto não pode agir.");
  let shot={ok:true,items:draw.items,shot:null},shotEffect="",shotCost=0;
+ const multipleAmmo=colossal?.skill==="disparo-multiplo"?1+2*colossal.cost:1;
+ if(colossal?.skill==="disparo-multiplo"&&!projectileFamily(w)&&!confirm("Confirme o consumo manual de "+multipleAmmo+" munições/armas arremessadas. Esta família não possui inventário de projéteis automatizado."))return;
  if(projectileFamily(w)){
-  const choices=shotChoices(draw.items,w);if(!choices.length)return notice("Sem munição compatível no acesso rápido.");
-  const answer=prompt("Declare o projétil antes de rolar:\n"+choices.map((x,i)=>(i+1)+". "+x.label).join("\n"),"1");
+  const choices=shotChoices(draw.items,w).filter(x=>x.n>=multipleAmmo);if(!choices.length)return notice("Munição compatível insuficiente no acesso rápido.");
+  const answer=prompt("Declare a munição antes de rolar:\n"+choices.map((x,i)=>(i+1)+". "+x.label).join("\n"),"1");
   if(answer===null)return;const choice=choices[Number(answer)-1];if(!choice)return notice("Projétil inválido.");
-  shot=planShot(draw.items,w,choice.id,choice.type);if(!shot.ok)return notice(shot.error);
+  shot=planShot(draw.items,w,choice.id,choice.type,multipleAmmo);if(!shot.ok)return notice(shot.error);
   if(!isPoisonOnlyWeapon(w)&&a.skills.includes("armas-longo-alcance")&&Number(a.practices?.armas_conjuracao||0)>=1&&Number(a.attributes?.destreza||0)>=2&&confirm("Ativar "+choice.type+" por 1 Coragem? Efeito específico ainda sujeito ao Narrador.")){shotEffect=choice.type;shotCost=1;}
  }
  const weaponEffects=selectedWeaponEffects(),weaponDeclaration=declareWeaponEffects(a,w,weaponEffects,thrown);
@@ -748,7 +750,7 @@ function roll(){
   if(a.pavorLocal<martialCost+paidActivations.reduce((sum,x)=>sum+x.cost,0)+weaponDeclaration.cost)return notice("Pavor local insuficiente.");
   a.pavorLocal-=martialCost;log("Perícia",a.name+" pagou "+martialCost+" Pavor local marcial antes de rolar.");
  }
- if(shot.shot){a.items=shot.items;draw.items=shot.items;log("munição",a.name+" disparou "+shot.shot.type+"; restante no recipiente: "+shot.shot.remaining+".",{actor:a.id,shot:shot.shot,shotEffect});}
+ if(shot.shot){a.items=shot.items;draw.items=shot.items;log("munição",a.name+" disparou "+Number(shot.shot.count||1)+" × "+shot.shot.type+"; restante no recipiente: "+shot.shot.remaining+".",{actor:a.id,shot:shot.shot,shotEffect});}
  persist();renderResources();renderRoster();
  $("round-budget").textContent=hostile?"Pavor local restante: "+a.pavorLocal:"Turno · Coragem gasta "+a.courageRoundSpent+"/5 · restante "+Math.max(0,5-a.courageRoundSpent);
  const rolled=rollCreatureFaces(pool.pool);
