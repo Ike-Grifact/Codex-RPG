@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./styles.css?v=20261122-weapon-status-crit-v2">
 <script src="../assets/site.js?v=20261123-mecanicas-v097" defer></script>
 <script src="../prototipo-ficha/catalog.js?v=20261129-v0217-armadura" defer></script>
-<script type="module" src="./app.mjs?v=20261202-g6-coord"></script>
+<script type="module" src="./app.mjs?v=20261202-g6-formacao"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -75,7 +75,7 @@
     <button type="button" data-inspect-selected="actor">Ver ficha do atacante</button>
     <button type="button" data-inspect-selected="target">Ver ficha do alvo</button>
    </div>
-   <div id="target-info" class="cc-help">Escolha um alvo para conferir defesa e proteção.</div>
+   <p class="cc-help">Formação: selecione um aliado como atacante e, no cartão de outro aliado do mesmo lado, use “Formar com atacante”. A DE individual é duplicada até 30 enquanto houver pelo menos dois integrantes vivos. A mesa confirma o raio de 5 m e dissolve a formação quando necessário.</p><div id="target-info" class="cc-help">Escolha um alvo para conferir defesa e proteção.</div>
    <label class="cc-check-throw"><input type="checkbox" id="target-bleeding"> Alvo está em Sangramento (condição registrada manualmente)</label>
    <p id="target-poison-state" class="cc-help">Envenenamento: sem registro.</p>
    <div class="cc-form cc-duo">
