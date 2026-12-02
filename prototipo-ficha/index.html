@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261202-chicotes-inspector">
+  <link rel="stylesheet" href="./styles.css?v=20261202-tela-cheia">
   <script src="./catalog.js?v=20261129-v0217-armadura" defer></script>
-  <script src="./gene-graph.js?v=20261202-orbitas-aptidoes" defer></script>
+  <script src="./gene-graph.js?v=20261202-tela-cheia" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261202-chicotes-inspector" defer></script>
-  <script src="./app.js?v=20261202-chicotes-inspector" defer></script>
+  <script src="./app.js?v=20261202-tela-cheia" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -303,15 +303,9 @@
           <option value="available">Disponíveis</option><option value="owned">Adquiridas</option>
         </select></label>
         <label>Encontrar Perícia <input id="gene-search" type="search" placeholder="Buscar por nome…"></label>
-        <div class="fp-gene-zoom" role="group" aria-label="Aproximar ou afastar o mapa">
-          <button type="button" data-gene-zoom="-1" aria-label="Afastar">−</button>
-          <button type="button" data-gene-zoom="0" aria-label="Centralizar">Centralizar</button>
-          <button type="button" data-gene-zoom="1" aria-label="Aproximar">+</button>
-        </div>
       </div>
+      <div class="fp-gene-stage" data-gene-fullscreen-host>
       <div id="gene-sheet-budget"></div>
-      <div class="fp-gene-map-tools"><button type="button" data-action="gene-future" id="gene-sheet-future">Mostrar futuras ramificações</button>
-        <span>Clique numa bolinha para consultar requisitos, comprar ou abrir o verbete completo da Perícia. As opções bloqueadas ficam ocultas até você solicitar ramificações futuras.</span></div>
       <div class="fp-gene-layout">
         <div class="fp-gene-canvas-shell">
           <div class="fp-gene-canvas" id="gene-map" tabindex="0" aria-label="Rede interativa de perícias, arraste para explorar"></div>
@@ -319,6 +313,7 @@
         </div>
       </div>
       <div id="gene-sheet-actions"></div>
+      </div>
       <p class="fp-footnote">A compra utiliza os mesmos requisitos e o mesmo saldo de XP da ficha; perícias pendentes não podem ser adquiridas. Visão alternativa: <button type="button" class="fp-gene-list-toggle" id="gene-list-toggle">Abrir catálogo em lista</button>.</p>
       <div id="gene-list" hidden></div>
     </section>
