@@ -216,6 +216,14 @@ export function validFulminanteForWeapon(weapon,skill,thrown=false){
  if(skill==="disparo-fulminante")return ranged||thrown;
  return false;
 }
+/** Disparo Violento: compatibilidade específica, não a família de especialização inteira. */
+export function validViolentShot(c,weapon,thrown=false){
+ if(!weapon||weapon.kind!=="weapon"||isPoisonOnlyWeapon(weapon)||projectileFamily(weapon)==="zarabatana")return false;
+ const skills=c?.skills||[];
+ if(!skills.includes("disparo-violento"))return false;
+ if(thrown)return ["medio","pesado"].includes(categoryOf(weapon))&&weaponActivationSkill(c,weapon,{thrown:true}).ok;
+ return skills.includes("armas-longo-alcance")&&(["arco-longo","besta-2m"].includes(projectileFamily(weapon))||/^funda\b/i.test(weapon.name||""));
+}
 export function applyFulminanteToPool(pool,weapon,skill,thrown=false,grade,unarmed=false){
  if(!(weapon?validFulminanteForWeapon(weapon,skill,thrown):unarmed&&skill==="golpe-fulminante"&&!thrown))
   return {ok:false,error:"Fulminante incompatível com arma/modo de ataque."};
