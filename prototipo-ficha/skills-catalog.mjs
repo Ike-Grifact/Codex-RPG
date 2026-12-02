@@ -7,12 +7,12 @@ function racialGrants(s){
  switch(s.race){
   case "humano":return ["maestria-armas-fogo"];
   case "lucker_sangue":return ["transfusao-sanguinaria"];
-  case "lucker_puro":return [];
+  case "lucker_puro":return ["dominio-psiquico"];
   case "runa_espinhos":return ["explosao-runica"];
   default:return [];
  }
 }
-function ownsSkill(id,s){return (s.skills||[]).includes(id)||racialGrants(s).includes(id);}
+function ownsSkill(id,s){if(id==="dominio-psiquico")return s.race==="lucker_puro";return (s.skills||[]).includes(id)||racialGrants(s).includes(id);}
 
 export const ADVANCED_SOURCE_DEFS=[{"id":"disciplina-avancada","group":"practice","key":"armas_conjuracao","label":"Disciplina"},{"id":"furtividade-avancada","group":"practice","key":"furtividade","label":"Furtividade"},{"id":"medicina-avancada","group":"know","key":"medicina","label":"Medicina"},{"id":"protecao-avancada","name":"Proteção Avançada","group":"know","key":"protecao","label":"Proteção","ref":"k:protecao:3"},{"id":"astronomia-avancada","name":"Astronomia Avançada","group":"know","key":"astronomia","label":"Astronomia","ref":"k:astronomia:3"},{"id":"alquimia-avancada","name":"Alquimia Avançada","group":"know","key":"alquimia","label":"Alquimia","ref":"k:alquimia:3"},{"id":"engenharia-avancada","name":"Engenharia Avançada","group":"know","key":"engenharia","label":"Engenharia","ref":"k:engenharia:3"},{"id":"erudicao-avancada","name":"Erudição Avançada","group":"know","key":"erudicao","label":"Erudição","ref":"k:erudicao:3"},{"id":"atletismo-avancado","name":"Atletismo Avançado","group":"practice","key":"atletismo","label":"Atletismo","ref":"p:atletismo:3"},{"id":"artesao-avancado","name":"Artesão Avançado","group":"practice","key":"artesao","label":"Artesão","ref":"p:artesao:3"},{"id":"apresentacao-avancada","name":"Apresentação Avançada","group":"practice","key":"apresentacao","label":"Apresentação","ref":"p:apresentacao:3"},{"id":"coleta-avancada","name":"Coleta Avançada","group":"practice","key":"coleta","label":"Coleta","ref":"p:coleta:3"}];
 
@@ -43,6 +43,7 @@ const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
 });
 
 const SKILLS=[
+ ["dominio-psiquico","Domínio Psíquico","Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",0],
  ["explosao-runica","Explosão Rúnica","Ativa racial gratuita. Pague 2 Coragens ao declarar; invista toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do teto de 5 por turno, respeitando os limites de dados. Focos aceleram conforme as regras normais. Ignore Desvantagens externas, exceto as do estado de Vida. Raio mínimo 5 m centrado no conjurador, ampliável pela magia. DE acumulada progressiva, principal prioritário, cada formação contada uma vez. Dano integral dos Êxitos e metade do Temor válido em todos os atingidos e no conjurador (sem comparar a própria DE). Proteções e Vida resolvidas individualmente; se não instantânea, alvos podem Antecipar com escudos. Resolução manual.",0],
  ["saque-rapido","Saque Rápido","Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",1],
  ["dueto-improvisado","Dueto Improvisado","PROPOSTO: transferir 1A musical ao parceiro de dueto sem duplicar símbolo. XP de compra PENDENTE.",null],
@@ -289,7 +290,7 @@ const SKILLS=[
  [
   "espalhar-golpe",
   "Golpe Colossal",
-  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Pavor. Raio fixo; teto de 5 Coragens por turno.",
+  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
   1
  ],
  [
@@ -581,6 +582,7 @@ const SKILLS=[
 ];
 
 function skillReq(id,s){
+ if(id==="dominio-psiquico")return s.race==="lucker_puro"?null:"Perícia exclusiva dos Luckers Puros.";
  if(id==="explosao-runica")return s.race==="runa_espinhos"?null:"Perícia exclusiva de Runa Espinhos.";
  if(id==="saque-rapido"){if((s.attributes.agilidade||0)<2||(s.attributes.destreza||0)<1||(s.practices.armas_conjuracao||0)<2)return "Requer Agilidade 2, Destreza 1 e Disciplina 2.";return null;}
  if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";

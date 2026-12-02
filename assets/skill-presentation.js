@@ -519,6 +519,7 @@ const metadata={
   "cost": "Pendente",
   "icon": "categoria-alquimia"
  },
+ "dominio-psiquico": {"id":"dominio-psiquico","type":"Passiva","cost":"Sem custo de ativação","icon":"elemento-psiquico"},
  "transfusao-sanguinaria": {
   "id": "transfusao-sanguinaria",
   "type": "Ativa",

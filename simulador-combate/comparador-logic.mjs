@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-marcial";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-colossal-psiquico";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -105,7 +105,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   attributes:{...base.attributes},knowledges:{...base.knowledges},practices:{...base.practices},
   // As Perícias compradas ficam no campo skills; concessões de origem são somadas
    // sem converter Perícias comuns em concessões gratuitas.
-   skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string").map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
+   skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string"&&(x!=="dominio-psiquico"||raw.race==="lucker_puro")).map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
     ...humanoidRacialGrants({...raw,kind})])],
   items:Array.isArray(raw.items)?raw.items.slice(0,70).map(normalizeEquipment):[],
   smallCompanion:{present:!!raw.smallCompanion?.present,name:String(raw.smallCompanion?.name||"").slice(0,70),
@@ -361,18 +361,18 @@ export function planColossalTargets(attacker,primary,roster,ids,cost){
  if(targets.some(t=>!t||t.id===attacker.id||t.id===primary.id||t.side===attacker.side||t.life===0))return {ok:false,error:"Selecione somente adversários válidos, distintos do alvo principal."};
  return {ok:true,cost,bonusE:cost,targets:targets.map(t=>({id:t.id,name:t.name,de:defense(t)}))};
 }
-export function colossalOutcomes(result,targets=[],primaryDE=0,areaDE=null){
+export function colossalOutcomes(result,targets=[],primaryDE=0,areaDE=null,fulminante=false){
  const e=Math.max(0,Number(result.e)||0),p=Math.max(0,Number(result.p)||0),reached=e+p;
  const baseDE=Math.max(0,Number(primaryDE)||0);
  const totalDE=areaDE===null||areaDE===undefined?baseDE+targets.reduce((sum,t)=>sum+Math.max(0,Number(t.de)||0),0):Math.max(baseDE,Number(areaDE)||0);
  const mult=result.critical===4?2:1;
- const damageE=Math.floor(e*mult/2);
+ const damageE=Math.floor(e*mult/2),damageP=fulminante?Math.floor(p*mult/2):0;
  let accumulated=baseDE;
  // Uma DE total manual não descreve o custo marginal de cada formação.
  // Quando fornecida sem decomposição, preservar a validação integral da área;
  // a resolução parcial coordenada exige arbitragem manual.
  const override=areaDE!==null&&areaDE!==undefined;
- return targets.map(t=>{accumulated+=Math.max(0,Number(t.de)||0);const threshold=override?totalDE:accumulated;const success=result.success===true&&reached>=threshold;return {...t,e,p,reached,totalDE:threshold,success,damageE:success?damageE:0,damageP:0,integrityDamage:success?damageE:0,integrityApplied:false};});
+ return targets.map(t=>{accumulated+=Math.max(0,Number(t.de)||0);const threshold=override?totalDE:accumulated;const success=result.success===true&&reached>=threshold;return {...t,e,p,reached,totalDE:threshold,success,damageE:success?damageE:0,damageP:success?damageP:0,integrityDamage:success?damageE+damageP:0,integrityApplied:false};});
 }
 export function planCourageDeclaration(c,{activations=[],weaponCost=0,martialCost=0,extraKeep=false,step=false,healthCost=0}={}){
  const costs=[...activations.map(x=>x.cost),weaponCost,martialCost,Number(extraKeep),Number(step),healthCost];

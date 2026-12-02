@@ -2,7 +2,7 @@
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,XP_ATTRIBUTE,XP_TRAINING,SKILLS as BASE_SKILLS,
  sourceDice,lifeMax,naturalDE,keepLimit,monsterCap,narratorCap,loadCapacity,maxCourage}
  from "./codex-rules.mjs?v=20261126-v0161-critico";
-import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261202-marcial";
+import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261202-colossal-psiquico";
 export {isVisiblePlayerSkill};
 // Sincronização pontual com os dois IDs de custo definido na Ficha do jogador.
 // Perícias com custo XP pendente não são habilitadas nem ganham custo inventado.
@@ -64,7 +64,7 @@ export function humanoidRacialGrants(t){
  if(t.kind!=="humanoide")return [];
  if(t.race==="humano")return ["maestria-armas-fogo"];
  if(t.race==="lucker_sangue")return ["transfusao-sanguinaria"];
- if(t.race==="lucker_puro")return [];
+ if(t.race==="lucker_puro")return ["dominio-psiquico"];
  if(t.race==="runa_espinhos")return ["explosao-runica"];
  return [];
 }

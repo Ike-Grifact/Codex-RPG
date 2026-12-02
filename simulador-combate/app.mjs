@@ -1,7 +1,7 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-marcial";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-marcial";
+ from "./comparador-logic.mjs?v=20261202-colossal-psiquico";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-colossal-psiquico";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
 
@@ -525,10 +525,10 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const normalDamage=pre.result.damage+extraP+extraPierce;
  const integrityDamage=veryHeavyPhysicalDamage(pre.result,t,physical,normalDamage);
  if(protectedPhysical&&pre.result.success)status.notes.push("Muito Pesada: metade do dano físico dos Êxitos à Integridade; zero dano de Temor à Integridade. Transferência de Temor e manobras preservadas.");
- const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE).map(row=>{
+ const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE,pending.fulminanteId==="golpe-fulminante").map(row=>{
   if(!physical||!hasVeryHeavyIntegrity(byId(row.id)))return row;
   const damage=Math.floor(row.damageE/2);
-  return {...row,damageE:damage,integrityDamage:damage};
+  return {...row,damageE:damage,damageP:0,integrityDamage:damage};
  });
  return {...pre,courageCost,pavorCost,activations:paidActivations,totalSkillCost,weaponPlan,status,martialActive,martialFreeChoice:martialResult.freeChoice,manoeuvres,colossal,
   integrityDamage:g1||poisonOnly?0:integrityDamage,extraP:protectedPhysical?0:extraP,extraPierce:protectedPhysical?0:extraPierce,perfuranteBlocked:blocked,life};
@@ -548,7 +548,7 @@ function colossalRows(rows,confirmed=false){
  if(!rows?.length)return "";
  return '<div class="cc-origins"><strong>Golpe Colossal · alvos adicionais</strong><ul>'+rows.map(x=>{
   const t=byId(x.id),armor=armorOf(t),apply=confirmed&&t&&armor&&x.integrityDamage>0&&!x.integrityApplied;
-  return '<li>'+esc(x.name)+' · DE '+x.de+' · '+(x.success?"Acerto":"Falha")+' · '+(x.e??last?.e??0)+'E + '+(x.p??last?.p??0)+'P contra DE total '+(x.totalDE??x.de)+' · dano '+x.integrityDamage+' (somente Êxitos; Pavor não causa dano)'+
+  return '<li>'+esc(x.name)+' · DE '+x.de+' · '+(x.success?"Acerto":"Falha")+' · '+(x.e??last?.e??0)+'E + '+(x.p??last?.p??0)+'P contra DE total '+(x.totalDE??x.de)+' · dano '+x.integrityDamage+' ('+(x.damageE??0)+' de Êxitos + '+(x.damageP??0)+' de Pavor)'+
    (confirmed?(x.integrityApplied?" · Integridade aplicada":apply?' <button type="button" data-colossal-integrity="'+esc(x.id)+'">Aplicar à Integridade</button>':x.success&&!armor?" · Vida: resolver na mesa":""):"")+'</li>';
  }).join("")+'</ul></div>';
 }

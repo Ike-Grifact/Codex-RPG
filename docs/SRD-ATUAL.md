@@ -324,3 +324,10 @@ Aprovado pelo autor em 29/11/2026 após refinamento visual (commit 0986b55): se�
 ## Artista Marcial e organização do ramo Corpo a Corpo — 02/12/2026
 
 **DEFINIDO (autor):** Artista Marcial concede +1 A (Antecipar) ao agarrar um alvo ou objeto; preservam-se requisitos, custo, manobras, sinergia com Pugilismo e crítico. Aplicação operacional adotada: bônus no teste destinado a agarrar, não durante a manutenção de Agarrado. No comparador, aplica-se à manobra Agarrar declarada antes da rolagem; não se recalcula retroativamente um crítico com manobra escolhida depois. Agarrar objetos e demais contextos sem declaração automatizada continuam manuais. A organização do mapa passa a seis linhas: Pugilismo e Artista Marcial; Armas Leves, Médias, Pesadas e Saque Rápido; Golpe Fulminante e Golpe Colossal; duas linhas de especializações; Ambidestria, Especialização em Disciplina e Manejo Perfeito. IDs e custos preservados.
+
+
+## Golpe Colossal e Domínio Psíquico — 02/12/2026
+
+**DEFINIDO (autor):** Golpe Colossal combinado com Golpe Fulminante causa também metade do dano de Pavor nos alvos adicionais atingidos. O principal conserva dano integral; os adicionais recebem metade do dano de Êxitos e, somente com Golpe Fulminante ativo, metade do dano de Pavor. Convenção: multiplicador crítico antes do arredondamento para baixo, por componente, preservando proteção Muito Pesada. DE acumulada progressiva por ordem declarada, principal prioritário; cada formação coordenada conta uma vez. Sem atingir o principal, nenhum adicional é atingido. Custos, raio, quantidade de alvos e transferência de Pavor preservados.
+
+**DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
