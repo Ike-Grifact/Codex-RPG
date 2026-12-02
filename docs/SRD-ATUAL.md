@@ -420,3 +420,7 @@ Regras autorais da revisão acima incorporadas em `livro.html` (Jogador e Narrad
 
 ## Continuidade de implementação G6 — 02/12/2026
 Criador de Conflitos e Comparador atualizados na branch: escala monstruosa ×3, conversão d20 60 XP, retenção G6 seis, um d20 por PJ, defesa coordenada e dano convencional com excedente à Vida. Painel de ação conjunta assistida soma os resultados para acerto e aplica danos individualmente; rolagens, convocação e custos integrados ainda pendentes. Ver AUTOMACOES.md. Não altera regras publicadas nem resolve teto natural, críticos >4, áreas e chefes compostos. Sem publicação na main ou Foundry.
+
+
+## Crítico máximo — 02/12/2026
+**DEFINIDO (autor):** não existe crítico acima de 4; máximo 4 para qualquer combatente, inclusive monstro extraordinário G6. Preservar ROL-03 (mínimo 2 mantidos, todos em suas faces críticas). Interpretação operacional do teto: se todos os 5 ou 6 mantidos forem críticos, calcular grau=min(4, quantidade mantida); os símbolos naturais dos dados mantidos permanecem, os benefícios do Crítico 4 (dano dobrado uma vez, recuperação 2 e benefícios cumulativos existentes) não aumentam. Seleção mista não gera crítico convencional. Exceção ambiental preservada. Substitui a pendência e o bloqueio anterior de críticos acima de quatro mantidos.
