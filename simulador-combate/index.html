@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./styles.css?v=20261122-weapon-status-crit-v2">
 <script src="../assets/site.js?v=20261123-mecanicas-v097" defer></script>
 <script src="../prototipo-ficha/catalog.js?v=20261129-v0217-armadura" defer></script>
-<script type="module" src="./app.mjs?v=20261202-g6-auto"></script>
+<script type="module" src="./app.mjs?v=20261202-g6-coord"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -123,7 +123,7 @@
     </div>
     <div id="active-extra-skills" class="cc-skill-multi" aria-label="Perícias adicionais na mesma ação"></div>
     <label class="cc-activation-confirm"><input id="skill-approved" type="checkbox"> Conferi os custos, requisitos e gatilhos de todas as Perícias escolhidas</label>
-    <div id="colossal-controls" hidden><label>Golpe Colossal — alvos adicionais dentro de 3 m (seleção múltipla) <select id="colossal-targets" multiple size="5"></select></label><label>DE total da área (opcional, para formações coordenadas) <input id="colossal-area-de" type="number" min="0" step="1" placeholder="Soma automática"></label><p class="cc-help">Na DE principal, informe a defesa que protege o alvo principal. Se houver formações, informe aqui a soma das defesas contando cada formação uma vez.</p><p id="colossal-info" class="cc-help"></p></div><p id="skill-info" class="cc-help">Escolha uma Perícia adquirida. A Coragem declarada é debitada antes de gerar os dados e permanece gasta na falha. O efeito especializado não é inventado.</p>
+    <div id="colossal-controls" hidden><label>Golpe Colossal — alvos adicionais dentro de 3 m (seleção múltipla) <select id="colossal-targets" multiple size="5"></select></label><label>DE total da área (opcional, para formações coordenadas) <input id="colossal-area-de" type="number" min="0" step="1" placeholder="Soma automática"></label><p class="cc-help">Na DE principal, informe a defesa que protege o alvo principal. A interação de áreas com formações coordenadas está em revisão; resolva manualmente.</p><p id="colossal-info" class="cc-help"></p></div><p id="skill-info" class="cc-help">Escolha uma Perícia adquirida. A Coragem declarada é debitada antes de gerar os dados e permanece gasta na falha. O efeito especializado não é inventado.</p>
    </section>
    <div class="cc-actions">
     <button id="roll" type="button" class="cc-primary">Pagar e rolar</button><button id="end-pending" type="button" hidden>Encerrar sem resolver (sem reembolso)</button>
@@ -162,12 +162,13 @@
    <h3>Última rolagem confirmada</h3>
    <div id="last-action" class="cc-result">Ainda não há rolagem confirmada.</div>
    <div class="cc-actions">
-    <button id="apply-integrity" type="button" disabled>Aplicar dano à Integridade</button>
-    <button id="apply-life" type="button" disabled>Aplicar 2 de dano à Vida (sem armadura)</button>
+    <button id="apply-integrity" type="button" disabled>Aplicar dano: Integridade e Vida</button>
+    <button id="apply-life" type="button" disabled hidden>Vida (incluída no dano)</button>
    </div>
-   <p class="cc-help">Os botões aplicam o resultado somente após a confirmação. Ajustes manuais são registrados no histórico. Efeitos de armas com regra definida são registrados quando selecionados e habilitados; Empurrar registra deslocamento, Agarrar e Derrubar registram condições; Cravar e Desarmar conservam seus procedimentos específicos. Dano excedente, interrupções e ação conjunta não são inventados.</p>
+   <p class="cc-help">Os botões aplicam o resultado somente após a confirmação. Ajustes manuais são registrados no histórico. Efeitos de armas com regra definida são registrados quando selecionados e habilitados; Empurrar registra deslocamento, Agarrar e Derrubar registram condições; Cravar e Desarmar conservam seus procedimentos específicos. Dano excedente é convertido individualmente; interrupções e efeitos especiais não definidos continuam sob arbitragem.</p>
   </section>
  </div>
+ <section class="cc-panel" aria-label="Ação conjunta"><div class="cc-section-head"><h2>Ação conjunta · resolução assistida</h2></div><p class="cc-help">Escolha o alvo atual e informe duas ou três contribuições independentes na ordem de rolagem. Digite E e T finais após gastos de Antecipar e o dano individual já calculado, após técnicas e outras proteções pertinentes (não desconte a Integridade da armadura aqui). Não confirme as rolagens como ataques individuais. Custos, críticos, convocações, efeitos especiais e protagonismo são conferidos na mesa antes de confirmar. Este painel não gera novas rolagens.</p><div id="joint-rows" class="cc-form"></div><label class="cc-check-throw"><input type="checkbox" id="joint-approved"> Confirmei turnos, custos e convocação (inclusive quem já agiu) e os danos individuais; nenhuma contribuição foi aplicada antes.</label><div class="cc-actions"><button id="joint-resolve" type="button" class="cc-primary">Resolver ataque conjunto e aplicar dano</button></div><div id="joint-result" class="cc-result" aria-live="polite">Escolha os participantes.</div></section>
  <section class="cc-panel" aria-label="Histórico de rolagens">
   <div class="cc-section-head"><h2>5. Histórico</h2><button id="clear-history" type="button">Limpar histórico</button></div>
   <div id="history" class="cc-history" aria-live="polite">Nenhuma ação registrada.</div>
