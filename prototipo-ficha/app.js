@@ -5955,7 +5955,7 @@ function onClick(event){
   save();renderComposer();break;
  }
  case "hemo-record-damage":{
-  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
+  if(!ownsSkill("sangue")||state.pending)return;
   const amount=Number($("hemo-damage-points")?.value);
   if(!Number.isInteger(amount)||amount<1||amount>999){
    toast("Informe 1 a 999 pontos inteiros de dano real à Vida de inimigos.");return;
@@ -5974,12 +5974,12 @@ function onClick(event){
   toast("1 marca de Sangue inimigo consumida. Resolva o efeito com o Narrador.");break;
  }
  case "hemo-adjust":{
-  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
+  if(!ownsSkill("sangue")||state.pending)return;
   state.hemomancy.spilled=clamp(state.hemomancy.spilled+Number(delta),0,1998);
   renderHemomancy();save();break;
  }
  case "hemo-self":{
-  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
+  if(!ownsSkill("sangue")||state.pending)return;
   state.hemomancy.selfBleeding=!state.hemomancy.selfBleeding;
   renderHemomancy();save();break;
  }
