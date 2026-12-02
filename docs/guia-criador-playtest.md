@@ -106,3 +106,8 @@ O criador retoma rascunhos anteriores na etapa de equipamentos, sem apagar compr
 ## Organização visual do Codex Genético — 02/12/2026
 
 Conhecimentos à esquerda (Proteção, Alquimia e Conhecimentos Avançados, incluindo Medicina); Práticas à direita (Atletismo, Corpo a Corpo, Longo Alcance, Armas de Fogo em ramo próprio, Psíquico, Conjuração, Furtividade, Artesão, Apresentação e Coleta). Raciais acima; Vigor/Recuperação e Influência abaixo. Influência em três linhas: Provocação, Montaria, Domar. Saque Rápido precede Golpe Fulminante; última linha de Corpo a Corpo preservada. Técnicas elementais e Druídica em Conjuração, oito Perícias de elemento em Artesão; Psíquico entre Corpo a Corpo e Conjuração. Especialização racial em Armas de Fogo conserva a cópia visual em Raciais. Ligações são afinidades, sem alterar XP, requisitos, IDs ou efeitos. Layout é independente das decisões de balanceamento.
+
+
+## Codex Genético — largura e modo tela cheia (02/12/2026)
+
+Decisão visual do autor: aproveitar as bordas do navegador e retirar controles duplicados. Criador e evolução expandem a largura somente na visualização genética; barra única no mapa com zoom, centralização, futuras ramificações e tela cheia. O seletor oferece visão geral de todo o mapa. Tela cheia nativa quando disponível e modo expandido no navegador como fallback; Esc ou botão para sair. Orçamento e confirmação/descarte de XP permanecem no mesmo contêiner, sem clonar compras. Na criação, confirmar pode reconstruir a etapa e encerrar a tela cheia. Consulta do Livro e mapa de conflito usam a mesma navegação. Regras, IDs, persistência e Foundry inalterados.
