@@ -358,3 +358,6 @@ IMPLEMENTADO na branch: Criar Conflito compra/devolve d20 por 60 XP para cada d1
 
 
 02/12/2026 — IMPLEMENTADO: Disparo Elemental no verbete, catálogo público, Livro, catálogo da ficha, catálogo compartilhado do Criador de Conflitos, metadados, requisitos cumulativos e mapa genético (cinco linhas 3/2/4/4/2, Saque Rápido e Olhos de Águia na segunda linha). Oito combinações de requisitos no catálogo compartilhado aprovadas; sintaxe JS isolada conferida. NÃO IMPLEMENTADO: aplicação automática de alcance, supressão de área, validação de arma na declaração e combinação de efeitos; usar resolução manual até sincronização. Sem testes visuais de navegador/Foundry/main.
+
+
+02/12/2026 — PUBLICADO NA MAIN: PR #260 redirecionado da branch intermediária para main e integrado mediante autorização expressa do autor. Merge 48f6518e7ada608da6d315226d21a8ff01987041, preservando histórico. Conferidos Disparo Elemental, ordem 3/2/4/4/2 no mapa e teto de crítico no motor na main. Publicação do site hospedado e validação visual ainda exigem conferência independente; pendências de automação anteriores continuam abertas.
