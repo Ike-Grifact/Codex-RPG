@@ -85,22 +85,22 @@ const SKILLS=[
   "corpo-fechado","Corpo Fechado","1 XP. Requisitos: Vigor 4 + Artista Marcial. Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",1
  ],
  [
-  "invocar-esfera-espiritual","Invocar Esfera Espiritual","1 XP. Requisitos: Criar Item de Foco e Magia + Destreza 4 + Inteligência 3 + Vigor 3. Converte Coragem em Esferas Espirituais, com limite de 5 criações por rodada e teto de 5 esferas armazenadas. Ao reunir 5 esferas permite transformar um dado em d20 para o golpe corpo a corpo de Disciplina conhecido como Punho Supremo de Asura. Cada esfera custa 1 Coragem; até 5 podem ser criadas na rodada, com teto de 5 armazenadas. Punho Supremo de Asura consome 5 esferas e 1 Coragem ao finalizar um golpe corpo a corpo com Disciplina, substituindo um dado escolhido por d20; o d20 contribui para atingir a DE e calcular o dano básico por seus símbolos mantidos; esse dano é sempre neutro e não tem parcela extra.",1
+  "invocar-esfera-espiritual","Invocar Esfera Espiritual","1 XP. Requisitos: Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Criar Item de Foco e Magia. Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Dano neutro, sem d20 automático.",1
  ],
  [
-  "passo-etereo","Passo Etéreo","1 XP. Requisitos: Invocar Esfera Espiritual. Arremessa uma Esfera Espiritual e se projeta em deslocamento rápido de até 8 metros, consumindo 1 esfera. Movimento e obstáculos dependem do mapa do combate.",1
+  "passo-etereo","Passo Etéreo","1 XP. 1 esfera; até 8 m em linha reta em qualquer direção, ignorando esquiva de DE.",1
  ],
  [
-  "absorver-esferas","Absorver Esferas","1 XP. Requisitos: Invocar Esfera Espiritual. Recupera Coragem em quantidade igual ao total de Esferas Espirituais; consome TODAS as esferas disponíveis. Recupera 1 Coragem por esfera consumida, limitada ao teto; esferas ficam em zero após a absorção.",1
+  "absorver-esferas","Absorver Esferas","1 XP. Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",1
  ],
  [
-  "disparo-esferas-espirituais","Disparo de Esferas Espirituais","1 XP. Requisitos: Invocar Esfera Espiritual. Permite ataques físicos à distância por disparo de Esferas Espirituais, gastando 1 esfera por golpe. Alcance, dados, DE e cálculo de dano não informados; não presumir ataque de magia.",1
+  "disparo-esferas-espirituais","Disparo de Esferas Espirituais","1 XP. Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e permite manter 1 dado adicional gratuitamente (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",1
  ],
  [
   "dilema","Dilema","1 XP. Requisitos: Vigor 4 + Artista Marcial. Desafia um inimigo para pacto de combate que impede ambos de se moverem até que um dos dois fique inconsciente. Procedimentos de resistência, interrupção, distância e condição em caso de fuga não foram especificados.",1
  ],
  [
-  "impacto-psiquico","Impacto Psíquico","1 XP. Requisitos: Criar Item de Foco e Magia + Artista Marcial. Por 1 Coragem permite golpes psíquicos que aplicam efeitos de armas. Dados, classificação de efeitos elegíveis e interação com proteção física requerem decisão; não supor dano extra.",1
+  "impacto-psiquico","Impacto Psíquico","1 XP. 1 Coragem; golpe psíquico com efeitos de armas, combinável com Disparo de Esferas Espirituais.",1
  ],
  ...WEAPON_MASTERY_TYPES.map(({id,name,family,activationReq})=>[
   id,name,
@@ -628,8 +628,8 @@ function skillReq(id,s){
   if(id==="pesquisa-avancada-pocoes"&&(alch<3||!has("improviso")||art<3||dex<2))
     return"Requer Alquimia 3, Improviso Elemental, Artesão 3 e Destreza 2.";
   if(id==="corpo-fechado"&&(vig<4||!has("artista-marcial")))return"Requer Vigor 4 e Artista Marcial (Artes Marciais).";
-  if(id==="invocar-esfera-espiritual"&&(!has("criar-item-foco-magia")||dex<4||intelligence<3||vig<3))
-    return"Requer Criar Item de Foco e Magia, Destreza 4, Inteligência 3 e Vigor 3.";
+  if(id==="invocar-esfera-espiritual"&&(!has("criar-item-foco-magia")||!has("disciplina-avancada")||disc<3||dex<4||intelligence<3||vig<3))
+    return"Requer Especialização em Disciplina, Criar Item de Foco e Magia, Destreza 4, Inteligência 3 e Vigor 3.";
   if(["passo-etereo","absorver-esferas","disparo-esferas-espirituais"].includes(id)&&!has("invocar-esfera-espiritual"))
     return"Requer Invocar Esfera Espiritual.";
   if(id==="dilema"&&(vig<4||!has("artista-marcial")))return"Requer Vigor 4 e Artista Marcial (Artes Marciais).";

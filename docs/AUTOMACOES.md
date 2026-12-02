@@ -294,3 +294,6 @@ IMPLEMENTADO: comparador calcula dano adicional e progressão individual; DE coo
 
 ## Esferas Espirituais — 02/12/2026
 IMPLEMENTADO editorialmente em branch: verbetes, catálogo público e livro HTML/Markdown. Automação deve ser atualizada separadamente; não considerar a revisão editorial validação de rolagens. Foundry preservado.
+
+
+IMPLEMENTADO em branch: requisito Especialização em Disciplina, elevação temporária de Força na pilha do criador, retirada da conversão arbitrária em d20, consumo total e retenção gratuita nos dois golpes. Entrada de Bênção manual. PARCIAL: manobras de Disparo e Impacto, alcance, comparador independente e visualização; sem validação de navegador/CI. Tabela temporária G7–G11 em revisão.
