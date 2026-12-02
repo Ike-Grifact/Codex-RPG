@@ -276,6 +276,7 @@ export function weaponMasteryFor(weapon,{thrown=false}={}){
  if(/^machado/.test(name))return "maestria-machados";
  if(/^(maça|maca|clava)/.test(name))return "maestria-martelos";
  if(/^(lança|naginata)/.test(name))return "maestria-hastes";
+ if(/^chicote/.test(name))return "maestria-chicotes";
  if(/^(cajado|bastão)/.test(name))return "maestria-cajados";
  if(/^martelo|^marreta/.test(name))return "maestria-martelos";
  if(/^arco/.test(name))return "maestria-arcos";
@@ -300,6 +301,8 @@ export function canUseWeaponMastery(c,id){
   "maestria-punhos":{forca:1,agilidade:1,destreza:1,vigor:1}
  };
  const req=requirements[id];
+ const hasValidWeight=["armas-leves","armas-medias","armas-pesadas"].some(k=>{const w={"armas-leves":[1,0],"armas-medias":[1,1],"armas-pesadas":[2,2]}[k];return c.skills.includes(k)&&Number(c.practices?.armas_conjuracao||0)>=w[0]&&Number(c.attributes?.forca||0)>=w[1];});
+ if(!hasValidWeight)return false;
  // Custo 1 XP não equivale a requisitos de compra aprovados.
  if(!req)return false;
  return Object.entries(req).every(([attr,grade])=>Number(c?.attributes?.[attr]||0)>=grade);
@@ -321,7 +324,7 @@ export function planWeaponEffects(c,weapon,chosen=[],{success=false,critical=0,t
   if(!cravarAccess.ok)return cravarAccess;
  }
  const masteryId=weaponMasteryFor(weapon,{thrown});
- const mastery=canUseWeaponMastery(c,masteryId);
+ const mastery=canUseWeaponMastery(c,masteryId)&&(masteryId!=="maestria-punhos"||weaponActivationSkill(c,{...weapon,name:"",properties:[]}).ok);
  // SRD v0.101: o custo é pago ao DECLARAR a tentativa, antes do teste.
  // Mesmo no crítico, não zerar o débito: a Coragem volta pelo reembolso
  // crítico de resolveRoll, já contabilizado UMA vez no fechamento da ação.
@@ -602,7 +605,7 @@ export function manejoPerfeitoBonus(attacker,weapon,affinity,{situation="normal"
   !weapon.firearm&&!(weapon.properties||[]).includes("À Distância")&&
   !/^(arco|besta|zarabatana)/i.test(String(weapon.name||""))&&!thrown&&
   mode==="armas"&&baseKey==="armas_conjuracao"&&
-  skills.includes("manejo-perfeito")&&skills.includes("disciplina-avancada")&&
+  skills.includes("manejo-perfeito")&&skills.includes("disciplina-avancada")&&["maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes"].some(id=>canUseWeaponMastery(attacker,id))&&
   Number(p.armas_conjuracao||0)>=3&&Number(a.destreza||0)>=2&&
   affinity?.status==="known"&&affinity.delta===1;
  const golpeCerto=!!ready&&situation==="absoluta";
