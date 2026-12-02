@@ -52,6 +52,8 @@ const create=async page=>{
  await page.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
  await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+ await page.waitForSelector('#wizard-content .fp-wiz-shop-catalog');
+ await page.locator('#wizard-controls [data-action="wizard-next"]').click();
  await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
  await page.waitForSelector('#gene-builder-map .fp-gene-nav-float');
 };
@@ -67,7 +69,7 @@ const create=async page=>{
   // Não reservar lacunas para Perícias bloqueadas, nem sobrepor nós.
   const normal=await checkGeneSpacing(map,"Caminhos atuais");
   if(normal.skills<=18)assert(normal.furthest<1850,"Constelações visíveis excessivamente distantes: "+JSON.stringify(normal));
-  await desktop.locator('#wizard-content [data-action="gene-future"]:not(.fp-gene-future-float)').click();
+  await desktop.locator('#wizard-content [data-action="gene-future"].fp-gene-future-float').click();
   const all=await checkGeneSpacing(map,"Ramificações futuras");
   assert(all.skills>=normal.skills,"Alternar ramificações futuras reduziu os nós");
   assert(all.families.length>=10,"Constelações temáticas ausentes: "+JSON.stringify(all.families));
@@ -109,11 +111,11 @@ const create=async page=>{
   assert(await levesIcon.count()===1,"Ícone de armas não aparece em Armas Leves");
   assert(await fogoIcon.getAttribute("width")==="32","Ícone elemental deveria ter 32 unidades");
   assert(await levesIcon.getAttribute("width")==="32","Ícone de arma deveria ter 32 unidades");
-  await desktop.locator('#wizard-content [data-action="gene-future"]:not(.fp-gene-future-float)').click();
+  await desktop.locator('#wizard-content [data-action="gene-future"].fp-gene-future-float').click();
   await checkGeneSpacing(map,"Caminhos restaurados");
   await map.scrollIntoViewIfNeeded();
   const box=await map.boundingBox();
-  assert(box&&box.height>=450&&box.height<=730,'Mapa não é uma janela fixa: '+JSON.stringify(box));
+  assert(box&&box.height>=450&&box.height<=1100,'Mapa não é uma janela fixa: '+JSON.stringify(box));
   const x=box.x+box.width*.33,y=box.y+box.height*.42;
   const p=await pointInSvg(map,x,y),a=await cam(map);
   await desktop.mouse.move(x,y);await desktop.mouse.wheel(0,-245);

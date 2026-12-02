@@ -2039,3 +2039,58 @@ button.fp-vital-inventory:hover,button.fp-vital-inventory:focus-visible{border-c
   inset:8px;width:auto;max-height:calc(100% - 16px);padding:10px;
  }
 }
+
+
+/* Codex Genético: largura útil somente na criação/evolução do mapa. */
+@media(min-width:981px){
+ .fp-shell:has(#builder-root:not([hidden]) #gene-builder-map),
+ .fp-shell:has(#full-sheet:not([hidden]) #genetic-view:not([hidden])){
+  max-width:none;width:100%;box-sizing:border-box;padding-inline:clamp(12px,1.3vw,28px);
+ }
+ #builder-root:has(#gene-builder-map) .fp-wizard-content{padding-inline:clamp(12px,1.4vw,28px)}
+ #genetic-view:not([hidden]){padding-inline:clamp(12px,1.4vw,28px)}
+ #gene-builder-map,#genetic-view .fp-gene-canvas{height:clamp(520px,78dvh,1100px);min-height:520px}
+}
+.fp-gene-stage{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fp-gene-nav-float [data-gene-fullscreen] svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded){
+ display:flex;flex-direction:column;gap:8px;position:fixed;inset:0;z-index:10050;
+ width:100%;height:100dvh;max-width:none;max-height:none;min-width:0;min-height:0;
+ box-sizing:border-box;padding:8px;background:var(--fp-surface);color:var(--fp-text);overflow:hidden;
+}
+html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-layout{
+ flex:1 1 0;display:flex;flex-direction:column;min-height:0;max-height:none;margin:0;
+}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-canvas-shell{flex:1 1 0;min-height:0;height:100%}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-canvas,
+#genetic-view [data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-canvas,
+.fp-gene-canvas#gene-builder-map:is(:fullscreen,.fp-gene-expanded){
+ height:100%!important;min-height:0!important;max-height:none!important;width:100%;border-radius:8px;
+}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard{gap:5px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard>div{padding:5px;gap:1px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard strong{font-size:20px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard span{display:none}
+#genetic-view [data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) :is(#gene-sheet-budget,#gene-sheet-actions){margin:0}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-bottom-actions{display:flex;gap:8px;margin:0;justify-content:center}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-bottom-actions button{width:auto;flex:0 1 auto;min-width:0;padding:8px 12px;min-height:40px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-bottom-actions small{display:none}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) #book-gene-detail{flex:0 1 auto;max-height:26dvh;overflow:auto}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .cf-enemy-skill-genetic{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .cf-enemy-skill-genetic>.cf-note{display:none}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .cf-enemy-skill-genetic .fp-gene-canvas{flex:1 1 0}
+@media(max-width:620px){
+ .fp-gene-nav-float [data-gene-fullscreen]{width:42px;height:42px}
+ .fp-gene-nav-float{gap:4px}
+}
+
+/* Em tela cheia, o inspector de conflito não pode tomar toda a altura móvel. */
+[data-gene-fullscreen-host].cf-enemy-skill-layout.is-genetic:is(:fullscreen,.fp-gene-expanded) .cf-gene-inspector{
+ top:16px;right:16px;max-height:calc(100dvh - 32px);overflow:auto;
+}
+@media(max-width:1150px){
+ [data-gene-fullscreen-host].cf-enemy-skill-layout.is-genetic:is(:fullscreen,.fp-gene-expanded) .cf-gene-inspector{
+  position:static;flex:0 1 auto;width:100%;max-height:30dvh;margin:0;box-sizing:border-box;
+ }
+}

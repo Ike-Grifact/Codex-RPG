@@ -29,6 +29,39 @@ async function check(page,mapId,detailId,phase){
  await popup.waitForLoadState("domcontentloaded");assert.match(popup.url(),/\/pericias\/invocar-esfera-espiritual\.html/);await popup.close();
  await panel.locator('[data-action="gene-close-detail"]').click();assert.equal(await panel.isHidden(),true);
 }
+async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
+ const map=page.locator("#"+mapId),host=map.locator('xpath=ancestor::*[@data-gene-fullscreen-host][1]');
+ const full=map.locator('[data-gene-fullscreen]');
+ assert.equal(await map.locator('[data-gene-nav]').count(),3);
+ assert.equal(await map.locator('[data-action="gene-future"]').count(),1);
+ assert.equal(await page.locator('[data-gene-zoom]').count(),0);
+ const normal=await map.boundingBox();
+ if(cfg.width>=981)assert.ok(normal.width>=cfg.width*.88,"Mapa desperdiça largura: "+JSON.stringify(normal));
+ const fallback=cfg.mobile; // Emula browser móvel sem API de fullscreen.
+ if(fallback)await page.evaluate(()=>Object.defineProperty(document,"fullscreenEnabled",{configurable:true,value:false}));
+ await full.click();
+ await page.waitForFunction(()=>document.fullscreenElement||document.querySelector(".fp-gene-expanded"));
+ assert.equal(await full.getAttribute("aria-pressed"),"true");
+ const expanded=await map.boundingBox();
+ assert.ok(expanded.width>=cfg.width*.9,"Tela cheia não aproveita largura");
+ assert.ok(expanded.height>normal.height-60,"Tela cheia não aproveita altura");
+ assert.equal(await host.locator("#"+actionsId+' [data-action="gene-confirm"]').count(),1);
+ assert.equal(await host.locator(".fp-gene-dashboard").count(),1);
+ const gain=map.locator('[data-gene-grade="1"][data-gene-id="attr:destreza"]');
+ const free=host.locator(".fp-gene-dashboard .is-primary strong");
+ const before=await free.textContent();
+ await gain.dispatchEvent("click");
+ assert.notEqual(await free.textContent(),before,"Ajuste de XP não atualizou no fullscreen");
+ await host.locator('[data-action="gene-reset"]').click();
+ assert.equal(await free.textContent(),before,"Descartar alterações falhou no fullscreen");
+ await map.locator("[data-gene-family-jump]").selectOption("visao-geral");
+ await map.locator('[data-gene-nav="0"]').click();
+ if(fallback)await page.keyboard.press("Escape");else await full.click();
+ await page.waitForFunction(()=>!document.fullscreenElement&&!document.querySelector(".fp-gene-expanded"));
+ assert.equal(await full.getAttribute("aria-pressed"),"false");
+ assert.equal(await free.textContent(),before);
+ await check(page,mapId,detailId,cfg.width+" após tela cheia");
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
@@ -41,14 +74,17 @@ async function check(page,mapId,detailId,phase){
    await page.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
    await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+   await page.waitForSelector('#wizard-content .fp-wiz-shop-catalog');
+   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
    await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
    await check(page,"gene-builder-map","gene-builder-detail",cfg.width+" criação");
-   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+   await checkFullscreen(page,"gene-builder-map","gene-builder-detail","gene-build-actions",cfg);
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
    page.once("dialog",d=>d.accept());await page.locator('#wizard-controls [data-action="wizard-finish"]').click();
    await page.waitForSelector('#full-sheet:not([hidden])');
    await page.locator('#sheet-navigation button[data-sheet-page="genetic"]').click();
    await check(page,"gene-map","gene-detail",cfg.width+" evolução");
+   await checkFullscreen(page,"gene-map","gene-detail","gene-sheet-actions",cfg);
    assert.deepEqual(errors,[]);
    console.log("PASS "+cfg.width+": criação e evolução, painel contido, rolagem e verbete clicável");
    await context.close();

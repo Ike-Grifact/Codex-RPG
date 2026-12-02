@@ -346,3 +346,8 @@ DEFINIDO — decisão autoral de organização visual, não mudança de regras: 
 ## Especialização em Chicotes — decisão autoral de 02/12/2026
 
 **DEFINIDO:** Destreza 3 + Agilidade 1 e uma Perícia em Armas Leves, Médias ou Pesadas para aquisição; custo de aquisição 1 XP. Passiva, sem custo próprio de ativação. Para usar, exige a Perícia do peso exato do chicote, conforme a regra geral anterior de especializações corpo a corpo. Os benefícios e custos de características adicionais permanecem os mesmos. Substitui a pendência de graus e a referência provisória de XP da decisão anterior. ID `maestria-chicotes` preservado. Fonte: decisão explícita do autor nesta conversa. [Verbete](../pericias/maestria-em-chicotes.html).
+
+
+## Codex Genético — largura e modo tela cheia (02/12/2026)
+
+Decisão visual do autor: aproveitar as bordas do navegador e retirar controles duplicados. Criador e evolução expandem a largura somente na visualização genética; barra única no mapa com zoom, centralização, futuras ramificações e tela cheia. O seletor oferece visão geral de todo o mapa. Tela cheia nativa quando disponível e modo expandido no navegador como fallback; Esc ou botão para sair. Orçamento e confirmação/descarte de XP permanecem no mesmo contêiner, sem clonar compras. Na criação, confirmar pode reconstruir a etapa e encerrar a tela cheia. Consulta do Livro e mapa de conflito usam a mesma navegação. Regras, IDs, persistência e Foundry inalterados.
