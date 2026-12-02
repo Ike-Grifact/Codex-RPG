@@ -426,7 +426,7 @@ function skillPanel(t){
   '<div class="cf-skill-view-switch" role="group" aria-label="Visualização do Codex">'+
   '<button type="button" data-enemy-skill-view="list" aria-pressed="'+(enemyGeneUI.view==="list")+'">Lista de Perícias</button>'+
   '<button type="button" data-enemy-skill-view="genetic" aria-pressed="'+(enemyGeneUI.view==="genetic")+'">Codex Genético</button></div>'+
-  '<div class="cf-enemy-skill-layout is-'+enemyGeneUI.view+'">'+
+  '<div class="cf-enemy-skill-layout is-'+enemyGeneUI.view+'" data-gene-fullscreen-host>'+
   '<section class="cf-enemy-skill-list"'+(enemyGeneUI.view!=="list"?' hidden':'')+' aria-label="Lista de Perícias">'+list+'</section>'+
   '<section class="cf-enemy-skill-genetic"'+(enemyGeneUI.view!=="genetic"?' hidden':'')+' aria-label="Mapa genético do inimigo">'+
   '<p class="cf-note">As conexões são afinidades temáticas, não pré-requisitos. Toque em um nó para consultar; + e − usam as mesmas compras da ficha.</p>'+
