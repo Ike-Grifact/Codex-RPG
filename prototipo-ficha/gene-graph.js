@@ -238,7 +238,8 @@ function card(n,edit){
 function splitSkillLabel(name,maxChars){
  const original=String(name||"").trim();
  const special=/^Especialização em (Soqueiras|Adagas e Facas|Espadas|Maças|Machados|Lanças e Hastes|Bastões|Chicotes)$/.exec(original);
- if(special)return ["Especialização","em "+special[1]];
+ if(special){const family=special[1];return family==="Adagas e Facas"?["Especialização","em Adagas","e Facas"]:family==="Lanças e Hastes"?["Especialização","em Lanças","e Hastes"]:["Especialização","em "+family];}
+ if(original==="Especialização em Disciplina")return ["Especialização","em Disciplina"];
  // Montar Animal (Vantagem) e Perícia em Montaria (+1A) são Perícias distintas;
  // não esconder o prefixo de Perícia em Montaria, como acontecia no mapa.
  // No grafo o nome completo permanece no title e aria-label; o rótulo curto
