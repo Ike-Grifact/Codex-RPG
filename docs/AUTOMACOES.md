@@ -240,3 +240,6 @@ IMPLEMENTADO: concessões automáticas de Humanos e Sangue conforme v0.132; Puro
 
 ## Linhagens — 02/12/2026
 IMPLEMENTADO na revisão web: 15 XP universais; somente concessões exclusivas; custos normais das Perícias comuns; G1 favorecido opcional; essência corporal separada da Perícia; registro manual de Transfusão disponível para Lucker de Sangue sem Sangue, mas amplificação comum continua restrita à Perícia Sangue. Explosão Rúnica mantém resolução manual. Fichas registradas preservadas e recalculadas com aviso de revisão. Testes isolados das funções reais de criação confirmaram orçamento, concessões, G1 opcional, preço de Foco e Armas de Fogo e exclusividade. Suíte completa, navegador, migração E2E e publicação efetiva devem ser verificadas separadamente. Foundry preservado.
+
+## Artista Marcial — 02/12/2026
+IMPLEMENTADO no comparador: escolha gratuita após acerto crítico desarmado se nenhuma manobra foi declarada; resolução pela mesma rotina de manobras, sem novo crédito de Coragem. Catálogo/ficha atualizados; ficha individual não possuía fluxo específico de manobra e continua manual, usando recuperação normal de crítico. Criar Conflito conserva resolução manual de manobras. Cravar e Colossal: revisão editorial sem mudar automações. Testes isolados e navegação visual registrados no PR; Foundry não alterado.
