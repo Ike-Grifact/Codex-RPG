@@ -38,6 +38,7 @@ const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
  "maestria-adagas":"Agilidade 2 + Destreza 2",
  "maestria-machados":"Força 2 + Destreza 1",
  "maestria-cajados":"Destreza 2",
+ "maestria-chicotes":"Destreza 3 + Agilidade 1",
  "maestria-punhos":"Força 1 + Agilidade 1 + Destreza 1 + Vigor 1"
 });
 
@@ -651,6 +652,7 @@ function skillReq(id,s){
   if(id==="maestria-adagas"&&(agi<2||dex<2))return"Requer Agilidade 2 e Destreza 2 + uma Perícia de peso.";
   if(id==="maestria-machados"&&(strength<2||dex<1))return"Requer Força 2 e Destreza 1 + uma Perícia de peso.";
   if(id==="maestria-cajados"&&dex<2)return"Requer Destreza 2 + uma Perícia de peso.";
+  if(id==="maestria-chicotes"&&(dex<3||agi<1))return"Requer Destreza 3, Agilidade 1 + uma Perícia de peso.";
   if(id==="maestria-hastes"&&(strength<2||agi<1||dex<1))return"Requer Força 2, Agilidade 1 e Destreza 1. Exige também uma Perícia de peso.";
   if(id==="maestria-espadas"&&(strength<2||dex<2))return"Requer Força 2 e Destreza 2. Exige também uma Perícia de peso.";
  if(id==="ferreiro"&&(art<3||strength<1||dex<1||intelligence<1||!has("artesao-avancado")))return"Requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3).";
