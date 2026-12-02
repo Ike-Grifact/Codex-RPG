@@ -242,3 +242,6 @@ RESOLVIDO: G6 até 6 mantidos (2 naturais + até 4 por Temor), conversão perman
 
 
 02/12/2026 — RESOLVIDO: grau máximo de crítico 4 inclusive para G6. Removido das pendências ativas; ver SRD-ATUAL e DECISOES. Testes integrados de navegador continuam pendentes.
+
+
+02/12/2026 — Disparo Elemental definido: 1 XP/1 Coragem, três requisitos cumulativos, alvo único e +8 m, combinação Fulminante/Violento sem fogo. Pendências de implementação: alcance mágico e seleção de alvo, integração da declaração de técnicas e efeitos da conjuração/projétil. Não inferir fórmula de alcance combinado nem alterar outras regras. Validação visual do ramo permanece pendente.
