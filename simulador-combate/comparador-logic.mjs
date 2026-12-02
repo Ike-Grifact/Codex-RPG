@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-linhagens-15xp";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-artista-critico";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -448,6 +448,14 @@ export function proneAttackPenalty(c,situation="neutral"){
  return c?.statuses?.caido&&situation!=="disadvantage"?-1:0;
 }
 export const MARTIAL_MANOEUVRES=Object.freeze(["Empurrar","Agarrar","Derrubar","Desarmar"]);
+// A recuperação normal do crítico já é creditada pelo resolvedor; não criar crédito adicional.
+export function resolveMartialAttack(c,plan,{success=false,critical=0,choice=""}={}){
+ const eligible=!!plan?.weapon&&plan.weapon.kind==="unarmed"&&!!selectedActiveSkill(c,"artista-marcial")&&success;
+ const declared=eligible&&MARTIAL_MANOEUVRES.includes(plan.manoeuvre)?plan.manoeuvre:"";
+ const freeChoice=eligible&&!!critical&&!declared;
+ const chosen=declared||(freeChoice&&MARTIAL_MANOEUVRES.includes(choice)?choice:"");
+ return {active:chosen?[chosen]:[],freeChoice};
+}
 export function canChangePunchWeight(c){
  return !!selectedActiveSkill(c,"pugilismo")&&Number(c?.practices?.armas_conjuracao||0)>=1&&Number(c?.attributes?.forca||0)>=2&&Number(c?.attributes?.destreza||0)>=1;
 }
@@ -456,7 +464,7 @@ export function planMartialAttack(c,{unarmed=false,pugilism=false,weight="medio"
  if(pugilism&&(!canChangePunchWeight(c)||!["leve","pesado"].includes(weight)))return {ok:false,error:"Pugilismo exige habilitação e escolha de peso Leve ou Pesado."};
  if(manoeuvre&&(!selectedActiveSkill(c,"artista-marcial")||!MARTIAL_MANOEUVRES.includes(manoeuvre)))return {ok:false,error:"Escolha uma manobra válida de Artista Marcial adquirido."};
  const category=pugilism?weight:"medio";
- return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
+ return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
 }
 export function criticalFaces(rolled=[],ids=[]){
  const kept=new Set(ids);

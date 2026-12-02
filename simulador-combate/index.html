@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./styles.css?v=20261122-weapon-status-crit-v2">
 <script src="../assets/site.js?v=20261123-mecanicas-v097" defer></script>
 <script src="../prototipo-ficha/catalog.js?v=20261129-v0217-armadura" defer></script>
-<script type="module" src="./app.mjs?v=20261202-linhagens-15xp"></script>
+<script type="module" src="./app.mjs?v=20261202-artista-critico"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -138,6 +138,7 @@
     <label>Converter 2A → 1E (pares) <input id="convert-a" type="number" min="0" max="9" value="0"></label>
    </div>
    <div id="roll-result" class="cc-result" aria-live="polite">Nenhuma rolagem pendente.</div>
+   <section id="critical-martial-controls" class="cc-activation" hidden><h3>Artista Marcial — acerto crítico</h3><p class="cc-help">Escolha uma manobra gratuita. A recuperação normal do crítico já compensa a Coragem de Pugilismo, se investida.</p><label>Manobra <select id="critical-martial-choice"><option value="">Nenhuma</option><option>Empurrar</option><option>Agarrar</option><option>Derrubar</option><option>Desarmar</option></select></label></section>
    <section id="disarm-controls" class="cc-activation" hidden><h3>Desarmar — destino da arma</h3><label>Arma do alvo <select id="disarm-weapon"></select></label><label>Destino <select id="disarm-destination"><option value="ground">Chão</option><option value="hands">Minhas mãos</option><option value="bag">Meu inventário (Saque Rápido)</option></select></label></section>
    <button id="confirm" type="button" class="cc-primary cc-full" disabled>Confirmar rolagem e transferir Pavor</button>
   </section>

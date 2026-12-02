@@ -297,7 +297,7 @@ const SKILLS=[
  [
   "artista-marcial",
   "Artista Marcial",
-  "Combate desarmado: 1 Coragem por tentativa de manobra, ou sem custo adicional ao ativar Pugilismo. No acerto, aplica uma manobra: Empurrar, Agarrar, Derrubar ou Desarmar.",
+  "Combate desarmado: 1 Coragem por tentativa de manobra, ou sem custo adicional ao ativar Pugilismo. No acerto, aplica uma manobra: Empurrar, Agarrar, Derrubar ou Desarmar. No acerto crítico, escolha uma manobra gratuitamente mesmo sem declaração prévia; se ativou Pugilismo, a recuperação normal do crítico compensa a Coragem investida, sem devolução duplicada. Limite de uma manobra por ataque.",
   1
  ],
  [
