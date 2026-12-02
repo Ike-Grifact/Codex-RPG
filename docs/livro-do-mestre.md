@@ -45,7 +45,7 @@ A progressão experimental agora alcança **260 XP totais no nível 20** (18 ini
 
 **Criaturas:** animais pequenos usam Atributos normais, exceto Força/Vigor elevados; médios, grandes, gigantes e exóticos usam Atributos normais; monstros e monstros humanoides usam Atributos com desconto. Monstros humanoides pagam Conhecimentos e Práticas normais. Não há seleção automática de porte no criador nesta revisão.
 
-**Restrições:** 15 XP iniciais compartilhados, exigências mínimas e preços atuais das Perícias (1–2 XP na maioria) não mudam. A ferramenta limita novos XP de evolução a 245, mas preserva o total de XP importado de fichas antigas. Nível evolui por decisão manual. Maestrias e compras de d20 que exigem historicamente 100 XP **não foram rebalanceadas** e exigem decisão separada.
+**Restrições:** 15 XP iniciais compartilhados, exigências mínimas e preços atuais das Perícias (1–2 XP na maioria) não mudam. A ferramenta limita novos XP de evolução a 245, mas preserva o total de XP importado de fichas antigas. Nível evolui por decisão manual. Maestrias e compras de d20 de jogadores que exigem historicamente 100 XP não são modificadas pela conversão de 60 XP exclusiva de monstros extraordinários.
 
 Referência principal: [SRD Playtest Nível 1 v1.0](srd-playtest-nivel-1-v1.0.md). Como histórico: [SRD v0.59](srd-continuidade-v0.59.md) (origem), [v0.58](srd-continuidade-v0.58.md) (hipótese anterior de 18 XP, revogada), [v0.56](srd-continuidade-v0.56.md) (tabelas) e [v0.55](srd-continuidade-v0.55.md) (linhagens).
 
@@ -494,20 +494,20 @@ Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a efi
 
 **Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados apenas para o acerto; os danos são resolvidos individualmente, respeitando os limites de dados, os custos, Antecipar e Pavor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
 
-**Acerto conjunto, dano individual:** some os Êxitos e Temores válidos apenas para comparar à DE. Se acertar, resolva as contribuições na ordem de rolagem e confirmação, calculando cada dano com seus próprios Temores, críticos, Perícias e proteções. Desgaste a Integridade restante; converta à Vida apenas o excedente de cada contribuição. Não reúna danos em um golpe colossal. Exemplo: 9E, 3E e 9E contra DE20 acertam (21). Sem armadura, retiram 7 Vida (3+1+3); se os 3E forem resolvidos primeiro com 3 de Integridade restante, esgotam a proteção e os dois golpes seguintes retiram 3 Vida cada.
+**Acerto conjunto, dano individual:** some os Êxitos e Temores válidos apenas para comparar à DE. Se acertar, todas as contribuições pertinentes podem causar dano, mesmo as que isoladamente não alcançariam a DE. Resolva as contribuições na ordem de rolagem e confirmação, calculando cada dano com seus próprios Temores, críticos, Perícias e proteções. Desgaste a Integridade restante; converta à Vida apenas o excedente de cada contribuição. Não reúna danos em um golpe colossal. Exemplo: 9E, 3E e 9E contra DE20 acertam (21). Sem armadura, retiram 7 Vida (3+1+3); se os 3E forem resolvidos primeiro com 3 de Integridade restante, esgotam a proteção e os dois golpes seguintes retiram 3 Vida cada.
 
 **Ficha coletiva:** Uma ficha coletiva de inimigos representa um único combatente: uma rolagem, um turno e uma única Vida. Não confunda essa unidade com inimigos independentes em formação ou com um chefe excepcional que realiza ações conjuntas. A criação dessas fichas e a interpretação das baixas cabem ao Narrador. Consulte [Criação de inimigos, monstros e criaturas](#criação-de-inimigos-monstros-e-criaturas).
 
 | Formação | Fichas | DE defensiva | Rolagens |
 |---|---|---|---|
 | Três inimigos separados | 3 fichas | 4, 5 e 6 | Individuais |
-| Três inimigos em formação | 3 fichas | 8, 10 e 12 | Individuais; somadas se declararem ação conjunta |
+| Três inimigos em formação | 3 fichas | 8, 10 e 12 | Individuais; resultados somados apenas para o acerto conjunto |
 | Grupo de inimigos (ficha única) | 1 ficha; XP total reunido | DE do grupo, até 30 | Uma rolagem e um turno por ação |
-| Dupla de jogadores | 2 fichas | Ex.: 14 e 16 | Uma rolagem por PJ, somadas na ação conjunta |
+| Dupla de jogadores | 2 fichas | Ex.: 14 e 16 | Uma rolagem por PJ; soma apenas para o acerto |
 
 **Exemplo:** três combatentes com DE 11, 10 e 12 em formação têm DE 22, 20 e 24. Uma dupla de jogadores com DE 7 e 8 tem DE 14 e 16. Ao atacar em conjunto, ambos somam os resultados apenas para acertar; os danos permanecem individuais e a resolução conta dois turnos.
 
-**Em revisão:** a comparação de ataques em área contra alvos coordenados com DE individual duplicada ainda precisa de procedimento específico. Preservar os efeitos próprios das técnicas e as proteções individuais.
+**Em revisão:** A aplicação da DE individual duplicada a áreas, técnicas de DE acumulada e vários integrantes de uma mesma formação precisa de procedimento específico. Não trate a antiga DE única da formação como uma defesa coletiva vigente; preserve os efeitos, a geometria e as proteções individuais das técnicas.
 
 **Dano e alvos:** preserva-se a regra de que um ataque de alvo único escolhe uma ficha alvo; área que alcance a DE coordenada e cubra combatentes separados pode afetar cada ficha atingida, enquanto uma ficha coletiva ou um chefe composto de uma única ficha recebe uma única aplicação de dano pela área. Combate Coordenado não concede dano, dados, Coragem, Pavor ou ativações extras automaticamente. A declaração de formação não substitui as condições de convocação da ação conjunta.
 
@@ -555,6 +555,41 @@ O **tipo é independente do Grau**. Leve 0 DE e 4 de Integridade G1; Média −1
 ## Criação de inimigos, monstros e criaturas
 
 Ao preparar um encontro, escolha se os inimigos terão fichas individuais, atuarão em formação ou serão representados por uma única ficha coletiva. A representação narrativa não determina sozinha a economia de ações; a construção mecânica do encontro define quantos combatentes efetivamente participam.
+
+### Atributos e progressão dos monstros
+
+Monstros extraordinários utilizam a escala própria abaixo. Para os cálculos de Vida e defesa natural, cada Grau adquirido de Força, Vigor, Agilidade e Destreza vale três pontos efetivos. Cada conversão permanente de um d12 já adquirido em d20 custa 60 XP e acrescenta um ponto efetivo ao Atributo correspondente. A conversão não aumenta o Grau comprado.
+
+| Grau | Dados naturais | XP acumulado | Valor efetivo |
+|---|---|---:|---:|
+| G0 | 1d4 | 0 | 0 |
+| G1 | 1d10 | 2 | 3 |
+| G2 | 2d10 | 8 | 6 |
+| G3 | 3d10 | 20 | 9 |
+| G4 | 2d10 + 1d12 | 38 | 12 |
+| G5 | 1d10 + 2d12 | 66 | 15 |
+| G6 | 3d12 | 102 | 18 |
+
+**Valor efetivo = 3 × Grau + conversões permanentes em d20 daquele Atributo.** Use esse valor exclusivamente nas fórmulas abaixo, sem triplicar o bônus de conversão, a Vida base, a Carga ou os requisitos de compra.
+
+| Característica | Cálculo |
+|---|---|
+| Vida máxima | 4 + Vigor efetivo + metade da Força efetiva, arredondada para baixo |
+| DE natural bruta | Agilidade efetiva + metade da Destreza efetiva, arredondada para baixo |
+
+**Exemplo:** Força G6 sem conversão (18), Vigor G6 com três conversões (21), Agilidade G6 com três conversões (21) e Destreza G5 (15) custam 732 XP. Vida = 4 + 21 + 9 = 34; DE = 21 + 7 = 28. Com os quatro Atributos G6 e três conversões em cada um, a Vida chega a 35 e a DE bruta a 31.
+
+### Rolagem de um monstro G6
+
+Role até nove dados de fontes pertinentes. O monstro G6 mantém dois dados naturalmente e pode gastar 1 Temor local por dado adicional, até seis mantidos (4 Temores de custo). A reserva local começa cheia, com teto de 8 Temores. O limite de um d20 rolado do jogador não se aplica ao monstro extraordinário; cada d20 deve ter sido adquirido ou habilitado pelas regras próprias. Os limites dos Graus anteriores não são alterados por esta regra.
+
+### Dimensionando chefes
+
+Para um encontro Normal, utilize como referência o XP total do grupo: três jogadores de nível 20 correspondem a 780 XP e cinco, a 1.300 XP. A distribuição do XP, os recursos e as oportunidades de ação importam tanto quanto o orçamento. Um chefe deve poder apresentar uma defesa que torne a ação de uma dupla praticamente inviável, incentivando a convocação de um terceiro participante por Antecipar. Isso não proíbe duplas de tentar nem concede três ações automáticas ao chefe.
+
+**Em revisão:** Teto de DE natural monstruosa (30 em estudo), limites de críticos com mais de quatro dados mantidos, Integridade de Graus superiores, humanoides monstruosos e validação da duração dos encontros. A DE coordenada continua sujeita ao seu teto próprio de 30.
+
+Um chefe com três cabeças que dispara fogo três vezes representa contribuições distintas, resolvidas separadamente conforme os custos e turnos aplicáveis. Um único ataque monstruoso conserva seu dano integral. Ter três cabeças não concede ações gratuitas.
 
 ### Ficha coletiva e chefes compostos
 
@@ -649,4 +684,3 @@ Compra **1 XP**, requer **Disciplina 1 + Criar Item de Foco e Magia + Inteligên
 Água: G1 dano convencional, G2 Congelar instantaneamente sem custo-base, G3 Empurrar, G4 Ruptura. Terra: G1 dano convencional, G2 Empurrar/Ruptura/Sentido Sísmico (18×18 m), G3 enraizar/imobilizar/Cravar, G4 controle em área. G3/G4 preservam 1 Coragem e preparação vigente. Efeitos especiais não são automáticos. Detecção Elemental: 1 XP, Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental; 1 Coragem na busca compatível, reserva faces correspondentes e rerrola as demais uma vez. Ver [Livro do Jogador](livro-do-jogador.md#furtividade-pratica) e [verbete](../pericias/deteccao-elemental.html).
 
 
-**Monstros extraordinários G6:** até nove dados rolados e mantidos, pagando 1 Temor por dado adicional além dos dois naturais. Conversão permanente d12→d20 custa 100 XP, mediante habilitação. Dificuldade Normal tem como referência XP total do grupo. Vida/DE monstruosas e Integridade de Graus superiores seguem em revisão. Chefe de três cabeças que dispara fogo três vezes resolve contribuições distintas, sem fundir dano nem ganhar ações gratuitas por descrição.
