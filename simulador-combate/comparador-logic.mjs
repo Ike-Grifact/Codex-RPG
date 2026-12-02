@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261202-endgame";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-endgame";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-auto";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-g6-auto";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -121,10 +121,11 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
  for(const [field,defs] of [["attributes",ATTRIBUTES],["knowledges",KNOWLEDGES],["practices",PRACTICES]])
   for(const [key] of defs)out[field][key]=int(raw[field]?.[key],0,6);
  if(out.race==="runa_espinhos"){out.statuses.sangramento=false;out.statuses.envenenado=false;}
- out.life=int(raw.life??(stats(out).life+Number(hasSmallCompanion(out))),0,999);
+ out.d20Conversions=kind==="monstro"?Object.fromEntries(ATTRIBUTES.map(([key])=>[key,monsterConversions({...out,d20Conversions:raw.d20Conversions},key)])):{};
+ out.life=int(raw.life??(stats(out).life+Number(hasSmallCompanion(out))),0,stats(out).life+Number(hasSmallCompanion(out)));
  out.courage=side==="inimigos"?0:int(raw.courage??10,0,maxCourage(out.level));
  out.pavorLocal=int(raw.pavorLocal??(kind==="monstro"?monsterCap(out.threatGrade):4),0,monsterCap(out.threatGrade));
- out.keep=int(raw.keep??2,2,4);
+ out.keep=int(raw.keep??2,2,stats(out).keepMax);
  out.acted=!!raw.acted;
  return out;
 }
@@ -165,7 +166,7 @@ export function combatantSheetData(c={}){
 /** Saúde segue os quatro estados do jogador (inclusive inimigos). */
 export function hasSmallCompanion(c){return !!(c?.smallCompanion?.present&&c?.skills?.includes("domar-criatura-pequena"));}
 export function combatHealth(c){
- const max=4+2*Number(c?.race==="runa_espinhos")+Number(c?.attributes?.vigor||0)+Math.floor(Number(c?.attributes?.forca||0)/2);
+ const max=lifeMax(c);
  return healthByLife(c,Math.max(0,Math.min(max,Math.floor(Number(c?.life??max)))));
 }
 /** Elevação: uma fonte inteira, até G6, nunca o dado de equipamento. */
@@ -497,7 +498,7 @@ export function candidateScore(pre,mode="balanced"){
 export function bestKeepSelection(rolled,maxKeep,evaluateCandidate,mode="balanced"){
  if(!Array.isArray(rolled)||!Number.isInteger(maxKeep)||maxKeep<1)return null;
  let best=null;
- const n=rolled.length,limit=Math.min(maxKeep,n,4);
+ const n=rolled.length,limit=Math.min(maxKeep,n,6);
  function test(ids){
   // A prévia sem gastos de Antecipar contém exatamente o número disponível de A e P
   // (inclui bônus de Saúde, circunstância e crítico), sem supor valores extras.
@@ -544,6 +545,7 @@ export function armorDefense(c){
 }
 export function defense(c){
  if(!c)return 0;
+ if(c.kind==="monstro")return stats(c).de;
  const attrs=c.attributes||{};
  const basic=c.kind==="monstro"?Math.min(9,Number(attrs.agilidade||0)+Math.floor(Number(attrs.destreza||0)/2)):c.kind==="criatura"?Math.min(9,Number(c.attributes?.agilidade||0)+Math.floor((Number(c.attributes?.vigor||0)+Number(c.attributes?.destreza||0))/2)+Math.floor(Number(c.practices?.atletismo||0)/3)):naturalDE(c);
  const sh=(c.skills||[]).includes("maestria-escudos")&&Number(attrs.destreza||0)>=2&&Number(attrs.vigor||0)>=2&&Number(attrs.forca||0)>=1&&Number(c.knowledges?.protecao||0)>=1&&(c.items||[]).some(it=>it.kind==="shield"&&it.equipped)?1:0;
