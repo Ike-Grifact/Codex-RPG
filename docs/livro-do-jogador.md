@@ -814,7 +814,7 @@ Astronomia estuda os astros, os ciclos celestes e os fenômenos do céu. Você a
 
 *Compreender o corpo e cuidar da vida.*
 
-Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. O tratamento médico admite auxílio: 3 Êxitos líquidos habilitam a recuperação natural; 5 ou mais também recuperam 1 Vida (máximo diário de 1 por paciente pela via médica). Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
+Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. Consulte [Medicina e tratamento médico](#tratamento-medico) para realizar atendimentos e recuperar Vida. Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
 
 **Cauterização com Fogo:** com as habilitações necessárias, você pode combinar Medicina + Disciplina + Destreza para estancar Sangrando com Queimar, sem causar dano.
 
@@ -1546,6 +1546,38 @@ A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando
 
 [Consultar recuperação e tratamento no Livro do Mestre](livro-do-mestre.md#recuperação-e-tratamento).
 
+<a id="tratamento-medico"></a>
+
+### Medicina e tratamento médico
+
+O tratamento médico permite que um personagem Incapacitado ou Inconsciente volte a recuperar Vida pelo descanso. Um bom atendimento também pode recuperar Vida diretamente.
+
+#### Como realizar o tratamento
+
+Role Medicina com um Atributo pertinente, respeitando as combinações habilitadas. Aliados podem auxiliar pelas regras de cooperação. Após resolver a rolagem, subtraia dos Êxitos cada Temor residual não anulado (E − T). Compare o resultado líquido à tabela.
+
+**Resultado do tratamento: E − T**
+
+| Resultado líquido | Recuperação natural | Cura médica imediata |
+|---|---|---|
+| Menos de 3 | Não habilita | — |
+| 3–4E | Habilita | — |
+| 5E ou mais | Habilita | +1 Vida |
+
+Cada paciente pode recuperar no máximo 1 ponto de Vida por dia por tratamento médico, independentemente da quantidade de médicos ou de Êxitos excedentes. Essa cura é adicional à recuperação natural e não pode ultrapassar a Vida máxima.
+
+#### Recuperação Vigorosa
+
+[Recuperação Vigorosa](../pericias/recuperacao-vigorosa.html) acelera o descanso apenas nas faixas Saudável e Ferido. Enquanto estiver Incapacitado ou Inconsciente, mesmo após tratamento suficiente, o personagem recupera apenas 1 Vida por descanso longo válido. Sem tratamento suficiente, não recupera Vida pelo descanso nessas faixas.
+
+#### Tratamento de traumas
+
+Um tratamento com pelo menos 3 Êxitos líquidos também habilita a recuperação de traumas. Para cada ponto de Vida efetivamente recuperado, restaure simultaneamente 1 Grau perdido de todas as Práticas, até seus Graus adquiridos. O tratamento sem recuperação de Vida não restaura Graus. Consulte [Afecções e debilitação](#debilitante).
+
+> **Exemplo:** Eldric está Incapacitado com 2/6 de Vida. O médico obtém 5 Êxitos e 2 Temores residuais: o resultado líquido é 3. Eldric não recupera Vida imediatamente, mas pode recuperar 1 Vida ao concluir um descanso longo válido. Se o médico obtivesse 6 Êxitos e 1 Temor residual, o resultado seria 5 e Eldric recuperaria 1 Vida imediatamente, além da recuperação natural quando permitida.
+
+Para tratar doenças e aplicar medicamentos, consulte [Tratamento e medicamentos](#tratamento-medicamentos). Para estancar Sangrando, consulte [Medicina Avançada](../pericias/medicina-avancada.html).
+
 ##### Outros efeitos do descanso
 
 O descanso longo renova Perseverança Humana. Antecipação e Concentração Refinada expiram se ainda estiverem ativas. Recobrar Coragem mantém suas condições.
@@ -1572,9 +1604,13 @@ Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenç
 
  a debilitação de Práticas por armas físicas exige dano efetivo à Vida e uma Perícia que habilite o agravamento da lesão. Dano absorvido integralmente por proteção não habilita esse efeito; dano à Vida por si só não o concede. Golpe Traumático segue a escala convencional de dano à Vida: após as proteções e a Integridade, converta o dano que efetivamente alcançar a Vida (1–4 = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 = 3 Vida). Não concede dano adicional nem ignora proteções por si só. O trauma é um agravamento que debilita Práticas; Todas as Práticas são reduzidas em 1 Grau por ponto de Vida efetivamente perdido pelo ataque, em Golpe Traumático, Disparo Tático e Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados. Hemomancia G2 é a exceção mágica autorizada: ao causar dano à Vida, poderá produzir o mesmo trauma de Práticas. Por exemplo, a perda de 2 pontos de Vida por trauma reduz todas as Práticas em 2 Graus, até o mínimo de Grau 0. Golpe Traumático e Disparo Tático são Perícias ativas de custo 1 Coragem; cada uma custa 1 XP. [Consultar Golpe Traumático](../pericias/golpe-traumatico.html). Medicina é responsável pelo tratamento de traumas físicos, com procedimentos e recursos adequados à lesão; após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura 1 Grau perdido de todas as Práticas simultaneamente, até os respectivos Graus adquiridos. Não conceder o efeito automaticamente.
 
+<a id="tratamento-medicamentos"></a>
+
 ### Tratamento e medicamentos
 
-**Recuperação de Vida por Medicina.** Para recuperar Vida por tratamento médico, role Medicina com um Atributo pertinente, respeitando as combinações habilitadas. Subtraia dos Êxitos os Temores residuais não anulados (E − T). Com 3 ou 4 Êxitos líquidos, o tratamento habilita a recuperação natural da Vida, sem cura imediata. Com 5 Êxitos líquidos ou mais, também recupera 1 ponto de Vida do paciente, até seu máximo. Abaixo de 3, o tratamento é insuficiente. Aliados podem auxiliar pelas regras vigentes de cooperação. Cada paciente recupera no máximo 1 ponto de Vida por dia por tratamento médico, independentemente dos participantes ou dos Êxitos excedentes. Se o paciente estiver traumatizado, a Vida recuperada mediante tratamento restaura simultaneamente 1 Grau perdido de todas as Práticas, até os Graus adquiridos. A recuperação natural de Vida após tratamento continua seguindo as regras de descanso. Não há recuperação automática. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+Para recuperar Vida e tratar traumas, siga [Medicina e tratamento médico](#tratamento-medico).
+
+O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
 
 Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
 

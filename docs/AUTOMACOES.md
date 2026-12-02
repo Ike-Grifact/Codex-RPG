@@ -323,3 +323,6 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Atualizados textos de Medicina e Recuperação Vigorosa no site, catálogo e criador. NÃO IMPLEMENTADO: resolução automática dos dois limiares médicos, habilitação de descanso por tratamento, limite diário, trava por faixa de Saúde e restauração de trauma. XP de Recuperação Vigorosa continua indefinido, compra bloqueada. Validação visual pendente.
+
+
+02/12/2026 — Organização editorial: tratamento médico em seção própria do Livro do Jogador, âncora tratamento-medico preservada, referências e tabela. Sem alteração nos roladores ou automações. Validação estrutural e visual são independentes.
