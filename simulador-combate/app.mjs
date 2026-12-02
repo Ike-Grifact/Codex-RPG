@@ -164,8 +164,11 @@ function renderChoices(){
 function armorText(t){
  const a=armorOf(t);return a?esc(a.name)+" ("+a.integrity+"/"+a.integrityMax+")":"Nenhuma equipada";
 }
+let renderedDefenseKey="";
 function renderTarget(){
  const t=target();
+ const key=t?t.id+":"+defense(t):"";
+ if(!pending&&key!==renderedDefenseKey){if(t)$("difficulty").value=String(defense(t));renderedDefenseKey=key;}
  $("target-info").textContent=t?
   "DE "+defense(t)+" · armadura "+(armorOf(t)?.name||"nenhuma")+
   " · Vida "+t.life+(t.statuses?.caido?" · Caído":"")+(t.statuses?.agarradoPor?" · Agarrado por "+(byId(t.statuses.agarradoPor)?.name||"combatente removido"):"")+((t.statuses?.cravadas||[]).length?" · "+t.statuses.cravadas.length+" arma(s) cravada(s) no escudo (−1E cada ao Levantar Escudo)":"")+
