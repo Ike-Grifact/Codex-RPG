@@ -281,3 +281,12 @@ IMPLEMENTADO: bônus na declaração marcial do comparador, texto no site e cat�
 Decisão visual: zoom −/centralizar/+, porcentagem, tela cheia e mostrar/ocultar futuras no topo esquerdo; seletor de ramo e pesquisa por nome no topo direito. Em celular, duas faixas responsivas. Busca incremental por Aptidão ou Perícia, insensível a acentos e maiúsculas, sem rearranjar o grafo; selecionar resultado centraliza e consulta o nó, inclusive futuro individual sem liberar as demais ramificações. Enter escolhe o primeiro resultado; Esc fecha sugestões. Removidos campos de busca externos duplicados. Compartilhado por criador, evolução, consulta e Criar Conflito; nenhuma alteração em regras ou XP.
 
 IMPLEMENTADO: sintaxe e quatro verificações de pesquisa isolada aprovadas; teste de navegador ampliado, resultado ainda não confirmado.
+
+
+## Golpe Colossal e Domínio Psíquico — 02/12/2026
+
+**DEFINIDO (autor):** Golpe Colossal combinado com Golpe Fulminante causa também metade do dano de Pavor nos alvos adicionais atingidos. O principal conserva dano integral; os adicionais recebem metade do dano de Êxitos e, somente com Golpe Fulminante ativo, metade do dano de Pavor. Convenção: multiplicador crítico antes do arredondamento para baixo, por componente, preservando proteção Muito Pesada. DE acumulada progressiva por ordem declarada, principal prioritário; cada formação coordenada conta uma vez. Sem atingir o principal, nenhum adicional é atingido. Custos, raio, quantidade de alvos e transferência de Pavor preservados.
+
+**DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
+
+IMPLEMENTADO: comparador calcula dano adicional e progressão individual; DE coordenada total sem decomposição ainda depende de arbitragem parcial. Domínio Psíquico integrado ao catálogo, criador, mapa e concessão humanoide; tempo efetivo aplicado no compositor de magia da ficha, comparador mantém confirmação manual de preparo. Foundry não alterado. Validação de navegador pendente.
