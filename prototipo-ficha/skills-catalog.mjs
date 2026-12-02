@@ -353,7 +353,7 @@ const SKILLS=[
  [
   "recuperacao-vigorosa",
   "Recuperação Vigorosa",
-  "Vigor 3; adaptação da recuperação à nova Saúde em quatro estados PENDENTE. Custo XP PENDENTE.",
+  "Vigor 3; passiva: recupera 2 Vida por descanso longo válido somente em Saudável ou Ferido. Não concede bônus em Incapacitado ou Inconsciente, nem substitui tratamento médico. Custo XP PENDENTE.",
   null
  ],
  [
