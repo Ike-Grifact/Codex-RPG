@@ -2094,3 +2094,28 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
   position:static;flex:0 1 auto;width:100%;max-height:30dvh;margin:0;box-sizing:border-box;
  }
 }
+
+/* Controles do mapa no topo: navegação à esquerda, ramo e busca à direita. */
+.fp-gene-controls-left{position:absolute;top:12px;left:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:7px;max-width:calc(100% - 310px);touch-action:manipulation}
+.fp-gene-controls-left .fp-gene-nav-float,.fp-gene-controls-left .fp-gene-future-float,.fp-gene-controls-left .fp-gene-gesture-hint{position:static;inset:auto;max-width:none}
+.fp-gene-controls-left .fp-gene-gesture-hint{flex-basis:100%;width:max-content;max-width:100%;box-sizing:border-box}
+.fp-gene-family-jump{width:270px;max-width:calc(100% - 24px);box-sizing:border-box;gap:4px}
+.fp-gene-family-jump input{width:100%;min-width:0;min-height:38px;box-sizing:border-box;border:1px solid var(--fp-stroke);border-radius:7px;padding:7px 9px;background:var(--fp-raised);color:var(--fp-text);font:inherit;font-size:13px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.fp-gene-search-results{display:flex;flex-direction:column;max-height:min(240px,32dvh);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;gap:3px}
+.fp-gene-search-results[hidden]{display:none}
+.fp-gene-search-results button{min-height:38px;text-align:left;padding:7px;border:1px solid var(--fp-stroke);border-radius:6px;background:var(--fp-surface);color:var(--fp-text);font-size:12px;touch-action:manipulation;overflow-wrap:anywhere}
+.fp-gene-search-results button:hover,.fp-gene-search-results button:focus-visible{border-color:var(--fp-gold)}
+.fp-gene-search-results small{color:var(--fp-muted);padding:4px;font-size:10px}
+@media(max-width:760px){
+ .fp-gene-controls-left{left:8px;right:8px;top:8px;max-width:none;gap:5px;justify-content:space-between}
+ .fp-gene-controls-left .fp-gene-nav-float{padding:4px;gap:3px}
+ .fp-gene-controls-left .fp-gene-nav-float button{width:36px;height:40px}
+ .fp-gene-controls-left .fp-gene-nav-float span{min-width:32px}
+ .fp-gene-controls-left .fp-gene-future-float{padding:6px 8px;min-height:40px;font-size:11px}
+ .fp-gene-controls-left .fp-gene-gesture-hint{display:none}
+ .fp-gene-family-jump{top:64px;right:8px;width:calc(100% - 16px);max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;padding:5px}
+ .fp-gene-family-jump label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .fp-gene-family-jump select,.fp-gene-family-jump input{min-height:40px;font-size:12px}
+ .fp-gene-search-results{grid-column:1/-1}
+}
+@media(max-width:360px){.fp-gene-controls-left .fp-gene-nav-float button{width:31px}.fp-gene-controls-left .fp-gene-nav-float span{min-width:26px}.fp-gene-controls-left .fp-gene-future-float{font-size:10px;padding:6px}}
