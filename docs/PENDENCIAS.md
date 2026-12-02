@@ -208,3 +208,5 @@ DEFINIDO: substituir requisito direto Disciplina 3 por **Especialização em Dis
 Retenção automática dos dois golpes confirmada pelo autor em 02/12/2026; retirar da lista de dúvidas. Custo de ativação separado de Asura, alcance numérico e integração com comparador permanecem em revisão.
 
 Longo alcance: requisitos das três especializações definidos (não reabrir); munição de múltiplos alvos, modalidade Descarregar Tambor e validação integral do comparador permanecem em revisão.
+
+RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adicional), vínculo de Disparo Tático com trauma de Práticas. PENDENTE: compra/ativação de Golpe Traumático e Disparo Tático, limite inferior, Descarregar Tambor independente; suporte a múltiplos recipientes e famílias não parametrizadas.

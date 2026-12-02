@@ -305,3 +305,6 @@ Retenção espiritual automática: função comum para limite, custo de retenç�
 Organização autoral: mapa genético, catálogo público, catálogo da ficha, resumo do Livro e ações da ficha reorganizados; scripts do criador e mapa de consulta com versão de cache atualizada. Foundry preservado.
 
 Longo alcance: requisitos, catálogo, verbetes, mapa e resolução de DE/dano em área no comparador atualizados em branch. Validação sintática isolada; consumo de munição por alvo adicional, integração visual e regressão integral pendentes.
+
+IMPLEMENTADO: consumo em lote para projéteis de recipiente rápido no rolador e comparador, bloqueio de estoque insuficiente, débito antes das faces. Comparador mantém confirmação manual de consumo para arremessos/famílias sem estoque automatizado. Rolador individual calcula bônus e custo; resolução de alvos adicionais no comparador. Golpe Traumático e Disparo Tático exibidos sem compra/automação. Verificações isoladas de munição; validação visual e regressão integral pendentes.
+Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0–C5, estoque suficiente/insuficiente, não mutação).
