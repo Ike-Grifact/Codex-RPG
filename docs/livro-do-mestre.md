@@ -158,7 +158,7 @@ Traumas físicos: a debilitação de Práticas por armas físicas exige dano efe
 
 Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos. Não conceder o efeito automaticamente.
 
-O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+**Recuperação de Vida por Medicina.** Para recuperar Vida por tratamento médico, role Medicina com um Atributo pertinente, respeitando as combinações habilitadas. Subtraia dos Êxitos os Temores residuais não anulados (E − T). Com 5 Êxitos líquidos ou mais, o paciente recupera 1 ponto de Vida, até seu máximo. Aliados podem auxiliar pelas regras vigentes de cooperação. Cada paciente recupera no máximo 1 ponto de Vida por dia por tratamento médico, independentemente dos participantes ou dos Êxitos excedentes. Se o paciente estiver traumatizado, a Vida recuperada mediante tratamento restaura simultaneamente 1 Grau perdido de todas as Práticas, até os Graus adquiridos. A recuperação natural de Vida após tratamento continua seguindo as regras de descanso. Não há recuperação automática. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
 
 Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
 
@@ -190,11 +190,11 @@ Um cantil cheio e duas rações sustentam um personagem por dois dias e ocupam i
 | <img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Vida | 1 por dia; 2 com Recuperação Vigorosa |
 | <img src="../assets/icons/codex/status-coragem.svg" width="18" height="18" alt=""> Coragem | Grau de Vigor + 1, ou optar pelo reparo durante o descanso |
 
-Incapacitado ou Inconsciente? Antes de recuperar Vida pelo descanso, receba tratamento com sucesso em Medicina. O tratamento pode envolver vários testes; não recupera Vida automaticamente.
+Incapacitado ou Inconsciente? Antes de recuperar Vida pelo descanso, receba tratamento bem-sucedido em Medicina. O teste de tratamento recupera 1 Vida com 5 Êxitos líquidos (E − T), até 1 Vida por dia por paciente.
 
 A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando permitida. Respeite os limites máximos dos recursos. Um reparo em uma pausa separada de 1 hora não exige descanso longo nem recupera Vida ou Coragem naturalmente.
 
-PENDENTE: DE, Aptidões complementares, número, duração e frequência dos testes de tratamento; confirmar se Ferido também exige tratamento. A recuperação natural em Ferido está mantida.
+A recuperação natural em Ferido está mantida. O tratamento médico admite auxílio e tem limite de 1 Vida recuperada por dia por paciente. O tempo de atendimento e a frequência de novas tentativas após falha não são especificados.
 
 ### Reparando armaduras
 

@@ -814,7 +814,7 @@ Astronomia estuda os astros, os ciclos celestes e os fenômenos do céu. Você a
 
 *Compreender o corpo e cuidar da vida.*
 
-Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
+Medicina permite identificar enfermidades, avaliar ferimentos e realizar tratamentos. Com 5 Êxitos líquidos (E − T), o tratamento médico recupera 1 Vida por dia, no máximo, por paciente; admite auxílio. Você pode aplicar medicamentos produzidos por Alquimia, tratar traumas físicos e, com [Medicina Avançada](../pericias/medicina-avancada.html), tentar remover a condição Sangrando.
 
 **Cauterização com Fogo:** com as habilitações necessárias, você pode combinar Medicina + Disciplina + Destreza para estancar Sangrando com Queimar, sem causar dano.
 
@@ -1536,7 +1536,7 @@ Um cantil cheio e duas rações sustentam um personagem por dois dias e ocupam i
 | <img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Vida | 1 por dia; 2 com Recuperação Vigorosa |
 | <img src="../assets/icons/codex/status-coragem.svg" width="18" height="18" alt=""> Coragem | Grau de Vigor + 1, ou optar pelo reparo durante o descanso |
 
-Se estiver Saudável ou Ferido, recupere Vida pelo descanso quando permitido. Se estiver Incapacitado ou Inconsciente, primeiro receba tratamento bem-sucedido em Medicina; o tratamento pode exigir vários testes e não recupera Vida automaticamente. A dificuldade, a quantidade e a duração dos testes ainda estão em estudo; não há uma regra fixa de tratamento para esses detalhes.
+Se estiver Saudável ou Ferido, recupere Vida pelo descanso quando permitido. Se estiver Incapacitado ou Inconsciente, primeiro receba tratamento bem-sucedido em Medicina. O tratamento recupera 1 Vida com 5 Êxitos líquidos (E − T), limitado a 1 Vida por dia por paciente; não altera a recuperação natural do descanso.
 
 A Vida é recuperada independentemente da escolha entre Coragem e reparo, quando permitida. Respeite os limites máximos dos recursos. Um reparo em uma pausa separada de 1 hora não exige descanso longo nem recupera Vida ou Coragem naturalmente.
 
@@ -1574,7 +1574,7 @@ Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenç
 
 ### Tratamento e medicamentos
 
-O tratamento médico não é uma cura instantânea nem recupera Vida automaticamente. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
+**Recuperação de Vida por Medicina.** Para recuperar Vida por tratamento médico, role Medicina com um Atributo pertinente, respeitando as combinações habilitadas. Subtraia dos Êxitos os Temores residuais não anulados (E − T). Com 5 Êxitos líquidos ou mais, o paciente recupera 1 ponto de Vida, até seu máximo. Aliados podem auxiliar pelas regras vigentes de cooperação. Cada paciente recupera no máximo 1 ponto de Vida por dia por tratamento médico, independentemente dos participantes ou dos Êxitos excedentes. Se o paciente estiver traumatizado, a Vida recuperada mediante tratamento restaura simultaneamente 1 Grau perdido de todas as Práticas, até os Graus adquiridos. A recuperação natural de Vida após tratamento continua seguindo as regras de descanso. Não há recuperação automática. O Kit de Medicina inclui ervas medicinais, além de bandagens, compressas, linha e agulha. As ervas são recursos para o tratamento de enfermidades, conforme suas propriedades e as regras aplicáveis. Alquimia produz os medicamentos; Medicina orienta sua aplicação no tratamento. O processo respeita as habilitações e os procedimentos pertinentes.
 
 Quando for pertinente reunir Alquimia e Medicina em uma mesma rolagem, é necessário possuir Alquimia Avançada ou Medicina Avançada. A fonte especializada é a principal, e a combinação segue os limites vigentes, incluindo uma fonte de Atributo. A fabricação e as receitas de medicamentos são livres, a critério do Narrador, considerando a raridade dos ingredientes e componentes e o nível da doença. Não há tabela obrigatória de receitas ou raridades nesta etapa.
 
