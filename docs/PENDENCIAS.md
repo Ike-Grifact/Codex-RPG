@@ -184,3 +184,6 @@ As concessões raciais comuns, os graus automáticos e a diferença de orçament
 
 ## Artista Marcial — 02/12/2026
 Regra de crítico definida. Pendentes validação visual e E2E do seletor de manobra no comparador, inclusive alteração de dados mantidos e Desarmar; fluxo específico na ficha individual permanece manual. Não reabrir Cravar por revisão editorial. Foundry fora do escopo.
+
+## Ambidestria e especializações — 02/12/2026
+DEFINIDO: requisitos e nomes acima, incluindo alternativa Foco para Ambidestria. PENDENTE: requisitos específicos de Chicotes e validação autoral do custo de referência 1 XP; automação integral da ação combinada (duas mãos, dois usos de Disciplina, separação de dados e elevações, DE, efeito/dano/alcance de cada técnica e pagamento único de cada custo, sem duplicar crítico). A compra e o verbete estão definidos; não habilitar segunda fonte sem resolver efeitos. Validar fichas legadas, renderização desktop/celular e suíte completa; Foundry preservado.
