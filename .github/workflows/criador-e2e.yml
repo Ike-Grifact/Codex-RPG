@@ -8,6 +8,7 @@ on:
       - '.github/tests/criador-e2e.cjs'
       - '.github/tests/armadura-de-e2e.cjs'
       - '.github/tests/genetico-navegacao-e2e.cjs'
+      - '.github/tests/genetico-inspector-e2e.cjs'
       - '.github/tests/pequena-ficha-e2e.cjs'
       - '.github/tests/fichas-multiplas-e2e.cjs'
       - '.github/tests/genetico-linhagens-iniciais-e2e.cjs'
@@ -77,3 +78,21 @@ jobs:
         run: node .github/tests/criador-e2e.cjs
       - name: Testar gestos de navegacao no grafo no PC e celular
         run: node .github/tests/genetico-navegacao-e2e.cjs
+
+  inspector-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Chromium
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install chromium --with-deps
+      - name: Validar detalhes no desktop e celular independentemente dos testes de regras
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/codex-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/prototipo-ficha/ -o /dev/null && break; sleep 1; done
+          node .github/tests/genetico-inspector-e2e.cjs
