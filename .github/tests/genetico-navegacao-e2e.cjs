@@ -71,11 +71,31 @@ const create=async page=>{
   const all=await checkGeneSpacing(map,"Ramificações futuras");
   assert(all.skills>=normal.skills,"Alternar ramificações futuras reduziu os nós");
   assert(all.families.length>=10,"Constelações temáticas ausentes: "+JSON.stringify(all.families));
-  const expected={terra:"elementos","pericia-druidica":"natureza",
-   "domar-criatura-grande":"natureza","disparo-tatico":"disparos",
-   "criar-antidoto":"alquimia","furtividade-avancada":"furtividade","invocacao-elemental":"elementos"};
+  const expected={terra:"artesao",fogo:"artesao",agua:"artesao",vento:"artesao",sagrado:"artesao",veneno:"artesao",sangue:"artesao",trevas:"artesao",
+   "pericia-druidica":"conjuracao","improviso":"conjuracao","mestre":"conjuracao",
+   "transformacao-elemental":"conjuracao","mudanca-elemental":"conjuracao","sentido-elemental":"conjuracao",
+   "domar-criatura-grande":"influencia","montar":"influencia","pericia-montaria":"influencia","montaria-epica":"influencia",
+   "disparo-tatico":"disparos","armas-fogo":"armas-fogo","saque-rapido":"armas",
+   "medicina-avancada":"conhecimentos-avancados","criar-antidoto":"alquimia",
+   "furtividade-avancada":"furtividade","invocacao-elemental":"conjuracao"};
   for(const [id,family] of Object.entries(expected))
    assert(all.placements[id]===family,"Constelação incorreta: "+id+" -> "+all.placements[id]);
+  const placement=await map.evaluate(root=>{
+   const boxes=Object.fromEntries([...root.querySelectorAll(".fp-gene-constellation")].map(g=>[g.dataset.geneFamily,g.querySelector("rect").getBBox().toJSON()]));
+   const point=(id,family)=>{const n=root.querySelector('.fp-gene-skill[data-gene-id="'+id+'"][data-gene-family="'+family+'"] .fp-gene-dot');return {x:Number(n.getAttribute("cx")),y:Number(n.getAttribute("cy"))};};
+   const source=(id)=>root.querySelector('.fp-gene-card[data-gene-id="'+id+'"]').getBBox().toJSON();
+   return {boxes,knowledge:source("know:protecao"),practice:source("practice:atletismo"),top:source("attr:forca"),bottom:source("attr:vigor"),
+    prov:point("provocacao-sofisticada","influencia"),mount:point("montar","influencia"),domar:point("domar-criatura-pequena","influencia"),
+    saque:point("saque-rapido","armas"),golpe:point("golpe-fulminante","armas")};
+  });
+  const {boxes,knowledge,practice,top,bottom,prov,mount,domar,saque,golpe}=placement;
+  for(const id of ["escudos","alquimia","conhecimentos-avancados"])assert(boxes[id].x+boxes[id].width<knowledge.x,id+" não está à esquerda");
+  for(const id of ["atletismo","armas","disparos","armas-fogo","psiquico","conjuracao","furtividade","artesao","apresentacao","coleta"])assert(boxes[id].x>practice.x+practice.width,id+" não está à direita");
+  assert(boxes.raciais.y+boxes.raciais.height<top.y,"Raciais não estão acima");
+  for(const id of ["recuperacao","influencia"])assert(boxes[id].y>bottom.y+bottom.height,id+" não está abaixo");
+  assert(boxes.armas.y<boxes.psiquico.y&&boxes.psiquico.y<boxes.conjuracao.y,"Psíquico deve ficar entre corpo a corpo e conjuração");
+  assert(prov.y<mount.y&&mount.y<domar.y,"Influência deve seguir provocação, montaria, domar");
+  assert(saque.y===golpe.y&&saque.x<golpe.x,"Saque Rápido deve preceder Golpe Fulminante");
   // Domar e Druídica são Perícias separadas, sem aresta de progressão entre elas.
   const druidDomarEdges=await map.evaluate(root=>[...root.querySelectorAll(".fp-gene-skill-link")].filter(edge=>{
    const a=edge.getAttribute("data-gene-from"),b=edge.getAttribute("data-gene-to");
