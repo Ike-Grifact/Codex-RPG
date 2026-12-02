@@ -1,8 +1,8 @@
 /* Rolagem básica de criaturas do Criar Conflito.
    Reutiliza as faces e a resolução oficiais do Foundry. Sem automação de alvos,
    dano corporal, transferência de Pavor residual ou iniciação de turnos. */
-import {sourceDice,faceSymbols,isCriticalFace,resolveRoll,buildPool,keepLimit,SITUATIONS,narratorCap} from "./codex-rules.mjs?v=20261202-endgame";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,ADVANCED_SOURCE_DEFS,isHumanoidKind,humanoidHasFocus,humanoidSkillRequirement,toSystem,stats} from "./rules.mjs?v=20261202-endgame";
+import {sourceDice,faceSymbols,isCriticalFace,resolveRoll,buildPool,keepLimit,SITUATIONS,narratorCap} from "./codex-rules.mjs?v=20261202-g6-auto";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,ADVANCED_SOURCE_DEFS,isHumanoidKind,humanoidHasFocus,humanoidSkillRequirement,toSystem,stats} from "./rules.mjs?v=20261202-g6-auto";
 
 const keys=new Set(ATTRIBUTES.map(([key])=>key));
 export {faceSymbols,isCriticalFace,SITUATIONS};
@@ -43,7 +43,7 @@ export function previewHumanoidRoll(unit,rolled,keptIds,options={}){
  const cost=Number(paidExtraKeep)+Number(!!options.stepDieId);
  if(!Array.isArray(rolled)||rolled.length<2||rolled.length>9||new Set(rolled.map(d=>d.id)).size!==rolled.length)
   return {ok:false,error:"Pilha de dados inválida."};
- if(!Number.isInteger(de)||de<0||de>30)return {ok:false,error:"Informe DE entre 0 e 30."};
+ if(!Number.isInteger(de)||de<0||de>31)return {ok:false,error:"Informe DE entre 0 e 31 (31 apenas para defesa monstruosa bruta)."};
  if(!Object.hasOwn(SITUATIONS,situation))return {ok:false,error:"Modificador de situação desconhecido."};
  if(kept.length<1||kept.length>limit)return {ok:false,error:"Escolha de 1 até "+limit+" dados mantidos neste Marco."};
  if(cost>Number(unit.pavorLocal||0))return {ok:false,error:"Pavor local insuficiente para retenção e elevação ("+cost+"P)."};
@@ -120,7 +120,7 @@ export function previewCreatureRoll(unit,rolled,keptIds,options={}){
  if(!unit||isHumanoidKind(unit.kind))return {ok:false,error:"Este simulador é para criaturas não humanoides."};
  if(!Array.isArray(rolled)||rolled.length<2||rolled.length>9||new Set(rolled.map(d=>d.id)).size!==rolled.length)
   return {ok:false,error:"Pilha de dados inválida."};
- if(!Number.isInteger(de)||de<0||de>30)return {ok:false,error:"Informe DE entre 0 e 30."};
+ if(!Number.isInteger(de)||de<0||de>31)return {ok:false,error:"Informe DE entre 0 e 31 (31 apenas para defesa monstruosa bruta)."};
  if(!Object.hasOwn(SITUATIONS,situation))return {ok:false,error:"Modificador de situação desconhecido."};
  if(count<1||count>Math.min(cap,Number(unit?.keep||2)))return {ok:false,error:"Selecione até "+Math.min(cap,Number(unit?.keep||2))+" dados mantidos."};
  if(kept.some(id=>!rolled.some(d=>d.id===id)))return {ok:false,error:"Um dado mantido não pertence à pilha."};
