@@ -329,3 +329,7 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — Nomes de exibição das quatro especializações de longo alcance/arremesso atualizados nos catálogos e no mapa genético; IDs, slugs, compra e mecânicas preservados. Validação estrutural, sem teste visual de navegador.
+
+
+## Trajetória e cobertura — 02/12/2026
+NÃO IMPLEMENTADO nesta revisão: seleção de criatura intermediária, disparo indireto exclusivo de arcos com alcance efetivo/ausência de Furtividade/cobertura livre, bloqueio de trajetória e precedência obrigatória de Golpe de Sorte sobre Vantagens. O comparador não contém mapa, distância nem cobertura estruturados; o seletor situacional não expõe o estado `luck` embora o motor comum o possua. A validação de vantagens automáticas, afinidade e bônus não classificados como Vantagem exige revisão transversal. Sem alterar o motor, catálogos de itens ou Foundry. Regra definida no Livro HTML e na página de Mecânicas; publicação e testes de navegador pendentes.
