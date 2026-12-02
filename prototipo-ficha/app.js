@@ -470,7 +470,7 @@ const SKILLS=[
  [
   "maestria-manejo-duplo",
   "Ambidestria",
-  "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas ou foco e arma, ou dois focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
+  "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas e focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
   1
  ],
  [
@@ -590,7 +590,7 @@ const SKILLS=[
  [
   "maestria-martelos",
   "Especialização em Maças",
-  "1 XP. Compra: Força 3 + Destreza 1 + Vigor 1. Especialização passiva, sem custo próprio de ativação. Ataque com martelo, maça ou clava e Perícia em Armas do peso: acerto comum ativa 1 característica gratuitamente; crítico ativa 2 características diferentes gratuitamente e pode gastar 1 Coragem para uma terceira, se a arma possuir três. A Perícia do peso é requisito da ativação, não da compra. Sem acerto, sem gratuidade; não cria características ou dano extra.",
+  "1 XP. Compra: Força 3 + Destreza 1 + Vigor 1 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva, sem custo próprio de ativação. Ataque com martelo, maça ou clava e Perícia em Armas do peso: acerto comum ativa 1 característica gratuitamente; crítico ativa 2 características diferentes gratuitamente e pode gastar 1 Coragem para uma terceira, se a arma possuir três. A Perícia do peso é requisito da ativação, não da compra. Sem acerto, sem gratuidade; não cria características ou dano extra.",
   1
  ],
  [
@@ -1538,7 +1538,7 @@ const CARD_BRIEFS={
  "disparo-tatico": "O autor confirmou compatibilidade com Perícia em Arremesso de Armas. Requisitos completos, custo, efeitos e ativação ainda PENDENTES. Não habilitar compra nem automatizar efeitos.…",
  "armas-fogo": "Crítico ativa UMA característica escolhida gratuitamente; acerto normal custa 1 Coragem. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escope…",
  "golpe-baixo": "Técnica somática: chutar ponto vulnerável, jogar terra nos olhos e outros golpes desleais. Ao acertar aplica Desvantagem (−1A) por 1 rodada. Contra inimigos com Inteligência grau ZERO, o inimigo ignora Provocar e fixa quem aplicou Golpe Baixo como alvo até que um dos dois seja eliminado, m…",
- "maestria-manejo-duplo": "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas ou foco e arma, ou dois focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
+ "maestria-manejo-duplo": "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas e focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
  "furtividade": "Ao usar Furtividade como fonte do teste, recebe +1A automaticamente e sem custo. Cumulativa com outras Vantagens legítimas como Concentrado, mas cada símbolo A só pode ser gasto uma vez. Alguns inimigos são IMUNES a Furtividade; vantagens não anulam essa imunidade nem garantem ocultação.…",
  "furtividade-avancada": "Em teste com Furtividade habilita terceira fonte pertinente com seus dados comprados, respeitando teto de dados rolados e mantidos e confirmação do Narrador. Não concede +1E automático nem modifica fonte sem pertinência. Funciona em combinação Furtividade + Atributo + complemento e permite…",
  "medicina-avancada": "Medicina 3, 1 XP. Com Medicina predominante, combina Medicina + Atributo + complemento pertinente. Ao tratar Sangrando, teste contra a DE defensiva do alvo com Desvantagem (−1A); sucesso remove Sangrando.",
@@ -1549,7 +1549,7 @@ const CARD_BRIEFS={
  "erudicao-avancada": "1 XP; requisito Erudição 3. Com Erudição como fonte principal, permite uma terceira fonte pertinente, até três no total. Efeitos específicos diferentes desse benefício não definidos.",
  "atletismo-avancado": "1 XP; requisito Atletismo 3. Com Atletismo como fonte principal, permite uma terceira fonte pertinente, até três no total. Efeitos específicos diferentes desse benefício não definidos.",
  "artesao-avancado": "1 XP; requisito Artesão 3. Com Artesão como fonte principal, permite uma terceira fonte pertinente, até três no total. Efeitos específicos diferentes desse benefício não definidos.",
- "maestria-martelos": "1 XP; compra: Força 3 + Destreza 1 + Vigor 1. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
+ "maestria-martelos": "1 XP; compra: Força 3 + Destreza 1 + Vigor 1 + uma Perícia de peso. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
  "maestria-adagas":"1 XP; compra: Agilidade 2 + Destreza 2. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
  "maestria-espadas":"1 XP; compra: Força 2 + Destreza 2. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
  "maestria-machados":"1 XP; compra: Força 2 + Destreza 1. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
@@ -2828,7 +2828,7 @@ function skillReq(id,s=state){
  if(id==="maestria-arremesso-armas"&&(!["armas-leves","armas-medias","armas-pesadas"].some(has)||strength<2||dex<2||agi<1))return"Requer Armas Leves OU Médias OU Pesadas, Força 2, Destreza 2 e Agilidade 1.";
  if(["recuperacao-vigorosa","instinto-sobrevivencia"].includes(id)&&vig<3)return"Requer Vigor 3; custo XP pendente.";
  if(id==="recuperacao-movimento"&&(vig<6||!has("recuperacao-vigorosa")))return"Requer Recuperação Vigorosa e Vigor 6; custo XP pendente.";
- if(id==="manejo-perfeito"&&(!has("disciplina-avancada")||disc<3||dex<2||!WEIGHT_SKILL_IDS.some(has)||!MELEE_MASTERY_IDS.some(has)))return "Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo.";
+ if(id==="manejo-perfeito"&&(!has("disciplina-avancada")||disc<3||dex<2||!WEIGHT_SKILL_IDS.some(has)||!MELEE_MASTERY_IDS.some(m=>has(m)&&!skillReq(m,s))))return "Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo.";
  if(id==="maestria-manejo-duplo"&&(dex<4||agi<1||disc<3||!has("disciplina-avancada")||!["armas-leves","armas-medias","armas-pesadas","maestria-arremesso-armas","armas-fogo","armas-longo-alcance","criar-item-foco-magia"].some(has)))return "Requer Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia).";
  
  if(id==="montar"&&(s.attributes.influencia||0)<2)return"Requer Influência grau 2.";
