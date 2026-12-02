@@ -294,7 +294,7 @@ PENDENTE: confirmar a métrica para ataques contra alvos inicialmente sem armadu
 
 ## Críticos de inimigos e monstros
 
-Inimigos recuperam Pavor no lugar da Coragem pela regra de proporção 1:1. Todos os dados mantidos devem estar em suas faces críticas, com mínimo de dois. O Pavor gerado preenche primeiro a reserva local; o excedente vai à reserva pública, respeitando os tetos, sem duplicação.
+Inimigos recuperam Pavor no lugar da Coragem pela regra de proporção 1:1. Todos os dados mantidos devem estar em suas faces críticas, com mínimo de dois. O grau máximo de crítico é 4, inclusive para monstros extraordinários G6. Se todos os cinco ou seis dados mantidos estiverem em faces críticas, aplique os benefícios do Crítico 4 uma única vez; todos os símbolos naturais dos dados mantidos continuam válidos. Um dado mantido fora de sua face crítica invalida o crítico convencional. Os perigos ambientais preservam sua exceção própria. O Pavor gerado preenche primeiro a reserva local; o excedente vai à reserva pública, respeitando os tetos, sem duplicação.
 
 | Dados críticos mantidos | Pavor recuperado | Outros benefícios |
 |---:|---:|---|
@@ -587,7 +587,7 @@ Role até nove dados de fontes pertinentes. O monstro G6 mantém dois dados natu
 
 Para um encontro Normal, utilize como referência o XP total do grupo: três jogadores de nível 20 correspondem a 780 XP e cinco, a 1.300 XP. A distribuição do XP, os recursos e as oportunidades de ação importam tanto quanto o orçamento. Um chefe deve poder apresentar uma defesa que torne a ação de uma dupla praticamente inviável, incentivando a convocação de um terceiro participante por Antecipar. Isso não proíbe duplas de tentar nem concede três ações automáticas ao chefe.
 
-**Em revisão:** Teto de DE natural monstruosa (30 em estudo), limites de críticos com mais de quatro dados mantidos, Integridade de Graus superiores, humanoides monstruosos e validação da duração dos encontros. A DE coordenada continua sujeita ao seu teto próprio de 30.
+**Em revisão:** Teto de DE natural monstruosa (30 em estudo), Integridade de Graus superiores, humanoides monstruosos e validação da duração dos encontros. A DE coordenada continua sujeita ao seu teto próprio de 30.
 
 Um chefe com três cabeças que dispara fogo três vezes representa contribuições distintas, resolvidas separadamente conforme os custos e turnos aplicáveis. Um único ataque monstruoso conserva seu dano integral. Ter três cabeças não concede ações gratuitas.
 
