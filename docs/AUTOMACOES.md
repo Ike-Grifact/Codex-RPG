@@ -255,3 +255,10 @@ IMPLEMENTADO na branch `ui/codex-genetico-aptidoes-20261202` ([PR #248](https://
 ## Especialização em Chicotes e painel do Codex Genético — 02/12/2026
 
 IMPLEMENTADO na revisão: aquisição de Chicotes por 1 XP com Destreza 3, Agilidade 1 e uma Perícia de peso, inclusive compra conjunta no criador e humanoides; comparador valida graus e conserva habilitação do peso exato. Verbete, catálogo, livro e apresentação sincronizados. Painel de detalhes confinado ao mapa, com corpo rolável único, cabeçalho e link do verbete separados da rolagem; correção específica para evolução. Nenhum ID, ficha salva ou regra de outros efeitos foi alterado. Validação real de navegador e publicação devem ser confirmadas separadamente.
+
+
+## Codex Genético — largura e modo tela cheia (02/12/2026)
+
+Decisão visual do autor: aproveitar as bordas do navegador e retirar controles duplicados. Criador e evolução expandem a largura somente na visualização genética; barra única no mapa com zoom, centralização, futuras ramificações e tela cheia. O seletor oferece visão geral de todo o mapa. Tela cheia nativa quando disponível e modo expandido no navegador como fallback; Esc ou botão para sair. Orçamento e confirmação/descarte de XP permanecem no mesmo contêiner, sem clonar compras. Na criação, confirmar pode reconstruir a etapa e encerrar a tela cheia. Consulta do Livro e mapa de conflito usam a mesma navegação. Regras, IDs, persistência e Foundry inalterados.
+
+IMPLEMENTADO; teste independente de navegador ampliado para verificar largura, tela cheia nativa/alternativa, saldo, descarte, detalhes e link. A execução anterior do teste de inspector falhou na navegação da etapa de VT (não chegou a verificar o painel); fluxo corrigido. Validação no navegador deve ser confirmada pelo resultado do workflow.
