@@ -48,3 +48,7 @@ Separar tipo e custo de ativação do XP. Perícia passiva não exige custo pró
 ## Símbolos em linha (23/11/2026)
 
 **DEFINIDO — apresentação visual:** quantidades de Coragem usam o SVG oficial `assets/icons/codex/status-coragem.svg` (escudo com chama). Antecipar usa `assets/icons/codex/status-antecipar.svg`: apenas a runa Ansuz, sem contorno ou fundo, no azul `#2369BB`. Preservar a quantidade e o nome textual, inclusive sinais negativos. Aplicar nos benefícios e custos de ativação dos verbetes, catálogo e Codex Genético. Não alterar os ícones de dados, nem custos ou efeitos de regras.
+
+
+## Sinergias e combinações (02/12/2026)
+**DEFINIDO — padrão editorial solicitado pelo autor:** quando o verbete autorizar expressamente combinação com outra Perícia, destacar uma seção Sinergias após Benefícios e condições de uso, antes das referências. Cada item traz link para a Perícia, custo adicional ou custo próprio (se houver) e efeito concreto da combinação; explicitar restrições de equipamento, alvo, declaração e limites relevantes. Sinergia não é requisito de compra nem simples afinidade temática. Perícias relacionadas permanecem referências. Não criar combinações, custos, cumulatividade ou dispensas por inferência; não repetir o mesmo efeito em dois blocos. Usar CSS compartilhado, tema claro/escuro e layout móvel. Aplicação inicial: Disparo Elemental, Fulminante, Violento e Múltiplo, Golpe Fulminante e Colossal, Pugilismo, Artista Marcial e Ambidestria. Sem alteração de mecânicas ou automações. Migração dos demais verbetes conforme revisão de regras.
