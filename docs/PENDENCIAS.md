@@ -216,3 +216,6 @@ RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adici
 
 
 02/12/2026 — RESOLVIDO: Golpe Traumático e Disparo Tático custam 1 XP cada; piso de Grau 0 (1d6); Medicina e recuperação normal da Vida restauram trauma na proporção 1 Grau por ponto efetivamente recuperado, até o Grau adquirido. As pendências anteriores de XP, limite inferior e recuperação estão encerradas. PENDENTE apenas quanto ao trauma: distribuição de recuperação em múltiplas Práticas afetadas. Automação e regressão são tarefas de implementação.
+
+
+02/12/2026 — RESOLVIDO: escopo generalizado do trauma (todas as Práticas) e recuperação simultânea de todas as Práticas, condicionada ao tratamento com Medicina, 1 Grau por Vida recuperada. Revogada a pendência de distribuição de recuperação. Não há escolha de Prática. A definição específica do procedimento/DE médico não foi modificada. Automação é tarefa de implementação.

@@ -314,3 +314,6 @@ Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0�
 
 
 02/12/2026 — IMPLEMENTADO: custos de 1 XP em Golpe Traumático e Disparo Tático nos dois catálogos, removido bloqueio incondicional e mantidos os requisitos. Verificação estrutural dos custos e 88 combinações de requisitos por modelo em teste isolado equivalente. NÃO IMPLEMENTADO: ativação nos roladores, aplicação do trauma, piso 1d6 nas rolagens afetadas e restauração automática por cura. Navegador e regressão integral pendentes. Foundry não alterado.
+
+
+02/12/2026 — Trauma generalizado: verbetes, Livro do Jogador e textos de catálogo/criador atualizados; aquisição de 1 XP e requisitos preservados. NÃO IMPLEMENTADO: ativação, debilitação simultânea de todas as Práticas, piso G0, estado de tratamento médico e recuperação simultânea por Vida recuperada. Não reduzir Graus comprados nem XP. Validar rolagens e simulador após implementar; Foundry inalterado.
