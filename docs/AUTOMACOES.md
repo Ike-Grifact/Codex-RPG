@@ -345,3 +345,6 @@ DEFINIDO em SRD-ATUAL: d20 final, limite de um d20 rolado por jogador, coordena�
 
 ## Endgame — revisão autoral de 02/12/2026
 NÃO IMPLEMENTADO nesta revisão documental: substituir limite G6 de 9 por 6 mantidos, custo de conversão por 60 XP, Atributo efetivo = 3 × Grau + conversões para Vida/DE de monstros extraordinários. Preservar os 2 mantidos naturais, custo por adicional e reserva de 8T. Não aplicar teto defensivo monstruoso de 30 automaticamente enquanto em estudo. Implementação anterior do d20 final preservada; continuam pendentes as demais automações de endgame, validação de fichas, combate e navegador. Sem alteração de site, motores, Foundry ou publicação na main.
+
+
+02/12/2026 — IMPLEMENTADO editorialmente na branch de balanceamento: `livro.html` (5c65cc3), MD Jogador (1cded51), MD Mestre (897ffe9), `mecanicas/index.html` (f1cf680). Conferência de âncoras e redirecionamento, limites, fórmulas (34/28 e 35/31) e presença das regras de dano individual nos dois capítulos, MD e Mecânicas aprovada. NÃO IMPLEMENTADO nesta etapa: compra de conversões, retenção G6, valores derivados monstruosos, coordenação/DE e dano conjunto nos motores. Sem navegador, regressão integral, Foundry ou publicação na main.
