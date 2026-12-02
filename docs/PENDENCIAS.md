@@ -178,3 +178,6 @@ DIVERGÊNCIA DE IMPLEMENTAÇÃO (não design): v0.132 aprova Armas de Fogo e Tra
 
 ## Distribuição de XP racial — 01/12/2026
 A decisão acima resolve a divergência de concessões v0.132 nos criadores. PENDENTE: validação de fichas antigas (incluindo Sagrado como escolha única e novo custo de Trevas), conferência visual desktop/celular e política de migração no Foundry (fora do escopo). Testar equilíbrio assimétrico no nível 1. Relação entre Transfusão prévia e uso da Transfusão Sanguinária permanece pendente; a aquisição racial é DEFINIDA.
+
+## Linhagens — 02/12/2026
+As concessões raciais comuns, os graus automáticos e a diferença de orçamento foram revogados; ver decisão de 02/12/2026. Independência de Transfusão Sanguinária e Explosão Rúnica em relação à compra de Perícias comuns definida; procedimento complementar de Transfusão (teste, alcance, oportunidade e custos) permanece pendente. Validar migração das fichas reais, saldos negativos e dependências legadas, renderização desktop/celular, importação/exportação e suíte completa. Não se presume equivalência de poder racial; avaliar descontos, fisiologia e restrições no playtest. Foundry fora do escopo.

@@ -27,10 +27,10 @@ const TRAIN_COST=[0,2,4,8,16,32,64];
 const TRAIN_DISCOUNT=[0,1,3,6,9,18,32];
 const TRAIN_ELEVATED=[0,3,6,12,24,48,96];
 const RACES={
- humano:["Humano","Perseverança Humana, Perícia em Armas de Fogo e Especialização em Armas de Fogo gratuitas desde a criação.","Sem custos raciais adicionais."],
- lucker_sangue:["Lucker de Sangue","Perícia em Elemento Sangue e Transfusão Sanguinária gratuitas desde a criação; Transfusão Sanguinária exclusiva desta linhagem.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
- lucker_puro:["Lucker Puro","Criar Item de Foco e Magia custa 0 XP somente após cumprir Disciplina 1, Inteligência 1 e Artesão 1; Sagrado gratuito e mais um elemento básico gratuito à escolha: Fogo, Água, Ar ou Terra. Veneno, Sangue e Trevas não são opções iniciais.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
- runa_espinhos:["Runa Espinhos","16 XP iniciais (1 XP adicional racial). Pugilismo, Criar Item de Foco e Magia, um elemento (Ar/Água/Terra/Fogo) e Explosão Rúnica gratuitos. Você não possui sangue convencional: o elemento da Perícia gratuita escolhida na criação define sua essência corporal (Sangue Elemental). É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente. Não pode usar armadura física; pode equipar escudos físicos normalmente.","Vigor/Força: desconto; Agilidade/Destreza: faixa elevada."]
+ humano:["Humano","Perseverança Humana e Especialização em Armas de Fogo gratuitas. Adquira Armas de Fogo normalmente para usar a Especialização.","Sem custos raciais adicionais."],
+ lucker_sangue:["Lucker de Sangue","Transfusão Sanguinária exclusiva e gratuita; não exige outras Perícias. Elemento Sangue é adquirido normalmente.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
+ lucker_puro:["Lucker Puro","Longevidade racial; Perícias comuns são adquiridas normalmente.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
+ runa_espinhos:["Runa Espinhos","Explosão Rúnica inata e gratuita; não exige outras Perícias. Você não possui sangue convencional: escolha Ar, Água, Terra ou Fogo como essência corporal (Sangue Elemental), sem adquirir a Perícia correspondente. É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente. Não pode usar armadura física; pode equipar escudos físicos normalmente.","Vigor/Força: desconto; Agilidade/Destreza: faixa elevada."]
 };
 // Lucker Puro: Sagrado automático + escolha de um elemento básico.
 // Vento é o identificador interno da Perícia em Ar.
@@ -45,15 +45,12 @@ function runeShieldBarrier(successes,pavores){
  return {E:E+pairs,P:P%2,de:E+pairs+P%2,integrity:E+pairs+P%2,convertedPairs:pairs};
 }
 function racialGrants(s=state){
- if(s.race==="humano")return ["armas-fogo","maestria-armas-fogo"];
- if(s.race==="lucker_sangue")return ["sangue","transfusao-sanguinaria"];
- if(s.race==="lucker_puro")return ["sagrado",...(PURE_ELEMENTS.some(([id])=>id===s.pureElement)?[s.pureElement]:[])];
- if(s.race==="runa_espinhos")return ["pugilismo","criar-item-foco-magia","explosao-runica",
-  ...((s.runeElements||[]).slice(0,1).filter(id=>RUNE_ELEMENTS.some(([k])=>k===id)))];
+ if(s.race==="humano")return ["maestria-armas-fogo"];
+ if(s.race==="lucker_sangue")return ["transfusao-sanguinaria"];
+ if(s.race==="runa_espinhos")return ["explosao-runica"];
  return [];
 }
-// Lucker Puro isenta somente o preço de Foco: requisitos e compra permanecem.
-function skillXpCost(id,baseCost,s=state){return racialGrants(s).includes(id)||(s.race==="lucker_puro"&&id==="criar-item-foco-magia")?0:baseCost;}
+function skillXpCost(id,baseCost,s=state){return racialGrants(s).includes(id)?0:baseCost;}
 function ownsSkill(id,s=state){
  if(id==="explosao-runica")return s.race==="runa_espinhos";
  if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return false;
@@ -106,34 +103,20 @@ function racialStartingAttributes(race){
  if(race==="runa_espinhos")return ["vigor","forca"];
  return [];
 }
-function applyRacialStartingAttributes(s,preserve=[]){
- const favored=racialStartingAttributes(s.race);
- const previous=Array.isArray(s.racialInitialAttributes)?s.racialInitialAttributes:[];
- const keep=new Set(preserve);
- // Remover apenas concessões registradas de uma raça anterior. Graus elevados,
- // escolhas explícitas de início e compras manuais continuam na ficha.
- for(const key of previous){
-  if(!favored.includes(key)&&(s.attributes[key]||0)===1&&!keep.has(key))s.attributes[key]=0;
- }
- const granted=previous.filter(key=>favored.includes(key)&&(s.attributes[key]||0)>=1);
- for(const key of favored){
-  if((s.attributes[key]||0)<1){s.attributes[key]=1;granted.push(key);}
- }
- s.racialInitialAttributes=[...new Set(granted)];
+function applyRacialStartingAttributes(s){
+ // Graus comprados ou registrados permanecem; a origem só altera o custo.
+ s.racialInitialAttributes=[];
  return s;
 }
-function isRacialGradeOne(group,key,s=state){
- return group==="attr"&&racialStartingAttributes(s.race).includes(key);
-}
+function isRacialGradeOne(group,key,s=state){return false;}
 function raceChoicesComplete(s=state){
- return s.race==="lucker_puro"?PURE_ELEMENTS.some(([id])=>id===s.pureElement):
- s.race==="runa_espinhos"?RUNE_ELEMENTS.some(([id])=>id===s.runeElements?.[0]):true;
+ return s.race!=="runa_espinhos"||RUNE_ELEMENTS.some(([id])=>id===s.runeElements?.[0]);
 }
 function raceCaution(s=state){return "";} // Nenhum multiplicador racial pendente na v0.56.
 
 const CREATE_BUDGET={attr:15,training:15,skills:15,total:15}; // DEFINIDO PARA PLAYTEST (21/11/2026): 15 XP globais; após compras mínimas 1+2 XP, saldo livre.
 const XP_LEVEL_REFERENCE=[0,15,28,37,46,56,66,77,88,100,112,125,138,152,166,181,196,212,228,245,260]; // DEFINIDO PARA O PLAYTEST (21/11/2026): 15 XP no nível 1 e teto acumulado 260 XP no nível 20; demais níveis preservados.
-function initialXP(s=state){return CREATE_BUDGET.total+Number(s.race==="runa_espinhos");}
+function initialXP(s=state){return CREATE_BUDGET.total;}
 function maxEarnedXP(s=state){return XP_LEVEL_REFERENCE[20]-initialXP(s);} // Preserva teto 260.
 // Todas as especializações Avançadas de Conhecimentos e Práticas exigem Grau 3
 // na respectiva fonte e custam 1 XP; outras exigências históricas permanecem.
@@ -514,7 +497,7 @@ const SKILLS=[
  [
   "transfusao-sanguinaria",
   "Transfusão Sanguinária (exclusiva Lucker de Sangue)",
-  "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Não concede Transfusão separadamente; exigência de Transfusão prévia para uso permanece pendente. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+  "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Criar Item de Foco e Magia. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
   0
  ],
  [
@@ -1535,7 +1518,7 @@ const CARD_BRIEFS={
  "criar-antidoto": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos f…",
  "criar-veneno": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se…",
  "transfusao": "Perícia separada, utilizável em combate: transfere exatamente 1 Vida do Hemomante ao aliado ou leva Antídoto à distância consumindo doses.",
- "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 0 XP; concedida na criação. Conjuração ativa; 3 marcas inimigas por 1 Vida; compra prévia de Transfusão pendente.",
+ "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 0 XP; concedida na criação. Conjuração ativa; 3 marcas inimigas por 1 Vida; não exige Perícias comuns; procedimento complementar em revisão.",
  "fogo": "SRD v0.76: G1 disparo convencional; G2 Queimar causa E+P à Integridade; G3 Derreter mantém esse dano e acrescenta só 1 Vida direta, não dobrada no crítico. Áreas e custos mantidos; validação dos Graus pelo Narrador.",
  "agua": "Manipula água, produz congelamento leve e abre efeitos de perfuração nos Graus superiores, com os custos pertinentes.",
  "vento": "Manipula deslocamento e correntes de ar, incluindo autoempurrão, formas em L e X e outras curvas por caminhos abertos para tirar alvos de cobertura; alcance, DE e procedimentos pendentes.",
@@ -2120,7 +2103,7 @@ const same=(a,b)=>!!a&&!!b&&key(a)===key(b);
 const pad=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
 const getId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.floor(Math.random()*1e6);
 function defaultState(){return{
- schema:"codex-html-playtest-v1",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
+ schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
@@ -2362,7 +2345,7 @@ function load(){
   // Persistir mudanças somente quando a ficha realmente precisou ser corrigida,
   // evitando repetir remoção/aviso sem necessidade. XP é recontado nas compras.
   save();
-  toast(racialElementMigrated?"Lucker Puro: Sangue, Trevas e Veneno não são mais elementos iniciais gratuitos. Sagrado é gratuito; escolha Fogo, Água, Ar ou Terra; Perícias compradas foram preservadas.":racialGrantMigrated?"Lucker Puro corrigido: Inteligência + Destreza G1 gratuitos; Influência manual preservada.":migrated?"Ficha do antigo criador migrada. Dados originais preservados; confira as anotações.":
+  toast(racialElementMigrated?"Lucker Puro: Perícias comuns não são mais concessões iniciais; compras registradas foram preservadas.":racialGrantMigrated?"Lucker Puro: revise os graus registrados; Atributos favorecidos G1 custam 0 XP.":migrated?"Ficha do antigo criador migrada. Dados originais preservados; confira as anotações.":
    "Perícia descontinuada removida da ficha. XP investido liberado para redistribuição.");
  }
 }
@@ -2392,16 +2375,10 @@ function normalize(v){
  for(const group of Object.keys(GROUPS)){
   for(const [id] of GROUPS[group])s[SOURCE_PROPS[group]][id]=clamp(Math.floor(v[SOURCE_PROPS[group]]?.[id]||0),0,6);
  }
- const oldGrants=Array.isArray(v.racialInitialAttributes)?[...new Set(v.racialInitialAttributes)]:[];
- // v0.61 concedia Influência G1 indevidamente ao Lucker Puro. Corrigir SOMENTE
- // quando o marcador confirma que o G1 veio da origem; preservar Influência
- // comprada manualmente ou seus avanços G2+.
- const oldPureInfluence=s.race==="lucker_puro"&&oldGrants.includes("influencia");
- if(oldPureInfluence&&(s.attributes.influencia||0)===1)s.attributes.influencia=0;
- const newDexGrant=oldPureInfluence&&(s.attributes.destreza||0)<1;
- if(newDexGrant)s.attributes.destreza=1;
- s.racialInitialAttributes=oldGrants.filter(id=>racialStartingAttributes(s.race).includes(id)&&(s.attributes[id]||0)>0);
- if(newDexGrant)s.racialInitialAttributes.push("destreza");
+ s.racialInitialAttributes=[]; // Graus registrados preservados; nenhum grau novo automático.
+ if(v.racialRulesRevision!=="2026-12-02"&&!s.notes.includes("Revisão de linhagens (02/12/2026):")&&(v.creationLocked||v.name||Object.values(v.attributes||{}).some(Boolean)||v.skills?.length)){
+  s.notes=(s.notes+"\nRevisão de linhagens (02/12/2026): orçamento inicial de 15 XP para todas. Graus e compras registradas preservados; antigas concessões comuns não são mais gratuitas. Confira saldo e requisitos; Perícias apenas concedidas, sem compra registrada, precisam ser adquiridas se desejadas.").trim().slice(0,5000);
+ }
  // v0.87: "arma-certa" era uma duplicata de Manejo Perfeito. Migrar o ID legado
  // antes de filtrar SKILLS, deduplicando compras sem cobrar XP duas vezes.
  const rawSkills=Array.isArray(v.skills)?[...new Set(v.skills.filter(x=>typeof x==="string").map(x=>x==="arma-certa"?"manejo-perfeito":x==="maestria-macas"?"maestria-martelos":x))]:[];
@@ -2724,7 +2701,7 @@ function hasStarterSources(s=state){
 }
 function lockCreation(){
  if(state.creationLocked)return 0;
- if(!hasStarterSources()||xpCosts().free<0||!raceChoicesComplete())return null;
+ if(!hasStarterSources()||xpCosts().free<0||!raceChoicesComplete()||dependentsValid(state))return null;
  const spent=rawCreationCosts(state);
  state.creationBudgetSnapshot={attr:spent.attr,training:spent.training,skills:spent.skills};
  state.creationLocked=true;
@@ -2852,8 +2829,6 @@ function skillReq(id,s=state){
  if(["sangue","trevas"].includes(id)&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. Criar Foco é opcional.";
  if(id==="veneno"&&(disc<2||(s.attributes.inteligencia||0)<2||(s.knowledges.alquimia||0)<2||(s.knowledges.medicina||0)<2))return"Requer Disciplina 2, Inteligência 2, Alquimia 2 e Medicina 2.";
  if(id==="criar-antidoto"&&((s.practices.artesao||0)<1||(s.attributes.inteligencia||0)<2||(s.knowledges.alquimia||0)<2||(s.knowledges.medicina||0)<2||!has("criar-veneno")))return"Requer Artesão 1, Inteligência 2, Alquimia 2, Medicina 2 e Criar Veneno.";
- if(id==="transfusao-sanguinaria"&&(!has("transfusao")||!has("sangue")))
-  return"Requer Transfusão e Perícia em Elemento Sangue. Transfusão original ainda tem aquisição pendente.";
  if(id==="transfusao")return"Compra ainda pendente de custo ou regras de aquisição.";
  return null;
 }
@@ -3130,11 +3105,11 @@ function raceForm(){
 function raceBenefitsForm(){
  const c=RACES[state.race]||RACES.humano;
  const free=racialStartingAttributes(state.race).map(id=>A.find(([k])=>k===id)?.[1]||id);
- const sources=free.length?'<p><strong>Grau 1 de origem (0 XP): '+esc(free.join(" + "))+'</strong>. Outros Atributos devem ser comprados.</p>':'<p>Nenhum Atributo concedido automaticamente nesta raça.</p>';
+ const sources=free.length?'<p><strong>Grau 1 disponível por 0 XP: '+esc(free.join(" + "))+'</strong>. Escolha os graus que deseja adquirir; nenhum é automático.</p>':'<p>Nenhum Atributo concedido automaticamente nesta raça.</p>';
  const extras=racialExtraG1(),repair=extras.length?
   '<div><p>Há '+extras.length+' Atributo(s) extra(s) em G1. Eles não são benefícios automáticos desta raça; podem ser compras ou resíduos de fichas anteriores.</p><button type="button" class="fp-secondary" data-action="wizard-racial-repair">Revisar graus extras</button></div>':"";
- const pure=state.race==="lucker_puro"?'<label class="fp-wiz-field">Sagrado gratuito + escolha um elemento básico (Fogo, Água, Ar ou Terra)<select data-race-element="pure">'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label>':'';
- const rune=state.race==="runa_espinhos"?'<label class="fp-wiz-field">Elemento inicial (1 gratuito)<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'';
+ const pure="";
+ const rune=state.race==="runa_espinhos"?'<label class="fp-wiz-field">Essência corporal (não concede Perícia)<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'';
  return pure+rune+'<div class="fp-wiz-reminder fp-wiz-race-info"><b>'+c[0]+'</b><p>'+c[1]+'</p><p>'+c[2]+'</p>'+sources+'<p>Benefícios raciais em Perícias não concedem outros Graus; graus superiores seguem a tabela.</p>'+repair+'</div>';
 }
 function changeRace(id){
@@ -3143,7 +3118,7 @@ function changeRace(id){
  // A seleção "Começar com" é específica da origem em que foi escolhida.
  // Desfazer somente esse investimento G1 registrado pelo assistente.
  if(wizardStarterPurchased&&(candidate.attributes[wizardStarterPurchased]||0)===1&&
-    !racialStartingAttributes(old).includes(wizardStarterPurchased))
+    (candidate.attributes[wizardStarterPurchased]||0)===1)
   candidate.attributes[wizardStarterPurchased]=0;
  candidate.race=id;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
  // Nunca preservar a escolha do assistente entre origens: esse era o vazamento
@@ -3167,10 +3142,7 @@ function changeRace(id){
  geneDraft.clear();genePendingSkills.clear();geneSelected="attr:"+(racialStartingAttributes(id)[0]||"forca");
  render();wizardPersist();save();
 }
-function racialExtraG1(s=state){
- const favored=new Set(racialStartingAttributes(s.race));
- return A.filter(([id])=>!favored.has(id)&&(s.attributes[id]||0)===1);
-}
+function racialExtraG1(s=state){return [];}
 function repairRacialG1(){
  if(state.creationLocked||state.pending)return;
  const extras=racialExtraG1();
@@ -3194,15 +3166,13 @@ function changeRaceElement(key,value){
  if(state.pending)return;
  // Ficha concluída cuja escolha antiga foi revogada pode escolher uma vez,
  // sem refazer a criação nem permitir trocar benefícios já válidos livremente.
- const initialRepair=state.creationLocked&&key==="pure"&&state.race==="lucker_puro"&&
-  !state.pureElement&&PURE_ELEMENTS.some(([id])=>id===value);
+ const initialRepair=state.creationLocked&&key==="rune-0"&&state.race==="runa_espinhos"&&!state.runeElements[0]&&RUNE_ELEMENTS.some(([id])=>id===value);
  if(state.creationLocked&&!initialRepair)return;
  const oldPure=state.pureElement,oldRune=[...state.runeElements];
- if(key==="pure"&&state.race==="lucker_puro"&&(value===""||PURE_ELEMENTS.some(([id])=>id===value)))state.pureElement=value;
- else if(key==="rune-0"&&state.race==="runa_espinhos"&&(value===""||RUNE_ELEMENTS.some(([id])=>id===value)))state.runeElements[0]=value;
+ if(key==="rune-0"&&state.race==="runa_espinhos"&&(value===""||RUNE_ELEMENTS.some(([id])=>id===value)))state.runeElements[0]=value;
  else return;
  if(dependentsValid(state)){
-  state.pureElement=oldPure;state.runeElements=oldRune;toast("Elementos devem ser diferentes e não podem duplicar compras.");render();return;
+  state.pureElement=oldPure;state.runeElements=oldRune;toast("A alteração deve preservar os requisitos das compras existentes.");render();return;
  }
  render();save();
 }
@@ -3213,10 +3183,7 @@ function renderRacePanel(){
  if(!panel)return;
  const names=racialGrants(state).map(id=>SKILLS.find(row=>row[0]===id)?.[1]||id);
  panel.innerHTML='<strong>'+c[0]+'</strong><p>'+c[1]+'</p>'+(names.length?'<p>Perícias raciais gratuitas: '+esc(names.join(", "))+'.</p>':'')+
- (state.race==="lucker_puro"?'<p><strong>Criar Item de Foco e Magia:</strong> custo de aquisição 0 XP, mas exige Disciplina 1, Inteligência 1 e Artesão 1; deve ser comprado após cumprir os requisitos, não é concedido automaticamente.</p>':'')+
-  (raceCaution()?'<p>XP PENDENTE: '+esc(raceCaution())+'</p>':'')+
- (state.race==="lucker_puro"&&!state.pureElement&&state.creationLocked?
-  '<label class="fp-wiz-field">Escolher o elemento básico gratuito (Sagrado já concedido)<select data-race-element="pure"'+(state.pending?' disabled':'')+'>'+raceOptions(PURE_ELEMENTS,state.pureElement)+'</select></label><p><small>Sagrado é concedido automaticamente. Escolha o elemento básico; Perícias compradas permanecem na ficha e concessões não consomem XP.</small></p>':'')+
+ (state.race==="runa_espinhos"&&state.creationLocked&&!state.runeElements[0]?'<label class="fp-wiz-field">Escolher essência corporal<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'')+
  (state.race==="runa_espinhos"?'<p><strong>Explosão Rúnica:</strong> 2 Coragens; raio mínimo 5 m; amplificação com a Coragem restante e dano integral no conjurador e nos alvos atingidos. <a href="../pericias/explosao-runica.html">Consultar regra</a>. Resolução manual.</p>'+
  (state.runeElements?.[1]?'<p><small>Ficha legada: o segundo elemento '+esc(RUNE_ELEMENTS.find(([id])=>id===state.runeElements[1])?.[1]||state.runeElements[1])+' foi preservado apenas como dado histórico; não é mais gratuito e pode ser comprado separadamente.</small></p>':''):'')+
  (state.race==="humano"?'<p>Perseverança Humana: <strong>'+(state.perseverancaUsed?'Usada':'Disponível')+'</strong> (1 rerrolagem/teste por descanso longo).</p>'+
@@ -3433,7 +3400,7 @@ function renderOwnedPanel(){
 function renderHemomancy(){
  const panel=$("hemomancy-panel");
  if(!panel)return;
- const available=ownsSkill("sangue");
+ const available=ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria");
  const details=$("hemo-details");if(details)details.hidden=!available;
  panel.hidden=!available;
  if(panel.hidden)return;
@@ -3450,17 +3417,17 @@ function renderHemomancy(){
   "Usado neste turno: "+(kinds[h.boostKind]||"amplificação")+" · "+(h.boostPayment==="life"?"−1 Vida":"−3 Sangue inimigo"):
   "Disponível · 1 ativação por turno";
  const lifePay=$("hemo-amplify-life"),bloodPay=$("hemo-amplify-blood");
- if(lifePay)lifePay.disabled=h.usedThisTurn||state.life<1||!!state.pending;
- if(bloodPay)bloodPay.disabled=h.usedThisTurn||h.spilled<3||!!state.pending;
+ if(lifePay)lifePay.disabled=!ownsSkill("sangue")||h.usedThisTurn||state.life<1||!!state.pending;
+ if(bloodPay)bloodPay.disabled=!ownsSkill("sangue")||h.usedThisTurn||h.spilled<3||!!state.pending;
  $("hemo-transfusion-potential").textContent=String(Math.floor(h.spilled/3));
  const transfusion=$("hemo-transfusion-record");
  transfusion.disabled=!ownsSkill("transfusao-sanguinaria")||h.spilled<3||state.life<=0||state.life>=maxLife()||!!state.pending;
  transfusion.title=state.race!=="lucker_sangue"?"Exclusiva de Lucker de Sangue; outras origens não podem utilizar Transfusão Sanguinária.":!ownsSkill("transfusao-sanguinaria")?
-  "Exige Transfusão Sanguinária (e sua Perícia pré-requisito Transfusão ainda pendente).":
+  "Exige Transfusão Sanguinária.":
   h.spilled<3?"Exige 3 marcas de sangue inimigo disponível.":"Registrar conjuração já resolvida com o Narrador.";
  $("hemo-transfusion-state").textContent=state.race!=="lucker_sangue"?"Transfusão Sanguinária é exclusiva dos Luckers de Sangue, não disponível para esta origem.":ownsSkill("transfusao-sanguinaria")?
   "Perícia adquirida. Registro somente após resolver a conjuração com o Narrador.":
-  "Concessão racial gratuita; procedimento de uso e relação com Transfusão permanecem pendentes.";
+  "Concessão racial gratuita; procedimento complementar permanece em revisão.";
 }
 function geneLayout(mapId,detailId){
  return '<div class="fp-gene-layout fp-gene-creator-layout">'+
@@ -3983,7 +3950,8 @@ function wizardFinalize(){
  if(viewMode!=="builder"||state.pending||state.creationLocked)return;
  if(!state.name.trim()){toast("O personagem precisa de um nome.");wizardStep=0;renderWizard();return;}
  if(!hasStarterSources()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
-  if(!raceChoicesComplete()){toast("Escolha os elementos raciais iniciais para concluir.");wizardStep=0;renderWizard();return;}
+  if(!raceChoicesComplete()){toast("Escolha a essência corporal dos Runa Espinhos para concluir.");wizardStep=0;renderWizard();return;}
+ const invalidBuild=dependentsValid(state);if(invalidBuild){toast("Revise os requisitos das Perícias registradas: "+invalidBuild);return;}
  const xp=xpCosts();
  if(xp.free<0){toast("O investimento ultrapassa "+initialXP()+" XP.");return;}
  if(!confirm("Concluir a criação usando "+xp.total+" dos "+initialXP()+" XP? "+xp.free+" XP restante ficará disponível para progressão."))return;
@@ -4047,7 +4015,7 @@ function wizardStarterCards(){
  if(wizardStarterPhase==="attr")return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 02 · PRIMEIRA ESCOLHA</span>'+
   '<h3>Escolha um Atributo principal.</h3><p>Veja os seis Atributos, suas funções e exemplos. Selecione aquele com que deseja iniciar. <strong>“Principal” não cria bônus, classe ou restrição:</strong> será só sua primeira compra.</p></div>'+
   phases+'<div class="fp-wiz-focus-grid">'+A.map(x=>wizardStarterOption("attr",x)).join("")+'</div>'+
-  '<div class="fp-wiz-reminder"><strong>Atributos</strong><p>Grau 0: 1d4; grau 1: 1d6. “Começar com” compra o Grau 1 imediatamente pelo custo racial. Atributos favorecidos iniciam automaticamente no Grau 1 por 0 XP. Outras compras são feitas no Codex Genético.</p></div>'+ (racialExtraG1().length?'<div class="fp-wiz-reminder"><b>Graus 1 adicionais na ficha</b><p>Há Atributos em G1 fora do par gratuito da raça. Podem ser compras manuais ou resíduos de outra origem.</p><button type="button" class="fp-secondary" data-action="wizard-racial-repair">Revisar graus extras</button></div>':'');
+  '<div class="fp-wiz-reminder"><strong>Atributos</strong><p>Grau 0: 1d4; grau 1: 1d6. “Começar com” compra o Grau 1 imediatamente pelo custo racial. Atributos favorecidos podem ser adquiridos no Grau 1 por 0 XP, sem concessão automática. Outras compras são feitas no Codex Genético.</p></div>'+ (racialExtraG1().length?'<div class="fp-wiz-reminder"><b>Graus 1 adicionais na ficha</b><p>Há Atributos em G1 fora do par gratuito da raça. Podem ser compras manuais ou resíduos de outra origem.</p><button type="button" class="fp-secondary" data-action="wizard-racial-repair">Revisar graus extras</button></div>':'');
  if(wizardStarterPhase==="training")return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 02 · SEGUNDA ESCOLHA</span>'+
   '<h3>Escolha um Conhecimento ou uma Prática.</h3><p>Seu Atributo inicial é <strong>'+esc(attr?.[1]||"não selecionado")+'</strong>. Agora selecione <strong>um</strong> Conhecimento ou <strong>uma</strong> Prática. Conhecimento representa estudo; Prática representa treinamento. Não é preciso escolher os dois.</p></div>'+
   phases+
@@ -5794,7 +5762,7 @@ function sendNpcToConflict(){
   notes:[state.notes,state.origin?"Origem: "+state.origin:"",state.virtue?"Virtude: "+state.virtue:"",
    state.personality?"Personalidade: "+state.personality:""].filter(Boolean).join("\n").slice(0,4000),
   leader:false,threatGrade:1,level:state.level||1,xp:extra,race:state.race||"",
-  pureElement:state.pureElement||"",runeElements:[...(state.runeElements||["",""])],
+  pureElement:state.pureElement||"",runeElements:[...(state.runeElements||["",""])],racialRulesRevision:"2026-12-02",
   attributes:{...state.attributes},knowledges:{...state.knowledges},
   practices:{...state.practices},skills:allOwnedSkills(state),
   life:Math.max(0,Number(state.life)||0),pavorLocal:4,keep:2,courage:state.courage??10,
@@ -5991,7 +5959,7 @@ function onClick(event){
   save();renderComposer();break;
  }
  case "hemo-record-damage":{
-  if(!ownsSkill("sangue")||state.pending)return;
+  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
   const amount=Number($("hemo-damage-points")?.value);
   if(!Number.isInteger(amount)||amount<1||amount>999){
    toast("Informe 1 a 999 pontos inteiros de dano real à Vida de inimigos.");return;
@@ -6004,13 +5972,13 @@ function onClick(event){
   toast(amount+" marcas de sangue de inimigos registradas (uma por ponto de Vida perdido).");break;
  }
  case "hemo-spend":{
-  if(!ownsSkill("sangue")||state.pending||state.hemomancy.spilled<1)return;
+  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending||state.hemomancy.spilled<1)return;
   state.hemomancy.spilled-=1;
   renderHemomancy();save();
   toast("1 marca de Sangue inimigo consumida. Resolva o efeito com o Narrador.");break;
  }
  case "hemo-adjust":{
-  if(!ownsSkill("sangue")||state.pending)return;
+  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
   state.hemomancy.spilled=clamp(state.hemomancy.spilled+Number(delta),0,1998);
   renderHemomancy();save();break;
  }

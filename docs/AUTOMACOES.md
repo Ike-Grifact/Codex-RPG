@@ -237,3 +237,6 @@ IMPLEMENTADO visualmente: ramo Raciais, Perseverança Humana consultável como b
 
 ## Distribuição de XP racial — 01/12/2026
 IMPLEMENTADO: concessões automáticas de Humanos e Sangue conforme v0.132; Puros recebem Sagrado e um básico, Foco condicionado; Runa 16 XP iniciais, teto acumulado 260; Trevas 3 XP; exclusivas raciais 0 XP. Saldo recalculado sem remover compras de Trevas. Testes isolados de concessões, custo e teto; suíte completa, visual e migração de fichas reais não validadas. Foundry preservado.
+
+## Linhagens — 02/12/2026
+IMPLEMENTADO na revisão web: 15 XP universais; somente concessões exclusivas; custos normais das Perícias comuns; G1 favorecido opcional; essência corporal separada da Perícia; registro manual de Transfusão disponível para Lucker de Sangue sem Sangue, mas amplificação comum continua restrita à Perícia Sangue. Explosão Rúnica mantém resolução manual. Fichas registradas preservadas e recalculadas com aviso de revisão. Testes isolados das funções reais de criação confirmaram orçamento, concessões, G1 opcional, preço de Foco e Armas de Fogo e exclusividade. Suíte completa, navegador, migração E2E e publicação efetiva devem ser verificadas separadamente. Foundry preservado.
