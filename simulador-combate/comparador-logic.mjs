@@ -101,7 +101,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   concept:String(raw.concept||raw.origin||"").slice(0,500),
   abilities:String(raw.abilities||"").slice(0,4000),notes:String(raw.notes||"").slice(0,4000),
   level:int(raw.level||1,1,20),threatGrade:int(raw.threatGrade||1,1,6),
-  leader:!!raw.leader,race:String(raw.race||"").slice(0,70),
+  leader:!!raw.leader,race:String(raw.race||"").slice(0,70),racialRulesRevision:raw.racialRulesRevision||"",pureElement:String(raw.pureElement||""),runeElements:Array.isArray(raw.runeElements)?raw.runeElements.slice(0,2):["",""],
   attributes:{...base.attributes},knowledges:{...base.knowledges},practices:{...base.practices},
   // As Perícias compradas ficam no campo skills; concessões de origem são somadas
    // sem converter Perícias comuns em concessões gratuitas.
