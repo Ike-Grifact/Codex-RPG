@@ -108,7 +108,7 @@ A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica
 | 19 | — | — | — | — | 4ᛋ |
 | 20 | — | — | — | — | **4ᛋ+2ᚨ ★** |
 
-**Limite de d20:** jogador pode rolar no máximo um d20 por rolagem, independentemente do nível, fonte ou equipamento. Requisitos próprios preservados; monstros extraordinários seguem regras próprias.
+**Limite de d20:** jogador pode rolar no máximo um d20 por rolagem, independentemente do nível, fonte ou equipamento. Requisitos próprios preservados; monstros extraordinários seguem [regras próprias de aquisição e retenção](../livro.html#atributos-monstruosos).
 
 **★ = face crítica (dourada na versão do site).** O teto de DE permanece 30.
 
@@ -211,7 +211,7 @@ Imagine um Aprendiz que rolou três dados e pode manter dois. O primeiro d10 cai
 
 > **Escolhendo conforme a dificuldade:** Em uma DE 3, manter os dois d10 permite gastar 1A para anular 1T e terminar com 3E: Acerto Limpo. Em uma DE 4, essa mesma anulação faria o teste falhar; deixar o Temor permite alcançar 4 símbolos, com risco.
 
-Rolar mais dados oferece mais possibilidades de escolha, não significa somar todos os resultados. O limite geral é de 9 dados rolados e 4 dados mantidos, respeitando a retenção do personagem e os recursos disponíveis.
+Rolar mais dados oferece mais possibilidades de escolha, não significa somar todos os resultados. O limite de um personagem jogador é de 9 dados rolados e 4 dados mantidos, respeitando a retenção do personagem e os recursos disponíveis.
 
 ### Passo a passo de uma rolagem
 
@@ -240,7 +240,7 @@ Os níveis representam a evolução do personagem durante a campanha. Os Marcos 
 | 10–19 | 3 | 4 | 12 | Grau 3; +1 ao teto de Coragem; possibilidade de acesso extraordinário ao d20 mediante requisitos. |
 | 20 | 3 | 4 | 13 | Grau 4; +1 ao teto de Coragem. O limite de retenção não aumenta novamente. |
 
-Os Graus da tabela indicam o acesso por nível aos equipamentos sujeitos a essa progressão, não um limite geral de Grau das Aptidões. O teto absoluto de Coragem é 15, quando benefícios específicos o permitirem. O limite geral continua em 9 dados rolados e 4 mantidos. A curva de XP de referência é apresentada em Evolução e XP.
+Os Graus da tabela indicam o acesso por nível aos equipamentos sujeitos a essa progressão, não um limite geral de Grau das Aptidões. O teto absoluto de Coragem é 15, quando benefícios específicos o permitirem. Para personagens jogadores, o limite continua em 9 dados rolados e 4 mantidos. A curva de XP de referência é apresentada em Evolução e XP.
 
 
 Gastar Coragem para **manter mais um dado** não cria novo dado. **DEFINIDO — revisão de 19/11/2026:** gastar **1 Coragem para Elevar dado** escolhe uma **fonte (Atributo, Conhecimento ou Prática)** e aplica temporariamente a composição de dados de seu **próximo Grau**. Ex.: 2d6 → 3d6; 2d10 → 3d10; 3d10 → 2d10 + 1d12. Essa elevação pode aumentar a pilha, mas nunca ultrapassa **9 dados rolados** e o teto de retenção. O Grau da ficha não muda, não gasta XP nem se aplicam esses passos a equipamento isolado ou a fonte no G6 pela regra comum. O Grau 7 está em estudo. **Substitui a conversão histórica d4→d6→d10→d12 para uma face individual.** A transformação Druídica tem procedimento próprio.
@@ -1701,6 +1701,8 @@ Quando dois ou três personagens realizam uma ação em conjunto, cada um contri
 
 #### Como os inimigos agem?
 
+> **Exemplo: cinco aliados contra um chefe.** A, B e C realizam a primeira ação conjunta gratuitamente quanto à formação. Gastam 2A para convocar D e E (1A cada). Antes de resolver a segunda ação conjunta, D e E podem reunir 2A dos seus próprios resultados para chamar A novamente, pois ele já agiu uma vez. O trio D, E e A resolve a ação; a próxima convocação de A na mesma sequência custa 4A. Os dois ataques contam seis turnos, e nenhum símbolo gasto na convocação pode ser usado novamente.
+
 Os inimigos também podem cooperar, antecipar aliados e formar ações conjuntas, seguindo uma lógica semelhante à dos jogadores. O Narrador dispõe ainda de uma reserva pública de Temor, distinta das reservas locais dos inimigos, utilizada para convocar combatentes e administrar oportunidades conforme as regras da oposição. Os custos, exceções de Liderança e chefes compostos estão no [Guia do Narrador — intervenção e protagonismo](../narrador.html#intervencao).
 
 Perícias, magias e condições com duração em turnos contam ações; as que duram rodadas contam ciclos equivalentes ao total de combatentes presentes. Entradas e saídas durante a rodada, ações conjuntas que cruzam o limite de rodada e expirações específicas ainda precisam de definição.
@@ -1881,18 +1883,20 @@ Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a efi
 
 **Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados apenas para o acerto; os danos são resolvidos individualmente, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
 
-**Acerto conjunto, dano individual:** some os Êxitos e Temores válidos apenas para comparar à DE. Se acertar, resolva as contribuições na ordem de rolagem e confirmação, calculando cada dano com seus próprios Temores, críticos, Perícias e proteções. Desgaste a Integridade restante; converta à Vida apenas o excedente de cada contribuição. Não reúna danos em um golpe colossal. Exemplo: 9E, 3E e 9E contra DE20 acertam (21). Sem armadura, retiram 7 Vida (3+1+3); se os 3E forem resolvidos primeiro com 3 de Integridade restante, esgotam a proteção e os dois golpes seguintes retiram 3 Vida cada.
+**Acerto conjunto, dano individual:** some os Êxitos e Temores válidos apenas para comparar à DE. Se acertar, todas as contribuições pertinentes podem causar dano, mesmo as que isoladamente não alcançariam a DE. Resolva as contribuições na ordem de rolagem e confirmação, calculando cada dano com seus próprios Temores, críticos, Perícias e proteções. Desgaste a Integridade restante; converta à Vida apenas o excedente de cada contribuição. Não reúna danos em um golpe colossal. Exemplo: 9E, 3E e 9E contra DE20 acertam (21). Sem armadura, retiram 7 Vida (3+1+3); se os 3E forem resolvidos primeiro com 3 de Integridade restante, esgotam a proteção e os dois golpes seguintes retiram 3 Vida cada.
 
 **Ficha coletiva:** Uma ficha coletiva de inimigos representa um único combatente: uma rolagem, um turno e uma única Vida. Não confunda essa unidade com inimigos independentes em formação ou com um chefe excepcional que realiza ações conjuntas. A criação dessas fichas e a interpretação das baixas cabem ao Narrador. Consulte [Criação de inimigos, monstros e criaturas](livro-do-mestre.md#criação-de-inimigos-monstros-e-criaturas).
 
 | Formação | Fichas | DE defensiva | Rolagens |
 |---|---|---|---|
 | Três inimigos separados | 3 fichas | 4, 5 e 6 | Individuais |
-| Três inimigos em formação | 3 fichas | 8, 10 e 12 | Individuais; somadas se declararem ação conjunta |
+| Três inimigos em formação | 3 fichas | 8, 10 e 12 | Individuais; resultados somados apenas para o acerto conjunto |
 | Grupo de inimigos (ficha única) | 1 ficha | DE do grupo, até 30 | Uma rolagem e um turno por ação |
-| Dupla de jogadores | 2 fichas | Ex.: 14 e 16 | Uma rolagem por PJ, somadas na ação conjunta |
+| Dupla de jogadores | 2 fichas | Ex.: 14 e 16 | Uma rolagem por PJ; soma apenas para o acerto |
 
 **Exemplo:** três combatentes com DE 11, 10 e 12 em formação têm DE 22, 20 e 24. Uma dupla de jogadores com DE 7 e 8 tem DE 14 e 16. Ao atacar em conjunto, ambos somam os resultados apenas para acertar; os danos permanecem individuais e a resolução conta dois turnos.
+
+**Em revisão:** A aplicação da DE individual duplicada a áreas, técnicas de DE acumulada e vários integrantes de uma mesma formação precisa de procedimento específico. Não trate a antiga DE única da formação como uma defesa coletiva vigente; preserve os efeitos, a geometria e as proteções individuais das técnicas.
 
 **Dano e alvos:** preserva-se a regra de que um ataque de alvo único escolhe uma ficha alvo; área que alcance a DE coordenada e cubra combatentes separados pode afetar cada ficha atingida, enquanto uma ficha coletiva ou um chefe composto de uma única ficha recebe uma única aplicação de dano pela área. Combate Coordenado não concede dano, dados, Coragem, Temor ou ativações extras automaticamente. A declaração de formação não substitui as condições de convocação da ação conjunta.
 
