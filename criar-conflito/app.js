@@ -1,9 +1,9 @@
 /* Codex RPG — Criar Conflito: editor local e independente de contas. */
 import {KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
  PRACTICES,SKILLS,humanoidSourceCost,humanoidSkillCost,humanoidHasFocus,humanoidRacialGrants,humanoidSkillRequirement,isPlayerCatalogSkill,isVisiblePlayerSkill,canBuyDomarMedium,canBuyDomarGrande,encounterSummary,narratorCap,maxCourage,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP,equippedArmor,canEquipArmor,itemCategory,chargePerItem,itemLoadFor}
- from "./rules.mjs?v=20261202-endgame";
+ from "./rules.mjs?v=20261202-g6-auto";
 import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,isCriticalFace,SITUATIONS}
- from "./roll-engine.mjs?v=20261202-endgame";
+ from "./roll-engine.mjs?v=20261202-g6-auto";
 import {planSkillPurchase} from "../prototipo-ficha/skill-auto-plan.mjs?v=20261202-colossal-psiquico";
 const KEY="codex-rpg-criar-conflito-v1";
 const HUMANOID_INBOX_KEY="codex-rpg-conflito-humanoide-inbox-v1";
@@ -230,7 +230,7 @@ function gradeCards(t,group,entries){
    '<div class="cf-grade-controls"><button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="-1"'+(grade===0?' disabled':'')+' aria-label="Diminuir '+esc(name)+'">−</button>'+
    '<div class="cf-die-row">'+dieIcons(numbers)+'</div>'+
    '<button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="1"'+(grade===6?' disabled':'')+' aria-label="Aumentar '+esc(name)+'">+</button></div>'+
-   '<small>'+(racialG1&&grade===1?'Grau 1 adquirido por 0 XP · ':'')+note+'</small></div>';
+   '<small>'+(racialG1&&grade===1?'Grau 1 adquirido por 0 XP · ':'')+note+'</small>'+(t.kind==='monstro'&&group==='attr'?'<div class="cf-grade-controls"><button type="button" data-d20="-1" data-key="'+esc(key)+'"'+(!Number(t.d20Conversions?.[key])?' disabled':'')+'>− d20</button><small>'+Number(t.d20Conversions?.[key]||0)+' convertido(s) · 60 XP cada</small><button type="button" data-d20="1" data-key="'+esc(key)+'"'+(!numbers.includes(12)||ledger(t).remaining<60?' disabled':'')+'>+ d20</button></div>':'')+'</div>';
  }).join("")+'</div>';
 }
 function canBuySkill(t,id){
@@ -717,7 +717,7 @@ function rollPane(t){
  return '<section class="cf-panel cf-roll-panel" id="cf-roll-panel"><h3>Rolagem de '+(human?'humanoide':'criatura')+'</h3>'+
   '<p class="cf-note">'+help+'</p>'+
   '<div class="cf-roll-config">'+sourceConfig+
-  '<label>DE (Dificuldade de Êxito)<input id="cf-roll-de"'+(r?' disabled':'')+' type="number" min="0" max="30" value="'+(r?.de??d.de)+'"></label>'+
+  '<label>DE (Dificuldade de Êxito)<input id="cf-roll-de"'+(r?' disabled':'')+' type="number" min="0" max="31" value="'+(r?.de??d.de)+'"></label>'+
   '<label>Situação<select id="cf-roll-situation"'+(r?' disabled':'')+'>'+Object.entries(SITUATIONS).map(([key,v])=>
    '<option value="'+key+'"'+((r?.situation||d.situation)===key?' selected':'')+'>'+esc(v.label)+'</option>').join("")+'</select></label></div>'+
   prepare+extraHint+'<div class="cf-roll-toolbar"><button class="cf-primary" type="button" data-roll-start>'+(r?'Rolar novamente':'Rolar dados')+'</button>'+
@@ -785,7 +785,7 @@ function confirmCreatureRoll(){
 }
 function editorHTML(t){
  const x=stats(t),human=isHumanoidKind(t.kind),extra=x.keepCostP,pLocal=x.limitLocal,armor=equippedArmor(t);
- const keepAvail=human?x.keepBase:x.keepBase+Math.min(t.pavorLocal,2);
+ const keepAvail=human?x.keepBase:Math.min(x.keepMax,x.keepBase+t.pavorLocal);
  const guide=human?'<nav class="cf-human-navigation" aria-label="Ir à etapa da ficha de humanoide">'+
   [['cf-identity','1 · Identidade'],['cf-training','2 · Graus / XP'],['cf-specialties','3 · Perícias'],
    ['cf-equipment','4 · Equipamento'],['cf-notes','5 · Narrativa']].map(([id,label])=>
@@ -872,7 +872,7 @@ function update(field,value){
  if(field==="kind"){
   if(!Object.hasOwn(KINDS,value)||t.kind===value)return;
   if(!confirm("Mudar o tipo aplica outra tabela de XP e dados. Manter os graus, mas recalcular seus custos?"))return render();
-  const previousKind=t.kind;t.kind=value;creatureRoll=null;
+  const previousKind=t.kind;if(previousKind==="monstro"&&Object.values(t.d20Conversions||{}).some(n=>n>0)&&!confirm("As conversões em d20 serão devolvidas ao mudar de tipo. Continuar?"))return render();t.kind=value;t.d20Conversions={};creatureRoll=null;
   if(!isHumanoidKind(value)){t.knowledges=blank().knowledges;t.practices=blank().practices;t.skills=[];}
   else if(!isHumanoidKind(previousKind))t.courage=0;
  }else if(field==="leader")t.leader=!!value;
@@ -880,7 +880,7 @@ function update(field,value){
  else if(["threatGrade","level","xp","life","pavorLocal","keep"].includes(field)){
   const oldGrade=t.threatGrade;
   t[field]=Math.floor(clamp(value,field==="keep"?2:field==="level"||field==="threatGrade"?1:0,
-   field==="keep"?4:field==="level"?20:field==="threatGrade"?6:field==="xp"?50000:999));
+   field==="keep"?stats(t).keepMax:field==="level"?20:field==="threatGrade"?6:field==="xp"?50000:999));
   if(field==="threatGrade"&&oldGrade!==t.threatGrade){
    rollDraft=null;creatureRoll=null; // nunca reaproveitar uma prévia de Grau antigo
   }
@@ -896,6 +896,7 @@ function gradeChange(group,key,delta){
  const prop={attr:"attributes",know:"knowledges",practice:"practices"}[group];
  if(!prop||(group!=="attr"&&!isHumanoidKind(t.kind))||!Object.hasOwn(t[prop],key))return;
  const prev=t[prop][key],next=Math.floor(clamp(prev+delta,0,6));
+ if(t.kind==="monstro"&&group==="attr"&&Number(t.d20Conversions?.[key]||0)>Math.max(0,next-3))return notice("Devolva as conversões em d20 antes de reduzir este Grau.");
  if(prev===next)return;
  t[prop][key]=next;creatureRoll=null;
  if(delta>0&&ledger(t).remaining<0){t[prop][key]=prev;return notice("XP insuficiente. Ajuste o orçamento de XP antes de comprar o próximo grau.");}
@@ -1078,6 +1079,7 @@ document.addEventListener("click",event=>{
  if(b.hasAttribute("data-joint"))return publicJointSpend(Number(b.dataset.joint));
  if(b.dataset.players){model.players=Math.floor(clamp(model.players+Number(b.dataset.players),0,30));model.publicPavor=Math.min(model.publicPavor,narratorCap(model.players));model.companions=normalizeCompanions(model.companions,model.players);save();renderSummary();return;}
  if(b.dataset.public)return pavorDelta(Number(b.dataset.public));
+ if(b.dataset.d20){const t=selected(),key=b.dataset.key,delta=Number(b.dataset.d20);if(!t||t.kind!=="monstro"||!Object.hasOwn(t.attributes,key)||![1,-1].includes(delta))return;const n=Number(t.d20Conversions?.[key]||0);if(delta===1&&(!dice(t,key).includes(12)||ledger(t).remaining<60)||delta===-1&&n<1)return notice("Conversão indisponível.");t.d20Conversions={...t.d20Conversions,[key]:n+delta};t.life=Math.min(t.life,stats(t).life);creatureRoll=null;rollDraft=null;save();render();return;}
  if(b.dataset.grade)return gradeChange(b.dataset.grade,b.dataset.key,Number(b.dataset.delta));
  if(b.dataset.local){const t=selected();if(!t)return;t.pavorLocal=Math.floor(clamp(t.pavorLocal+Number(b.dataset.local),0,stats(t).limitLocal));save();render();return;}
  if(b.dataset.keep){const t=selected();if(!t)return;t.keep=Math.floor(clamp(t.keep+Number(b.dataset.keep),2,stats(t).keepMax));save();render();return;}
