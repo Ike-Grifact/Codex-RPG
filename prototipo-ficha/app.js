@@ -2103,7 +2103,7 @@ const same=(a,b)=>!!a&&!!b&&key(a)===key(b);
 const pad=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
 const getId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.floor(Math.random()*1e6);
 function defaultState(){return{
- schema:"codex-html-playtest-v1",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
+ schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
@@ -2376,6 +2376,9 @@ function normalize(v){
   for(const [id] of GROUPS[group])s[SOURCE_PROPS[group]][id]=clamp(Math.floor(v[SOURCE_PROPS[group]]?.[id]||0),0,6);
  }
  s.racialInitialAttributes=[]; // Graus registrados preservados; nenhum grau novo automático.
+ if(v.racialRulesRevision!=="2026-12-02"&&!s.notes.includes("Revisão de linhagens (02/12/2026):")&&(v.creationLocked||v.name||Object.values(v.attributes||{}).some(Boolean)||v.skills?.length)){
+  s.notes=(s.notes+"\nRevisão de linhagens (02/12/2026): orçamento inicial de 15 XP para todas. Graus e compras registradas preservados; antigas concessões comuns não são mais gratuitas. Confira saldo e requisitos; Perícias apenas concedidas, sem compra registrada, precisam ser adquiridas se desejadas.").trim().slice(0,5000);
+ }
  // v0.87: "arma-certa" era uma duplicata de Manejo Perfeito. Migrar o ID legado
  // antes de filtrar SKILLS, deduplicando compras sem cobrar XP duas vezes.
  const rawSkills=Array.isArray(v.skills)?[...new Set(v.skills.filter(x=>typeof x==="string").map(x=>x==="arma-certa"?"manejo-perfeito":x==="maestria-macas"?"maestria-martelos":x))]:[];
@@ -2698,7 +2701,7 @@ function hasStarterSources(s=state){
 }
 function lockCreation(){
  if(state.creationLocked)return 0;
- if(!hasStarterSources()||xpCosts().free<0||!raceChoicesComplete())return null;
+ if(!hasStarterSources()||xpCosts().free<0||!raceChoicesComplete()||dependentsValid(state))return null;
  const spent=rawCreationCosts(state);
  state.creationBudgetSnapshot={attr:spent.attr,training:spent.training,skills:spent.skills};
  state.creationLocked=true;
@@ -3115,7 +3118,7 @@ function changeRace(id){
  // A seleção "Começar com" é específica da origem em que foi escolhida.
  // Desfazer somente esse investimento G1 registrado pelo assistente.
  if(wizardStarterPurchased&&(candidate.attributes[wizardStarterPurchased]||0)===1&&
-    candidate.attributes[wizardStarterPurchased]===1)
+    (candidate.attributes[wizardStarterPurchased]||0)===1)
   candidate.attributes[wizardStarterPurchased]=0;
  candidate.race=id;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
  // Nunca preservar a escolha do assistente entre origens: esse era o vazamento
@@ -3948,6 +3951,7 @@ function wizardFinalize(){
  if(!state.name.trim()){toast("O personagem precisa de um nome.");wizardStep=0;renderWizard();return;}
  if(!hasStarterSources()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
   if(!raceChoicesComplete()){toast("Escolha a essência corporal dos Runa Espinhos para concluir.");wizardStep=0;renderWizard();return;}
+ const invalidBuild=dependentsValid(state);if(invalidBuild){toast("Revise os requisitos das Perícias registradas: "+invalidBuild);return;}
  const xp=xpCosts();
  if(xp.free<0){toast("O investimento ultrapassa "+initialXP()+" XP.");return;}
  if(!confirm("Concluir a criação usando "+xp.total+" dos "+initialXP()+" XP? "+xp.free+" XP restante ficará disponível para progressão."))return;
@@ -5758,7 +5762,7 @@ function sendNpcToConflict(){
   notes:[state.notes,state.origin?"Origem: "+state.origin:"",state.virtue?"Virtude: "+state.virtue:"",
    state.personality?"Personalidade: "+state.personality:""].filter(Boolean).join("\n").slice(0,4000),
   leader:false,threatGrade:1,level:state.level||1,xp:extra,race:state.race||"",
-  pureElement:state.pureElement||"",runeElements:[...(state.runeElements||["",""])],
+  pureElement:state.pureElement||"",runeElements:[...(state.runeElements||["",""])],racialRulesRevision:"2026-12-02",
   attributes:{...state.attributes},knowledges:{...state.knowledges},
   practices:{...state.practices},skills:allOwnedSkills(state),
   life:Math.max(0,Number(state.life)||0),pavorLocal:4,keep:2,courage:state.courage??10,
