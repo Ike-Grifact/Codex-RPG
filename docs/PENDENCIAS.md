@@ -233,3 +233,6 @@ DEFINIDO: d20 final, limite de 1 d20 rolado por PJ, DE coordenada individual ×2
 
 ## Endgame — revisão autoral de 02/12/2026
 RESOLVIDO: G6 até 6 mantidos (2 naturais + até 4 por Temor), conversão permanente d12→d20 60 XP, multiplicador ×3 dos Graus monstruosos em Vida/DE e +1 por conversão. Ver SRD-ATUAL/DECISOES; não reabrir esses números como pendência de design. Direção de chefes: dupla praticamente inviável, trio viável com Antecipar e convocação progressiva. PENDENTE: teto defensivo monstruoso 30 (em estudo), Integridade superior, validação probabilística incluindo gastos de A em convocações, duração e economia de ações, crítico >4 mantidos, escopo humanoide monstruoso, aplicação de áreas/barreiras, migração e testes. Nenhuma escala de Vida por tamanho de grupo aprovada.
+
+
+02/12/2026 — Aplicação editorial G6 realizada na branch: livro HTML (ambos capítulos), livros Markdown e Mecânicas. Permanecem pendentes teto de DE natural monstruosa, críticos >4 mantidos, Integridade superior, escopo humanoide monstruoso, áreas/barreiras e técnicas de DE acumulada com DE individual duplicada de formação, testes de combate e automações. Não reabrir ×3, 60 XP, 6 mantidos, DE coordenada ×2 e dano individual. Conferência estrutural isolada realizada; publicação e revisão visual pendentes.
