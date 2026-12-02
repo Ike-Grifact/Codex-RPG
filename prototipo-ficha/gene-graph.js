@@ -77,41 +77,35 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
 // Esta classificação é independente do catálogo e NÃO é pré-requisito de compra.
 const RACIAL_NODES=new Set(["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]);
 const GENE_CONSTELLATIONS=[
- {id:"raciais",label:"RACIAIS",column:2,rowSizes:[2,2],skills:["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]},
- {id:"escudos",label:"PROTEÇÃO",column:0,skills:["maestria-escudos","escudo-refletor","escudo-bumerangue","sacrificio-heroico","corpo-fechado","dilema"]},
- {id:"armas",label:"CORPO A CORPO E ARMAS",column:0,rowSizes:[4,3,4,4,3],skills:["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
- {id:"furtividade",label:"FURTIVIDADE",column:0,skills:["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
- {id:"disparos",label:"ARMAS DE LONGO ALCANCE",column:0,skills:["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","armas-fogo","maestria-armas-fogo","disciplina-avancada"]},
- {id:"cavalaria",label:"CAVALARIA E MONTARIAS",column:0,skills:["montar","pericia-montaria","montaria-epica"]},
- {id:"conjuracao",label:"CONJURAÇÃO",column:1,skills:["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico","disciplina-avancada"]},
- {id:"elementos",label:"ELEMENTOS",column:1,skills:["fogo","agua","vento","terra","sagrado","veneno","sangue","trevas","improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental"]},
- {id:"psiquico",label:"PSÍQUICO E ESFERAS",column:1,skills:["invocar-esfera-espiritual","passo-etereo","absorver-esferas","disparo-esferas-espirituais","impacto-psiquico"]},
- {id:"natureza",label:"NATUREZA E DRUIDISMO",column:1,skills:["domar-criatura-pequena","domar-criatura-media","domar-criatura-grande","pericia-druidica"]},
- {id:"alquimia",label:"ALQUIMIA E POÇÕES",column:1,skills:["alquimia-avancada","criar-veneno","criar-antidoto","pesquisa-avancada-pocoes","bioetica","transfusao","transfusao-sanguinaria"]},
- {id:"apresentacao",label:"APRESENTAÇÃO E BARDO",column:2,skills:["apresentacao-avancada","pericia-em-instrumentos","maestria-em-apresentacao","voz-encantadora"]},
- {id:"artesao",label:"ARTESÃO E FORJA",column:2,skills:["artesao-avancado","ferreiro","ferreiro-elemental","resistencia-a-fogo"]},
- {id:"coleta",label:"COLETA",column:2,skills:["coleta-avancada"]},
- {id:"recuperacao",label:"RECUPERAÇÃO E SOBREVIVÊNCIA",column:2,skills:["medicina-avancada","recuperacao-vigorosa","recuperacao-movimento","instinto-sobrevivencia","recobrar-coragem"]},
- {id:"conhecimentos-avancados",label:"CONHECIMENTOS AVANÇADOS",column:2,skills:["protecao-avancada","astronomia-avancada","engenharia-avancada","erudicao-avancada"]},
- {id:"influencia",label:"INFLUÊNCIA E INTERAÇÃO",column:2,skills:["provocacao-sofisticada"]},
- {id:"atletismo",label:"ATLETISMO",column:2,skills:["atletismo-avancado"]}
+ {"id":"raciais","label":"RACIAIS","rowSizes":[2,2],"skills":["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]},
+ {"id":"escudos","label":"PROTEÇÃO","skills":["maestria-escudos","escudo-refletor","escudo-bumerangue"]},
+ {"id":"armas","label":"CORPO A CORPO E ARMAS","rowSizes":[4,4,2,4,4,3],"skills":["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","saque-rapido","golpe-fulminante","espalhar-golpe","corpo-fechado","dilema","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
+ {"id":"furtividade","label":"FURTIVIDADE","skills":["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
+ {"id":"disparos","label":"ARMAS DE LONGO ALCANCE","skills":["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","disciplina-avancada"]},
+ {"id":"armas-fogo","label":"ARMAS DE FOGO","icon":"disparos","skills":["armas-fogo","maestria-armas-fogo"]},
+ {"id":"conjuracao","label":"CONJURAÇÃO E TÉCNICAS ELEMENTAIS","rowSizes":[3,3,3,3,3,1],"skills":["criar-item-foco-magia","encantar-com-elemento","escudo-arcano","conjuracao-equilibrada","concentracao-refinada","cancelar-magia","desencantar","espelho-magico","disciplina-avancada","improviso","mestre","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","pericia-druidica"]},
+ {"id":"psiquico","label":"PSÍQUICO E ESFERAS","skills":["invocar-esfera-espiritual","passo-etereo","absorver-esferas","disparo-esferas-espirituais","impacto-psiquico"]},
+ {"id":"alquimia","label":"ALQUIMIA E POÇÕES","skills":["alquimia-avancada","criar-veneno","criar-antidoto","pesquisa-avancada-pocoes","bioetica","transfusao","transfusao-sanguinaria"]},
+ {"id":"apresentacao","label":"APRESENTAÇÃO E BARDO","skills":["apresentacao-avancada","pericia-em-instrumentos","maestria-em-apresentacao","voz-encantadora"]},
+ {"id":"artesao","label":"ARTESÃO, FORJA E ELEMENTOS","rowSizes":[3,1,4,4],"skills":["artesao-avancado","ferreiro","ferreiro-elemental","resistencia-a-fogo","fogo","agua","vento","terra","sagrado","veneno","sangue","trevas"]},
+ {"id":"coleta","label":"COLETA","skills":["coleta-avancada"]},
+ {"id":"recuperacao","label":"VIGOR E RECUPERAÇÃO","skills":["recuperacao-vigorosa","recuperacao-movimento","instinto-sobrevivencia","sacrificio-heroico","recobrar-coragem"]},
+ {"id":"conhecimentos-avancados","label":"CONHECIMENTOS AVANÇADOS","skills":["protecao-avancada","medicina-avancada","astronomia-avancada","engenharia-avancada","erudicao-avancada"]},
+ {"id":"influencia","label":"INFLUÊNCIA, MONTARIA E DOMAR","rowSizes":[1,3,3],"skills":["provocacao-sofisticada","montar","pericia-montaria","montaria-epica","domar-criatura-pequena","domar-criatura-media","domar-criatura-grande"]},
+ {"id":"atletismo","label":"ATLETISMO","skills":["atletismo-avancado"]}
 ];
-// Duas faixas de constelações de cada lado das fontes centrais.
-// Em vez de um catálogo muito comprido abaixo da ficha, os ramos envolvem a hélice
-// e são distribuídos por afinidade, com alturas proporcionais ao número de nós.
-// Famílias maiores permanecem nas laterais; quatro grupos ocupam os espaços
-// acima e abaixo das fontes, fechando o anel sem cobrir as cartas centrais.
+// Conhecimentos à esquerda; Práticas à direita; Atributos e raciais no eixo vertical.
+// As técnicas elementais pertencem à Conjuração; os oito elementos, ao Artesão.
 const ORBIT_LANES=Object.freeze([
- {x:44,ids:["armas","furtividade"]},
- {x:590,ids:["disparos","conjuracao","elementos"]},
- {x:2290,ids:["natureza","alquimia","apresentacao","artesao","coleta"]},
- {x:2836,ids:["raciais","conhecimentos-avancados","influencia","atletismo"]}
+ {"x":44,"ids":["conhecimentos-avancados"]},
+ {"x":590,"ids":["escudos","alquimia"]},
+ {"x":2290,"ids":["atletismo","armas","psiquico","conjuracao"]},
+ {"x":2836,"ids":["disparos","armas-fogo","furtividade","artesao","apresentacao","coleta"]}
 ]);
 const ORBIT_ARCS=Object.freeze([
- {id:"escudos",x:1150,y:240,side:"top"},
- {id:"psiquico",x:1740,y:240,side:"top"},
- {id:"cavalaria",x:1150,y:1360,side:"bottom"},
- {id:"recuperacao",x:1740,y:1360,side:"bottom"}
+ {"id":"raciais","x":1440,"y":240,"side":"top"},
+ {"id":"recuperacao","x":1150,"y":1360,"side":"bottom"},
+ {"id":"influencia","x":1740,"y":1360,"side":"bottom"}
 ]);
 const ORBIT_WIDTH=520,ORBIT_ROW=112,ORBIT_GAP=24;
 function position(nodes,branches=[]){
@@ -155,7 +149,7 @@ function position(nodes,branches=[]){
      node.y=top+88+row*ORBIT_ROW;node.geneFamily=family.id;
     }));
     const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
-    groups.push({id:family.id,label:family.label,x:lane.x,y:top,width:ORBIT_WIDTH,height:activeHeight,nodes:visible});
+    groups.push({id:family.id,label:family.label,icon:family.icon,x:lane.x,y:top,width:ORBIT_WIDTH,height:activeHeight,nodes:visible});
    }
    top+=fullHeight+ORBIT_GAP;
   }
@@ -168,26 +162,25 @@ function position(nodes,branches=[]){
   if(!family)continue;
   const visible=family.nodes,fullHeight=heightFor(family);
   if(!visible.length)continue;
-  visible.forEach((node,i)=>{
-   const row=Math.floor(i/3),count=Math.min(3,visible.length-row*3),inRow=i-row*3;
-   node.x=Math.round(slot.x+ORBIT_WIDTH/2+(inRow-(count-1)/2)*160);
-   node.y=slot.y+88+row*ORBIT_ROW;
-   node.geneFamily=family.id;
-  });
-  const activeHeight=Math.min(fullHeight,166+(Math.ceil(visible.length/3)-1)*ORBIT_ROW);
-  groups.push({id:family.id,label:family.label,x:slot.x,y:slot.y,width:ORBIT_WIDTH,
+  const rows=rowLayout(family).filter(row=>row.length);
+  rows.forEach((members,row)=>members.forEach((node,i)=>{
+   node.x=Math.round(slot.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===4?122:160));
+   node.y=slot.y+88+row*ORBIT_ROW;node.geneFamily=family.id;
+  }));
+  const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
+  groups.push({id:family.id,label:family.label,icon:family.icon,x:slot.x,y:slot.y,width:ORBIT_WIDTH,
    height:activeHeight,nodes:visible,orbitSide:slot.side});
   bottom=Math.max(bottom,slot.y+activeHeight+ORBIT_GAP);
  }
  if(unknown.length){
-  const x=W/2-ORBIT_WIDTH/2,y=bottom+20,rows=Math.ceil(unknown.length/3);
+  const x=W/2-ORBIT_WIDTH/2,y=Math.max(BASE_Y+ROW*6+140,...groups.filter(g=>g.orbitSide==="bottom").map(g=>g.y+g.height+ORBIT_GAP))+20,rows=Math.ceil(unknown.length/3);
   unknown.forEach((node,i)=>{const row=Math.floor(i/3),count=Math.min(3,unknown.length-row*3);
    node.x=Math.round(x+ORBIT_WIDTH/2+(i-row*3-(count-1)/2)*160);
    node.y=y+88+row*ORBIT_ROW;node.geneFamily="outros";
   });
   const height=166+(rows-1)*ORBIT_ROW;
   groups.push({id:"outros",label:"OUTRAS PERÍCIAS",x,y,width:ORBIT_WIDTH,height,nodes:unknown});
-  bottom=y+height+ORBIT_GAP;
+  bottom=Math.max(bottom,y+height+ORBIT_GAP);
  }
  return {height:Math.max(1800,bottom+35),groups};
 }
@@ -290,7 +283,7 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
  for(const family of groups){
   svg+='<g class="fp-gene-constellation" data-gene-family="'+esc(family.id)+'" aria-hidden="true">'+
    '<rect class="fp-gene-constellation-border" x="'+(family.x+6)+'" y="'+(family.y+4)+'" width="'+(family.width-12)+'" height="'+(family.height-10)+'" rx="26"/>'+
-   '<image class="fp-gene-constellation-icon" href="../assets/icons/codex/categoria-'+family.id+'.svg" x="'+(family.x+20)+'" y="'+(family.y+14)+'" width="34" height="34" pointer-events="none" aria-hidden="true"/>'+
+   '<image class="fp-gene-constellation-icon" href="../assets/icons/codex/categoria-'+(family.icon||family.id)+'.svg" x="'+(family.x+20)+'" y="'+(family.y+14)+'" width="34" height="34" pointer-events="none" aria-hidden="true"/>'+
    '<line class="fp-gene-constellation-cap" x1="'+(family.x+22)+'" x2="'+(family.x+66)+'" y1="'+(family.y+55)+'" y2="'+(family.y+55)+'"/>'+
    '<text class="fp-gene-constellation-title" x="'+(family.x+65)+'" y="'+(family.y+34)+'">'+esc(family.label)+'</text></g>';
   const members=family.nodes;
@@ -302,9 +295,7 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
    const previous=members.filter(p=>p.y<n.y).sort((a,b)=>b.y-a.y||Math.abs(a.x-n.x)-Math.abs(b.x-n.x))[0];
    if(previous){
     const prev=previous,active=selected===prev.id||selected===n.id;
-    // Domar e Druídica ocupam a mesma área temática, mas são ramos independentes.
-    if(family.id!=="natureza"||(![prev.id,n.id].includes("pericia-druidica")))
-     svg+=edge(prev,n,"fp-gene-skill-link"+(active?" is-related":""));
+    svg+=edge(prev,n,"fp-gene-skill-link"+(active?" is-related":""));
    }
   });
  }
