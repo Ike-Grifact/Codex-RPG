@@ -250,3 +250,8 @@ IMPLEMENTADO: requisitos de peso na aquisição e no uso das especializações c
 
 ## Codex Genético — órbitas por Aptidão (02/12/2026)
 IMPLEMENTADO na branch `ui/codex-genetico-aptidoes-20261202` ([PR #248](https://github.com/Ike-Grifact/Codex-RPG/pull/248)): layout compartilhado por criador, mapa de consulta e Criar Conflito; sem mudança nas regras, IDs ou persistência. VALIDADO no escopo isolado: sintaxe JavaScript, inventário dos IDs configurados e 128 configurações geométricas sem colisões entre grupos/cartas. E2E atualizado, não executado: os workflows [criador](https://github.com/Ike-Grifact/Codex-RPG/actions/runs/46808110304) e [conflitos](https://github.com/Ike-Grifact/Codex-RPG/actions/runs/46808110305) falharam antes do Chromium em testes de requisitos legados (MELEE_MASTERY_IDS ausente no contexto isolado), expectativas anteriores de especialização e outros testes de regras/importação, fora do escopo visual. Não declarar validação de navegador, merge ou publicação. Foundry não alterado.
+
+
+## Especialização em Chicotes e painel do Codex Genético — 02/12/2026
+
+IMPLEMENTADO na revisão: aquisição de Chicotes por 1 XP com Destreza 3, Agilidade 1 e uma Perícia de peso, inclusive compra conjunta no criador e humanoides; comparador valida graus e conserva habilitação do peso exato. Verbete, catálogo, livro e apresentação sincronizados. Painel de detalhes confinado ao mapa, com corpo rolável único, cabeçalho e link do verbete separados da rolagem; correção específica para evolução. Nenhum ID, ficha salva ou regra de outros efeitos foi alterado. Validação real de navegador e publicação devem ser confirmadas separadamente.

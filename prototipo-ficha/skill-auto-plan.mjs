@@ -2,7 +2,7 @@
  * O mapa de alternativas abaixo é copiado de prototipo-ficha/app.js.
  * A CI compara as alternativas com o criador e impede divergências silenciosas.
  */
-import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261202-ambidestria";
+import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261202-chicotes-inspector";
 const MELEE_MASTERY_IDS=["maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes"];
 const WEIGHT_SKILL_IDS=["armas-leves","armas-medias","armas-pesadas"];
 export const GENE_AUTO_REQUIREMENTS={
@@ -51,6 +51,7 @@ export const GENE_AUTO_REQUIREMENTS={
   "maestria-adagas":[["a:agilidade:2","a:destreza:2"]],
   "maestria-machados":[["a:forca:2","a:destreza:1"]],
   "maestria-cajados":[["a:destreza:2"]],
+  "maestria-chicotes":[["a:destreza:3","a:agilidade:1"]],
  "maestria-hastes":[["a:forca:2","a:agilidade:1","a:destreza:1"]],
  "maestria-espadas":[["a:forca:2","a:destreza:2"]],
  "ferreiro":[["p:artesao:1","a:forca:1","a:destreza:1","a:inteligencia:1","s:artesao-avancado"]],

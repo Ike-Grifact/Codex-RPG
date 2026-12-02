@@ -143,6 +143,7 @@ const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
  "maestria-adagas":"Agilidade 2 + Destreza 2",
  "maestria-machados":"Força 2 + Destreza 1",
  "maestria-cajados":"Destreza 2",
+ "maestria-chicotes":"Destreza 3 + Agilidade 1",
  "maestria-punhos":"Força 1 + Agilidade 1 + Destreza 1 + Vigor 1"
 });
 const SKILLS=[
@@ -973,6 +974,7 @@ const SKILL_AFFINITY={
  "maestria-machados":["practice:armas_conjuracao", "attr:forca"],
  "maestria-hastes":["practice:armas_conjuracao","attr:forca","attr:agilidade","attr:destreza"],
  "maestria-cajados":["practice:armas_conjuracao", "attr:forca"],
+ "maestria-chicotes":["practice:armas_conjuracao","attr:destreza","attr:agilidade"],
  "maestria-arcos":["practice:armas_conjuracao", "attr:destreza"],
  "maestria-bestas":["practice:armas_conjuracao", "attr:destreza"],
  "maestria-arremessos":["practice:armas_conjuracao", "attr:forca"],
@@ -1354,7 +1356,7 @@ const CARD_REQUIREMENTS={
  "maestria-arcos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-bestas":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-arremessos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
- "maestria-chicotes":"Uma Perícia de peso; requisitos específicos em revisão.",
+ "maestria-chicotes":"Destreza 3 + Agilidade 1 + uma Perícia em Armas Leves, Médias ou Pesadas.",
  "maestria-punhos":"1 XP; compra: Força 1 + Agilidade 1 + Destreza 1 + Vigor 1. Compra exige uma Perícia de peso; Pugilismo é exigido no uso.",
  "maestria-longo-alcance":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-armas-fogo":"Origem Humano: 0 XP por concessão racial; Perícia em Armas de Fogo para ativar.",
@@ -1649,7 +1651,7 @@ const CARD_ACTIVATIONS={
  "maestria-bestas":"Passiva — sem custo de ativação",
  "maestria-arremessos":"Passiva — sem custo de ativação",
  "maestria-punhos":"Passiva — sem custo de ativação",
- "maestria-chicotes":"Passiva — compra em revisão",
+ "maestria-chicotes":"Passiva — sem custo de ativação",
  "maestria-longo-alcance":"Passiva — sem custo de ativação",
  "maestria-armas-fogo":"Passiva — sem custo de ativação",
  "ferreiro": "Passiva no teste de Forja; produção/alterações aguardam procedimento",
@@ -2125,7 +2127,7 @@ let wizardStarterPhase="attr",wizardStarterAttribute="",wizardStarterTraining=""
 let wizardShopCategory="all",wizardShopWeight="all",wizardTradePreferred="ervas";
 let tradeShopType="all",tradeShopWeight="all",inventoryType="all",inventoryWeight="all";
 let sheetPage="play",geneFilter="related",geneSelected="",geneSearch="",geneListOpen=false;
-let geneShowFuture=false,geneDraft=new Map(),genePendingSkills=new Set(),geneInspectorOpen=false,geneInspectorTop=12;
+let geneShowFuture=false,geneDraft=new Map(),genePendingSkills=new Set(),geneInspectorOpen=false;
 const WIZARD_STEPS=[
  ["Identidade","Quem é seu Aprendiz?","Nome, raça e conceito"],
  ["Escolhas iniciais","Atributo e formação","1 Atributo + 1 Conhecimento ou Prática"],
@@ -2793,6 +2795,7 @@ function skillReq(id,s=state){
   if(id==="maestria-adagas"&&(agi<2||dex<2))return"Requer Agilidade 2 e Destreza 2 + uma Perícia de peso.";
   if(id==="maestria-machados"&&(strength<2||dex<1))return"Requer Força 2 e Destreza 1 + uma Perícia de peso.";
   if(id==="maestria-cajados"&&dex<2)return"Requer Destreza 2 + uma Perícia de peso.";
+  if(id==="maestria-chicotes"&&(dex<3||agi<1))return"Requer Destreza 3, Agilidade 1 + uma Perícia de peso.";
   if(id==="maestria-hastes"&&(strength<2||agi<1||dex<1))return"Requer Força 2, Agilidade 1 e Destreza 1. Exige também uma Perícia de peso.";
   if(id==="maestria-espadas"&&(strength<2||dex<2))return"Requer Força 2 e Destreza 2. Exige também uma Perícia de peso.";
  if(id==="ferreiro"&&(art<3||strength<1||dex<1||intelligence<1||!has("artesao-avancado")))return"Requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3).";
@@ -3546,6 +3549,7 @@ const GENE_AUTO_REQUIREMENTS={
   "maestria-adagas":[["a:agilidade:2","a:destreza:2"]],
   "maestria-machados":[["a:forca:2","a:destreza:1"]],
   "maestria-cajados":[["a:destreza:2"]],
+  "maestria-chicotes":[["a:destreza:3","a:agilidade:1"]],
  "maestria-hastes":[["a:forca:2","a:agilidade:1","a:destreza:1"]],
  "maestria-espadas":[["a:forca:2","a:destreza:2"]],
  "ferreiro":[["p:artesao:1","a:forca:1","a:destreza:1","a:inteligencia:1","s:artesao-avancado"]],
@@ -3751,6 +3755,14 @@ function geneSkillStatus([id,,,baseCost],s=state){
  // Roxo somente se o pacote completo de fontes + Perícias estiver disponível no XP.
  return geneAutoPlan(id,s)?"potential":"locked";
 }
+function geneVerbeteHTML(sid){
+ const row=SKILLS.find(([key])=>key===sid&&!HIDDEN_CATALOG_SKILLS.has(key));
+ if(!row)return "";
+ const name=row[1];
+ const slug=SKILL_PERMALINKS[sid];
+ const verbete=slug?'<a class="fp-gene-verbete" href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir verbete completo de '+esc(name)+' em nova aba">Ler verbete completo ↗</a>':"";
+ return verbete;
+}
 function geneDetailHTML(id,s=state){
  if(id==="perseveranca-humana"){
   const human=s.race==="humano";
@@ -3788,8 +3800,6 @@ function geneDetailHTML(id,s=state){
   (playerGuide.note?'<p class="fp-gene-player-note">'+esc(playerGuide.note)+'</p>':"")+
   (playerGuide.mechanics?.length?'<p class="fp-gene-player-note"><strong>Mecânicas relacionadas:</strong> '+playerGuide.mechanics.map(([slug,label])=>'<a href="../mecanicas/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join(" · ")+'</p>':""):
   '<p>'+esc(sid==="pericia-druidica"?CARD_BRIEFS[sid]:detail)+'</p>';
- const slug=SKILL_PERMALINKS[sid];
- const verbete=slug?'<a class="fp-gene-verbete" href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir verbete completo de '+esc(name)+' em nova aba">Ler verbete completo ↗</a>':"";
  const skillButton=owned&&racial?'<button type="button" disabled>Concedida pela origem · 0 XP</button>':owned?
   '<button type="button" data-action="respec-skill" data-id="'+esc(sid)+'"'+(state.pending?' disabled':'')+'>Devolver '+(Number.isInteger(cost)?cost:"?")+' XP · testar build</button>':
   status==="potential"&&packagePlan&&geneCanAdjust()?
@@ -3806,7 +3816,7 @@ function geneDetailHTML(id,s=state){
   '<dt>Custo da Perícia</dt><dd>'+esc(racial?"0 XP · Origem":Number.isInteger(cost)?cost+" XP":"Pendente")+'</dd>'+
   (packagePlan?'<dt>Custo de tudo que falta</dt><dd>'+packagePlan.cost+' XP</dd>':"")+
   (presentation?'<dt>Tipo</dt><dd>'+esc(presentation.type)+'</dd><dt>Custo de ativação</dt><dd>'+skillRuneHTML(presentation.cost)+'</dd>':playerGuide?.type?'<dt>Tipo</dt><dd>'+esc(playerGuide.type)+'</dd>':"")+
-  (playerGuide?"":!presentation||presentation.type==="Pendente"?'<dt>Ativação</dt><dd>'+esc(CARD_ACTIVATIONS[sid]||"Conforme verbete")+'</dd>':"")+'</dl>'+skillButton+verbete;
+  (playerGuide?"":!presentation||presentation.type==="Pendente"?'<dt>Ativação</dt><dd>'+esc(CARD_ACTIVATIONS[sid]||"Conforme verbete")+'</dd>':"")+'</dl>'+skillButton;
 }
 function renderGenetic(){
  const preview=genePreviewState();
@@ -3821,9 +3831,7 @@ function renderGenetic(){
    label:ownsSkill(row[0],preview)?"Adquirida":skillReq(row[0],preview)||"Requisitos e XP"
   }))
  ];
- const choose=(id,y)=>{geneSelected=id;geneInspectorOpen=true;
-  if(Number.isFinite(y))geneInspectorTop=Math.max(12,y-150);
-  renderGenetic();};
+ const choose=id=>{geneSelected=id;geneInspectorOpen=true;renderGenetic();};
  for(const mapId of ["gene-map","gene-builder-map"]){
   const map=$(mapId);
   if(!map||map.isConnected===false)continue;
@@ -3837,11 +3845,17 @@ function renderGenetic(){
   const el=$(id);
   if(el&&el.isConnected!==false){
    el.hidden=!geneInspectorOpen;
-   const mapHeight=el.closest(".fp-gene-canvas-shell")?.querySelector(".fp-gene-canvas")?.getBoundingClientRect().height||500;
-   el.style.top=Math.min(geneInspectorTop,Math.max(12,mapHeight-340))+"px";
+   const oldBody=el.querySelector(".fp-gene-inspector-body");
+   const scroll=el.dataset.geneSelected===geneSelected?(oldBody?.scrollTop||0):0;
+   const verbete=geneVerbeteHTML(geneSelected);
+   el.style.removeProperty("top");
    el.innerHTML=geneInspectorOpen?'<div class="fp-gene-float-top"><strong>DETALHES DO CODEX</strong>'+
     '<button type="button" data-action="gene-close-detail" aria-label="Fechar detalhes">×</button></div>'+
-    geneDetailHTML(geneSelected,preview):"";
+    '<div class="fp-gene-inspector-body" tabindex="0" aria-label="Conteúdo dos detalhes">'+geneDetailHTML(geneSelected,preview)+'</div>'+
+    (verbete?'<div class="fp-gene-inspector-footer">'+verbete+'</div>':""):"";
+   el.dataset.geneSelected=geneSelected;
+   const body=el.querySelector(".fp-gene-inspector-body");
+   if(body)body.scrollTop=scroll;
   }
  }
  const sheetBudget=$("gene-sheet-budget"),sheetActions=$("gene-sheet-actions"),futureToggle=$("gene-sheet-future");

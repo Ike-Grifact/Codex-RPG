@@ -341,3 +341,8 @@ Organização editorial solicitada pelo autor: detalhar qualidades e tipos de ma
 ## Codex Genético — distribuição por Aptidão (02/12/2026)
 
 DEFINIDO — decisão autoral de organização visual, não mudança de regras: Conhecimentos à esquerda, Práticas à direita, Raciais acima e ramos de Atributos acima/abaixo; Influência abaixo (Provocação, Montaria, Domar); Armas de Fogo separado; Saque Rápido antes de Golpe Fulminante; Psíquico entre Corpo a Corpo e Conjuração, técnicas elementais e Druídica em Conjuração, oito elementos individuais em Artesão. Substitui as posições anteriores, preserva IDs, requisitos, efeitos e compras. Detalhes em [guia do criador](guia-criador-playtest.md). Branch visual; não implica validação em navegador.
+
+
+## Especialização em Chicotes — decisão autoral de 02/12/2026
+
+**DEFINIDO:** Destreza 3 + Agilidade 1 e uma Perícia em Armas Leves, Médias ou Pesadas para aquisição; custo de aquisição 1 XP. Passiva, sem custo próprio de ativação. Para usar, exige a Perícia do peso exato do chicote, conforme a regra geral anterior de especializações corpo a corpo. Os benefícios e custos de características adicionais permanecem os mesmos. Substitui a pendência de graus e a referência provisória de XP da decisão anterior. ID `maestria-chicotes` preservado. Fonte: decisão explícita do autor nesta conversa. [Verbete](../pericias/maestria-em-chicotes.html).
