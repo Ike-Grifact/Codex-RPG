@@ -88,16 +88,18 @@ const create=async page=>{
    const source=(id)=>root.querySelector('.fp-gene-card[data-gene-id="'+id+'"]').getBBox().toJSON();
    return {boxes,knowledge:source("know:protecao"),practice:source("practice:atletismo"),top:source("attr:forca"),bottom:source("attr:vigor"),
     prov:point("provocacao-sofisticada","influencia"),mount:point("montar","influencia"),domar:point("domar-criatura-pequena","influencia"),
-    saque:point("saque-rapido","armas"),golpe:point("golpe-fulminante","armas")};
+    saque:point("saque-rapido","armas"),golpe:point("golpe-fulminante","armas"),pug:point("pugilismo","armas"),art:point("artista-marcial","armas"),leves:point("armas-leves","armas"),pesadas:point("armas-pesadas","armas"),colossal:point("espalhar-golpe","armas")};
   });
-  const {boxes,knowledge,practice,top,bottom,prov,mount,domar,saque,golpe}=placement;
+  const {boxes,knowledge,practice,top,bottom,prov,mount,domar,saque,golpe,pug,art,leves,pesadas,colossal}=placement;
   for(const id of ["escudos","alquimia","conhecimentos-avancados"])assert(boxes[id].x+boxes[id].width<knowledge.x,id+" não está à esquerda");
   for(const id of ["atletismo","armas","disparos","armas-fogo","psiquico","conjuracao","furtividade","artesao","apresentacao","coleta"])assert(boxes[id].x>practice.x+practice.width,id+" não está à direita");
   assert(boxes.raciais.y+boxes.raciais.height<top.y,"Raciais não estão acima");
   for(const id of ["recuperacao","influencia"])assert(boxes[id].y>bottom.y+bottom.height,id+" não está abaixo");
   assert(boxes.armas.y<boxes.psiquico.y&&boxes.psiquico.y<boxes.conjuracao.y,"Psíquico deve ficar entre corpo a corpo e conjuração");
   assert(prov.y<mount.y&&mount.y<domar.y,"Influência deve seguir provocação, montaria, domar");
-  assert(saque.y===golpe.y&&saque.x<golpe.x,"Saque Rápido deve preceder Golpe Fulminante");
+  assert(pug.y===art.y&&pug.x<art.x&&art.y<leves.y,"Pugilismo e Artista Marcial na primeira linha");
+  assert(leves.y===pesadas.y&&pesadas.y===saque.y&&pesadas.x<saque.x&&saque.y<golpe.y,"Armas e Saque Rápido na segunda linha");
+  assert(golpe.y===colossal.y&&golpe.x<colossal.x,"Golpes na terceira linha");
   // Domar e Druídica são Perícias separadas, sem aresta de progressão entre elas.
   const druidDomarEdges=await map.evaluate(root=>[...root.querySelectorAll(".fp-gene-skill-link")].filter(edge=>{
    const a=edge.getAttribute("data-gene-from"),b=edge.getAttribute("data-gene-to");
