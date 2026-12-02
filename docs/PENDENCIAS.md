@@ -206,3 +206,13 @@ EM REVISÃO: composição extraordinária G7–G11 provisória, progressão acim
 DEFINIDO: substituir requisito direto Disciplina 3 por **Especialização em Disciplina** (ID disciplina-avancada; exige Disciplina 3), mantendo Destreza 4, Inteligência 3, Vigor 3 e Criar Item de Foco e Magia. Golpe corpo a corpo espiritual e Disparo de Esferas de longo alcance consomem todas as esferas disponíveis, usam a Força elevada na rolagem e permitem manter um dado adicional gratuitamente, respeitando teto de quatro. Disparo preserva Artista Marcial e Impacto Psíquico. Substitui custo anterior de uma esfera por disparo e d20 automático. **Interpretação operacional em revisão:** mínimo uma esfera; manter custo anterior de 1 Coragem de ativação de Asura separado da retenção gratuita, não introduzir custo novo de Coragem no Disparo; preparação anterior preservada para Asura. Confirmar eventual unificação dos custos e momento de preparação. Nenhum novo alcance numérico. 
 
 Retenção automática dos dois golpes confirmada pelo autor em 02/12/2026; retirar da lista de dúvidas. Custo de ativação separado de Asura, alcance numérico e integração com comparador permanecem em revisão.
+
+Longo alcance: requisitos das três especializações definidos (não reabrir); munição de múltiplos alvos, modalidade Descarregar Tambor e validação integral do comparador permanecem em revisão.
+
+RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adicional), vínculo de Disparo Tático com trauma de Práticas. RESOLVIDO: requisitos e ativação de Golpe Traumático e Disparo Tático (1 Coragem). PENDENTE: XP de aquisição de ambas, limite inferior, Descarregar Tambor independente; suporte a múltiplos recipientes e famílias não parametrizadas.
+
+
+02/12/2026 — Requisitos e ativação das duas Perícias definidos (ver DECISOES.md); não reabrir. XP e limite inferior do trauma, distribuição/recuperação de múltiplos traumas permanecem pendentes. Compra bloqueada por XP indefinido; automação é tarefa distinta.
+
+
+02/12/2026 — RESOLVIDO: Golpe Traumático e Disparo Tático custam 1 XP cada; piso de Grau 0 (1d6); Medicina e recuperação normal da Vida restauram trauma na proporção 1 Grau por ponto efetivamente recuperado, até o Grau adquirido. As pendências anteriores de XP, limite inferior e recuperação estão encerradas. PENDENTE apenas quanto ao trauma: distribuição de recuperação em múltiplas Práticas afetadas. Automação e regressão são tarefas de implementação.

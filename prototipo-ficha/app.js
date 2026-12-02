@@ -134,9 +134,9 @@ const WEAPON_MASTERY_TYPES=Object.freeze([
  {id:"maestria-chicotes",name:"Especialização em Chicotes",family:"chicotes",activationReq:"Perícia em Armas do peso do chicote"},
  {id:"maestria-arcos",name:"Especialização em Armas — Arcos",family:"arcos",activationReq:"Perícia em Armas de Longo Alcance"},
  {id:"maestria-bestas",name:"Especialização em Armas — Bestas",family:"bestas",activationReq:"Perícia em Armas de Longo Alcance"},
- {id:"maestria-arremessos",name:"Especialização em Armas Arremessadas",family:"arremessos",activationReq:"Perícia em Arremesso de Armas e Perícia de Armas do peso"},
+ {id:"maestria-arremessos",name:"Especialização em Armas Arremessadas",family:"arremessos",activationReq:"Perícia em Arremesso e Perícia de Armas do peso"},
  {id:"maestria-punhos",name:"Especialização em Soqueiras",family:"punhos",activationReq:"Pugilismo e Perícia em Armas do peso da soqueira"},
- {id:"maestria-longo-alcance",name:"Especialização em Armas de Longo Alcance Diversas",family:"longo-alcance",activationReq:"Perícia em Armas de Longo Alcance"},
+ {id:"maestria-longo-alcance",name:"Especialização em Armas — Fundas e Zarabatanas",family:"longo-alcance",activationReq:"Perícia em Armas de Longo Alcance"},
  {id:"maestria-armas-fogo",name:"Especialização em Armas de Fogo",family:"fogo",activationReq:"Perícia em Armas de Fogo"},
 ]);
 const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
@@ -146,7 +146,10 @@ const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
  "maestria-machados":"Força 2 + Destreza 1",
  "maestria-cajados":"Destreza 2",
  "maestria-chicotes":"Destreza 3 + Agilidade 1",
- "maestria-punhos":"Força 1 + Agilidade 1 + Destreza 1 + Vigor 1"
+ "maestria-punhos":"Força 1 + Agilidade 1 + Destreza 1 + Vigor 1",
+ "maestria-arcos":"Destreza 4 + Força 2 + Perícia em Armas de Longo Alcance",
+ "maestria-bestas":"Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance",
+ "maestria-longo-alcance":"Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance"
 });
 const SKILLS=[
  ["dominio-psiquico","Domínio Psíquico","Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",0],
@@ -432,12 +435,12 @@ const SKILLS=[
  [
   "escudo-bumerangue",
   "Escudo Bumerangue",
-  "1 XP. Requisitos: Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos. Permite ataque com escudo a até 8 m, rolando Disciplina (Armas) + Atributo(s) escolhido(s). Se alcançar a DE, escudo retorna no MESMO TURNO, com ou sem Pavor; se falhar, cai no chão conforme Arremesso de Armas: falha limpa no caminho (1A pode permitir correr e recuperar); com Pavor próximo ao alvo, podendo atingir aliado próximo se alcançar sua DE. Queda em metros: E mantidos + P não anulado + E convertido de 2A. Lançar custa 1 Coragem; no acerto, causa dano físico normal da rolagem (E válidos + piso(P/2), com crítico) e permite características da peça conforme gatilhos e custos normais. Obstáculos e economia de ação permanecem PENDENTES.",
+  "1 XP. Requisitos: Destreza 2 + Força 3 + Perícia em Arremesso + Maestria em Escudos. Permite ataque com escudo a até 8 m, rolando Disciplina (Armas) + Atributo(s) escolhido(s). Se alcançar a DE, escudo retorna no MESMO TURNO, com ou sem Pavor; se falhar, cai no chão conforme Arremesso de Armas: falha limpa no caminho (1A pode permitir correr e recuperar); com Pavor próximo ao alvo, podendo atingir aliado próximo se alcançar sua DE. Queda em metros: E mantidos + P não anulado + E convertido de 2A. Lançar custa 1 Coragem; no acerto, causa dano físico normal da rolagem (E válidos + piso(P/2), com crítico) e permite características da peça conforme gatilhos e custos normais. Obstáculos e economia de ação permanecem PENDENTES.",
   1
  ],
  [
   "maestria-arremesso-armas",
-  "Perícia em Arremesso de Armas",
+  "Perícia em Arremesso",
   "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Alcances efetivos: leve 12 m; média 8 m; pesada 4 m. Cada metro além impõe um patamar: +1 m −1A, +2 m −1E, +3 m −2E (Acerto de Sorte); além do terceiro metro excedido, resolução PENDENTE; não sofre Desvantagem por proximidade. Aliados próximos ao alvo podem impor Desvantagem. A arma acerta e aloja, com penalidade pertinente. Acerto sem Pavor permite nova jogada, avançar, recuperar a arma e atacar novamente; acerto com Pavor pode permitir ao inimigo usar a arma. Falha sem Pavor: cai no caminho e 1A permite correr para recuperá-la; falha com Pavor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Em falha a distância de queda é E mantido + P mantido não anulado + E convertido de 2A, em metros. Retirar arma alojada usa Armas + Força + Atletismo contra resistência de Força + Vigor + Atletismo do inimigo, com cálculo da DE PENDENTE. Habilita Disparo Fulminante/Múltiplo/Tático; Disparo Violento só com arremesso MÉDIO ou PESADO.",
   1
  ],
@@ -450,7 +453,7 @@ const SKILLS=[
  [
   "disparo-multiplo",
   "Disparo Múltiplo",
-  "A mesma rolagem é comparada à DE de cada alvo. O raio de 3 m é centrado no ALVO PRINCIPAL; cada 1 Coragem permite até dois alvos adicionais, e o custo é consumido mesmo que não se alcance a DE de um deles. O adicional recebe metade do dano de Êxitos, arredondada para baixo, e somente 0,5 de dano por Pavor válido mesmo se Disparo Fulminante for ativado no principal. Cada técnica é paga separadamente; crítico não dispensa custo. Armas de fogo usam apenas a modalidade especial Descarregar Tambor, nunca o efeito de Disparo Fulminante.",
+  "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
   1
  ],
  [
@@ -510,25 +513,27 @@ const SKILLS=[
  [
   "armas-longo-alcance",
   "Perícia em Armas de Longo Alcance",
-  "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
+  "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
   2
  ],
  [
   "disparo-violento",
   "Disparo Violento",
-  "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso de Armas. Não aceita arremesso leve. Ativação própria é paga inclusive em crítico.",
+  "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso. Não aceita arremesso leve. Ativação própria é paga inclusive em crítico.",
   1
  ],
  [
   "disparo-tatico",
   "Disparo Tático",
-  "O autor confirmou compatibilidade com Perícia em Arremesso de Armas. Requisitos completos, custo, efeitos e ativação ainda PENDENTES. Não habilitar compra nem automatizar efeitos.",
-  null
+  "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. A Prática não pode ser reduzida abaixo do Grau 0 (1d6). Medicina trata o trauma, e a recuperação normal da Vida também restaura os Graus: cada ponto de Vida efetivamente recuperado devolve 1 Grau perdido, até o Grau adquirido. Não concede dano adicional nem ignora proteções.",
+  1
+ ],
+ ["golpe-traumatico","Golpe Traumático","Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. A Prática não pode ser reduzida abaixo do Grau 0 (1d6). Medicina trata o trauma, e a recuperação normal da Vida também restaura os Graus: cada ponto de Vida efetivamente recuperado devolve 1 Grau perdido, até o Grau adquirido. Não concede dano adicional nem ignora proteções.",1
  ],
  [
   "armas-fogo",
   "Perícia em Armas de Fogo",
-  "Perfurante, quando presente na arma de fogo, ativa passivamente no acerto, sem custo de ativação; Barulhenta concede +1P passivo até mesmo no crítico. Crítico ativa UMA OUTRA característica escolhida gratuitamente; acerto normal custa 1 Coragem para outras características. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escopeta) +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Descarregar Tambor: modalidade especial de Disparo Múltiplo para armas automáticas/semiautomáticas, alvo ÚNICO, rolagem única, consome TODAS as munições disponíveis, custa 1 Coragem POR TIRO. Primeiro tiro recebe dano integral de Êxitos; cada tiro adicional recebe metade do dano dos Êxitos arredondada para baixo. Pavor NÃO causa dano. Se há 1 ou mais Pavor mantidos e NÃO anulados, a arma sujeita trava; P anulado com A ou descartado não trava por essa condição. O revólver não trava e não é arma automática. Disparo Fulminante NÃO se aplica a armas de fogo. A ligação de aquisição entre esta modalidade e os pré-requisitos de Disparo Múltiplo permanece PENDENTE de exceção, não inventar.",
+  "Perfurante, quando presente na arma de fogo, ativa passivamente no acerto, sem custo de ativação; Barulhenta concede +1P passivo até mesmo no crítico. Crítico ativa UMA OUTRA característica escolhida gratuitamente; acerto normal custa 1 Coragem para outras características. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escopeta) +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Descarregar Tambor: técnica exclusiva de armas de fogo em revisão, independente de Disparo Múltiplo. Requisitos, custo e resolução ainda não definidos.",
   3
  ],
  [
@@ -1132,6 +1137,7 @@ const SKILL_BRANCHES=[
 ];
 
 const SKILL_PERMALINKS={
+ "golpe-traumatico":"golpe-traumatico",
  "saque-rapido":"saque-rapido",
  "concentracao-refinada":"concentracao-refinada",
  "dueto-improvisado":"dueto-improvisado",
@@ -1259,6 +1265,7 @@ const SKILL_PERMALINKS={
  "coleta-avancada": "coleta-avancada"
 };
 const CARD_REQUIREMENTS={
+ "golpe-traumatico":"Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4",
  "saque-rapido":"Agilidade 2, Destreza 1 e Disciplina 2",
  "artista-marcial":"Disciplina 2, Destreza 2, Atletismo 1 e Pugilismo",
  "pugilismo":"Disciplina 1, Força 2 e Destreza 1",
@@ -1303,7 +1310,7 @@ const CARD_REQUIREMENTS={
  "espelho-magico":"Cancelar Magia",
  "manejo-perfeito": "Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo",
  "maestria-escudos": "Destreza 2 + Vigor 2 + Força 1 + Proteção 1",
- "escudo-bumerangue": "Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos",
+ "escudo-bumerangue": "Destreza 2 + Força 3 + Perícia em Arremesso + Maestria em Escudos",
  "montar": "Influência 2",
  "pericia-montaria": "Influência 1 + Destreza 2; custo em XP PENDENTE",
  "montaria-epica":"PROPOSTO — montarias gigantes, aladas ou exóticas; requisitos e XP pendentes",
@@ -1334,10 +1341,10 @@ const CARD_REQUIREMENTS={
  "golpe-fulminante": "Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo",
  "espalhar-golpe": "Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1",
  "maestria-arremesso-armas": "Força 2 + Destreza 2 + Agilidade 1 + Armas Leves OU Médias OU Pesadas",
- "disparo-fulminante": "Destreza 2 + Força 1 + Disciplina 2 + (Armas de Longo Alcance OU Perícia em Arremesso de Armas)",
+ "disparo-fulminante": "Destreza 2 + Força 1 + Disciplina 2 + (Armas de Longo Alcance OU Perícia em Arremesso)",
  "disparo-multiplo": "Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Armas de Longo Alcance OU Arremesso)",
  "disparo-violento": "Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Armas de Longo Alcance OU Arremesso)",
- "disparo-tatico": "PENDENTE (compatível com Perícia em Arremesso de Armas)",
+ "disparo-tatico": "Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas)",
  "armas-fogo": "Disciplina 2 + Destreza 2",
  "golpe-baixo": "Destreza 2 + Força 1 + Agilidade 1",
  "maestria-manejo-duplo": "Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia)",
@@ -1358,12 +1365,12 @@ const CARD_REQUIREMENTS={
  "maestria-machados":"1 XP; Força 2 + Destreza 1 para aquisição. Exige uma Perícia de peso na compra.",
  "maestria-hastes":"1 XP; Força 2 + Agilidade 1 + Destreza 1 para aquisição. Exige uma Perícia de peso na compra.",
  "maestria-cajados":"1 XP; Destreza 2 para aquisição. Exige uma Perícia de peso na compra.",
- "maestria-arcos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
- "maestria-bestas":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
+ "maestria-arcos":"Destreza 4 + Força 2 + Perícia em Armas de Longo Alcance",
+ "maestria-bestas":"Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance",
  "maestria-arremessos":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
  "maestria-chicotes":"Destreza 3 + Agilidade 1 + uma Perícia em Armas Leves, Médias ou Pesadas.",
  "maestria-punhos":"1 XP; compra: Força 1 + Agilidade 1 + Destreza 1 + Vigor 1. Compra exige uma Perícia de peso; Pugilismo é exigido no uso.",
- "maestria-longo-alcance":"1 XP; requisitos de compra PENDENTES. Ativação exige habilitação correspondente.",
+ "maestria-longo-alcance":"Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance",
  "maestria-armas-fogo":"Origem Humano: 0 XP por concessão racial; Perícia em Armas de Fogo para ativar.",
  "ferreiro": "Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (exige Artesão 3)",
  "ferreiro-elemental": "Ferreiro + Inteligência 2 + Destreza 2 + Improviso Elemental + Criar Item de Foco e Magia + Encantar com Elemento",
@@ -1451,9 +1458,9 @@ const CARD_EFFECTS={
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Ativa Sangramento, Perfuração, Veneno etc. da arma arremessada; arremessar é ação básica",
  "disparo-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
- "disparo-multiplo": "Principal recebe dano integral; adicionais no raio de 3 m recebem metade dos Êxitos e 0,5 por P",
+ "disparo-multiplo": "+1E por Coragem; DE acumulada; adicionais no raio de 3 m do principal recebem dano reduzido",
  "disparo-violento": "Derruba inimigo atingido e empurra 4 m",
- "disparo-tatico": "Técnica futura, com compatibilidade com Arremesso definida",
+ "disparo-tatico": "Debilita uma Prática proporcionalmente à Vida perdida",
  "armas-fogo": "Perfurante é passivo quando presente; Barulhenta +1P fixo. Descarregar Tambor contra um alvo",
  "golpe-baixo": "Acerto aplica Desvantagem (−1A) durante 1 rodada",
  "maestria-manejo-duplo": "Disciplina + Disciplina + Atributo; combina técnicas de armas e magia conforme equipamentos nas mãos, dano básico uma vez",
@@ -1534,14 +1541,14 @@ const CARD_BRIEFS={
  "agua": "Manipula água, produz congelamento leve e abre efeitos de perfuração nos Graus superiores, com os custos pertinentes.",
  "vento": "Manipula deslocamento e correntes de ar, incluindo autoempurrão, formas em L e X e outras curvas por caminhos abertos para tirar alvos de cobertura; alcance, DE e procedimentos pendentes.",
  "terra": "Manipula terreno, dificulta movimentação e ajuda a detectar ameaças pelo sentido sísmico.",
- "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
+ "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
  "golpe-fulminante": "1 Coragem antes de rolar; Disciplina +1 Grau temporário, com ou sem arma (Pugilismo); cada Temor válido causa 1 dano no acerto.",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Al…",
  "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.…",
- "disparo-multiplo": "A mesma rolagem é comparada à DE de cada alvo. O raio de 3 m é centrado no ALVO PRINCIPAL; cada 1 Coragem permite até dois alvos adicionais, e o custo é consumido mesmo que não se alcance a DE de um deles. O adicional recebe metade do dano de Êxitos, arredondada para baixo, e some…",
- "disparo-violento": "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso de Armas. Não aceita arremesso leve. Ativação própria é paga inclusive em crític…",
- "disparo-tatico": "O autor confirmou compatibilidade com Perícia em Arremesso de Armas. Requisitos completos, custo, efeitos e ativação ainda PENDENTES. Não habilitar compra nem automatizar efeitos.…",
+ "disparo-multiplo": "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
+ "disparo-violento": "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso. Não aceita arremesso leve. Ativação própria é paga inclusive em crític…",
+ "disparo-tatico": "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. A Prática não pode ser reduzida abaixo do Grau 0 (1d6). Medicina trata o trauma, e a recuperação normal da Vida também restaura os Graus: cada ponto de Vida efetivamente recuperado devolve 1 Grau perdido, até o Grau adquirido. Não concede dano adicional nem ignora proteções.",
  "armas-fogo": "Crítico ativa UMA característica escolhida gratuitamente; acerto normal custa 1 Coragem. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escope…",
  "golpe-baixo": "Técnica somática: chutar ponto vulnerável, jogar terra nos olhos e outros golpes desleais. Ao acertar aplica Desvantagem (−1A) por 1 rodada. Contra inimigos com Inteligência grau ZERO, o inimigo ignora Provocar e fixa quem aplicou Golpe Baixo como alvo até que um dos dois seja eliminado, m…",
  "maestria-manejo-duplo": "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas e focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
@@ -1561,11 +1568,11 @@ const CARD_BRIEFS={
  "maestria-machados":"1 XP; compra: Força 2 + Destreza 1. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
  "maestria-hastes":"1 XP; compra: Força 2 + Agilidade 1 + Destreza 1. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
  "maestria-cajados":"1 XP; compra: Destreza 2. Acerto com arma habilitada: 1 efeito grátis; crítico: 2 diferentes grátis e terceiro por 1 Coragem.",
- "maestria-arcos":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
- "maestria-bestas":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
+ "maestria-arcos":"Destreza 4 + Força 2 + Perícia em Armas de Longo Alcance. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
+ "maestria-bestas":"Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-arremessos":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-punhos":"1 XP; exige Força 1, Agilidade 1, Destreza 1 e Vigor 1 para comprar; Perícia de peso na compra; Pugilismo e peso exato no uso. Acerto 1 efeito grátis; crítico 2 grátis e terceira por 1 Coragem.",
- "maestria-longo-alcance":"1 XP; compra bloqueada enquanto requisitos pendentes. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
+ "maestria-longo-alcance":"Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-armas-fogo":"Concedida ao Humano (0 XP racial). Acerto: 1 grátis; crítico: 2 grátis + terceira por 1 Coragem.",
  "ferreiro": "1 XP; requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3). +1E somente em teste de Forja; armas e armaduras Médias/Pesadas G1, conserto/modificação de armas e preparação de minérios/metais. Fabricação automática pendente.",
  "ferreiro-elemental": "1 XP; requer Ferreiro, Inteligência 2, Destreza 2, Improviso Elemental, Criar Item de Foco e Magia e Encantar com Elemento. Cria armas elementais e pedras elementais; receitas e automação pendentes.",
@@ -1576,6 +1583,7 @@ const CARD_BRIEFS={
 };
 
 const CARD_ACTIVATIONS={
+ "golpe-traumatico":"1 Coragem antes de rolar",
  "manejo-perfeito":"Passiva — sem custo de ativação",
  "disciplina-avancada":"Passiva — sem custo de ativação",
  "maos-leves":"Teste de Disciplina + Furtividade; confirmação do Narrador para inventário/DE.",
@@ -1631,7 +1639,7 @@ const CARD_ACTIVATIONS={
  "disparo-fulminante": "1 Coragem; crítico não dispensa",
  "disparo-multiplo": "1 Coragem a cada até 2 alvos adicionais",
  "disparo-violento": "1 Coragem; crítico não dispensa",
- "disparo-tatico": "PENDENTE",
+ "disparo-tatico": "1 Coragem antes de rolar",
  "armas-fogo": "1 Coragem no acerto comum; crítico gratuito para efeitos da arma",
  "golpe-baixo": "1 Coragem",
  "maestria-manejo-duplo": "Custos das técnicas declaradas; recuperação normal no crítico",
@@ -1669,7 +1677,10 @@ const CARD_ACTIVATIONS={
 // Texto de leitura do jogador. Regras de compra/combate continuam no catálogo e SRD.
 // Ampliar após revisão autoral de cada Perícia, sem gerar benefícios automaticamente.
 const PLAYER_SKILL_COPY={
- "armas-longo-alcance":{type:"Ativa + benefício passivo","intro":"Você domina o disparo de projéteis e sabe explorar suas características contra as defesas do oponente.","benefits":["Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício.","Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem.","Acerto crítico. A recuperação normal do crítico compensa 1 Coragem já paga, sem uma segunda recuperação."],"note":"Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.","mechanics":[["vantagens-e-desvantagens","Vantagens e Desvantagens"],["caracteristicas-de-combate","Características de Armas, Golpes e Magias"],["declaracao-de-ataque","Declaração de ataque e Coragem"],["inventario-e-acesso-rapido","Inventário e acesso rápido"]]},
+ "golpe-traumatico":{intro:"Você causa lesões que comprometem as capacidades treinadas do adversário.",type:"Ativa",benefits:["Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. A Prática não pode ser reduzida abaixo do Grau 0 (1d6). Medicina trata o trauma, e a recuperação normal da Vida também restaura os Graus: cada ponto de Vida efetivamente recuperado devolve 1 Grau perdido, até o Grau adquirido. Não concede dano adicional nem ignora proteções."]},
+ "disparo-tatico":{intro:"Você mira para comprometer uma capacidade treinada do adversário.",type:"Ativa",benefits:["Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau uma Prática pertinente à lesão para cada ponto de Vida perdido pelo adversário. A Prática não pode ser reduzida abaixo do Grau 0 (1d6). Medicina trata o trauma, e a recuperação normal da Vida também restaura os Graus: cada ponto de Vida efetivamente recuperado devolve 1 Grau perdido, até o Grau adquirido. Não concede dano adicional nem ignora proteções."]},
+ "olhos-de-aguia":{type:"Passiva — sem custo de ativação",intro:"Sua percepção e precisão permitem atingir alvos mais distantes.",benefits:["Aumente em 8 metros o alcance efetivo das armas à distância e armas de fogo habilitadas. Aplique as penalidades por distância somente além do novo alcance."],note:"Não se aplica a magias nem a arremessos fora dessas categorias."},
+ "armas-longo-alcance":{type:"Ativa + benefício passivo","intro":"Você domina o disparo de projéteis e sabe explorar suas características contra as defesas do oponente.","benefits":["Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício.","Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem."],"note":"Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.","mechanics":[["vantagens-e-desvantagens","Vantagens e Desvantagens"],["caracteristicas-de-combate","Características de Armas, Golpes e Magias"],["declaracao-de-ataque","Declaração de ataque e Coragem"],["inventario-e-acesso-rapido","Inventário e acesso rápido"]]},
  "dominio-psiquico":{type:"Passiva",intro:"Seu domínio natural da Psique acelera a conjuração.",benefits:["Reduza em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata)."],note:"Não concede Foco ou outras Perícias, nem reduz Coragem ou cargas."},
  "espalhar-golpe":{type:"Ativa",intro:"Você executa um golpe de grande amplitude, capaz de atingir diversos adversários ao seu redor.",benefits:["Potência colossal. Cada Coragem investida nesta Perícia concede +1E na rolagem de ataque.","Espalhar golpe. Além do alvo principal, escolha até dois alvos adicionais em um raio de 3 metros centrado em você. Compare E+P válidos com a soma da DE do principal e de todos os adicionais, contando cada formação coordenada uma única vez. Se não alcançar a soma completa, atinja progressivamente os adicionais cuja DE acumulada com a do principal seja alcançada por E+P válidos; se a DE do principal não for alcançada, nenhum alvo adicional é atingido.","Dano em área. O alvo principal recebe o dano integral. Os alvos adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo. O Pavor válido contribui para superar a DE total. Com Golpe Fulminante ativo, os adicionais recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor não causa dano nos adicionais.","Ampliação. Antes de rolar, você pode gastar mais 1 Coragem para incluir até dois outros alvos dentro da mesma área, respeitando o teto de 5 Coragens por turno. Cada Coragem adicional também concede +1E. O raio permanece fixo."],mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
  "golpe-fulminante":{type:"Ativa",intro:"Você concentra sua força em um golpe corpo a corpo, transformando o Temor em poder ofensivo.",benefits:["Elevação de Disciplina. Antes de rolar, eleve Disciplina em 1 Grau temporário, até G6. Some os dados normais da arma habilitada, se houver. Com Pugilismo, use também desarmado. Respeite 9 dados rolados.","Dano de Pavor. No acerto, cada Pavor mantido e não anulado causa 1 dano em vez da contribuição normal de metade. Esse Pavor continua sendo transferido aos inimigos conforme a regra de transferência.","Combinação de técnicas. Declare e pague esta Perícia junto às demais ativações e recursos antes de rolar. O custo da tentativa permanece na falha; o crítico não dispensa a ativação, mas mantém a recuperação normal de Coragem. Respeite o teto de 5 Coragens por turno."],note:"Para usar: ataque corpo a corpo com arma habilitada ou desarmado com Pugilismo. Arremesso utiliza Disparo Fulminante.",mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
@@ -1841,7 +1852,7 @@ function codexItemIconId(item){
  if(type==="weapon"||type==="firearm"||type==="arma"){
   if(/punho|luva|soqueira|manopla/.test(name))return "arma-punhos";
   if(/arco/.test(name))return "arma-arco";
-  if(/besta/.test(name))return "arma-besta";
+  if(/besta|balestra/.test(name))return "arma-besta";
   if(/revolver|pistola|mosquete|rifle|metralhadora|escopeta/.test(name))return "arma-pistola";
   if(/lanca|azagaia|naginata|cajado|bastao/.test(name))return "arma-lanca";
   if(/machado|machadinha/.test(name))return "arma-machado";
@@ -1944,8 +1955,9 @@ function weaponMasteryId(item){
  if(/chicote/.test(name))return "maestria-chicotes";
  if(/cajado|bastao/.test(name))return "maestria-cajados";
  if(/luva|manopla|soqueira|punho/.test(name))return "maestria-punhos";
- if(/dardo|shuriken|funda|arremesso/.test(name))return "maestria-arremessos";
- if(/zarabatana/.test(name)||(item.properties||[]).includes("À Distância"))return "maestria-longo-alcance";
+ if(/funda|zarabatana/.test(name))return "maestria-longo-alcance";
+ if(/dardo|shuriken|arremesso/.test(name))return "maestria-arremessos";
+ 
  return null; // Famílias não classificadas continuam pendentes em vez de ganhar Maestria arbitrária.
 }
 function weaponMasteryRequiredSkill(item){
@@ -2172,7 +2184,7 @@ const WIZARD_TRAINING_GUIDE={
 };
 const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,situation:"normal",
   extraKeep:false,step:false,stepSourceId:"",fulminante:"",attackThrown:false,domarActivate:false,combatBonus:false,weightEnabled:false,attackWeight:"leve",targetWeight:"medio",
-  shieldRaise:false,contextOK:false,equipmentId:"",shotChoice:"",shotActivate:false,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
+  shieldRaise:false,contextOK:false,equipmentId:"",shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
   shieldThrowId:"",shieldThrowMeters:8,maosLeves:false,stealthAttack:false,potionResearch:false,asura:false,asuraDieId:"",sphereShot:false,strengthBlessing:0,
   magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
 // Múltiplas fichas de jogadores compartilham a lógica da ficha, nunca suas compras ou saldos.
@@ -2528,12 +2540,14 @@ function shotChoices(items,weapon){
  if(!family)return [];
  return items.filter(x=>x.ammoRole==="container"&&x.ammoFamily===family&&x.position==="quick").flatMap(x=>Object.entries(x.ammoMix||{}).filter(([type,n])=>(family==="zarabatana"?type==="Dardo":["Cortante","Perfurante"].includes(type))&&Number(n)>0).map(([type,n])=>({id:x.id,type,n:Number(n),label:x.name+" · "+type+" ("+n+")"})));
 }
-function planShot(items,weapon,id,type){
+function planShot(items,weapon,id,type,count=1){
+ if(!Number.isInteger(count)||count<1)return {ok:false,error:"Quantidade de munição inválida."};
  if(!projectileFamily(weapon))return {ok:true,items,shot:null};
  const choice=shotChoices(items,weapon).find(x=>x.id===id&&x.type===type);
  if(!choice)return {ok:false,error:"Sem projétil compatível selecionado em recipiente de acesso rápido."};
- const next=items.map(x=>x.id===id?{...x,ammoMix:{...x.ammoMix,[type]:Number(x.ammoMix[type])-1}}:x);
- return {ok:true,items:next,shot:{id,type,remaining:choice.n-1}};
+ if(choice.n<count)return {ok:false,error:"Munição insuficiente: são necessários "+count+" projéteis do tipo selecionado."};
+ const next=items.map(x=>x.id===id?{...x,ammoMix:{...x.ammoMix,[type]:Number(x.ammoMix[type])-count}}:x);
+ return {ok:true,items:next,shot:{id,type,count,remaining:choice.n-count}};
 }
 function ammoTypesFor(family){return family==="zarabatana"?["Dardo"]:["Cortante","Perfurante"];}
 function ammoCount(mix={}){return Object.values(mix||{}).reduce((n,x)=>n+Math.max(0,Math.floor(Number(x)||0)),0);}
@@ -2789,13 +2803,18 @@ function skillReq(id,s=state){
  if(id==="disparo-fulminante"&&(disc<2||dex<2||strength<1||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 1 e Armas Longo Alcance OU Arremesso.";
  if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!has("disparo-fulminante")||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2, Disparo Fulminante e Longo Alcance OU Arremesso.";
  if(id==="disparo-violento"&&(disc<2||dex<2||!(strength>=2||(strength>=1&&(s.practices.atletismo||0)>=1))||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 2 OU Força 1 + Atletismo 1, Longo Alcance OU Arremesso.";
- if(id==="disparo-tatico")return"Regras, requisitos e XP pendentes.";
+ if(id==="golpe-traumatico"&&(strength<4||!["golpe-fulminante","manejo-perfeito","disciplina-avancada"].every(has)))return"Requer Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4.";
+ if(id==="disparo-tatico"&&(!["disparo-fulminante","olhos-de-aguia","disciplina-avancada"].every(has)||!["armas-fogo","armas-longo-alcance","maestria-arremesso-armas"].some(has)))return"Requer Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas).";
+ 
  if(id==="golpe-baixo"&&(dex<2||strength<1||agi<1))return"Requer Destreza 2, Força 1 e Agilidade 1.";
  if(id==="furtividade"&&(stealth<2||dex<2||agi<1))return"Requer Furtividade 2, Destreza 2 e Agilidade 1.";
  if(id==="furtividade-avancada"&&(stealth<3||!has("furtividade")))return"Requer Furtividade 3 e Perícia em Furtividade.";
   const advancedSource=ADVANCED_SOURCE_DEFS.find(row=>row.id===id);
   if(advancedSource&&(s[SOURCE_PROPS[advancedSource.group]][advancedSource.key]||0)<3)
    return"Requer "+advancedSource.label+" 3.";
+ if(id==="maestria-arcos"&&(dex<4||strength<2||!has("armas-longo-alcance")))return "Requer Destreza 4 + Força 2 + Perícia em Armas de Longo Alcance.";
+ if(id==="maestria-bestas"&&(strength<1||dex<2||!has("armas-longo-alcance")))return "Requer Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance.";
+ if(id==="maestria-longo-alcance"&&(intelligence<1||dex<2||agi<1||!has("armas-longo-alcance")))return "Requer Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance.";
  if(id==="maestria-punhos"&&(strength<1||agi<1||dex<1||vig<1))return"Requer Força 1, Agilidade 1, Destreza 1 e Vigor 1 + uma Perícia de peso; Pugilismo é exigido para uso.";
   if(id==="maestria-martelos"&&(strength<3||dex<1||vig<1))return"Requer Força 3, Destreza 1 e Vigor 1 + uma Perícia de peso.";
   if(id==="maestria-adagas"&&(agi<2||dex<2))return"Requer Agilidade 2 e Destreza 2 + uma Perícia de peso.";
@@ -2833,7 +2852,7 @@ function skillReq(id,s=state){
   if(id==="escudo-refletor"&&!has("maestria-escudos"))return"Requer Maestria em Escudos.";
   if(id==="sentido-elemental"&&(intelligence<3||!has("improviso")))return"Requer Inteligência 3 e Improviso Elemental.";
   if(id==="maestria-escudos"&&(dex<2||vig<2||strength<1||(s.knowledges?.protecao||0)<1))return"Requer Destreza 2, Vigor 2, Força 1 e Proteção 1.";
- if(id==="escudo-bumerangue"&&(dex<2||strength<3||!has("maestria-arremesso-armas")||!has("maestria-escudos")))return"Requer Destreza 2, Força 3, Perícia em Arremesso de Armas e Maestria em Escudos.";
+ if(id==="escudo-bumerangue"&&(dex<2||strength<3||!has("maestria-arremesso-armas")||!has("maestria-escudos")))return"Requer Destreza 2, Força 3, Perícia em Arremesso e Maestria em Escudos.";
  if(id==="maestria-arremesso-armas"&&(!["armas-leves","armas-medias","armas-pesadas"].some(has)||strength<2||dex<2||agi<1))return"Requer Armas Leves OU Médias OU Pesadas, Força 2, Destreza 2 e Agilidade 1.";
  if(["recuperacao-vigorosa","instinto-sobrevivencia"].includes(id)&&vig<3)return"Requer Vigor 3; custo XP pendente.";
  if(id==="recuperacao-movimento"&&(vig<6||!has("recuperacao-vigorosa")))return"Requer Recuperação Vigorosa e Vigor 6; custo XP pendente.";
@@ -3566,6 +3585,9 @@ const GENE_AUTO_REQUIREMENTS={
   "maestria-machados":[["a:forca:2","a:destreza:1"]],
   "maestria-cajados":[["a:destreza:2"]],
   "maestria-chicotes":[["a:destreza:3","a:agilidade:1"]],
+ "maestria-arcos":[["a:destreza:4","a:forca:2","s:armas-longo-alcance"]],
+ "maestria-bestas":[["a:forca:1","a:destreza:2","s:armas-longo-alcance"]],
+ "maestria-longo-alcance":[["a:inteligencia:1","a:destreza:2","a:agilidade:1","s:armas-longo-alcance"]],
  "maestria-hastes":[["a:forca:2","a:agilidade:1","a:destreza:1"]],
  "maestria-espadas":[["a:forca:2","a:destreza:2"]],
  "ferreiro":[["p:artesao:1","a:forca:1","a:destreza:1","a:inteligencia:1","s:artesao-avancado"]],
@@ -4598,12 +4620,14 @@ function buildPool(){
 }
 function prepareShot(){
  const weapon=draft.mode==="armas"&&draft.base?.key==="armas_conjuracao"&&!draft.shieldRaise&&!draft.shieldThrowId?state.items.find(x=>x.id===draft.equipmentId&&x.equipped):null;
+ const multiple=Number(draft.multipleShotCost||0);
+ if(multiple&&(!Number.isInteger(multiple)||multiple<1||multiple>5||!ownsSkill("disparo-multiplo")||skillReq("disparo-multiplo")||!projectileFamily(weapon)||draft.attackThrown||draft.asura||draft.sphereShot))return {ok:false,error:"Disparo Múltiplo exige Perícia e arma com munição controlada; outros casos, use resolução manual."};
  if(!projectileFamily(weapon))return {ok:true,items:state.items,shot:null,cost:0};
  const [id,type]=String(draft.shotChoice||"").split("|");
- const plan=planShot(state.items,weapon,id,type);
+ const plan=planShot(state.items,weapon,id,type,multiple?1+2*multiple:1);
  if(!plan.ok)return plan;
  if(draft.shotActivate&&(!ownsSkill("armas-longo-alcance")||skillReq("armas-longo-alcance")))return {ok:false,error:"Ativar característica do projétil exige Armas de Longo Alcance."};
- return {...plan,cost:Number(!!draft.shotActivate),effect:draft.shotActivate?(projectileFamily(weapon)==="zarabatana"?"Envenenar":type):""};
+ return {...plan,multiple,cost:Number(!!draft.shotActivate)+multiple,effect:draft.shotActivate?(projectileFamily(weapon)==="zarabatana"?"Envenenar":type):""};
 }
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
@@ -4653,7 +4677,8 @@ function renderComposer(){
      .map(x=>[x.id,x.name+(x.range?" · "+effectiveWeaponRange(x)+" m":"")+(combatItem(x,draft.mode).length?" · "+combatItem(x,draft.mode).map(n=>"d"+n).join("+"):" · Perícia não habilitada")])],draft.equipmentId)+
    '</label>':"";
  const shots=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?shotChoices(state.items,selectedItem):[];
- const shotFields=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?'<label class="fp-form-field full">Projétil (consome 1 ao rolar) '+select("shotChoice",[["","Selecione a munição"],...shots.map(x=>[x.id+"|"+x.type,x.label])],draft.shotChoice)+'</label>'+
+ const shotFields=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?'<label class="fp-form-field full">Projétil (consome '+(draft.multipleShotCost?1+2*Number(draft.multipleShotCost):1)+' ao rolar) '+select("shotChoice",[["","Selecione a munição"],...shots.map(x=>[x.id+"|"+x.type,x.label])],draft.shotChoice)+'</label>'+
+ (ownsSkill("disparo-multiplo")&&!skillReq("disparo-multiplo")?'<label class="fp-form-field full">Disparo Múltiplo · Coragem (0 = não ativar) <input type="number" min="0" max="5" data-option="multipleShotCost" value="'+Number(draft.multipleShotCost||0)+'"></label><p class="fp-caption">+1E por Coragem, consumo de 3 + 2 por Coragem adicional; DE acumulada e alvos adicionais no comparador.</p>':"")+
  (ownsSkill("armas-longo-alcance")&&!skillReq("armas-longo-alcance")?'<label class="fp-checkline full"><input type="checkbox" data-option="shotActivate"'+(draft.shotActivate?' checked':'')+'> Ativar característica do projétil por 1 Coragem (Zarabatana: somente com dardo preparado)</label>':""):'';
  const stepOptions=[draft.base,draft.attribute,...(draft.third?[draft.third]:[])].filter(source=>
   source&&(state[SOURCE_PROPS[source.group]]?.[source.key]||0)<6).map(source=>{
@@ -4733,7 +4758,7 @@ function roll(){
  const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):0;
  state.items=shot.items;
  state.courage-=prepaidCourage;state.courageRoundSpent=Number(state.courageRoundSpent||0)+prepaidCourage;
- state.pending={prepaidCourage,shot:shot.shot,shotEffect:shot.effect||"",shotCost:shot.cost||0,created:new Date().toISOString(),cravarRemovalShieldId:draft.cravarRemovalShieldId||"",
+ state.pending={prepaidCourage,shot:shot.shot,shotEffect:shot.effect||"",shotCost:shot.cost||0,multipleShotCost:shot.multiple||0,created:new Date().toISOString(),cravarRemovalShieldId:draft.cravarRemovalShieldId||"",
   shieldThrowId:draft.shieldThrowId||"",
   base:{...draft.base},attribute:{...draft.attribute},
   third:draft.third?{...draft.third}:null,mode:draft.mode,
@@ -4865,7 +4890,7 @@ function score(){
  if(p.opts.shieldRaise&&(p.characteristic||p.secondCharacteristic||p.fireMode||p.hemomancyDirectLife))
   errs.push("Levantar Escudo consome uma ação: não é possível ativar simultaneamente Cravar, arma ou magia.");
  const shieldCravarPenalty=p.opts.shieldRaise&&raisedShield?.embeddedWeapon?1:0;
- const E=Math.max(0,eBase+pairs+health.e-shieldCravarPenalty),P=Math.max(0,pAvailable-cancel),remainingA=Math.max(0,aPool-cancel-2*pairs-pass-magicMixA);
+ const E=Math.max(0,eBase+pairs+health.e-shieldCravarPenalty+Number(p.multipleShotCost||0)),P=Math.max(0,pAvailable-cancel),remainingA=Math.max(0,aPool-cancel-2*pairs-pass-magicMixA);
  const reached=E+P,success=reached>=p.opts.de;
  const outcome=success?(P===0?"Acerto Limpo":P>E?"Acerto Pavoroso":"Acerto Misto"):(P===0?"Falha Limpa":P>E?"Falha Pavorosa":"Falha Mista");
  const shieldThrowOutcome=p.shieldThrowId?shieldBoomerangResult(success,P,raw[0],
@@ -5066,7 +5091,7 @@ function renderPending(){
    '<p class="fp-caption">Fogo G2 Queimar: 0 Coragem com Perícia e Grau habilitados, inclusive sem foco quando houver fonte elemental disponível. Fogo G3 Derreter: 1 Coragem. G4 plena (dois G3): 1 Coragem por elemento elevado + 1 Antecipar de mistura; a composição G4 ainda é manual.</p>'+
    '<p class="fp-caption">O dano de Derreter é à armadura + 1 Vida fixa, não o dano completo à Vida. Imunidades, área e excedente ficam sujeitos ao Narrador.</p>'
   :'')+'</div>':"";
- const controls=(p.shot?'<p class="fp-caption">Projétil consumido: '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
+ const controls=(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
  selectNumber("cancelP","Anular Pavor (1A por 1P)",Math.min(s.pAvailable,s.aPool),p.cancelP)+
  selectNumber("pairs","Converter 2A em 1E",Math.floor(s.aPool/2),p.pairs)+
  selectNumber("pass","Passar ação ao aliado (1A)",1,p.pass)+'</div>'+effects+trevasPayment+hemoControl+fireControl;
@@ -6255,7 +6280,7 @@ function onChange(event){
   if(!Object.hasOwn(draft,k))return;
   draft[k]=el.type==="checkbox"?el.checked:el.type==="number"?clamp(Math.floor(el.value),0,30):el.value;
   if(k==="stepSourceId")draft.step=!!draft.stepSourceId;
-  if(k==="equipmentId"||k==="mode"){draft.shotChoice="";draft.shotActivate=false;}
+  if(k==="equipmentId"||k==="mode"){draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;}
   if(k==="mode"){draft.third=null;draft.contextOK=false;draft.equipmentId="";draft.fulminante="";draft.attackThrown=false;draft.trevas=false;draft.shieldRaise=false;draft.asura=false;draft.sphereShot=false;draft.asuraDieId="";}
   if(k==="asura"||k==="sphereShot"){if(draft[k]){draft.extraKeep=false;draft[k==="asura"?"sphereShot":"asura"]=false;}}
   if(k==="equipmentId"&&draft.mode==="conjuracao"&&draft.magicElement){draft.magicFocusId=draft.equipmentId;alignMagicDraft();}

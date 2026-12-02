@@ -303,3 +303,14 @@ Revisão de consistência: botão de gasto unitário do Disparo removido; a aç�
 Retenção espiritual automática: função comum para limite, custo de retenção (zero no golpe espiritual) e consumo total. Compositor substitui checkbox pago por aviso automático; finalização e descarte de rolagem já revelada consomem as esferas (proteção operacional contra re-rolagem gratuita). Sintaxe JS verificada e 72 asserções isoladas de retenção/custo/consumo aprovadas. Sem teste de navegador ou regressão integral.
 
 Organização autoral: mapa genético, catálogo público, catálogo da ficha, resumo do Livro e ações da ficha reorganizados; scripts do criador e mapa de consulta com versão de cache atualizada. Foundry preservado.
+
+Longo alcance: requisitos, catálogo, verbetes, mapa e resolução de DE/dano em área no comparador atualizados em branch. Validação sintática isolada; consumo de munição por alvo adicional, integração visual e regressão integral pendentes.
+
+IMPLEMENTADO: consumo em lote para projéteis de recipiente rápido no rolador e comparador, bloqueio de estoque insuficiente, débito antes das faces. Comparador mantém confirmação manual de consumo para arremessos/famílias sem estoque automatizado. Rolador individual calcula bônus e custo; resolução de alvos adicionais no comparador. Golpe Traumático e Disparo Tático exibidos sem compra/automação. Verificações isoladas de munição; validação visual e regressão integral pendentes.
+Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0–C5, estoque suficiente/insuficiente, não mutação).
+
+
+02/12/2026 — Golpe Traumático e Disparo Tático: IMPLEMENTADO na apresentação dos verbetes e requisitos no catálogo/criador; compra bloqueada por XP pendente. NÃO IMPLEMENTADO: seleção e consumo da ativação de 1 Coragem nos roladores, aplicação de trauma proporcional à Vida efetivamente perdida, redução temporária de dados e recuperação de trauma no comparador. Validação de navegador e regressão integral pendentes. Foundry fora do escopo.
+
+
+02/12/2026 — IMPLEMENTADO: custos de 1 XP em Golpe Traumático e Disparo Tático nos dois catálogos, removido bloqueio incondicional e mantidos os requisitos. Verificação estrutural dos custos e 88 combinações de requisitos por modelo em teste isolado equivalente. NÃO IMPLEMENTADO: ativação nos roladores, aplicação do trauma, piso 1d6 nas rolagens afetadas e restauração automática por cura. Navegador e regressão integral pendentes. Foundry não alterado.

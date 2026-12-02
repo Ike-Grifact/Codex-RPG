@@ -1,7 +1,7 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-colossal-psiquico";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-colossal-psiquico";
+ from "./comparador-logic.mjs?v=20261202-longo-alcance-trauma";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-longo-alcance-trauma";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
 
@@ -363,7 +363,7 @@ function selectedActivations(a,requireConfirmation=true){
   const cost=["golpe-fulminante","disparo-fulminante","domar-criatura-pequena"].includes(id)?1:Number(rawCost);
   list.push({...row,cost});
  }
- if(list.some(x=>!Number.isInteger(x.cost)||x.cost<0||x.cost>5||x.id==="espalhar-golpe"&&x.cost<1))
+ if(list.some(x=>!Number.isInteger(x.cost)||x.cost<0||x.cost>5||["espalhar-golpe","disparo-multiplo"].includes(x.id)&&x.cost<1))
   return {ok:false,error:"Custo de Perícia deve ser inteiro de 0 a 5."};
  if(requireConfirmation&&list.length&&!$("skill-approved").checked)
   return {ok:false,error:"Confirme o custo e o gatilho das Perícias antes de rolar."};
@@ -525,7 +525,7 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const normalDamage=pre.result.damage+extraP+extraPierce;
  const integrityDamage=veryHeavyPhysicalDamage(pre.result,t,physical,normalDamage);
  if(protectedPhysical&&pre.result.success)status.notes.push("Muito Pesada: metade do dano físico dos Êxitos à Integridade; zero dano de Temor à Integridade. Transferência de Temor e manobras preservadas.");
- const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE,pending.fulminanteId==="golpe-fulminante").map(row=>{
+ const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE,pending.fulminanteId===(pending.colossal?.skill==="disparo-multiplo"?"disparo-fulminante":"golpe-fulminante")).map(row=>{
   if(!physical||!hasVeryHeavyIntegrity(byId(row.id)))return row;
   const damage=Math.floor(row.damageE/2);
   return {...row,damageE:damage,damageP:0,integrityDamage:damage};
@@ -535,18 +535,18 @@ function preview(opts=options(),selectedIds=pending?.kept){
 }
 function renderColossalControls(){
  const a=actor(),t=target(),el=$("colossal-targets");
- const active=pending?.colossal||(!pending&&a?selectedActivations(a,false).skills?.find(x=>x.id==="espalhar-golpe"):null);
+ const active=pending?.colossal||(!pending&&a?selectedActivations(a,false).skills?.find(x=>["espalhar-golpe","disparo-multiplo"].includes(x.id)):null);
  $("colossal-controls").hidden=!active;
  if(!active){el.innerHTML="";$("colossal-area-de").value="";return;}
  if(pending)$("colossal-area-de").value=pending.colossal.areaDE??"";
  const selected=new Set(pending?pending.colossal.targets.map(x=>x.id):[...el.selectedOptions].map(x=>x.value));
  const candidates=pending?pending.colossal.targets:state.combatants.filter(x=>x.id!==a?.id&&x.id!==t?.id&&x.side!==a?.side&&x.life!==0).map(x=>({id:x.id,name:x.name,de:defense(x)}));
  el.innerHTML=candidates.map(x=>'<option value="'+esc(x.id)+'"'+(selected.has(x.id)?' selected':'')+'>'+esc(x.name)+' · DE '+x.de+'</option>').join("");
- $("colossal-info").textContent="+"+active.cost+"E · até "+2*active.cost+" alvos adicionais · raio de 3 m centrado no atacante. Some as DE do principal e dos adicionais; os adicionais são atingidos progressivamente na ordem exibida até o limite de E+T. Selecione somente quem está dentro da área, conforme a mesa. Em formações coordenadas, informe a DE total sem duplicar a defesa compartilhada.";
+ $("colossal-info").textContent="+"+active.cost+"E · até "+2*active.cost+" alvos adicionais · raio de 3 m centrado "+((active.skill||active.id)==="disparo-multiplo"?"no alvo principal":"no atacante")+". Some as DE do principal e dos adicionais; os adicionais são atingidos progressivamente na ordem exibida até o limite de E+T. Selecione somente quem está dentro da área, conforme a mesa. Em formações coordenadas, informe a DE total sem duplicar a defesa compartilhada.";
 }
 function colossalRows(rows,confirmed=false){
  if(!rows?.length)return "";
- return '<div class="cc-origins"><strong>Golpe Colossal · alvos adicionais</strong><ul>'+rows.map(x=>{
+ return '<div class="cc-origins"><strong>Golpe Colossal / Disparo Múltiplo · alvos adicionais</strong><ul>'+rows.map(x=>{
   const t=byId(x.id),armor=armorOf(t),apply=confirmed&&t&&armor&&x.integrityDamage>0&&!x.integrityApplied;
   return '<li>'+esc(x.name)+' · DE '+x.de+' · '+(x.success?"Acerto":"Falha")+' · '+(x.e??last?.e??0)+'E + '+(x.p??last?.p??0)+'P contra DE total '+(x.totalDE??x.de)+' · dano '+x.integrityDamage+' ('+(x.damageE??0)+' de Êxitos + '+(x.damageP??0)+' de Pavor)'+
    (confirmed?(x.integrityApplied?" · Integridade aplicada":apply?' <button type="button" data-colossal-integrity="'+esc(x.id)+'">Aplicar à Integridade</button>':x.success&&!armor?" · Vida: resolver na mesa":""):"")+'</li>';
@@ -607,7 +607,7 @@ function renderDice(){
   "Saúde "+pre.health.id+": "+pre.health.e+"E, "+pre.health.a+"A, +"+pre.health.p+"P",
   pre.stealth?"Perícia em Furtividade: +1A":null,
   pre.companion?"Companheiro Pequeno presente e ativado: +1A":null,
-  pending.colossal?"Golpe Colossal: +"+pending.colossal.cost+"E · DE total da área "+(pending.colossal.areaDE??(pending.declarationOptions.de+pending.colossal.targets.reduce((sum,t)=>sum+t.de,0)))+"; resolução progressiva na ordem exibida (DE total manual sem decomposição exige arbitragem para acerto parcial).":null,
+  pending.colossal?(pending.colossal.skill==="disparo-multiplo"?"Disparo Múltiplo":"Golpe Colossal")+": +"+pending.colossal.cost+"E · DE total da área "+(pending.colossal.areaDE??(pending.declarationOptions.de+pending.colossal.targets.reduce((sum,t)=>sum+t.de,0)))+"; resolução progressiva na ordem exibida (DE total manual sem decomposição exige arbitragem para acerto parcial).":null,
   pending.fulminanteId?"Disciplina elevada em 1 Grau temporário por "+pending.fulminanteId+"; dados da arma preservados":null,
   pending.boosted?"Elevação temporária de fonte "+pending.boosted+": +1 Grau (dados já mostrados)":null,
   pre.result.critical?"CRÍTICO "+pre.result.critical+": "+critInfo.faces.map(x=>"d"+x.sides+" face "+x.face).join(", ")+
@@ -708,11 +708,12 @@ function roll(){
  }
  const martial=martialDeclaration();
  if(!martial.ok)return notice(martial.error);
- const colossalActivation=declared.skills.find(x=>x.id==="espalhar-golpe");
+ const colossalActivation=declared.skills.find(x=>["espalhar-golpe","disparo-multiplo"].includes(x.id));
  let colossal=null;
  if(colossalActivation){
-  if(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||thrown||(w&&!validFulminanteForWeapon(w,"golpe-fulminante",false)))return notice("Golpe Colossal exige ataque corpo a corpo com Disciplina.");
-  colossal=planColossalTargets(a,t,state.combatants,[...$("colossal-targets").selectedOptions].map(x=>x.value),colossalActivation.cost);
+  const multiple=colossalActivation.id==="disparo-multiplo";
+   if(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||(multiple?(!w||!validFulminanteForWeapon(w,"disparo-fulminante",thrown)):(thrown||(w&&!validFulminanteForWeapon(w,"golpe-fulminante",false)))))return notice(multiple?"Disparo Múltiplo exige ataque à distância ou arremesso habilitado, exceto armas de fogo.":"Golpe Colossal exige ataque corpo a corpo com Disciplina.");
+  colossal=planColossalTargets(a,t,state.combatants,[...$("colossal-targets").selectedOptions].map(x=>x.value),colossalActivation.cost,colossalActivation.id);
   if(!colossal.ok)return notice(colossal.error);
   const areaRaw=$("colossal-area-de").value.trim(),primaryDE=Number($("difficulty").value);
   if(areaRaw!==""){const areaDE=Number(areaRaw);if(!Number.isInteger(areaDE)||areaDE<primaryDE)return notice("DE total da área deve ser inteira e não inferior à DE do principal.");colossal.areaDE=areaDE;}
@@ -720,11 +721,13 @@ function roll(){
  const martialCost=martial.cost,hostile=a.side==="inimigos",health=combatHealth(a);
  if(health.id==="morto")return notice("Combatente morto não pode agir.");
  let shot={ok:true,items:draw.items,shot:null},shotEffect="",shotCost=0;
+ const multipleAmmo=colossal?.skill==="disparo-multiplo"?1+2*colossal.cost:1;
+ if(colossal?.skill==="disparo-multiplo"&&!projectileFamily(w)&&!confirm("Confirme o consumo manual de "+multipleAmmo+" munições/armas arremessadas. Esta família não possui inventário de projéteis automatizado."))return;
  if(projectileFamily(w)){
-  const choices=shotChoices(draw.items,w);if(!choices.length)return notice("Sem munição compatível no acesso rápido.");
-  const answer=prompt("Declare o projétil antes de rolar:\n"+choices.map((x,i)=>(i+1)+". "+x.label).join("\n"),"1");
+  const choices=shotChoices(draw.items,w).filter(x=>x.n>=multipleAmmo);if(!choices.length)return notice("Munição compatível insuficiente no acesso rápido.");
+  const answer=prompt("Declare a munição antes de rolar:\n"+choices.map((x,i)=>(i+1)+". "+x.label).join("\n"),"1");
   if(answer===null)return;const choice=choices[Number(answer)-1];if(!choice)return notice("Projétil inválido.");
-  shot=planShot(draw.items,w,choice.id,choice.type);if(!shot.ok)return notice(shot.error);
+  shot=planShot(draw.items,w,choice.id,choice.type,multipleAmmo);if(!shot.ok)return notice(shot.error);
   if(!isPoisonOnlyWeapon(w)&&a.skills.includes("armas-longo-alcance")&&Number(a.practices?.armas_conjuracao||0)>=1&&Number(a.attributes?.destreza||0)>=2&&confirm("Ativar "+choice.type+" por 1 Coragem? Efeito específico ainda sujeito ao Narrador.")){shotEffect=choice.type;shotCost=1;}
  }
  const weaponEffects=selectedWeaponEffects(),weaponDeclaration=declareWeaponEffects(a,w,weaponEffects,thrown);
@@ -747,7 +750,7 @@ function roll(){
   if(a.pavorLocal<martialCost+paidActivations.reduce((sum,x)=>sum+x.cost,0)+weaponDeclaration.cost)return notice("Pavor local insuficiente.");
   a.pavorLocal-=martialCost;log("Perícia",a.name+" pagou "+martialCost+" Pavor local marcial antes de rolar.");
  }
- if(shot.shot){a.items=shot.items;draw.items=shot.items;log("munição",a.name+" disparou "+shot.shot.type+"; restante no recipiente: "+shot.shot.remaining+".",{actor:a.id,shot:shot.shot,shotEffect});}
+ if(shot.shot){a.items=shot.items;draw.items=shot.items;log("munição",a.name+" disparou "+Number(shot.shot.count||1)+" × "+shot.shot.type+"; restante no recipiente: "+shot.shot.remaining+".",{actor:a.id,shot:shot.shot,shotEffect});}
  persist();renderResources();renderRoster();
  $("round-budget").textContent=hostile?"Pavor local restante: "+a.pavorLocal:"Turno · Coragem gasta "+a.courageRoundSpent+"/5 · restante "+Math.max(0,5-a.courageRoundSpent);
  const rolled=rollCreatureFaces(pool.pool);
