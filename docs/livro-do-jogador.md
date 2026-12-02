@@ -1971,7 +1971,7 @@ Características de armas, manobras e efeitos de magia possuem habilitações pr
 
 O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance, sua composição e suas Perícias determinam a ação. A profissão do jogador não impõe um estilo fixo. Veja a matriz de Vantagem/Desvantagem do capítulo Vantagem, Desvantagem e peso.
 
-**Peso da arma e dados não são a mesma coisa [DEFINIDO].** O peso físico de inventário não determina a quantidade dos dados; a categoria de ataque determina o dado-base. O confronto favorável entre o peso do ataque e o peso do alvo concede **+1A pela Vantagem natural** sem a Perícia. **Manejo Perfeito [DEFINIDO — v0.104]:** Perícia passiva, sem custo de ativação; custa **1 XP**, exige **Especialização em Disciplina + Destreza 2**. Ao utilizar a arma correta contra oponente que tenha Desvantagem contra ela, aplica **Vantagem Absoluta (+1E)** em lugar do +1A do mesmo confronto; não acumula automaticamente ambos. Se a ação **já** estiver em Vantagem Absoluta, aplica **Golpe Certo (+2E no total)**. **Arma Certa foi removida como Perícia separada.** Ver [SRD v0.87](srd-continuidade-v0.87.md).
+**Peso da arma e dados não são a mesma coisa [DEFINIDO].** O peso físico de inventário não determina a quantidade dos dados; a categoria de ataque determina o dado-base. O confronto favorável entre o peso do ataque e o peso do alvo concede **+1A pela Vantagem natural** sem a Perícia. **Manejo Perfeito [DEFINIDO — v0.104]:** Perícia passiva, sem custo de ativação; custa **1 XP**, exige **Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo**. Ao utilizar a arma correta contra oponente que tenha Desvantagem contra ela, aplica **Vantagem Absoluta (+1E)** em lugar do +1A do mesmo confronto; não acumula automaticamente ambos. Se a ação **já** estiver em Vantagem Absoluta, aplica **Golpe Certo (+2E no total)**. **Arma Certa foi removida como Perícia separada.** Ver [SRD v0.87](srd-continuidade-v0.87.md).
 
 **DEFINIDO — SRD v0.162:** arma Leve adiciona 1d6, Média 1d10 e Pesada 1d12 com a Perícia correspondente. Sem a Perícia, ainda adiciona um dado, reduzido para 1d4, 1d6 ou 1d10, respectivamente. A categoria, peso físico, alcance e propriedades não mudam; características continuam exigindo habilitações aplicáveis. Preservar regras especiais de munição, armas de fogo e demais exceções até revisão específica.
 
@@ -2398,25 +2398,26 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 
 **Disciplina + Força**
 
-- [Especialização em Armas — Cajados e Bastões](../pericias/maestria-em-cajados.html)
+- [Especialização em Bastões](../pericias/maestria-em-cajados.html)
+- [Especialização em Chicotes](../pericias/maestria-em-chicotes.html) — em revisão
 - [Perícia em Armas Médias](../pericias/pericia-em-armas-medias.html)
-- [Especialização em Armas — Machados](../pericias/maestria-em-machados.html)
+- [Especialização em Machados](../pericias/maestria-em-machados.html)
 - [Perícia em Armas de Longo Alcance](../pericias/pericia-em-armas-de-longo-alcance.html)
-- [Especialização em Armas — Adagas e Facas](../pericias/maestria-em-adagas.html)
-- [Especialização em Armas — Espadas](../pericias/maestria-em-espadas.html)
+- [Especialização em Adagas e Facas](../pericias/maestria-em-adagas.html)
+- [Especialização em Espadas](../pericias/maestria-em-espadas.html)
 - [Perícia em Armas de Fogo](../pericias/pericia-em-armas-de-fogo.html)
 - [Perícia em Armas Pesadas](../pericias/pericia-em-armas-pesadas.html)
-- [Especialização em Armas — Lanças e Hastes](../pericias/maestria-em-hastes.html)
+- [Especialização em Lanças e Hastes](../pericias/maestria-em-hastes.html)
 - [Pugilismo](../pericias/pugilismo.html)
-- [Especialização em Armas — Martelos, Maças e Clavas](../pericias/maestria-em-martelos.html)
-- [Especialização em Armas de Punho](../pericias/maestria-em-punhos.html)
+- [Especialização em Maças](../pericias/maestria-em-martelos.html)
+- [Especialização em Soqueiras](../pericias/maestria-em-punhos.html)
 - [Escudo Bumerangue](../pericias/escudo-bumerangue.html)
 - [Disparo Fulminante](../pericias/disparo-fulminante.html)
 - [Disparo Múltiplo](../pericias/disparo-multiplo.html)
 - [Disparo Violento](../pericias/disparo-violento.html)
 - [Golpe Fulminante](../pericias/golpe-fulminante.html)
 - [Perícia em Arremesso de Armas](../pericias/pericia-em-arremesso-de-armas.html)
-- [Perícia em Manejo Duplo](../pericias/pericia-em-manejo-duplo.html)
+- [Ambidestria](../pericias/pericia-em-manejo-duplo.html)
 - [Disparo Tático](../pericias/disparo-tatico.html) †
 - [Especialização em Armas Arremessadas](../pericias/maestria-em-arremessos.html) †
 
@@ -2432,7 +2433,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Disparo de Esferas Espirituais](../pericias/disparo-esferas-espirituais.html)
 - [Passo Etéreo](../pericias/passo-etereo.html)
 - [Extração Elemental](../pericias/improviso-elemental.html)
-- [Manejo Perfeito — Armas Corpo a Corpo](../pericias/manejo-perfeito-armas-corpo-a-corpo.html)
+- [Manejo Perfeito](../pericias/manejo-perfeito-armas-corpo-a-corpo.html)
 - [Olhos de Águia](../pericias/olhos-de-aguia.html)
 - [Artista Marcial](../pericias/artista-marcial.html)
 - [Conjuração Refinada](../pericias/conjuracao-refinada.html)
@@ -2670,7 +2671,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 | **Perícia em Armas Médias** | **2** | **Disciplina 1 + Força 1** | Em acerto com arma **Média**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Média**, mantendo outras penalidades. Automatizada nos roladores |
 | **Perícia em Armas Pesadas** | **2** | **Disciplina 2 + Força 2** | Em acerto com arma **Pesada**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Leve/Muito Leve**, mantendo outras penalidades. Automatizada nos roladores |
 | **Especialização em Disciplina** | **1** | **Disciplina 3** | **Somente em ação com Disciplina**, combina +1 Atributo, Conhecimento ou Prática pertinente |
-| **Manejo Perfeito — Armas Corpo a Corpo** | **1** | **Especialização em Disciplina (Disciplina 3) + Destreza 2** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Golpe Certo (+2E no total, não +3E)** |
+| **Manejo Perfeito** | **1** | **Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Golpe Certo (+2E no total, não +3E)** |
 | **Golpe Fulminante** | **1** | **Disciplina 2 + Força 2 + Armas Leves, Médias, Pesadas ou Pugilismo** | **1 Coragem antes de rolar:** eleva Disciplina em 1 Grau temporário (até G6), somando os dados normais da arma; funciona desarmado com Pugilismo. No acerto, cada Temor não anulado causa 1 dano em vez de metade, respeitando 9 dados |
 | **Golpe Colossal** | **1** | **Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1** | Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+T válidos devem alcançar a soma das DE do principal e dos adicionais; se não alcançar a soma completa, acerta progressivamente os adicionais cuja DE acumulada seja alcançada, sempre priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo, sem dano de Temor. Raio fixo; teto de 5 Coragens por turno. |
 | **Pugilismo** | **1** | **Disciplina 1 + Força 2 + Destreza 1** | Ativa; soco de peso Médio por padrão. Por 1 Coragem antes da rolagem, altere para Leve ou Pesado. |
@@ -2681,7 +2682,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 | **Recuperação Vigorosa** | **PENDENTE** | **Vigor 3** | Recupera 2 Vida por dia após descanso longo válido |
 | **Maestria em Recuperação Vigorosa em Movimento** | **PENDENTE** | **Recuperação Vigorosa + Vigor 6** | Recuperação natural em viagem após 8 h sem dano; demais prazos mantidos |
 | **Recobrar Coragem** | **1** | Não informado | Descanso curto/longo e cena narrativa proporcionam **2 Coragens** |
-| **Maestria em Manejo Duplo** | **1** | Requisitos anteriormente informados, **mais Destreza 2 + Agilidade 1** | Um golpe com duas armas, Armas + Armas + Atributo; dois efeitos em crítico; combinação dos requisitos antigos pendente |
+| **Ambidestria** | **1** | Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia) | Disciplina + Disciplina + Atributo; técnicas de combate e conjuração combinadas; resolução de efeitos mistos em revisão |
 | **Instinto de Sobrevivência** | **PENDENTE** | **Vigor 3** | Ignora **−1A** de Incapacitado, sem apagar **−2E** |
 
 **Requisitos atualizados [DEFINIDO]:** toda menção de Armas 1 como requisito é substituída por Disciplina 1. Armas Leves exige Disciplina 1; Armas Médias e Pesadas mantêm seus requisitos específicos de Disciplina e Força. **Armas por peso [revisão autoral de 23/11/2026, SRD v0.97]:** gastar 1 Coragem após um acerto ativa **uma característica própria da arma da categoria habilitada**; no crítico, uma é gratuita. Uma segunda diferente, quando permitida, custa 1 Coragem. Não permite selecionar características não presentes no equipamento ou usar uma arma de outro peso como se fosse da categoria adquirida. **Leves** ignoram −1A contra armadura **Pesada/Muito Pesada**; **Médias** ignoram −1A contra armadura **Média**; **Pesadas** ignoram −1A contra armadura **Leve/Muito Leve**. Só é ignorada a Desvantagem natural da relação de peso, nunca as penalidades independentes. Os três grupos exigem seus graus e custos de XP próprios; a automatização não libera efeitos sem requisitos.
@@ -2707,7 +2708,7 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 
 **Especializações por famílias de armas [DEFINIDO — 20/11/2026]:** Especializações individuais existem para **Adagas e Facas, Espadas, Machados, Martelos, Maças e Clavas (uma única família), Lanças e Hastes, Cajados e Bastões, Arcos, Bestas, Armas de Arremesso, Punhos, demais Armas de Longo Alcance e Armas de Fogo**. São Perícias **passivas, sem custo próprio de ativação**; eventuais gastos de Coragem são das características adicionais escolhidas, conforme a v0.101. Elas compartilham **um efeito da arma gratuito em acerto comum; dois diferentes gratuitos no crítico; terceiro diferente por 1 Coragem no crítico**, sempre limitado às características presentes no equipamento, à DE e à Perícia de Armas adequada. Para corpo a corpo, habilitação pelo peso; para longa distância, Armas de Longo Alcance; para arremesso, a habilitação de Arremesso; para Punhos, Pugilismo; para armas de fogo, Perícia em Armas de Fogo. **Especialização em Armas de Fogo é exclusiva da origem Humano e vem de graça**, sem conceder a Perícia em Armas de Fogo. **DEFINIDO:** todas as Maestrias de famílias de armas custam **1 XP nominal**. A aquisição de Adagas/Facas, Machados, Cajados/Bastões e Maças/Clavas tem requisitos próprios definidos na revisão v0.98; os graus para comprar Arcos, Bestas, Armas Arremessadas, Punhos e Armas de Longo Alcance Diversas continuam **PENDENTES**, mas o preço já não é pendente. A Perícia preexistente Maestria em Arremesso de Armas **não é renomeada nem substituída**.
 
-**Especialização em Armas — Martelos, Maças e Clavas [DEFINIDO — 23/11/2026]:** custa **1 XP** e exige **Força 3, Destreza 1 e Vigor 1**. Uma única compra habilita a família de martelos, marretas, maças e clavas, desde que o personagem possua também a Perícia em Armas correspondente ao peso da arma utilizada. Os benefícios de Especialização e a recuperação de Coragem por crítico seguem o SRD v0.101. Categorias de peso não padronizadas seguem sujeitas ao Narrador. A separação anterior entre Martelos e Maças e Clavas foi substituída pelo [SRD v0.102](srd-continuidade-v0.102.md).
+**Especialização em Maças [DEFINIDO — 23/11/2026]:** custa **1 XP** e exige **Força 3, Destreza 1 e Vigor 1**. Uma única compra habilita a família de martelos, marretas, maças e clavas, desde que o personagem possua também a Perícia em Armas correspondente ao peso da arma utilizada. Os benefícios de Especialização e a recuperação de Coragem por crítico seguem o SRD v0.101. Categorias de peso não padronizadas seguem sujeitas ao Narrador. A separação anterior entre Martelos e Maças e Clavas foi substituída pelo [SRD v0.102](srd-continuidade-v0.102.md).
 
 **Resistência a Fogo [DEFINIDO — 20/11/2026]:** **1 XP**, exige **Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2**. O portador sofre **metade do dano de ataques de Fogo que alcançaria a Vida**, sem proteção à Integridade da armadura. O dano direto à Vida de **Derreter G3 é 0** contra ele (o +1 fixo é anulado); **Derreter/Queimar continuam aplicando E + T à Integridade** normalmente. Não é imunidade e não há segunda redução cumulativa ao dano à Vida. Temor mantém seus riscos, outros elementos não recebem redução e não se alteram equipamentos. **PENDENTE:** arredondamento de frações na Vida e interações com outras resistências.
 
@@ -2737,7 +2738,7 @@ Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de C
 
 **Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
 
-**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional. No acerto crítico, uma manobra gratuita mesmo sem declaração prévia, com a recuperação normal de Coragem compensando Pugilismo, sem duplicação. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Maestria em Manejo Duplo:** além de DES 2 e AGI 1 agora definidos, falta determinar os requisitos combinados de Maestrias/Especialização em Disciplina. **Manejo Perfeito:** 1 XP, Especialização em Disciplina + DES 2; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
+**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional. No acerto crítico, uma manobra gratuita mesmo sem declaração prévia, com a recuperação normal de Coragem compensando Pugilismo, sem duplicação. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Ambidestria:** Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia). **Manejo Perfeito:** 1 XP, Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
 
 Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
 
@@ -2768,7 +2769,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 
 **Especialização em Armas — Lanças — 1 XP:** exige **Força 2, Agilidade 1 e Destreza 1** para comprar. A ficha atual agrupa essa Especialização na família **Lanças e Hastes**, conservando o ID `maestria-hastes`. Ao **acertar ataque com lança habilitada**, aplica **uma característica própria existente da arma gratuitamente**. Para ativação, exige a **Perícia em Armas Leves, Médias ou Pesadas correspondente ao peso** da lança utilizada; não concede essa Perícia automaticamente.
 
-**Especialização em Armas — Espadas — 1 XP:** exige **Força 2 e Destreza 2** para comprar. Ao **acertar ataque com espada habilitada**, aplica **uma característica própria existente da espada sem gastar Coragem**. Também requer a **Perícia em Armas do peso correspondente** para ativar o benefício.
+**Especialização em Espadas — 1 XP:** exige **Força 2 e Destreza 2** para comprar. Ao **acertar ataque com espada habilitada**, aplica **uma característica própria existente da espada sem gastar Coragem**. Também requer a **Perícia em Armas do peso correspondente** para ativar o benefício.
 
 **Regra comum:** o preço das Especializações por família de armas é **1 XP**, exceto a Especialização em Armas de Fogo, racial e gratuita. A compra exige apenas os **Atributos aprovados para aquela Especialização**; a especialização de armas por **peso ou modalidade** condiciona seu **uso em combate**, não a compra. **Acerto comum:** uma característica gratuita. **Crítico com acerto:** até duas características distintas gratuitas, mais uma terceira diferente por **1 Coragem**, caso a arma tenha os efeitos elegíveis e os gatilhos sejam cumpridos. Não cria características ou bônus de DE/dano/dados automaticamente. Para famílias sem requisitos de aquisição informados, o custo está aprovado, mas **a compra permanece bloqueada até definição dos graus**. A Especialização em Armas de Fogo segue exclusiva de Humanos e concedida gratuitamente pela origem.
 
@@ -3028,7 +3029,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 
 - **Golpe Fulminante:** Disciplina 2 + Força 2 + Armas Leves/Médias/Pesadas ou Pugilismo. Por 1 Coragem antes da rolagem, eleva Disciplina em 1 Grau temporário até G6, somando os dados normais da arma (máximo 9 rolados). No acerto, cada Temor não anulado causa 1 dano por T; crítico não dispensa ativação. Maestria/Perícia em Arremesso não satisfaz esse requisito.
 - **Golpe Colossal:** consulte a [regra de Golpe Colossal](#golpe-colossal-regra) e o [verbete individual](../pericias/golpe-colossal.html).
-- **Perícia em Manejo Duplo:** compra 1 XP, Especialização em Disciplina + Força 2 + Destreza 2 + Agilidade 1 e pelo menos uma das Perícias Leves, Médias, Pesadas, Arremesso, Armas de Fogo ou Armas de Longo Alcance. Permite equipar duas armas, rolar Armas + Armas + Atributo em um único golpe; dano básico não é duplicado. Crítico habilita UMA característica escolhida entre as armas da ação combinada gratuitamente; mediante mais 1 Coragem pode habilitar outra. Acerto normal por 1 Coragem habilita UMA característica escolhida.
+- **Ambidestria:** 1 XP; Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia). Disciplina + Disciplina + Atributo em ação combinada conforme equipamentos nas duas mãos. Declare cada custo antes de rolar. Resolução dos efeitos mistos em revisão.
 
 ### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
 
@@ -3060,7 +3061,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 
 ### Atualização de nomenclatura — SRD v0.99 [DEFINIDO — 23/11/2026]
 
-As **Maestrias por família de armas** foram renomeadas para **Especializações em Armas**, mantendo os identificadores `maestria-*` para compatibilidade com fichas existentes e o custo de **1 XP por aquisição**. A **Especialização em Armas de Punho** agora pode ser comprada com **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; **Pugilismo** não é requisito de compra, apenas de ativação das características da arma. **Arcos, Bestas, Armas Arremessadas e Longo Alcance Diversas** continuam com requisitos de compra pendentes. Consultar o [SRD de Continuidade v0.99](srd-continuidade-v0.99.md). Outras Maestrias fora das famílias de armas não foram renomeadas.
+As **Maestrias por família de armas** foram renomeadas para **Especializações em Armas**, mantendo os identificadores `maestria-*` para compatibilidade com fichas existentes e o custo de **1 XP por aquisição**. A **Especialização em Soqueiras** agora pode ser comprada com **Força 1 + Agilidade 1 + Destreza 1 + Vigor 1**; **Pugilismo** permanece requisito de uso; uma Perícia em Armas Leves, Médias ou Pesadas passa a ser requisito de compra das especializações corpo a corpo e a Perícia do peso exato é exigida no ataque. **Arcos, Bestas, Armas Arremessadas e Longo Alcance Diversas** continuam com requisitos de compra pendentes. Consultar o [SRD de Continuidade v0.99](srd-continuidade-v0.99.md). Outras Maestrias fora das famílias de armas não foram renomeadas.
 
 ## Evolução, níveis, Marcos e XP
 

@@ -1,7 +1,7 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-artista-critico";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-artista-critico";
+ from "./comparador-logic.mjs?v=20261202-ambidestria";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-ambidestria";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
 
@@ -313,7 +313,7 @@ function renderCombatControls(){
    ". Monstro incapacitado/inconsciente: conversão de custo de ação PENDENTE; penalidades de símbolos aplicadas.":"");
  const previous=$("active-skill").value;
  const purchased=a.skills||[];
- const rows=purchased.filter(id=>!["pugilismo","artista-marcial","saque-rapido"].includes(id)).map(id=>selectedActiveSkill(a,id)).filter(Boolean);
+ const rows=purchased.filter(id=>!["pugilismo","artista-marcial","saque-rapido","maestria-manejo-duplo"].includes(id)).map(id=>selectedActiveSkill(a,id)).filter(Boolean);
  $("active-skill").innerHTML='<option value="">Sem ativação adicional</option>'+
   rows.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join("");
  if(rows.some(r=>r.id===previous))$("active-skill").value=previous;
@@ -1039,7 +1039,7 @@ function bind(){
    const single=$("weapon-effects").querySelector("[data-weapon-property]");
    if(single&&!single.disabled)single.checked=true;
   }
-  renderAdditionalSkills((actor()?.skills||[]).filter(id=>!["pugilismo","artista-marcial","saque-rapido"].includes(id)).map(id=>selectedActiveSkill(actor(),id)).filter(Boolean));
+  renderAdditionalSkills((actor()?.skills||[]).filter(id=>!["pugilismo","artista-marcial","saque-rapido","maestria-manejo-duplo"].includes(id)).map(id=>selectedActiveSkill(actor(),id)).filter(Boolean));
   updateSkillInfo();renderDice();
  });
  for(const id of ["skill-courage","skill-approved"]){

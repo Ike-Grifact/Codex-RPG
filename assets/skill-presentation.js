@@ -209,8 +209,8 @@ const metadata={
  },
  "pericia-em-manejo-duplo": {
   "id": "maestria-manejo-duplo",
-  "type": "Ativa",
-  "cost": "1 Coragem",
+  "type": "Passiva",
+  "cost": "Custos das técnicas declaradas",
   "icon": "arma-espada"
  },
  "pericia-em-armas-de-longo-alcance": {
@@ -344,6 +344,12 @@ const metadata={
   "type": "Passiva",
   "cost": "Sem custo de ativação",
   "icon": "arma-lanca"
+ },
+ "maestria-em-chicotes": {
+  "id": "maestria-chicotes",
+  "type": "Passiva",
+  "cost": "Sem custo de ativação; aquisição em revisão",
+  "icon": "arma-arremesso"
  },
  "maestria-em-arcos": {
   "id": "maestria-arcos",

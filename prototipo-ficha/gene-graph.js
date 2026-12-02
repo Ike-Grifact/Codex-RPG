@@ -52,6 +52,7 @@ const GENE_SKILL_PICTOGRAMS=Object.freeze({
  "armas-fogo":"arma-pistola","pugilismo":"arma-punhos",
  "maestria-armas-fogo":"arma-pistola","maestria-punhos":"arma-punhos",
  "perseveranca-humana":"status-coragem","transfusao-sanguinaria":"elemento-sangue","explosao-runica":"tecnica-fulminante",
+ "maestria-chicotes":"arma-arremesso",
  "maestria-espadas":"arma-espada","maestria-adagas":"arma-adaga",
  "maestria-machados":"arma-machado",
  "artista-marcial":"arma-punhos","golpe-fulminante":"tecnica-fulminante","disparo-fulminante":"tecnica-fulminante","espalhar-golpe":"tecnica-colossal","golpe-baixo":"arma-adaga","disciplina-avancada":"categoria-armas","manejo-perfeito":"arma-espada","maestria-manejo-duplo":"tecnica-manejo-duplo",
@@ -78,7 +79,7 @@ const RACIAL_NODES=new Set(["perseveranca-humana","maestria-armas-fogo","transfu
 const GENE_CONSTELLATIONS=[
  {id:"raciais",label:"RACIAIS",column:2,rowSizes:[2,2],skills:["perseveranca-humana","maestria-armas-fogo","transfusao-sanguinaria","explosao-runica"]},
  {id:"escudos",label:"PROTEÇÃO",column:0,skills:["maestria-escudos","escudo-refletor","escudo-bumerangue","sacrificio-heroico","corpo-fechado","dilema"]},
- {id:"armas",label:"CORPO A CORPO E ARMAS",column:0,rowSizes:[4,3,3,4,3],skills:["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-manejo-duplo","manejo-perfeito","disciplina-avancada"]},
+ {id:"armas",label:"CORPO A CORPO E ARMAS",column:0,rowSizes:[4,3,4,4,3],skills:["pugilismo","armas-leves","armas-medias","armas-pesadas","artista-marcial","golpe-fulminante","espalhar-golpe","maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes","maestria-manejo-duplo","disciplina-avancada","manejo-perfeito"]},
  {id:"furtividade",label:"FURTIVIDADE",column:0,skills:["furtividade","furtividade-avancada","maos-leves","golpe-furtivo","golpe-baixo","pericia-armadilha"]},
  {id:"disparos",label:"ARMAS DE LONGO ALCANCE",column:0,skills:["armas-longo-alcance","olhos-de-aguia","maestria-arcos","maestria-bestas","maestria-longo-alcance","maestria-arremesso-armas","maestria-arremessos","disparo-fulminante","disparo-multiplo","disparo-violento","disparo-tatico","armas-fogo","maestria-armas-fogo","disciplina-avancada"]},
  {id:"cavalaria",label:"CAVALARIA E MONTARIAS",column:0,skills:["montar","pericia-montaria","montaria-epica"]},
@@ -236,6 +237,9 @@ function card(n,edit){
 }
 function splitSkillLabel(name,maxChars){
  const original=String(name||"").trim();
+ const special=/^Especialização em (Soqueiras|Adagas e Facas|Espadas|Maças|Machados|Lanças e Hastes|Bastões|Chicotes)$/.exec(original);
+ if(special){const family=special[1];return family==="Adagas e Facas"?["Especialização","em Adagas","e Facas"]:family==="Lanças e Hastes"?["Especialização","em Lanças","e Hastes"]:["Especialização","em "+family];}
+ if(original==="Especialização em Disciplina")return ["Especialização","em Disciplina"];
  // Montar Animal (Vantagem) e Perícia em Montaria (+1A) são Perícias distintas;
  // não esconder o prefixo de Perícia em Montaria, como acontecia no mapa.
  // No grafo o nome completo permanece no title e aria-label; o rótulo curto
