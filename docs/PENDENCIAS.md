@@ -225,3 +225,23 @@ RESOLVIDO: quantidade de munição de Disparo Múltiplo (3 + 2 por Coragem adici
 
 
 02/12/2026 — RESOLVIDO: tratamento médico suficiente a partir de 3 Êxitos líquidos (habilita descanso); 5+ também recuperam 1 Vida diretamente, limite médico diário preservado. Recuperação Vigorosa não se aplica a Incapacitado/Inconsciente; tratamento permite recuperação natural comum nessas faixas. XP e interação com Maestria em Movimento permanecem pendentes. Não reabrir limiares e condição de tratamento para trauma.
+
+
+## Endgame — 02/12/2026
+DEFINIDO: d20 final, limite de 1 d20 rolado por PJ, DE coordenada individual ×2 (teto30), acerto conjunto com dano e excedente à Vida individuais na ordem de resolução, G6 até 9 mantidos pagando Temor, orçamento Normal equivalente ao grupo. Ver decisão prioritária em SRD-ATUAL/DECISOES. PENDENTE: revisão de Vida/DE monstruosa e Integridade G2–G4 sem inflação, validação de builds e economia de turnos, custo/efeito de múltiplos d20 excedentes, interação área/formação/barreiras, humanoides monstruosos, implementação e testes E2E. Multiplicadores de Vida/DE e faixas percentuais de dificuldade não aprovados.
+
+
+## Endgame — revisão autoral de 02/12/2026
+RESOLVIDO: G6 até 6 mantidos (2 naturais + até 4 por Temor), conversão permanente d12→d20 60 XP, multiplicador ×3 dos Graus monstruosos em Vida/DE e +1 por conversão. Ver SRD-ATUAL/DECISOES; não reabrir esses números como pendência de design. Direção de chefes: dupla praticamente inviável, trio viável com Antecipar e convocação progressiva. PENDENTE: teto defensivo monstruoso 30 (em estudo), Integridade superior, validação probabilística incluindo gastos de A em convocações, duração e economia de ações, escopo humanoide monstruoso, aplicação de áreas/barreiras, migração e testes. Nenhuma escala de Vida por tamanho de grupo aprovada.
+
+
+02/12/2026 — Aplicação editorial G6 realizada na branch: livro HTML (ambos capítulos), livros Markdown e Mecânicas. Permanecem pendentes teto de DE natural monstruosa, Integridade superior, escopo humanoide monstruoso, áreas/barreiras e técnicas de DE acumulada com DE individual duplicada de formação, testes de combate e automações. Não reabrir ×3, 60 XP, 6 mantidos, DE coordenada ×2 e dano individual. Conferência estrutural isolada realizada; publicação e revisão visual pendentes.
+
+
+02/12/2026 — Automação endgame G6: compra/conversões, Vida/DE, retenção e defesa coordenada implementadas em branch, bem como dano individual convencional. Ação conjunta PARCIALMENTE IMPLEMENTADA em painel assistido (E/T/dano informados, sem integração de rolagens ou convocação). Pendentes: fluxo automático de participantes/Antecipar/protagonismo e reaproveitamento de turnos, teto natural monstruoso, áreas/formações e chefes compostos, Integridade superior, escopo humanoide monstruoso, regressão E2E e validação visual. Ver AUTOMACOES.md para limites e testes. Não reabrir decisões de números.
+
+
+02/12/2026 — RESOLVIDO: grau máximo de crítico 4 inclusive para G6. Removido das pendências ativas; ver SRD-ATUAL e DECISOES. Testes integrados de navegador continuam pendentes.
+
+
+02/12/2026 — Disparo Elemental definido: 1 XP/1 Coragem, três requisitos cumulativos, alvo único e +8 m, combinação Fulminante/Violento sem fogo. Pendências de implementação: alcance mágico e seleção de alvo, integração da declaração de técnicas e efeitos da conjuração/projétil. Não inferir fórmula de alcance combinado nem alterar outras regras. Validação visual do ramo permanece pendente.

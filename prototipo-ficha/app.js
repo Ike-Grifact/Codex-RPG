@@ -17,7 +17,7 @@ const FACES={
  6:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0]],
  10:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1]],
  12:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0]],
- 20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0],[2,1,1],[2,0,2],[0,2,3],[0,0,4],[3,1,1],[4,1,2],[5,2,1],[6,2,0]]
+ 20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0],[2,1,1],[0,1,4],[1,1,3],[0,0,4],[3,1,1],[4,1,0],[4,0,0],[4,2,0]]
 };
 // SRD v0.56: XP acumulado por Grau G0–G6 (avanço = diferença).
 const AT_COST=[0,1,3,6,9,18,32];
@@ -442,6 +442,12 @@ const SKILLS=[
   "maestria-arremesso-armas",
   "Perícia em Arremesso",
   "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Alcances efetivos: leve 12 m; média 8 m; pesada 4 m. Cada metro além impõe um patamar: +1 m −1A, +2 m −1E, +3 m −2E (Acerto de Sorte); além do terceiro metro excedido, resolução PENDENTE; não sofre Desvantagem por proximidade. Aliados próximos ao alvo podem impor Desvantagem. A arma acerta e aloja, com penalidade pertinente. Acerto sem Pavor permite nova jogada, avançar, recuperar a arma e atacar novamente; acerto com Pavor pode permitir ao inimigo usar a arma. Falha sem Pavor: cai no caminho e 1A permite correr para recuperá-la; falha com Pavor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Em falha a distância de queda é E mantido + P mantido não anulado + E convertido de 2A, em metros. Retirar arma alojada usa Armas + Força + Atletismo contra resistência de Força + Vigor + Atletismo do inimigo, com cálculo da DE PENDENTE. Habilita Disparo Fulminante/Múltiplo/Tático; Disparo Violento só com arremesso MÉDIO ou PESADO.",
+  1
+ ],
+ [
+  "disparo-elemental",
+  "Disparo Elemental",
+  "Por 1 Coragem antes de rolar, focalize uma magia em um projétil ou ponto reduzido. A magia afeta um único alvo, mesmo em Graus superiores: perde os efeitos em área e preserva os demais efeitos. Seu alcance mágico aumenta em 8 m. Com uma arma de longo alcance habilitada, exceto arma de fogo, pode combinar Disparo Fulminante e Disparo Violento, pagando suas ativações separadamente e respeitando as condições de cada técnica. Não funciona com projéteis de armas de fogo. A falha não devolve a Coragem.",
   1
  ],
  [
@@ -888,6 +894,7 @@ const SKILL_AFFINITY={
   "attr:destreza",
   "attr:agilidade"
  ],
+ "disparo-elemental": ["practice:armas_conjuracao","attr:destreza","attr:inteligencia"],
  "disparo-fulminante": [
   "practice:armas_conjuracao",
   "attr:destreza",
@@ -1111,7 +1118,8 @@ const SKILL_BRANCHES=[
   "disparo-fulminante",
   "disparo-multiplo",
   "disparo-violento",
-  "disparo-tatico"
+  "disparo-tatico",
+  "disparo-elemental"
  ],
  [
   "armas-fogo",
@@ -1216,6 +1224,7 @@ const SKILL_PERMALINKS={
  "maestria-escudos": "maestria-em-escudos",
  "escudo-bumerangue": "escudo-bumerangue",
  "maestria-arremesso-armas": "pericia-em-arremesso-de-armas",
+ "disparo-elemental": "disparo-elemental",
  "disparo-fulminante": "disparo-fulminante",
  "disparo-multiplo": "disparo-multiplo",
  "recuperacao-vigorosa": "recuperacao-vigorosa",
@@ -1341,6 +1350,7 @@ const CARD_REQUIREMENTS={
  "golpe-fulminante": "Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo",
  "espalhar-golpe": "Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1",
  "maestria-arremesso-armas": "Força 2 + Destreza 2 + Agilidade 1 + Armas Leves OU Médias OU Pesadas",
+ "disparo-elemental": "Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia",
  "disparo-fulminante": "Destreza 2 + Força 1 + Disciplina 2 + (Armas de Longo Alcance OU Perícia em Arremesso)",
  "disparo-multiplo": "Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Armas de Longo Alcance OU Arremesso)",
  "disparo-violento": "Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Armas de Longo Alcance OU Arremesso)",
@@ -1457,6 +1467,7 @@ const CARD_EFFECTS={
  "golpe-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Ativa Sangramento, Perfuração, Veneno etc. da arma arremessada; arremessar é ação básica",
+ "disparo-elemental": "Concentra a magia em alvo único, preserva os demais efeitos e aumenta seu alcance em 8 m. Combina com Disparo Fulminante e Violento em armas de longo alcance habilitadas, exceto armas de fogo.",
  "disparo-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "disparo-multiplo": "+1E por Coragem; DE acumulada; adicionais no raio de 3 m do principal recebem dano reduzido",
  "disparo-violento": "Derruba inimigo atingido e empurra 4 m",
@@ -1545,6 +1556,7 @@ const CARD_BRIEFS={
  "golpe-fulminante": "1 Coragem antes de rolar; Disciplina +1 Grau temporário, com ou sem arma (Pugilismo); cada Temor válido causa 1 dano no acerto.",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
  "maestria-arremesso-armas": "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Al…",
+ "disparo-elemental": "Por 1 Coragem antes de rolar, focalize uma magia em um projétil ou ponto reduzido. A magia afeta um único alvo, mesmo em Graus superiores: perde os efeitos em área e preserva os demais efeitos. Seu alcance mágico aumenta em 8 m. Com uma arma de longo alcance habilitada, exceto arma de fogo, pode combinar Disparo Fulminante e Disparo Violento, pagando suas ativações separadamente e respeitando as condições de cada técnica. Não funciona com projéteis de armas de fogo. A falha não devolve a Coragem.",
  "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.…",
  "disparo-multiplo": "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
  "disparo-violento": "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso. Não aceita arremesso leve. Ativação própria é paga inclusive em crític…",
@@ -1636,6 +1648,7 @@ const CARD_ACTIVATIONS={
  "golpe-fulminante": "1 Coragem antes de rolar",
  "espalhar-golpe": "1 Coragem antes de rolar; +1 por até 2 outros alvos",
  "maestria-arremesso-armas": "1 Coragem ao acertar para ativar efeitos",
+ "disparo-elemental": "1 Coragem antes de rolar",
  "disparo-fulminante": "1 Coragem; crítico não dispensa",
  "disparo-multiplo": "1 Coragem a cada até 2 alvos adicionais",
  "disparo-violento": "1 Coragem; crítico não dispensa",
@@ -1677,6 +1690,7 @@ const CARD_ACTIVATIONS={
 // Texto de leitura do jogador. Regras de compra/combate continuam no catálogo e SRD.
 // Ampliar após revisão autoral de cada Perícia, sem gerar benefícios automaticamente.
 const PLAYER_SKILL_COPY={
+ "disparo-elemental":{intro:"Você concentra a energia de uma magia em um projétil ou ponto reduzido, refinando sua precisão.",type:"Ativa",benefits:["Por 1 Coragem antes de rolar, focalize uma magia em um projétil ou ponto reduzido. A magia afeta um único alvo, mesmo em Graus superiores: perde os efeitos em área e preserva os demais efeitos. Seu alcance mágico aumenta em 8 m. Com uma arma de longo alcance habilitada, exceto arma de fogo, pode combinar Disparo Fulminante e Disparo Violento, pagando suas ativações separadamente e respeitando as condições de cada técnica. Não funciona com projéteis de armas de fogo. A falha não devolve a Coragem."]},
  "golpe-traumatico":{intro:"Você causa lesões que comprometem as capacidades treinadas do adversário.",type:"Ativa",benefits:["Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau todas as Práticas do adversário para cada ponto de Vida perdido. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados. Não concede dano adicional nem ignora proteções."]},
  "disparo-tatico":{intro:"Você mira para comprometer uma capacidade treinada do adversário.",type:"Ativa",benefits:["Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau todas as Práticas do adversário para cada ponto de Vida perdido. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados. Não concede dano adicional nem ignora proteções."]},
  "olhos-de-aguia":{type:"Passiva — sem custo de ativação",intro:"Sua percepção e precisão permitem atingir alvos mais distantes.",benefits:["Aumente em 8 metros o alcance efetivo das armas à distância e armas de fogo habilitadas. Aplique as penalidades por distância somente além do novo alcance."],note:"Não se aplica a magias nem a arremessos fora dessas categorias."},
@@ -1828,7 +1842,7 @@ const CATALOG=(window.CODEX_G1_CATALOG||[]).filter(x=>x.grade===1);
 // Pictogramas apenas visuais: não fornecem dados, habilidades nem novos requisitos.
 const CODEX_SKILL_ICONS=Object.freeze({
  "armas-leves":"arma-adaga","armas-medias":"arma-espada","armas-pesadas":"arma-montante",
- "armas-longo-alcance":"arma-arco","maestria-arremesso-armas":"arma-arremesso",
+ "disparo-elemental":"magia-foco","armas-longo-alcance":"arma-arco","maestria-arremesso-armas":"arma-arremesso",
  "armas-fogo":"arma-pistola","pugilismo":"arma-punhos","manejo-perfeito":"arma-espada",
  "maestria-manejo-duplo":"arma-espada","disciplina-avancada":"arma-espada",
  "criar-item-foco-magia":"magia-foco","escudo-arcano":"armadura-escudo-arcano",
@@ -2800,6 +2814,7 @@ function skillReq(id,s=state){
  if(id==="armas-longo-alcance"&&(disc<1||dex<2))return"Requer Disciplina 1 e Destreza 2.";
  if(id==="olhos-de-aguia"&&(dex<3||disc<3||!(has("armas-longo-alcance")||has("armas-fogo"))))return"Requer Destreza 3, Disciplina 3 e Armas de Longo Alcance OU Armas de Fogo.";
  if(id==="armas-fogo"&&(disc<2||dex<2))return"Requer Disciplina 2 e Destreza 2.";
+ if(id==="disparo-elemental"&&!["encantar-com-elemento","criar-item-foco-magia","olhos-de-aguia"].every(has))return "Requer Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia.";
  if(id==="disparo-fulminante"&&(disc<2||dex<2||strength<1||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 1 e Armas Longo Alcance OU Arremesso.";
  if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!has("disparo-fulminante")||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2, Disparo Fulminante e Longo Alcance OU Arremesso.";
  if(id==="disparo-violento"&&(disc<2||dex<2||!(strength>=2||(strength>=1&&(s.practices.atletismo||0)>=1))||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 2 OU Força 1 + Atletismo 1, Longo Alcance OU Arremesso.";
@@ -3630,6 +3645,7 @@ const GENE_AUTO_REQUIREMENTS={
   ...["armas-leves","armas-medias","armas-pesadas","pugilismo"].map(id=>
    ["p:armas_conjuracao:2","a:forca:2","s:"+id])],
  "espalhar-golpe":[["p:armas_conjuracao:2","a:destreza:1","a:agilidade:1","s:golpe-fulminante"]],
+ "disparo-elemental":[["s:encantar-com-elemento","s:criar-item-foco-magia","s:olhos-de-aguia"]],
  "disparo-fulminante":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].map(id=>
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:1","s:"+id])],
@@ -4598,6 +4614,7 @@ function buildPool(){
   if(force.length)force[force.length-1].asuraSpecial=true;
  }
  if(pool.length>9)errors.push("A pilha ultrapassa o limite de 9 dados rolados.");
+  if(pool.filter(d=>d.sides===20).length>1)errors.push("Máximo de um d20 por rolagem. Revise as fontes; nenhuma compra será removida.");
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+

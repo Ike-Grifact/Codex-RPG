@@ -15,7 +15,7 @@ export const FACES={
  6:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0]],
  10:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1]],
  12:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0]],
- 20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0],[2,1,1],[2,0,2],[0,2,3],[0,0,4],[3,1,1],[4,1,2],[5,2,1],[6,2,0]]
+ 20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0],[2,1,1],[0,1,4],[1,1,3],[0,0,4],[3,1,1],[4,1,0],[4,0,0],[4,2,0]]
 };
 export const GROUPS={attribute:ATTRIBUTES,knowledge:KNOWLEDGES,practice:PRACTICES};
 export const SITUATIONS={
@@ -45,13 +45,22 @@ export function sourceDice(group,key,system){
  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group];
  const grade=Number(system?.[field]?.[key]||0);
  if(!Number.isInteger(grade)||grade<0||grade>6)throw Error("Grau inválido.");
- return [...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
+ const dice=[...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
+ if(group==="attribute"&&system?.monsterRules){let n=monsterConversions(system,key);for(let i=dice.length-1;i>=0&&n>0;i--)if(dice[i]===12){dice[i]=20;n--;}}
+ return dice;
 }
-// Vida: base 4, +Vigor e +piso(Força/2), preservando a contribuição de Força.
-export const lifeMax=s=>4+2*Number(s.race==="runa_espinhos")+Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
+// Conversões são compras permanentes; somente d12 existentes podem ser convertidos.
+export const MONSTER_D20_XP=60;
+export const monsterConversions=(s,key)=>Math.max(0,Math.min((MONSTER_DICE[Number(s?.attributes?.[key]||0)]||[]).filter(d=>d===12).length,Math.floor(Number(s?.d20Conversions?.[key])||0)));
+export const monsterEffective=(s,key)=>3*Number(s?.attributes?.[key]||0)+monsterConversions(s,key);
+export const monsterDefense=s=>monsterEffective(s,"agilidade")+Math.floor(monsterEffective(s,"destreza")/2);
+const monsterDerived=s=>s?.kind==="monstro"||s?.monsterRules===true;
+const lifeExtra=s=>monsterDerived(s)?monsterEffective(s,"vigor")+Math.floor(monsterEffective(s,"forca")/2):Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
+// Vida: base 4 e contribuição dos Atributos.
+export const lifeMax=s=>4+2*Number(s.race==="runa_espinhos"&&!monsterDerived(s))+lifeExtra(s);
 export const healthBands=s=>{
- const extra=Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
- const racial=Number(s.race==="runa_espinhos");
+ const extra=lifeExtra(s);
+ const racial=Number(s.race==="runa_espinhos"&&!monsterDerived(s));
  return [1+Math.ceil(extra/2),1+Math.floor(extra/2),1+racial,1+racial];
 };
 // A aplicação automática de bônus/malus depende do fluxo de rolagem de cada interface.
@@ -68,7 +77,7 @@ export const healthByLife=(s,currentLife)=>{
 export const naturalDE=s=>Math.min(8,2+Math.floor((Number(s.attributes?.agilidade||0)+Number(s.attributes?.vigor||0))/2));
 export const balance=s=>Number(s.attributes?.agilidade||0)>Number(s.attributes?.vigor||0)?"Leve":Number(s.attributes?.agilidade||0)<Number(s.attributes?.vigor||0)?"Pesado":"Médio";
 export const maxCourage=level=>Math.min(15,10+Number(level>=5)+Number(level>=10)+Number(level>=20));
-export const keepLimit=(level,extra=false,monster=false)=>monster?Math.min(Number(level)>=2?4:3,2+Math.max(0,Math.min(2,Number(extra)||0))):Math.min(4,(level>=10?3:2)+(extra?1:0));
+export const keepLimit=(level,extra=false,monster=false)=>monster?Math.min(Number(level)===6?6:Number(level)>=2?4:3,2+Math.max(0,Math.min(4,Number(extra)||0))):Math.min(4,(level>=10?3:2)+(extra?1:0));
 export const narratorCap=players=>2+Math.max(0,Math.floor(Number(players)||0));
 // SRD v0.41 [DEFINIDO]: G1=4P; progressão +1/Grau até atingir 8P (G5=8P, G6=8P).
 // A reserva inicial é cheia; oportunidades, custos e retenção não são alterados.
@@ -158,13 +167,14 @@ export function buildPool(system,selection,{mode="normal",contextApproved=false,
   }
  }
  if(pool.length>9)errors.push("Máximo absoluto de nove dados rolados.");
- if(pool.filter(x=>x.sides===20).length>2)errors.push("Máximo regular de dois d20.");
+ if(!monster&&pool.filter(x=>x.sides===20).length>1)errors.push("Máximo de um d20 por rolagem não monstruosa; revise as fontes.");
  return {ok:errors.length===0,errors,pool};
 }
 export function resolveRoll(rolled,selectedIds,options={}){
  const {de=1,level=1,extraKeep=false,step=false,courage=10,situation="neutral",
   weight=0,cancelP=0,convertPairs=0,skillBonusE=0,monster=false,hostile=false,threatGrade=1,bonusA=0,bonusP=0,enemyKeepLimit=null,drawMode="none"}=options;
  const errors=[],kept=rolled.filter(d=>selectedIds.includes(d.id));
+ if(!monster&&!hostile&&rolled.filter(d=>d.sides===20).length>1)errors.push("Jogador pode rolar no máximo um d20.");
  if(kept.length!==new Set(selectedIds).size)errors.push("Dados mantidos não encontrados.");
  // O teto próprio do inimigo vem do Grau da ameaça, não de um nível fictício.
  // Usar override somente na resolução hostil impede afetar Marcos de jogadores.
@@ -175,6 +185,7 @@ export function resolveRoll(rolled,selectedIds,options={}){
  if(Number(extraKeep)+Number(step)>(monster?99:courage))errors.push("Coragem insuficiente.");
  const raw=[0,0,0];for(const d of kept)faceSymbols(d.sides,d.face).forEach((v,i)=>raw[i]+=v);
  const crit=kept.length>=2&&kept.every(d=>isCriticalFace(d.sides,d.face));
+
  let convertedCrit=0,extraCritE=0,extraCritA=0;
  if(crit){convertedCrit=raw[2]>0?1:0;extraCritE=kept.length>=3?1:0;extraCritA=kept.length>=3?1:0;}
  const st=SITUATIONS[situation]||SITUATIONS.neutral;
@@ -187,8 +198,8 @@ export function resolveRoll(rolled,selectedIds,options={}){
  if(!Number.isInteger(convertPairs)||convertPairs<0||cancelP+2*convertPairs>a)errors.push("Conversão 2A → 1E inválida.");
  const e=Math.max(0,raw[0]+convertedCrit+extraCritE+st.e+convertPairs+Number(skillBonusE)+drawPenalty),p=Math.max(0,pBefore-cancelP),reached=e+p,success=reached>=de;
  const outcome=success?(p===0?"Acerto Limpo":p>e?"Acerto Pavoroso":"Acerto Misto"):(p===0?"Falha Limpa":p>e?"Falha Pavorosa":"Falha Mista");
- const rawDamage=e+Math.floor(p/2),damage=success?rawDamage*(crit&&kept.length===4?2:1):0;
- const critical=crit?kept.length:0,refund=crit?(kept.length>=3?2:1):0;
+ const rawDamage=e+Math.floor(p/2),damage=success?rawDamage*(crit&&kept.length>=4?2:1):0;
+ const critical=crit?Math.min(4,kept.length):0,refund=crit?(kept.length>=3?2:1):0;
  return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs,
   reached,de,success,outcome,damage,critical,drawSpent,drawPenalty,criticalRefundCourage:monster||hostile?0:refund,monsterCriticalPavor:monster||hostile?refund:0,
   freeCharacteristics:success&&crit?1:0,selected:kept};

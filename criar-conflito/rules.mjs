@@ -1,8 +1,8 @@
 /* Criar Conflito — cálculos independentes da interface; SRD v0.44. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,XP_ATTRIBUTE,XP_TRAINING,SKILLS as BASE_SKILLS,
- sourceDice,lifeMax,naturalDE,keepLimit,monsterCap,narratorCap,loadCapacity,maxCourage}
- from "./codex-rules.mjs?v=20261126-v0161-critico";
-import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261202-longo-alcance-trauma";
+ sourceDice,lifeMax,naturalDE,keepLimit,monsterCap,narratorCap,loadCapacity,maxCourage,monsterConversions,monsterDefense,MONSTER_D20_XP}
+ from "./codex-rules.mjs?v=20261202-g6-crit4";
+import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261202-disparo-elemental";
 export {isVisiblePlayerSkill};
 // Sincronização pontual com os dois IDs de custo definido na Ficha do jogador.
 // Perícias com custo XP pendente não são habilitadas nem ganham custo inventado.
@@ -100,7 +100,7 @@ export function humanoidSourceCost(t,group,key){
 }
 // Decisão autoral posterior à v0.44: ameaças G2+ podem reter até 4 dados.
 // O custo adicional continua conforme a economia do tipo, sem retenção gratuita implícita.
-export const enemyKeepCap=grade=>Number(grade)>=2?4:3;
+export const enemyKeepCap=grade=>Number(grade)===6?6:Number(grade)>=2?4:3;
 export const enemyHumanoidFreeKeep=grade=>Number(grade)>=2?3:2;
 // Equivalência autoral conhecida: G2 ameaça ≈ nível 5 de jogador. Outros Graus pendentes.
 export const threatPlayerEquivalentLevel=grade=>Number(grade)===2?5:null;
@@ -135,7 +135,7 @@ export function blank(kind="monstro"){
  xp:0,attributes:Object.fromEntries(ATTRIBUTES.map(([k])=>[k,0])),
  knowledges:Object.fromEntries(KNOWLEDGES.map(([k])=>[k,0])),
  practices:Object.fromEntries(PRACTICES.map(([k])=>[k,0])),
- skills:[],life:4,pavorLocal:4,keep:2,courage:0,abilities:"",items:[]};
+ d20Conversions:{},skills:[],life:4,pavorLocal:4,keep:2,courage:0,abilities:"",items:[]};
 }
 /* Criação rápida de NPC: mínimo humano aprovado (1 XP atributo + 2 XP prática).
    Sem habilidades, itens ou XP adicionais gratuitos. */
@@ -162,13 +162,14 @@ export function ledger(t){
   .reduce((n,[field,group,key])=>n+
    (t.kind==="humanoide"?humanoidSourceCost(t,group,key):XP_TRAINING)[clamp(s[field][key],0,6)],0):0;
  const skills=humanoid?s.skills.reduce((n,id)=>n+Number(humanoidSkillCost(t,id)||0),0):0;
- const spent=attrs+training+skills,grant=clamp(t.xp,0,50000)+(t.kind==="humanoide"?15:0);
- return {attrs,training,skills,spent,grant,remaining:grant-spent};
+ const conversions=t.kind==="monstro"?ATTRIBUTES.reduce((n,[key])=>n+monsterConversions(t,key)*MONSTER_D20_XP,0):0;
+ const spent=attrs+training+skills+conversions,grant=clamp(t.xp,0,50000)+(t.kind==="humanoide"?15:0);
+ return {attrs,training,skills,conversions,spent,grant,remaining:grant-spent};
 }
 export function dice(t,key){return sourceDice("attribute",key,toSystem(t));}
 export function stats(t){
  const s=toSystem(t),monster=t.kind==="monstro",human=isHumanoidKind(t.kind),grade=clamp(t.threatGrade,1,6);
- const life=lifeMax(s),baseDE=monster?Math.min(9,Number(s.attributes.agilidade||0)+Math.floor(Number(s.attributes.destreza||0)/2)):human?naturalDE(s):Math.min(9,Number(s.attributes?.agilidade||0)+Math.floor((Number(s.attributes?.vigor||0)+Number(s.attributes?.destreza||0))/2)+Math.floor(Number(s.practices?.atletismo||0)/3));
+ const life=lifeMax(s),baseDE=monster?monsterDefense(s):human?naturalDE(s):Math.min(9,Number(s.attributes?.agilidade||0)+Math.floor((Number(s.attributes?.vigor||0)+Number(s.attributes?.destreza||0))/2)+Math.floor(Number(s.practices?.atletismo||0)/3));
  const armorDE=human?armorDeModifier(t):0;
  const shieldDE=human&&t.skills?.includes("maestria-escudos")&&Number(s.attributes?.destreza||0)>=2&&Number(s.attributes?.vigor||0)>=2&&Number(s.attributes?.forca||0)>=1&&Number(s.knowledges?.protecao||0)>=1&&t.items?.some(it=>it.kind==="shield"&&it.equipped)?1:0;
  const defense=human?Math.min(9,Math.max(0,baseDE+armorDE+shieldDE)):baseDE;
@@ -222,12 +223,13 @@ export function normalize(raw){
    RUNE_ELEMENT_IDS.includes(raw.runeElements[1])?raw.runeElements[1]:""]:["",""];
  t.leader=!!raw.leader;
  for(const k of ["level","threatGrade","xp","life","pavorLocal","keep","courage"]){
-  const [min,max]=k==="level"?[1,20]:k==="threatGrade"?[1,6]:k==="keep"?[2,4]:k==="courage"?[0,maxCourage(raw.level??t.level)]:k==="xp"?[0,50000]:[0,999];
+  const [min,max]=k==="level"?[1,20]:k==="threatGrade"?[1,6]:k==="keep"?[2,6]:k==="courage"?[0,maxCourage(raw.level??t.level)]:k==="xp"?[0,50000]:[0,999];
   t[k]=Math.floor(clamp(raw[k]??t[k],min,max));
  }
  t.courage=0; // Nenhum inimigo, inclusive humanoide, possui Coragem.
  for(const [group,defs] of [["attributes",ATTRIBUTES],["knowledges",KNOWLEDGES],["practices",PRACTICES]])
   for(const [key] of defs)t[group][key]=Math.floor(clamp(raw[group]?.[key],0,6));
+ t.d20Conversions=kind==="monstro"?Object.fromEntries(ATTRIBUTES.map(([key])=>[key,monsterConversions({...t,d20Conversions:raw.d20Conversions},key)])):{};
  t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)):[]),
   ...humanoidRacialGrants(t).filter(id=>SKILLS.some(s=>s.id===id))])];
  t.items=Array.isArray(raw.items)?raw.items.slice(0,70).map(original=>{
@@ -248,6 +250,7 @@ export function normalize(raw){
  t.id=String(raw.id||uid()).slice(0,110);
  const st=stats(t);t.pavorLocal=Math.min(t.pavorLocal,st.limitLocal);
  t.keep=Math.min(t.keep,st.keepMax);
+ t.life=Math.min(t.life,st.life);
  return t;
 }
 

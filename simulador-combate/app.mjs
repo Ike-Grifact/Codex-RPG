@@ -1,9 +1,9 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
-import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-longo-alcance-trauma";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-longo-alcance-trauma";
-import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
-import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
+import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
+ from "./comparador-logic.mjs?v=20261202-g6-crit4";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-g6-crit4";
+import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-g6-crit4";
+import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-crit4";
 
 const SAVE="codex-rpg-comparador-v1",MAX=36,$=key=>document.getElementById(key);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -40,7 +40,7 @@ function log(kind,message,data={}){
 function add(raw,side,source){
  if(state.combatants.length>=MAX)return false;
  const item=normalizeCombatant(raw,side,source);
- item.id=unique();item.sourceId=String(raw.sourceId||raw.id||"");item.acted=false;
+ item.id=unique();item.sourceId=String(raw.sourceId||raw.id||"");item.acted=false;item.formationId="";item.coordinated=false;
  state.combatants.push(item);
  if(!state.actor&&side==="jogadores")state.actor=item.id;
  if(!state.target&&side==="inimigos")state.target=item.id;
@@ -84,6 +84,7 @@ function rosterSide(side){
    (c.statuses?.agarradoPor?'<small class="cc-used">Agarrado · Desvantagem de movimento</small>':'')+
    (c.acted?'<small class="cc-used">Já agiu nesta rodada</small>':'')+
    '<div class="cc-card-actions"><button type="button" data-inspect="'+esc(c.id)+'">Ver ficha</button>'+
+   '<button type="button" data-coordinate="'+esc(c.id)+'" aria-pressed="'+Boolean(c.coordinated)+'">'+(c.coordinated?"Sair da formação":"Formar com atacante")+'</button>'+
    '<button type="button" data-actor="'+esc(c.id)+'">Atacar</button>'+
    '<button type="button" data-target="'+esc(c.id)+'">Alvo</button>'+
    '<button type="button" data-remove="'+esc(c.id)+'">Retirar</button></div></article>';
@@ -163,8 +164,11 @@ function renderChoices(){
 function armorText(t){
  const a=armorOf(t);return a?esc(a.name)+" ("+a.integrity+"/"+a.integrityMax+")":"Nenhuma equipada";
 }
+let renderedDefenseKey="";
 function renderTarget(){
  const t=target();
+ const key=t?t.id+":"+defense(t):"";
+ if(!pending&&key!==renderedDefenseKey){if(t)$("difficulty").value=String(defense(t));renderedDefenseKey=key;}
  $("target-info").textContent=t?
   "DE "+defense(t)+" · armadura "+(armorOf(t)?.name||"nenhuma")+
   " · Vida "+t.life+(t.statuses?.caido?" · Caído":"")+(t.statuses?.agarradoPor?" · Agarrado por "+(byId(t.statuses.agarradoPor)?.name||"combatente removido"):"")+((t.statuses?.cravadas||[]).length?" · "+t.statuses.cravadas.length+" arma(s) cravada(s) no escudo (−1E cada ao Levantar Escudo)":"")+
@@ -209,25 +213,46 @@ function renderLast(){
   $("apply-integrity").disabled=true;$("apply-life").disabled=true;return;
  }
  const t=byId(last.target),a=armorOf(t);
- $("apply-integrity").disabled=!(a&&last.integrityDamage>0&&!last.integrityApplied);
- $("apply-life").disabled=!!(a||last.lifeDamage!==2||last.lifeApplied);
+ const current=last.damageRule==="endgame";
+ $("apply-integrity").disabled=!(current&&t&&last.integrityDamage>0&&!last.integrityApplied&&!last.lifeApplied);
+ $("apply-life").disabled=true;
  $("last-action").innerHTML='<strong>'+esc(last.name)+' contra '+esc(t?.name||last.targetName)+'</strong>'+
-  (last.critical?'<div class="cc-critical-result"><strong>CRÍTICO · '+last.critical+' FACES CRÍTICAS</strong><small>'+esc(last.keptFaces||"")+
+  (last.critical?'<div class="cc-critical-result"><strong>CRÍTICO · '+last.critical+' · GRAU</strong><small>'+esc(last.keptFaces||"")+
    ' · '+(last.criticalRefund?'+'+last.criticalRefund+' Coragem':last.criticalPavor?'+'+last.criticalPavor+' Pavor (teto local/público)':'benefício já contabilizado')+'</small></div>':
    (last.keptFaces?'<small>Faces mantidas: '+esc(last.keptFaces)+'</small>':''))+
   '<p>'+last.e+'E + '+last.p+'P · DE '+last.de+' · '+esc(last.outcome)+'</p>'+
-  '<p>Dano à Integridade: '+(a?last.integrityDamage:"sem armadura")+
-  ' · Dano à Vida por 5 pontos: '+(!a&&last.lifeDamage===2?"2":"não automático")+'</p>'+
+  '<p>Dano convencional: '+last.integrityDamage+' · Vida prevista: '+(current?last.lifeDamage:'registro anterior — resolução manual')+'</p>'+
   '<small>'+(last.integrityApplied?"Integridade aplicada. ":"")+(last.lifeApplied?"Vida aplicada. ":"")+
-  'Dano excedente ainda requer resolução do Narrador.</small>'+
+  'Integridade e excedente à Vida são aplicados juntos para registros novos.</small>'+
   ((last.manoeuvreNotes||[]).length?'<p>'+last.manoeuvreNotes.map(esc).join("<br>")+'</p>':"")+
   ((last.activeMartialEffects||[]).length?'<p>Manobra marcial: '+esc(last.activeMartialEffects.join(", "))+'</p>':"")+
   ((last.activeWeaponEffects||[]).length?'<p>Características ativadas: '+esc(last.activeWeaponEffects.join(', '))+'</p>':'')+colossalRows(last.colossal,true);
 }
+function renderJointRows(){
+ const el=$("joint-rows");if(!el)return;
+ const old=[...el.querySelectorAll("[data-joint-row]")].map(row=>({id:row.querySelector("select").value,values:[...row.querySelectorAll("input")].map(x=>x.value)}));
+ const choices=state.combatants.filter(c=>c.id!==state.target&&c.life>0&&c.side!==target()?.side);
+ el.innerHTML=Array.from({length:3},(_,i)=>'<div data-joint-row="'+i+'" class="cc-form cc-duo"><label>Participante '+(i+1)+'<select><option value="">'+(i===2?'Opcional':'Selecione')+'</option>'+choices.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("")+'</select></label><label>Êxitos <input type="number" min="0" step="1" value="0"></label><label>Temor residual <input type="number" min="0" step="1" value="0"></label><label>Dano individual <input type="number" min="0" step="1" value="0"></label></div>').join("");
+ [...el.querySelectorAll("[data-joint-row]")].forEach((row,i)=>{if(!old[i])return;row.querySelector("select").value=old[i].id;[...row.querySelectorAll("input")].forEach((x,j)=>x.value=old[i].values[j]??"0");});
+}
+function resolveJointUI(){
+ if(pending)return notice("Encerre a rolagem individual pendente primeiro.");
+ const t=target();if(!t||t.life<=0)return notice("Escolha um alvo vivo.");
+ if(!$("joint-approved").checked)return notice("Confirme os custos, turnos e convocações na mesa.");
+ const parts=[...$("joint-rows").querySelectorAll("[data-joint-row]")].map(row=>{const id=row.querySelector("select").value;const [e,p,damage]=[...row.querySelectorAll("input")].map(x=>x.value.trim()===""?NaN:Number(x.value));return {id,e,p,damage};}).filter(p=>p.id);
+ if(parts.some(p=>!byId(p.id)||byId(p.id).side===t.side||byId(p.id).life<=0))return notice("Participante inválido.");
+ const result=resolveJointContributions(t,parts,defense(t));if(!result.ok)return notice(result.error);
+ if(!confirm("Resolver "+parts.length+" contribuições contra "+t.name+"? A ação conta "+result.turns+" turnos e será aplicada uma vez."))return;
+ Object.assign(t,result.target);for(const p of parts){const c=byId(p.id);const moved=transferPavor(c,t,p.p,state.publicPavor);Object.assign(t,moved.target);c.acted=true;}
+ state.combatants=syncFormations(state.combatants);
+ const msg=(result.success?"Acerto conjunto":"Falha conjunta")+" · "+result.reached+" / DE "+result.de+" · "+result.turns+" turnos. "+result.rows.map(r=>byId(r.id).name+": −"+r.integrity+" Integridade, −"+r.lifeLost+" Vida").join("; ");
+ log("ação conjunta",msg,{participants:parts,target:t.id,success:result.success,turns:result.turns,rows:result.rows});$("joint-approved").checked=false;$("joint-rows").innerHTML="";persist();render(false);$("joint-result").textContent=msg;
+}
 function render(refresh=true){
+ state.combatants=syncFormations(state.combatants);
  renderRoster();renderChoices();
  if(refresh){lastActor="";renderSources();}
- renderTarget();renderCombatControls();renderResources();renderHistory();renderLast();renderDice();
+ renderTarget();renderCombatControls();renderResources();renderHistory();renderLast();renderDice();renderJointRows();
  if(inspectingId&&$("combatant-sheet").open){
   const c=byId(inspectingId);
   if(c)renderCombatantSheet(c);else $("combatant-sheet").close();
@@ -298,7 +323,7 @@ function renderCombatControls(){
   '<option value="2">Apenas monstros</option>';
  const capP=monsterCap(a.threatGrade);
  const natural=a.kind==="monstro"?2:a.side==="inimigos"?(a.threatGrade>=2?3:2):
-  (a.level>=6?3:2);
+  keepLimit(a.level,false,false);
  const maximum=a.kind==="monstro"?cap:a.side==="inimigos"?Math.min(4,natural+1):
   Math.min(4,natural+1);
  $("marco-info").textContent="Retenção: "+natural+" dados sem gasto; máximo "+maximum+
@@ -510,7 +535,7 @@ function preview(opts=options(),selectedIds=pending?.kept){
  if(pavorCost>a.pavorLocal)return {ok:false,error:"Pavor local insuficiente: requer "+pavorCost+"P, possui "+a.pavorLocal+"P."};
  const g1=pending.spellGrade===1&&pending.mode==="conjuracao";
  const poisonOnly=isPoisonOnlyWeapon(weapon);
- const life=g1?{eligible:false,damage:0,reason:"G1 não causa dano ofensivo automático."}:lifeAtFive(pre.result,t,weapon);
+ 
  if(poisonOnly)status.notes.push("Zarabatana: sem dano direto; controle de dose e duração do veneno manual.");
  const fulminanteActive=!!pending.fulminanteId;
  const criticalMultiplier=pre.result.critical===4?2:1;
@@ -523,7 +548,9 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const physical=pending.mode==="armas"||(pending.mode!=="conjuracao"&&pending.damageType==="fisico");
  const protectedPhysical=physical&&hasVeryHeavyIntegrity(t);
  const normalDamage=pre.result.damage+extraP+extraPierce;
- const integrityDamage=veryHeavyPhysicalDamage(pre.result,t,physical,normalDamage);
+ const integrityDamage=g1||poisonOnly?0:veryHeavyPhysicalDamage(pre.result,t,physical,normalDamage);
+ const split=applyDamageContribution(t,integrityDamage);
+ const life={eligible:split.lifeDamage>0,damage:split.lifeDamage,reason:"Desgaste "+split.integrity+" · excedente "+split.overflow+" → "+split.lifeDamage+" Vida (após proteções registradas)."};
  if(protectedPhysical&&pre.result.success)status.notes.push("Muito Pesada: metade do dano físico dos Êxitos à Integridade; zero dano de Temor à Integridade. Transferência de Temor e manobras preservadas.");
  const colossal=colossalOutcomes(pre.result,pending.colossal?.targets||[],pending.declarationOptions.de,pending.colossal?.areaDE,pending.fulminanteId===(pending.colossal?.skill==="disparo-multiplo"?"disparo-fulminante":"golpe-fulminante")).map(row=>{
   if(!physical||!hasVeryHeavyIntegrity(byId(row.id)))return row;
@@ -542,7 +569,7 @@ function renderColossalControls(){
  const selected=new Set(pending?pending.colossal.targets.map(x=>x.id):[...el.selectedOptions].map(x=>x.value));
  const candidates=pending?pending.colossal.targets:state.combatants.filter(x=>x.id!==a?.id&&x.id!==t?.id&&x.side!==a?.side&&x.life!==0).map(x=>({id:x.id,name:x.name,de:defense(x)}));
  el.innerHTML=candidates.map(x=>'<option value="'+esc(x.id)+'"'+(selected.has(x.id)?' selected':'')+'>'+esc(x.name)+' · DE '+x.de+'</option>').join("");
- $("colossal-info").textContent="+"+active.cost+"E · até "+2*active.cost+" alvos adicionais · raio de 3 m centrado "+((active.skill||active.id)==="disparo-multiplo"?"no alvo principal":"no atacante")+". Some as DE do principal e dos adicionais; os adicionais são atingidos progressivamente na ordem exibida até o limite de E+T. Selecione somente quem está dentro da área, conforme a mesa. Em formações coordenadas, informe a DE total sem duplicar a defesa compartilhada.";
+ $("colossal-info").textContent="+"+active.cost+"E · até "+2*active.cost+" alvos adicionais · raio de 3 m centrado "+((active.skill||active.id)==="disparo-multiplo"?"no alvo principal":"no atacante")+". Some as DE do principal e dos adicionais; os adicionais são atingidos progressivamente na ordem exibida até o limite de E+T. Selecione somente quem está dentro da área, conforme a mesa. Áreas contra formações coordenadas exigem resolução manual.";
 }
 function colossalRows(rows,confirmed=false){
  if(!rows?.length)return "";
@@ -634,13 +661,13 @@ function renderDice(){
  if(pre.manoeuvres.applied.disarm){const weapons=(byId(pending.target)?.items||[]).filter(x=>x.equipped&&["weapon","firearm"].includes(x.kind));const old=$("disarm-weapon").value;$("disarm-controls").hidden=!weapons.length;$("disarm-weapon").innerHTML=weapons.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");if(weapons.some(x=>x.id===old))$("disarm-weapon").value=old; $("disarm-destination").querySelector('option[value="bag"]').disabled=!hasQuickDraw(byId(pending.actor));if($("disarm-destination").selectedOptions[0]?.disabled)$("disarm-destination").value="ground";}else $("disarm-weapon").innerHTML="";
  const r=pre.result;
  $("roll-result").innerHTML=(r.critical?
-  '<div class="cc-critical-result"><strong>CRÍTICO · '+r.critical+' DADOS NAS FACES CRÍTICAS</strong><small>'+
+  '<div class="cc-critical-result"><strong>CRÍTICO · '+r.critical+' · GRAU</strong><small>'+
    critInfo.faces.map(x=>'d'+x.sides+' face '+x.face).join(' · ')+'</small></div>':'')+
   '<strong>'+esc(r.outcome)+'</strong>'+
   '<p><span class="cc-e">'+r.e+' Êxitos</span> + <span class="cc-p">'+r.p+
   ' Pavor</span> · <span class="cc-a">'+r.aRemaining+' Antecipar livre</span></p>'+
   '<p>DE '+r.de+' · total válido '+r.reached+' · dano à Integridade (potencial) '+
-  pre.integrityDamage+' · Vida no patamar 5: '+(pre.life.damage===null?"PENDENTE":pre.life.damage)+
+  pre.integrityDamage+' · Vida após Integridade: '+pre.life.damage+
   '</p><small>'+esc(pre.life.reason)+' Gasto na ação: '+(pre.courageCost+(actor()?.side==="jogadores"&&pending.prepaidCourage===undefined?(pending.martial?.cost||0):0))+
   ' Coragem / '+(pre.pavorCost+(actor()?.side==="inimigos"?(pending.martial?.cost||0):0))+' Pavor local. '+(pre.health.id!=="saudavel"?"Estado: "+pre.health.id+". ":"")+
   (actor()?.kind==="monstro"&&pre.health.coragem>0?
@@ -715,6 +742,7 @@ function roll(){
    if(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||(multiple?(!w||!validFulminanteForWeapon(w,"disparo-fulminante",thrown)):(thrown||(w&&!validFulminanteForWeapon(w,"golpe-fulminante",false)))))return notice(multiple?"Disparo Múltiplo exige ataque à distância ou arremesso habilitado, exceto armas de fogo.":"Golpe Colossal exige ataque corpo a corpo com Disciplina.");
   colossal=planColossalTargets(a,t,state.combatants,[...$("colossal-targets").selectedOptions].map(x=>x.value),colossalActivation.cost,colossalActivation.id);
   if(!colossal.ok)return notice(colossal.error);
+  if(t.coordinated||colossal.targets.some(x=>byId(x.id)?.coordinated))return notice("Área contra formação coordenada ainda em revisão; resolva esta técnica manualmente.");
   const areaRaw=$("colossal-area-de").value.trim(),primaryDE=Number($("difficulty").value);
   if(areaRaw!==""){const areaDE=Number(areaRaw);if(!Number.isInteger(areaDE)||areaDE<primaryDE)return notice("DE total da área deve ser inteira e não inferior à DE do principal.");colossal.areaDE=areaDE;}
  }
@@ -737,8 +765,9 @@ function roll(){
  const propertySkills=weaponEffects.length||shotCost?[weaponActivationSkill(a,w,{thrown}).required,weaponMasteryFor(w,{thrown})]:[];
  const paidActivations=declared.skills.filter(x=>!propertySkills.includes(x.id));
  if(weaponEffects.includes("Cravar")){const outcome=weaponEffectOutcome(["Cravar"],t,w);if(!outcome.ok)return notice(outcome.error);}
+ if(a.side==="jogadores"&&pool.pool.filter(d=>d.sides===20).length>1)return notice("Jogador pode rolar no máximo um d20. Revise as fontes; nenhuma compra será removida.");
  const declarationOptions={de:Number($("difficulty").value),situation:$("situation").value,extraKeep:$("extra-keep").checked};
- if(!Number.isInteger(declarationOptions.de)||declarationOptions.de<0||declarationOptions.de>30)return notice("Informe DE entre 0 e 30.");
+ if(!Number.isInteger(declarationOptions.de)||declarationOptions.de<0||declarationOptions.de>(t.kind==="monstro"&&!t.coordinated?Math.max(30,defense(t)):30))return notice("DE inválida para este alvo.");
  if(!hostile&&declarationOptions.extraKeep&&keepLimit(a.level,false,false)>=keepLimit(a.level,true,false))return notice("O Marco já alcançou o teto de dados mantidos.");
  let prepaidCourage;
  if(!hostile){
@@ -849,14 +878,13 @@ function confirmRoll(){
  last={actor:a.id,name:a.name,target:t.id,targetName:t.name,outcome:r.outcome,e:r.e,p:r.p,
   critical:r.critical,keptFaces,activeWeaponEffects:pre.weaponPlan.active,activeMartialEffects:pre.martialActive,manoeuvreNotes:pre.manoeuvres.notes,
   criticalRefund:r.criticalRefundCourage||0,criticalPavor:r.monsterCriticalPavor||0,
-  de:r.de,integrityDamage:pre.integrityDamage,lifeDamage:pre.life.damage===2?2:0,
+  de:r.de,integrityDamage:pre.integrityDamage,lifeDamage:pre.life.damage,damageRule:"endgame",
   integrityApplied:false,lifeApplied:false,colossal:pre.colossal};
  log("rolagem",a.name+" → "+t.name+": "+r.outcome+" ("+r.e+"E, "+r.p+"P). "+
   (r.critical?"CRÍTICO "+r.critical+": "+keptFaces+". ":"Faces mantidas: "+keptFaces+". ")+
-  "Dano convencional potencial "+pre.integrityDamage+" à Integridade. Vida pelo patamar 5: "+
-  (pre.life.damage===2?"2 (se permanecer sem armadura)":"não automática")+". "+
+  "Dano convencional potencial "+pre.integrityDamage+". Vida após Integridade: "+pre.life.damage+". "+
   moved.notes.join(" "),{actor:a.id,target:t.id,rolled:pending.rolled,kept:pending.kept,
-   damagePotential:pre.integrityDamage,lifeAtFive:pre.life.damage===2?2:null,
+   damagePotential:pre.integrityDamage,lifeDamage:pre.life.damage,
    courageCost:pre.courageCost+(a.side==="jogadores"&&pending.prepaidCourage===undefined?(pending.martial?.cost||0):0),pavorCost:pre.pavorCost+(a.side==="inimigos"?(pending.martial?.cost||0):0),weapon:pending.weapon||pending.martial?.weapon?.name,martial:pending.martial,martialEffects:pre.martialActive,
    elevation:pending.boosted||"",activeSkills:pre.activations.map(x=>({id:x.id,cost:x.cost})),
    colossal:pre.colossal,fulminante:pending.fulminanteId||"",companion:pre.companion,health:pre.health.id,weight:pre.affinity.description,
@@ -875,6 +903,7 @@ function change(field,delta,itemId=null){
  const result=updateResource(c,itemId,field,delta);
  if(!result.ok)return notice(result.error);
  Object.assign(c,result.actor);
+ state.combatants=syncFormations(state.combatants);
  const equipment=field==="integridade"?c.items.find(x=>x.id===itemId):null;
  log("recurso",c.name+": "+(delta>0?"+":"")+delta+" "+field+
   (equipment?" em "+equipment.name:"")+". Limites e tetos respeitados.");
@@ -892,25 +921,10 @@ function applyColossalIntegrity(id){
 }
 function applyConfirmed(which){
  if(pending)return notice("Confirme ou encerre a rolagem antes de aplicar dano.");
- if(!last)return notice("Nenhuma rolagem confirmada.");
- const t=byId(last.target),armor=armorOf(t);
- if(!t)return notice("Alvo não está mais no confronto.");
- if(which==="integridade"){
-  if(!armor||last.integrityApplied||last.integrityDamage<1)
-   return notice("Sem Integridade aplicável nesta rolagem.");
-  const before=armor.integrity;
-  const changed=updateResource(t,armor.id,"integridade",-last.integrityDamage);
-  if(!changed.ok)return notice(changed.error);
-  Object.assign(t,changed.actor);last.integrityApplied=true;
-  log("integridade",t.name+": −"+(before-Math.max(0,before-last.integrityDamage))+
-   " de Integridade em "+armor.name+". Excedente de dano não é lançado automaticamente na Vida.");
- }else{
-  if(armor||last.lifeApplied||last.lifeDamage!==2)
-   return notice("Patamar de 2 Vida só vale para alvo sem armadura equipada.");
-  const before=t.life;t.life=Math.max(0,t.life-2);last.lifeApplied=true;
-  log("vida",t.name+": −"+(before-t.life)+" Vida direta pelo acerto com cinco pontos válidos (E + P), sem armadura.");
- }
- persist();render(false);
+ if(!last||last.damageRule!=="endgame"||last.integrityApplied||last.lifeApplied)return notice("Sem dano novo aplicável; registros antigos exigem conferência manual.");
+ const t=byId(last.target);if(!t||last.integrityDamage<=0)return notice("Sem dano aplicável.");
+ const r=applyDamageContribution(t,last.integrityDamage);Object.assign(t,r.target);state.combatants=syncFormations(state.combatants);last.integrityApplied=true;last.lifeApplied=true;
+ log("dano",t.name+": −"+r.integrity+" Integridade; excedente "+r.overflow+"; −"+r.lifeLost+" Vida.");persist();render(false);
 }
 function nextRound(){
  if(pending)return notice("Confirme ou encerre a rolagem antes de avançar.");
@@ -968,9 +982,19 @@ function exportJson(){
  setTimeout(()=>URL.revokeObjectURL(url),1600);
 }
 function bind(){
+ $("joint-resolve").addEventListener("click",resolveJointUI);
  document.addEventListener("change",()=>renderDeclarationBudget());
  document.addEventListener("click",event=>{
   const button=event.target.closest("button");if(!button)return;
+  if(button.dataset.coordinate){
+   if(pending)return notice("Encerre a rolagem antes de mudar a formação.");
+   const c=byId(button.dataset.coordinate);if(!c)return;
+   if(c.coordinated){c.formationId="";c.coordinated=false;log("formação",c.name+" saiu da formação.");}
+   else {const partner=actor();if(!partner||partner.id===c.id||partner.side!==c.side||partner.life<=0||c.life<=0)return notice("Escolha como atacante outro aliado vivo desta ficha, então use Formar com atacante.");
+    if(!confirm("Confirma que "+c.name+" e "+partner.name+" estão em formação válida, com raio de 5 m e alvos compatíveis? A geometria e dissolução por movimento/alvo são conferidas na mesa."))return;
+    const id=partner.formationId||unique();partner.formationId=id;c.formationId=id;log("formação",c.name+" formou com "+partner.name+".");}
+   state.combatants=syncFormations(state.combatants);persist();render(false);if(target())$("difficulty").value=String(defense(target()));return;
+  }
   if(button.dataset.colossalIntegrity){applyColossalIntegrity(button.dataset.colossalIntegrity);return;}
   if(button.dataset.inspect){openCombatantSheet(button.dataset.inspect);return;}
   if(button.dataset.inspectSelected){
@@ -986,7 +1010,7 @@ function bind(){
    persist();render(false);$("difficulty").value=String(defense(target()));return;
   }
   if(button.dataset.remove){
-   state.combatants=state.combatants.filter(x=>x.id!==button.dataset.remove);
+   state.combatants=syncFormations(state.combatants.filter(x=>x.id!==button.dataset.remove));
    if(state.actor===button.dataset.remove)state.actor="";
    if(state.target===button.dataset.remove)state.target="";
    if(state.resourceActor===button.dataset.remove)state.resourceActor="";

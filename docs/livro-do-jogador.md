@@ -81,7 +81,7 @@ Uma face pode mostrar uma ou várias runas. Uma face com dois Êxitos contém 2E
 
 ### Faces de referência — d4, d6, d10, d12 e d20
 
-A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica a quantidade de símbolos. Esta tabela inclui a distribuição **d20 reforçado G consolidada pelo autor em 9/11/2026**, substituindo o protótipo experimental anterior.
+A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica a quantidade de símbolos. Esta tabela inclui a distribuição vigente do **d20 simbólico**.
 
 **Runas e identidade cromática:** **ᛋ Êxito (E)** — verde `#267A45`; **ᚨ Antecipar (A)** — azul `#2369BB`; **ᚦ Temor (T)** — roxo `#542176`. ○ é uma face vazia; — indica face inexistente naquele dado.
 
@@ -100,13 +100,15 @@ A numeração da face **não se soma à Dificuldade de Êxito (DE)**: identifica
 | 11 | — | — | — | 3ᚦ | 3ᚦ |
 | 12 | — | — | — | **3ᛋ ★** | 3ᛋ |
 | 13 | — | — | — | — | 2ᛋ+ᚨ+ᚦ |
-| 14 | — | — | — | — | 2ᛋ+2ᚦ |
-| 15 | — | — | — | — | 3ᚦ+2ᚨ |
+| 14 | — | — | — | — | ᚨ+4ᚦ |
+| 15 | — | — | — | — | ᛋ+ᚨ+3ᚦ |
 | 16 | — | — | — | — | 4ᚦ |
 | 17 | — | — | — | — | 3ᛋ+ᚨ+ᚦ |
-| 18 | — | — | — | — | 4ᛋ+ᚨ+2ᚦ |
-| 19 | — | — | — | — | 5ᛋ+2ᚨ+ᚦ |
-| 20 | — | — | — | — | **6ᛋ+2ᚨ ★** |
+| 18 | — | — | — | — | 4ᛋ+ᚨ |
+| 19 | — | — | — | — | 4ᛋ |
+| 20 | — | — | — | — | **4ᛋ+2ᚨ ★** |
+
+**Limite de d20:** jogador pode rolar no máximo um d20 por rolagem, independentemente do nível, fonte ou equipamento. Requisitos próprios preservados; monstros extraordinários seguem [regras próprias de aquisição e retenção](../livro.html#atributos-monstruosos).
 
 **★ = face crítica (dourada na versão do site).** O teto de DE permanece 30.
 
@@ -209,7 +211,7 @@ Imagine um Aprendiz que rolou três dados e pode manter dois. O primeiro d10 cai
 
 > **Escolhendo conforme a dificuldade:** Em uma DE 3, manter os dois d10 permite gastar 1A para anular 1T e terminar com 3E: Acerto Limpo. Em uma DE 4, essa mesma anulação faria o teste falhar; deixar o Temor permite alcançar 4 símbolos, com risco.
 
-Rolar mais dados oferece mais possibilidades de escolha, não significa somar todos os resultados. O limite geral é de 9 dados rolados e 4 dados mantidos, respeitando a retenção do personagem e os recursos disponíveis.
+Rolar mais dados oferece mais possibilidades de escolha, não significa somar todos os resultados. O limite de um personagem jogador é de 9 dados rolados e 4 dados mantidos, respeitando a retenção do personagem e os recursos disponíveis.
 
 ### Passo a passo de uma rolagem
 
@@ -238,7 +240,7 @@ Os níveis representam a evolução do personagem durante a campanha. Os Marcos 
 | 10–19 | 3 | 4 | 12 | Grau 3; +1 ao teto de Coragem; possibilidade de acesso extraordinário ao d20 mediante requisitos. |
 | 20 | 3 | 4 | 13 | Grau 4; +1 ao teto de Coragem. O limite de retenção não aumenta novamente. |
 
-Os Graus da tabela indicam o acesso por nível aos equipamentos sujeitos a essa progressão, não um limite geral de Grau das Aptidões. O teto absoluto de Coragem é 15, quando benefícios específicos o permitirem. O limite geral continua em 9 dados rolados e 4 mantidos. A curva de XP de referência é apresentada em Evolução e XP.
+Os Graus da tabela indicam o acesso por nível aos equipamentos sujeitos a essa progressão, não um limite geral de Grau das Aptidões. O teto absoluto de Coragem é 15, quando benefícios específicos o permitirem. Para personagens jogadores, o limite continua em 9 dados rolados e 4 mantidos. A curva de XP de referência é apresentada em Evolução e XP.
 
 
 Gastar Coragem para **manter mais um dado** não cria novo dado. **DEFINIDO — revisão de 19/11/2026:** gastar **1 Coragem para Elevar dado** escolhe uma **fonte (Atributo, Conhecimento ou Prática)** e aplica temporariamente a composição de dados de seu **próximo Grau**. Ex.: 2d6 → 3d6; 2d10 → 3d10; 3d10 → 2d10 + 1d12. Essa elevação pode aumentar a pilha, mas nunca ultrapassa **9 dados rolados** e o teto de retenção. O Grau da ficha não muda, não gasta XP nem se aplicam esses passos a equipamento isolado ou a fonte no G6 pela regra comum. O Grau 7 está em estudo. **Substitui a conversão histórica d4→d6→d10→d12 para uma face individual.** A transformação Druídica tem procedimento próprio.
@@ -349,11 +351,11 @@ Depois de conhecer a rolagem e os dados mantidos, aprenda a reconhecer as faces 
 | d6 | **6 ★** | **1 Êxito (1E)** — ᛋ |
 | d10 | **7 ★** | **2 Êxitos (2E)** — ᛋᛋ |
 | d12 | **12 ★** | **3 Êxitos (3E)** — ᛋᛋᛋ |
-| d20 | **20 ★** | **6 Êxitos (6E) + 2 Antecipar (2A)** — ᛋᛋᛋᛋᛋᛋ + ᚨᚨ |
+| d20 | **20 ★** | **5 Êxitos (5E) + 2 Antecipar (2A)** — ᛋᛋᛋᛋᛋ + ᚨᚨ |
 
 **Como conseguir um crítico?** Depois de rolar, escolha os dados que vai **manter**. Normalmente, vale a pena manter um dado que caiu na face crítica, pois ele traz um ótimo resultado. Mas a escolha continua sendo sua: **um dado crítico não é mantido automaticamente**.
 
-Você consegue um **crítico** quando mantém **pelo menos dois dados** e **todos os dados mantidos estão em suas respectivas faces críticas**. Se você rolou outros dados que não são críticos, pode descartá-los. Também pode escolher manter menos dados do que seu limite. O importante é que **nenhum dado mantido fique fora de sua face crítica**.
+Você consegue um **crítico** quando mantém **pelo menos dois dados** e **todos os dados mantidos estão em suas respectivas faces críticas**. Se você rolou outros dados que não são críticos, pode descartá-los. Também pode escolher manter menos dados do que seu limite. O importante é que **nenhum dado mantido fique fora de sua face crítica**. O grau máximo de crítico é 4. Monstros que podem manter mais de quatro dados seguem a mesma exigência de que todos os mantidos sejam críticos; o benefício não aumenta acima do Crítico 4.
 
 Você ainda precisa incluir um dado de **Atributo na pilha que rolou**, mas não precisa mantê-lo. E lembre-se: dados descartados não fornecem Êxito, Antecipar nem Temor.
 
@@ -1699,6 +1701,8 @@ Quando dois ou três personagens realizam uma ação em conjunto, cada um contri
 
 #### Como os inimigos agem?
 
+> **Exemplo: cinco aliados contra um chefe.** A, B e C realizam a primeira ação conjunta gratuitamente quanto à formação. Gastam 2A para convocar D e E (1A cada). Antes de resolver a segunda ação conjunta, D e E podem reunir 2A dos seus próprios resultados para chamar A novamente, pois ele já agiu uma vez. O trio D, E e A resolve a ação; a próxima convocação de A na mesma sequência custa 4A. Os dois ataques contam seis turnos, e nenhum símbolo gasto na convocação pode ser usado novamente.
+
 Os inimigos também podem cooperar, antecipar aliados e formar ações conjuntas, seguindo uma lógica semelhante à dos jogadores. O Narrador dispõe ainda de uma reserva pública de Temor, distinta das reservas locais dos inimigos, utilizada para convocar combatentes e administrar oportunidades conforme as regras da oposição. Os custos, exceções de Liderança e chefes compostos estão no [Guia do Narrador — intervenção e protagonismo](../narrador.html#intervencao).
 
 Perícias, magias e condições com duração em turnos contam ações; as que duram rodadas contam ciclos equivalentes ao total de combatentes presentes. Entradas e saídas durante a rodada, ações conjuntas que cruzam o limite de rodada e expirações específicas ainda precisam de definição.
@@ -1871,24 +1875,28 @@ Consulte [Afinidade entre peso do ataque e armadura do alvo](#afinidade-peso) pa
 
 #### Por que lutar em formação?
 
-Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a eficiência de uma ação individual. Ao protegerem uns aos outros, os personagens somam suas defesas; ao declararem uma ação conjunta, podem reunir seus resultados para superar uma DE elevada. Uma dupla com DE 6 e 7, por exemplo, passa a ter DE 13 enquanto permanecer coordenada. A cooperação exige atenção ao posicionamento, aos custos de Antecipar e aos riscos de Temor: reunir-se não garante acerto nem elimina consequências.
+Coordenar-se é importante porque nem toda ameaça pode ser enfrentada com a eficiência de uma ação individual. Ao protegerem uns aos outros, os personagens duplicam a defesa individual de cada alvo. Uma dupla com DE 6 e 7 passa a ter DE 12 e 14, respectivamente. Ao declarar uma ação conjunta, os resultados de acerto podem ser reunidos. A cooperação exige atenção ao posicionamento, aos custos de Antecipar e aos riscos de Temor: reunir-se não garante acerto nem elimina consequências.
 
-**A oposição também reage.** Lembre-se de que os inimigos também podem reagir. Eles podem declarar suas próprias formações, somar suas DE, realizar ações conjuntas ou procurar separar os integrantes da formação adversária por meio de movimentação, condições e técnicas já habilitadas. Estar próximo também pode expor vários aliados ao mesmo efeito de área, conforme a área realmente atingida. Nenhuma dessas respostas concede ação, dano ou penalidade automática: respeitam-se as regras de protagonismo, Temor, alcance e resolução. Coordenar-se deve ser uma escolha tática, não uma obrigação permanente.
+**A oposição também reage.** Lembre-se de que os inimigos também podem reagir. Eles podem declarar suas próprias formações, duplicar suas defesas individuais, realizar ações conjuntas ou procurar separar os integrantes da formação adversária por meio de movimentação, condições e técnicas já habilitadas. Estar próximo também pode expor vários aliados ao mesmo efeito de área, conforme a área realmente atingida. Nenhuma dessas respostas concede ação, dano ou penalidade automática: respeitam-se as regras de protagonismo, Temor, alcance e resolução. Coordenar-se deve ser uma escolha tática, não uma obrigação permanente.
 
-**DE coordenada = mínimo(30; soma das DE defensivas dos participantes).** Use a DE defensiva individual vigente de cada integrante, com os modificadores aplicáveis, sem repetir bônus já incluídos. A soma é a defesa da formação; o teto absoluto é 30. A DE de cada ficha permanece distinta quando o combatente não está em formação. Se a formação se dissolver, a soma deixa de valer; uma nova formação declarada utiliza somente seus integrantes elegíveis.
+**DE coordenada = mínimo(30; 2 × DE defensiva individual do alvo).** Cada integrante conserva sua própria defesa e a duplica enquanto estiver em formação. Um jogador com DE 9 chega a DE 18. Não somar DE dos aliados nem multiplicar novamente por integrantes adicionais. Ao dissolver a formação, cada combatente retorna à sua DE individual.
 
-**Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados em uma única resolução, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
+**Combatentes independentes em formação:** cada integrante mantém sua ficha e realiza sua própria rolagem. A defesa coordenada não funde fichas nem transforma automaticamente todas as ações em um único ataque. Quando a dupla ou o trio declara uma ação conjunta, cada participante rola individualmente e os resultados pertinentes são somados apenas para o acerto; os danos são resolvidos individualmente, respeitando os limites de dados, os custos, Antecipar e Temor. Antes de rolar uma ação conjunta, os participantes escolhem um único alvo principal em comum. Todos direcionam a ação a esse mesmo alvo, inclusive quando uma magia ou técnica possui efeito em área. Os efeitos em área partem do alvo principal declarado e seguem suas próprias regras de alcance, geometria e resolução; isso não altera o raio de 3 m centrado no atacante de Golpe Colossal. A ação conta um turno por participante. O limite vigente de até três participantes em ataques conjuntos não é ampliado por esta regra.
+
+**Acerto conjunto, dano individual:** some os Êxitos e Temores válidos apenas para comparar à DE. Se acertar, todas as contribuições pertinentes podem causar dano, mesmo as que isoladamente não alcançariam a DE. Resolva as contribuições na ordem de rolagem e confirmação, calculando cada dano com seus próprios Temores, críticos, Perícias e proteções. Desgaste a Integridade restante; converta à Vida apenas o excedente de cada contribuição. Não reúna danos em um golpe colossal. Exemplo: 9E, 3E e 9E contra DE20 acertam (21). Sem armadura, retiram 7 Vida (3+1+3); se os 3E forem resolvidos primeiro com 3 de Integridade restante, esgotam a proteção e os dois golpes seguintes retiram 3 Vida cada.
 
 **Ficha coletiva:** Uma ficha coletiva de inimigos representa um único combatente: uma rolagem, um turno e uma única Vida. Não confunda essa unidade com inimigos independentes em formação ou com um chefe excepcional que realiza ações conjuntas. A criação dessas fichas e a interpretação das baixas cabem ao Narrador. Consulte [Criação de inimigos, monstros e criaturas](livro-do-mestre.md#criação-de-inimigos-monstros-e-criaturas).
 
 | Formação | Fichas | DE defensiva | Rolagens |
 |---|---|---|---|
 | Três inimigos separados | 3 fichas | 4, 5 e 6 | Individuais |
-| Três inimigos em formação | 3 fichas | 15 (4 + 5 + 6) | Individuais; somadas se declararem ação conjunta |
+| Três inimigos em formação | 3 fichas | 8, 10 e 12 | Individuais; resultados somados apenas para o acerto conjunto |
 | Grupo de inimigos (ficha única) | 1 ficha | DE do grupo, até 30 | Uma rolagem e um turno por ação |
-| Dupla de jogadores | 2 fichas | Ex.: 7 + 8 = 15 | Uma rolagem por PJ, somadas na ação conjunta |
+| Dupla de jogadores | 2 fichas | Ex.: 14 e 16 | Uma rolagem por PJ; soma apenas para o acerto |
 
-**Exemplo:** três combatentes com DE 11, 10 e 12 declaram um trio. A soma é 33, mas a DE coordenada fica em 30. Dois jogadores com DE 7 e 8 declaram uma dupla: a DE da formação fica em 15. Ao atacar em conjunto, ambos rolam e somam os resultados pertinentes; a resolução simultânea conta dois turnos.
+**Exemplo:** três combatentes com DE 11, 10 e 12 em formação têm DE 22, 20 e 24. Uma dupla de jogadores com DE 7 e 8 tem DE 14 e 16. Ao atacar em conjunto, ambos somam os resultados apenas para acertar; os danos permanecem individuais e a resolução conta dois turnos.
+
+**Em revisão:** A aplicação da DE individual duplicada a áreas, técnicas de DE acumulada e vários integrantes de uma mesma formação precisa de procedimento específico. Não trate a antiga DE única da formação como uma defesa coletiva vigente; preserve os efeitos, a geometria e as proteções individuais das técnicas.
 
 **Dano e alvos:** preserva-se a regra de que um ataque de alvo único escolhe uma ficha alvo; área que alcance a DE coordenada e cubra combatentes separados pode afetar cada ficha atingida, enquanto uma ficha coletiva ou um chefe composto de uma única ficha recebe uma única aplicação de dano pela área. Combate Coordenado não concede dano, dados, Coragem, Temor ou ativações extras automaticamente. A declaração de formação não substitui as condições de convocação da ação conjunta.
 
@@ -2047,6 +2055,26 @@ A distância máxima normal de uma arma ou técnica é **R**. Para além desse a
 
 Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −2E pela mesma fonte de distância. Outros riscos independentes, como aliados a até 1 m do alvo, podem acrescentar condições. A possibilidade e os limites de ataques muito além de R + 16 m continuam **PENDENTES**.
 
+### Trajetória e cobertura nos ataques à distância
+
+Uma criatura entre você e o alvo dificulta o ataque à distância, mas não impede a tentativa: aplique **Desvantagem (−1A)**. Isso vale para arcos, bestas, fundas, zarabatanas, armas arremessadas e armas de fogo. As demais regras de alcance e de aliados próximos do alvo continuam valendo; não conte duas vezes a mesma circunstância.
+
+**Disparo indireto com arco ou lança-granadas:** somente arcos e lança-granadas podem atingir um alvo atrás de uma construção por uma trajetória que passe sobre o obstáculo. O alvo deve estar dentro do alcance efetivo da arma e não pode estar furtivo. O disparo é sempre um **Golpe de Sorte (−2E)**, independentemente das Vantagens do atacante.
+
+A trajetória deve estar livre até o alvo. Um telhado que o proteja atrás da casa ou a proteção de uma árvore que impeça o disparo inviabiliza a tentativa. Bestas (balestras), fundas, zarabatanas, armas arremessadas e as demais armas de fogo não podem usar essa modalidade de ataque sobre construções.
+
+| Situação | Arcos e lança-granadas | Demais armas à distância |
+|---|---|---|
+| Linha livre | Normal por trajetória | Normal por trajetória |
+| Criatura na linha do ataque | Desvantagem (−1A) | Desvantagem (−1A) |
+| Construção; alvo não furtivo, dentro do alcance efetivo e sem cobertura na trajetória superior | Golpe de Sorte (−2E) | Não permitido |
+| Trajetória bloqueada por cobertura, como árvore ou telhado | Não permitido | Não permitido |
+
+**Golpe de Sorte obrigatório:** quando uma regra determina um Golpe de Sorte (também chamado Ação de Sorte), nenhuma quantidade de Vantagens ou Vantagens Absolutas melhora essa condição: aplique −2E. Os resultados dos dados e as demais regras independentes continuam sendo resolvidos normalmente.
+
+Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#trajetoria-cobertura).
+
+
 ### Armas de fogo
 
 Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
@@ -2058,9 +2086,9 @@ Armas de fogo dependem de **munição por calibre, carregador, disparos consumid
 | Metralhadora | G3 | Vários disparos/munição; alcance histórico 16 m; Perícia básica 5 XP |
 | Doze / escopeta | G3 | Cone, derrubada, não Ruptura; básica histórica 5 XP |
 | Rifle | G4 | Avançada pode derrubar ou atravessar dois alvos alinhados; básica histórica 6 XP |
-| Lança-granadas | **G5** | Área, recuo, risco de ferir aliados; Perícia básica histórica 10 XP |
+| Lança-granadas | **G5** | Área, recuo, risco de ferir aliados e disparo indireto; Perícia básica histórica 10 XP |
 
-**PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite atual de até dois d20 por ação de jogador comum**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
+**PENDENTE:** preços finais, composições, dano, alcance e procedimentos de recarga. **A referência antiga de 3d20 do lança-granadas é incompatível com o limite de um d20 por rolagem de jogador**, devendo ser refeita. Os **Graus acima estão definidos**, mas não se devem tratar como definitivos os preços históricos de Perícias, danos, composições e fichas ainda não aprovados.
 
 ## Furtividade
 
@@ -2220,7 +2248,7 @@ A elevação usa a pilha inteira de Inteligência; não somar antigos dados mág
 | 1d6 + 2d10 | 1d6 + 2d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 |
 | 3d10 | 3d10 | 2d10 + 1d12 | 1d10 + 2d12 | 3d12 |
 
-O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria comum: seu acesso extraordinário por Sangue está em revisão; não alterar suas faces. Elevações de Coragem, Bênção e Sangue podem acumular, sem criar automaticamente novos limites ou requisitos permanentes.
+O Grau permanente permanece limitado a 6. O d20 não é concedido pela Maestria comum: seu acesso extraordinário por Sangue está em revisão; consulte a tabela vigente de faces. Elevações de Coragem, Bênção e Sangue podem acumular, sem criar automaticamente novos limites ou requisitos permanentes.
 
 Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o efeito após a preparação. Temor não anulado permite que a oposição tente interferir conforme as oportunidades e recursos vigentes. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Interrupção ainda em revisão. G1 e G2 são instantâneos; G3/G4 levam 2/3 turnos totais e G5 leva 2, 4 ou 6 turnos conforme a intensidade da combinação, sem aceleração. Não somar dados extras por Grau. Elevação por Coragem pode acumular, respeitando o teto de cinco Coragens gastas por turno e os limites de dados.
 
@@ -2454,6 +2482,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Perícia em Arremesso](../pericias/pericia-em-arremesso-de-armas.html)
 - [Ambidestria](../pericias/pericia-em-manejo-duplo.html)
 - [Disparo Tático](../pericias/disparo-tatico.html)
+- [Disparo Elemental](../pericias/disparo-elemental.html)
 - [Especialização em Arremesso de Armas](../pericias/maestria-em-arremessos.html) †
 
 **Disciplina + Agilidade**
@@ -3076,6 +3105,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 - **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Longo Alcance OU Arremesso). Cada Coragem declarada concede +1 Êxito e até dois alvos adicionais a 3 m do principal. Some as DEs sem duplicar formações coordenadas; acerte progressivamente, priorizando o principal. Principal: dano integral; adicionais: metade do dano de Êxitos, arredondada para baixo, e metade do dano de Pavor arredondada para baixo somente com Disparo Fulminante. Disparo Múltiplo consome 3 munições na primeira Coragem e mais 2 por Coragem adicional, mesmo na falha; o consumo ocorre antes da rolagem. Descarregar Tambor: técnica exclusiva de armas de fogo em revisão, independente de Disparo Múltiplo. Requisitos, custo e resolução ainda não definidos.
 - **Disparo Violento:** compra 1 XP, Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Longo Alcance OU Arremesso). 1 Coragem no acerto derruba e empurra o inimigo 4 m. Arco longo ou besta de duas mãos; com Arremesso precisa arma MÉDIA ou PESADA. Crítico não dispensa.
 - **Disparo Tático:** Perícia ativa de ataque à distância com arma habilitada, incluindo armas de fogo e arremessos. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Mesmo efeito de Golpe Traumático; Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados.
+- **Disparo Elemental:** 1 XP; 1 Coragem antes de rolar. Requisitos: Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia. Focaliza a magia em alvo único, suprimindo área e preservando os demais efeitos, com +8 m de alcance mágico. Com arma de longo alcance habilitada, exceto arma de fogo, combina com Disparo Fulminante e Disparo Violento pagando seus custos e respeitando suas condições. Não se aplica a projéteis de armas de fogo.
 - Técnicas somáticas independentes podem ser ativadas na mesma oportunidade pagando cada custo.
 
 ### Armas de Fogo [DEFINIDO / dependência PENDENTE]
