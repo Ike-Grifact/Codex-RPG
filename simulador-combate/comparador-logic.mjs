@@ -448,6 +448,14 @@ export function proneAttackPenalty(c,situation="neutral"){
  return c?.statuses?.caido&&situation!=="disadvantage"?-1:0;
 }
 export const MARTIAL_MANOEUVRES=Object.freeze(["Empurrar","Agarrar","Derrubar","Desarmar"]);
+// A recuperação normal do crítico já é creditada pelo resolvedor; não criar crédito adicional.
+export function resolveMartialAttack(c,plan,{success=false,critical=0,choice=""}={}){
+ const eligible=!!plan?.weapon&&plan.weapon.kind==="unarmed"&&!!selectedActiveSkill(c,"artista-marcial")&&success;
+ const declared=eligible&&MARTIAL_MANOEUVRES.includes(plan.manoeuvre)?plan.manoeuvre:"";
+ const freeChoice=eligible&&!!critical&&!declared;
+ const chosen=declared||(freeChoice&&MARTIAL_MANOEUVRES.includes(choice)?choice:"");
+ return {active:chosen?[chosen]:[],freeChoice};
+}
 export function canChangePunchWeight(c){
  return !!selectedActiveSkill(c,"pugilismo")&&Number(c?.practices?.armas_conjuracao||0)>=1&&Number(c?.attributes?.forca||0)>=2&&Number(c?.attributes?.destreza||0)>=1;
 }
@@ -456,7 +464,7 @@ export function planMartialAttack(c,{unarmed=false,pugilism=false,weight="medio"
  if(pugilism&&(!canChangePunchWeight(c)||!["leve","pesado"].includes(weight)))return {ok:false,error:"Pugilismo exige habilitação e escolha de peso Leve ou Pesado."};
  if(manoeuvre&&(!selectedActiveSkill(c,"artista-marcial")||!MARTIAL_MANOEUVRES.includes(manoeuvre)))return {ok:false,error:"Escolha uma manobra válida de Artista Marcial adquirido."};
  const category=pugilism?weight:"medio";
- return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
+ return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
 }
 export function criticalFaces(rolled=[],ids=[]){
  const kept=new Set(ids);
