@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const metadata={
+ "disparo-elemental":{"id":"disparo-elemental","type":"Ativa","cost":"1 Coragem antes de rolar","icon":"magia-foco"},
  "saque-rapido": {"id":"saque-rapido","type":"Passiva","cost":"Sem custo próprio; acesso rápido: 1 Antecipar para evitar a penalidade","icon":"arma-espada"},
  "pericia-em-armas-leves": {
   "id": "armas-leves",
