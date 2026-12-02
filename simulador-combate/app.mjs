@@ -1,7 +1,7 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
-import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-longo-alcance-trauma";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-longo-alcance-trauma";
+import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,validViolentShot,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,transferPavor,updateResource,weightUsed}
+ from "./comparador-logic.mjs?v=20261202-disparo-violento";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-disparo-violento";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261126-v0161-critico";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
 
@@ -328,7 +328,7 @@ function updateSkillInfo(){
  const skill=selectedActiveSkill(actor(),$("active-skill").value);
  const cost=$("skill-courage").value;
  $("skill-info").textContent=skill?
-  skill.name+": "+skill.detail+" | Custo em "+(actor()?.side==="inimigos"?"Pavor":"Coragem")+": "+(["golpe-fulminante","disparo-fulminante","domar-criatura-pequena"].includes(skill.id)?1:cost)+
+  skill.name+": "+skill.detail+" | Custo em "+(actor()?.side==="inimigos"?"Pavor":"Coragem")+": "+(["golpe-fulminante","disparo-fulminante","disparo-violento","domar-criatura-pequena"].includes(skill.id)?1:cost)+
   ". Declare e pague a Coragem antes da rolagem; na falha, o gasto permanece. É possível combinar várias Perícias diferentes, até o limite de 5 por rodada.":
   "Declare os gastos antes de rolar. A Coragem é debitada ao rolar e permanece gasta mesmo na falha.";
 }
@@ -338,7 +338,7 @@ function renderAdditionalSkills(rows){
  $("active-extra-skills").innerHTML="<strong>Perícias adicionais nesta ação</strong>"+
   rows.filter(skill=>skill.id!==selected).map(skill=>{
    const count=activeExtraSelections.get(skill.id);
-   const fixed=["golpe-fulminante","disparo-fulminante","domar-criatura-pequena"].includes(skill.id);
+   const fixed=["golpe-fulminante","disparo-fulminante","disparo-violento","domar-criatura-pequena"].includes(skill.id);
    return '<div class="cc-extra-skill"><label><input type="checkbox" data-extra-skill="'+esc(skill.id)+
     '"'+(count!==undefined?' checked':'')+'> '+esc(skill.name)+'</label>'+
     '<label>Custo <input type="number" data-extra-skill-cost="'+esc(skill.id)+
@@ -353,14 +353,14 @@ function selectedActivations(a,requireConfirmation=true){
   const row=selectedActiveSkill(a,primaryId);
   if(!row)return {ok:false,error:"Perícia selecionada não adquirida."};
   let cost=Number($("skill-courage").value);
-  if(["golpe-fulminante","disparo-fulminante","domar-criatura-pequena"].includes(primaryId))cost=1;
+  if(["golpe-fulminante","disparo-fulminante","disparo-violento","domar-criatura-pequena"].includes(primaryId))cost=1;
   list.push({...row,cost});
  }
  for(const [id,rawCost] of activeExtraSelections){
   if(id===primaryId)continue;
   const row=selectedActiveSkill(a,id);
   if(!row)return {ok:false,error:"Perícia adicional não adquirida."};
-  const cost=["golpe-fulminante","disparo-fulminante","domar-criatura-pequena"].includes(id)?1:Number(rawCost);
+  const cost=["golpe-fulminante","disparo-fulminante","disparo-violento","domar-criatura-pequena"].includes(id)?1:Number(rawCost);
   list.push({...row,cost});
  }
  if(list.some(x=>!Number.isInteger(x.cost)||x.cost<0||x.cost>5||["espalhar-golpe","disparo-multiplo"].includes(x.id)&&x.cost<1))
@@ -486,13 +486,15 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const activations=pending.activations||[];
  if(activations.some(x=>!selectedActiveSkill(a,x.id)))return {ok:false,error:"Ativação de Perícia não adquirida."};
  const weapon=pending.weaponId?pending.weaponSnapshot:null;
+ if(activations.some(x=>x.id==="disparo-violento")&&(!validViolentShot(a,weapon,!!pending.thrown)||activations.find(x=>x.id==="disparo-violento").cost!==1))return {ok:false,error:"Disparo Violento exige arma compatível e ativação de 1 Coragem; zarabatana não é permitida."};
  const weaponPlan=pending.weaponDeclaration?resolveDeclaredWeaponEffects(a,weapon,pending.weaponEffects||[],pending.weaponDeclaration,{success:pre.result.success,critical:pre.result.critical,thrown:!!pending.thrown}):planWeaponEffects(a,weapon,pending.weaponEffects||[],{success:pre.result.success,critical:pre.result.critical,thrown:!!pending.thrown});
  if(!weaponPlan.ok)return weaponPlan;
  const status=weaponEffectOutcome(weaponPlan.active,t,weapon);
  if(!status.ok)return status;
  const martialResult=resolveMartialAttack(a,pending.martial,{success:pre.result.success,critical:pre.result.critical,choice:pending.criticalMartialChoice||""});
  const martialActive=martialResult.active;
- const manoeuvres=combatManoeuvreOutcome([...weaponPlan.active,...martialActive],a,t,pre.result.success);
+ const violentEffects=activations.some(x=>x.id==="disparo-violento")?["Derrubar","Empurrar"]:[];
+ const manoeuvres=combatManoeuvreOutcome([...weaponPlan.active,...martialActive,...violentEffects],a,t,pre.result.success);
  status.notes.push(...manoeuvres.notes);
  const propertySkills=(pending.weaponEffects||[]).length?
   [weaponActivationSkill(a,weapon,{thrown:!!pending.thrown}).required,
@@ -685,6 +687,7 @@ function roll(){
  const thrown=$("attack-thrown").checked;
  if(thrown&&(!w||!a.skills.includes("maestria-arremesso-armas")))
   return notice("Arremesso exige arma equipada e Perícia em Arremesso de Armas.");
+ if(declared.skills.some(x=>x.id==="disparo-violento")&&(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||!validViolentShot(a,w,thrown)))return notice("Disparo Violento exige Disciplina e arco longo, besta de duas mãos, funda ou arremesso médio/pesado habilitado; não aceita zarabatana.");
  let fulminanteId="";
  if(fulminants.length){
   if(!human||group!=="practice"||key!=="armas_conjuracao"||mode!=="armas"||(w&&!w.trained))
