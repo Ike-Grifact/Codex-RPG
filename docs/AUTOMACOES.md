@@ -361,3 +361,6 @@ IMPLEMENTADO na branch: Criar Conflito compra/devolve d20 por 60 XP para cada d1
 
 
 02/12/2026 — PUBLICADO NA MAIN: PR #260 redirecionado da branch intermediária para main e integrado mediante autorização expressa do autor. Merge 48f6518e7ada608da6d315226d21a8ff01987041, preservando histórico. Conferidos Disparo Elemental, ordem 3/2/4/4/2 no mapa e teto de crítico no motor na main. Publicação do site hospedado e validação visual ainda exigem conferência independente; pendências de automação anteriores continuam abertas.
+
+
+02/12/2026 — Sinergias: alteração exclusivamente editorial no site (CSS compartilhado e nove verbetes), sem alterações nos motores ou compras. Verificação estrutural dos blocos; renderização em navegador e migração dos demais verbetes pendentes. Publicado no código da main; implantação hospedada não confirmada.
