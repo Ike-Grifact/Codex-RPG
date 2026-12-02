@@ -5,10 +5,10 @@
 const SOURCE_PROPS={attr:"attributes",know:"knowledges",practice:"practices"};
 function racialGrants(s){
  switch(s.race){
-  case "humano":return ["armas-fogo","maestria-armas-fogo"];
-  case "lucker_sangue":return ["sangue","transfusao-sanguinaria"];
-  case "lucker_puro":return ["sagrado",...(["fogo","agua","vento","terra"].includes(s.pureElement)?[s.pureElement]:[])];
-  case "runa_espinhos":return ["pugilismo","criar-item-foco-magia","explosao-runica",...(["vento","agua","terra","fogo"].includes(s.runeElements?.[0])?[s.runeElements[0]]:[])];
+  case "humano":return ["maestria-armas-fogo"];
+  case "lucker_sangue":return ["transfusao-sanguinaria"];
+  case "lucker_puro":return [];
+  case "runa_espinhos":return ["explosao-runica"];
   default:return [];
  }
 }
@@ -393,7 +393,7 @@ const SKILLS=[
  [
   "transfusao-sanguinaria",
   "Transfusão Sanguinária (exclusiva Lucker de Sangue)",
-  "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Não concede Transfusão separadamente; exigência de Transfusão prévia para uso permanece pendente. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+  "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Criar Item de Foco e Magia. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
   0
  ],
  [
@@ -692,8 +692,6 @@ function skillReq(id,s){
  if(["sangue","trevas"].includes(id)&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. Criar Foco é opcional.";
  if(id==="veneno"&&(disc<2||(s.attributes.inteligencia||0)<2||(s.knowledges.alquimia||0)<2||(s.knowledges.medicina||0)<2))return"Requer Disciplina 2, Inteligência 2, Alquimia 2 e Medicina 2.";
  if(id==="criar-antidoto"&&((s.practices.artesao||0)<1||(s.attributes.inteligencia||0)<2||(s.knowledges.alquimia||0)<2||(s.knowledges.medicina||0)<2||!has("criar-veneno")))return"Requer Artesão 1, Inteligência 2, Alquimia 2, Medicina 2 e Criar Veneno.";
- if(id==="transfusao-sanguinaria"&&(!has("transfusao")||!has("sangue")))
-  return"Requer Transfusão e Perícia em Elemento Sangue. Transfusão original ainda tem aquisição pendente.";
  if(id==="transfusao")return"Compra ainda pendente de custo ou regras de aquisição.";
  return null;
 }
