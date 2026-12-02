@@ -2004,3 +2004,38 @@ button.fp-vital-inventory:hover,button.fp-vital-inventory:focus-visible{border-c
 .fp-hand-tooltip p{margin:5px 0}.fp-hand-tooltip small{color:var(--fp-muted)}.fp-hand-actions{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.fp-hand-actions button{min-height:36px;padding:5px 8px;font-size:11px;white-space:normal}
 @media(pointer:coarse){.fp-hand-slot{width:42px;height:42px}.fp-hand-slot img,.fp-hand-slot svg{width:23px;height:23px}.fp-hand-slot.is-occupied,.fp-item-summary[data-inventory-drag]{cursor:pointer}.fp-hand-actions button{min-height:44px}}
 @media(max-width:360px){.fp-hand-label{min-width:92px;flex-direction:column;align-items:flex-start;gap:0}.fp-hand-row{gap:5px}}
+
+
+/* 02/12/2026 — Inspector do Codex: confinado ao mapa, inclusive na evolução da ficha.
+   Cabeçalho e link fixos no painel; somente o conteúdo interno rola. */
+.fp-gene-canvas-shell .fp-gene-float-detail,
+.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,
+#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{
+ position:absolute;inset:10px 10px 10px auto;z-index:6;
+ box-sizing:border-box;width:min(390px,calc(100% - 20px));min-width:0;
+ height:auto;max-height:calc(100% - 20px);min-height:0;
+ display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:12px;
+ background:var(--fp-surface);overscroll-behavior:contain;touch-action:pan-y;
+}
+.fp-gene-float-detail .fp-gene-float-top{flex:0 0 auto;min-width:0}
+.fp-gene-float-detail .fp-gene-float-top button{flex:0 0 36px;width:36px;height:36px}
+.fp-gene-float-detail .fp-gene-inspector-body{
+ flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;touch-action:pan-y;padding:2px 5px 4px 1px;
+ overflow-wrap:anywhere;
+}
+.fp-gene-float-detail .fp-gene-inspector-body p{max-height:none;overflow:visible}
+.fp-gene-float-detail .fp-gene-inspector-footer{
+ flex:0 0 auto;min-width:0;border-top:1px solid var(--fp-stroke);padding-top:8px;
+ background:var(--fp-surface);
+}
+.fp-gene-float-detail .fp-gene-inspector-footer .fp-gene-verbete{
+ min-height:44px;margin:0;white-space:normal;text-align:center;position:relative;
+}
+@media(max-width:620px){
+ .fp-gene-canvas-shell .fp-gene-float-detail,
+ .fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,
+ #genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{
+  inset:8px;width:auto;max-height:calc(100% - 16px);padding:10px;
+ }
+}
