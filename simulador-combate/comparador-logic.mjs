@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
 import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE} from "../criar-conflito/codex-rules.mjs?v=20261126-v0162-armas";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-colossal-psiquico";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-longo-alcance";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -280,9 +280,9 @@ export function weaponMasteryFor(weapon,{thrown=false}={}){
  if(/^(cajado|bastão)/.test(name))return "maestria-cajados";
  if(/^martelo|^marreta/.test(name))return "maestria-martelos";
  if(/^arco/.test(name))return "maestria-arcos";
- if(/^besta/.test(name))return "maestria-bestas";
+ if(/^(besta|balestra)/.test(name))return "maestria-bestas";
  if(/^(luva|punho|soco|soqueira|manopla)/.test(name))return "maestria-punhos";
- if((weapon.properties||[]).includes("À Distância"))return "maestria-longo-alcance";
+ if(/^(funda|zarabatana)/.test(name))return "maestria-longo-alcance";
  return "";
 }
 /** Valida requisitos atuais de compra para o efeito gratuito da Especialização, sem
@@ -301,6 +301,8 @@ export function canUseWeaponMastery(c,id){
   "maestria-chicotes":{destreza:3,agilidade:1},
   "maestria-punhos":{forca:1,agilidade:1,destreza:1,vigor:1}
  };
+ const rangedRequirements={"maestria-arcos":{destreza:4,forca:2},"maestria-bestas":{forca:1,destreza:2},"maestria-longo-alcance":{inteligencia:1,destreza:2,agilidade:1}};
+ if(rangedRequirements[id])return c.skills.includes("armas-longo-alcance")&&Number(c.practices?.armas_conjuracao||0)>=1&&Number(c.attributes?.destreza||0)>=2&&Object.entries(rangedRequirements[id]).every(([attr,grade])=>Number(c.attributes?.[attr]||0)>=grade);
  const req=requirements[id];
  const hasValidWeight=["armas-leves","armas-medias","armas-pesadas"].some(k=>{const w={"armas-leves":[1,0],"armas-medias":[1,1],"armas-pesadas":[2,2]}[k];return c.skills.includes(k)&&Number(c.practices?.armas_conjuracao||0)>=w[0]&&Number(c.attributes?.forca||0)>=w[1];});
  if(!hasValidWeight)return false;
@@ -353,13 +355,13 @@ export function resolveDeclaredWeaponEffects(c,weapon,chosen,declared,{success=f
 }
 /** Despesa bruta da declaração, não custo líquido pós-crítico. */
 /** Golpe Colossal: seleção declarada dentro de 3 m, validada narrativamente. */
-export function planColossalTargets(attacker,primary,roster,ids,cost){
+export function planColossalTargets(attacker,primary,roster,ids,cost,skill="espalhar-golpe"){
  if(!Number.isInteger(cost)||cost<1||cost>5)return {ok:false,error:"Golpe Colossal exige de 1 a 5 recursos declarados."};
- if(!selectedActiveSkill(attacker,"espalhar-golpe"))return {ok:false,error:"Golpe Colossal não habilitado."};
+ if(!["espalhar-golpe","disparo-multiplo"].includes(skill)||!selectedActiveSkill(attacker,skill))return {ok:false,error:"Golpe Colossal não habilitado."};
  if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>2*cost)return {ok:false,error:"Selecione até "+(2*cost)+" alvos adicionais distintos."};
  const targets=ids.map(id=>roster.find(x=>x.id===id));
  if(targets.some(t=>!t||t.id===attacker.id||t.id===primary.id||t.side===attacker.side||t.life===0))return {ok:false,error:"Selecione somente adversários válidos, distintos do alvo principal."};
- return {ok:true,cost,bonusE:cost,targets:targets.map(t=>({id:t.id,name:t.name,de:defense(t)}))};
+ return {ok:true,skill,cost,bonusE:cost,targets:targets.map(t=>({id:t.id,name:t.name,de:defense(t)}))};
 }
 export function colossalOutcomes(result,targets=[],primaryDE=0,areaDE=null,fulminante=false){
  const e=Math.max(0,Number(result.e)||0),p=Math.max(0,Number(result.p)||0),reached=e+p;

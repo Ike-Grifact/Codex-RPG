@@ -303,3 +303,5 @@ Revisão de consistência: botão de gasto unitário do Disparo removido; a aç�
 Retenção espiritual automática: função comum para limite, custo de retenção (zero no golpe espiritual) e consumo total. Compositor substitui checkbox pago por aviso automático; finalização e descarte de rolagem já revelada consomem as esferas (proteção operacional contra re-rolagem gratuita). Sintaxe JS verificada e 72 asserções isoladas de retenção/custo/consumo aprovadas. Sem teste de navegador ou regressão integral.
 
 Organização autoral: mapa genético, catálogo público, catálogo da ficha, resumo do Livro e ações da ficha reorganizados; scripts do criador e mapa de consulta com versão de cache atualizada. Foundry preservado.
+
+Longo alcance: requisitos, catálogo, verbetes, mapa e resolução de DE/dano em área no comparador atualizados em branch. Validação sintática isolada; consumo de munição por alvo adicional, integração visual e regressão integral pendentes.
