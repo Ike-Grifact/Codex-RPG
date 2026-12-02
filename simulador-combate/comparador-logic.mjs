@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-coord";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-g6-coord";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-formacao";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-g6-formacao";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -127,7 +127,9 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
  out.pavorLocal=int(raw.pavorLocal??(kind==="monstro"?monsterCap(out.threatGrade):4),0,monsterCap(out.threatGrade));
  out.keep=int(raw.keep??2,2,stats(out).keepMax);
  out.acted=!!raw.acted;
- out.coordinated=!!raw.coordinated;
+ out.formationId=String(raw.formationId||"").slice(0,110);
+ out.coordinated=!!out.formationId&&!!raw.coordinated;
+ out.xp=int(raw.xp??0,0,50000);
  return out;
 }
 /** Os efeitos Psíquicos precisam de Foco no registro e, para Lucker Puro, requisitos cumpridos. */
@@ -552,6 +554,11 @@ export function individualDefense(c){
  const sh=(c.skills||[]).includes("maestria-escudos")&&Number(attrs.destreza||0)>=2&&Number(attrs.vigor||0)>=2&&Number(attrs.forca||0)>=1&&Number(c.knowledges?.protecao||0)>=1&&(c.items||[]).some(it=>it.kind==="shield"&&it.equipped)?1:0;
  return Math.min(9,Math.max(0,basic+(c.kind==="monstro"?0:armorDefense(c))+(c.kind==="monstro"?0:sh)));
 }
+export function syncFormations(combatants){
+ const groups=new Map();
+ for(const c of combatants){if(c.life>0&&c.formationId){const key=c.side+":"+c.formationId;const row=groups.get(key)||[];row.push(c);groups.set(key,row);}}
+ return combatants.map(c=>{const members=groups.get(c.side+":"+c.formationId)||[];const active=!!c.formationId&&c.life>0&&members.length>=2;c.formationId=active?c.formationId:"";c.coordinated=active;return c;});
+}
 export function defense(c){const de=individualDefense(c);return c?.coordinated?Math.min(30,2*de):de;}
 export function weightUsed(c){return (c.items||[]).reduce((v,it)=>v+itemLoadFor(c,it)*Number(it.qty||1),0);}
 export function equippedWeapons(c,catalog=[],includeCarried=false){
@@ -631,6 +638,7 @@ export function lifeDamageFromDamage(damage){
  return damage===0?0:damage<5?1:damage<9?2:3*Math.floor(damage/9);
 }
 export function applyDamageContribution(target,damage){
+ if(!Number.isSafeInteger(damage)||damage<0)throw Error("Dano deve ser inteiro não negativo.");
  const copy={...target,items:(target.items||[]).map(i=>({...i}))};
  const armor=armorOf(copy),integrity=Math.min(Math.max(0,Number(armor?.integrity)||0),damage),overflow=damage-integrity,lifeDamage=lifeDamageFromDamage(overflow);
  if(armor)armor.integrity-=integrity;
