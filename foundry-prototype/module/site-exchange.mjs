@@ -7,7 +7,7 @@ export function exportSiteCharacter(actor) {
  const base=clone(flags.webSource??{});
  const warnings=["Site e Foundry utilizam revisões diferentes das regras. Confira Vida, Coragem, XP, linhagem e Perícias.","Rolagens, efeitos ativos e histórico de combate Foundry não são transferidos. Dados exclusivos do site conservados do último arquivo não foram recalculados no Foundry."];
  const resources={ervas:"Ervas",espolios:"Espólios",couro:"Couro",comida:"Comida",minerios:"Minérios"};
- const trade={...clone(base.trade??flags.sourceTrade??{}),resources:Object.fromEntries(Object.keys(resources).map(k=>[k,0])),collected:true};
+ const trade={...clone(base.trade??flags.sourceTrade??{}),resources:Object.fromEntries(Object.keys(resources).map(k=>[k,0])),seal:null,collected:true};
  const categories={"muito-leve":"muito_leve",leve:"leve",medio:"medio",pesado:"alto","muito-pesado":"extremo"};
  const weights={muito_leve:.0125,leve:.125,medio:.5,alto:1,extremo:2};
  const kinds={weapon:"arma",firearm:"arma",armor:"armadura",shield:"escudo",focus:"foco",tool:"ferramenta",ammunition:"outro",container:"outro",instrument:"outro",kit:"outro",adventurer:"outro",consumable:"outro",misc:"outro",resource:"outro"};
@@ -15,6 +15,10 @@ export function exportSiteCharacter(actor) {
  for(const item of actor.items??[]){
   if(item.type!=="equipment"){warnings.push("Documento não transferido: "+item.name);continue;}
   const d=item.system, f=item.flags?.[NS]??{}, original=clone(f.webOriginal??{});
+  if(d.kind==="seal"){
+   if(trade.seal!==null||!Number.isSafeInteger(d.sealVT)||d.sealVT<0||d.sealVT>100000)throw Error("Selo duplicado ou saldo inválido.");
+   trade.seal=d.sealVT;trade.initial=trade.initial??25;continue;
+  }
   if(d.kind==="resource"){
    const key=Object.hasOwn(resources,f.resourceKey)?f.resourceKey:Object.keys(resources).find(k=>resources[k]===item.name);
    if(key){trade.resources[key]+=Number(d.quantity);continue;}
@@ -37,6 +41,7 @@ export function exportSiteCharacter(actor) {
    storageCapacity:d.storageCapacity??0,ammoRemaining:d.ammo?.value??0,ammoRole,embeddedWeapon:d.embeddedWeapon??"",
    description:original.description??d.description??""});
  }
+ if(Number.isSafeInteger(base.trade?.seal)&&trade.seal===null)warnings.push("Selo registrado na origem não existe no Actor; confira saldo antes de importar.");
  if(items.length>150||Object.values(trade.resources).some(n=>!Number.isSafeInteger(n)||n<0||n>100000))throw Error("Inventário ou recursos fora do limite do site.");
  if(s.creationBudget!==15)warnings.push("Orçamento histórico: "+s.creationBudget+" XP; o site pode recalcular o saldo.");
  if(!base.creationBudgetSnapshot)warnings.push("Sem snapshot de criação do site; confira a distribuição inicial de XP.");
