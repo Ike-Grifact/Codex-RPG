@@ -51,7 +51,7 @@ export function purchaseQuote(system,inventory,request){
 }
 
 export function purchasableEquipment(row){
- return Boolean(row&&row.kind!=='focus'&&row.category!=='pendente'&&Number.isFinite(row.priceVT)&&row.priceVT>0);
+ return Boolean(row&&!row.legacy&&row.status!=='PENDENTE'&&row.kind!=='focus'&&row.category!=='pendente'&&Number.isFinite(row.priceVT)&&row.priceVT>0);
 }
 
 export function purchaseItemsPlan(inventory,request){
