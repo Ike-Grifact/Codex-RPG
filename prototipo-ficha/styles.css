@@ -2119,3 +2119,12 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-gene-search-results{grid-column:1/-1}
 }
 @media(max-width:360px){.fp-gene-controls-left .fp-gene-nav-float button{width:31px}.fp-gene-controls-left .fp-gene-nav-float span{min-width:26px}.fp-gene-controls-left .fp-gene-future-float{font-size:10px;padding:6px}}
+
+/* Criação avançada e consulta durante o jogo. */
+.fp-roll-extras{margin:12px 0;padding:10px;border:1px solid currentColor;border-radius:8px;}
+.fp-roll-extras>summary,.fp-play-skills>summary{cursor:pointer;font-weight:650;}
+.fp-roll-extras[open]>.fp-form-grid{margin-top:12px;}
+.fp-play-skills{margin:12px 0;}
+.fp-play-skills .fp-owned-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;}
+.fp-play-skills .fp-quick-skill{min-width:0;overflow-wrap:anywhere;}
+.fp-quick-skill a{display:inline-block;margin:4px 8px 4px 0;}

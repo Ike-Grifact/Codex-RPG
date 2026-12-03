@@ -2227,7 +2227,7 @@ function defaultState(){return{
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
 let playerSheets=[],activePlayerSheetId="";
-let wizardCategory="",wizardTab="attr",wizardMode="genetic";
+let wizardCategory="",wizardTab="attr",wizardMode="genetic",wizardAdvanced=false;
 let wizardStarterPhase="attr",wizardStarterAttribute="",wizardStarterTraining="",wizardStarterPurchased="";
 let wizardShopCategory="all",wizardShopWeight="all",wizardTradePreferred="ervas";
 let tradeShopType="all",tradeShopWeight="all",inventoryType="all",inventoryWeight="all";
@@ -2284,7 +2284,7 @@ function playerSheetMeta(s,id,createdAt=new Date().toISOString()){
   level:clamp(Math.floor(s.level||1),1,20),createdAt,updatedAt:new Date().toISOString()};
 }
 function wizardSnapshot(){
- return {version:5,step:wizardStep,reached:wizardReached,category:wizardCategory,tab:wizardTab,mode:wizardMode,
+ return {version:6,advanced:wizardAdvanced,step:wizardStep,reached:wizardReached,category:wizardCategory,tab:wizardTab,mode:wizardMode,
   starterPhase:wizardStarterPhase,starterAttribute:wizardStarterAttribute,starterTraining:wizardStarterTraining,starterPurchased:wizardStarterPurchased,
   shopCategory:wizardShopCategory,shopWeight:wizardShopWeight,tradePreferred:wizardTradePreferred};
 }
@@ -2297,6 +2297,7 @@ function restoreWizard(w={}){
  wizardCategory=["attr","know","practice"].includes(w.category)?w.category:"";
  wizardTab=["attr","know","practice","skills"].includes(w.tab)?w.tab:(wizardCategory||"attr");
  wizardMode=w.mode==="list"?"list":"genetic";
+ wizardAdvanced=w.advanced===true;if(wizardAdvanced&&wizardStep===1)wizardStep=3;
  wizardShopCategory=EQUIPMENT_FAMILIES.some(([id])=>id===w.shopCategory)?w.shopCategory:"all";
  wizardShopWeight=EQUIPMENT_WEIGHT_OPTIONS.some(([id])=>id===w.shopWeight)?w.shopWeight:"all";
  wizardTradePreferred=RESOURCES.some(([k])=>k===w.tradePreferred)?w.tradePreferred:"ervas";
@@ -3461,9 +3462,8 @@ function magicComposerFields(){
    options(Array.from({length:charges+1},(_,n)=>[n,n+" carga(s) · "+magicPreparationTurns(grade,n,true,false,chosen)+" turno(s)"]),Math.min(charges,draft.magicCharges||0))+'</select></label>':"")+
   (grade===4&&focus&&secondFocus?'<label>Pares de cargas (um de cada foco)<select data-magic-field="magicCharges">'+
    options(Array.from({length:charges+1},(_,n)=>[n,n+" par(es) de cargas · "+(6-n)+" turno(s)"]),Math.min(charges,draft.magicCharges||0))+'</select></label>':"")+
-  (grade>1?'<label class="fp-magic-check"><input type="checkbox" data-magic-field="magicGradeConfirmed"'+(draft.magicGradeConfirmed?" checked":"")+
-   '> Grau e efeito habilitados (confirmado com Narrador)</label>':"")+
-  (grade===4?'<p class="fp-magic-note">G4 plena exige dois elementos G3 diferentes, 1A + 2 Coragens e 6 turnos, reduzidos até 3 com pares de cargas: uma de cada foco. Habilitação e efeitos confirmados com Narrador.</p>':"")+
+
+  (grade===4?'<p class="fp-magic-note">G4 plena exige dois elementos G3 diferentes, 1A + 2 Coragens e 6 turnos, reduzidos até 3 com pares de cargas: uma de cada foco. Use somente Graus e efeitos habilitados.</p>':"")+
   '<p class="fp-magic-note">Role AGORA, ao declarar. Se houver espera, os dados ficam visíveis enquanto o inimigo pode reagir ao Pavor.</p>'+
   '<label class="fp-magic-check"><input type="checkbox" data-magic-field="magicAmplify"'+(draft.magicAmplify&&focus?" checked":"")+(focus?"":" disabled")+
   '> Amplificar (+1 Coragem, dentro do limite permitido)</label></div>'+
@@ -3520,11 +3520,18 @@ function renderOwnedPanel(){
  const basic=learned; // Consulta na Evolução inclui também Perícias elementais.
  const skillsEmpty='<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
  const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(basic.length);
- $("owned-skills").innerHTML=basic.length?basic.map(([id,name,detail])=>{
+ const playCount=$("play-skills-count");if(playCount)playCount.textContent=String(basic.length);
+ const quickActions={"maos-leves":["maos-leves-prepare","Preparar teste"],"pericia-armadilha":["armadilha-prepare","Preparar Proteção"],"corpo-fechado":["corpo-fechado-use","Ativar · 1 Coragem"],"impacto-psiquico":["impacto-psiquico-use","Ativar · 1 Coragem"],"invocar-esfera-espiritual":["sphere-create","Criar esfera · 1 Coragem"],"absorver-esferas":["sphere-absorb","Absorver esferas"],"passo-etereo":["sphere-spend","Passo Etéreo · 1 esfera"],"cancelar-magia":["cancelar-magia-use","Tentar cancelar · 1 Coragem"],"sentido-elemental":["sentido-elemental-use","Analisar · 1 Coragem"]};
+ const skillMarkup=basic.length?basic.map(([id,name,detail])=>{
   const description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
-  return '<details class="fp-quick-skill"><summary>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong></summary>'+
-   '<p>'+esc(description)+'</p><button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Ver no Codex Genético</button></details>';
+  const slug=SKILL_PERMALINKS[id],action=quickActions[id];
+  return '<details class="fp-quick-skill" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong></summary>'+
+   '<p>'+esc(description)+'</p>'+(action?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(state.pending||editMode?' disabled':'')+'>'+esc(action[1])+'</button> ':'')+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a> ':'')+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>';
  }).join(""):skillsEmpty;
+ for(const root of [$("owned-skills"),$("play-skills")].filter(Boolean)){
+  const opened=new Set([...root.querySelectorAll("details[open]")].map(d=>d.dataset.quickSkill));root.innerHTML=skillMarkup;
+  for(const d of root.querySelectorAll("details[data-quick-skill]"))d.open=opened.has(d.dataset.quickSkill);
+ }
  renderMagicActions();
  // A área de armas mostra apenas armamento equipado; focos ficam no preparador de magia.
  const weapons=state.items.filter(it=>it.equipped&&it.type==="arma");
@@ -3606,7 +3613,7 @@ function geneBudgetPanel(){
 function geneActionsPanel(){
  const count=genePendingCount(),preview=genePreviewState();
  const costs=xpCosts(preview);
- const valid=costs.free>=0&&!dependentsValid(preview)&&(state.creationLocked||hasStarterSources(preview));
+ const valid=costs.free>=0&&!dependentsValid(preview)&&(state.creationLocked||wizardAdvanced||hasStarterSources(preview));
  return '<div class="fp-gene-bottom-actions"><button type="button" data-action="gene-reset"'+(count?'':' disabled')+'>Descartar ajustes</button>'+
   '<button type="button" class="fp-primary-btn" data-action="gene-confirm"'+(count&&valid?'':' disabled')+'>'+
   (count?'Confirmar evolução · '+count+' alteração'+(count===1?'':'ões'):'Confirmar evolução')+'</button>'+
@@ -3846,7 +3853,7 @@ function geneDiscard(){
 function geneCommit(){
  if(!geneCanAdjust()||!genePendingCount())return;
  const preview=genePreviewState(),xp=xpCosts(preview),problem=dependentsValid(preview);
- if(xp.free<0||problem||(!state.creationLocked&&!hasStarterSources(preview))){
+ if(xp.free<0||problem||(!state.creationLocked&&!wizardAdvanced&&!hasStarterSources(preview))){
   toast(problem||"A criação exige Atributo 1 e Conhecimento ou Prática 1, sem exceder o XP.");return;
  }
  state.attributes={...preview.attributes};
@@ -4025,8 +4032,11 @@ function wizardPersist(){
  catch(e){console.warn("Codex: etapa não persistida",e);}
  if(!NPC_MODE&&activePlayerSheetId)save();
 }
+function wizardSequence(){return wizardAdvanced?[0,3,2,4]:[0,1,2,3,4];}
+function wizardAdjacent(delta){const steps=wizardSequence();return steps[steps.indexOf(wizardStep)+delta]??wizardStep;}
 function wizardSelectStep(next){
- if(viewMode!=="builder"||state.creationLocked||next<0||next>=WIZARD_STEPS.length||next>wizardReached+1)return;
+ if(viewMode!=="builder"||state.creationLocked||!wizardSequence().includes(next)||(!wizardAdvanced&&next>wizardReached+1))return;
+ if(wizardStep===3&&next!==3&&genePendingCount()){toast("Confirme ou descarte os ajustes de XP antes de sair do mapa.");return;}
  if(next>0&&!state.name.trim()){
   toast("Escolha um nome para o Aprendiz antes de continuar.");$("wizard-content").querySelector?.('[data-wizard-field="name"]')?.focus?.();return;
  }
@@ -4047,11 +4057,15 @@ function wizardSelectStep(next){
   toast("Escolha um Atributo principal e um Conhecimento ou Prática. Confirme as duas opções para abrir a compra de equipamentos.");
   return;
  }
- if(next>=3&&!hasStarterSources()){
+ if(!wizardAdvanced&&next>=3&&!hasStarterSources()){
   toast("Compre pelo menos um Atributo e um Conhecimento ou Prática no grau 1 antes da revisão.");return;
  }
  wizardStep=next;wizardReached=Math.max(wizardReached,wizardStep);wizardPersist();renderWizard();
  $("builder-root").scrollIntoView?.({behavior:"smooth",block:"start"});
+}
+function chooseCreationMode(advanced){
+ if(viewMode!=="builder"||state.creationLocked||state.pending||wizardStep!==0)return;
+ wizardAdvanced=!!advanced;if(wizardAdvanced){wizardStarterPurchased="";wizardStarterAttribute="";wizardStarterTraining="";wizardStarterPhase="attr";}wizardPersist();renderWizard();
 }
 function wizardStarterSelect(group,id){
  if(wizardStep!==1||viewMode!=="builder"||state.creationLocked||state.pending)return;
@@ -4110,6 +4124,7 @@ function wizardConfirmStarterPicks(){
 }
 function wizardFinalize(){
  if(viewMode!=="builder"||state.pending||state.creationLocked)return;
+ if(genePendingCount()){toast("Confirme ou descarte os ajustes do Codex Genético antes de concluir.");wizardStep=3;renderWizard();return;}
  if(!state.name.trim()){toast("O personagem precisa de um nome.");wizardStep=0;renderWizard();return;}
  if(!hasStarterSources()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
   if(!raceChoicesComplete()){toast("Escolha a essência corporal dos Runa Espinhos para concluir.");wizardStep=0;renderWizard();return;}
@@ -4202,8 +4217,8 @@ function wizardBuild(){
   '<span class="'+(attrOK?'is-ready':'')+'">'+(attrOK?'✓':'○')+' Atributo grau 1</span>'+
   '<span class="'+(trainingOK?'is-ready':'')+'">'+(trainingOK?'✓':'○')+' Conhecimento ou Prática grau 1</span>'+
   '<span class="fp-wiz-starter-xp">Saldo <strong>'+xpCosts().free+'</strong> / '+initialXP()+' XP (total experimental)</span></div>';
- const confirmedHint='<div class="fp-wiz-creation-confirmed" role="status"><strong>Etapa 3 · Distribuição livre de XP</strong><span>As escolhas iniciais já estão registradas no Codex Genético. Desenvolva outros graus e Perícias pelo mapa ou use as listas opcionais.</span></div>';
- if(wizardMode==="genetic")return confirmedHint+switcher+
+ const confirmedHint='<div class="fp-wiz-creation-confirmed" role="status"><strong>Distribuição livre de XP</strong><span>'+(wizardAdvanced?"Distribua os XP livremente. A formação mínima será conferida na conclusão.":"As escolhas iniciais já estão registradas. Desenvolva outros graus e Perícias pelo mapa ou use as listas opcionais.")+'</span></div>';
+ if(wizardMode==="genetic")return confirmedHint+switcher+status+
   '<div class="fp-gene-legend"><span class="owned">● Adquirido</span><span class="available">● Requisitos completos</span><span class="potential">● Requisitos compráveis com XP</span><span class="locked">● Futuro (opcional)</span></div>'+
   racialXpLegend()+
   '<div class="fp-gene-stage" data-gene-fullscreen-host>'+geneBudgetPanel()+
@@ -4266,7 +4281,7 @@ function wizardEquipment(){
    '</div></details>';
  }).join("");
  const owned=state.items.length?state.items.map(it=>'<div class="fp-wiz-owned-item"><span><strong>'+esc(it.name)+'</strong><small>G'+it.grade+' · '+esc(it.type)+' · '+(it.equipped?'Equipado':'No inventário')+'</small></span><button type="button" data-action="equip" data-id="'+esc(it.id)+'">'+(it.equipped?'Guardar':'Equipar')+'</button></div>').join(""):'<p>Nenhum equipamento comprado. Você pode continuar sem comprar itens.</p>';
- return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. Patrimônio inicial: <strong>'+state.trade.initial+' VT</strong>'+(hasTradeSeal()?" no Selo de Troca único.":" em recursos legados.")+' Separado dos '+initialXP()+' XP.</p></div>'+
+ return '<div class="fp-wiz-copy"><span class="fp-kicker">PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. Patrimônio inicial: <strong>'+state.trade.initial+' VT</strong>'+(hasTradeSeal()?" no Selo de Troca único.":" em recursos legados.")+' Separado dos '+initialXP()+' XP.</p></div>'+
  '<div class="fp-wiz-vt-stats"><div><small>VT INICIAIS</small><strong>'+state.trade.initial+'</strong></div><div><small>VT DISPONÍVEIS</small><strong>'+remaining+'</strong></div><div><small>VT GASTOS</small><strong>'+spent+'</strong></div></div>'+
  (hasTradeSeal()?'<section class="fp-wiz-vt-section"><h4>Selo de Troca</h4><p>Saldo: <strong>'+state.trade.seal+' VT</strong> · 0,5 Carga fixa. Compras debitam o selo primeiro; mercadorias coletadas ficam separadas. Sem taxa na concessão inicial ou compra.</p></section>':'<section class="fp-wiz-vt-section"><h4>Distribuição inicial dos recursos</h4><p>São cinco recursos de Grau 1; a distribuição inicial sugerida é de 4 unidades para cada. Você pode alterá-la antes da primeira compra.</p><div class="fp-wiz-vt-grid">'+resources+'</div>'+
  '<div class="fp-wiz-vt-actions"><strong>'+sum+(editable?' / '+LEGACY_STARTING_VT+' VT distribuídos':' VT restantes')+'</strong>'+(editable?'<button type="button" data-action="wizard-vt-allocate"'+(sum!==LEGACY_STARTING_VT?' disabled':'')+'>Confirmar distribuição</button>':'<span>Distribuição já consolidada.</span>')+'</div></section>')+
@@ -4331,16 +4346,18 @@ function renderWizard(){
  $("xp-shortcut").hidden=show;$("start-wizard").hidden=NPC_MODE;
  $("page-title").innerHTML=show?'Construa seu <span>Aprendiz.</span>':'Ficha de personagem <span>jogável.</span>';
  $("page-subtitle").textContent=show?
-  "Criação guiada: o Codex Genético é o modo principal para Atributos, Conhecimentos, Práticas e Perícias.":
+  (wizardAdvanced?"Criação avançada: XP e equipamentos em ordem livre.":"Criação guiada: o Codex Genético é o modo principal para Atributos, Conhecimentos, Práticas e Perícias."):
   "Criação, evolução, edição e rolagens em uma única ficha do Codex RPG.";
  if(!show)return;
- $("wizard-steps").innerHTML=WIZARD_STEPS.map(([title,,desc],i)=>{
+ const sequence=wizardSequence(),stepIndex=sequence.indexOf(wizardStep);
+ $("wizard-steps").innerHTML=sequence.map((i,index)=>{
+  const [title,,desc]=WIZARD_STEPS[i];
   const canConfirmStarter=wizardStep===1&&wizardStarterPhase==="confirm"&&!!wizardStarterAttribute&&!!wizardStarterTraining;
-  const clickable=(i<=wizardReached||(i===2&&canConfirmStarter))&&(i===0||!!state.name.trim());
+  const clickable=(wizardAdvanced||i<=wizardReached||(i===2&&canConfirmStarter))&&(i===0||!!state.name.trim());
   const active=i===wizardStep;
-  return '<button type="button" data-action="wizard-go" data-step="'+i+'" class="fp-wiz-nav-item'+(active?' active':'')+(i<wizardStep?' complete':'')+'"'+
+  return '<button type="button" data-action="wizard-go" data-step="'+i+'" class="fp-wiz-nav-item'+(active?' active':'')+(index<stepIndex?' complete':'')+'"'+
    (clickable?'':' disabled')+(active?' aria-current="step"':'')+'>'+
-   '<span class="fp-wiz-nav-index">'+String(i+1).padStart(2,"0")+'</span><span><b>'+title+'</b><small>'+desc+'</small></span></button>';
+   '<span class="fp-wiz-nav-index">'+String(index+1).padStart(2,"0")+'</span><span><b>'+title+'</b><small>'+desc+'</small></span></button>';
  }).join("");
  const stage=wizardStep;
  let content="";
@@ -4356,11 +4373,11 @@ function renderWizard(){
     ["personality","Personalidade","Como reage ao mundo?",100]
    ].map(([field,label,placeholder,max])=>field==="race"?raceForm():'<label class="fp-wiz-field'+(field==="name"?' wide':'')+'">'+label+
     '<input data-wizard-field="'+field+'" type="text" maxlength="'+max+'" placeholder="'+placeholder+'" value="'+esc(state[field])+'"></label>').join("")+
-   raceBenefitsForm()+'</div></div><div class="fp-wiz-reminder"><b>Liberdade de construção</b><p>O conceito é narrativo. A profissão emerge dos Atributos, Conhecimentos, Práticas, Perícias e escolhas feitas durante o jogo.</p></div>';
+   raceBenefitsForm()+'</div></div><section class="fp-wiz-vt-section"><h4>Modo de criação</h4><div class="fp-wiz-view-switch" role="group" aria-label="Modo de criação"><button type="button" data-action="wizard-creation-mode" data-mode="guided" aria-pressed="'+(!wizardAdvanced)+'" class="'+(!wizardAdvanced?'is-active':'')+'">Guiada · tutorial</button><button type="button" data-action="wizard-creation-mode" data-mode="advanced" aria-pressed="'+wizardAdvanced+'" class="'+(wizardAdvanced?'is-active':'')+'">Avançada · XP livre</button></div><p>Avançada: vá direto ao Codex Genético, sem compras iniciais obrigatórias.</p></section><div class="fp-wiz-reminder"><b>Liberdade de construção</b><p>O conceito é narrativo. A profissão emerge dos Atributos, Conhecimentos, Práticas, Perícias e escolhas feitas durante o jogo.</p></div>';
  }else if(stage===1){
   content=wizardStarterCards();
  }else if(stage===3){
-   content='<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 04 · COMPRAR GRAUS E PERÍCIAS</span>'+
+   content='<div class="fp-wiz-copy"><span class="fp-kicker">COMPRAR GRAUS E PERÍCIAS</span>'+
    '<h3>Construa seu Aprendiz.</h3><p>O <strong>Codex Genético</strong> é o modo principal. Se preferir, use as listas opcionais. Ambas as visualizações usam o mesmo personagem, as mesmas compras e o mesmo XP.</p></div>'+
    wizardBuild();
   }else if(stage===2){
@@ -4369,7 +4386,7 @@ function renderWizard(){
  $("wizard-content").innerHTML=content;
  $("wizard-summary").innerHTML=wizardOverview();
  if(stage===3&&wizardMode==="genetic")renderGenetic();
- $("wizard-controls").innerHTML='<div class="fp-wiz-footer-left"><span>ETAPA '+(stage+1)+' DE '+WIZARD_STEPS.length+'</span><small>'+esc(WIZARD_STEPS[stage][1])+'</small></div>'+
+ $("wizard-controls").innerHTML='<div class="fp-wiz-footer-left"><span>ETAPA '+(stepIndex+1)+' DE '+sequence.length+'</span><small>'+esc(WIZARD_STEPS[stage][1])+'</small></div>'+
   '<div class="fp-wiz-footer-buttons"><button type="button" class="fp-secondary" data-action="wizard-back"'+(stage===0?' disabled':'')+'>← Voltar</button>'+
   '<button type="button" class="fp-primary-btn" data-action="'+(stage===4?'wizard-finish':'wizard-next')+'"'+(stage===1&&wizardStarterPhase!=="confirm"?' disabled':'')+'>'+
   (stage===4?'Concluir e abrir a ficha →':stage===1?(wizardStarterPhase==='confirm'?'Confirmar escolhas e abrir etapa 3 →':wizardStarterPhase==='training'?'Selecione um Conhecimento ou Prática':'Selecione um Atributo'):'Continuar →')+'</button></div>';
@@ -4612,11 +4629,11 @@ function buildPool(){
   const known=magicKnownElements().some(([id])=>id===draft.magicElement);
   const focus=magicSelectedFocus();
   if(!known)errors.push("Elemento não habilitado para esta conjuração.");
-  if(draft.magicGrade>1&&!draft.magicGradeConfirmed)errors.push("Confirme com Narrador o acesso ao Grau e efeito G"+draft.magicGrade+".");
+
   // SRD v0.89: rolar ao declarar; confirmar preparação APÓS o resultado.
   if(draft.magicFocusId&&!focus)errors.push("Foco deve estar no inventário e corresponder ao elemento.");
   if(draft.magicGrade===4&&!magicKnownElements().some(([id])=>id===draft.magicSecondElement&&id!==draft.magicElement))
-   errors.push("G4 exige dois elementos G3 diferentes e habilitados, confirmados com Narrador.");
+   errors.push("G4 exige dois elementos G3 diferentes e habilitados.");
   const secondFocus=magicSelectedSecondFocus();
   const chargeLimit=draft.magicGrade===4?3:draft.magicGrade===3?2:draft.magicGrade===2?1:0;
   if(draft.magicCharges>chargeLimit||draft.magicCharges<0||
@@ -4709,10 +4726,10 @@ function buildPool(){
  if(draft.cravarRemovalShieldId){
   const shield=state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon);
   if(!shield)errors.push("Escudo sem arma cravada para retirar.");
-  if(!Number.isInteger(draft.de)||draft.de<1||draft.de>4)errors.push("Retirar Cravar exige DE de 1 a 4, correspondente ao peso da arma.");
-  if(!draft.cravarRemovalDEConfirmed)errors.push("Confirme com o Narrador a DE correspondente ao peso da arma cravada.");
-  if(![draft.base,draft.attribute,draft.third].some(src=>src&&((src.group==="attr"&&["forca","vigor"].includes(src.key))||(src.group==="practice"&&src.key==="atletismo"))))
-   errors.push("Combine aptidões incluindo Força, Atletismo ou Vigor; não são permitidas fontes isoladas.");
+  if(!Number.isInteger(draft.de)||draft.de<1||draft.de>6)errors.push("Retirar Cravar exige DE de 1 a 6, correspondente ao Grau da arma.");
+
+  if(![draft.base,draft.attribute,draft.third].some(src=>src&&((src.group==="attr"&&["forca","vigor","destreza"].includes(src.key))||(src.group==="practice"&&src.key==="atletismo"))))
+   errors.push("Combine aptidões incluindo Força, Destreza, Atletismo ou Vigor; não são permitidas fontes isoladas.");
   if(draft.weightEnabled||draft.shieldRaise||draft.equipmentId||draft.trevas)
    errors.push("Retirar Cravar é teste de remoção, sem afinidade de ataque, equipamento de ataque nem defesa simultânea.");
  }
@@ -4754,13 +4771,13 @@ function renderComposer(){
   const eligible=state.items.filter(x=>combatItem(x,draft.mode).length>0);
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
+ const moreOpen=!!box.querySelector("[data-roll-extras][open]")||!!(draft.extraKeep||draft.step||draft.fulminante||draft.weightEnabled||draft.shieldRaise||draft.asura||draft.sphereShot||draft.stealthAttack||draft.potionResearch||draft.domarActivate||draft.trevas||draft.strengthBlessing);
  const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  const removalShield=draft.cravarRemovalShieldId?
   state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
  const removalHint=draft.cravarRemovalShieldId?
-  '<div class="fp-alert"><strong>RETIRAR CRAVAR — '+esc(removalShield?.name||"Escudo")+'</strong><p>Combine Disciplina ou Atletismo com Força, Vigor ou Destreza. A DE depende do PESO DA ARMA cravada, máximo 4 — o Narrador informa a dificuldade; não há tabela numérica fixa aprovada.</p>'+
-  '<label class="fp-checkline"><input type="checkbox" data-option="cravarRemovalDEConfirmed"'+
-  (draft.cravarRemovalDEConfirmed?' checked':'')+'> Confirmo que o Narrador definiu a DE da arma (1 a 4)</label>'+
+  '<div class="fp-alert"><strong>RETIRAR CRAVAR — '+esc(removalShield?.name||"Escudo")+'</strong><p>Combine Disciplina ou Atletismo com Força, Vigor ou Destreza. A DE corresponde ao Grau da arma cravada (G1–G6). Informe o Grau da arma no campo DE.</p>'+
+
   '<p>Uma rolagem de retirada não é ataque, não causa dano e só remove a condição ao vencer a DE.</p></div>':"";
  const isShared=draft.base.group==="practice"&&draft.base.key==="armas_conjuracao";
  const usage=isShared?(draft.mode==="conjuracao"?"Disciplina · Conjuração":"Disciplina · Armas"):label(draft.base.group,draft.base.key);
@@ -4792,14 +4809,14 @@ function renderComposer(){
   (draft.shieldRaise?" checked":"")+'> Levantar Escudo físico'+
   (carriedShield.embeddedWeapon?' (arma cravada: −1E nesta ação)':'')+'</label>':"";
  const stealthCheckbox=ownsSkill("golpe-furtivo")&&isShared&&draft.mode==="armas"&&!draft.maosLeves&&!throwingShield?
-  '<label class="fp-checkline full"><input type="checkbox" data-option="stealthAttack"'+(draft.stealthAttack?' checked':'')+'> Golpe Furtivo: ataque furtivo confirmado pelo Narrador (+1 dado da arma equipada)</label>':"";
+  '<label class="fp-checkline full"><input type="checkbox" data-option="stealthAttack"'+(draft.stealthAttack?' checked':'')+'> Golpe Furtivo: ataque furtivo (+1 dado da arma equipada)</label>':"";
  const potionCheckbox=ownsSkill("pesquisa-avancada-pocoes")&&!draft.maosLeves&&draft.mode!=="conjuracao"?
-  '<label class="fp-checkline full"><input type="checkbox" data-option="potionResearch"'+(draft.potionResearch?' checked':'')+'> Pesquisa Avançada em Poções: confirme criação de poção (+1E; não vale em outras ações)</label>':"";
+  '<label class="fp-checkline full"><input type="checkbox" data-option="potionResearch"'+(draft.potionResearch?' checked':'')+'> Pesquisa Avançada em Poções: criação de poção (+1E; não vale em outras ações)</label>':"";
  const asuraControls=ownsSkill("invocar-esfera-espiritual")&&isShared&&draft.mode==="armas"&&!draft.maosLeves&&!throwingShield?
   '<label class="fp-checkline full"><input type="checkbox" data-option="asura"'+(draft.asura?' checked':'')+((sphereCount()<1||state.courage<1||state.spiritualSpheres.createdThisRound>0||draft.sphereShot)&&!draft.asura?' disabled':'')+'> Punho Supremo de Asura: todas as esferas + 1 Coragem de ativação; +1 dado mantido automaticamente, sem custo de retenção.</label>'+
   (ownsSkill("disparo-esferas-espirituais")?'<label class="fp-checkline full"><input type="checkbox" data-option="sphereShot"'+(draft.sphereShot?' checked':'')+((sphereCount()<1||draft.asura)&&!draft.sphereShot?' disabled':'')+'> Disparo de Esferas Espirituais: todas as esferas, longo alcance e +1 dado mantido automaticamente, sem custo de retenção.</label>':""):"";
  const strengthBlessingControl=[draft.base,draft.attribute,draft.third].some(s=>s?.group==="attr"&&s.key==="forca")?
-  '<label class="fp-form-field full">Elevação externa de Força (Graus, confirmada pelo Narrador) <input type="number" min="0" max="11" data-option="strengthBlessing" value="'+Number(draft.strengthBlessing||0)+'"></label>':"";
+  '<label class="fp-form-field full">Elevação externa de Força (Graus) <input type="number" min="0" max="11" data-option="strengthBlessing" value="'+Number(draft.strengthBlessing||0)+'"></label>':"";
  const fulminanteSkills=[
   ["golpe-fulminante","Golpe Fulminante"],["disparo-fulminante","Disparo Fulminante"]
  ].filter(([id])=>ownsSkill(id));
@@ -4824,12 +4841,12 @@ function renderComposer(){
  '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
- checks+removalHint+'</div>';
+ removalHint+'</div><details class="fp-roll-extras" data-roll-extras'+(moreOpen?" open":"")+'><summary>Técnicas, Coragem e modificadores opcionais</summary><div class="fp-form-grid">'+checks+'</div></details>';
  const poolHTML='<div class="fp-pill-row">'+pool.map(d=>'<span class="fp-pool-die">'+dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(label(d.group,d.key))+'</span></span>').join("")+'</div>';
  box.innerHTML=step+'<div class="fp-prepare-title">'+esc(usage)+'</div><p class="fp-prepare-description">A Base determina o tipo de ação. Atributo e complemento não alteram sua natureza automaticamente.</p>'+
  options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo previsto: '+cost+' Coragem.</p>'+poolHTML+
  (draft.third?'<p class="fp-caption">Para trocar o complemento, escolha outra fonte pertinente. Com a Perícia Avançada da Base, pode acrescentar outra fonte pertinente, inclusive outro Atributo.</p>':
- '<p class="fp-caption">'+(mayThird()?"Uma terceira fonte pode ser acrescentada por clique, respeitando a habilitação e a confirmação contextual.":"Sem Perícia Avançada, são duas fontes; com a especialização Avançada da fonte predominante, pode selecionar até três fontes pertinentes.")+'</p>')+
+ '<p class="fp-caption">'+(mayThird()?"Uma terceira fonte pode ser acrescentada por clique, respeitando a habilitação e o contexto.":"Sem Perícia Avançada, são duas fontes; com a especialização Avançada da fonte predominante, pode selecionar até três fontes pertinentes.")+'</p>')+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
  '<button class="fp-primary-btn" type="button" data-action="roll"'+(errors.length?" disabled":"")+'>Rolar dados →</button></div>';
@@ -4910,9 +4927,9 @@ function score(){
  if(p.cravarRemovalShieldId){
   const shield=state.items.find(it=>it.id===p.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon);
   if(!shield)errs.push("O escudo já não possui a arma cravada declarada.");
-  if(!Number.isInteger(p.opts.de)||p.opts.de<1||p.opts.de>4)
-   errs.push("A DE da arma cravada deve ficar entre 1 e 4.");
-  if(![p.base,p.attribute,p.third].some(src=>src&&((src.group==="attr"&&["forca","vigor"].includes(src.key))||(src.group==="practice"&&src.key==="atletismo"))))
+  if(!Number.isInteger(p.opts.de)||p.opts.de<1||p.opts.de>6)
+   errs.push("A DE corresponde ao Grau da arma cravada (1 a 6).");
+  if(![p.base,p.attribute,p.third].some(src=>src&&((src.group==="attr"&&["forca","vigor","destreza"].includes(src.key))||(src.group==="practice"&&src.key==="atletismo"))))
    errs.push("A retirada deve combinar aptidões incluindo Força, Atletismo ou Vigor.");
   if(p.characteristic||p.secondCharacteristic||p.opts.shieldRaise||p.opts.weightEnabled||p.opts.equipmentId||p.opts.trevas)
    errs.push("A retirada não é um ataque e não pode aplicar característica de arma, escudo ou magia ao mesmo tempo.");
@@ -4999,7 +5016,7 @@ function score(){
  if(p.mode==="conjuracao"&&p.opts.magicElement){
   const element=p.opts.magicElement,grade=Number(p.opts.magicGrade)||1;
   if(!magicKnownElements().some(([id])=>id===element))errs.push("Elemento da conjuração já não está habilitado.");
-  if(grade>1&&!p.opts.magicGradeConfirmed)errs.push("Grau avançado não confirmado pelo Narrador.");
+
   if(magicPreparationTurns(grade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement)>1&&!p.opts.magicTimeConfirmed)
    errs.push("Turnos de conjuração não confirmados.");
   const focus=state.items.find(it=>it.id===p.opts.magicFocusId&&it.type==="foco"&&
@@ -5081,9 +5098,9 @@ function score(){
  if(fireMode&&p.opts.magicElement&&p.opts.magicElement!=="fogo")errs.push("Efeito de Fogo exige elemento Fogo declarado.");
  if(fireMode&&p.opts.magicGrade&&Number(p.opts.magicGrade)!==(fireMode==="derreter"?3:2))
   errs.push("Grau da magia deve coincidir com Queimar G2 ou Derreter G3.");
- if(fireMode&&!p.fireGradeConfirmed)errs.push("Confirme com o Narrador o acesso a este Grau de Fogo antes de ativar.");
+
  if(fireMode&&p.hemomancyDirectLife)errs.push("A mesma magia não pode ser registrada simultaneamente como Fogo e como Hemomancia direta.");
- const fireValid=!!(fireMode&&isFireCast&&p.fireGradeConfirmed&&!p.hemomancyDirectLife);
+ const fireValid=!!(fireMode&&isFireCast&&!p.hemomancyDirectLife);
  // A Perícia Fogo habilita G1/G2 sem cobrança. G3 Derreter consome
  // 1 Coragem ao ativar com sucesso, independentemente de foco.
  // G4 é conjuração conjunta (dois G3) e não está automatizada neste compositor.
@@ -5133,7 +5150,7 @@ function renderPending(){
  '<div class="fp-alert"><strong>Golpe espiritual:</strong> Força elevada, todas as esferas consumidas na finalização, +1 dado mantido automaticamente sem custo de Coragem; sem d20 automático.</div>':"";
  const magicWait=p.opts.magicElement&&!p.opts.magicTimeConfirmed?
    '<div class="fp-alert"><strong>Conjuração em preparação.</strong> Os dados já foram rolados e os símbolos são conhecidos. Pavor mantido oferece ao inimigo oportunidade de revidar, fugir ou tentar interromper, conforme o Narrador; não é cancelamento automático.</div>'+
-   '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">Confirmar preparação cumprida com o Narrador</button>':"";
+   '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">Preparação concluída</button>':"";
  const magicSummary=p.opts.magicElement?
   '<div class="fp-alert"><strong>Conjuração: '+esc(magicKnownElements().find(([id])=>id===p.opts.magicElement)?.[1]||p.opts.magicElement)+' G'+p.opts.magicGrade+
   '</strong> '+(p.opts.magicSecondElement?" + "+esc(magicKnownElements().find(([id])=>id===p.opts.magicSecondElement)?.[1]||p.opts.magicSecondElement):"")+
@@ -5186,8 +5203,7 @@ function renderPending(){
    '<option value="queimar"'+(p.fireMode==="queimar"?' selected':'')+'>G2 Queimar — E+P à Integridade</option>'+
    '<option value="derreter"'+(p.fireMode==="derreter"?' selected':'')+'>G3 Derreter — E+P à Integridade e +1 Vida direta</option></select></label>'+
   (p.fireMode?
-   '<label class="fp-checkline"><input type="checkbox" data-pending="fireGradeConfirmed"'+(p.fireGradeConfirmed?' checked':'')+
-   '> Confirmo com o Narrador que este Grau de Fogo está habilitado (não é compra automática)</label>'+
+
    '<p class="fp-caption">Fogo G2 Queimar: 0 Coragem com Perícia e Grau habilitados, inclusive sem foco quando houver fonte elemental disponível. Fogo G3 Derreter: 1 Coragem. G4 plena (dois G3): 1 Coragem por elemento elevado + 1 Antecipar de mistura; a composição G4 ainda é manual.</p>'+
    '<p class="fp-caption">O dano de Derreter é à armadura + 1 Vida fixa, não o dano completo à Vida. Imunidades, área e excedente ficam sujeitos ao Narrador.</p>'
   :'')+'</div>':"";
@@ -5343,7 +5359,7 @@ function prepareMaosLeves(){
 }
 function prepareArmadilha(){
  if(!ownsSkill("pericia-armadilha")||skillReq("pericia-armadilha")||state.pending||editMode){toast("Perícia em Armadilha indisponível: confira a compra e finalize qualquer rolagem.");return;}
- if(!confirm("Preparar teste para ARMAR ou DESARMAR armadilha, com Proteção e Vantagem (+1A), conforme contexto confirmado pelo Narrador?"))return;
+
  draft=freshDraft();draft.mode="normal";draft.situation="vantagem";
  draft.base={group:"know",key:"protecao"};
  draft.attribute={group:"attr",key:(state.attributes.destreza||0)>0?"destreza":"inteligencia"};
@@ -5929,7 +5945,8 @@ function onClick(event){
  if(!action)return;
  const {group,key:source,delta,id}=button.dataset;
  switch(action){
- case "wizard-next":wizardSelectStep(wizardStep+1);break;
+ case "wizard-next":wizardSelectStep(wizardAdjacent(1));break;
+ case "wizard-creation-mode":chooseCreationMode(button.dataset.mode==="advanced");break;
  case "wizard-starter-attr":wizardStarterSelect("attr",button.dataset.key);break;
  case "wizard-racial-repair":repairRacialG1();break;
  case "wizard-starter-training":wizardStarterSelect(button.dataset.group,button.dataset.key);break;
@@ -6004,13 +6021,13 @@ function onClick(event){
  }
  case "advance-round":{
   if(state.pending||editMode){toast("Finalize a ação ou edição antes de avançar a rodada.");break;}
-  if(!confirm("O Narrador confirmou uma nova rodada? O orçamento de 5 Coragens será reiniciado."))break;
+
   state.courageRoundSpent=0;state.spiritualSpheres.createdThisRound=0;
   render();save();toast("Nova rodada registrada.");break;
  }
  case "sphere-next-round":{
   if(!ownsSkill("invocar-esfera-espiritual")||!state.spiritualSpheres.createdThisRound||state.pending||editMode)break;
-  if(!confirm("O Narrador confirmou o início de uma NOVA rodada? Isto zera o contador de até 5 criações permitidas por rodada."))break;
+
   state.spiritualSpheres.createdThisRound=0;state.courageRoundSpent=0;render();save();toast("Nova rodada confirmada para criação de Esferas Espirituais.");break;
  }
  case "sphere-spend":{
@@ -6075,7 +6092,7 @@ function onClick(event){
   it.equipped=true; // Escudo devolvido ao portador apenas após confirmação do Narrador.
   render();save();toast("Escudo recuperado e equipado, conforme confirmação do Narrador.");break;
  }
- case "wizard-back":if(wizardStep===1)wizardStarterBack();else wizardSelectStep(wizardStep-1);break;
+ case "wizard-back":if(wizardStep===1)wizardStarterBack();else wizardSelectStep(wizardAdjacent(-1));break;
  case "wizard-go":wizardSelectStep(Number(button.dataset.step));break;
  case "wizard-finish":wizardFinalize();break;
  case "wizard-portrait":$("portrait-input").click();break;
@@ -6245,7 +6262,7 @@ function onClick(event){
   draft.attribute={group:"attr",key:(state.attributes.vigor||0)>(state.attributes.forca||0)?"vigor":"forca"};
   draft.de=1;draft.cravarRemovalDEConfirmed=false;
   render();$("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"center"});
-  toast("Retirar Cravar: escolha uma combinação com Força, Atletismo ou Vigor e informe a DE da arma (máximo 4).");break;
+  toast("Retirar Cravar: escolha uma combinação com Força, Destreza, Atletismo ou Vigor e informe a DE correspondente ao Grau da arma (1 a 6).");break;
  }
  case "cravar-impact":{
   const target=state.items.find(it=>it.id===id&&it.type==="escudo");

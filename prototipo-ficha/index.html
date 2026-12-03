@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261202-busca">
+  <link rel="stylesheet" href="./styles.css?v=20261203-criacao-avancada">
   <script src="./catalog.js?v=20261129-v0217-armadura" defer></script>
   <script src="./gene-graph.js?v=20261203-especializacoes-base" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261203-disparos-provocar" defer></script>
-  <script src="./app.js?v=20261203-selo-pacotes" defer></script>
+  <script src="./app.js?v=20261203-criacao-avancada" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -186,6 +186,7 @@
               <div class="fp-magic-action"><h4>Magias</h4><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
               <div class="fp-weapons-action"><h4>Armas equipadas</h4><div id="equipped-shortcuts" class="fp-owned-list"></div></div>
             </div>
+            <details class="fp-evolution-skills fp-play-skills" id="play-skill-panel" open><summary>Minhas Perícias <span id="play-skills-count" class="fp-tiny-tag">0</span></summary><p class="fp-caption">Toque na Perícia para ver o efeito, consultar a regra ou preparar a ação disponível.</p><div id="play-skills" class="fp-owned-list" aria-label="Perícias adquiridas para jogo"></div></details>
             <details class="fp-actions-hemo" id="hemo-details" hidden><summary>Hemomancia · marcas e amplificação</summary>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
               <div class="fp-hemo-heading">
