@@ -1348,11 +1348,11 @@ const CARD_REQUIREMENTS={
  "armas-longo-alcance": "Disciplina 1 + Destreza 2",
  "olhos-de-aguia": "Destreza 3 + Disciplina 3 + Armas de Longo Alcance OU Armas de Fogo",
  "golpe-fulminante": "Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo",
- "espalhar-golpe": "Golpe Fulminante + Disciplina 2 + Agilidade 1 + Destreza 1",
+ "espalhar-golpe": "Disciplina 2 + Agilidade 1 + Destreza 1",
  "maestria-arremesso-armas": "Força 2 + Destreza 2 + Agilidade 1 + Armas Leves OU Médias OU Pesadas",
  "disparo-elemental": "Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia",
  "disparo-fulminante": "Destreza 2 + Força 1 + Disciplina 2 + (Armas de Longo Alcance OU Perícia em Arremesso)",
- "disparo-multiplo": "Destreza 2 + Agilidade 2 + Disciplina 2 + Disparo Fulminante + (Armas de Longo Alcance OU Arremesso)",
+ "disparo-multiplo": "Destreza 2 + Agilidade 2 + Disciplina 2 + (Armas de Longo Alcance OU Arremesso)",
  "disparo-violento": "Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Armas de Longo Alcance OU Arremesso)",
  "disparo-tatico": "Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas)",
  "armas-fogo": "Disciplina 2 + Destreza 2",
@@ -2816,7 +2816,7 @@ function skillReq(id,s=state){
  if(id==="armas-fogo"&&(disc<2||dex<2))return"Requer Disciplina 2 e Destreza 2.";
  if(id==="disparo-elemental"&&!["encantar-com-elemento","criar-item-foco-magia","olhos-de-aguia"].every(has))return "Requer Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia.";
  if(id==="disparo-fulminante"&&(disc<2||dex<2||strength<1||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 1 e Armas Longo Alcance OU Arremesso.";
- if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!has("disparo-fulminante")||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2, Disparo Fulminante e Longo Alcance OU Arremesso.";
+ if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2 e Longo Alcance OU Arremesso.";
  if(id==="disparo-violento"&&(disc<2||dex<2||!(strength>=2||(strength>=1&&(s.practices.atletismo||0)>=1))||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 2 OU Força 1 + Atletismo 1, Longo Alcance OU Arremesso.";
  if(id==="golpe-traumatico"&&(strength<4||!["golpe-fulminante","manejo-perfeito","disciplina-avancada"].every(has)))return"Requer Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4.";
  if(id==="disparo-tatico"&&(!["disparo-fulminante","olhos-de-aguia","disciplina-avancada"].every(has)||!["armas-fogo","armas-longo-alcance","maestria-arremesso-armas"].some(has)))return"Requer Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas).";
@@ -2856,7 +2856,7 @@ function skillReq(id,s=state){
  if(id==="escudo-arcano"&&((s.attributes.inteligencia||0)<2||vig<1||!has("criar-item-foco-magia")))return"Requer Inteligência 2, Vigor 1 e Criar Item de Foco e Magia.";
  if(id==="conjuracao-equilibrada"&&(disc<2||(s.attributes.inteligencia||0)<2||dex<2||!has("criar-item-foco-magia")))return"Requer Disciplina 2, Criar Item de Foco e Magia, Inteligência 2 e Destreza 2.";
  if(id==="golpe-fulminante"&&(disc<2||strength<2||!["armas-leves","armas-medias","armas-pesadas","pugilismo"].some(has)))return"Requer Disciplina 2, Força 2 e uma Perícia em Armas Leves, Médias, Pesadas ou Pugilismo. Perícia em Arremesso não habilita este golpe.";
- if(id==="espalhar-golpe"&&(disc<2||dex<1||agi<1||!has("golpe-fulminante")))return"Requer Golpe Fulminante, Disciplina 2, Agilidade 1 e Destreza 1.";
+ if(id==="espalhar-golpe"&&(disc<2||dex<1||agi<1))return"Requer Disciplina 2, Agilidade 1 e Destreza 1.";
  if(id==="pugilismo"&&(disc<1||strength<2||dex<1))return"Requer Disciplina 1, Força 2 e Destreza 1.";
  if(id==="artista-marcial"&&(disc<2||dex<2||(s.practices.atletismo||0)<1||!has("pugilismo")))return"Requer Disciplina 2, Destreza 2, Atletismo 1 e Pugilismo.";
  if(id==="cancelar-magia"&&(!has("criar-item-foco-magia")||!has("improviso")||intelligence<4||agi<4||dex<4))return"Requer Criar Item de Foco e Magia, Improviso Elemental, Inteligência 4, Agilidade 4 e Destreza 4.";
@@ -3644,14 +3644,14 @@ const GENE_AUTO_REQUIREMENTS={
  "golpe-fulminante":[
   ...["armas-leves","armas-medias","armas-pesadas","pugilismo"].map(id=>
    ["p:armas_conjuracao:2","a:forca:2","s:"+id])],
- "espalhar-golpe":[["p:armas_conjuracao:2","a:destreza:1","a:agilidade:1","s:golpe-fulminante"]],
+ "espalhar-golpe":[["p:armas_conjuracao:2","a:destreza:1","a:agilidade:1"]],
  "disparo-elemental":[["s:encantar-com-elemento","s:criar-item-foco-magia","s:olhos-de-aguia"]],
  "disparo-fulminante":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].map(id=>
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:1","s:"+id])],
  "disparo-multiplo":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].map(id=>
-   ["p:armas_conjuracao:2","a:destreza:2","a:agilidade:2","s:"+id,"s:disparo-fulminante"])],
+   ["p:armas_conjuracao:2","a:destreza:2","a:agilidade:2","s:"+id])],
  "disparo-violento":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].flatMap(id=>[
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:2","s:"+id],
