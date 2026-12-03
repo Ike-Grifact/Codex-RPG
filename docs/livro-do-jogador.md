@@ -1626,11 +1626,11 @@ Poções estimulantes elevam temporariamente os Graus utilizados nas rolagens de
 
 **Sagrado e Sangue:** as proteções habilitadas que impedem ou reduzem perda de Vida por Sangue também impedem ou reduzem o trauma correspondente. Calcule o trauma apenas pela Vida efetivamente perdida. Parâmetros específicos da ativação em conferência.
 
-O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 turno do beneficiário e Aflição dura 1 turno do alvo, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
+O Envenenamento-base dura 2 turnos próprios do personagem afetado por acúmulo, sem renovar os anteriores. Bênção dura 1 rodada e Aflição dura 1 rodada, inclusive nas suas aplicações combinadas com Veneno. A neutralização de acúmulos por Sagrado + Veneno não se confunde com a atenuação temporária de uma doença por Bênção.
 
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 rodada. A neutralização de veneno é distinta da elevação de Aptidões.
 
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 rodada. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento.
 
 O limite inferior, os procedimentos de aplicação, a resistência, os protocolos de tratamento, a intensidade e os procedimentos específicos das combinações mágicas ainda serão definidos. Doenças não alteram valores derivados; a interação dos demais efeitos com esses valores permanece em revisão. As regras vigentes de Envenenamento por acúmulos, Saúde, descanso e privações não são revogadas; a interação entre o Envenenamento anterior e os novos venenos debilitantes ainda precisa de definição. Não aplicar ambos automaticamente.
 
@@ -1939,7 +1939,7 @@ Ao atacar com uma arma equipada, escolha uma característica que a arma possua e
 
 ### Buffs, Debuffs e Controles (CC)
 
-Buffs e Debuffs duram 1 turno. Controles persistem até serem removidos. A Integridade de cada controle representa o esforço restante para desfazê-lo, não Vida, Integridade da armadura nem turnos.
+Buffs e Debuffs duram 1 turno, salvo duração específica. Bênção (Sagrado) e Aflição (Trevas) duram uma rodada, inclusive quando combinadas com Veneno. Para manter o efeito, é necessário reaplicá-lo conforme as regras da conjuração. A duração dos demais efeitos segue suas próprias regras. Controles persistem até serem removidos. A Integridade de cada controle representa o esforço restante para desfazê-lo, não Vida, Integridade da armadura nem turnos.
 
 **Modalidades de ataque:** declare antes da rolagem, respeitando os efeitos habilitados pela arma, magia ou Perícia.
 
@@ -2368,12 +2368,12 @@ Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz a
 |---|---|
 | G1 | Dano convencional de natureza neutra sagrada. |
 | G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
+| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo, por 1 rodada. |
 | G4 | Dano normal e possibilidade de anular Temor. |
 
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 rodada. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
 
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 rodada. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Trevas — enfraquecimento e Temor
 
@@ -2384,11 +2384,11 @@ Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo ac�
 | G1 | Dano convencional de natureza sombria. |
 | G2 | Amplificação Sinistra: +1T antes da DE. |
 | G3 | Divisão das Sombras: +2T e ataque múltiplo. |
-| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
+| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo, por 1 rodada. |
 
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 rodada. Sagrado e Trevas não se misturam; extensão da proibição pendente.
 
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 rodada. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Sangue — sacrifício e amplificação
 
@@ -3013,12 +3013,12 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 |---|---|
 | G1 | Dano convencional de natureza neutra sagrada. |
 | G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo. |
+| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo, por 1 rodada. |
 | G4 | Dano normal e possibilidade de anular Temor. |
 
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 turno do beneficiário. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 rodada. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
 
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 turno do beneficiário. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 rodada. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 
 ### Hemomancia e Transfusão Sanguinária
@@ -3067,11 +3067,11 @@ No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do al
 | G1 | Dano convencional de natureza sombria. |
 | G2 | Amplificação Sinistra: +1T antes da DE. |
 | G3 | Divisão das Sombras: +2T e ataque múltiplo. |
-| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo. |
+| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo, por 1 rodada. |
 
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 turno do alvo. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 rodada. Sagrado e Trevas não se misturam; extensão da proibição pendente.
 
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 turno do alvo. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 rodada. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
 
 ### Transformação Elemental e Perícias de antimagia
 
