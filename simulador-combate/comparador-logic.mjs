@@ -221,6 +221,14 @@ export function validFulminanteForWeapon(weapon,skill,thrown=false){
  if(skill==="disparo-fulminante")return ranged||thrown;
  return false;
 }
+/** Compatibilidade de Disparo Violento, conforme decisão autoral de 02/12. */
+export function validViolentShot(c,weapon,thrown=false){
+ if(!weapon||weapon.kind!=="weapon"||isPoisonOnlyWeapon(weapon)||projectileFamily(weapon)==="zarabatana")return false;
+ const skills=c?.skills||[];
+ if(!skills.includes("disparo-violento"))return false;
+ if(thrown)return ["medio","pesado"].includes(categoryOf(weapon))&&weaponActivationSkill(c,weapon,{thrown:true}).ok;
+ return skills.includes("armas-longo-alcance")&&(["arco-longo","besta-2m"].includes(projectileFamily(weapon))||/^funda\b/i.test(weapon.name||""));
+}
 export function applyFulminanteToPool(pool,weapon,skill,thrown=false,grade,unarmed=false){
  if(!(weapon?validFulminanteForWeapon(weapon,skill,thrown):unarmed&&skill==="golpe-fulminante"&&!thrown))
   return {ok:false,error:"Fulminante incompatível com arma/modo de ataque."};
@@ -436,7 +444,7 @@ export function combatManoeuvreOutcome(effects=[],attacker={},target={},success=
  const selected=new Set(effects);
  if(selected.has("Empurrar")){applied.pushMeters=4;notes.push("Empurrar: deslocar o alvo 4 metros (posição resolvida na mesa).");}
  if(selected.has("Agarrar")){applied.agarradoPor=String(attacker.id||"");notes.push("Agarrar: Desvantagem de movimento; para escapar, superar a DE de quem agarra ("+defense(attacker)+").");}
- if(selected.has("Derrubar")){applied.caido=true;notes.push("Derrubar: alvo caído; levantar custa 4 movimentos; golpe enquanto caído tem Desvantagem (−1A).");}
+ if(selected.has("Derrubar")){applied.caido=true;notes.push("Derrubar: alvo caído; levantar custa 8 m de movimento ou auxílio pertinente de um aliado. Caído não reduz símbolos de ataque por si só.");}
  if(selected.has("Desarmar")){applied.disarm=true;notes.push("Desarmar: retirar arma empunhada do alvo; quem desarma pode guardar com Saque Rápido respeitando carga, segurar em mão livre compatível ou deixar cair. Escolha o destino da arma.");}
  return {applied,notes};
 }
@@ -448,8 +456,8 @@ export function applyCombatManoeuvres(target,outcome){
 }
 export function standFromProne(c,available){
  if(!c?.statuses?.caido)return {ok:false,error:"Combatente não está caído."};
- if(!Number.isFinite(available)||available<4)return {ok:false,error:"São necessários 4 movimentos para se levantar."};
- return {ok:true,spent:4,actor:{...c,statuses:{...c.statuses,caido:false}}};
+ if(!Number.isFinite(available)||available<8)return {ok:false,error:"São necessários 8 m de movimento para se levantar sem auxílio."};
+ return {ok:true,spent:8,actor:{...c,statuses:{...c.statuses,caido:false}}};
 }
 export function escapeGrapple(c,grappler,reached){
  if(!grappler||!c?.statuses?.agarradoPor||c.statuses.agarradoPor!==grappler.id)return {ok:false,error:"Quem agarra não está disponível nesta ficha."};
@@ -458,7 +466,7 @@ export function escapeGrapple(c,grappler,reached){
  return {ok:true,success,de,actor:success?{...c,statuses:{...c.statuses,agarradoPor:""}}:c};
 }
 export function proneAttackPenalty(c,situation="neutral"){
- return c?.statuses?.caido&&situation!=="disadvantage"?-1:0;
+ return 0; // Caído afeta movimento, não os símbolos do ataque.
 }
 export const MARTIAL_MANOEUVRES=Object.freeze(["Empurrar","Agarrar","Derrubar","Desarmar"]);
 // A recuperação normal do crítico já é creditada pelo resolvedor; não criar crédito adicional.

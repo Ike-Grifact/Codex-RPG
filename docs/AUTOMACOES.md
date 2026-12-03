@@ -388,3 +388,15 @@ Correção editorial e de apresentação: ID e permalink preservados; especializ
 
 
 03/12/2026 — Perícia em Arremesso: IMPLEMENTADO no Livro HTML, verbete, índice e catálogo do criador: requisito Atletismo 1, afinidades, validação de compra e rotas de aquisição automática. NOVA REGRA de objetos e corpos descrita, NÃO IMPLEMENTADA no motor de combate, simulador, cálculo de resistência ou colisões. Validação de navegador pendente; Foundry não alterado.
+
+03/12/2026 — Correção de verbetes, classificação ativa e custo de Disparo Tático no painel, redação de Disparo Violento, renovação de Provocar e remoção de Agarrado como requisito do arremesso corporal. Trauma generalizado, provocação com expiração automática, resistência e colisão do arremesso de corpos ainda exigem implementação e validação. Não confundir redação com automação. Foundry inalterado.
+
+03/12/2026 — Comparador: custo fixo de 1 Coragem para Disparo Tático, Golpe Traumático e Disparo Violento (Pavor local para inimigos segundo o fluxo preexistente). Disparo Violento valida compatibilidade de arma e aplica Caído e aviso de deslocamento de 4 m no acerto principal; deslocamento e quedas de altura permanecem manuais. Corrigida divergência de Caído: levantar consome 8 m, sem penalidade automática de símbolos; auxílio continua manual. Trauma apenas orientado no resultado, não automatizado, pois a aplicação de dano efetivo é posterior; não alterar Graus investidos. Provocação, resistência e colisão corporal continuam manuais. Validação estática e de navegador são distintas.
+
+03/12/2026 — Bênção e Aflição: duração de 1 rodada sincronizada no Livro HTML, Mecânicas, verbetes e Markdown. NÃO IMPLEMENTADA a aplicação/expiração automática desses efeitos no comparador; entrada de modificadores externos permanece manual. Não alterar Graus adquiridos nem valores derivados. Foundry inalterado.
+
+03/12/2026 — Arremesso sem armadura: regra de categoria Leve (6 m) registrada no Livro HTML, verbete e SRD. Arremesso corporal continua NÃO IMPLEMENTADO no comparador; nenhuma mudança em outras categorias de peso ou defesas.
+
+03/12/2026 — Deslocamento Forçado: princípio de resistência apenas diante de perigo e arremesso ofensivo convencional registrados no Livro HTML e Mecânicas. NÃO IMPLEMENTADA resolução de colisão, arremesso corporal ou deslocamentos perigosos; regras específicas de queda permanecem manuais. Nenhuma mudança de motor, Foundry ou custos.
+
+03/12/2026 — Fechamento de manobras e perigos: regras HTML e registros atualizados. NÃO IMPLEMENTADAS no comparador as mudanças de libertação/Integridade e intensidade, Caído com movimento menor, Cravar corporal e destruição de escudo, Contundente/Enganchar/Longa, amortecimento, sufocamento, colisões e atualização de rodada. O comparador ainda contém regra antiga de Agarrar pela DE do agressor; migração exige validação de estado e economia de ações. Sem alteração Foundry. Catálogo de Arremesso sincronizado editorialmente; não confundir com implementação de combate.
