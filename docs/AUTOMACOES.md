@@ -370,3 +370,11 @@ IMPLEMENTADO na branch: Criar Conflito compra/devolve d20 por 60 XP para cada d1
 
 
 02/12/2026 — IMPLEMENTADO na main: retirada dos pré-requisitos Fulminantes de Colossal e Múltiplo em verbetes, Livro HTML/MD, catálogo público, validação da ficha, catálogo compartilhado/Criar Conflito, sugestões de requisitos do mapa e seleção do comparador. Comparador também verifica os demais requisitos existentes de Múltiplo; versões dos scripts atualizadas. 13 testes isolados de compra e seleção no comparador aprovados; sintaxe isolada conferida. Sem alteração dos efeitos ou custos, Foundry, navegador ou implantação hospedada validada.
+
+
+## 03/12/2026 — Armas de fogo e Furtividade
+IMPLEMENTAÇÃO EDITORIAL na branch revisao/armas-fogo-furtividade-20261203: Livro HTML, verbetes, nome Fuzileiro e requisitos no protótipo; regra de preenchimento e substituição de dados inferiores de Atributo por munição excedente descrita nos verbetes e textos do criador. NÃO IMPLEMENTADO/VALIDADO: motor de reserva de munição, substituição efetiva na rolagem, redução sem habilitação, consumo, falhas, Durabilidade, recarga, Descarga, impactos, modificações e degradação da ocultação no comparador. Não confundir texto/validação de compra com automação de combate. Foundry preservado. Validação de navegador e regressão pendentes.
+
+
+## 03/12/2026 — Peso das armaduras em testes físicos
+IMPLEMENTADO editorialmente no Livro do Jogador HTML e na referência de Vantagens e Desvantagens: condições por peso em Furtividade e Atletismo, com +1T apenas em Furtividade nas armaduras Média, Pesada e Muito Pesada. Automação nos roladores e comparador NÃO IMPLEMENTADA/VALIDADA nesta etapa. Não confundir merge com publicação ou validação de navegador.

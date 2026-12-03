@@ -1518,7 +1518,7 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 | 0 | Normal | — |
 | 1 | Desvantagem | <img src="../assets/icons/codex/status-antecipar.svg" width="18" height="18" alt=""> −1A |
 | 2 | Desvantagem Absoluta | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −1E |
-| 3 ou mais | Golpe de Sorte | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −2E |
+| 3 ou mais | Desvantagem Extrema | <img src="../assets/icons/codex/status-exito.svg" width="18" height="18" alt=""> −2E |
 
 **<img src="../assets/icons/codex/status-vida.svg" width="18" height="18" alt=""> Saúde:** Se uma privação persistir por mais um dia, começa a prejudicar a Saúde. As penalidades da faixa atual de Saúde somam-se à privação e não são limitadas pelo teto de −2E. [Consultar privações e penalidades de Saúde](../mecanicas/vantagens-e-desvantagens.html#privacoes).
 
@@ -1847,13 +1847,13 @@ Monstros extraordinários não humanoides seguem suas regras próprias de defesa
 
 | Condição | Efeito |
 |---|---|
-| **Golpe Certo** (somente quando habilitado) | **+2E totais**, substituindo o +1E da Vantagem Absoluta |
+| **Vantagem Extrema** (somente quando habilitado) | **+2E totais**, substituindo o +1E da Vantagem Absoluta |
 | Vantagem absoluta | +1E |
 | Vantagem | +1A |
 | Normal | Nenhum |
 | Desvantagem | −1A |
 | Desvantagem absoluta | −1E |
-| Ação de Sorte | −2E |
+| Desvantagem Extrema | −2E |
 
 **Não confundir Vantagem com +1E**: a Vantagem comum concede **Antecipar**, não Êxito automático. Estado situacional e afinidade de peso/arma são fontes distintas e podem interagir conforme as regras; condições ambientais iguais não se acumulam livremente.
 
@@ -1961,7 +1961,7 @@ Controles por Integridade marciais e mágicos seguem o procedimento, preservadas
 
 A escala se aplica às magias que impõem Desvantagem, desde que a Perícia elemental e o Grau habilitem o efeito. Escolha uma das intensidades permitidas e respeite seu número máximo de alvos; as colunas são alternativas, não cumulativas. Cada alvo precisa ser atingido conforme as regras da conjuração. A escala não concede novos efeitos elementais, não altera custos, área, alcance ou preparação e não converte Debuffs de 1 turno em controles com Integridade.
 
-| Grau | Desvantagem (−1A) | Desvantagem Absoluta (−1E) | Ação de Sorte (−2E) |
+| Grau | Desvantagem (−1A) | Desvantagem Absoluta (−1E) | Desvantagem Extrema (−2E) |
 |---|---:|---:|---:|
 | G1 | — | — | — |
 | G2 | 1 alvo | — | — |
@@ -2015,7 +2015,7 @@ Características de armas, manobras e efeitos de magia possuem habilitações pr
 
 O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance, sua composição e suas Perícias determinam a ação. A profissão do jogador não impõe um estilo fixo. Veja a matriz de Vantagem/Desvantagem do capítulo Vantagem, Desvantagem e peso.
 
-**Peso da arma e dados não são a mesma coisa [DEFINIDO].** O peso físico de inventário não determina a quantidade dos dados; a categoria de ataque determina o dado-base. O confronto favorável entre o peso do ataque e o peso do alvo concede **+1A pela Vantagem natural** sem a Perícia. **Manejo Perfeito [DEFINIDO — v0.104]:** Perícia passiva, sem custo de ativação; custa **1 XP**, exige **Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo**. Ao utilizar a arma correta contra oponente que tenha Desvantagem contra ela, aplica **Vantagem Absoluta (+1E)** em lugar do +1A do mesmo confronto; não acumula automaticamente ambos. Se a ação **já** estiver em Vantagem Absoluta, aplica **Golpe Certo (+2E no total)**. **Arma Certa foi removida como Perícia separada.** Ver [SRD v0.87](srd-continuidade-v0.87.md).
+**Peso da arma e dados não são a mesma coisa [DEFINIDO].** O peso físico de inventário não determina a quantidade dos dados; a categoria de ataque determina o dado-base. O confronto favorável entre o peso do ataque e o peso do alvo concede **+1A pela Vantagem natural** sem a Perícia. **Manejo Perfeito [DEFINIDO — v0.104]:** Perícia passiva, sem custo de ativação; custa **1 XP**, exige **Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo**. Ao utilizar a arma correta contra oponente que tenha Desvantagem contra ela, aplica **Vantagem Absoluta (+1E)** em lugar do +1A do mesmo confronto; não acumula automaticamente ambos. Se a ação **já** estiver em Vantagem Absoluta, aplica **Vantagem Extrema (+2E no total)**. **Arma Certa foi removida como Perícia separada.** Ver [SRD v0.87](srd-continuidade-v0.87.md).
 
 **DEFINIDO — SRD v0.162:** arma Leve adiciona 1d6, Média 1d10 e Pesada 1d12 com a Perícia correspondente. Sem a Perícia, ainda adiciona um dado, reduzido para 1d4, 1d6 ou 1d10, respectivamente. A categoria, peso físico, alcance e propriedades não mudam; características continuam exigindo habilitações aplicáveis. Preservar regras especiais de munição, armas de fogo e demais exceções até revisão específica.
 
@@ -2051,7 +2051,7 @@ A distância máxima normal de uma arma ou técnica é **R**. Para além desse a
 | Até **R** | Normal por alcance | Nenhum |
 | **Acima de R** e **abaixo de R + 8 m** | Desvantagem | **−1A** |
 | De **R + 8 m** a menos de **R + 16 m** | Desvantagem absoluta | **−1E** |
-| A partir de **R + 16 m** | **Acerto de Sorte / Ação de Sorte** | **−2E** |
+| A partir de **R + 16 m** | **Desvantagem Extrema** | **−2E** |
 
 Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −2E pela mesma fonte de distância. Outros riscos independentes, como aliados a até 1 m do alvo, podem acrescentar condições. A possibilidade e os limites de ataques muito além de R + 16 m continuam **PENDENTES**.
 
@@ -2059,7 +2059,7 @@ Os patamares **se substituem**; não se aplica −1A e depois −1E e depois −
 
 Uma criatura entre você e o alvo dificulta o ataque à distância, mas não impede a tentativa: aplique **Desvantagem (−1A)**. Isso vale para arcos, bestas, fundas, zarabatanas, armas arremessadas e armas de fogo. As demais regras de alcance e de aliados próximos do alvo continuam valendo; não conte duas vezes a mesma circunstância.
 
-**Disparo indireto com arco ou lança-granadas:** somente arcos e lança-granadas podem atingir um alvo atrás de uma construção por uma trajetória que passe sobre o obstáculo. O alvo deve estar dentro do alcance efetivo da arma e não pode estar furtivo. O disparo é sempre um **Golpe de Sorte (−2E)**, independentemente das Vantagens do atacante.
+**Disparo indireto com arco ou lança-granadas:** somente arcos e lança-granadas podem atingir um alvo atrás de uma construção por uma trajetória que passe sobre o obstáculo. O alvo deve estar dentro do alcance efetivo da arma e não pode estar furtivo. O disparo é sempre um **Desvantagem Extrema (−2E)**, independentemente das Vantagens do atacante.
 
 A trajetória deve estar livre até o alvo. Um telhado que o proteja atrás da casa ou a proteção de uma árvore que impeça o disparo inviabiliza a tentativa. Bestas (balestras), fundas, zarabatanas, armas arremessadas e as demais armas de fogo não podem usar essa modalidade de ataque sobre construções.
 
@@ -2067,15 +2067,17 @@ A trajetória deve estar livre até o alvo. Um telhado que o proteja atrás da c
 |---|---|---|
 | Linha livre | Normal por trajetória | Normal por trajetória |
 | Criatura na linha do ataque | Desvantagem (−1A) | Desvantagem (−1A) |
-| Construção; alvo não furtivo, dentro do alcance efetivo e sem cobertura na trajetória superior | Golpe de Sorte (−2E) | Não permitido |
+| Construção; alvo não furtivo, dentro do alcance efetivo e sem cobertura na trajetória superior | Desvantagem Extrema (−2E) | Não permitido |
 | Trajetória bloqueada por cobertura, como árvore ou telhado | Não permitido | Não permitido |
 
-**Golpe de Sorte obrigatório:** quando uma regra determina um Golpe de Sorte (também chamado Ação de Sorte), nenhuma quantidade de Vantagens ou Vantagens Absolutas melhora essa condição: aplique −2E. Os resultados dos dados e as demais regras independentes continuam sendo resolvidos normalmente.
+**Desvantagem Extrema obrigatório:** quando uma regra determina uma Desvantagem Extrema, nenhuma quantidade de Vantagens ou Vantagens Absolutas melhora essa condição: aplique −2E. Os resultados dos dados e as demais regras independentes continuam sendo resolvidos normalmente.
 
 Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#trajetoria-cobertura).
 
 
 ### Armas de fogo
+
+**Regra atual — 03/12/2026:** Preencha primeiro os espaços livres da pilha de Disciplina + Atributo até nove dados. Se restarem dados da munição, substitua dados inferiores do Atributo por dados superiores da arma, sem substituir Disciplina, repetir dados da reserva, exceder nove rolados ou incluir mais de um d20. A substituição não consome munição adicional; o disparo segue seu consumo normal. A retenção do Marco não muda. A Perícia em Armas de Fogo exige Disciplina 2 + Destreza 2 + Engenharia 1 (3 XP); Fuzileiro é a racial Humano (0 XP). A Especialização em Armas de Fogo Pesadas (1 XP) exige Disciplina 3 + Engenharia 3 + Disciplina Avançada + Destreza 4 + Força 2. Consulte o Livro HTML para o catálogo e as demais regras atualizadas; referências históricas abaixo não substituem a decisão mais recente.
 
 Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
 
@@ -2096,13 +2098,17 @@ Armas de fogo dependem de **munição por calibre, carregador, disparos consumid
 
 ### Furtividade em jogo
 
+Em testes de Furtividade ou Atletismo, a armadura equipada impõe a condição correspondente ao seu peso: Leve, nenhuma; Média, Desvantagem (−1A); Pesada, Desvantagem Absoluta (−1E); Muito Pesada, Desvantagem Extrema (−2E). Somente em Furtividade, armaduras Médias, Pesadas e Muito Pesadas acrescentam 1 Temor; em Atletismo não há Temor adicional de armadura. Arma Pesada mantém Desvantagem (−1A) em Furtividade. Aplique a escala normal de condições. Não altere DE, Integridade, movimento, preços ou Carga.
+
+Ao fim de cada turno próprio sem novo teste de Furtividade, descarte um dado mantido da ocultação à escolha do jogador. O novo teste substitui a pilha anterior; sem dados, a ocultação termina. Atacar revela a posição imediatamente. A busca compara as faces originais restantes.
+
 Com a Perícia adequada, 1E permite fugir mesmo após falhar na ação principal; Êxitos adicionais ampliam a distância ou favorecem nova ocultação conforme a DE. 1A pode permitir desvencilhar-se e 1E, correr.
 
 #### Ocultação
 
 Após superar a DE de Furtividade e se deslocar, todos os inimigos perdem sua posição, mesmo os de DE defensiva superior. Antes do deslocamento, essa comparação ainda pode ser relevante.
 
-Para localizar um alvo oculto, cada face original mantida na ocultação precisa de um correspondente distinto entre os dados mantidos da busca ou do ataque, respeitando as repetições. Um dado do mesmo tipo ou superior pode corresponder ao inferior quando apresentar exatamente os mesmos símbolos originais (E, A e T). Um dado inferior não substitui um superior. O d4 é uma particularidade: a face de 1 Antecipar isolado é exclusiva dele. O Êxito isolado do d4 (face 4) corresponde ao Êxito isolado de um dado superior (face 6), e não ao Temor da face 4 desse dado. A comparação não converte os símbolos nem exige que ambos os dados tenham a marca de crítico. Se localizar durante um ataque, resolva-o contra a DE com Golpe de Sorte (−2E), além dos modificadores de alcance aplicáveis.
+Para localizar um alvo oculto, cada face original mantida na ocultação precisa de um correspondente distinto entre os dados mantidos da busca ou do ataque, respeitando as repetições. Um dado do mesmo tipo ou superior pode corresponder ao inferior quando apresentar exatamente os mesmos símbolos originais (E, A e T). Um dado inferior não substitui um superior. O d4 é uma particularidade: a face de 1 Antecipar isolado é exclusiva dele. O Êxito isolado do d4 (face 4) corresponde ao Êxito isolado de um dado superior (face 6), e não ao Temor da face 4 desse dado. A comparação não converte os símbolos nem exige que ambos os dados tenham a marca de crítico. Se localizar durante um ataque, resolva-o contra a DE com Desvantagem Extrema (−2E), além dos modificadores de alcance aplicáveis.
 
 | Faces mantidas na Furtividade | Faces mantidas no ataque | Localização |
 |---|---|---|
@@ -2737,7 +2743,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 | **Perícia em Armas Médias** | **2** | **Disciplina 1 + Força 1** | Em acerto com arma **Média**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Média**, mantendo outras penalidades. Automatizada nos roladores |
 | **Perícia em Armas Pesadas** | **2** | **Disciplina 2 + Força 2** | Em acerto com arma **Pesada**, **1 Coragem ativa UMA característica própria**; no **crítico, UMA é gratuita**. Ignora somente o **−1A natural de peso** contra armadura **Leve/Muito Leve**, mantendo outras penalidades. Automatizada nos roladores |
 | **Especialização em Disciplina** | **1** | **Disciplina 3** | **Somente em ação com Disciplina**, combina +1 Atributo, Conhecimento ou Prática pertinente |
-| **Manejo Perfeito** | **1** | **Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Golpe Certo (+2E no total, não +3E)** |
+| **Manejo Perfeito** | **1** | **Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo** | Passiva, sem custo de ativação. Arma correta contra oponente em Desvantagem: **Vantagem Absoluta (+1E)** no lugar do +1A natural do peso; se já estava em Vantagem Absoluta, aplica **Vantagem Extrema (+2E no total, não +3E)** |
 | **Golpe Fulminante** | **1** | **Disciplina 2 + Força 2 + Armas Leves, Médias, Pesadas ou Pugilismo** | **1 Coragem antes de rolar:** eleva Disciplina em 1 Grau temporário (até G6), somando os dados normais da arma; funciona desarmado com Pugilismo. No acerto, cada Temor não anulado causa 1 dano em vez de metade, respeitando 9 dados |
 | **Golpe Colossal** | **1** | **Disciplina 2 + Agilidade 1 + Destreza 1** | Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+T válidos devem alcançar a soma das DE do principal e dos adicionais; se não alcançar a soma completa, acerta progressivamente os adicionais cuja DE acumulada seja alcançada, sempre priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos e, com Golpe Fulminante ativo, metade do dano de Temor, arredondados para baixo. Raio fixo; teto de 5 Coragens por turno. |
 | **Pugilismo** | **1** | **Disciplina 1 + Força 2 + Destreza 1** | Ativa; soco de peso Médio por padrão. Por 1 Coragem antes da rolagem, altere para Leve ou Pesado. |
@@ -2753,7 +2759,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 
 **Requisitos atualizados [DEFINIDO]:** toda menção de Armas 1 como requisito é substituída por Disciplina 1. Armas Leves exige Disciplina 1; Armas Médias e Pesadas mantêm seus requisitos específicos de Disciplina e Força. **Armas por peso [revisão autoral de 23/11/2026, SRD v0.97]:** gastar 1 Coragem após um acerto ativa **uma característica própria da arma da categoria habilitada**; no crítico, uma é gratuita. Uma segunda diferente, quando permitida, custa 1 Coragem. Não permite selecionar características não presentes no equipamento ou usar uma arma de outro peso como se fosse da categoria adquirida. **Leves** ignoram −1A contra armadura **Pesada/Muito Pesada**; **Médias** ignoram −1A contra armadura **Média**; **Pesadas** ignoram −1A contra armadura **Leve/Muito Leve**. Só é ignorada a Desvantagem natural da relação de peso, nunca as penalidades independentes. Os três grupos exigem seus graus e custos de XP próprios; a automatização não libera efeitos sem requisitos.
 
-**Golpe Certo [DEFINIDO — SRD v0.97]:** é uma mecânica de <a href="../mecanicas/golpe-certo.html">vantagem além da Absoluta</a>, não uma Perícia comprável. Quando **Manejo Perfeito** tem arma corpo a corpo apropriada, afinidade favorável contra a armadura do alvo e a ação **já estava em Vantagem Absoluta (+1E)**, o bônus final daquela condição com Manejo torna-se **+2E (ᛋ)**. O valor é **total**, não são +2E adicionais nem +3E; a Vantagem natural de peso (+1A) é substituída e não acumulada. Sem Vantagem Absoluta prévia, Manejo concede apenas +1E substituindo +1A. Consulte também [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html).
+**Vantagem Extrema [DEFINIDO — SRD v0.97]:** é uma mecânica de <a href="../mecanicas/golpe-certo.html">vantagem além da Absoluta</a>, não uma Perícia comprável. Quando **Manejo Perfeito** tem arma corpo a corpo apropriada, afinidade favorável contra a armadura do alvo e a ação **já estava em Vantagem Absoluta (+1E)**, o bônus final daquela condição com Manejo torna-se **+2E (ᛋ)**. O valor é **total**, não são +2E adicionais nem +3E; a Vantagem natural de peso (+1A) é substituída e não acumulada. Sem Vantagem Absoluta prévia, Manejo concede apenas +1E substituindo +1A. Consulte também [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html).
 
 **Disciplina e composição [DEFINIDO]:** Disciplina é a Prática compartilhada de Armas e Conjuração. O teste marcial básico **Disciplina + Atributo** pode ser rolado **sem Perícia de armas adicional**; as Perícias habilitam efeitos/especializações pertinentes. A conjuração especializada mantém suas habilitações próprias. **Especialização em Disciplina (1 XP, Disciplina 3; passiva, sem custo de ativação)** permite, **apenas ao realizar ação com Disciplina**, combinar mais **um Atributo, Conhecimento ou Prática** pertinente — inclusive um **segundo Atributo diferente**. A fonte adicional usa seus próprios dados, respeitando a pilha, o limite de retenção e a confirmação contextual do Narrador; não fornece +1 Êxito grátis. Combinação de mais de três fontes com Perícias simultâneas continua PENDENTE.
 
@@ -2804,7 +2810,7 @@ Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de C
 
 **Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
 
-**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional. No acerto crítico, uma manobra gratuita mesmo sem declaração prévia, com a recuperação normal de Coragem compensando Pugilismo, sem duplicação. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Ambidestria:** Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia). **Manejo Perfeito:** 1 XP, Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Golpe Certo se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
+**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional. No acerto crítico, uma manobra gratuita mesmo sem declaração prévia, com a recuperação normal de Coragem compensando Pugilismo, sem duplicação. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Ambidestria:** Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia). **Manejo Perfeito:** 1 XP, Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Vantagem Extrema se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
 
 Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
 
@@ -3100,7 +3106,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 ### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
 
 - **Perícia em Armas de Longo Alcance:** 2 XP, Disciplina 1 + Destreza 2. Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 turnos próprios do alvo, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico. Tabela natural (leve/médio/pesado): arco curto −1A/+1A/neutro; arco longo 2 mãos −1A/neutro/+1A; besta de uma mão neutra em todos; besta de duas mãos −1A/neutro/+1A. [Afinidades de longo alcance](../mecanicas/vantagens-e-desvantagens.html#longo-alcance).
-- **Arremesso é ação geral:** qualquer personagem pode arremessar armas, passar armas a aliados e lançar armas inimigas para longe. **Perícia em Arremesso** (antiga Maestria; ID salvo preservado) custa 1 XP, exige Força 2 + Destreza 2 + Agilidade 1 e Perícia em Armas Leves OU Médias OU Pesadas. Por 1 Coragem no acerto, ativa os efeitos especiais da arma arremessada além do dano básico. Alcance efetivo leve 12 m, médio 8 m, pesado 4 m; exceder 1 m dá Desvantagem (−1A), 2 m Desvantagem Absoluta (−1E), 3 m Acerto de Sorte (−2E); além do terceiro metro, escalonamento PENDENTE. Não sofre Desvantagem por proximidade, mas aliados próximos do alvo geram Desvantagem. Arma se aloja no alvo com penalidade pertinente. Acerto limpo pode permitir nova jogada, avanço, retirada e ataque corpo a corpo; acerto com Temor pode permitir ao inimigo utilizar a arma. Falha limpa: cai no caminho, pode gastar 1A para correr e recuperar; falha com Temor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Distância da queda em falha (metros) = E mantidos + T mantidos NÃO anulados + 1E por 2A convertidos; A restante não soma. Retirar arma alojada testa Armas + Força + Atletismo contra resistência Força + Vigor + Atletismo do alvo; conversão da dificuldade ainda PENDENTE.
+- **Arremesso é ação geral:** qualquer personagem pode arremessar armas, passar armas a aliados e lançar armas inimigas para longe. **Perícia em Arremesso** (antiga Maestria; ID salvo preservado) custa 1 XP, exige Força 2 + Destreza 2 + Agilidade 1 e Perícia em Armas Leves OU Médias OU Pesadas. Por 1 Coragem no acerto, ativa os efeitos especiais da arma arremessada além do dano básico. Alcance efetivo leve 12 m, médio 8 m, pesado 4 m; exceder 1 m dá Desvantagem (−1A), 2 m Desvantagem Absoluta (−1E), 3 m Desvantagem Extrema (−2E); além do terceiro metro, escalonamento PENDENTE. Não sofre Desvantagem por proximidade, mas aliados próximos do alvo geram Desvantagem. Arma se aloja no alvo com penalidade pertinente. Acerto limpo pode permitir nova jogada, avanço, retirada e ataque corpo a corpo; acerto com Temor pode permitir ao inimigo utilizar a arma. Falha limpa: cai no caminho, pode gastar 1A para correr e recuperar; falha com Temor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Distância da queda em falha (metros) = E mantidos + T mantidos NÃO anulados + 1E por 2A convertidos; A restante não soma. Retirar arma alojada testa Armas + Força + Atletismo contra resistência Força + Vigor + Atletismo do alvo; conversão da dificuldade ainda PENDENTE.
 - **Disparo Fulminante:** compra 1 XP; Destreza 2 + Força 1 + Disciplina 2 + (Longo Alcance OU Arremesso). Por 1 Coragem antes da rolagem, eleva Disciplina em 1 Grau temporário até G6, somando os dados normais da arma (máximo 9 rolados). No acerto, cada Temor válido causa 1 dano por T no alvo principal; crítico não dispensa. NÃO aplica a armas de fogo.
 - **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + (Longo Alcance OU Arremesso). Cada Coragem declarada concede +1 Êxito e até dois alvos adicionais a 3 m do principal. Some as DEs sem duplicar formações coordenadas; acerte progressivamente, priorizando o principal. Principal: dano integral; adicionais: metade do dano de Êxitos, arredondada para baixo, e metade do dano de Pavor arredondada para baixo somente com Disparo Fulminante. Disparo Múltiplo consome 3 munições na primeira Coragem e mais 2 por Coragem adicional, mesmo na falha; o consumo ocorre antes da rolagem. Descarregar Tambor: técnica exclusiva de armas de fogo em revisão, independente de Disparo Múltiplo. Requisitos, custo e resolução ainda não definidos.
 - **Disparo Violento:** compra 1 XP, Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Longo Alcance OU Arremesso). 1 Coragem no acerto derruba e empurra o inimigo 4 m. Arco longo ou besta de duas mãos; com Arremesso precisa arma MÉDIA ou PESADA. Crítico não dispensa.
