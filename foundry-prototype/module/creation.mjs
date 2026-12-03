@@ -150,6 +150,7 @@ function validEntries(entries, maximum) {
 }
 
 export function importSiteData(payload, characterType = "character") {
+  if(payload?.exchange&&payload.exchange.version!==1)throw Error("Versão de intercâmbio não suportada.");
   if (payload?.schema === "codex-conflito-v1") {
     const roster = validEntries(payload.roster, 100);
     if (!roster.length) throw new Error("O arquivo não tem fichas de conflito.");
