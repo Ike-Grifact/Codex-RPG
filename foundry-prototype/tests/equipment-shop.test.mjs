@@ -38,7 +38,8 @@ test('compra debita VT exato, respeita quantidades e rejeita saldo insuficiente 
  assert.deepEqual([plan.entry.total,plan.entry.balanceAfter,plan.items.at(-1).system.quantity],[4,16,2]);
  assert.equal(walletValue(actor),20);
  assert.throws(()=>purchasePlan(actor,{id:'compra-002',name:'Espada Curta',quantity:99}),/insuficientes/);
- for(const name of ['Katana','Foco de Magia Leve G1'])assert.throws(()=>purchasePlan(actor,{id:'compra-003',name,quantity:1}),/pendente/);
+ assert.equal(purchasePlan(actor,{id:'compra-katana',name:'Katana',quantity:1}).entry.total,5);
+ for(const name of ['Roupas Simples','Foco de Magia Leve G1'])assert.throws(()=>purchasePlan(actor,{id:'compra-003',name,quantity:1}),/pendente/);
 });
 test('fila do Narrador impede compra duplicada, preserva saldo e valida dono e pendência',async()=>{
  const actor=fixture(),user={id:'player'},game={user:{id:'gm',isActiveGM:true}};
