@@ -480,3 +480,7 @@ Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao
 
 
 02/12/2026 — revisão editorial autorizada diretamente na main dos três ramos (38 Perícias distintas). Novos destaques: Disparo de Esferas Espirituais ↔ Impacto Psíquico e Artista Marcial; Invocar Esfera Espiritual com Bênção (elevações válidas, interação extraordinária em revisão); Golpe Fulminante ↔ característica de arma habilitada pelos três pesos. Arremesso: técnicas compatíveis explicitamente separadas de combinação simultânea. Absorver Esferas/Passo Etéreo: referências à invocação, sem sinergia simultânea inferida. Nove blocos anteriores conferidos, dois ampliados; requisitos, custos e efeitos normativos preservados. Nenhuma decisão nova de design.
+
+
+## Técnicas de área independentes — 02/12/2026
+**DEFINIDO (autor):** retirar Golpe Fulminante dos requisitos de aquisição de Golpe Colossal (ID espalhar-golpe), que conserva Disciplina 2 + Agilidade 1 + Destreza 1 e 1 XP. Retirar Disparo Fulminante dos requisitos de aquisição de Disparo Múltiplo, que conserva Disciplina 2 + Agilidade 2 + Destreza 2 + (Perícia em Armas de Longo Alcance OU Perícia em Arremesso), 1 XP. Fulminantes permanecem sinergias opcionais, com custos próprios e dano de Temor nos adicionais conforme regras existentes; nenhuma mudança em efeitos, munição, raio, custos, requisitos de Golpe Traumático ou Disparo Tático. Preservar IDs, fichas e afinidades do mapa. Aplicar também à habilitação de uso e validação de compra. Atualização na main.
