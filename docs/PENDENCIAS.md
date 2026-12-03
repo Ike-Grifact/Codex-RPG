@@ -252,3 +252,7 @@ RESOLVIDO: G6 até 6 mantidos (2 naturais + até 4 por Temor), conversão perman
 
 ## 03/12/2026 — Armas de fogo e Furtividade
 PENDENTE: capacidade do Revólver, dado-base do Mosquete, parâmetros não aprovados do catálogo, preços, recarga, Descarga, limite inferior de redução sem habilitação, interação de Temor fixo com DE e falhas, quantidade de Durabilidade perdida, habilitação adicional de destravamento, camuflagem, Temor de arma Pesada em Furtividade e parâmetros de modificações. Nova substituição de dados inferiores de Atributo pela reserva excedente de munição definida, preserva Disciplina, 9 rolados, um d20 e retenção; não reabrir. Automação e validação são tarefas técnicas, não pendências de design.
+
+
+## 03/12/2026 — Arremesso
+RESOLVIDO: requisito Atletismo 1 em vez de Agilidade 1; possibilidade de arremessar corpos exceto Gigantes; alcance corporal por categoria da armadura 6/4/2 m. PENDENTE: resistência, necessidade de Agarrado, custo/ação e dano de colisão/queda, corpos sem armadura, classificação de objetos sem peso, alcance excedente para corpos; manter pendências antigas de alojamento e alcance excedente de armas após +3 m. Automação é tarefa técnica.
