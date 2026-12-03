@@ -388,3 +388,5 @@ Correção editorial e de apresentação: ID e permalink preservados; especializ
 
 
 03/12/2026 — Perícia em Arremesso: IMPLEMENTADO no Livro HTML, verbete, índice e catálogo do criador: requisito Atletismo 1, afinidades, validação de compra e rotas de aquisição automática. NOVA REGRA de objetos e corpos descrita, NÃO IMPLEMENTADA no motor de combate, simulador, cálculo de resistência ou colisões. Validação de navegador pendente; Foundry não alterado.
+
+03/12/2026 — Correção de verbetes, classificação ativa e custo de Disparo Tático no painel, redação de Disparo Violento, renovação de Provocar e remoção de Agarrado como requisito do arremesso corporal. Trauma generalizado, provocação com expiração automática, resistência e colisão do arremesso de corpos ainda exigem implementação e validação. Não confundir redação com automação. Foundry inalterado.
