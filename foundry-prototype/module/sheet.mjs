@@ -2,6 +2,7 @@
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
  loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
+import {exportSiteCharacter} from "./site-exchange.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
@@ -69,6 +70,19 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
  resourceDetails(_event,target){this._selectResource(target.dataset.vital);},
  createCharacter(){return createCodexActor();},
+ exportSite(){
+  if(!this.actor.isOwner||this.actor.type!=="character")return;
+  try{
+   if(pendingRollFor(this.actor)||castingFor(this.actor))throw Error("Finalize a rolagem ou conjuração antes de exportar.");
+   const payload=exportSiteCharacter(this.actor.toObject());
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+   if(blob.size>2500000)throw Error("Ficha acima de 2,5 MB; reduza o retrato ou histórico antes de exportar.");
+   const url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download="codex-foundry-"+this.actor.id+".json";
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   ui.notifications.info("Ficha exportada. Importe como nova cópia no site e confira os avisos de compatibilidade.");
+  }catch(error){ui.notifications.error(error.message);}
+ },
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true"});},
  saveCompanion(){
   const form=this.element.querySelector("[data-small-companion]");
