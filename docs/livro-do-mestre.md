@@ -112,6 +112,44 @@ Prevalece o [SRD v0.48](srd-continuidade-v0.48.md). Domar Pequena/Média/Grande 
 
 Armadura Muito Leve G1 agora tem 3 de Integridade; demais armaduras G1 continuam 7/12/17. Dano prévio do druida reduz ponto por ponto a Vida atual inicial da forma animal. Pavor de ação sem alvo de ataque alimenta reserva pública; excedente permite intervenção da ameaça mais próxima do último jogador ativo, desempate por DE e Vida, salvo circunstância da cena. Múltiplos excedentes e custo exato ainda pendentes.
 
+## Companheiros e invocações no conflito
+
+Inclua no orçamento de referência do grupo o XP próprio dos companheiros permanentes presentes, contando cada ficha uma vez. Invocações não possuem XP distribuível; considere Integridade, imunidades, pilha, Coragem e oportunidades efetivas na avaliação tática. Não aumente automaticamente a dificuldade quando uma invocação for criada durante o conflito.
+
+Ataque Feral consome o turno do domador e o do companheiro independente em uma resolução. Não cobre duas vezes a mesma convocação. Ausência de DE da invocação não é DE zero a somar em formação. Efeitos dependentes de DE/Vida e a interação do comando com a primeira ação conjunta gratuita estão em revisão.
+
+[Companheiros](../livro.html#criaturas-companheiras) · [Invocações](../livro.html#invocacoes-elementais).
+
+Para progressão, retenção e Ataque Feral, consulte o [Livro do Jogador](../livro.html#criaturas-companheiras).
+
+### Invocações elementais
+
+Uma invocação é uma ficha temporária derivada da conjuração, sem XP distribuível. O Grau da magia determina o porte; respeite as habilitações de Domar e do elemento. G1/G2 são instantâneos; G3/G4 custam 1 Coragem de Grau e levam 2/3 turnos totais sem foco. A ativação específica de Invocação Elemental (1 Coragem) e outros custos permanecem distintos. G5 mistura elementos, sem criar quinto porte.
+
+
+
+| Grau / porte | Fontes herdadas | Retenção natural / máxima | Coragem inicial e máxima | Turnos sem foco |
+| --- | --- | --- | --- | --- |
+| G1 — Pequena | Atributo | 1 / 1 | 1 | 1 |
+| G2 — Média | Atributo + Disciplina | 1 / 2 | 2 | 1 |
+| G3 — Grande | Até 3 fontes usadas | 2 / 3 | 3 | 2 |
+| G4 — Gigante | Até 3 fontes usadas | 3 / 4 | 4 | 3 |
+
+Herde somente as fontes usadas na conjuração, incluindo a terceira quando habilitada por combinação avançada. A invocação nasce com Coragem cheia e recebe a Perícia do elemento e as Perícias mágicas utilizadas (Extração, Criar Item de Foco e Magia, Maestria, quando aplicáveis), com custos e gatilhos normais. Não pode criar outras invocações. Gaste 1 Coragem para manter o dado adicional, dentro do máximo do porte.
+
+**Integridade:** resultado positivo de Êxitos menos Temores residuais (E − T) após Antecipar. A invocação não tem DE defensiva, Vida ou faixas de Saúde. Dano efetivo após imunidades e proteções reduz diretamente a Integridade; a zero ela é destruída. Não se reinvoca a mesma criatura, inclusive na necromancia. É imune ao elemento invocado e causa dano desse elemento quando aplicável.
+
+Auxílio comum não copia fontes à ficha. Quando dois magos conjuram efetivamente a mesma criatura, herde a melhor fonte correspondente de cada parte, sem juntar duas pilhas; não some DE. A invocação não dá +1A gratuito ao conjurador. Pode agir ou cooperar com um aliado sem duplicar ações; o conjurador pode antecipar apenas um turno dela. Uma ficha ativa por conjurador, mesmo se representar vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Imbuimento, Psique, Sangue e Trevas mantêm regras próprias compatíveis.
+
+Em revisão: recuperação de Coragem, elevações temporárias herdadas, sustentação conjunta, divisão de Integridade entre corpos, condições e habilitação Gigante/G5.
+
+[Formas especiais da invocação](../pericias/invocacao-elemental.html).
+
+Preserve as regras de imbuimento, Psique, Sangue e Trevas compatíveis; consultar o verbete. Não restaurar XP/DE/Vida ou PP históricos.
+
+Armadura Muito Leve G1 agora tem 3 de Integridade; demais armaduras G1 continuam 7/12/17. Dano prévio do druida reduz ponto por ponto a Vida atual inicial da forma animal. Pavor de ação sem alvo de ataque alimenta reserva pública; excedente permite intervenção da ameaça mais próxima do último jogador ativo, desempate por DE e Vida, salvo circunstância da cena. Múltiplos excedentes e custo exato ainda pendentes.
+
+
 ## Recuperação e tratamento
 
 ### Descanso curto

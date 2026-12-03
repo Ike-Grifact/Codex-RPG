@@ -403,3 +403,7 @@ Correção editorial e de apresentação: ID e permalink preservados; especializ
 
 
 03/12/2026 — Publicação seletiva autorizada: Livro HTML, Mecânicas, verbetes, textos/metadados/requisitos do catálogo e criador e registros do PR #262. Os três arquivos do simulador permanecem na branch original; não considerar as respectivas automações publicadas. O estado de validação é textual; CI integral e renderização ainda pendentes. Pareamento web/Foundry (PRs #263/#264) separado até homologação.
+
+
+## Publicação seletiva — Companheiros, invocações e Ataque Feral (03/12/2026)
+[Decisão autoral de 30/11/2026](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md) recuperada do PR #243 e publicada seletivamente. IMPLEMENTADO editorialmente: novas seções do Livro HTML e espelhos, verbetes, índice público e referência de características naturais. NÃO IMPLEMENTADO: cálculos de companheiros, compra de Ataque Feral, automação de invocações, migração de fichas ou Foundry. O catálogo do criador ainda requer sincronização específica. Validação visual pendente.
