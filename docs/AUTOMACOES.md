@@ -382,3 +382,6 @@ IMPLEMENTADO editorialmente no Livro do Jogador HTML e na referência de Vantage
 
 ## 03/12/2026 — Nome e bloco de Especialização em Armas de Fogo
 Correção editorial e de apresentação: ID e permalink preservados; especialização de 1 XP no bloco Longo Alcance do mapa e catálogo público, Fuzileiro racial separado. Sem alteração de requisitos ou automação de combate. Validação de navegador pendente.
+
+
+03/12/2026 — Mapa genético: reposicionada Especialização em Armas de Fogo junto às demais especializações na base do bloco Longo Alcance; disposição em seis fileiras, sem alterar os nós disponíveis. Versão do script atualizada no HTML para evitar cache antigo. Verificação estrutural; renderização no navegador pendente.
