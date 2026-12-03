@@ -248,3 +248,7 @@ RESOLVIDO: G6 até 6 mantidos (2 naturais + até 4 por Temor), conversão perman
 
 
 02/12/2026 — RESOLVIDO por decisão autoral: Fulminantes não são pré-requisitos de Colossal/Múltiplo. Sinergias mantidas. Não reabrir aquisição; pendências de áreas coordenadas e armas de fogo continuam independentes.
+
+
+## 03/12/2026 — Armas de fogo e Furtividade
+PENDENTE: capacidade do Revólver, dado-base do Mosquete, parâmetros não aprovados do catálogo, preços, recarga, Descarga, limite inferior de redução sem habilitação, interação de Temor fixo com DE e falhas, quantidade de Durabilidade perdida, habilitação adicional de destravamento, camuflagem, Temor de arma Pesada em Furtividade e parâmetros de modificações. Nova substituição de dados inferiores de Atributo pela reserva excedente de munição definida, preserva Disciplina, 9 rolados, um d20 e retenção; não reabrir. Automação e validação são tarefas técnicas, não pendências de design.
