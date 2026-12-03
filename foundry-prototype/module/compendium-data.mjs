@@ -17,7 +17,7 @@ export function equipmentDefinitions(){
   return {_id:catalogId('equipment',name),name,type:'equipment',img:icon?iconPath(icon):'icons/svg/item-bag.svg',
    system:{...system,priceVT:row.priceVT??0,die:row.die??0,weight:row.weight??0,range:row.range??0,quantity:1,equipped:false,catalogId:name,
     ammo:{value:row.packSize??0,max:row.packSize??0,reload:0,cartucho:''}},
-   flags:{'codex-rpg-foundry':{catalogDefinition:true,catalogState:row.category==='pendente'||row.priceVT==null?'PENDENTE':'DEFINIDO',pricePending:row.priceVT==null}}};
+   flags:{'codex-rpg-foundry':{catalogDefinition:true,catalogState:row.legacy?'LEGADO':row.status||(row.category==='pendente'||row.priceVT==null?'PENDENTE':'SEM MARCAÇÃO'),pricePending:row.priceVT==null,sourceCatalog:structuredClone(row)}}};
  });
 }
 export function skillDefinitions(){
