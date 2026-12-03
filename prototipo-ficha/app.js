@@ -542,7 +542,7 @@ const SKILLS=[
   "Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica.",
    3
   ],
-  ["armas-fogo-pesadas","Especialização em Armas de Fogo Pesadas","Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem.",1],
+  ["armas-fogo-pesadas","Especialização em Armas de Fogo","Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem.",1],
  [
   "olhos-de-aguia",
   "Olhos de Águia",
@@ -1117,12 +1117,9 @@ const SKILL_BRANCHES=[
   "disparo-multiplo",
   "disparo-violento",
   "disparo-tatico",
-  "disparo-elemental"
- ],
- [
+  "disparo-elemental",
   "armas-fogo",
-  "armas-fogo-pesadas",
-  "disparo-multiplo"
+  "armas-fogo-pesadas"
  ],
  [
   "furtividade",
