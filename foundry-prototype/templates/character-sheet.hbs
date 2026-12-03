@@ -16,6 +16,7 @@
         <div class="codex-sheet-actions">
           <button type="button" class="codex-mode-toggle" data-action="toggleEditing" {{#if codex.hasPending}}disabled{{/if}} aria-pressed="{{#if codex.editing}}true{{else}}false{{/if}}">{{#if codex.editing}}Concluir edição · Jogar{{else}}Editar ficha{{/if}}</button>
           {{#if codex.canCreateCharacter}}<button type="button" data-action="createCharacter">Criar personagem</button>{{/if}}
+          {{#unless codex.isHostile}}<button type="button" data-action="exportSite" {{#if codex.hasPending}}disabled{{/if}}>Exportar para o site</button>{{/unless}}
         </div>
         {{/if}}
       </div>
