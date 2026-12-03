@@ -496,3 +496,6 @@ Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao
 
 ## Nome e posição da Especialização em Armas de Fogo — 03/12/2026
 **DEFINIDO — correção autoral:** a Perícia de 1 XP anteriormente nomeada Especialização em Armas de Fogo Pesadas passa a se chamar **Especialização em Armas de Fogo**, no bloco Longo Alcance do Codex Genético e catálogo. Preservar ID `armas-fogo-pesadas` e URL `pericias/pericia-em-armas-de-fogo-pesadas.html`, requisitos Disciplina 3 + Engenharia 3 + Disciplina Avançada + Destreza 4 + Força 2, habilitação comum para manejo pleno e efeitos vigentes. Fuzileiro continua racial Humano (ID `maestria-armas-fogo`, 0 XP); não confundir os dois registros. Alteração nominal e de organização, sem mudar regras de combate.
+
+
+**DEFINIDO — correção de organização visual (03/12/2026):** dentro de Longo Alcance, a Especialização em Armas de Fogo (`armas-fogo-pesadas`) fica nas fileiras inferiores com Especialização em Arcos, Bestas, Fundas e Zarabatanas e Arremesso de Armas. Perícia comum permanece no topo; Fuzileiro permanece em Raciais. Sem alteração de regras, IDs ou requisitos.
