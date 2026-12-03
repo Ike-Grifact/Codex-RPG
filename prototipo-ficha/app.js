@@ -441,7 +441,7 @@ const SKILLS=[
  [
   "maestria-arremesso-armas",
   "Perícia em Arremesso",
-  "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Alcances efetivos: leve 12 m; média 8 m; pesada 4 m. Cada metro além impõe um patamar: +1 m −1A, +2 m −1E, +3 m −2E (Desvantagem Extrema); além do terceiro metro excedido, resolução PENDENTE; não sofre Desvantagem por proximidade. Aliados próximos ao alvo podem impor Desvantagem. A arma acerta e aloja, com penalidade pertinente. Acerto sem Pavor permite nova jogada, avançar, recuperar a arma e atacar novamente; acerto com Pavor pode permitir ao inimigo usar a arma. Falha sem Pavor: cai no caminho e 1A permite correr para recuperá-la; falha com Pavor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Em falha a distância de queda é E mantido + P mantido não anulado + E convertido de 2A, em metros. Retirar arma alojada usa Armas + Força + Atletismo contra resistência de Força + Vigor + Atletismo do inimigo, com cálculo da DE PENDENTE. Habilita Disparo Fulminante/Múltiplo/Tático; Disparo Violento só com arremesso MÉDIO ou PESADO.",
+  "Com esta Perícia, você pode arremessar objetos e corpos fisicamente manejáveis, exceto Gigantes. Armas e objetos usam o alcance efetivo por categoria: Leve 12 m, Média 8 m, Pesada 4 m. Corpos usam metade do alcance da categoria correspondente à armadura vestida: Leve 6 m, Média 4 m, Pesada 2 m (Muito Pesada conta como Pesada para este cálculo). Para ativar características de uma arma arremessada, exige-se a Perícia em Armas do peso exato da arma. No acerto, uma característica custa 1 Coragem; crítico com acerto habilita uma gratuitamente e novo pagamento habilita mais uma. Características passivas permanecem aplicáveis. Consulte o Livro do Jogador para alcance excedente, queda, alojamento, arremesso de criaturas e pendências. Técnicas de disparo mantêm suas próprias restrições.",
   1
  ],
  [
@@ -893,7 +893,7 @@ const SKILL_AFFINITY={
   "practice:armas_conjuracao",
   "attr:forca",
   "attr:destreza",
-  "attr:agilidade"
+  "practice:atletismo"
  ],
  "disparo-elemental": ["practice:armas_conjuracao","attr:destreza","attr:inteligencia"],
  "disparo-fulminante": [
@@ -1346,7 +1346,7 @@ const CARD_REQUIREMENTS={
  "olhos-de-aguia": "Destreza 3 + Disciplina 3 + Armas de Longo Alcance OU Armas de Fogo",
  "golpe-fulminante": "Disciplina 2, Força 2 e uma das Perícias: Armas Leves, Armas Médias, Armas Pesadas ou Pugilismo",
  "espalhar-golpe": "Disciplina 2 + Agilidade 1 + Destreza 1",
- "maestria-arremesso-armas": "Força 2 + Destreza 2 + Agilidade 1 + Armas Leves OU Médias OU Pesadas",
+ "maestria-arremesso-armas": "Força 2 + Destreza 2 + Atletismo 1 + Armas Leves OU Médias OU Pesadas",
  "disparo-elemental": "Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia",
  "disparo-fulminante": "Destreza 2 + Força 1 + Disciplina 2 + (Armas de Longo Alcance OU Perícia em Arremesso)",
  "disparo-multiplo": "Destreza 2 + Agilidade 2 + Disciplina 2 + (Armas de Longo Alcance OU Arremesso)",
@@ -1464,7 +1464,7 @@ const CARD_EFFECTS={
  "armas-longo-alcance": "Ignora Desvantagens naturais de peso passivamente; ativa a característica do projétil declarado por 1 Coragem.",
  "golpe-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
- "maestria-arremesso-armas": "Ativa Sangramento, Perfuração, Veneno etc. da arma arremessada; arremessar é ação básica",
+ "maestria-arremesso-armas": "Permite ativar características de armas arremessadas e arremessar objetos ou corpos, exceto Gigantes. Arremessar armas continua sendo ação básica.",
  "disparo-elemental": "Concentra a magia em alvo único, preserva os demais efeitos e aumenta seu alcance em 8 m. Combina com Disparo Fulminante e Violento em armas de longo alcance habilitadas, exceto armas de fogo.",
  "disparo-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "disparo-multiplo": "+1E por Coragem; DE acumulada; adicionais no raio de 3 m do principal recebem dano reduzido",
@@ -1553,7 +1553,7 @@ const CARD_BRIEFS={
  "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
  "golpe-fulminante": "1 Coragem antes de rolar; Disciplina +1 Grau temporário, com ou sem arma (Pugilismo); cada Temor válido causa 1 dano no acerto.",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
- "maestria-arremesso-armas": "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Al…",
+ "maestria-arremesso-armas": "Com esta Perícia, você pode arremessar objetos e corpos fisicamente manejáveis, exceto Gigantes. Armas e objetos usam o alcance efetivo por categoria: Leve 12 m, Média 8 m, Pesada 4 m. Corpos usam metade do alcance da categoria correspondente à armadura vestida: Leve 6 m, Média 4 m, Pesada 2 m (Muito Pesada conta como Pesada para este cálculo). Para ativar características de uma arma arremessada, exige-se a Perícia em Armas do peso exato da arma. No acerto, uma característica custa 1 Coragem; crítico com acerto habilita uma gratuitamente e novo pagamento habilita mais uma. Características passivas permanecem aplicáveis. Consulte o Livro do Jogador para alcance excedente, queda, alojamento, arremesso de criaturas e pendências. Técnicas de disparo mantêm suas próprias restrições.",
  "disparo-elemental": "Por 1 Coragem antes de rolar, focalize uma magia em um projétil ou ponto reduzido. A magia afeta um único alvo, mesmo em Graus superiores: perde os efeitos em área e preserva os demais efeitos. Seu alcance mágico aumenta em 8 m. Com uma arma de longo alcance habilitada, exceto arma de fogo, pode combinar Disparo Fulminante e Disparo Violento, pagando suas ativações separadamente e respeitando as condições de cada técnica. Não funciona com projéteis de armas de fogo. A falha não devolve a Coragem.",
  "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.…",
  "disparo-multiplo": "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
@@ -2870,7 +2870,7 @@ function skillReq(id,s=state){
   if(id==="sentido-elemental"&&(intelligence<3||!has("improviso")))return"Requer Inteligência 3 e Improviso Elemental.";
   if(id==="maestria-escudos"&&(dex<2||vig<2||strength<1||(s.knowledges?.protecao||0)<1))return"Requer Destreza 2, Vigor 2, Força 1 e Proteção 1.";
  if(id==="escudo-bumerangue"&&(dex<2||strength<3||!has("maestria-arremesso-armas")||!has("maestria-escudos")))return"Requer Destreza 2, Força 3, Perícia em Arremesso e Maestria em Escudos.";
- if(id==="maestria-arremesso-armas"&&(!["armas-leves","armas-medias","armas-pesadas"].some(has)||strength<2||dex<2||agi<1))return"Requer Armas Leves OU Médias OU Pesadas, Força 2, Destreza 2 e Agilidade 1.";
+ if(id==="maestria-arremesso-armas"&&(!["armas-leves","armas-medias","armas-pesadas"].some(has)||strength<2||dex<2||(s.practices.atletismo||0)<1))return"Requer Armas Leves OU Médias OU Pesadas, Força 2, Destreza 2 e Atletismo 1.";
  if(["recuperacao-vigorosa","instinto-sobrevivencia"].includes(id)&&vig<3)return"Requer Vigor 3; custo XP pendente.";
  if(id==="recuperacao-movimento"&&(vig<6||!has("recuperacao-vigorosa")))return"Requer Recuperação Vigorosa e Vigor 6; custo XP pendente.";
  if(id==="manejo-perfeito"&&(!has("disciplina-avancada")||disc<3||dex<2||!WEIGHT_SKILL_IDS.some(has)||!MELEE_MASTERY_IDS.some(m=>has(m)&&!skillReq(m,s))))return "Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo.";
@@ -3641,9 +3641,9 @@ const GENE_AUTO_REQUIREMENTS={
  "maestria-escudos":[["a:destreza:2","a:vigor:2","a:forca:1","k:protecao:1"]],
  "escudo-bumerangue":[["a:destreza:2","a:forca:3","s:maestria-arremesso-armas","s:maestria-escudos"]],
  "maestria-arremesso-armas":[
-  ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-leves"],
-  ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-medias"],
-  ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-pesadas"]],
+  ["a:forca:2","a:destreza:2","p:atletismo:1","s:armas-leves"],
+  ["a:forca:2","a:destreza:2","p:atletismo:1","s:armas-medias"],
+  ["a:forca:2","a:destreza:2","p:atletismo:1","s:armas-pesadas"]],
  "golpe-fulminante":[
   ...["armas-leves","armas-medias","armas-pesadas","pugilismo"].map(id=>
    ["p:armas_conjuracao:2","a:forca:2","s:"+id])],
