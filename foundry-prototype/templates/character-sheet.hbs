@@ -631,7 +631,8 @@
               {{#if this.canBuy}}
                 <p data-shop-preview aria-live="polite" hidden></p>
                 <label>Quantidade<input type="number" min="1" max="99" value="1" data-shop-quantity></label>
-                <button type="button" data-action="buyEquipment" data-name="{{this.name}}" {{#unless this.canAfford}}disabled{{/unless}}>Comprar · {{this.price}} VT por unidade</button>
+                {{#if this.kitContainer}}<label>Compra<select data-shop-mode><option value="item">Arma avulsa · {{this.price}} VT</option><option value="kit">Pacote · {{this.kitPriceVT}} VT</option></select></label><p>{{this.kitContainer}} + {{this.kitAmmo}}. A munição entra como lote separado; transferência e composição manuais.</p>{{/if}}
+                <button type="button" data-action="buyEquipment" data-name="{{this.name}}" {{#unless this.canAfford}}disabled{{/unless}}>Comprar seleção</button>
               {{else}}<p>Compra indisponível. Preço ou fabricação pendente.</p>{{/if}}
             </div>
           </details>
