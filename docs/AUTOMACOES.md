@@ -367,3 +367,6 @@ IMPLEMENTADO na branch: Criar Conflito compra/devolve d20 por 60 XP para cada d1
 
 
 02/12/2026 — revisão editorial dos 38 verbetes distintos nos ramos Corpo a Corpo, Psíquico e Longo Alcance. Alterações em 11 verbetes HTML na main (Disparo de Esferas, Impacto, Artista Marcial, Invocar, Absorver, Passo Etéreo, Arremesso, Golpe Fulminante e três Perícias de peso). CSS compartilhado existente; links e presença de blocos conferidos estruturalmente. Não altera motores, requisitos ou aquisição. Sem validação visual ou implantação hospedada confirmada.
+
+
+02/12/2026 — IMPLEMENTADO na main: retirada dos pré-requisitos Fulminantes de Colossal e Múltiplo em verbetes, Livro HTML/MD, catálogo público, validação da ficha, catálogo compartilhado/Criar Conflito, sugestões de requisitos do mapa e seleção do comparador. Comparador também verifica os demais requisitos existentes de Múltiplo; versões dos scripts atualizadas. 13 testes isolados de compra e seleção no comparador aprovados; sintaxe isolada conferida. Sem alteração dos efeitos ou custos, Foundry, navegador ou implantação hospedada validada.
