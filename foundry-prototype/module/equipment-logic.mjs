@@ -51,7 +51,7 @@ export function equippedArmor(actor){
 export function carriedWeight(actor){
  const items=actor.items?.values?[...actor.items.values()]:[...(actor.items??[])];
  return items.filter(item=>item.type==='equipment').reduce((sum,item)=>sum+
-  (Number(item.system.weight)||0)*Math.max(0,Number(item.system.quantity??1))+
+  (item.system.kind==="seal"?.0625:(Number(item.system.weight)||0)*Math.max(0,Number(item.system.quantity??1)))+
   (item.system.kind==='shield'?({medio:.5,pesado:1}[item.system.embeddedWeapon]??0):0),0);
 }
 const armorNames={"muito-leve":"Muito Leve",leve:"Leve",medio:"Média",pesado:"Pesada","muito-pesado":"Muito Pesada"};
