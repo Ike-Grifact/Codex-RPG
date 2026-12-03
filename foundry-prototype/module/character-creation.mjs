@@ -3,13 +3,13 @@ import {advancementPlan,creationMissing} from "./advancement.mjs";
 import {starterPurchasePlan,xpLedger,lifeMax} from "./rules.mjs";
 import {armorFits} from "./equipment-logic.mjs";
 import {racialChoicesComplete} from "./races.mjs";
-import {purchaseItemsPlan,startingResources,walletValue,RESOURCE_NAMES} from "./equipment-workflow.mjs";
+import {purchaseItemsPlan,startingResources,tradeSealData,walletValue,RESOURCE_NAMES} from "./equipment-workflow.mjs";
 
 export function newCharacterDraft(){
  return {
   step:0,identity:{name:"",concept:"",race:"humano",element:"",virtue:"",personality:"",img:""},
   starter:{attribute:"",training:""},confirmed:"",advances:[],
-  allocation:Object.fromEntries(Object.keys(RESOURCE_NAMES).map(key=>[key,4])),
+  useSeal:true,allocation:Object.fromEntries(Object.keys(RESOURCE_NAMES).map(key=>[key,4])),
   preferredResource:"ervas",orders:[],
  };
 }
@@ -55,7 +55,7 @@ export function characterBuild(draft){
 }
 
 export function characterInventory(draft,system=creationIdentity(draft).system){
- let items=startingResources(draft.allocation);
+ let items=draft.useSeal?[tradeSealData()]:startingResources(draft.allocation);
  const resourceCount=items.length;
  for(const order of draft.orders){
   const {items:next}=purchaseItemsPlan(items,{...order,preferredResource:order.preferredResource??draft.preferredResource});
