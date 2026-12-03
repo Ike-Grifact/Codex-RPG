@@ -509,3 +509,6 @@ Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao
 
 ## Duração de Bênção e Aflição — 03/12/2026
 **DEFINIDO — decisão explícita do autor:** Bênção (Sagrado) e Aflição (Trevas) duram **1 rodada**, inclusive em misturas com Veneno, em vez de 1 turno próprio do beneficiário/alvo. Para manter o efeito é necessário reaplicá-lo, preservados os gatilhos e custos existentes. Esta decisão substitui as durações dessas duas condições nos registros de afecções e constitui exceção à regra geral de Buffs/Debuffs de 1 turno de 30/11. Não altera outros efeitos, duração do Veneno, traumas, CC por Integridade, Graus, fórmula E−T, requisitos, alvos ou regras de acúmulo. Instante operacional exato de expiração no fluxo de protagonismo e reaplicação com intensidade diferente não especificados. Não implementar uma nova regra de acúmulo por inferência.
+
+## 03/12/2026 — Arremesso de corpos sem armadura
+**DEFINIDO — decisão explícita do autor:** para o cálculo de alcance do Arremesso, corpo sem armadura equivale à categoria Leve (6 m). Não concede proteção nem define categoria de peso para outras mecânicas. Substitui exclusivamente a pendência de classificação sem armadura no Arremesso; Gigantes continuam excluídos. Resistência, custo/ação, colisão, Caído e alcance excedente permanecem em revisão.
