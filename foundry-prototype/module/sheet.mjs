@@ -352,7 +352,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const root=this.element.querySelector(".codex-sheet");
   root.addEventListener("change",event=>this._change(event));
   root.addEventListener("input",event=>{
-   if(event.target.matches("[data-shop-quantity]"))this._previewPurchase(event.target.closest("[data-shop-row]"));
+   if(event.target.matches("[data-shop-quantity],[data-shop-mode]"))this._previewPurchase(event.target.closest("[data-shop-row]"));
   });
   root.addEventListener("toggle",event=>{
    if(event.target.matches?.("[data-shop-row][open]"))this._previewPurchase(event.target);
@@ -764,7 +764,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   try{
    const button=row.querySelector('[data-action="buyEquipment"]');
    const quantity=row.querySelector("[data-shop-quantity]").valueAsNumber;
-   const {load}=purchasePlan(this.actor,{id:"preview-purchase",name:button.dataset.name,quantity});
+   const mode=row.querySelector("[data-shop-mode]")?.value??"item";
+   const {load}=purchasePlan(this.actor,{id:"preview-purchase",name:button.dataset.name,quantity,mode});
    renderPurchasePreview(output,load);
   }catch(error){renderPurchasePreview(output,null,error.message);}
  }
@@ -773,7 +774,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._buying=true;
   try{
    const quantity=target.closest("[data-shop-row]").querySelector("[data-shop-quantity]").valueAsNumber;
-   const request={action:"purchase",id:crypto.randomUUID(),name:target.dataset.name,quantity};
+   const mode=target.closest("[data-shop-row]").querySelector("[data-shop-mode]")?.value??"item";
+   const request={action:"purchase",id:crypto.randomUUID(),name:target.dataset.name,quantity,mode};
    const quote=purchasePlan(this.actor,request);
    if(await confirmPurchase(quote))await this._request({...request,expectedLoad:JSON.stringify(quote.load)});
   }catch(error){ui.notifications.warn(error.message);}
