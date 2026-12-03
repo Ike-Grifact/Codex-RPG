@@ -51,7 +51,11 @@ export class CodexEquipmentData extends foundry.abstract.TypeDataModel {
   properties:new F.ArrayField(new F.StringField(),{required:true,initial:[]}),
   ammo:new F.SchemaField({value:nn(0),max:nn(0),reload:nn(0),cartucho:t()}),
   focusCharges:new F.NumberField({integer:true,min:0,nullable:true,initial:null}),
-  element:t(),catalogId:t(),associatedEquipment:t(),embeddedWeapon:t(),packSize:nn(0),storageCapacity:nn(0)
+  element:t(),catalogId:t(),associatedEquipment:t(),embeddedWeapon:t(),packSize:nn(0),storageCapacity:nn(0),
+  hands:new F.NumberField({integer:true,min:0,max:2,nullable:true,initial:null}),load:new F.NumberField({min:0,nullable:true,initial:null}),
+  ammoFamily:t(),ammoRole:t(),ammoTypes:new F.ArrayField(t(),{initial:[]}),ammoLotWeight:new F.NumberField({min:0,nullable:true,initial:null}),
+  kitContainer:t(),kitAmmo:t(),kitPriceVT:new F.NumberField({integer:true,min:0,nullable:true,initial:null}),
+  status:t(),legacy:new F.BooleanField({initial:false}),priceBasis:t(),priceFormula:t(),aliases:new F.ArrayField(t(),{initial:[]}),includedItems:new F.ArrayField(t(),{initial:[]})
  };}
 }
 export class CodexSkillData extends foundry.abstract.TypeDataModel {
