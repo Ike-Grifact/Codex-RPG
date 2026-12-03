@@ -67,7 +67,7 @@ const metadata={
  "pericia-em-arremesso-de-armas": {
   "id": "maestria-arremesso-armas",
   "type": "Ativa",
-  "cost": "1 Coragem",
+  "cost": "1 Coragem no acerto para ativar o efeito",
   "icon": "arma-arremesso"
  },
  "maestria-em-escudos": {
