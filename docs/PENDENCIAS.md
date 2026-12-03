@@ -262,3 +262,5 @@ RESOLVIDO: requisito Atletismo 1 em vez de Agilidade 1; possibilidade de arremes
 03/12/2026 — RESOLVIDO: Bênção e Aflição duram 1 rodada, não 1 turno próprio, também quando combinadas com Veneno. Preservar as demais durações e categorias. Contagem operacional exata e reaplicação com intensidade diferente não detalhadas; não reabrir a duração aprovada.
 
 03/12/2026 — RESOLVIDO: corpos sem armadura equivalem à categoria Leve (6 m) apenas para Arremesso. Demais pendências preservadas.
+
+03/12/2026 — RESOLVIDO: dano ofensivo de arremesso de armas/objetos segue ataque à distância comum; resistência adicional ao deslocamento apenas quando houver perigo. PENDENTE: operacionalização corporal, custos, Aptidões, Caído, colisão, alcance excedente e acesso a itens próximos; não inventar novos gatilhos.
