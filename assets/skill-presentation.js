@@ -67,7 +67,7 @@ const metadata={
  "pericia-em-arremesso-de-armas": {
   "id": "maestria-arremesso-armas",
   "type": "Ativa",
-  "cost": "1 Coragem",
+  "cost": "1 Coragem no acerto para ativar o efeito",
   "icon": "arma-arremesso"
  },
  "maestria-em-escudos": {
@@ -229,13 +229,19 @@ const metadata={
  "disparo-violento": {
   "id": "disparo-violento",
   "type": "Ativa",
-  "cost": "1 Coragem",
+  "cost": "1 Coragem antes de rolar",
   "icon": "categoria-disparos"
+ },
+ "golpe-traumatico": {
+  "id": "golpe-traumatico",
+  "type": "Ativa",
+  "cost": "1 Coragem antes de rolar",
+  "icon": "arma-espada"
  },
  "disparo-tatico": {
   "id": "disparo-tatico",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Ativa",
+  "cost": "1 Coragem antes de rolar",
   "icon": "categoria-disparos"
  },
  "pericia-em-armas-de-fogo": {
