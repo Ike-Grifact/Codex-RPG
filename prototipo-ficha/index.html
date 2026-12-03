@@ -13,7 +13,7 @@
   <script src="./gene-graph.js?v=20261203-especializacoes-base" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261203-disparos-provocar" defer></script>
-  <script src="./app.js?v=20261203-disparos-provocar" defer></script>
+  <script src="./app.js?v=20261203-selo-pacotes" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -434,13 +434,13 @@
           <div class="fp-inventory-section-heading"><h4>Bolsa e Valor de Troca (VT)</h4><small>Saldo para compras, como dinheiro de aventura; representado pelos recursos de escambo.</small></div>
           <div class="fp-trade-heading">
             <div><strong>Patrimônio disponível</strong>
-              <small>20 VT iniciais · EXPERIMENTAL</small></div>
-            <div class="fp-trade-balance"><span>Disponível</span><strong id="trade-total">20 VT</strong></div>
+              <small>Selo de Troca · patrimônio inicial</small></div>
+            <div class="fp-trade-balance"><span>Disponível</span><strong id="trade-total">25 VT</strong></div>
           </div>
           <p class="fp-muted">VT é uma unidade de valor para comprar e negociar, semelhante à função de moedas. No sistema atual não é moeda física: Ervas, Espólios, Couro, Comida e Minérios representam esse valor e ocupam Carga.</p>
           <div class="fp-trade-wallet" id="trade-wallet"></div>
           <details class="fp-trade-distribute">
-            <summary>Escolher recursos iniciais (antes da primeira compra ou coleta)</summary>
+            <summary>Patrimônio e recursos físicos (fichas legadas: distribuição inicial)</summary>
             <div class="fp-trade-allocate" id="trade-allocate"></div>
           </details>
           <details class="fp-inventory-collect"><summary>Registrar coleta de recursos na aventura</summary><div class="fp-trade-collect">
@@ -467,7 +467,7 @@
             </div>
             <div class="fp-trade-shop-grid">
               <label>Equipamento <select id="shop-items"><option value="">Escolha um equipamento</option></select></label>
-              <label>Pagar preferencialmente com <select id="shop-preferred"></select></label>
+              <label>Mercadoria preferencial após o selo <select id="shop-preferred"></select></label>
               <button type="button" class="fp-primary-btn" data-action="trade-buy">Comprar por VT</button><button type="button" class="fp-secondary" data-action="trade-buy-equip">Comprar e empunhar</button>
             </div>
             <div id="trade-purchase-load" class="fp-trade-load-preview" aria-live="polite"><small>Escolha um equipamento para visualizar a carga após a compra.</small></div>

@@ -2058,7 +2058,7 @@ function quickRollItem(id){
 }
 
 const RESOURCES=[["ervas","Ervas"],["espolios","Espólios"],["couro","Couro"],["comida","Comida"],["minerios","Minérios"]];
-const STARTING_VT=20; // EXPERIMENTAL: patrimônio igual para os Aprendizes; VT não é moeda física.
+const STARTING_VT=25,LEGACY_STARTING_VT=20; // ECO-03: Selo de Troca único, 0,5 Carga.
 // SRD v0.43: dois patamares sem preços oficiais. Sangue está vinculado à Pedra da Alma.
 const STONE_CATALOG=[["Fogo","common"],["Água","common"],["Ar","common"],["Terra","common"],["Psíquico","common"],
  ["Veneno","rare"],["Sagrado","rare"],["Trevas","rare"]];
@@ -2085,10 +2085,82 @@ function playRollSound(){
   }
  }catch(err){console.warn("Codex: áudio indisponível",err);}
 }
-function tradeDefault(){return {initial:STARTING_VT,resources:Object.fromEntries(RESOURCES.map(([k])=>[k,4])),purchases:[],collected:false,
+function tradeDefault(legacy=NPC_MODE){return {initial:legacy?LEGACY_STARTING_VT:STARTING_VT,seal:legacy?null:STARTING_VT,resources:Object.fromEntries(RESOURCES.map(([k])=>[k,legacy?4:0])),purchases:[],collected:false,starterBasic:false,starterPackage:"",
  stonePrices:{common:null,rare:null},stones:[]};}
-function walletValue(s=state){return RESOURCES.reduce((n,[k])=>n+Number(s.trade?.resources?.[k]||0),0);}
-function resourceWeight(s=state){return walletValue(s)/10*WEIGHTS.leve[1];} // Lotes G1 pequenos: 10 unidades = 1 Leve (proposta).
+function hasTradeSeal(s=state){return Number.isSafeInteger(s.trade?.seal)&&s.trade.seal>=0;}
+function physicalWallet(s=state){return RESOURCES.reduce((n,[k])=>n+Number(s.trade?.resources?.[k]||0),0);}
+function walletValue(s=state){return physicalWallet(s)+(hasTradeSeal(s)?s.trade.seal:0);}
+function resourceWeight(s=state){return physicalWallet(s)/10+(hasTradeSeal(s)?.5:0);}
+function debitTrade(price,preferred,s=state){
+ if(!Number.isSafeInteger(price)||price<0||price>walletValue(s))throw Error("Saldo insuficiente ou preço inválido.");
+ const resources={...s.trade.resources},seal=hasTradeSeal(s)?s.trade.seal:null;
+ const usedSeal=Math.min(seal??0,price);let due=price-usedSeal;
+ const order=[preferred,...RESOURCES.map(([k])=>k)].filter((k,i,a)=>a.indexOf(k)===i);
+ for(const k of order){if(!Object.hasOwn(resources,k))continue;const used=Math.min(resources[k],due);resources[k]-=used;due-=used;}
+ if(due)throw Error("Saldo inconsistente; compra cancelada.");
+ return {resources,seal:seal===null?null:seal-usedSeal};
+}
+function releasedTradeLoad(price,s=state){return Math.max(0,Math.min(physicalWallet(s),Number(price)-(hasTradeSeal(s)?s.trade.seal:0)))/10;}
+const BASIC_PACK_ID="conjunto-basico-aprendiz";
+const BASIC_PACK={name:"Conjunto básico de viagem",kind:"adventurer",category:"pesado",grade:1,priceVT:5,properties:[],description:"PROPOSTO: conjunto compacto de 3 Cargas, com pederneira, materiais para tochas (quantidade não definida), corda de 10 m e saco de dormir. Não inclui outra mochila."};
+const STARTER_PACKS=[
+ {id:"guerreiro",name:"Guerreiro",items:["Espada Longa","Armadura Média","Punhal"],price:22,icon:"arma-espada"},
+ {id:"guerreiro-pesado",name:"Guerreiro pesado",items:["Marreta","Armadura Média"],price:22,icon:"arma-montante"},
+ {id:"guardiao",name:"Guardião",items:["Espada Longa","Armadura Leve","Escudo Médio"],price:20,icon:"armadura-escudo"},
+ {id:"arqueiro",name:"Arqueiro",items:["Arco Curto","Armadura Leve"],price:24,icon:"arma-arco"},
+ {id:"conjurador",name:"Conjurador",items:["Foco inicial Leve","Armadura Leve"],price:20,icon:"magia-foco",blocked:true},
+ {id:"ferreiro",name:"Ferreiro",items:["Kit de Ferraria","Armadura Média","Bastão Leve"],price:22,icon:"categoria-artesao"},
+ {id:"alquimista",name:"Alquimista",items:["Kit de Alquimia","Armadura Leve","Punhal","Frasco Vazio"],price:20,icon:"categoria-alquimia"},
+ {id:"ladrao",name:"Ladrão",items:["Kit de Arrombamento","Armadura Leve","Kunai","Bolsa de Cintura"],price:20,icon:"categoria-furtividade"},
+ {id:"medico",name:"Médico",items:["Kit de Medicina","Armadura Leve","Bastão Leve","Frasco Vazio"],price:20,icon:"categoria-recuperacao"},
+ {id:"bardo",name:"Bardo",items:["Instrumento Musical Médio (à escolha)","Armadura Leve"],price:20,icon:"categoria-apresentacao"},
+ {id:"explorador",name:"Explorador",items:["Kit de Cartografia","Lança","Armadura Leve"],price:20,icon:"categoria-coleta"}
+];
+function starterPackPlan(id,s=state){
+ const pack=id==="basic"?{id,name:BASIC_PACK.name,items:[],price:5}:STARTER_PACKS.find(p=>p.id===id);
+ if(!pack||pack.blocked||s.trade.starterPackage||(id==="basic"&&s.trade.starterBasic))return null;
+ const basic=!s.trade.starterBasic,entries=pack.items.map(name=>CATALOG.find(row=>row.name===name));
+ if(entries.some(row=>!row||row.legacy||row.status==="PENDENTE"||row.category==="pendente"||row.kind==="focus"||!(row.priceVT>0)))return null;
+ const rows=entries.flatMap(catalogPurchaseRows);
+ if(entries.some(row=>!catalogPurchaseRows(row).length))return null;
+ const price=rows.reduce((n,row)=>n+row.priceVT,0)+(basic?5:0);
+ if(price!==pack.price-(basic?0:5))return null;
+ return {pack,basic,entries,rows,price,added:rows.reduce((n,row)=>n+Number(row.load||0),0)+(basic?3:0)};
+}
+function starterPackMarkup(){
+ if(NPC_MODE||state.creationLocked)return "";
+ const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS];
+ return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira, material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
+ plans.map(p=>{
+  const plan=starterPackPlan(p.id),available=!!plan&&walletValue()>=plan.price;
+  const names=p.id==="arqueiro"?"Arco Curto, Aljava Pequena, 20 flechas, Armadura Leve":p.items.join(", ");
+  const after=plan?loadUsed()+plan.added-releasedTradeLoad(plan.price):0;
+  return '<details class="fp-wiz-shop-item fp-shop-compact"><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(plan?plan.price:p.price)+' VT</b></summary><div class="fp-shop-expand">'+
+   (p.blocked?'<p>Compra indisponível: foco pronto de 10 VT ainda em definição.</p>':plan?'<p>Inclui '+(plan.basic?"o conjunto básico":"somente os itens de profissão (básico já adquirido)")+'. Saldo após compra: '+(walletValue()-plan.price)+' VT. Carga estimada: '+pad(after)+' / '+capacity()+' Cargas'+(after>=capacity()?' · Sobrecarga':'')+'. Distribuição entre corpo e mochila deve ser conferida.</p>':'<p>Pacote já escolhido, básico adquirido ou composição indisponível.</p>')+
+   '<button type="button" data-action="wizard-buy-starter-pack" data-pack="'+esc(p.id)+'"'+(available?'':' disabled')+'>Comprar pacote</button></div></details>';
+ }).join("")+'</section>';
+}
+function buyStarterPack(id){
+ if(NPC_MODE||state.creationLocked||viewMode!=="builder"||wizardStep!==2)return;
+ const plan=starterPackPlan(id);if(!plan||walletValue()<plan.price){toast("Pacote indisponível ou saldo insuficiente.");return;}
+ if(state.trade.purchases.length>=150){toast("Limite de compras atingido.");return;}
+ const items=[];
+ if(plan.basic){const item=normalizedCatalogItem(BASIC_PACK);item.catalogId=BASIC_PACK_ID;items.push(item);}
+ for(const row of plan.entries){
+  if(row.kitContainer){
+   const [weapon,container,ammo]=catalogPurchaseRows(row),mix=chooseAmmoMix(ammo.ammoFamily);if(!mix)return;
+   items.push(normalizedCatalogItem(weapon),normalizedCatalogItem({...container,ammoMix:mix}));
+  }else items.push(normalizedCatalogItem(row));
+ }
+ if(state.items.length+items.length>150){toast("Inventário cheio.");return;}
+ const after=loadUsed()+items.reduce((n,it)=>n+itemLoad(it),0)-releasedTradeLoad(plan.price);
+ if(!confirm("Comprar "+plan.pack.name+" por "+plan.price+" VT?\nSaldo: "+(walletValue()-plan.price)+" VT. Carga: "+pad(after)+"/"+capacity()+"."+(after>=capacity()?"\nATENÇÃO: sobrecarga.":"")+"\nItens entram no inventário; confira a distribuição e equipe manualmente. A composição é proposta de playtest."))return;
+ Object.assign(state.trade,debitTrade(plan.price,wizardTradePreferred));
+ if(plan.basic)state.trade.starterBasic=true;
+ if(id!=="basic")state.trade.starterPackage=id;
+ state.trade.purchases.push({name:"Pacote: "+plan.pack.name,price:plan.price});
+ state.items.push(...items);render();save();toast("Pacote adquirido; confira equipamentos e Carga.");
+}
 function weaponTrained(item){
  if(!item||item.type!=="arma")return false;
  const skills=allOwnedSkills(),cat=item.category||({leve:"leve",medio:"medio",alto:"pesado"}[item.weight]||"leve");
@@ -2508,8 +2580,12 @@ function normalize(v){
   return item;
  }):[];
  const rawTrade=v.trade&&typeof v.trade==="object"?v.trade:null;
- s.trade=tradeDefault();
+ s.trade=tradeDefault(!rawTrade||!Number.isSafeInteger(rawTrade.seal)||rawTrade.seal<0);
  if(rawTrade){
+  s.trade.initial=clamp(Math.floor(rawTrade.initial??(hasTradeSeal(s)?STARTING_VT:LEGACY_STARTING_VT)),0,100000);
+  if(Number.isSafeInteger(rawTrade.seal)&&rawTrade.seal>=0)s.trade.seal=clamp(rawTrade.seal,0,100000);
+  s.trade.starterBasic=!!rawTrade.starterBasic;
+  s.trade.starterPackage=STARTER_PACKS.some(p=>p.id===rawTrade.starterPackage)?rawTrade.starterPackage:"";
   s.trade.resources=Object.fromEntries(RESOURCES.map(([k])=>[k,clamp(Math.floor(rawTrade.resources?.[k]||0),0,100000)]));
    s.trade.collected=!!rawTrade.collected;
   // Valores introduzidos pela mesa: experimentais; sem preço oficial presumido.
@@ -3022,7 +3098,8 @@ function quickSlots(items=state.items){return items.filter(it=>itemPosition(it)=
 function backpackLoad(){return loadUsed()-bodyLoad();}
 function validBodyChange(it,pos){const items=state.items.map(x=>x===it?{...x,position:pos,equipped:pos==="hands"||pos==="worn"}:x);if(quickSlots(items)>3){toast("Acesso rápido: máximo de 3 espaços.");return false;}if(bodyLoad(items)>bodyCapacity()+1e-9){toast("Capacidade corporal insuficiente; guarde equipamento ou aumente Força ou Vigor.");return false;}return true;}
 function itemLoad(it){
- if(it.type==="escudo"&&it.shieldGrounded)return 0; // Escudo caído não ocupa a carga do personagem.
+ if(it.type==="escudo"&&it.shieldGrounded)return 0;
+ if(it.catalogId===BASIC_PACK_ID)return 3*it.qty; // Escudo caído não ocupa a carga do personagem.
  const regular=it.ammoRole==="supply"?ammoLotLoad(it)*ammoCount(it.ammoMix)/20:WEIGHTS[it.weight][1]*it.qty*((it.properties||[]).includes("Muito Leve")?0.5:1)+(it.ammoRole==="container"?ammoLotLoad(it)*ammoCount(it.ammoMix)/20:0);
  // A arma presa soma peso real categórico enquanto o escudo permanecer carregado
  // (mesmo se abaixado). O item é retirado do inventário ao abandonar o escudo.
@@ -3038,7 +3115,7 @@ function balance(){if(NPC_MODE)return "Pendente";if(state.race==="runa_espinhos"
 function purchaseLoadPreview(entry,price){
  const current=loadUsed(),added=catalogPurchaseRows(entry).reduce((n,row)=>n+itemLoad(normalizedCatalogItem(row.ammoRole==="supply"?{...row,ammoMix:{[ammoTypesFor(row.ammoFamily)[0]]:20}}:row)),0);
  const paid=Math.min(Math.max(0,Number(price)||0),walletValue());
- const released=paid/10*WEIGHTS.leve[1];
+ const released=releasedTradeLoad(paid);
  const after=Math.max(0,current+added-released),max=capacity(),percent=100*after/max;
  return {current,added,released,after,max,percent,balance:loadStatus(percent),
   status:percent>=100?"over":"normal"};
@@ -3082,7 +3159,8 @@ function cargoGridMarkup(){
   kind:CARGO_TYPES.has(it.type)?it.type:"outro"
  })).filter(it=>it.amount>0);
  const resource=resourceWeight();
- if(resource>0)items.push({name:"Recursos físicos de troca",amount:resource,kind:"recurso"});
+ if(hasTradeSeal())items.push({name:"Selo de Troca",amount:.5,kind:"recurso"});
+ if(physicalWallet()>0)items.push({name:"Recursos físicos de troca",amount:physicalWallet()/10,kind:"recurso"});
  let cursor=0;
  const intervals=items.map(it=>{
   const entry={...it,start:cursor,end:cursor+it.amount};
@@ -4150,11 +4228,11 @@ function wizardEquipment(){
  if(tradeOwner!==state){tradeOwner=state;tradeDraft={...state.trade.resources};}
  const spent=state.trade.purchases.reduce((n,p)=>n+Number(p.price||0),0),remaining=walletValue();
   const currentPercent=loadPercent(),currentLoadStatus=currentPercent>=100?"over":"normal";
- const editable=!state.trade.purchases.length&&!state.trade.collected;
+ const editable=!hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected;
  // Depois da primeira compra, mostrar recursos restantes, não a distribuição original.
  if(!editable)tradeDraft={...state.trade.resources};
  const sum=RESOURCES.reduce((n,[k])=>n+Number(tradeDraft[k]||0),0);
- const changed=RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));
+ const changed=!hasTradeSeal()&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));
  const resources=RESOURCES.map(([k,name])=>'<label class="fp-wiz-vt-resource"><span>'+esc(name)+'</span><input type="number" min="0" max="'+STARTING_VT+'" data-wizard-vt-draft="'+k+'" value="'+tradeDraft[k]+'"'+(editable?'':' disabled')+'><small>Grau 1 · 1 VT por unidade (playtest)</small></label>').join("");
 
  const selectFilter=(key,options,value)=>'<select data-wizard-shop-'+key+' aria-label="Filtrar por '+(key==="type"?"tipo":"peso")+'">'+
@@ -4188,13 +4266,14 @@ function wizardEquipment(){
    '</div></details>';
  }).join("");
  const owned=state.items.length?state.items.map(it=>'<div class="fp-wiz-owned-item"><span><strong>'+esc(it.name)+'</strong><small>G'+it.grade+' · '+esc(it.type)+' · '+(it.equipped?'Equipado':'No inventário')+'</small></span><button type="button" data-action="equip" data-id="'+esc(it.id)+'">'+(it.equipped?'Guardar':'Equipar')+'</button></div>').join(""):'<p>Nenhum equipamento comprado. Você pode continuar sem comprar itens.</p>';
- return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. São <strong>20 VT iniciais experimentais</strong>, separados dos '+initialXP()+' XP.</p></div>'+
- '<div class="fp-wiz-vt-stats"><div><small>VT INICIAIS</small><strong>'+STARTING_VT+'</strong></div><div><small>VT DISPONÍVEIS</small><strong>'+remaining+'</strong></div><div><small>VT GASTOS</small><strong>'+spent+'</strong></div></div>'+
- '<section class="fp-wiz-vt-section"><h4>Distribuição inicial dos recursos</h4><p>São cinco recursos de Grau 1; a distribuição inicial sugerida é de 4 unidades para cada. Você pode alterá-la antes da primeira compra.</p><div class="fp-wiz-vt-grid">'+resources+'</div>'+
- '<div class="fp-wiz-vt-actions"><strong>'+sum+(editable?' / '+STARTING_VT+' VT distribuídos':' VT restantes')+'</strong>'+(editable?'<button type="button" data-action="wizard-vt-allocate"'+(sum!==STARTING_VT?' disabled':'')+'>Confirmar distribuição</button>':'<span>Distribuição já consolidada.</span>')+'</div></section>'+
+ return '<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 03 · PATRIMÔNIO INICIAL</span><h3>VT e equipamentos iniciais.</h3><p><strong>VT (Valor de Troca)</strong> é uma referência de escambo, não moeda. Patrimônio inicial: <strong>'+state.trade.initial+' VT</strong>'+(hasTradeSeal()?" no Selo de Troca único.":" em recursos legados.")+' Separado dos '+initialXP()+' XP.</p></div>'+
+ '<div class="fp-wiz-vt-stats"><div><small>VT INICIAIS</small><strong>'+state.trade.initial+'</strong></div><div><small>VT DISPONÍVEIS</small><strong>'+remaining+'</strong></div><div><small>VT GASTOS</small><strong>'+spent+'</strong></div></div>'+
+ (hasTradeSeal()?'<section class="fp-wiz-vt-section"><h4>Selo de Troca</h4><p>Saldo: <strong>'+state.trade.seal+' VT</strong> · 0,5 Carga fixa. Compras debitam o selo primeiro; mercadorias coletadas ficam separadas. Sem taxa na concessão inicial ou compra.</p></section>':'<section class="fp-wiz-vt-section"><h4>Distribuição inicial dos recursos</h4><p>São cinco recursos de Grau 1; a distribuição inicial sugerida é de 4 unidades para cada. Você pode alterá-la antes da primeira compra.</p><div class="fp-wiz-vt-grid">'+resources+'</div>'+
+ '<div class="fp-wiz-vt-actions"><strong>'+sum+(editable?' / '+LEGACY_STARTING_VT+' VT distribuídos':' VT restantes')+'</strong>'+(editable?'<button type="button" data-action="wizard-vt-allocate"'+(sum!==LEGACY_STARTING_VT?' disabled':'')+'>Confirmar distribuição</button>':'<span>Distribuição já consolidada.</span>')+'</div></section>')+
+ starterPackMarkup()+
  '<section class="fp-wiz-vt-section"><h4>Comprar itens G1</h4><p>Os preços e alcances do catálogo são <strong>PROPOSTOS</strong> para playtest; não há equipamento gratuito presumido.</p>'+
-  '<div class="fp-purchase-load fp-purchase-load-'+currentLoadStatus+'"><strong>Carga atual: '+pad(loadUsed())+' / '+capacity()+' Cargas ('+pad(currentPercent)+'%) · '+loadStatus(loadPercent())+'</strong><small>Capacidade total = 8 + Força + ⌊Vigor / 2⌋. As prévias descontam os recursos gastos no escambo.</small></div>'+
- '<label class="fp-wiz-shop-preferred">Recurso usado primeiro na troca <select data-wizard-trade-preferred>'+
+  '<div class="fp-purchase-load fp-purchase-load-'+currentLoadStatus+'"><strong>Carga atual: '+pad(loadUsed())+' / '+capacity()+' Cargas ('+pad(currentPercent)+'%) · '+loadStatus(loadPercent())+'</strong><small>Capacidade total = 8 + Força + ⌊Vigor / 2⌋. O selo mantém 0,5 Carga; apenas mercadorias físicas gastas reduzem a Carga.</small></div>'+
+ '<label class="fp-wiz-shop-preferred">Mercadoria preferencial após o selo <select data-wizard-trade-preferred>'+
  RESOURCES.map(([k,name])=>'<option value="'+k+'"'+(wizardTradePreferred===k?' selected':'')+'>'+esc(name)+'</option>').join("")+'</select></label>'+
  '<div class="fp-shop-filters-wrap">'+filters+'<span class="fp-filter-count">'+visible.length+' opções</span></div><div class="fp-wiz-shop-catalog">'+(items||'<p>Nenhum item encontrado com esses filtros.</p>')+'</div></section>'+
  '<section class="fp-wiz-vt-section"><h4>Seus itens iniciais</h4>'+handPanelMarkup()+'<div class="fp-wiz-owned-list">'+owned+'</div></section>'+
@@ -4217,7 +4296,7 @@ function wizardReview(){
   '<div class="fp-wiz-reminder"><strong>'+initialXP()+' XP iniciais · orçamento compartilhado</strong>'+
   '<p>Atributos: '+x.attributes+' XP · Formação: '+x.training+' XP · Perícias: '+x.skills+' XP · saldo: '+x.free+' XP. Ao menos um Atributo e um Conhecimento ou Prática precisam alcançar Grau 1.</p></div>'+
   '<div class="fp-wiz-reminder"><strong>Patrimônio inicial · '+walletValue()+' VT restantes</strong>'+
-  '<p>20 VT experimentais para escambo. Itens adquiridos: '+(state.items.length?state.items.map(it=>esc(it.name)).join(", "):"nenhum")+'. É possível começar sem equipamentos comprados.</p></div>'+
+  '<p>'+state.trade.initial+' VT iniciais. Itens adquiridos: '+(state.items.length?state.items.map(it=>esc(it.name)).join(", "):"nenhum")+'. É possível começar sem equipamentos comprados.</p></div>'+
   '<div class="fp-purchase-load fp-purchase-load-'+(loadPercent()>=100?"over":"normal")+'"><strong>Revisão de carga: '+pad(loadUsed())+' / '+capacity()+' Cargas ('+pad(loadPercent())+'%) · '+loadStatus(loadPercent())+'</strong><small>Confira o peso antes de concluir o personagem. Itens transportados e recursos de troca contam na carga.</small></div>';
 }
 function wizardOverview(){
@@ -5564,13 +5643,13 @@ function renderTrade(){
    elements.map(x=>'<option value="'+esc(x)+'"'+(x===state.elementalCrystal.element?" selected":"")+'>'+esc(x||"Escolha o elemento")+'</option>').join("")+
    '</select></label>':'<span>Sem Cristal Elemental inicial. Adquira Criar Item de Foco e Magia para receber um.</span>';
  }
- const canAllocate=!state.trade.purchases.length&&!state.trade.collected;
+ const canAllocate=!hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected;
  const draftSum=RESOURCES.reduce((n,[k])=>n+Number(tradeDraft[k]||0),0);
- $("trade-allocate").innerHTML=RESOURCES.map(([key,name])=>
+ $("trade-allocate").innerHTML=hasTradeSeal()?'<p>Patrimônio inicial no Selo de Troca. Recursos coletados são separados.</p>':RESOURCES.map(([key,name])=>
   '<label class="fp-trade-resource">'+name+'<input type="number" min="0" max="'+STARTING_VT+'" step="1" data-trade-draft="'+key+'" value="'+tradeDraft[key]+'"'+(canAllocate?"":" disabled")+'></label>').join("")+
-  '<div class="fp-trade-actions"><small>'+draftSum+' / '+STARTING_VT+' VT distribuídos'+(canAllocate?". Altere como preferir antes da primeira compra.":". Distribuição inicial bloqueada após a primeira compra.")+'</small>'+
-  (canAllocate?'<button type="button" class="fp-secondary" data-action="trade-allocate"'+(draftSum!==STARTING_VT?" disabled":"")+'>Confirmar distribuição</button>':"")+'</div>';
- $("trade-wallet").innerHTML=RESOURCES.map(([key,name])=>
+  '<div class="fp-trade-actions"><small>'+draftSum+' / '+LEGACY_STARTING_VT+' VT distribuídos'+(canAllocate?". Altere como preferir antes da primeira compra.":". Distribuição inicial bloqueada após a primeira compra.")+'</small>'+
+  (canAllocate?'<button type="button" class="fp-secondary" data-action="trade-allocate"'+(draftSum!==LEGACY_STARTING_VT?" disabled":"")+'>Confirmar distribuição</button>':"")+'</div>';
+ $("trade-wallet").innerHTML=(hasTradeSeal()?'<span class="fp-trade-token">Selo de Troca <b>'+state.trade.seal+' VT</b> · 0,5 Carga</span>':"")+RESOURCES.map(([key,name])=>
   '<span class="fp-trade-token">'+esc(name)+' <b>'+state.trade.resources[key]+'</b></span>').join("");
  const listOptions=(options,value)=>options.map(([id,label])=>'<option value="'+id+'"'+(id===value?' selected':'')+'>'+esc(label)+'</option>').join("");
  $("trade-shop-type").innerHTML=listOptions(EQUIPMENT_FAMILIES,tradeShopType);
@@ -5622,11 +5701,7 @@ function buyElementalStone(element=$("stone-element")?.value,preferred=$("shop-p
  if(price>walletValue()){toast("VT insuficiente para a pedra escolhida.");return;}
  if(state.trade.stones.length>=150||state.trade.purchases.length>=150){toast("Limite de registros do comércio atingido.");return;}
  if(!confirm("Comprar Pedra Elemental de "+element+" por "+price+" VT? Preço experimental da mesa; esta compra não concede Perícia, magia ou efeito automaticamente."))return;
- const res={...state.trade.resources},order=[preferred,...RESOURCES.map(([k])=>k)].filter((x,i,a)=>a.indexOf(x)===i);
- let due=price;
- for(const k of order){if(!Object.hasOwn(res,k))continue;const used=Math.min(res[k],due);res[k]-=used;due-=used;}
- if(due)throw Error("Saldo de recursos inconsistente; compra cancelada.");
- state.trade.resources=res;
+ Object.assign(state.trade,debitTrade(price,preferred));
  state.trade.stones.push({element,price});
  state.trade.purchases.push({name:"Pedra Elemental de "+element,price});
  save();render();toast("Pedra de "+element+" adquirida por "+price+" VT. Efeitos seguem requisitos de Perícia e foco.");
@@ -5656,15 +5731,11 @@ function buyCatalogItem(catalogName=$("shop-items")?.value,preferred=$("shop-pre
  const preview=purchaseLoadPreview(item,price);
   const risk=preview.status==="over"?"\nATENÇÃO: após esta compra ficará em SOBRECARGA: −2E e metade do deslocamento.":
    "";
-  if(!confirm("Comprar "+item.name+(item.kitContainer?" + "+item.kitContainer+" + 20 projéteis":"")+(mix?" ("+Object.entries(mix).map(([k,v])=>v+" "+k).join(", ")+")":"")+" por "+price+" VT em recursos de Grau 1?"+
+  if(!confirm("Comprar "+item.name+(item.kitContainer?" + "+item.kitContainer+" + 20 projéteis":"")+(mix?" ("+Object.entries(mix).map(([k,v])=>v+" "+k).join(", ")+")":"")+" por "+price+" VT ?"+
    "\nCarga após compra: "+pad(preview.after)+" / "+preview.max+" Cargas ("+pad(preview.percent)+"%) · "+preview.balance+
-   "\nInclui o peso do item e desconta o peso dos recursos gastos."+risk+"\nDeseja confirmar?"))return;
- const res={...state.trade.resources},order=[preferred,...RESOURCES.map(([key])=>key)].filter((x,i,a)=>a.indexOf(x)===i);
- let due=price;
- for(const k of order){if(!Object.hasOwn(res,k))continue;const used=Math.min(res[k],due);res[k]-=used;due-=used;}
- if(due)throw Error("Falha no cálculo de recursos; compra cancelada.");
- if(state.items.length+purchaseItems.length>150){toast("Inventário cheio.");return;}
- state.trade.resources=res;
+   "\nInclui a Carga do item; o Selo de Troca mantém sua Carga fixa."+risk+"\nDeseja confirmar?"))return;
+ if(state.items.length+purchaseItems.length>150||state.trade.purchases.length>=150){toast("Limite de inventário ou compras atingido.");return;}
+ Object.assign(state.trade,debitTrade(price,preferred));
  state.trade.purchases.push({name:item.name+(item.kitContainer?" (kit)":""),price});
  state.items.push(...purchaseItems);
  const bought=purchaseItems[0],didEquip=equipAfter&&handItem(bought)&&setItemPosition(bought,"hands");
@@ -6105,15 +6176,16 @@ function onClick(event){
  case "roll":roll();break;
  case "wizard-vt-allocate":
  case "trade-allocate":{
-  if(state.trade.purchases.length||state.trade.collected)return;
+  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected)return;
   const total=RESOURCES.reduce((n,[k])=>n+Number(tradeDraft[k]||0),0);
-  if(total!==STARTING_VT){toast("Distribua exatamente "+STARTING_VT+" VT entre os recursos comuns.");return;}
+  if(total!==LEGACY_STARTING_VT){toast("Distribua exatamente "+LEGACY_STARTING_VT+" VT entre os recursos comuns.");return;}
   state.trade.resources={...tradeDraft};render();save();toast("Composição dos recursos iniciais atualizada.");break;
  }
  case "trade-buy":buyCatalogItem();break;
  case "trade-buy-equip":buyCatalogItem(undefined,undefined,true);break;
  case "wizard-buy-equip":if(viewMode==="builder"&&wizardStep===2)buyCatalogItem(button.dataset.item,wizardTradePreferred,true);break;
  case "stone-buy":buyElementalStone();break;
+ case "wizard-buy-starter-pack":buyStarterPack(button.dataset.pack);break;
  case "wizard-buy-item":if(viewMode==="builder"&&wizardStep===2)buyCatalogItem(button.dataset.item,wizardTradePreferred);break;
  case "wizard-shop-category":{
   if(viewMode!=="builder"||wizardStep!==2||!["all","weapon","firearm","armor","shield"].includes(button.dataset.category))break;
@@ -6261,19 +6333,19 @@ function onChange(event){
  }
 
  if(el.dataset.wizardVtDraft!==undefined){
-  if(state.trade.purchases.length||state.trade.collected)return;
+  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected)return;
   const k=el.dataset.wizardVtDraft;
   if(!RESOURCES.some(([key])=>key===k))return;
-  tradeDraft[k]=clamp(Math.floor(el.value),0,STARTING_VT);renderWizard();return;
+  tradeDraft[k]=clamp(Math.floor(el.value),0,LEGACY_STARTING_VT);renderWizard();return;
  }
  if(el.dataset.wizardTradePreferred!==undefined){
   if(!RESOURCES.some(([k])=>k===el.value))return;
   wizardTradePreferred=el.value;wizardPersist();renderWizard();return;
  }
  if(el.dataset.tradeDraft!==undefined){
-  if(state.trade.purchases.length||state.trade.collected)return;
+  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected)return;
   const k=el.dataset.tradeDraft;if(!RESOURCES.some(x=>x[0]===k))return;
-  tradeDraft[k]=clamp(Math.floor(el.value),0,STARTING_VT);
+  tradeDraft[k]=clamp(Math.floor(el.value),0,LEGACY_STARTING_VT);
   renderTrade();return;
  }
  if(el.dataset.stonePrice){
