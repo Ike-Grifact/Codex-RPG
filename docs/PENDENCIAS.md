@@ -258,3 +258,5 @@ PENDENTE: capacidade do Revólver, dado-base do Mosquete, parâmetros não aprov
 RESOLVIDO: requisito Atletismo 1 em vez de Agilidade 1; possibilidade de arremessar corpos exceto Gigantes; alcance corporal por categoria da armadura 6/4/2 m. PENDENTE: resistência, custo/ação e dano de colisão/queda, corpos sem armadura, classificação de objetos sem peso, alcance excedente para corpos; manter pendências antigas de alojamento e alcance excedente de armas após +3 m. Automação é tarefa técnica.
 
 03/12/2026 — RESOLVIDO: arremessar criaturas não requer Agarrado; Provocar precisa ser renovado a cada rodada; custo/tipo de Disparo Tático e Golpe Traumático reafirmados. Resistência ao arremesso, colisão e demais parâmetros ainda em revisão. PR #257 contém decisão aprovada sobre fundas, ainda não publicada na main.
+
+03/12/2026 — RESOLVIDO: Bênção e Aflição duram 1 rodada, não 1 turno próprio, também quando combinadas com Veneno. Preservar as demais durações e categorias. Contagem operacional exata e reaplicação com intensidade diferente não detalhadas; não reabrir a duração aprovada.
