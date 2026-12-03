@@ -174,9 +174,12 @@ export function importSiteData(payload, characterType = "character") {
     actor.system.notes = [actor.system.notes, "Perícias do site sem equivalente automatizado: " + unknown.join(", ")]
       .filter(Boolean).join("\n").slice(0, 5000);
   }
-  const items=validEntries(raw.items,100);
+  if(raw.pending)throw Error("Finalize a rolagem no site antes de importar.");
+  if(Array.isArray(raw.items)&&raw.items.length>150)throw Error("Inventário acima do limite de 150 itens.");
+  const items=validEntries(raw.items,150);
   const historicalItems=items.filter(bardEffectItem);
-  const codexFlags={...actor.flags?.["codex-rpg-foundry"],imported:true,sourceTrade:structuredClone(raw.trade??{})};
+  const {items:originalItems,pending:originalPending,...webSource}=structuredClone(raw);
+  const codexFlags={...actor.flags?.["codex-rpg-foundry"],imported:true,sourceTrade:structuredClone(raw.trade??{}),webSource};
   if(historicalItems.length)codexFlags.bardLegacy={...codexFlags.bardLegacy,items:structuredClone(historicalItems)};
   return [{...actor,flags:{"codex-rpg-foundry":codexFlags},
     items:[...items.filter(item=>!bardEffectItem(item)).map(webItem),...tradeItems(raw.trade?.resources)]}];
