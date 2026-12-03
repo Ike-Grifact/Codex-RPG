@@ -142,8 +142,8 @@ const SKILLS=[
  ],
  [
   "provocacao-sofisticada",
-  "Provocação Sofisticada",
-  "Influência 2; 1 XP. O texto atual repete Provocar básico. Benefício adicional PENDENTE; não acumula Vantagens ou Desvantagens.",
+  "Provocação Planejada",
+  "Influência 2; 1 XP. Durante a provocação, elimina a Vantagem do inimigo ao atacar você e concede +1A ao atacar o alvo provocado. Renove com sucesso a cada rodada para manter o efeito; o bônus não acumula.",
   1
  ],
  [
@@ -419,7 +419,7 @@ const SKILLS=[
  [
   "disparo-violento",
   "Disparo Violento",
-  "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso. Não aceita arremesso leve. Ativação própria é paga inclusive em crítico.",
+  "Perícia ativa. Antes de rolar, gaste 1 Coragem; ao acertar, derrube o adversário e empurre-o 4 m. Use com arcos longos, bestas de duas mãos (incluindo bestas pesadas), fundas ou armas médias e pesadas arremessadas com a Perícia em Arremesso. Não se aplica a zarabatanas. A falha não devolve a Coragem; o crítico não dispensa a ativação.",
   1
  ],
  [
