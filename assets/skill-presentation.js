@@ -232,6 +232,12 @@ const metadata={
   "cost": "1 Coragem antes de rolar",
   "icon": "categoria-disparos"
  },
+ "golpe-traumatico": {
+  "id": "golpe-traumatico",
+  "type": "Ativa",
+  "cost": "1 Coragem antes de rolar",
+  "icon": "arma-espada"
+ },
  "disparo-tatico": {
   "id": "disparo-tatico",
   "type": "Ativa",
