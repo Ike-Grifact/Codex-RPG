@@ -2077,6 +2077,8 @@ Consulte [Vantagens e Desvantagens](../mecanicas/vantagens-e-desvantagens.html#t
 
 ### Armas de fogo
 
+**Regra atual — 03/12/2026:** Preencha primeiro os espaços livres da pilha de Disciplina + Atributo até nove dados. Se restarem dados da munição, substitua dados inferiores do Atributo por dados superiores da arma, sem substituir Disciplina, repetir dados da reserva, exceder nove rolados ou incluir mais de um d20. A substituição não consome munição adicional; o disparo segue seu consumo normal. A retenção do Marco não muda. A Perícia em Armas de Fogo exige Disciplina 2 + Destreza 2 + Engenharia 1 (3 XP); Fuzileiro é a racial Humano (0 XP). A Especialização em Armas de Fogo Pesadas (1 XP) exige Disciplina 3 + Engenharia 3 + Disciplina Avançada + Destreza 4 + Força 2. Consulte o Livro HTML para o catálogo e as demais regras atualizadas; referências históricas abaixo não substituem a decisão mais recente.
+
 Armas de fogo dependem de **munição por calibre, carregador, disparos consumidos, recarga, alcance e recuo**. Armas suscetíveis a travamento podem travar com **Temor predominante**, e não qualquer Temor; limpar travamento exige Engenharia pertinente sem usar dados da própria arma. **Revólver não trava.**
 
 | Arma | Grau definido | Características em desenvolvimento |
