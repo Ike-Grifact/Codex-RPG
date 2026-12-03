@@ -229,13 +229,13 @@ const metadata={
  "disparo-violento": {
   "id": "disparo-violento",
   "type": "Ativa",
-  "cost": "1 Coragem",
+  "cost": "1 Coragem antes de rolar",
   "icon": "categoria-disparos"
  },
  "disparo-tatico": {
   "id": "disparo-tatico",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Ativa",
+  "cost": "1 Coragem antes de rolar",
   "icon": "categoria-disparos"
  },
  "pericia-em-armas-de-fogo": {
