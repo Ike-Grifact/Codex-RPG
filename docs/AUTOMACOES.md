@@ -378,3 +378,7 @@ IMPLEMENTAÇÃO EDITORIAL na branch revisao/armas-fogo-furtividade-20261203: Liv
 
 ## 03/12/2026 — Peso das armaduras em testes físicos
 IMPLEMENTADO editorialmente no Livro do Jogador HTML e na referência de Vantagens e Desvantagens: condições por peso em Furtividade e Atletismo, com +1T apenas em Furtividade nas armaduras Média, Pesada e Muito Pesada. Automação nos roladores e comparador NÃO IMPLEMENTADA/VALIDADA nesta etapa. Não confundir merge com publicação ou validação de navegador.
+
+
+## 03/12/2026 — Nome e bloco de Especialização em Armas de Fogo
+Correção editorial e de apresentação: ID e permalink preservados; especialização de 1 XP no bloco Longo Alcance do mapa e catálogo público, Fuzileiro racial separado. Sem alteração de requisitos ou automação de combate. Validação de navegador pendente.
