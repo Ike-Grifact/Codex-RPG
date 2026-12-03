@@ -25,7 +25,7 @@ export function confirmPurchase({entry,load}){
  return foundry.applications.api.DialogV2.confirm({
   window:{title:"Comprar equipamento"},
   content:"<p>"+entry.quantity+" × "+escapeHTML(entry.name)+" · "+entry.total+" VT</p>"+
-   "<p>"+purchaseCaption(load)+"</p>"+(load.warning?'<p class="codex-warning"><strong>'+warning(load)+"</strong></p>":""),
+   (entry.components?"<p>"+entry.components.map(escapeHTML).join(" + ")+"</p>":"")+"<p>"+purchaseCaption(load)+"</p>"+(load.warning?'<p class="codex-warning"><strong>'+warning(load)+"</strong></p>":""),
   yes:{label:"Confirmar compra"},no:{label:"Cancelar"},rejectClose:false
  });
 }
