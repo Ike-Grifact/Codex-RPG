@@ -7,6 +7,7 @@ on:
       - 'foundry-prototype/**'
       - '.github/workflows/foundry-package.yml'
   push:
+    branches: [integracao/fichas-site-foundry-v14]
     tags:
       - 'foundry-v*'
       - 'foundry-playtest-v*'
@@ -28,6 +29,11 @@ jobs:
           node-version: '24'
       - name: Instalar ferramentas de Compendium
         run: npm ci --prefix foundry-prototype --ignore-scripts
+      - name: Gerar compêndios atuais em checkout descartável
+        run: |
+          node foundry-prototype/scripts/sync-equipment-catalog.mjs
+          node -e "require('node:fs').rmSync('foundry-prototype/packs',{recursive:true,force:true})"
+          node foundry-prototype/scripts/build-compendiums.mjs
       - name: Testar regras e instalador
         run: node --test 'foundry-prototype/tests/*.test.mjs'
 
@@ -39,6 +45,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Instalar ferramentas de Compendium
+        run: npm ci --prefix foundry-prototype --ignore-scripts
+      - name: Gerar compêndios atuais em checkout descartável
+        run: |
+          node foundry-prototype/scripts/sync-equipment-catalog.mjs
+          node -e "require('node:fs').rmSync('foundry-prototype/packs',{recursive:true,force:true})"
+          node foundry-prototype/scripts/build-compendiums.mjs
       - name: Montar e verificar o pacote
         run: |
           set -euo pipefail
