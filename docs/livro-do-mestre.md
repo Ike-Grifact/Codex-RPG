@@ -425,7 +425,7 @@ Consulte [Mecânicas — Perigos ambientais](../mecanicas/perigos-ambientais.htm
 
 - **Fontes:** **Influência + Apresentação**; terceira fonte só com Perícia válida que permita combinação.
 - **Áreas:** **8 × 8**, rolagem normal; **16 × 16**, **Desvantagem**; **32 × 32**, **Desvantagem Absoluta**.
-- **Um único teste:** escolher a área antes da rolagem, resolver os símbolos e comparar **o mesmo resultado final com a DE de cada inimigo dentro dela**. Cada inimigo com DE **igual ou inferior** fica provocado durante **uma rodada**; os demais não. Vantagens, Desvantagens crescentes/decrescentes e Perícias integram o teste.
+- **Um único teste:** escolher a área antes da rolagem, resolver os símbolos e comparar **o mesmo resultado final com a DE de cada inimigo dentro dela**. Cada inimigo com DE **igual ou inferior** fica provocado durante **uma rodada**; os demais não. Renove a provocação com sucesso a cada rodada para manter o efeito. Vantagens, Desvantagens crescentes/decrescentes e Perícias integram o teste.
 - **Pavor não multiplica pelo número de alvos.** A rolagem gera seus símbolos uma vez; na continuidade atual, **dados descartados não geram Pavor**. Não duplicar 1P em dez inimigos.
 - **PENDENTE:** unidade/geometria das áreas e procedimento de distribuição de Pavor entre reservas locais elegíveis, sem contagem duplicada.
 
@@ -683,4 +683,4 @@ Compra **1 XP**, requer **Disciplina 1 + Criar Item de Foco e Magia + Inteligên
 ## Progressão elemental e Detecção Elemental — v0.196–v0.203
 Água: G1 dano convencional, G2 Congelar instantaneamente sem custo-base, G3 Empurrar, G4 Ruptura. Terra: G1 dano convencional, G2 Empurrar/Ruptura/Sentido Sísmico (18×18 m), G3 enraizar/imobilizar/Cravar, G4 controle em área. G3/G4 preservam 1 Coragem e preparação vigente. Efeitos especiais não são automáticos. Detecção Elemental: 1 XP, Destreza 4 + Proteção 3 + Furtividade 2 + Proteção Avançada + Sentido Elemental; 1 Coragem na busca compatível, reserva faces correspondentes e rerrola as demais uma vez. Ver [Livro do Jogador](livro-do-jogador.md#furtividade-pratica) e [verbete](../pericias/deteccao-elemental.html).
 
-
+A provocação dura uma rodada e precisa ser renovada por uma nova provocação bem-sucedida a cada rodada para manter o efeito. Sem renovação, o efeito termina; os bônus e penalidades vinculados também terminam.
