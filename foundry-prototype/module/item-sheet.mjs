@@ -14,7 +14,7 @@ export class CodexEquipmentSheet extends foundry.applications.api.HandlebarsAppl
   ctx.equipment={
    isFocus:s.kind==="focus",focusCharges:focusCharges(this.item),
    pricePending:this.item.getFlag('codex-rpg-foundry','pricePending')===true,
-   catalogState:this.item.getFlag('codex-rpg-foundry','catalogState')||(s.legacy?'LEGADO':s.status),catalogLoad:s.load,hasCatalogLoad:s.load!=null, hands:s.hands,ammoFamily:s.ammoFamily,kitPriceVT:s.kitPriceVT,kitContainer:s.kitContainer,kitAmmo:s.kitAmmo,storageCapacity:s.storageCapacity,
+   catalogState:this.item.getFlag('codex-rpg-foundry','catalogState')||(s.legacy?'LEGADO':s.status),sealItem:s.kind==="seal",sealVT:s.sealVT,catalogLoad:s.load,hasCatalogLoad:s.load!=null, hands:s.hands,ammoFamily:s.ammoFamily,kitPriceVT:s.kitPriceVT,kitContainer:s.kitContainer,kitAmmo:s.kitAmmo,storageCapacity:s.storageCapacity,
    armorCondition:s.kind==='armor'?({'muito-leve':'Legado: conferir migração para Leve.',leve:'Furtividade e Atletismo: nenhuma condição por peso.',medio:'Furtividade e Atletismo: Desvantagem (−1A); Furtividade: +1 Temor.',pesado:'Furtividade e Atletismo: Desvantagem Absoluta (−1E); Furtividade: +1 Temor.','muito-pesado':'Furtividade e Atletismo: Desvantagem Extrema (−2E); Furtividade: +1 Temor.'})[s.category]:'',
    canMigrateArmor:game.user.isGM&&!!catalogArmorMigration(this.item),
    name:this.item.name,dieIcon:dieSvg(s.die),img:this.item.img,kind:s.kind,grade:s.grade,weight:s.weight,
