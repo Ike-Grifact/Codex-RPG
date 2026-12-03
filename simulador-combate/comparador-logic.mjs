@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-g6-crit4";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-g6-crit4";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-tecnicas-independentes";
+import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-tecnicas-independentes";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -201,7 +201,8 @@ export function rollProvenance(rolled,ids,options={}){
 export function selectedActiveSkill(c,id){
  if(!id)return null;
  if(!isHumanoidKind(c?.kind)||!c?.skills?.includes(id))return null;
- if(id==="espalhar-golpe"&&(Number(c.practices?.armas_conjuracao||0)<2||Number(c.attributes?.agilidade||0)<1||Number(c.attributes?.destreza||0)<1||!c.skills.includes("golpe-fulminante")))return null;
+ if(id==="espalhar-golpe"&&(Number(c.practices?.armas_conjuracao||0)<2||Number(c.attributes?.agilidade||0)<1||Number(c.attributes?.destreza||0)<1))return null;
+ if(id==="disparo-multiplo"&&(Number(c.practices?.armas_conjuracao||0)<2||Number(c.attributes?.agilidade||0)<2||Number(c.attributes?.destreza||0)<2||!["armas-longo-alcance","maestria-arremesso-armas"].some(k=>c.skills.includes(k))))return null;
  if(id==="golpe-fulminante"&&(Number(c.practices?.armas_conjuracao||0)<2||Number(c.attributes?.forca||0)<2||!["armas-leves","armas-medias","armas-pesadas","pugilismo"].some(k=>c.skills.includes(k))))return null;
  // Uma compra antiga permanece na ficha, mas Artista Marcial não ativa sem Atletismo 1.
  if(id==="artista-marcial"&&
