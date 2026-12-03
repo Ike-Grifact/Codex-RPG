@@ -396,3 +396,5 @@ Correção editorial e de apresentação: ID e permalink preservados; especializ
 03/12/2026 — Bênção e Aflição: duração de 1 rodada sincronizada no Livro HTML, Mecânicas, verbetes e Markdown. NÃO IMPLEMENTADA a aplicação/expiração automática desses efeitos no comparador; entrada de modificadores externos permanece manual. Não alterar Graus adquiridos nem valores derivados. Foundry inalterado.
 
 03/12/2026 — Arremesso sem armadura: regra de categoria Leve (6 m) registrada no Livro HTML, verbete e SRD. Arremesso corporal continua NÃO IMPLEMENTADO no comparador; nenhuma mudança em outras categorias de peso ou defesas.
+
+03/12/2026 — Deslocamento Forçado: princípio de resistência apenas diante de perigo e arremesso ofensivo convencional registrados no Livro HTML e Mecânicas. NÃO IMPLEMENTADA resolução de colisão, arremesso corporal ou deslocamentos perigosos; regras específicas de queda permanecem manuais. Nenhuma mudança de motor, Foundry ou custos.
