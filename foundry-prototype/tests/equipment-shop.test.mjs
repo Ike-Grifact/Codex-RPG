@@ -126,3 +126,25 @@ test("a armadura equipada define o peso tático, independentemente do peso na mo
  assert.equal(armorWeightLabel(actor),'Sem armadura');
  assert.equal(carriedWeight(actor),1.25);
 });
+
+test("seis pacotes de longo alcance debitam o total e criam componentes distintos",()=>{
+ const actor=fixture();
+ const rows=G1_CATALOG.filter(row=>row.kitContainer);
+ assert.equal(rows.length,6);
+ for(const row of rows){
+  const plan=purchasePlan(actor,{id:"pacote-teste",name:row.name,quantity:1,mode:"kit"});
+  assert.equal(plan.entry.total,row.kitPriceVT);
+  assert.equal(plan.entry.balanceAfter,20-row.kitPriceVT);
+  assert.deepEqual(plan.entry.components,[row.name,row.kitContainer,row.kitAmmo]);
+  const parts=plan.items.slice(5);
+  assert.equal(parts.length,3);
+  assert.equal(parts[1].system.ammo.value,0);
+  assert.equal(parts[2].system.ammo.value,20);
+  assert.equal(parts[1].system.ammoFamily,row.ammoFamily);
+  assert.equal(parts[2].system.ammoFamily,row.ammoFamily);
+  assert.ok(Math.abs(plan.load.added-carriedWeight({items:parts}))<1e-10);
+  assert.equal(walletValue(actor),20);
+ }
+ assert.throws(()=>purchasePlan(actor,{id:"pacote-invalido",name:"Espada Curta",quantity:1,mode:"kit"}),/Pacote/);
+ assert.throws(()=>purchasePlan(actor,{id:"pacote-caro",name:"Arco Curto",quantity:2,mode:"kit"}),/insuficientes/);
+});
