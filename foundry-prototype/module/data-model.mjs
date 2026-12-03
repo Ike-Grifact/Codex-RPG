@@ -55,7 +55,7 @@ export class CodexEquipmentData extends foundry.abstract.TypeDataModel {
   hands:new F.NumberField({integer:true,min:0,max:2,nullable:true,initial:null}),load:new F.NumberField({min:0,nullable:true,initial:null}),
   ammoFamily:t(),ammoRole:t(),ammoTypes:new F.ArrayField(t(),{initial:[]}),ammoLotWeight:new F.NumberField({min:0,nullable:true,initial:null}),
   kitContainer:t(),kitAmmo:t(),kitPriceVT:new F.NumberField({integer:true,min:0,nullable:true,initial:null}),
-  status:t(),legacy:new F.BooleanField({initial:false}),priceBasis:t(),priceFormula:t(),aliases:new F.ArrayField(t(),{initial:[]}),includedItems:new F.ArrayField(t(),{initial:[]})
+  sealVT:nn(0),status:t(),legacy:new F.BooleanField({initial:false}),priceBasis:t(),priceFormula:t(),aliases:new F.ArrayField(t(),{initial:[]}),includedItems:new F.ArrayField(t(),{initial:[]})
  };}
 }
 export class CodexSkillData extends foundry.abstract.TypeDataModel {
