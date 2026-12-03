@@ -2145,7 +2145,7 @@ const same=(a,b)=>!!a&&!!b&&key(a)===key(b);
 const pad=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
 const getId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.floor(Math.random()*1e6);
 function defaultState(){return{
- schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
+ schema:"codex-html-playtest-v1",exchangeId:"",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
@@ -2394,6 +2394,7 @@ function load(){
 function normalize(v){
  const s=defaultState();
  if(!v||typeof v!=="object")return s;
+ s.exchangeId=typeof v.exchangeId==="string"&&/^[a-zA-Z0-9_-]{1,100}$/.test(v.exchangeId)?v.exchangeId:"";
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -5713,7 +5714,8 @@ function demo(){
  return s;
 }
 function download(){
- const blob=new Blob([JSON.stringify({schema:"codex-html-playtest-v1",exportedAt:new Date().toISOString(),character:state},null,2)],{type:"application/json"});
+ if(!state.exchangeId){state.exchangeId=getId();save();}
+ const blob=new Blob([JSON.stringify({schema:"codex-html-playtest-v1",exportedAt:new Date().toISOString(),exchange:{version:1,source:"site",id:state.exchangeId},character:state},null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="codex-ficha-prototipo.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);
 }
 function fromCreator(v){
@@ -5749,7 +5751,31 @@ function fromCreator(v){
 }
 async function importFile(file){
  try{const txt=await file.text();if(txt.length>2500000)throw Error("Arquivo muito grande.");
-  const input=JSON.parse(txt),raw=input.character||input;
+  const input=JSON.parse(txt.replace(/^\uFEFF/,"")),raw=input.character||input;
+  if(input.exchange&&input.exchange.version!==1)throw Error("Versão de intercâmbio não suportada.");
+  if(input.exchange?.source==="foundry"){
+   if(NPC_MODE||raw?.schema!=="codex-html-playtest-v1")throw Error("Use o criador de personagens jogadores para importar esta ficha.");
+   const checked=normalize(raw),issues=[];
+   for(const key of ["life","courage","xpEarned","legacyXPRefund","level","race"]){
+    if(raw[key]!==undefined&&raw[key]!==checked[key])issues.push(key+": "+raw[key]+" → "+checked[key]);
+   }
+   const missing=(Array.isArray(raw.skills)?raw.skills:[]).filter(id=>!checked.skills.includes(id));
+   if(missing.length)issues.push("Perícias não reconhecidas ou migradas: "+missing.join(", "));
+   const byId=new Map(checked.items.map(i=>[i.id,i]));
+   for(const item of raw.items??[]){
+    const next=byId.get(item.id);
+    if(!next){issues.push("Item não reconhecido: "+item.name);continue;}
+    const fields=["grade","qty","hp","max","durability","durabilityMax","ammoRemaining","focusCharges","equipped","weight","die","storageCapacity","packSize","type","priceVT","category","range"];
+    const changed=fields.filter(k=>item[k]!==undefined&&item[k]!==next[k]);
+    if(changed.length)issues.push(item.name+": "+changed.join(", "));
+   }
+   for(const group of ["attributes","knowledges","practices"]){
+    for(const [key,value] of Object.entries(raw[group]??{}))if(checked[group]?.[key]!==value)issues.push(group+"/"+key+": "+value+" → "+checked[group]?.[key]);
+   }
+   const sourceWarnings=Array.isArray(input.exchange.warnings)?input.exchange.warnings.filter(w=>typeof w==="string").slice(0,20).map(w=>w.slice(0,300)):[];
+   const message=["Importar como NOVA ficha? Nenhuma ficha existente será substituída. Guarde o JSON original do Foundry.",...sourceWarnings,...(issues.length?["Diferenças detectadas pela normalização do site:",...issues.slice(0,30),...(issues.length>30?["Outras "+(issues.length-30)+" diferenças."]:[])]:[])].join("\n\n");
+   if(!confirm(message))return;
+  }
   const isNew=raw.schema==="codex-html-playtest-v1";
   const v=isNew?raw:fromCreator(input);
   if(!NPC_MODE){
