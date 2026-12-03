@@ -53,7 +53,7 @@ Referência principal: [SRD Playtest Nível 1 v1.0](srd-playtest-nivel-1-v1.0.md
 
 **Levantar Escudo não é reação.** O defensor usa **sua ação**, rola **Disciplina** e escolhe os dados mantidos; **Êxitos + Pavor válidos mantidos** formam a **Integridade simbólica extra de bloqueio**, sujeita às equivalências de desgaste de escudos (**1E anula 1E ou 2P; 1P anula 1P; 2P anulam 1E**). Antecipar não concede Integridade automática. O personagem pode **mover-se normalmente** com o escudo erguido, mas atacar encerra a postura.
 
-**Primeiro ataque frontal:** o escudo físico cobre **somente a frente**, protege o defensor contra o primeiro ataque frontal e é **abaixado após essa resolução**, mesmo se o golpe falhar. Dano excedente vai à **armadura** e então à **Vida**. Escudo físico levantado anula **Ruptura de arma física** quando efetivamente bloqueia a frente; **Cravar** mantém a propriedade de danificar o escudo e atingir sua Durabilidade.
+**Primeiro ataque frontal:** o escudo físico cobre **somente a frente**, protege o defensor contra o primeiro ataque frontal e é **abaixado após essa resolução**, mesmo se o golpe falhar. Dano excedente vai à **armadura** e então à **Vida**. Escudo físico levantado anula **Ruptura de arma física** quando efetivamente bloqueia a frente; **Cravar** remove Integridade do escudo conforme os Êxitos mantidos e o destrói ao chegar a zero.
 
 **Escudo Arcano Psíquico:** anula **Ruptura de armas físicas**, mas não anula o dano do ataque. Quando conjurado como **círculo** ou **proteção pessoal/corpo a corpo**, cobre todas as direções; **parede linear** mantém cobertura conforme a própria forma. Preserva **duração de uma rodada**, custos, integridade simbólica E+P dos dados mantidos e a regra de ataques corpo a corpo originados por intruso dentro da área. **Ruptura de Água não é anulado** por essas defesas específicas contra Ruptura físico.
 
@@ -148,9 +148,9 @@ Verifique as necessidades a cada dia, mesmo sem um descanso longo válido. **Cad
 
 ### Debilitante — doenças, venenos e condições climáticas
 
-Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Doenças e condições climáticas adversas podem debilitar Atributos, Conhecimentos (memória) ou Práticas, inclusive vários simultaneamente, a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas causados por armas físicas poderão reduzir Práticas por meio de Perícias específicas. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
+Debilitante é o termo geral para efeitos que reduzem Graus de Aptidões. Cada doença debilita um Atributo individualmente, somente nos dados da rolagem, sem alterar Graus adquiridos, XP ou valores derivados. Condições climáticas adversas mantêm seu escopo a critério do Narrador. Para efeitos de combate, Bênção (Sagrado) eleva Atributos, Aflição (Trevas) reduz Atributos, venenos debilitantes reduzem Conhecimentos, e traumas físicos habilitados por Perícias específicas reduzem todas as Práticas em 1 Grau por ponto de Vida efetivamente perdido, até o Grau 0. Entorpecimento e atrofia podem descrever a manifestação narrativa, mas não constituem condições mecânicas separadas.
 
-Doenças e condições climáticas: o Narrador determina quais Aptidões são afetadas e a redução de 1 a 6 Graus conforme a intensidade da afecção.
+Doenças: o Narrador determina o Atributo afetado e a redução de 1 a 6 Graus; a recuperação ocorre em dias conforme o Grau e o tratamento. Clima: determine as Aptidões afetadas e a redução de 1 a 6 Graus; o efeito persiste até resolver a causa ambiental.
 
 Venenos debilitantes: cada aplicação reduz em 1 Grau o Conhecimento afetado pelo tipo de veneno produzido. Aplicações sucessivas acumulam a redução, e diferentes tipos podem combinar seus efeitos, atingindo Conhecimentos distintos.
 
@@ -478,7 +478,7 @@ Se B e C optarem por chamar D ou E em vez de A, cada um desses aliados participo
 
 **Inimigos únicos são Líderes de si mesmos.** Um chefe composto por três combatentes em um único corpo é uma exceção: o Narrador paga apenas 1P público no total para ativar os outros dois componentes na mesma ação conjunta, em vez de 2P. A primeira formação é gratuita em Antecipar; as seguintes seguem a progressão individual de A por componente convocado, sem autoantecipação. A ação conjunta dos três conta três turnos. A exceção considera o teto de Pavor local menor desses chefes e não aumenta esse teto nem altera seus valores cadastrados. Se não houver 1P público disponível, o chefe não pode usar seu Pavor local para substituir esse pagamento. A exceção não se estende a dois inimigos independentes, mesmo quando comandados pelo mesmo Líder.
 
-Perícias, magias e condições que indicam duração em **turnos** contam ações; as que indicam **rodadas** contam ciclos de turnos equivalentes ao total de combatentes. Não converter durações publicadas. **PENDENTE:** entradas/saídas de combatentes durante a rodada; ação conjunta que cruza o limite de rodada; expiração específica.
+Perícias, magias e condições que indicam duração em **turnos** contam ações; as que indicam **rodadas** contam ciclos de turnos equivalentes ao total de combatentes. Não converter durações publicadas. Ao entrar ou sair um combatente, recalcule a quantidade de turnos conforme os combatentes presentes; é possível pré-contar os jogadores. Em revisão: ação conjunta que cruza o limite de rodada e expiração específica.
 
 ### Combate Coordenado [DEFINIDO — SRD v0.120]
 
