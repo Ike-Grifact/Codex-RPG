@@ -2128,3 +2128,21 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-play-skills .fp-owned-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;}
 .fp-play-skills .fp-quick-skill{min-width:0;overflow-wrap:anywhere;}
 .fp-quick-skill a{display:inline-block;margin:4px 8px 4px 0;}
+
+/* Escolha de criação antes de iniciar ou substituir uma ficha. */
+.fp-creation-dialog{box-sizing:border-box;width:min(660px,calc(100% - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:24px;background:var(--fp-surface);color:var(--fp-text);border:1px solid var(--fp-gold);border-radius:16px;box-shadow:0 24px 80px #0008;overflow:auto}
+.fp-creation-dialog::backdrop{background:rgba(0,0,0,.65)}
+.fp-creation-dialog h2{font-family:Georgia,serif;font-size:clamp(23px,4vw,32px);font-weight:500;margin:8px 0}
+.fp-creation-dialog p{font-size:13px;line-height:1.5}
+.fp-creation-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.fp-creation-choice{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:18px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:12px}
+.fp-creation-choice:hover,.fp-creation-choice:focus-visible{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-creation-choice strong{font-family:Georgia,serif;font-size:21px;color:var(--fp-gold);font-weight:500}
+.fp-creation-choice span{font-size:13px;line-height:1.5}
+.fp-creation-choice small{font-size:11px;color:var(--fp-muted);margin-top:auto;line-height:1.5}
+#creation-mode-cancel{margin-top:16px}
+.fp-wiz-mode-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin-bottom:22px;border:1px solid var(--fp-stroke);border-left:3px solid var(--fp-gold);border-radius:10px;background:var(--fp-raised)}
+.fp-wiz-mode-top b{color:var(--fp-gold)}
+.fp-wiz-mode-top p{font-size:12px;margin-top:4px}
+.fp-wiz-mode-top .fp-wiz-view-switch{margin:0}
+@media(max-width:560px){.fp-creation-dialog{padding:16px}.fp-creation-options{grid-template-columns:1fr;gap:8px;margin:12px 0}.fp-creation-choice{padding:12px;gap:5px}.fp-wiz-mode-top{align-items:flex-start}.fp-wiz-mode-top .fp-wiz-view-switch{flex-wrap:wrap}}

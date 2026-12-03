@@ -4063,6 +4063,33 @@ function wizardSelectStep(next){
  wizardStep=next;wizardReached=Math.max(wizardReached,wizardStep);wizardPersist();renderWizard();
  $("builder-root").scrollIntoView?.({behavior:"smooth",block:"start"});
 }
+// Escolher o modo antes de criar/reiniciar evita alterar o rascunho ao cancelar.
+function openCreationMode(intent){
+ const dialog=$("creation-mode-dialog");
+ if(dialog.open)return;
+ dialog.dataset.intent=intent;
+ const reset=intent==="reset";
+ $("creation-mode-title").textContent=reset?"Reiniciar ficha":"Criar personagem";
+ $("creation-mode-warning").hidden=!reset;
+ dialog.showModal();
+}
+function resetCurrentSheet(wizard={}){
+ state=defaultState();resetPlayerView(wizard);wizardPersist();syncFields();render();save();
+ toast("Ficha atual reiniciada. As demais fichas foram preservadas.");
+}
+function confirmCreationMode(advanced){
+ const dialog=$("creation-mode-dialog");
+ if(!dialog.open)return;
+ const intent=dialog.dataset.intent;
+ if(!["new","reset"].includes(intent))return;
+ const wizard={version:6,advanced:!!advanced,step:0,reached:0};
+ dialog.close();
+ if(intent==="new"){
+  if(!createPlayerSheet(defaultState(),wizard))return;
+ }else resetCurrentSheet(wizard);
+ $("wizard-content").querySelector('[data-wizard-field="name"]')?.focus({preventScroll:true});
+ $("builder-root").scrollIntoView?.({block:"start"});
+}
 function chooseCreationMode(advanced){
  if(viewMode!=="builder"||state.creationLocked||state.pending||wizardStep!==0)return;
  wizardAdvanced=!!advanced;if(wizardAdvanced){wizardStarterPurchased="";wizardStarterAttribute="";wizardStarterTraining="";wizardStarterPhase="attr";}wizardPersist();renderWizard();
@@ -4348,6 +4375,8 @@ function renderWizard(){
  $("page-subtitle").textContent=show?
   (wizardAdvanced?"Criação avançada: XP e equipamentos em ordem livre.":"Criação guiada: o Codex Genético é o modo principal para Atributos, Conhecimentos, Práticas e Perícias."):
   "Criação, evolução, edição e rolagens em uma única ficha do Codex RPG.";
+ $("wizard-intro-guided").hidden=wizardAdvanced;
+ $("wizard-intro-advanced").hidden=!wizardAdvanced;
  if(!show)return;
  const sequence=wizardSequence(),stepIndex=sequence.indexOf(wizardStep);
  $("wizard-steps").innerHTML=sequence.map((i,index)=>{
@@ -4362,7 +4391,7 @@ function renderWizard(){
  const stage=wizardStep;
  let content="";
  if(stage===0){
-  content='<div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 01 · IDENTIDADE</span><h3>Quem você quer ser?</h3><p>Todo personagem começa como Aprendiz. O conceito não limita a combinação de fontes nem impõe uma classe.</p></div>'+
+  content='<section class="fp-wiz-mode-top" aria-label="Modo de criação"><div><b>Modo de criação</b><p>Guiada: passo a passo. Avançada: distribua XP e compre equipamentos em ordem livre.</p></div><div class="fp-wiz-view-switch" role="group" aria-label="Modo de criação"><button type="button" data-action="wizard-creation-mode" data-mode="guided" aria-pressed="'+(!wizardAdvanced)+'" class="'+(!wizardAdvanced?'is-active':'')+'">Guiada · tutorial</button><button type="button" data-action="wizard-creation-mode" data-mode="advanced" aria-pressed="'+wizardAdvanced+'" class="'+(wizardAdvanced?'is-active':'')+'">Avançada · XP livre</button></div></section><div class="fp-wiz-copy"><span class="fp-kicker">ETAPA 01 · IDENTIDADE</span><h3>Quem você quer ser?</h3><p>Todo personagem começa como Aprendiz. O conceito não limita a combinação de fontes nem impõe uma classe.</p></div>'+
    '<div class="fp-wiz-identity"><button class="fp-wiz-portrait'+(state.portrait?' custom':'')+'" type="button" data-action="wizard-portrait" aria-label="Escolher retrato">'+
    '<img src="'+esc(state.portrait||"../assets/codex-logo.svg")+'" alt="Emblema de personagem"><span>Escolher retrato</span></button>'+
    '<div class="fp-wiz-input-grid">'+[
@@ -4373,7 +4402,7 @@ function renderWizard(){
     ["personality","Personalidade","Como reage ao mundo?",100]
    ].map(([field,label,placeholder,max])=>field==="race"?raceForm():'<label class="fp-wiz-field'+(field==="name"?' wide':'')+'">'+label+
     '<input data-wizard-field="'+field+'" type="text" maxlength="'+max+'" placeholder="'+placeholder+'" value="'+esc(state[field])+'"></label>').join("")+
-   raceBenefitsForm()+'</div></div><section class="fp-wiz-vt-section"><h4>Modo de criação</h4><div class="fp-wiz-view-switch" role="group" aria-label="Modo de criação"><button type="button" data-action="wizard-creation-mode" data-mode="guided" aria-pressed="'+(!wizardAdvanced)+'" class="'+(!wizardAdvanced?'is-active':'')+'">Guiada · tutorial</button><button type="button" data-action="wizard-creation-mode" data-mode="advanced" aria-pressed="'+wizardAdvanced+'" class="'+(wizardAdvanced?'is-active':'')+'">Avançada · XP livre</button></div><p>Avançada: vá direto ao Codex Genético, sem compras iniciais obrigatórias.</p></section><div class="fp-wiz-reminder"><b>Liberdade de construção</b><p>O conceito é narrativo. A profissão emerge dos Atributos, Conhecimentos, Práticas, Perícias e escolhas feitas durante o jogo.</p></div>';
+   raceBenefitsForm()+'</div></div><div class="fp-wiz-reminder"><b>Liberdade de construção</b><p>O conceito é narrativo. A profissão emerge dos Atributos, Conhecimentos, Práticas, Perícias e escolhas feitas durante o jogo.</p></div>';
  }else if(stage===1){
   content=wizardStarterCards();
  }else if(stage===3){
@@ -6594,7 +6623,7 @@ function bind(){
    if(!confirm("Reiniciar o NPC atual?"))return;
    state=defaultState();resetPlayerView({});render();wizardPersist();save();return;
   }
-  createPlayerSheet();
+  openCreationMode("new");
  });
  $("player-sheet-duplicate")?.addEventListener("click",()=>{
   if(NPC_MODE)return;
@@ -6606,9 +6635,16 @@ function bind(){
  $("player-sheet-delete")?.addEventListener("click",deletePlayerSheet);
  $("player-sheet-select")?.addEventListener("change",event=>activatePlayerSheet(event.target.value));
  $("reset-sheet").addEventListener("click",()=>{
+  if(!NPC_MODE){openCreationMode("reset");return;}
   if(!confirm("Reiniciar somente esta ficha? As outras fichas de jogadores serão preservadas. Exporte esta ficha antes se desejar manter uma cópia."))return;
-  state=defaultState();resetPlayerView({});wizardPersist();syncFields();render();save();toast("Ficha atual reiniciada. As demais fichas foram preservadas.");
+  resetCurrentSheet();
  });
+ $("reset-builder").addEventListener("click",()=>openCreationMode("reset"));
+ $("creation-mode-dialog").addEventListener("click",event=>{
+  const option=event.target.closest("button[data-creation-choice]");
+  if(option)confirmCreationMode(option.dataset.creationChoice==="advanced");
+ });
+ $("creation-mode-cancel").addEventListener("click",()=>$("creation-mode-dialog").close());
  const sendNpc=$("send-to-conflito");
  if(EMBED_NPC){
   document.body.classList.add("fp-npc-embedded");

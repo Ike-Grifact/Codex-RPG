@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261203-criacao-avancada">
+  <link rel="stylesheet" href="./styles.css?v=20261203-selecao-criacao">
   <script src="./catalog.js?v=20261129-v0217-armadura" defer></script>
   <script src="./gene-graph.js?v=20261203-especializacoes-base" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261203-disparos-provocar" defer></script>
-  <script src="./app.js?v=20261203-criacao-avancada" defer></script>
+  <script src="./app.js?v=20261203-selecao-criacao" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -64,7 +64,8 @@
       <small id="player-sheets-count">Carregando fichas locais...</small>
     </div>
     <div class="fp-player-sheets-actions">
-      <button type="button" class="fp-primary-btn" id="start-wizard">+ Novo personagem</button>
+      <button type="button" class="fp-primary-btn" id="start-wizard" aria-haspopup="dialog">+ Novo personagem</button>
+      <button type="button" class="fp-secondary" id="reset-builder" aria-haspopup="dialog">Reiniciar ficha</button>
       <button type="button" class="fp-secondary" id="player-sheet-duplicate">Duplicar</button>
       <button type="button" class="fp-secondary fp-danger-button" id="player-sheet-delete" disabled>Excluir ficha</button>
     </div>
@@ -76,7 +77,8 @@
       <div>
         <span class="fp-kicker">CRIAÇÃO ASSISTIDA · APRENDIZ</span>
         <h2>Construa seu personagem, <em>do seu jeito.</em></h2>
-        <p>Escolha um Atributo principal entre as seis opções; depois selecione um Conhecimento ou uma Prática. Os Atributos favorecidos da raça recebem Grau 1 automaticamente a 0 XP; o botão “Começar com” compra imediatamente seu Atributo inicial. Distribua o restante pelo Codex Genético, modo principal, ou pelas listas alternativas. Os 15 XP iniciais compartilhados são EXPERIMENTAIS; após as compras mínimas de 1 XP + 2 XP, restam 12 XP de distribuição livre.</p>
+        <p id="wizard-intro-guided">Escolha um Atributo principal entre as seis opções; depois selecione um Conhecimento ou uma Prática. Os Atributos favorecidos da raça recebem Grau 1 automaticamente a 0 XP; o botão “Começar com” compra imediatamente seu Atributo inicial. Distribua o restante pelo Codex Genético, modo principal, ou pelas listas alternativas. Os 15 XP iniciais compartilhados são EXPERIMENTAIS; após as compras mínimas de 1 XP + 2 XP, restam 12 XP de distribuição livre.</p>
+        <p id="wizard-intro-advanced" hidden>Defina a identidade e distribua os 15 XP iniciais compartilhados diretamente no Codex Genético ou nas listas. XP e equipamentos podem ser escolhidos em ordem livre. Os requisitos mínimos serão conferidos ao concluir.</p>
       </div>
       <div class="fp-wizard-logo"><img src="../assets/codex-logo.svg" alt="Logo original Codex RPG" width="108" height="100"></div>
     </div>
@@ -508,6 +510,22 @@
   </main>
   <footer class="fp-footer">CODEX RPG · Ficha jogável unificados · Regras experimentais e pendentes identificadas</footer>
 </div>
+<dialog class="fp-creation-dialog" id="creation-mode-dialog" aria-labelledby="creation-mode-title" aria-describedby="creation-mode-description">
+  <span class="fp-kicker">CODEX RPG · APRENDIZ</span>
+  <h2 id="creation-mode-title">Criar personagem</h2>
+  <p id="creation-mode-description">Escolha como deseja construir sua ficha.</p>
+  <p id="creation-mode-warning" class="fp-alert" hidden>Ao escolher um modo, os dados da ficha atual serão substituídos. As outras fichas permanecerão salvas. Cancele para exportar uma cópia antes de reiniciar.</p>
+  <div class="fp-creation-options">
+    <button type="button" class="fp-creation-choice" data-creation-choice="guided">
+      <strong>Criação guiada</strong><span>Passo a passo, com tutorial e escolhas iniciais. Ideal para quem está aprendendo.</span><small>Identidade · Escolhas iniciais · Equipamentos · XP · Revisão</small>
+    </button>
+    <button type="button" class="fp-creation-choice" data-creation-choice="advanced">
+      <strong>Criação avançada</strong><span>Distribua os 15 XP livremente no Codex Genético, sem a etapa obrigatória de compras iniciais.</span><small>Identidade · XP · Equipamentos · Revisão</small>
+    </button>
+  </div>
+  <p>Ambos os modos mantêm os mesmos requisitos para concluir a ficha.</p>
+  <button type="button" class="fp-secondary" id="creation-mode-cancel" autofocus>Cancelar</button>
+</dialog>
 <div id="toast" role="status" aria-live="polite" class="fp-toast"></div>
 </body>
 </html>
