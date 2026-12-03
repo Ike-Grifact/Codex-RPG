@@ -492,3 +492,7 @@ Autorização do autor: aplicar decisões já definidas ao Livro do Jogador e ao
 
 ## Peso das armaduras em Furtividade e Atletismo — 03/12/2026
 **DEFINIDO — decisão autoral nesta conversa:** Em testes de Furtividade ou Atletismo, a armadura equipada impõe a condição correspondente ao seu peso: Leve, nenhuma; Média, Desvantagem (−1A); Pesada, Desvantagem Absoluta (−1E); Muito Pesada, Desvantagem Extrema (−2E). Somente em Furtividade, armaduras Médias, Pesadas e Muito Pesadas acrescentam 1 Temor; em Atletismo não há Temor adicional de armadura. Arma Pesada mantém Desvantagem (−1A) em Furtividade. Aplique a escala normal de condições. Não altere DE, Integridade, movimento, preços ou Carga. A extensão a Atletismo se refere às armaduras, não à penalidade de arma Pesada em Furtividade. Preservar degradação de ocultação e demais regras da revisão de armas de fogo.
+
+
+## Nome e posição da Especialização em Armas de Fogo — 03/12/2026
+**DEFINIDO — correção autoral:** a Perícia de 1 XP anteriormente nomeada Especialização em Armas de Fogo Pesadas passa a se chamar **Especialização em Armas de Fogo**, no bloco Longo Alcance do Codex Genético e catálogo. Preservar ID `armas-fogo-pesadas` e URL `pericias/pericia-em-armas-de-fogo-pesadas.html`, requisitos Disciplina 3 + Engenharia 3 + Disciplina Avançada + Destreza 4 + Força 2, habilitação comum para manejo pleno e efeitos vigentes. Fuzileiro continua racial Humano (ID `maestria-armas-fogo`, 0 XP); não confundir os dois registros. Alteração nominal e de organização, sem mudar regras de combate.
