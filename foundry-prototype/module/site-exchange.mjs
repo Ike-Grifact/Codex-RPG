@@ -7,7 +7,7 @@ export function exportSiteCharacter(actor) {
  const base=clone(flags.webSource??{});
  const warnings=["Site e Foundry utilizam revisões diferentes das regras. Confira Vida, Coragem, XP, linhagem e Perícias.","Rolagens, efeitos ativos e histórico de combate Foundry não são transferidos. Dados exclusivos do site conservados do último arquivo não foram recalculados no Foundry."];
  const resources={ervas:"Ervas",espolios:"Espólios",couro:"Couro",comida:"Comida",minerios:"Minérios"};
- const trade={...clone(base.trade??{}),resources:Object.fromEntries(Object.keys(resources).map(k=>[k,0])),collected:true};
+ const trade={...clone(base.trade??flags.sourceTrade??{}),resources:Object.fromEntries(Object.keys(resources).map(k=>[k,0])),collected:true};
  const categories={"muito-leve":"muito_leve",leve:"leve",medio:"medio",pesado:"alto","muito-pesado":"extremo"};
  const weights={muito_leve:.0125,leve:.125,medio:.5,alto:1,extremo:2};
  const kinds={weapon:"arma",firearm:"arma",armor:"armadura",shield:"escudo",focus:"foco",tool:"ferramenta",ammunition:"outro",container:"outro",instrument:"outro",kit:"outro",adventurer:"outro",consumable:"outro",misc:"outro",resource:"outro"};
