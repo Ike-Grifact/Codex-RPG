@@ -385,3 +385,6 @@ Correção editorial e de apresentação: ID e permalink preservados; especializ
 
 
 03/12/2026 — Mapa genético: reposicionada Especialização em Armas de Fogo junto às demais especializações na base do bloco Longo Alcance; disposição em seis fileiras, sem alterar os nós disponíveis. Versão do script atualizada no HTML para evitar cache antigo. Verificação estrutural; renderização no navegador pendente.
+
+
+03/12/2026 — Perícia em Arremesso: IMPLEMENTADO no Livro HTML, verbete, índice e catálogo do criador: requisito Atletismo 1, afinidades, validação de compra e rotas de aquisição automática. NOVA REGRA de objetos e corpos descrita, NÃO IMPLEMENTADA no motor de combate, simulador, cálculo de resistência ou colisões. Validação de navegador pendente; Foundry não alterado.
