@@ -16,6 +16,7 @@
         <div class="codex-sheet-actions">
           <button type="button" class="codex-mode-toggle" data-action="toggleEditing" {{#if codex.hasPending}}disabled{{/if}} aria-pressed="{{#if codex.editing}}true{{else}}false{{/if}}">{{#if codex.editing}}Concluir edição · Jogar{{else}}Editar ficha{{/if}}</button>
           {{#if codex.canCreateCharacter}}<button type="button" data-action="createCharacter">Criar personagem</button>{{/if}}
+          {{#unless codex.isHostile}}<button type="button" data-action="exportSite" {{#if codex.hasPending}}disabled{{/if}}>Exportar para o site</button>{{/unless}}
         </div>
         {{/if}}
       </div>
@@ -630,7 +631,8 @@
               {{#if this.canBuy}}
                 <p data-shop-preview aria-live="polite" hidden></p>
                 <label>Quantidade<input type="number" min="1" max="99" value="1" data-shop-quantity></label>
-                <button type="button" data-action="buyEquipment" data-name="{{this.name}}" {{#unless this.canAfford}}disabled{{/unless}}>Comprar · {{this.price}} VT por unidade</button>
+                {{#if this.kitContainer}}<label>Compra<select data-shop-mode><option value="item">Arma avulsa · {{this.price}} VT</option><option value="kit">Pacote · {{this.kitPriceVT}} VT</option></select></label><p>{{this.kitContainer}} + {{this.kitAmmo}}. A munição entra como lote separado; transferência e composição manuais.</p>{{/if}}
+                <button type="button" data-action="buyEquipment" data-name="{{this.name}}" {{#unless this.canAfford}}disabled{{/unless}}>Comprar seleção</button>
               {{else}}<p>Compra indisponível. Preço ou fabricação pendente.</p>{{/if}}
             </div>
           </details>

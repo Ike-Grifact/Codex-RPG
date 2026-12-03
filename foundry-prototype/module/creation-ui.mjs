@@ -92,7 +92,7 @@ export async function importCodexActors() {
       ...(game.user.isGM ? [group("Ficha do Criador", select("type", options({
         character: actorKinds.character, humanoid: actorKinds.humanoid,
       })))] : []),
-      '<p class="codex-tip">Arquivos do Criar Conflito trazem todas as criaturas e NPCs como novas fichas. O JSON do Criador traz a ficha individual e seu inventário.</p>',
+      '<p class="codex-tip">Arquivos do Criar Conflito trazem todas as criaturas e NPCs como novas fichas. O JSON do Criador traz a ficha individual e seu inventário. A importação cria uma cópia, nunca substitui um Actor. O site usa regras mais recentes; confira XP, linhagem, Perícias, Vida e equipamentos após importar. Munição, estados e efeitos ativos não têm equivalência integral.</p>',
       `<p><a href="${portal}/criar-conflito/" target="_blank" rel="noopener">Abrir o Criar Conflito</a></p>`,
     ].join(""), async form => {
       const file = form.elements.file.files[0];

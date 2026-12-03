@@ -1,7 +1,7 @@
 import {G1_CATALOG} from './catalog.mjs';
 import {equipmentFamily,equipmentWeight,equipmentGroupName,equipmentWeightName,equipmentMatches,EQUIPMENT_FAMILIES,EQUIPMENT_WEIGHT_OPTIONS} from './equipment-catalog.mjs';
 import {equippedDie,effectiveWeaponRange} from './equipment-logic.mjs';
-import {walletValue,isTradeResource,RESOURCE_NAMES} from './equipment-workflow.mjs';
+import {walletValue,isTradeResource,RESOURCE_NAMES,purchasableEquipment} from './equipment-workflow.mjs';
 import {dieSvg} from './dice-icons.mjs';
 import {equipmentIconId,iconMarkup} from './iconography.mjs';
 
@@ -30,8 +30,8 @@ export function equipmentView(actor,filters){
  const resources=Object.entries(RESOURCE_NAMES).map(([id,name])=>({id,name,quantity:quantities.get(name)}));
  const shortcutIds=new Set(actor.getFlag?.('codex-rpg-foundry','attackShortcuts')??[]);
  const options=(rows,value)=>rows.map(([id,label])=>({id,label,selected:id===value}));
- const shop=G1_CATALOG.filter(row=>equipmentMatches(row,filters.shopFamily,filters.shopWeight)).map(row=>({
-  ...rowView(row.name,row,row.name),canBuy:row.kind!=='focus'&&row.category!=='pendente'&&Number.isFinite(row.priceVT)&&row.priceVT>0,
+ const shop=G1_CATALOG.filter(row=>!row.legacy&&equipmentMatches(row,filters.shopFamily,filters.shopWeight)).map(row=>({
+  ...rowView(row.name,row,row.name),canBuy:purchasableEquipment(row),
   price:row.priceVT??'Pendente',canAfford:Number.isFinite(row.priceVT)&&row.priceVT<=balance}));
  const inventory=items.filter(i=>equipmentMatches({name:i.name,...i.system},filters.family,filters.weight));
  inventory.sort((a,b)=>{

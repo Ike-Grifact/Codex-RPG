@@ -4,6 +4,14 @@
    <div><span class="codex-overline">CODEX RPG · EQUIPAMENTO</span><strong>Equipar não altera as regras sem habilitação.</strong></div>
  </div>
  {{#if equipment.canMigrateArmor}}<button type="button" data-action="migrateArmor">Atualizar Integridade G1 (SRD v0.44)</button>{{/if}}
+ {{#if equipment.sealItem}}<p>Selo de Troca: {{equipment.sealVT}} VT disponíveis · saldo descontado pela loja.</p>{{/if}}
+ {{#if equipment.catalogState}}<p>Estado do catálogo: {{equipment.catalogState}}</p>{{/if}}
+ {{#if equipment.hasCatalogLoad}}<p>Carga de referência do site: {{equipment.catalogLoad}} por unidade (motor de peso legado ainda não migrado).</p>{{/if}}
+ {{#if equipment.hands}}<p>Empunhadura: {{equipment.hands}} mão(s).</p>{{/if}}
+ {{#if equipment.ammoFamily}}<p>Família de munição: {{equipment.ammoFamily}}.</p>{{/if}}
+ {{#if equipment.storageCapacity}}<p>Capacidade de armazenamento: {{equipment.storageCapacity}}.</p>{{/if}}
+ {{#if equipment.kitContainer}}<p>Pacote de referência: {{equipment.kitContainer}} + {{equipment.kitAmmo}} · {{equipment.kitPriceVT}} VT com a arma. Compra conjunta ainda manual no Foundry.</p>{{/if}}
+ {{#if equipment.armorCondition}}<p>{{equipment.armorCondition}} Aplicação automática ainda em revisão.</p>{{/if}}
  <div class="codex-item-form">
   <label>Nome<input type="text" value="{{equipment.name}}" data-field="name"></label>
   <label>Tipo<select data-field="system.kind">{{#each equipment.types}}

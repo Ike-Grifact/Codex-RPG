@@ -1,3 +1,4 @@
+import {tradeSealData} from "./equipment-workflow.mjs";
 import {catalogArmorMigration} from "./equipment-migration.mjs";
 import {ATTRIBUTES, KNOWLEDGES, PRACTICES, SKILLS, lifeMax, maxPP,maxCourage, monsterCap} from "./rules.mjs";
 import {G1_CATALOG} from "./catalog.mjs";
@@ -14,7 +15,7 @@ export const actorKinds = {
 export const itemKinds = {
   ammunition:'Munição',container:'Aljava ou estojo',instrument:'Instrumento',kit:'Kit',adventurer:'Equipamento de aventureiro',
   weapon: "Arma", firearm: "Arma de fogo", armor: "Armadura", shield: "Escudo", focus: "Foco",
-  tool: "Ferramenta", resource: "Recurso de troca", consumable: "Consumível", misc: "Outro",
+  tool: "Ferramenta", resource: "Recurso de troca", seal: "Selo de Troca", consumable: "Consumível", misc: "Outro",
 };
 const resources = {ervas: "Ervas", espolios: "Espólios", couro: "Couro", comida: "Comida", minerios: "Minérios"};
 const weights = {muito_leve: .0125, leve: .125, medio: .5, alto: 1, extremo: 2};
@@ -150,6 +151,7 @@ function validEntries(entries, maximum) {
 }
 
 export function importSiteData(payload, characterType = "character") {
+  if(payload?.exchange&&payload.exchange.version!==1)throw Error("Versão de intercâmbio não suportada.");
   if (payload?.schema === "codex-conflito-v1") {
     const roster = validEntries(payload.roster, 100);
     if (!roster.length) throw new Error("O arquivo não tem fichas de conflito.");
@@ -174,10 +176,13 @@ export function importSiteData(payload, characterType = "character") {
     actor.system.notes = [actor.system.notes, "Perícias do site sem equivalente automatizado: " + unknown.join(", ")]
       .filter(Boolean).join("\n").slice(0, 5000);
   }
-  const items=validEntries(raw.items,100);
+  if(raw.pending)throw Error("Finalize a rolagem no site antes de importar.");
+  if(Array.isArray(raw.items)&&raw.items.length>150)throw Error("Inventário acima do limite de 150 itens.");
+  const items=validEntries(raw.items,150);
   const historicalItems=items.filter(bardEffectItem);
-  const codexFlags={...actor.flags?.["codex-rpg-foundry"],imported:true,sourceTrade:structuredClone(raw.trade??{})};
+  const {items:originalItems,pending:originalPending,...webSource}=structuredClone(raw);
+  const codexFlags={...actor.flags?.["codex-rpg-foundry"],imported:true,sourceTrade:structuredClone(raw.trade??{}),webSource};
   if(historicalItems.length)codexFlags.bardLegacy={...codexFlags.bardLegacy,items:structuredClone(historicalItems)};
   return [{...actor,flags:{"codex-rpg-foundry":codexFlags},
-    items:[...items.filter(item=>!bardEffectItem(item)).map(webItem),...tradeItems(raw.trade?.resources)]}];
+    items:[...items.filter(item=>!bardEffectItem(item)).map(webItem),...tradeItems(raw.trade?.resources),...(Number.isSafeInteger(raw.trade?.seal)&&raw.trade.seal>=0?[tradeSealData(raw.trade.seal)]:[])]}];
 }

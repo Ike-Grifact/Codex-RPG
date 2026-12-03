@@ -2,7 +2,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,sourceDice,xpLedger,maxCourage} f
 import {advancementPlan} from "./advancement.mjs";
 import {RACES,PURE_ELEMENTS,RUNE_ELEMENTS,allOwnedSkills,gradeXPTable,skillNameFor,isRuna} from "./races.mjs";
 import {G1_CATALOG} from "./catalog.mjs";
-import {RESOURCE_NAMES,STARTING_VT,startingResources,purchasableEquipment,purchaseQuote} from "./equipment-workflow.mjs";
+import {RESOURCE_NAMES,STARTING_VT,LEGACY_STARTING_VT,startingResources,purchasableEquipment,purchaseQuote} from "./equipment-workflow.mjs";
 import {carriedWeight,loadStatus,armorFits} from "./equipment-logic.mjs";
 import {loadCaption,renderPurchasePreview,confirmPurchase} from "./trade-ui.mjs";
 import {standardMovement} from "./movement.mjs";
@@ -105,12 +105,12 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
    racialGifts:RACES[identity.race]?.favored.map(id=>ATTRIBUTES.find(([key])=>key===id)?.[1]).join(" e "),
    choices:choices.map(group=>({...group,starterGroup:group.id==="attribute"?"attribute":"training"})),
    plan:plan.ok?plan:null,resources:resourceRows.map(([id,label])=>({id,label,qty:this.draft.allocation[id]})),
-   payment:optionRows(resourceRows,this.draft.preferredResource),startingVT:STARTING_VT,
+   payment:optionRows(resourceRows,this.draft.preferredResource),useSeal:this.draft.useSeal===true,startingVT:this.draft.useSeal?STARTING_VT:LEGACY_STARTING_VT,
    catalog:G1_CATALOG.filter(purchasableEquipment).map(row=>({name:row.name,cost:row.priceVT})),
    purchases:inventory.purchases.map((item,index)=>({index,name:item.name,quantity:item.system.quantity,
     icon:iconMarkup(equipmentIconId({name:item.name,...item.system})),equipped:item.system.equipped,
     cannotEquip:item.system.kind==="armor"&&!armorFits(system,item)})),
-   wallet:inventory.items.filter(item=>item.system.kind==="resource").map(item=>({name:item.name,quantity:item.system.quantity})),
+   wallet:inventory.items.filter(item=>["resource","seal"].includes(item.system.kind)).map(item=>({name:item.name,quantity:item.system.kind==="seal"?item.system.sealVT:item.system.quantity})),
    sources:sourceGroups.map(group=>({label:group.label,rows:group.rows.filter(([id])=>system[group.field][id]>=1)
     .map(([id,label])=>({label,grade:system[group.field][id]}))})),
    skills:SKILLS.filter(row=>ownedSkills.has(row.id)).map(row=>skillNameFor(system,row)),
@@ -222,6 +222,7 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
   });
  }
  tradeValues(){
+  if(this.draft.useSeal)return {preferredResource:this.element.querySelector("[data-wizard-payment]")?.value??"ervas"};
   const fields=[...this.element.querySelectorAll("[data-wizard-vt]")];
   if(!fields.length)return {};
   const allocation=Object.fromEntries(fields.map(el=>[el.dataset.wizardVt,el.valueAsNumber]));

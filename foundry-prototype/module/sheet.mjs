@@ -2,6 +2,7 @@
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
  loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
+import {exportSiteCharacter} from "./site-exchange.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
@@ -69,6 +70,19 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
  resourceDetails(_event,target){this._selectResource(target.dataset.vital);},
  createCharacter(){return createCodexActor();},
+ exportSite(){
+  if(!this.actor.isOwner||this.actor.type!=="character")return;
+  try{
+   if(pendingRollFor(this.actor)||castingFor(this.actor))throw Error("Finalize a rolagem ou conjuração antes de exportar.");
+   const payload=exportSiteCharacter(this.actor.toObject());
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+   if(blob.size>2500000)throw Error("Ficha acima de 2,5 MB; reduza o retrato ou histórico antes de exportar.");
+   const url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download="codex-foundry-"+this.actor.id+".json";
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   ui.notifications.info("Ficha exportada. Importe como nova cópia no site e confira os avisos de compatibilidade.");
+  }catch(error){ui.notifications.error(error.message);}
+ },
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true"});},
  saveCompanion(){
   const form=this.element.querySelector("[data-small-companion]");
@@ -338,7 +352,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const root=this.element.querySelector(".codex-sheet");
   root.addEventListener("change",event=>this._change(event));
   root.addEventListener("input",event=>{
-   if(event.target.matches("[data-shop-quantity]"))this._previewPurchase(event.target.closest("[data-shop-row]"));
+   if(event.target.matches("[data-shop-quantity],[data-shop-mode]"))this._previewPurchase(event.target.closest("[data-shop-row]"));
   });
   root.addEventListener("toggle",event=>{
    if(event.target.matches?.("[data-shop-row][open]"))this._previewPurchase(event.target);
@@ -750,7 +764,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   try{
    const button=row.querySelector('[data-action="buyEquipment"]');
    const quantity=row.querySelector("[data-shop-quantity]").valueAsNumber;
-   const {load}=purchasePlan(this.actor,{id:"preview-purchase",name:button.dataset.name,quantity});
+   const mode=row.querySelector("[data-shop-mode]")?.value??"item";
+   const {load}=purchasePlan(this.actor,{id:"preview-purchase",name:button.dataset.name,quantity,mode});
    renderPurchasePreview(output,load);
   }catch(error){renderPurchasePreview(output,null,error.message);}
  }
@@ -759,7 +774,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._buying=true;
   try{
    const quantity=target.closest("[data-shop-row]").querySelector("[data-shop-quantity]").valueAsNumber;
-   const request={action:"purchase",id:crypto.randomUUID(),name:target.dataset.name,quantity};
+   const mode=target.closest("[data-shop-row]").querySelector("[data-shop-mode]")?.value??"item";
+   const request={action:"purchase",id:crypto.randomUUID(),name:target.dataset.name,quantity,mode};
    const quote=purchasePlan(this.actor,request);
    if(await confirmPurchase(quote))await this._request({...request,expectedLoad:JSON.stringify(quote.load)});
   }catch(error){ui.notifications.warn(error.message);}

@@ -1,6 +1,6 @@
 import {G1_CATALOG} from "./catalog.mjs";
 
-const previousMaxima = {"muito-leve": [3], leve: [7, 10], medio: [12, 15], pesado: [17, 20]};
+const previousMaxima = {"muito-leve": [3], leve: [5, 7, 10], medio: [12, 15], pesado: [17, 20]};
 const previousClothingDescription = "Armadura Muito Leve G1 com Integridade 3 (corrigido); mantém +2 DE.";
 
 export function catalogArmorMigration(item) {
@@ -9,7 +9,7 @@ export function catalogArmorMigration(item) {
   const catalog = G1_CATALOG.find(row => row.kind === "armor" && row.name === (s.catalogId || item.name) && row.category === s.category);
   const description = s.description?.trim();
   if (!catalog || !previousMaxima[s.category]?.includes(s.integrity.max) || s.weight !== catalog.weight ||
-    s.priceVT !== catalog.priceVT || (s.properties ?? []).length ||
+    !(s.priceVT === catalog.priceVT || (s.category==="medio"&&s.priceVT===8) || (s.category==="pesado"&&s.priceVT===12)) || (s.properties ?? []).length ||
     (description && description !== catalog.description &&
       (catalog.name !== "Roupas Simples" || description !== previousClothingDescription))) return;
   const max = catalog.integrity.max;
