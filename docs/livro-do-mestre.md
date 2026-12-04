@@ -748,3 +748,7 @@ Banimento, também chamado Buraco Negro — Trevas Nv. 6 + Psique Nv. 6 + Sagrad
 Ressurreição — Psique Nv. 2 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (Nv. 15). Até uma semana após a morte, permite fixar a alma no corpo. A proibição decorre da possibilidade de fixar uma alma em corpo alheio ou produzir abominações, homúnculos e quimeras. A prática é autorizada em ambientes hospitalares dentro do Tratado Arcano.
 
 As únicas magias secretas de conhecimento revelado são Banimento e Ressurreição. Conhecer sua existência e composição não concede habilitação, acesso automático ou autorização. Ambas exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 15 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
+
+
+### Proibição de Fixar Alma
+Fixar Alma, procedimento de recarga da Pedra da Alma, também é uma magia proibida pelo Tratado. Seu método permanece conhecimento secreto; não integra as duas magias secretas de conhecimento revelado. A exceção hospitalar da Ressurreição não autoriza Fixar Alma.

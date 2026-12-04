@@ -487,3 +487,7 @@ Implementação editorial no Livro HTML/Markdown e nos verbetes Domínio Mágico
 
 ## 04/12/2026 — Psique homologada, Ambidestria e lore
 Editorial: Livro HTML, Domínio Mágico/Psique, Ambidestria, Escudo Arcano, Elementalista/Magus, catálogo e registros. Blocos details de curiosidade/lore para nove elementos e seção histórica. Não implementar receita secreta de Fixar Alma publicamente. NÃO IMPLEMENTADO: composição flexível, tempo compartilhado, Mana, dano dividido, escudo conjunto, conversão de marcas, Magus e magias secretas. Validar renderização e referências antigas; Foundry não alterado.
+
+
+## 04/12/2026 — Psique: fechamento de deslocamento
+Editorial: escala de levitação e empurrão no Livro HTML/Markdown e Domínio Mágico, contusão e proibição da recarga da Pedra da Alma. NÃO IMPLEMENTADO: resolução automática por peso, deslocamento, dano de contusão e Fixar Alma. Sem alteração de regras de Ar, armas, Foundry ou main.

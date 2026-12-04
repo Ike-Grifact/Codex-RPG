@@ -2347,7 +2347,7 @@ Mentalismo exige Especialização em Disciplina. Use Disciplina + Inteligência 
 
 Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
-A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. O procedimento de Fixar Alma é conhecimento secreto, reservado a personagens que o descubram na narrativa.
+A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. A recarga ritual da Pedra da Alma (Fixar Alma) é proibida pelo Tratado; seu método permanece secreto e não integra as duas magias reveladas. A exceção hospitalar de Ressurreição não autoriza esse ritual.
 
 | Nível | Manifestação | Aplicação |
 |---|---|---|
@@ -2357,6 +2357,19 @@ A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em com
 | 4 | Levitação | Um objeto Muito Pesado; deslocamento de criaturas grandes. |
 | 5 | Supressão | Grandes massas e estruturas; controle de grande intensidade. |
 | 6 | Domínio | Manipulação extraordinária; pode derrubar um Gigante mediante teste e defesas. |
+
+#### Levitação, empurrão e contusão
+
+A partir do Nv. 3, Psique pode levitar e empurrar um alvo individual. Contra alvo de peso Médio (referência: um humano), o deslocamento máximo é 4 m no Nv. 3, 8 m no Nv. 4, 12 m no Nv. 5 e 16 m no Nv. 6. Cada categoria acima de Médio reduz a distância em 4 m, com mínimo zero. A levitação sustentada exige dedicação integral da ação e da Mana conforme o controle psíquico. Não confundir distância de deslocamento com alcance de conjuração, Carga de inventário ou dano. O peso natural de criaturas sem classificação definida continua a critério do Narrador; não se concede bônus automático de distância a alvos abaixo de Médio enquanto essa interação não for especificada.
+
+| Nível | Médio | Pesado | Muito Pesado |
+|---|---:|---:|---:|
+| 3 | 4 m | 0 m | 0 m |
+| 4 | 8 m | 4 m | 0 m |
+| 5 | 12 m | 8 m | 4 m |
+| 6 | 16 m | 12 m | 8 m |
+
+O dano psíquico básico é de contusão, de natureza psíquica; um objeto material arremessado por telecinese causa dano físico. Contusão não concede automaticamente as manobras de Contundente.
 
 Declare um alvo principal e, por Mana adicional investida, um alvo adicional. Compare E + T válidos às DEs acumuladas progressivamente, priorizando o principal, como em Golpe Colossal. Principal recebe dano integral; adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor. Não há +1E automático por Mana. O controle psíquico dura um turno; sustentá-lo além disso ocupa a ação e a Mana integralmente. Alcance, massa total e custos exatos além dos exemplos permanecem em revisão.
 
