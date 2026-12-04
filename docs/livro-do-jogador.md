@@ -1215,29 +1215,19 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 
 Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
 
-#### Foco ambiental
+#### Elemento Primordial Natural
 
-Quando o ambiente está repleto do elemento conjurado, ele pode servir como foco ambiental: dispensa o foco físico e reduz em **1 turno** o tempo de conjuração, no máximo uma vez pela abundância. A conjuração instantânea não é reduzida abaixo de um turno total. A simples presença do elemento não equivale à abundância; o Narrador avalia a cena.
-
-A redução acumula com a redução por cargas compatíveis dos itens de foco. Aplica-se igualmente a todos os conjuradores, jogadores ou inimigos, e a todos os elementos em condições de abundância. Não concede dados, não elimina requisitos ou custos de Coragem, nem consome, recupera ou altera a capacidade ou o ritmo de recarga dos focos.
+Abundância reduz 1 turno por conjuração, cumulativo com Mana; não concede Mana ou sustentação.
 
 #### Capacidade por peso
 
-| Peso | Capacidade elemental | Carga física |
-|---|---:|---:|
-| Leve | 1 | 1 |
-| Médio | 2 | 2 |
-| Pesado | 3 | 3 |
+Muito Leve: 1 Mana / 0,5 Carga física; Leve: 2 / 1; Médio: 4 / 2; Pesado: 6 / 3. Os dois tamanhos menores são a referência inicial; disponibilidade dos maiores em playtest. Grau de equipamento não determina sua capacidade de Mana.
 
-O peso físico não diminui ao gastar cargas.
+Foco comum recupera 1 Mana consumida por rodada, Pedra da Alma não tem recarga natural. Mana ocupada não recarrega.
 
-#### Cargas e aceleração
+Recuperação Elemental (1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2). Ao conjurar, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível com os elementos da manifestação. Não recupere Mana ocupada, consumida na mesma ação ou de foco quebrado.
 
-As cargas do foco são vinculadas ao seu elemento. Em **G3 e G4**, uma carga compatível reduz um turno, até a conjuração instantânea. Em **G5**, use uma carga de cada um dos dois elementos por turno reduzido, com piso mínimo ainda em revisão.
-
-**Foco comum:** +1 carga a cada 2 turnos próprios, até o máximo. **Pedra da Alma:** sem recarga natural.
-
-O início exato da contagem da recarga ainda está em revisão. Fixar Alma ainda está em desenvolvimento.
+Ruptura Elemental: um foco Estável efetivamente utilizado passa a Instável em Acerto ou Falha Arriscada. Foco Instável funciona e recarrega normalmente, mas se utilizado em nova conjuração com qualquer Temor residual, quebra e a manifestação retorna contra o conjurador, uma única vez, mesmo com vários focos quebrados. Aplique dano potencial da rolagem ofensiva e proteções pertinentes, inclusive em falha; não multiplique por alvos. Focos estáveis envolvidos em resultado arriscado tornam-se Instáveis; manifestações dependentes de foco quebrado se dissipam. Verifique estados anteriores à rolagem, após gastos de Antecipar, sem duas transições no mesmo teste. Reações não ofensivas, reparo e exceções ainda em revisão.
 
 #### Comércio e fontes
 
@@ -2222,9 +2212,13 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias — em revisão
 
-Domínio Mágico habilita conjuração e Psique, sem fabricar focos. Concede 1 Mana Primordial; Luckers Puros começam com 2. Some 1 a cada três Graus de Inteligência base (máximos 3/4). Elevações temporárias e Maestria não aumentam a reserva. Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Mana ocupada por sustentação não recarrega e torna-se consumida ao encerrar o efeito. Mana Elemental pertence ao item compatível; foco comum recupera 1 por rodada; Pedra da Alma mantém exceção anterior enquanto revisada. Ambiente fornece elemento, não Mana. Foco compatível disponibiliza elemento ausente. Fabricação independente no ramo Artesão, requisitos e custo em revisão.
+Cada elemento possui manifestações de nível 1 a 6; duas manifestações de elementos diferentes podem compor uma magia de até nível 12, com as habilitações pertinentes. Nível final = soma dos níveis; elevação temporária de Inteligência = nível final menos 1; preparação natural = nível final. Cada Mana investida na declaração reduz um turno, sem reduzir a elevação; Elemento Primordial Natural (abundância ambiental) reduz no máximo mais um turno por conjuração. Mana de sustentação e de potência não é usada novamente na aceleração. A declaração não conta como espera; turnos efetivamente resolvidos do conflito avançam a preparação, inclusive ações aliadas e inimigas. A magia é disparada ao fim da espera, respeitando intervenções válidas; não concede outra ação gratuita. Role na declaração e mantenha o resultado. Temor residual pode abrir interferência. Ataque válido que iguale ou supere a força da magia (E + piso(T/2)) interrompe a preparação antes da conclusão, independentemente de dano à Vida; recursos já gastos perdidos. Conjurações extraordinárias com múltiplos d20 precisam de uma oportunidade válida de resposta da oposição; sem ataque gratuito.
 
-Ar 2 + Fogo 2 compõem uma magia de nível 4, com quatro turnos de espera. Investir 3 Manas Primordiais deixa 1 turno de espera: conclui no próximo turno próprio. Temor abre interferência pelo protagonismo; a interrupção usa força E + piso(T/2), com acerto válido e empate suficiente. A tabela anterior de Graus, custos e tempos abaixo permanece como referência de transição, não se soma automaticamente a este exemplo. Níveis específicos, dados, sustentação, aceleração elemental, espera zero e demais parâmetros em revisão.
+Em revisão: efeitos Nv. 1–6 por elemento, acesso a combinações, custo de potência e sustentação, canalização extraordinária, eventual amplificação de um único elemento, resolução de espera zero, alcance, alvo, área e interação de recuperação com Pedra da Alma. O limite de múltiplos d20 é exclusivo das conjurações extraordinárias em playtest, não altera técnicas marciais; até três d20 de Inteligência, respeitando nove rolados e quatro mantidos.
+
+PROPOSTO — escala de dano em estudo: resistência −3E; antielemento/blindagem −6E; imunidade numérica −9E; Reação Elemental +3E contra natureza realmente elemental quando especificamente habilitada. Não alterar DE, símbolos originais, Temor transferido ou força de interrupção. Separar proteção geral física/psíquica/elemental de afinidade específica e impossibilidade de contato por intangibilidade. Exemplos autorais: Fogo resistente −3E; Fogo + Água ambos resistentes −6E; anti-Fogo e resistência a Água −9E quando ambos atingem a mesma manifestação; blindagem de pedra −6E físico/psíquico; fantasma −9E físico/psíquico e golpe físico incapaz de contato. PENDENTE: supressão do dano de Temor, acúmulo de categorias gerais e específicas, imunidade absoluta versus redução −9E, reação +3E por ataque ou elemento, interação com dano fixo, controle, armaduras, escudo, catástrofes, invocação e transformação. Não substituir as regras anteriores por esta proposta antes da homologação.
+
+As regras antigas abaixo são referências de transição.
 
 ### Aplicações mágicas — conjuração e elementos
 

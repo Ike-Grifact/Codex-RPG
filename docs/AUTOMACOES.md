@@ -471,3 +471,7 @@ Consolidação de consulta no HTML: uma tabela de perfis completos com parâmetr
 
 ## 04/12/2026 — Domínio Mágico
 IMPLEMENTAÇÃO PARCIAL: nome, requisitos de compra sem Artesão, guia, apresentação e plano genético na ficha e catálogo compartilhado; ID e URL preservados. Livro HTML/Markdown e catálogo público atualizados. NÃO IMPLEMENTADO: reservas de Mana, cards de foco, sustentação, recarga, nível composto, interrupção geral e nova rolagem. Resolver manualmente; automação anterior sinalizada. Sem Foundry. Validação estática, sem navegador ou CI completo nesta etapa.
+
+
+## 04/12/2026 — Níveis, Mana e focos
+Implementação editorial: Livro HTML/Markdown, verbetes Domínio Mágico e Recuperação Elemental, catálogo público, capacidade por peso, nível 1–12, ruptura e proposta de resistências. Descrição de Domínio Mágico ajustada nos catálogos JS. NÃO IMPLEMENTADOS: compras de Recuperação Elemental, novos cards, capacidade real, migração de focos, recargas, ruptura, motor de conjuração, resistências; não alterar Foundry. Validação estrutural parcial, sem navegador/CI.

@@ -149,7 +149,7 @@ const SKILLS=[
  [
   "criar-item-foco-magia",
   "Domínio Mágico",
-  "1 XP. Requisitos: Disciplina 1 + Inteligência 1. Habilita conjuração e Psique; concede 1 Mana Primordial (+1 a cada 3 Graus de Inteligência base; Lucker Puro +1). Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Não fabrica focos. Custos e resolução da conjuração em revisão manual.",
+  "1 XP. Requisitos: Disciplina 1 + Inteligência 1. Habilita conjuração e Psique; concede 1 Mana Primordial (+1 em Inteligência base G6; Lucker Puro +1). Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Não fabrica focos. Custos e resolução da conjuração em revisão manual.",
   1
  ],
  [
