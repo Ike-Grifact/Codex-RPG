@@ -188,7 +188,7 @@ const SKILLS=[
   "bioetica","Bioética","1 XP. Requisitos: Alquimia 3 + Inteligência 3 + Destreza 3 + Perícia em Sangue + Domínio Mágico + outra Perícia Elemental + Domar Criatura Média. Permite criar homúnculos: criaturas elementais de carne formadas pela mistura do DNA de duas outras criaturas. Destreza 3 confirmada. O homúnculo usa ficha própria, separada da ficha do criador, com XP próprio igual ao XP total atual do criador, seguindo as regras e tabelas de Atributos das criaturas domadas conforme porte. A criação exige sangue e tecidos vivos. Porte e quantidades de materiais permanecem pendentes.",1
  ],
  [
-  "pesquisa-avancada-pocoes","Pesquisa Avançada em Poções","1 XP. Requisitos: Alquimia 3 + Improviso Elemental + Artesão 3 + Destreza 2. Concede +1 Êxito (E) aos testes de criação de poções e habilita a criação de poções elementais. Receitas, custo de materiais, graus e efeitos específicos não foram definidos.",1
+  "pesquisa-avancada-pocoes","Pesquisa Avançada em Poções","1 XP. Requisitos: Alquimia 3 + Extração Elemental + Artesão 3 + Destreza 2. Concede +1 Êxito (E) aos testes de criação de poções e habilita a criação de poções elementais. Receitas, custo de materiais, graus e efeitos específicos não foram definidos.",1
  ],
  [
   "corpo-fechado","Corpo Fechado","1 XP. Requisitos: Vigor 4 + Artista Marcial. Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",1
@@ -255,9 +255,11 @@ const SKILLS=[
  [
   "criar-item-foco-magia",
   "Domínio Mágico",
-  "1 XP. Requisitos: Disciplina 1 + Inteligência 1. Habilita conjuração e Psique; concede 1 Mana Primordial (+1 em Inteligência base G6; Lucker Puro +1). Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Não fabrica focos. Custos e resolução da conjuração em revisão manual.",
+  "1 XP. Disciplina 1 + Inteligência 1. Habilita Psique e conjuração; 1 Mana Primordial, Lucker Puro 2, +1 em Inteligência base G6 (máx. 2/3). Recupere 1 consumida por turno próprio. Psique: contusão, telecinese, mentalismo com Especialização em Disciplina; levitação/empurrão Nv. 3–6: 4/8/12/16 m em alvo Médio, −4 m por categoria superior. Controle 1 turno; manutenção exige dedicação integral. Pedra da Alma não recarrega naturalmente; Fixar Alma proibida. 3 marcas de Sangue = 1 Mana Primordial para Psique. Resolução manual.",
   1
  ],
+ ["recuperacao-elemental","Recuperação Elemental","1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",1],
+ ["magus","Magus","1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 15 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão.",1],
  [
   "escudo-arcano",
   "Escudo Arcano",
@@ -272,14 +274,14 @@ const SKILLS=[
  ],
  [
   "improviso",
-  "Improviso Elemental",
+  "Extração Elemental",
   "Requisitos Disciplina 1, Inteligência 1 e Destreza 1, sem Domínio Mágico. Passiva: +1A em Disciplina e Conjuração, adicionando um elemento realmente presente na cena para vantagens elementais e dano de impacto, sem ativar sua propriedade especial. Acumula com Elementalista.",
   1
  ],
  [
   "cancelar-magia",
   "Cancelar Magia",
-  "1 XP. Requer Domínio Mágico, Improviso Elemental, Inteligência 4, Agilidade 4 e Destreza 4. Ao perceber magia em conjuração até 8 m cuja rolagem manteve Pavor, pode gastar 1 Coragem para tentar cancelá-la; o resultado de cancelamento deve IGUALAR OU SUPERAR (≥) a DE da magia lançada, considerando todos os valores mantidos conforme a declaração do Narrador. Empate cancela a magia. Exige possuir a Perícia do elemento que pretende cancelar. Sem resolução automática do lançamento inimigo.",
+  "1 XP. Requer Domínio Mágico, Extração Elemental, Inteligência 4, Agilidade 4 e Destreza 4. Ao perceber magia em conjuração até 8 m cuja rolagem manteve Pavor, pode gastar 1 Coragem para tentar cancelá-la; o resultado de cancelamento deve IGUALAR OU SUPERAR (≥) a DE da magia lançada, considerando todos os valores mantidos conforme a declaração do Narrador. Empate cancela a magia. Exige possuir a Perícia do elemento que pretende cancelar. Sem resolução automática do lançamento inimigo.",
   1
  ],
  [
@@ -303,7 +305,7 @@ const SKILLS=[
  [
   "mestre",
   "Elementalista",
-  "Requisitos Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Improviso Elemental e pelo menos uma Perícia em Ar, Sangue, Água, Fogo, Terra, Veneno, Sagrado ou Trevas. +1A cumulativo ao Improviso em Disciplina e Conjuração. A mistura consciente do segundo elemento custa 1A; o custo próprio histórico da Maestria para ativar duas propriedades especiais está PENDENTE de reconciliação, exigindo adquirir a Perícia de ambos. ID legado mestre preservado.",
+  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
   1
  ],
  [
@@ -345,7 +347,7 @@ const SKILLS=[
  [
   "sangue",
   "Perícia em Elemento Sangue",
-  "Rework v0.74: Sangue puro atinge proteção normalmente. Quando uma magia de Sangue acerta e foi amplificada para dano direto, TODO o dano calculado atinge a Vida sem passar pela Integridade da armadura; não soma bônus nem desgasta a armadura em paralelo. Custo: 1 Vida própria OU 3 marcas inimigas, uma vez por turno, em alternativa a manter ou elevar dado. O Pavor continua gerando risco. Extração como técnica segue revogada. Cada Vida de inimigo realmente perdida gera 1 marca.",
+  "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
   2
  ],
  [
@@ -483,7 +485,7 @@ const SKILLS=[
  [
   "maestria-manejo-duplo",
   "Ambidestria",
-  "Ambidestria permite executar duas técnicas compatíveis em uma única ação e rolagem, desde que nenhuma ocupe as duas mãos e haja mãos livres ou equipamentos compatíveis. Disciplina + Disciplina + Atributo continua disponível; com Especialização em Disciplina, combine as Aptidões pertinentes às duas técnicas, inclusive Força, Destreza, Inteligência ou Atletismo. A combinação não fica restrita ao arremesso. Respeite até três fontes, nove dados rolados, retenção do Marco, teto de cinco Coragens por turno e custos próprios de ambas as técnicas. Não duplique dano básico, recuperação crítica, ações ou recursos. Em conjuração simultânea, use uma única pilha elevada de Inteligência para as aplicações compatíveis; a espera da técnica mais demorada determina a conclusão conjunta. Não some níveis de duas técnicas independentes como se fossem uma única magia composta. A resolução exata de efeitos mistos permanece manual. A nova composição permanece manual.",
+  "Duas técnicas compatíveis em uma ação e rolagem, sem ocupar ambas as mãos em uma só técnica. Disciplina + Disciplina + Atributo ou até três fontes pertinentes com Especialização em Disciplina. Ataque, retorno psíquico e escudo podem ser combinados; pague os custos próprios, respeite 9 dados e 5 Coragens. A técnica mais demorada determina a espera; use a elevação pertinente compartilhada, sem duplicar dano. Resolução manual.",
   1
  ],
  [
@@ -618,7 +620,7 @@ const SKILLS=[
  [
   "ferreiro-elemental",
   "Ferreiro Elemental",
-  "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Improviso Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Encantar com Elemento ainda não possui aquisição definida: compra bloqueada até existir a Perícia. Receitas e efeitos dos itens pendentes.",
+  "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Encantar com Elemento ainda não possui aquisição definida: compra bloqueada até existir a Perícia. Receitas e efeitos dos itens pendentes.",
   1
  ],
  [
@@ -670,7 +672,7 @@ const SKILLS=[
  [
   "invocacao-elemental",
   "Invocação Elemental",
-  "1 XP; exige Domínio Mágico, Domar Criatura Pequena e elemento habilitado. Domínio Mágico já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Improviso Elemental + Elementalista adquiridos, além das habilitações de ambos os elementos; Elementalista na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Domínio Mágico; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
+  "1 XP; exige Domínio Mágico, Domar Criatura Pequena e elemento habilitado. Domínio Mágico já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Extração Elemental + Elementalista adquiridos, além das habilitações de ambos os elementos; Elementalista na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Domínio Mágico; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
   1
  ],
  [
@@ -682,7 +684,7 @@ const SKILLS=[
  [
   "sentido-elemental",
   "Sentido Elemental",
-  "1 XP. Requer Inteligência 3 e Improviso Elemental. Gasta 1 Coragem para analisar um alvo e descobrir sua afinidade elemental, informada pelo Narrador. Não cria bônus de combate, dados ou DE novos.",
+  "1 XP. Requer Inteligência 3 e Extração Elemental. Gasta 1 Coragem para analisar um alvo e descobrir sua afinidade elemental, informada pelo Narrador. Não cria bônus de combate, dados ou DE novos.",
   1
  ],
  [
@@ -709,6 +711,8 @@ const visibleSkillCount=()=>SKILLS.length-HIDDEN_CATALOG_SKILLS.size;
 
 // Facetas servem à navegação: uma associação temática nunca se torna pré-requisito.
 const SKILL_AFFINITY={
+ "recuperacao-elemental":["practice:armas_conjuracao","attr:inteligencia"],
+ "magus":["practice:armas_conjuracao","attr:inteligencia","attr:destreza","attr:vigor","practice:artesao"],
  "explosao-runica":["attr:vigor","attr:inteligencia","practice:armas_conjuracao"],
  "saque-rapido":["attr:agilidade","attr:destreza","practice:armas_conjuracao"],
  "dueto-improvisado":["practice:apresentacao","attr:influencia"],
@@ -1027,6 +1031,8 @@ const SKILL_AFFINITY={
  ]
 };
 const SKILL_BRANCHES=[
+ ["criar-item-foco-magia","recuperacao-elemental","mestre","magus"],
+ ["criar-item-foco-magia","maestria-manejo-duplo","maestria-arremesso-armas"],
  ["criar-item-foco-magia","explosao-runica"],
  // Compra única de Maestria, com Voz e Instrumentos separados.
  ["apresentacao-avancada","pericia-em-instrumentos","maestria-em-apresentacao","voz-encantadora"],
@@ -1137,6 +1143,8 @@ const SKILL_BRANCHES=[
 ];
 
 const SKILL_PERMALINKS={
+ "recuperacao-elemental":"recuperacao-elemental",
+ "magus":"magus",
  "golpe-traumatico":"golpe-traumatico",
  "saque-rapido":"saque-rapido",
  "concentracao-refinada":"concentracao-refinada",
@@ -1295,7 +1303,7 @@ const CARD_REQUIREMENTS={
  "pericia-armadilha":"Artesão 1 + Disciplina 1 + Engenharia 1 + Destreza 1 + Inteligência 1 + Proteção 2 + Furtividade 1",
  "golpe-furtivo":"Disciplina 2 + Furtividade 2",
  "bioetica":"Alquimia 3 + Inteligência 3 + Destreza 3 + Perícia em Sangue + Domínio Mágico + outra Perícia Elemental + Domar Criatura Média",
- "pesquisa-avancada-pocoes":"Alquimia 3 + Improviso Elemental + Artesão 3 + Destreza 2",
+ "pesquisa-avancada-pocoes":"Alquimia 3 + Extração Elemental + Artesão 3 + Destreza 2",
  "corpo-fechado":"Vigor 4 + Artista Marcial",
  "invocar-esfera-espiritual":"Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Domínio Mágico",
  "passo-etereo":"Invocar Esfera Espiritual",
@@ -1305,8 +1313,8 @@ const CARD_REQUIREMENTS={
  "impacto-psiquico":"Domínio Mágico + Artista Marcial",
  "sacrificio-heroico":"Vigor 4",
  "escudo-refletor":"Maestria em Escudos",
- "sentido-elemental":"Inteligência 3 + Improviso Elemental",
- "cancelar-magia":"Domínio Mágico + Improviso Elemental + Inteligência 4 + Agilidade 4 + Destreza 4",
+ "sentido-elemental":"Inteligência 3 + Extração Elemental",
+ "cancelar-magia":"Domínio Mágico + Extração Elemental + Inteligência 4 + Agilidade 4 + Destreza 4",
  "mudanca-elemental":"Transformação Elemental + Destreza 4 + Inteligência 4",
  "desencantar":"Cancelar Magia",
  "espelho-magico":"Cancelar Magia",
@@ -1323,6 +1331,8 @@ const CARD_REQUIREMENTS={
  "pericia-druidica": "Domínio Mágico + Perícia em Elemento Terra",
  "transformacao-elemental": "Domínio Mágico + ao menos uma Perícia Elemental",
  "criar-item-foco-magia": "Disciplina 1 + Inteligência 1",
+ "recuperacao-elemental":"Domínio Mágico + Disciplina 2 + Inteligência 2",
+ "magus":"Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6 (futura)",
  "escudo-arcano": "Inteligência 2, Vigor 1, Criar Foco",
  "conjuracao-equilibrada": "Disciplina 2, Inteligência 2, Destreza 2, Criar Foco",
  "improviso": "Disciplina 1, Inteligência 1 e Destreza 1",
@@ -1377,7 +1387,7 @@ const CARD_REQUIREMENTS={
  "maestria-longo-alcance":"Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance",
  "maestria-armas-fogo":"Origem Humano: 0 XP por concessão racial; Perícia em Armas de Fogo para ativar.",
  "ferreiro": "Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (exige Artesão 3)",
- "ferreiro-elemental": "Ferreiro + Inteligência 2 + Destreza 2 + Improviso Elemental + Domínio Mágico + Encantar com Elemento",
+ "ferreiro-elemental": "Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento",
  "resistencia-a-fogo": "Ferreiro Elemental + Perícia em Elemento Fogo + Vigor 2",
  "encantar-com-elemento": "Uma Perícia Elemental + Domínio Mágico",
  "apresentacao-avancada": "Apresentação 3",
@@ -1415,18 +1425,20 @@ const CARD_EFFECTS={
  "domar-criatura-pequena": "Companheiro Pequeno domesticado presente: +1 Vida máxima ao domador. Por 1 Coragem, atua como auxílio no turno (+1A em combate); serpente pode aplicar Envenenado a alvo em Sangramento, sem dano periódico definido. Possui Vida própria inicial 1.",
  "pericia-druidica": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
  "transformacao-elemental": "1 XP; requer Domínio Mágico e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
- "criar-item-foco-magia": "Habilita conjuração, Psique e Mana Primordial.",
+ "criar-item-foco-magia": "1 XP. Disciplina 1 + Inteligência 1. Habilita Psique e conjuração; 1 Mana Primordial, Lucker Puro 2, +1 em Inteligência base G6 (máx. 2/3). Recupere 1 consumida por turno próprio. Psique: contusão, telecinese, mentalismo com Especialização em Disciplina; levitação/empurrão Nv. 3–6: 4/8/12/16 m em alvo Médio, −4 m por categoria superior. Controle 1 turno; manutenção exige dedicação integral. Pedra da Alma não recarrega naturalmente; Fixar Alma proibida. 3 marcas de Sangue = 1 Mana Primordial para Psique. Resolução manual.",
+ "recuperacao-elemental":"1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",
+ "magus":"1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 15 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão.",
  "escudo-arcano": "Barreira de 1 rodada, com DE e Integridade simbólicas dos Êxitos e Pavor mantidos; cobertura conforme sua forma.",
  "conjuracao-equilibrada": "Especialização de alcance de efeitos mágicos; distância e procedimento pendentes.",
  "improviso": "+1A e elemento disponível na cena sem efeito especial.",
- "mestre": "+1A cumulativo e dois efeitos de elementos habilitados.",
+ "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
  "fogo": "G2 Queimar: E + P à Integridade; G3 Derreter: E + P à Integridade e 1 Vida direta fixa.",
  "agua": "Água leve, congelamento e manipulação.",
  "vento": "Ar leve, movimento e deslocamento.",
  "terra": "Terra leve, terreno e percepção sísmica.",
  "sagrado": "Êxitos excedentes recuperam Coragem; P anula recuperação.",
  "veneno": "Magia de Veneno: 1 acúmulo em alvo com Sangramento; limiares por Vida atual",
- "sangue": "Magia de Sangue amplificada: TODO o dano calculado à Vida, sem atingir Integridade. Custo: 1 Vida própria OU 3 marcas inimigas; 1 vez/turno.",
+ "sangue": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
  "trevas": "Até dois alvos; +2P válidos para DE, dano e risco; dividir ou concentrar Pavor.",
  "criar-veneno": "Produz venenos; 1 dose por arma e 1 acúmulo por efeito ativado",
  "criar-antidoto": "Fabrica Antídoto; cada dose não diluída remove 1 acúmulo de Envenenamento",
@@ -1489,8 +1501,8 @@ const CARD_BRIEFS={
  "impacto-psiquico":"Golpe psíquico com efeitos de armas habilitados; sem dado ou dano adicional automático; combina com Disparo de Esferas.",
  "sacrificio-heroico":"1 XP; Vigor 4. Intervém por outro a até 8 m mesmo sem turno antecipado e recebe dano na própria armadura ou Vida.",
  "escudo-refletor":"1 XP; Maestria em Escudos. Escudo equipado reflete parcela de dano de Pavor realmente sofrida, sem anular o golpe.",
- "sentido-elemental":"1 XP; Inteligência 3 e Improviso Elemental. 1 Coragem para descobrir a afinidade elemental do alvo com Narrador.",
- "cancelar-magia":"1 XP; Domínio Mágico, Improviso Elemental, Inteligência/Agilidade/Destreza 4. Reage a magia até 8 m com Pavor mantido; 1 Coragem; resultado ≥ DE adversária, empate cancela; Perícia do mesmo elemento.",
+ "sentido-elemental":"1 XP; Inteligência 3 e Extração Elemental. 1 Coragem para descobrir a afinidade elemental do alvo com Narrador.",
+ "cancelar-magia":"1 XP; Domínio Mágico, Extração Elemental, Inteligência/Agilidade/Destreza 4. Reage a magia até 8 m com Pavor mantido; 1 Coragem; resultado ≥ DE adversária, empate cancela; Perícia do mesmo elemento.",
  "mudanca-elemental":"1 XP; Transformação Elemental, Destreza 4, Inteligência 4. Muda elemento de criatura, armadura ou ambiente até 8 m para elemento habilitado; duração E − P, exigindo resultado positivo.",
  "desencantar":"1 XP; Cancelar Magia. Remove elementos ou imunidades em 8 m, exceto elemento natural constituinte de criatura elemental; teste e ativação pendentes.",
  "espelho-magico":"1 XP; Cancelar Magia. Passivo; reflete dano mágico por Pavor mantido antes da armadura absorver ou anular, mesmo se a Vida não for atingida; somente magia.",
@@ -1556,7 +1568,7 @@ const CARD_BRIEFS={
  "maestria-longo-alcance":"Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance. Efeito: acerto 1 grátis; crítico 2 grátis e terceira por 1 Coragem.",
  "maestria-armas-fogo":"Fuzileiro: eleva o primeiro dado em mais um Grau com habilitação correspondente; gratuidade de características próprias da arma, nunca de efeitos de impacto da munição.",
  "ferreiro": "1 XP; requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3). +1E somente em teste de Forja; armas e armaduras Médias/Pesadas G1, conserto/modificação de armas e preparação de minérios/metais. Fabricação automática pendente.",
- "ferreiro-elemental": "1 XP; requer Ferreiro, Inteligência 2, Destreza 2, Improviso Elemental, Domínio Mágico e Encantar com Elemento. Cria armas elementais e pedras elementais; receitas e automação pendentes.",
+ "ferreiro-elemental": "1 XP; requer Ferreiro, Inteligência 2, Destreza 2, Extração Elemental, Domínio Mágico e Encantar com Elemento. Cria armas elementais e pedras elementais; receitas e automação pendentes.",
  "resistencia-a-fogo": "1 XP. Exige Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2. O portador reduz à metade o dano de Fogo à Vida, sem proteger a armadura. O +1 de Vida direta de Derreter é 0, enquanto E+P à Integridade permanece normal. Frações e interações pendentes.",
  "encantar-com-elemento": "1 XP. Exige uma Perícia Elemental + Domínio Mágico. Armaduras e escudos: 1 Coragem por resistência elemental; armas tornam-se do elemento habilitado. Mesma duração E-P>0 para todos. Custo da arma e unidade temporal pendentes.",
  "apresentacao-avancada": "1 XP; requisito Apresentação 3. Com Apresentação como fonte principal, permite uma terceira fonte pertinente, até três no total. Efeitos específicos diferentes desse benefício não definidos.",
@@ -1675,13 +1687,15 @@ const PLAYER_SKILL_COPY={
 "golpe-furtivo":{"intro":"Aproveite a abertura de um ataque furtivo.","benefits":["Com ataque furtivo confirmado e arma equipada e habilitada, acrescente mais um dado da arma à rolagem."],"note":"Não é Êxito automático ou dano fixo. Respeite os limites de dados."},
 "dilema":{"intro":"Desafie um oponente para um pacto de combate.","benefits":["Enquanto o pacto vigorar, nenhum dos dois pode se mover até que um fique inconsciente."],"note":"Teste, resistência, alcance, custo e interrupções ainda em revisão."},
  "maestria-arremesso-armas":{"type":"Ativa","intro":"Você domina o arremesso de armas, objetos e corpos.","benefits":["Características da arma. Ao acertar, gaste 1 Coragem para ativar uma característica que a arma arremessada possui. Exige a Perícia do peso correspondente. No acerto crítico, uma característica é gratuita; outra exige seu próprio custo.","Cravar. Com arma compatível, aloje-a na proteção atingida. Escudo: Desvantagem Extrema (−2E) ao Levantar Escudo. Armadura: Desvantagem (−1A). Apenas um Cravar ativo por alvo, sem Carga adicional.","Arremesso de corpos. Pode lançar objetos e corpos manejáveis, exceto Gigantes. Não exige Agarrado. Resolva o deslocamento e os perigos pelas regras pertinentes."],"table":{"headers":["Peso","Arma/objeto","Corpo"],"rows":[["Leve","12 m","6 m"],["Médio","8 m","4 m"],["Pesado","4 m","2 m"]]},"note":"Arremessar armas é ação básica. No acerto, a arma cai à frente do alvo, salvo Cravar. A retirada de arma cravada exige ação e teste contra DE igual ao Grau da arma. Para o alcance de corpos, use a armadura: sem armadura = Leve; Muito Pesada = Pesada.","mechanics":[["caracteristicas-de-combate","Características de combate"],["vantagens-e-desvantagens","Vantagens e Desvantagens"]],"related":[["disparo-fulminante","Disparo Fulminante"],["disparo-multiplo","Disparo Múltiplo"],["disparo-tatico","Disparo Tático"],["disparo-violento","Disparo Violento"]]},
- "maestria-manejo-duplo":{"type":"Passiva","intro":"Coordene as duas mãos para combinar armas e conjuração na mesma ação.","benefits":["Combinação de fontes. Use Disciplina + Disciplina + Atributo, com um equipamento compatível em cada mão. Respeite o limite de 9 dados rolados.","Ação combinada. Ataques corpo a corpo, disparos e conjurações podem ser combinados conforme os equipamentos empunhados e as habilitações adquiridas.","Custos. Declare e pague separadamente as técnicas antes de rolar, até 5 Coragens por turno. Não duplique o dano básico nem a recuperação do crítico."],"synergies":[["golpe-fulminante","Golpe Fulminante + Disparo Fulminante","2 Coragens; arma corpo a corpo e arma de disparo compatível, uma em cada mão."],["criar-item-de-foco-e-magia","Domínio Mágico","Combine ataque e conjuração com foco compatível e habilitações próprias; pague os custos das técnicas."]],"note":"A resolução de efeitos mistos permanece em revisão. Cada técnica mantém seus requisitos e condições.","mechanics":[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
+ "maestria-manejo-duplo":{"type":"Passiva","intro":"Execute duas técnicas simultaneamente.","benefits":["Duas técnicas compatíveis em uma ação e rolagem, sem ocupar ambas as mãos em uma só técnica. Disciplina + Disciplina + Atributo ou até três fontes pertinentes com Especialização em Disciplina. Ataque, retorno psíquico e escudo podem ser combinados; pague os custos próprios, respeite 9 dados e 5 Coragens. A técnica mais demorada determina a espera; use a elevação pertinente compartilhada, sem duplicar dano. Resolução manual."],"note":"Resolução manual.","related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
  "invocar-esfera-espiritual":{"type":"Ativa","intro":"Canalize energia espiritual para fortalecer o corpo e executar técnicas marciais.","benefits":["Invocação. Crie até 5 esferas por rodada, por 1 Coragem cada, com até 5 armazenadas.","Fortalecimento. Cada esfera disponível eleva temporariamente Força em 1 Grau. O consumo da esfera remove essa elevação; não altera o Grau adquirido, Vida ou Carga.","Punho Supremo de Asura. Golpe corpo a corpo com Disciplina + Força elevada, consumindo todas as esferas ao resolver, mesmo na falha. Mantém automaticamente +1 dado, até 4, sem custo de retenção. A ativação de Asura conserva 1 Coragem, separada da retenção. Dano neutro."],"note":"Asura exige preparação em rodada anterior. A progressão extraordinária de Força acima de G6 e a interação com outras elevações permanecem em revisão; consulte a tabela no verbete.","synergies":[["pericia-em-elemento-sagrado","Bênção (Sagrado)","Outras elevações válidas podem colaborar com a elevação espiritual; custos próprios e limites preservados."]],"related":[["absorver-esferas","Absorver Esferas"],["passo-etereo","Passo Etéreo"],["disparo-esferas-espirituais","Disparo de Esferas Espirituais"]]},
  "absorver-esferas":{"type":"Ativa","intro":"Reabsorva a energia espiritual acumulada para recuperar Coragem.","benefits":["Absorção. Consuma todas as esferas armazenadas e recupere 1 Coragem por esfera, até o máximo da ficha. Excedente é perdido.","Fim do fortalecimento. Ao consumir as esferas, perde toda a elevação espiritual de Força."],"note":"Momento de ativação e economia de ação em revisão.","related":[["invocar-esfera-espiritual","Invocar Esfera Espiritual"]]},
  "passo-etereo":{"type":"Ativa","intro":"Projete-se rapidamente em uma direção por meio de sua energia espiritual.","benefits":["Projeção etérea. Consuma 1 esfera para deslocar-se até 8 m em linha reta, em qualquer direção, ignorando a esquiva de DE.","Ao consumir a esfera, perde 1 Grau temporário de elevação espiritual de Força."],"note":"Obstáculos sólidos, reações e economia de ação em revisão.","related":[["invocar-esfera-espiritual","Invocar Esfera Espiritual"]]},
  "disparo-esferas-espirituais":{"type":"Ativa","intro":"Projete sua energia espiritual contra um alvo distante.","benefits":["Disparo. Realize um golpe físico de longo alcance utilizando a Força elevada, como no Punho Supremo de Asura.","Consumo. Consuma todas as esferas ao resolver a rolagem, mesmo na falha; a elevação espiritual termina.","Retenção. Mantenha automaticamente +1 dado, até 4, sem pagar Coragem para essa retenção. O benefício é único por disparo, não por esfera."],"synergies":[["artista-marcial","Artista Marcial","Manobras habilitadas, com seus próprios custos, condições e limites."],["impacto-psiquico","Impacto Psíquico","+1 Coragem para combinar efeitos de arma habilitados; sem dado ou dano adicional automático."]],"note":"Alcance numérico e resolução das manobras à distância e efeitos psíquicos em revisão.","related":[["invocar-esfera-espiritual","Invocar Esfera Espiritual"]]},
  "impacto-psiquico":{"type":"Ativa","intro":"Canalize energia psíquica em golpes marciais.","benefits":["Impacto. Realize golpes psíquicos capazes de aplicar efeitos de armas habilitados. Não concede dado nem dano adicional automaticamente."],"synergies":[["disparo-esferas-espirituais","Disparo de Esferas Espirituais","Combine os efeitos de Impacto com o disparo físico. Pague 1 Coragem de Impacto e consuma todas as esferas conforme o disparo."]],"note":"Efeitos de armas elegíveis, composição da rolagem e interação com proteções em revisão.","related":[["artista-marcial","Artista Marcial"]]},
- "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["1 XP. Requisitos: Disciplina 1 + Inteligência 1. Habilita conjuração e Psique; concede 1 Mana Primordial (+1 em Inteligência base G6; Lucker Puro +1). Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Não fabrica focos. Custos e resolução da conjuração em revisão manual."],"note":"A nova economia de Mana e a composição de efeitos são resolvidas manualmente enquanto as ferramentas estão em revisão.","related":[["impacto-psiquico","Impacto Psíquico"],["invocar-esfera-espiritual","Invocar Esfera Espiritual"],["dominio-psiquico","Domínio Psíquico"]]},
+ "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["1 XP. Disciplina 1 + Inteligência 1. Habilita Psique e conjuração; 1 Mana Primordial, Lucker Puro 2, +1 em Inteligência base G6 (máx. 2/3). Recupere 1 consumida por turno próprio. Psique: contusão, telecinese, mentalismo com Especialização em Disciplina; levitação/empurrão Nv. 3–6: 4/8/12/16 m em alvo Médio, −4 m por categoria superior. Controle 1 turno; manutenção exige dedicação integral. Pedra da Alma não recarrega naturalmente; Fixar Alma proibida. 3 marcas de Sangue = 1 Mana Primordial para Psique. Resolução manual.","Fixar Alma — Psique + Sangue + Trevas + Sagrado, conjurados simultaneamente com Magus. Recarga uma Mana da Pedra da Alma ao extrair e fixar a alma de uma criatura viva orgânica Pequena; a criatura morre. É possível utilizar a própria energia anímica e o próprio Sangue, sofrendo 4 pontos de dano em si mesmo. Interpretação para playtest: esse custo repõe uma carga, é dano bruto (4 de dano, não 4 Vida), não gera marcas automaticamente. Níveis dos quatro componentes, teste, preparação e proteções aplicáveis ao custo próprio ainda em revisão. Fixar Alma é proibida pelo Tratado, sem exceção hospitalar; conhecer a fórmula não torna a prática legal."],"note":"A resolução permanece manual.","related":[["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"]]},
+ "recuperacao-elemental":{"type":"Ativa","intro":"Restaure Mana consumida dos focos.","benefits":["1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual."],"related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
+ "magus":{"type":"Futura","intro":"Combine até quatro elementos.","benefits":["1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 15 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão."],"note":"Compra bloqueada; efeitos extraordinários em revisão.","related":[["maestria-elemental","Elementalista"]]},
  "escudo-arcano":{"type":"Ativa","intro":"Conjure uma barreira mágica pessoal ou proteja uma área.","benefits":["Proteção. Por 1 Coragem, crie escudo pessoal, parede de 3 m ou círculo de 3×3 m por 1 rodada. Cada Coragem adicional amplia a proteção conforme sua forma.","Resistência. Role Disciplina + Atributo pertinente; Êxitos e Pavor válidos mantidos definem DE e Integridade simbólica. Resolva o desgaste pelas equivalências da barreira.","Cobertura. Escudo pessoal e circular protegem em todas as direções; parede protege conforme a geometria. O excedente segue para armadura e Vida.","Afinidade. A barreira preserva as imunidades elementais, exceções e combinações com Improviso e Maestria descritas no verbete."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Ruptura pertence a Terra G4; a antiga anulação de Ruptura física não é mais uma regra vigente."},
  "armas-fogo":{intro:"Você domina armas de fogo leves e médias.",type:"Passiva + impacto ativo",benefits:["Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica."],note:"Armas pesadas exigem a especialização correspondente. Na variante manual, consulte os perfis de equipamentos, a recarga e o Temor fixo no Livro do Jogador."},
  "armas-fogo-pesadas":{intro:"Você domina armas de fogo pesadas.",type:"Passiva",benefits:["Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem."]},
@@ -1880,7 +1894,7 @@ const CODEX_SKILL_ICONS=Object.freeze({
  "disparo-elemental":"magia-foco","armas-longo-alcance":"arma-arco","maestria-arremesso-armas":"arma-arremesso",
  "armas-fogo":"arma-pistola","armas-fogo-pesadas":"arma-pistola","pugilismo":"arma-punhos","manejo-perfeito":"arma-espada",
  "maestria-manejo-duplo":"arma-espada","disciplina-avancada":"arma-espada",
- "criar-item-foco-magia":"magia-foco","escudo-arcano":"armadura-escudo-arcano",
+ "recuperacao-elemental":"magia-foco","magus":"categoria-elementos","criar-item-foco-magia":"magia-foco","escudo-arcano":"armadura-escudo-arcano",
  "improviso":"magia-circulo","invocacao-elemental":"magia-circulo",
  "pericia-druidica":"categoria-natureza","transformacao-elemental":"magia-transformacao",
  "psiquico":"elemento-psiquico","fogo":"elemento-fogo","agua":"elemento-agua","vento":"elemento-ar",
@@ -2915,7 +2929,7 @@ function skillReq(id,s=state){
     !["vento","agua","terra","fogo","sagrado","trevas","veneno"].some(has)||!has("domar-criatura-media")))
     return"Requer Alquimia 3, Inteligência 3, Destreza 3, Perícia em Sangue, Domínio Mágico, outra Perícia elemental (diferente de Sangue) e Domar Criatura Média.";
   if(id==="pesquisa-avancada-pocoes"&&(alch<3||!has("improviso")||art<3||dex<2))
-    return"Requer Alquimia 3, Improviso Elemental, Artesão 3 e Destreza 2.";
+    return"Requer Alquimia 3, Extração Elemental, Artesão 3 e Destreza 2.";
   if(id==="corpo-fechado"&&(vig<4||!has("artista-marcial")))return"Requer Vigor 4 e Artista Marcial (Artes Marciais).";
   if(id==="invocar-esfera-espiritual"&&(!has("criar-item-foco-magia")||!has("disciplina-avancada")||disc<3||dex<4||intelligence<3||vig<3))
     return"Requer Especialização em Disciplina, Domínio Mágico, Destreza 4, Inteligência 3 e Vigor 3.";
@@ -2954,7 +2968,7 @@ function skillReq(id,s=state){
   if(id==="maestria-hastes"&&(strength<2||agi<1||dex<1))return"Requer Força 2, Agilidade 1 e Destreza 1. Exige também uma Perícia de peso.";
   if(id==="maestria-espadas"&&(strength<2||dex<2))return"Requer Força 2 e Destreza 2. Exige também uma Perícia de peso.";
  if(id==="ferreiro"&&(art<3||strength<1||dex<1||intelligence<1||!has("artesao-avancado")))return"Requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3).";
- if(id==="ferreiro-elemental"&&(!has("ferreiro")||intelligence<2||dex<2||!has("improviso")||!has("criar-item-foco-magia")))return"Requer Ferreiro, Inteligência 2, Destreza 2, Improviso Elemental e Domínio Mágico.";
+ if(id==="ferreiro-elemental"&&(!has("ferreiro")||intelligence<2||dex<2||!has("improviso")||!has("criar-item-foco-magia")))return"Requer Ferreiro, Inteligência 2, Destreza 2, Extração Elemental e Domínio Mágico.";
  if(id==="ferreiro-elemental"&&!has("encantar-com-elemento"))return"Requer comprar Encantar com Elemento antes de Ferreiro Elemental.";
  if(id==="resistencia-a-fogo"&&(!has("ferreiro-elemental")||!has("fogo")||vig<2))return"Requer Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2."; 
  if(id==="encantar-com-elemento"&&(!has("criar-item-foco-magia")||!["vento","agua","terra","fogo","sagrado","sangue","trevas","veneno"].some(has)))return"Requer Domínio Mágico e pelo menos uma Perícia Elemental adquirida (Ar, Água, Terra, Fogo, Sagrado, Sangue, Trevas ou Veneno).";
@@ -2966,21 +2980,23 @@ function skillReq(id,s=state){
  if(id==="disciplina-avancada"&&disc<3)return"Requer Disciplina 3.";
  if(id==="concentracao-refinada"&&disc<2)return"Requer Disciplina 2.";
  if(id==="criar-item-foco-magia"&&(disc<1||(s.attributes.inteligencia||0)<1))return"Requer Disciplina 1 e Inteligência 1.";
- if(["vento","agua","terra","fogo"].includes(id)&&(disc<1||(s.attributes.inteligencia||0)<1))return"Requer Disciplina 1 e Inteligência 1. Criar Foco é opcional.";
- if(id==="sagrado"&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. Criar Foco é opcional.";
+ if(id==="recuperacao-elemental"&&(!has("criar-item-foco-magia")||disc<2||intelligence<2))return "Requer Domínio Mágico + Disciplina 2 + Inteligência 2.";
+ if(id==="magus")return "Perícia futura: Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6; compra bloqueada até revisão.";
+ if(["vento","agua","terra","fogo"].includes(id)&&(disc<1||(s.attributes.inteligencia||0)<1))return"Requer Disciplina 1 e Inteligência 1. A compra da Perícia elemental é independente; conjurar exige Domínio Mágico.";
+ if(id==="sagrado"&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. A compra da Perícia elemental é independente; conjurar exige Domínio Mágico.";
  if(id==="escudo-arcano"&&((s.attributes.inteligencia||0)<2||vig<1||!has("criar-item-foco-magia")))return"Requer Inteligência 2, Vigor 1 e Domínio Mágico.";
  if(id==="conjuracao-equilibrada"&&(disc<2||(s.attributes.inteligencia||0)<2||dex<2||!has("criar-item-foco-magia")))return"Requer Disciplina 2, Domínio Mágico, Inteligência 2 e Destreza 2.";
  if(id==="golpe-fulminante"&&(disc<2||strength<2||!["armas-leves","armas-medias","armas-pesadas","pugilismo"].some(has)))return"Requer Disciplina 2, Força 2 e uma Perícia em Armas Leves, Médias, Pesadas ou Pugilismo. Perícia em Arremesso não habilita este golpe.";
  if(id==="espalhar-golpe"&&(disc<2||dex<1||agi<1))return"Requer Disciplina 2, Agilidade 1 e Destreza 1.";
  if(id==="pugilismo"&&(disc<1||strength<2||dex<1))return"Requer Disciplina 1, Força 2 e Destreza 1.";
  if(id==="artista-marcial"&&(disc<2||dex<2||(s.practices.atletismo||0)<1||!has("pugilismo")))return"Requer Disciplina 2, Destreza 2, Atletismo 1 e Pugilismo.";
- if(id==="cancelar-magia"&&(!has("criar-item-foco-magia")||!has("improviso")||intelligence<4||agi<4||dex<4))return"Requer Domínio Mágico, Improviso Elemental, Inteligência 4, Agilidade 4 e Destreza 4.";
+ if(id==="cancelar-magia"&&(!has("criar-item-foco-magia")||!has("improviso")||intelligence<4||agi<4||dex<4))return"Requer Domínio Mágico, Extração Elemental, Inteligência 4, Agilidade 4 e Destreza 4.";
   if(id==="mudanca-elemental"&&(!has("transformacao-elemental")||intelligence<4||dex<4))return"Requer Transformação Elemental, Inteligência 4 e Destreza 4.";
   if(id==="desencantar"&&!has("cancelar-magia"))return"Requer Cancelar Magia.";
   if(id==="espelho-magico"&&!has("cancelar-magia"))return"Requer Cancelar Magia.";
   if(id==="sacrificio-heroico"&&vig<4)return"Requer Vigor 4.";
   if(id==="escudo-refletor"&&!has("maestria-escudos"))return"Requer Maestria em Escudos.";
-  if(id==="sentido-elemental"&&(intelligence<3||!has("improviso")))return"Requer Inteligência 3 e Improviso Elemental.";
+  if(id==="sentido-elemental"&&(intelligence<3||!has("improviso")))return"Requer Inteligência 3 e Extração Elemental.";
   if(id==="maestria-escudos"&&(dex<2||vig<2||strength<1||(s.knowledges?.protecao||0)<1))return"Requer Destreza 2, Vigor 2, Força 1 e Proteção 1.";
  if(id==="escudo-bumerangue"&&(dex<2||strength<3||!has("maestria-arremesso-armas")||!has("maestria-escudos")))return"Requer Destreza 2, Força 3, Perícia em Arremesso e Maestria em Escudos.";
  if(id==="maestria-arremesso-armas"&&(!["armas-leves","armas-medias","armas-pesadas"].some(has)||strength<2||dex<2||(s.practices.atletismo||0)<1))return"Requer Armas Leves OU Médias OU Pesadas, Força 2, Destreza 2 e Atletismo 1.";
@@ -2994,8 +3010,8 @@ function skillReq(id,s=state){
  if(id==="pericia-montaria")return"Custo XP de Perícia em Montaria PENDENTE: compra indisponível até a definição autoral.";
  if(id==="provocacao-sofisticada"&&(s.attributes.influencia||0)<2)return"Requer Influência grau 2.";
  if(id==="improviso"&&(disc<1||(s.attributes.inteligencia||0)<1||dex<1))return"Requer Disciplina 1, Inteligência 1 e Destreza 1. Criar Foco não é requisito.";
- if(id==="mestre"&&(disc<3||(s.attributes.inteligencia||0)<3||dex<3||!has("criar-item-foco-magia")||!has("improviso")||!["vento","sangue","agua","fogo","terra","veneno","sagrado","trevas"].some(has)))return"Requer Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Improviso Elemental e uma Perícia elemental.";
- if(["sangue","trevas"].includes(id)&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. Criar Foco é opcional.";
+ if(id==="mestre"&&(disc<3||(s.attributes.inteligencia||0)<3||dex<3||!has("criar-item-foco-magia")||!has("improviso")||!["vento","sangue","agua","fogo","terra","veneno","sagrado","trevas"].some(has)))return"Requer Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Extração Elemental e uma Perícia elemental.";
+ if(["sangue","trevas"].includes(id)&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. A compra da Perícia elemental é independente; conjurar exige Domínio Mágico.";
  if(id==="veneno"&&(disc<2||(s.attributes.inteligencia||0)<2||(s.knowledges.alquimia||0)<2||(s.knowledges.medicina||0)<2))return"Requer Disciplina 2, Inteligência 2, Alquimia 2 e Medicina 2.";
  if(id==="criar-antidoto"&&((s.practices.artesao||0)<1||(s.attributes.inteligencia||0)<2||(s.knowledges.alquimia||0)<2||(s.knowledges.medicina||0)<2||!has("criar-veneno")))return"Requer Artesão 1, Inteligência 2, Alquimia 2, Medicina 2 e Criar Veneno.";
  if(id==="transfusao")return"Compra ainda pendente de custo ou regras de aquisição.";
@@ -3533,7 +3549,7 @@ function magicComposerFields(){
  chosen==="fogo"&&ownsSkill("veneno")?
  (ownsSkill("mestre")?
  "Ácido: Fogo + Veneno, em acerto com Queimar aplica 1 acúmulo de Veneno por 2 rodadas (sem Sangramento), somente na mistura com Elementalista e habilitações válidas. Misturar custa 1A e a elevação G3 segue a regra comum (+1 Coragem por elemento G3). Sem dano duplicado; registro manual.":
- "Ácido: Fogo + Veneno exige Elementalista para ativar juntos Queimar e Veneno. Improviso Elemental só adapta o tipo de dano, sem transmitir Veneno. A mistura normal custa 1A e respeita Graus; registro manual."):
+ "Ácido: Fogo + Veneno exige Elementalista para ativar juntos Queimar e Veneno. Extração Elemental só adapta o tipo de dano, sem transmitir Veneno. A mistura normal custa 1A e respeita Graus; registro manual."):
  "";
  const focusOptions=[["","Sem foco"],...foci.map(item=>[item.id,item.name+" · "+(item.focusCharges??item.grade)+"/"+item.grade+" cargas · sem dado adicional"])];
  return '<div class="fp-magic-composer">'+(NPC_MODE?'<strong class="fp-magic-heading"><span class="fp-element-icon">'+codexSkillIcon(chosen)+'</span><span>Conjurar '+esc(chosenName)+'</span></strong>':"")+
@@ -6353,7 +6369,7 @@ function onClick(event){
  }
  case "cancelar-magia-use":{
   if((state.courageRoundSpent||0)>=5){toast("Teto de 5 Coragens gastas nesta rodada.");break;}
-  if(!ownsSkill("cancelar-magia")||skillReq("cancelar-magia")){toast("Cancelar Magia exige Foco, Improviso Elemental e Inteligência, Agilidade, Destreza 4.");break;}
+  if(!ownsSkill("cancelar-magia")||skillReq("cancelar-magia")){toast("Cancelar Magia exige Foco, Extração Elemental e Inteligência, Agilidade, Destreza 4.");break;}
   if(state.pending||editMode){toast("Finalize a rolagem ou edição antes de declarar Cancelar Magia.");break;}
   if(state.courage<1){toast("Coragem insuficiente para tentar Cancelar Magia.");break;}
   const available=[["vento","Ar"],["agua","Água"],["terra","Terra"],["fogo","Fogo"],
@@ -6383,7 +6399,7 @@ function onClick(event){
  }
  case "sentido-elemental-use":{
   if((state.courageRoundSpent||0)>=5){toast("Teto de 5 Coragens gastas nesta rodada.");break;}
-  if(!ownsSkill("sentido-elemental")||skillReq("sentido-elemental")){toast("Sentido Elemental exige Inteligência 3 e Improviso Elemental.");break;}
+  if(!ownsSkill("sentido-elemental")||skillReq("sentido-elemental")){toast("Sentido Elemental exige Inteligência 3 e Extração Elemental.");break;}
   if(state.pending){toast("Finalize a rolagem pendente antes de analisar um alvo.");break;}
   if(state.courage<1){toast("Coragem insuficiente para usar Sentido Elemental.");break;}
   const input=prompt("Sentido Elemental: qual alvo deseja analisar? A afinidade será informada pelo Narrador.");

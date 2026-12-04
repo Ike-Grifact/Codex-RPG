@@ -2347,7 +2347,7 @@ Mentalismo exige Especialização em Disciplina. Use Disciplina + Inteligência 
 
 Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
-A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. A recarga ritual da Pedra da Alma (Fixar Alma) é proibida pelo Tratado; seu método permanece secreto e não integra as duas magias reveladas. A exceção hospitalar de Ressurreição não autoriza esse ritual.
+A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. A recarga ritual da Pedra da Alma (Fixar Alma) é proibida pelo Tratado. Sua fórmula é conhecida, juntamente com Banimento e Ressurreição. A exceção hospitalar de Ressurreição não autoriza Fixar Alma.
 
 | Nível | Manifestação | Aplicação |
 |---|---|---|
@@ -2377,7 +2377,7 @@ Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e
 
 #### Magias secretas reveladas
 
-As únicas magias secretas de conhecimento revelado são Banimento e Ressurreição. Conhecer sua existência e composição não concede habilitação, acesso automático ou autorização. Ambas exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 15 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
+As três magias proibidas de conhecimento revelado são Banimento, Ressurreição e Fixar Alma. As demais magias secretas pertencem ao Narrador. Conhecer a composição não concede habilitação, acesso automático ou autorização. As três exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 15 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
 
 Banimento, também chamado Buraco Negro — Trevas Nv. 6 + Psique Nv. 6 + Sagrado Nv. 6 (Nv. 18). Descoberta durante as Guerras de Sangue e proibida até hoje. Apaga uma criatura da existência, criando uma anomalia ambiental; quem morre por essa magia é pulverizado em nível atômico. O que acontece além do horizonte de eventos permanece desconhecido no cenário.
 
@@ -3799,3 +3799,7 @@ A referência de jogo atualizada fica em [Arremesso](../livro.html#arremesso), [
 ## História — Guerras de Sangue e Tratado de Sangue
 
 As Guerras de Sangue opuseram Luckers de Sangue a Luckers Puros, Humanos e Runa Espinhos ao longo de dez mil anos. Ao fim das guerras, o Tratado de Sangue foi delimitado para impedir que as magias descobertas durante o conflito destruíssem o mundo. Todas as magias secretas são proibidas. Nas fronteiras das colônias do Tratado Arcano, quem for visto conjurando uma delas é sentenciado à morte e caçado. A Ressurreição é permitida em ambientes hospitalares dentro do Tratado. Luckers de Sangue condenados à morte são executados por Banimento. Após a guerra, cada cidade possui sua própria anomalia, usada para descarte de resíduos e, em casos extremos, banimento de criaturas. Ninguém sabe ao certo o que ocorre além de seu horizonte de eventos; pesquisadores ainda tentam compreender o fenômeno.
+
+
+#### Fixar Alma — terceira magia proibida revelada
+Fixar Alma — Psique + Sangue + Trevas + Sagrado, conjurados simultaneamente com Magus. Recarga uma Mana da Pedra da Alma ao extrair e fixar a alma de uma criatura viva orgânica Pequena; a criatura morre. É possível utilizar a própria energia anímica e o próprio Sangue, sofrendo 4 pontos de dano em si mesmo. Interpretação para playtest: esse custo repõe uma carga, é dano bruto (4 de dano, não 4 Vida), não gera marcas automaticamente. Níveis dos quatro componentes, teste, preparação e proteções aplicáveis ao custo próprio ainda em revisão. Fixar Alma é proibida pelo Tratado, sem exceção hospitalar; conhecer a fórmula não torna a prática legal.

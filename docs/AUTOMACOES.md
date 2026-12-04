@@ -491,3 +491,7 @@ Editorial: Livro HTML, Domínio Mágico/Psique, Ambidestria, Escudo Arcano, Elem
 
 ## 04/12/2026 — Psique: fechamento de deslocamento
 Editorial: escala de levitação e empurrão no Livro HTML/Markdown e Domínio Mágico, contusão e proibição da recarga da Pedra da Alma. NÃO IMPLEMENTADO: resolução automática por peso, deslocamento, dano de contusão e Fixar Alma. Sem alteração de regras de Ar, armas, Foundry ou main.
+
+
+## 04/12/2026 — Sincronização de Perícias de magia
+Livro, verbetes, catálogo local/compartilhado, afinidades, layout e painel do Codex Genético atualizados. Recuperação Elemental: compra/requisitos implementados, recarga manual. Magus: verbete e nó futuros, compra bloqueada. Não implementado: motor de Mana, Fixar Alma, Ambidestria ampliada, novas rolagens e rework Sangue. Sem CI ou navegador; validar antes de integrar.

@@ -752,3 +752,8 @@ As únicas magias secretas de conhecimento revelado são Banimento e Ressurreiç
 
 ### Proibição de Fixar Alma
 Fixar Alma, procedimento de recarga da Pedra da Alma, também é uma magia proibida pelo Tratado. Seu método permanece conhecimento secreto; não integra as duas magias secretas de conhecimento revelado. A exceção hospitalar da Ressurreição não autoriza Fixar Alma.
+
+
+## Fixar Alma — conhecimento revelado
+Fixar Alma — Psique + Sangue + Trevas + Sagrado, conjurados simultaneamente com Magus. Recarga uma Mana da Pedra da Alma ao extrair e fixar a alma de uma criatura viva orgânica Pequena; a criatura morre. É possível utilizar a própria energia anímica e o próprio Sangue, sofrendo 4 pontos de dano em si mesmo. Interpretação para playtest: esse custo repõe uma carga, é dano bruto (4 de dano, não 4 Vida), não gera marcas automaticamente. Níveis dos quatro componentes, teste, preparação e proteções aplicáveis ao custo próprio ainda em revisão. Fixar Alma é proibida pelo Tratado, sem exceção hospitalar; conhecer a fórmula não torna a prática legal.
+As três fórmulas de mecânica base são públicas; as demais permanecem exclusivas do Narrador.
