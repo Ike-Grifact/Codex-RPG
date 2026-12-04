@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261203-criacao-avancada">
+  <link rel="stylesheet" href="./styles.css?v=20261204-equipamento-elemento">
   <script src="./catalog.js?v=20261129-v0217-armadura" defer></script>
   <script src="./gene-graph.js?v=20261203-especializacoes-base" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261203-disparos-provocar" defer></script>
-  <script src="./app.js?v=20261203-criacao-avancada" defer></script>
+  <script src="./app.js?v=20261204-equipamento-elemento" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -64,7 +64,8 @@
       <small id="player-sheets-count">Carregando fichas locais...</small>
     </div>
     <div class="fp-player-sheets-actions">
-      <button type="button" class="fp-primary-btn" id="start-wizard">+ Novo personagem</button>
+      <button type="button" class="fp-primary-btn" id="start-wizard" aria-haspopup="dialog">+ Novo personagem</button>
+      <button type="button" class="fp-secondary" id="reset-builder" aria-haspopup="dialog">Reiniciar ficha</button>
       <button type="button" class="fp-secondary" id="player-sheet-duplicate">Duplicar</button>
       <button type="button" class="fp-secondary fp-danger-button" id="player-sheet-delete" disabled>Excluir ficha</button>
     </div>
@@ -76,7 +77,8 @@
       <div>
         <span class="fp-kicker">CRIAÇÃO ASSISTIDA · APRENDIZ</span>
         <h2>Construa seu personagem, <em>do seu jeito.</em></h2>
-        <p>Escolha um Atributo principal entre as seis opções; depois selecione um Conhecimento ou uma Prática. Os Atributos favorecidos da raça recebem Grau 1 automaticamente a 0 XP; o botão “Começar com” compra imediatamente seu Atributo inicial. Distribua o restante pelo Codex Genético, modo principal, ou pelas listas alternativas. Os 15 XP iniciais compartilhados são EXPERIMENTAIS; após as compras mínimas de 1 XP + 2 XP, restam 12 XP de distribuição livre.</p>
+        <p id="wizard-intro-guided">Escolha um Atributo principal entre as seis opções; depois selecione um Conhecimento ou uma Prática. Os Atributos favorecidos da raça recebem Grau 1 automaticamente a 0 XP; o botão “Começar com” compra imediatamente seu Atributo inicial. Distribua o restante pelo Codex Genético, modo principal, ou pelas listas alternativas. Os 15 XP iniciais compartilhados são EXPERIMENTAIS; após as compras mínimas de 1 XP + 2 XP, restam 12 XP de distribuição livre.</p>
+        <p id="wizard-intro-advanced" hidden>Defina a identidade e distribua os 15 XP iniciais compartilhados diretamente no Codex Genético ou nas listas. XP e equipamentos podem ser escolhidos em ordem livre. Os requisitos mínimos serão conferidos ao concluir.</p>
       </div>
       <div class="fp-wizard-logo"><img src="../assets/codex-logo.svg" alt="Logo original Codex RPG" width="108" height="100"></div>
     </div>
@@ -141,7 +143,7 @@
           <button class="fp-vital-open" type="button" data-vital-open="courage" aria-label="Coragem: consultar reserva e controles" aria-expanded="false" aria-haspopup="dialog" aria-controls="fp-vital-tooltip"></button>
           <div class="fp-vital-label fp-icon-courage">CORAGEM</div>
           <div class="fp-vital-main"><button type="button" class="fp-counter" data-resource="courage" data-delta="-1" aria-label="Gastar Coragem">−</button><strong id="courage-text">10 / 10</strong><button type="button" class="fp-counter" data-resource="courage" data-delta="1" aria-label="Recuperar Coragem">+</button></div>
-          <small>Até 5 por rolagem</small>
+          <small id="round-spent-label">Rodada: 0/5 gastos</small>
         </div>
         <div class="fp-vital fp-vital-small fp-vital-basic">
           <button class="fp-vital-open" type="button" data-vital-open="balance" aria-label="Peso: consultar peso da armadura e linhagem" aria-expanded="false" aria-haspopup="dialog" aria-controls="fp-vital-tooltip"></button>
@@ -168,25 +170,18 @@
     </nav>
     <div class="fp-workspace">
       <div class="fp-primary-column">
-            <div class="fp-wiz-reminder fp-round-budget">
-              <strong id="round-spent-label">Coragem gasta nesta rodada: 0/5</strong>
-              <button type="button" class="fp-secondary" data-action="advance-round">Confirmar nova rodada</button>
-              <small>Gastos feitos por ações confirmadas são cumulativos na rodada. A recuperação por crítico não restitui o limite.</small>
-            </div>
-            <section id="small-companion-panel" class="fp-companion-panel fp-wiz-reminder" aria-label="Companheiro domado Pequeno">
-              <strong>Companheiro Pequeno · Domar Criatura Pequena</strong>
-              <label><input id="small-companion-present" type="checkbox"> Possuo uma criatura Pequena domesticada presente (+1 Vida à ficha)</label>
-              <label>Nome <input id="small-companion-name" maxlength="70" placeholder="Ex.: Naja"></label>
-              <label>Espécie <select id="small-companion-species"><option value="outro">Outra criatura</option><option value="serpente">Serpente</option></select></label>
-              <p id="small-companion-info">A compra da Perícia não concede animal automaticamente. A ajuda em turno custa 1 Coragem; serpente pode aplicar Envenenado se o alvo estiver Sangrando. O efeito não causa dano periódico automático.</p>
-            </section>
-      <section class="fp-panel fp-active-panel" id="play-talents" aria-label="Habilidades adquiridas">
-            <div class="fp-panel-heading"><span class="fp-panel-icon">ᛋ</span><div><h3>Ações</h3><small>Escolha uma magia ou arma; o restante é preparado no rolador</small></div></div>
+      <section class="fp-panel fp-active-panel" id="play-talents" aria-label="Atalhos de equipamento, elementos e Perícias">
             <div class="fp-play-talent-grid">
-              <div class="fp-magic-action"><h4>Magias</h4><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
-              <div class="fp-weapons-action"><h4>Armas equipadas</h4><div id="equipped-shortcuts" class="fp-owned-list"></div></div>
+              <div class="fp-gear-elements">
+                <h4>Equipamentos e elementos</h4>
+                <div class="fp-weapons-action"><div id="equipped-shortcuts" class="fp-owned-list" aria-label="Equipamentos equipados"></div></div>
+                <div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
+              </div>
+              <details class="fp-spellbook" id="play-skill-panel" open>
+          <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
+          <div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
+        </details>
             </div>
-            <details class="fp-evolution-skills fp-play-skills" id="play-skill-panel" open><summary>Minhas Perícias <span id="play-skills-count" class="fp-tiny-tag">0</span></summary><p class="fp-caption">Toque na Perícia para ver o efeito, consultar a regra ou preparar a ação disponível.</p><div id="play-skills" class="fp-owned-list" aria-label="Perícias adquiridas para jogo"></div></details>
             <details class="fp-actions-hemo" id="hemo-details" hidden><summary>Hemomancia · marcas e amplificação</summary>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
               <div class="fp-hemo-heading">
@@ -245,6 +240,13 @@
             </section>
             </details>
           </section>
+            <section id="small-companion-panel" class="fp-companion-panel fp-wiz-reminder" aria-label="Companheiro domado Pequeno">
+              <strong>Companheiro Pequeno · Domar Criatura Pequena</strong>
+              <label><input id="small-companion-present" type="checkbox"> Possuo uma criatura Pequena domesticada presente (+1 Vida à ficha)</label>
+              <label>Nome <input id="small-companion-name" maxlength="70" placeholder="Ex.: Naja"></label>
+              <label>Espécie <select id="small-companion-species"><option value="outro">Outra criatura</option><option value="serpente">Serpente</option></select></label>
+              <p id="small-companion-info">A compra da Perícia não concede animal automaticamente. A ajuda em turno custa 1 Coragem; serpente pode aplicar Envenenado se o alvo estiver Sangrando. O efeito não causa dano periódico automático.</p>
+            </section>
         <section class="fp-section-intro">
           <div><span class="fp-kicker">MONTAGEM DA AÇÃO</span><h2>Suas fontes de dados</h2></div>
           <p>Escolha seu <strong>Atributo</strong> e a <strong>Base</strong> em Práticas ou Conhecimentos, em qualquer ordem. Um complemento exige Perícia pertinente.</p>
@@ -304,6 +306,11 @@
           <option value="available">Disponíveis</option><option value="owned">Adquiridas</option>
         </select></label>
       </div>
+      <div class="fp-gene-view-options" role="group" aria-label="Visualização de Perícias">
+        <button type="button" class="fp-secondary" id="gene-owned-toggle" aria-pressed="false">Minhas Perícias</button>
+        <button type="button" class="fp-secondary" id="gene-list-toggle" aria-pressed="false">Catálogo em lista</button>
+      </div>
+      <div id="gene-list" hidden></div>
       <div class="fp-gene-stage" data-gene-fullscreen-host>
       <div id="gene-sheet-budget"></div>
       <div class="fp-gene-layout">
@@ -314,8 +321,7 @@
       </div>
       <div id="gene-sheet-actions"></div>
       </div>
-      <p class="fp-footnote">A compra utiliza os mesmos requisitos e o mesmo saldo de XP da ficha; perícias pendentes não podem ser adquiridas. Visão alternativa: <button type="button" class="fp-gene-list-toggle" id="gene-list-toggle">Abrir catálogo em lista</button>.</p>
-      <div id="gene-list" hidden></div>
+      <p class="fp-footnote">Mapa e catálogo compartilham os mesmos requisitos e saldo de XP.</p>
     </section>
 
     <section class="fp-panel fp-progression" id="progressao">
@@ -343,17 +349,16 @@
         <div class="fp-award"><button id="level-up" type="button" class="fp-primary-btn">↑ Subir nível</button><span class="fp-muted">Nenhum XP automático ao subir de nível.</span></div>
         <button id="lock-creation" type="button" class="fp-secondary">Concluir criação</button>
       </div>
-      <section class="fp-respec-box" aria-label="Restituição experimental de Perícias para playtest">
-        <h4>Testar outras builds · Perícias compradas</h4>
-        <p>Devolva o custo de uma Perícia para experimentar outra combinação. Compras com Perícias dependentes são protegidas; o XP recebido não muda.</p>
-        <div id="respec-skills-list" class="fp-respec-list"></div>
-      </section>
       <div id="xp-feedback" class="fp-xp-feedback" role="status" aria-live="polite"></div>
-      <p class="fp-footnote"><strong>DEFINIDO — Druídica:</strong> custa 1 XP, exige Criar Item de Foco e Magia + Perícia em Elemento Terra e libera as três formas imediatamente, sem Domar ou Influência. Pequena: 0 Coragem; Média ou Grande: 1 Coragem. Não conjura enquanto transformado; Vida temporária desaparece ao reverter. <a href="../pericias/pericia-druidica.html">Ler regras completas da Druídica.</a></p><p class="fp-footnote"><strong>DEFINIDO:</strong> a criação exige pelo menos um Atributo grau 1 e um Conhecimento ou Prática grau 1. Todo XP restante é livre, inclusive para Perícias, sem reserva por categoria. <strong>DEFINIDO:</strong> orçamento inicial de 15 XP compartilhados; após as compras mínimas de 3 XP, restam 12 XP livres. XP não gasto segue disponível após concluir. <strong>EXPERIMENTAL (playtest):</strong> o painel acima permite desfazer Perícias com conferência de dependências e restituição do custo; não constitui regra de campanha. A evolução é concedida manualmente, pois a curva por nível ainda está em teste.</p>
-      <details class="fp-evolution-skills" id="evolution-skills">
-        <summary>Consulta rápida · Perícias adquiridas <span id="owned-skills-count" class="fp-tiny-tag">0</span></summary>
-        <p class="fp-caption">Confira as Perícias já adquiridas; selecione uma para abrir seu verbete no Codex Genético.</p>
+      <button type="button" class="fp-secondary fp-evolve-genetic" data-sheet-page="genetic">Distribuir XP no Codex Genético</button>
+      <section class="fp-evolution-skills" id="evolution-skills" aria-label="Perícias adquiridas">
+        <h4>Perícias adquiridas <span id="owned-skills-count" class="fp-tiny-tag">0</span></h4>
         <div id="owned-skills" class="fp-owned-list" aria-label="Perícias já adquiridas"></div>
+      </section>
+      <details class="fp-respec-box" aria-label="Restituição experimental de Perícias para playtest">
+        <summary>Testar outras builds · devolução de XP (playtest)</summary>
+        <p>Compras com dependências são protegidas; o XP recebido não muda.</p>
+        <div id="respec-skills-list" class="fp-respec-list"></div>
       </details>
     </section>
 
@@ -508,6 +513,23 @@
   </main>
   <footer class="fp-footer">CODEX RPG · Ficha jogável unificados · Regras experimentais e pendentes identificadas</footer>
 </div>
+<dialog class="fp-creation-dialog" id="creation-mode-dialog" aria-labelledby="creation-mode-title" aria-describedby="creation-mode-description">
+  <span class="fp-kicker">CODEX RPG · APRENDIZ</span>
+  <h2 id="creation-mode-title">Criar personagem</h2>
+  <p id="creation-mode-description">Escolha como deseja construir sua ficha.</p>
+  <p id="creation-mode-warning" class="fp-alert" hidden>Ao escolher um modo, os dados da ficha atual serão substituídos. As outras fichas permanecerão salvas. Cancele para exportar uma cópia antes de reiniciar.</p>
+  <div class="fp-creation-options">
+    <button type="button" class="fp-creation-choice" data-creation-choice="guided">
+      <strong>Criação guiada</strong><span>Passo a passo, com tutorial e escolhas iniciais. Ideal para quem está aprendendo.</span><small>Identidade · Escolhas iniciais · Equipamentos · XP · Revisão</small>
+    </button>
+    <button type="button" class="fp-creation-choice" data-creation-choice="advanced">
+      <strong>Criação avançada</strong><span>Distribua os 15 XP livremente no Codex Genético, sem a etapa obrigatória de compras iniciais.</span><small>Identidade · XP · Equipamentos · Revisão</small>
+    </button>
+  </div>
+  <p>Ambos os modos mantêm os mesmos requisitos para concluir a ficha.</p>
+  <button type="button" class="fp-secondary" id="creation-mode-cancel" autofocus>Cancelar</button>
+</dialog>
+<div id="fp-quick-skill-tooltip" class="fp-quick-skill-tooltip" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite" class="fp-toast"></div>
 </body>
 </html>

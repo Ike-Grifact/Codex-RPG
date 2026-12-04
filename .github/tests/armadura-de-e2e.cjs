@@ -128,8 +128,9 @@ const assert=require("node:assert/strict");
   const selectedIcon=page.locator('#owned-elements [data-id="fogo"] .fp-codex-icon');
   assert.ok((await selectedIcon.getAttribute("src")).endsWith("/elemento-fogo.svg"),"Fogo no chip");
   assert.equal(await selectedIcon.evaluate(img=>img.complete&&img.naturalWidth>0),true);
-  const compositorIcon=page.locator("#composer-content .fp-magic-heading .fp-codex-icon");
-  assert.ok((await compositorIcon.getAttribute("src")).endsWith("/elemento-fogo.svg"),"Fogo no compositor");
+  const selectedFire=page.locator('#owned-elements [data-id="fogo"]');
+  assert.equal(await selectedFire.getAttribute("aria-pressed"),"true");
+  assert.equal(await page.locator("#composer-content .fp-magic-heading").count(),0,"elemento indicado apenas na coluna de atalhos");
 
   assert.equal(await page.locator('#composer-content [data-magic-field="magicGrade"]').count(),1,
    "O Grau é escolhido em Preparar ação");

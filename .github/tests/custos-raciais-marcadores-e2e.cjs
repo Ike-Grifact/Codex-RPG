@@ -15,7 +15,7 @@ const cases=[
   await page.goto(URL,{waitUntil:"domcontentloaded"});
   for(let k=0;k<cases.length;k++){
    const [race,discount,elevated]=cases[k];
-   if(k)await page.locator("#start-wizard").click();
+   if(k){await page.locator("#start-wizard").click();await page.locator('[data-creation-choice="guided"]').click();}
    if(race!=="humano")await page.locator("[data-race-select]").selectOption(race);
    await page.locator('[data-wizard-field="name"]').fill("Indicador "+race);
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();

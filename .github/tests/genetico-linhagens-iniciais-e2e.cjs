@@ -62,6 +62,7 @@ const INDEX="codex-rpg-jogadores-index-v1",PREFIX="codex-rpg-jogador-ficha-v1:";
   // Outra ficha: Lucker já tem seus G1 favorecidos sem gastar XP;
   // escolher Agilidade novamente não desconta XP e não duplica grau.
   await page.locator("#start-wizard").click();
+  await page.locator('[data-creation-choice="guided"]').click();
   await page.locator("[data-race-select]").selectOption("lucker_sangue");
   await page.locator('[data-wizard-field="name"]').fill("Lucker Ágil");
   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
@@ -130,6 +131,7 @@ const INDEX="codex-rpg-jogadores-index-v1",PREFIX="codex-rpg-jogador-ficha-v1:";
    assert.deepEqual((char.racialInitialAttributes||[]).slice().sort(),keys.slice().sort(),"Os únicos G1 automáticos devem ser da raça selecionada");
   };
   await page.locator("#start-wizard").click();
+  await page.locator('[data-creation-choice="guided"]').click();
   await page.locator("[data-race-select]").selectOption("runa_espinhos");
   await expectedOnly(["forca","vigor"]);
   await page.locator('[data-wizard-field="name"]').fill("Auditoria troca de raça");
