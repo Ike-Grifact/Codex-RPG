@@ -157,3 +157,6 @@ test("Kits por modelo: capacidade 20, mistura, preços e pesos de lote",()=>{
  assert.equal(r.moved,5);assert.equal(h.ammoCount(r.to),20);assert.equal(h.ammoCount(r.from),15);
  assert.equal(h.ammoCount(r.to)+h.ammoCount(r.from),35);
 });
+
+
+test("Consulta marcial: oito modelos documentados, sem compra de registros incompletos",()=>{const review=browserContext.window.CODEX_MARTIAL_REVIEW;assert.equal(review.models.length,7);assert.equal(siteCatalog.filter(x=>x.kind==="firearm").length,1);assert.equal(new Set([...review.models.map(x=>x.name),...siteCatalog.filter(x=>x.kind==="firearm").map(x=>x.name)]).size,8);assert.equal(review.ammo.length,7);for(const x of [...review.models,...review.ammo,...review.other]){assert.equal(x.purchasable,false);assert.equal(x.priceVT,null);assert.ok(!siteCatalog.some(y=>y.name===x.name));}const book=readFileSync(new URL("../livro.html",import.meta.url),"utf8");assert.ok(book.includes('id="catalogo-marcial-revisao"'));for(const x of review.models)assert.ok(book.includes(x.name));});

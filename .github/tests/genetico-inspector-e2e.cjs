@@ -38,8 +38,8 @@ async function check(page,mapId,detailId,phase){
   const target=map.locator('.fp-gene-skill[data-gene-id="'+id+'"]');
   if(!await target.count())await map.locator(".fp-gene-future-float").click();
   await target.dispatchEvent("click");
-  assert.match(await panel.locator(".fp-gene-skill-meta").innerText(),pattern);
-  assert.match(await panel.locator(".fp-gene-player-benefits").first().innerText(),benefit);
+  assert.match((await panel.locator(".fp-gene-skill-meta").innerText()).replace(/\s+/g," "),pattern);
+  assert.match((await panel.locator(".fp-gene-player-benefits").first().innerText()).replace(/\s+/g," "),benefit);
   await panel.locator('[data-action="gene-close-detail"]').click();
  }
 }

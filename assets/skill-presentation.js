@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const metadata={
+ "pericia-em-armas-de-fogo-pesadas":{"id":"armas-fogo-pesadas","type":"Passiva","cost":"Sem custo próprio; impactos da munição exigem 1 Coragem antes de rolar","icon":"arma-pistola"},
  "disparo-elemental":{"id":"disparo-elemental","type":"Ativa","cost":"1 Coragem antes de rolar","icon":"magia-foco"},
  "saque-rapido": {"id":"saque-rapido","type":"Passiva","cost":"Sem custo próprio; acesso rápido: 1 Antecipar para evitar a penalidade","icon":"arma-espada"},
  "pericia-em-armas-leves": {

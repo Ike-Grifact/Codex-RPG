@@ -1389,31 +1389,6 @@ const CARD_REQUIREMENTS={
  "armas-leves": "Disciplina 1",
  };
 
-// Consulta editorial: usa o mesmo catálogo, afinidades e renderizador, sem iniciar ficha nem acessar salvamento.
-const bookGeneRoot=document.getElementById("book-gene-map");
-if(bookGeneRoot){
- const sourceNodes=Object.entries(GROUPS).flatMap(([type,rows])=>rows.map(([key,name])=>({type,key,id:type+":"+key,name,grade:"—",dice:[],label:"Aptidão; consulte os Graus no Livro do Jogador"})));
- const rows=SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id));
- const nodes=[...sourceNodes,...rows.map(([id,name,description,cost])=>({type:"skill",id,name,state:cost==null?"locked":"available",label:CARD_REQUIREMENTS[id]||"Consulte o verbete"}))];
- const detail=document.getElementById("book-gene-detail");
- let selected="",showFuture=true;
- function describe(id){
-  detail.replaceChildren();
-  const node=nodes.find(n=>n.id===id);
-  if(!node){detail.textContent="Selecione uma Aptidão ou Perícia para consultar.";return;}
-  const title=document.createElement("h2");title.textContent=node.name;detail.append(title);
-  const p=document.createElement("p");
-  const row=rows.find(r=>r[0]===id);
-  if(!row){p.textContent="Aptidão. As conexões mostram afinidades temáticas, não requisitos. Consulte Graus e aplicações no Livro do Jogador.";detail.append(p);return;}
-  p.textContent="XP: "+(row[3]==null?"pendente":row[3])+" · Requisitos: "+(CARD_REQUIREMENTS[id]||"consulte o verbete");detail.append(p);
-  const desc=document.createElement("p");desc.textContent=row[2];detail.append(desc);
-  const permalink=SKILL_PERMALINKS[id];if(permalink){const a=document.createElement("a");a.href="../pericias/"+permalink+".html";a.target="_blank";a.rel="noopener";a.textContent="Consultar verbete completo";detail.append(a);}
- }
- function render(){window.CodexGeneGraph.render(bookGeneRoot,{skills:nodes,branches:SKILL_BRANCHES,affinity:SKILL_AFFINITY,selected,filter:"all",showFuture,edit:false,onSelect:id=>{selected=id;describe(id);render();}});}
- bookGeneRoot.addEventListener("click",event=>{if(event.target.closest('[data-action="gene-future"]')){showFuture=!showFuture;render();}});
- render();describe("");return;
-}
-
 const CARD_EFFECTS={
  "maos-leves":"Em combate, remove itens de inventário inimigo (armas, escudos ou armaduras), rolando Disciplina + Furtividade. DE = DE inimiga + Grau do item + peso, somente se equipado. Ex.: DE 3 + item G1 equipado Leve = DE 5; Médio = DE 6. A combinação de duas Práticas é exceção específica desta Perícia e não é habilitada genericamente.",
  "pericia-armadilha":"Concede Vantagem ao armar ou desarmar armadilhas; os testes utilizam Proteção. Vantagem segue a regra geral de +1A e não concede dado extra.",
@@ -1795,6 +1770,44 @@ function playerSkillGuide(id){
   ],
   note:"Para usar: equipe uma arma da família, tenha a Especialização e cumpra a habilitação: "+mastery.activationReq+". A Especialização não tem custo próprio de ativação. Somente as características adicionais pagas exigem Coragem antes da rolagem. Características distintas e realmente existentes na arma são obrigatórias."
  };
+}
+
+// Consulta editorial: usa o mesmo catálogo, afinidades e renderizador, sem iniciar ficha nem acessar salvamento.
+const bookGeneRoot=document.getElementById("book-gene-map");
+if(bookGeneRoot){
+ const sourceNodes=Object.entries(GROUPS).flatMap(([type,rows])=>rows.map(([key,name])=>({type,key,id:type+":"+key,name,grade:"—",dice:[],label:"Aptidão; consulte os Graus no Livro do Jogador"})));
+ const rows=SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id));
+ const nodes=[...sourceNodes,...rows.map(([id,name,description,cost])=>({type:"skill",id,name,state:cost==null?"locked":"available",label:CARD_REQUIREMENTS[id]||"Consulte o verbete"}))];
+ const detail=document.getElementById("book-gene-detail");
+ let selected="",showFuture=true;
+ function describe(id){
+  detail.replaceChildren();
+  const node=nodes.find(n=>n.id===id);
+  if(!node){detail.textContent="Selecione uma Aptidão ou Perícia para consultar.";return;}
+  const title=document.createElement("h2");title.textContent=node.name;detail.append(title);
+  const p=document.createElement("p");
+  const row=rows.find(r=>r[0]===id);
+  if(!row){p.textContent="Aptidão. As conexões mostram afinidades temáticas, não requisitos. Consulte Graus e aplicações no Livro do Jogador.";detail.append(p);return;}
+  const guide=playerSkillGuide(id),presentation=window.CODEX_SKILL_PRESENTATION?.byId[id];
+  const make=(tag,content,klass)=>{const e=document.createElement(tag);if(klass)e.className=klass;if(content!=null)e.textContent=content;return e;};
+  const meta=make("dl",null,"fp-gene-skill-meta");
+  for(const [label,value] of [["Requisitos",CARD_REQUIREMENTS[id]||"Consulte o verbete"],["Custo da Perícia",row[3]==null?"Em revisão":row[3]+" XP"],["Tipo",presentation?.type||guide?.type||"Consulte o verbete"],["Custo de ativação",presentation?.cost||CARD_ACTIVATIONS[id]||"Consulte o verbete"]]){const cell=make("div");cell.append(make("dt",label),make("dd",value));meta.append(cell);}
+  detail.append(meta);
+  if(guide){
+   detail.append(make("p",guide.intro,"fp-gene-player-intro"),make("h3","Benefícios"));
+   const ul=make("ul",null,"fp-gene-player-benefits");for(const b of guide.benefits)ul.append(make("li",b));detail.append(ul);
+   if(guide.table){const wrap=make("div",null,"fp-gene-table-wrap"),table=make("table",null,"fp-gene-guide-table"),head=make("thead"),hr=make("tr");for(const h of guide.table.headers){const th=make("th",h);th.scope="col";hr.append(th);}head.append(hr);table.append(head);const body=make("tbody");for(const values of guide.table.rows){const tr=make("tr");for(const v of values)tr.append(make("td",v));body.append(tr);}table.append(body);wrap.append(table);detail.append(wrap);}
+   if(guide.note)detail.append(make("p",guide.note,"fp-gene-player-note"));
+   for(const [label,links,base] of [["Sinergias",guide.synergies,"pericias"],["Perícias relacionadas",guide.related,"pericias"],["Mecânicas relacionadas",guide.mechanics,"mecanicas"]]){
+    if(!links?.length)continue;detail.append(make("h3",label));const list=make("ul");
+    for(const [slug,name,effect] of links){const li=make("li"),a=make("a",name);a.href="../"+base+"/"+encodeURIComponent(slug)+".html";a.target="_blank";a.rel="noopener";li.append(a);if(effect)li.append(document.createTextNode(" — "+effect));list.append(li);}detail.append(list);
+   }
+  }else detail.append(make("p",row[2]));
+  const permalink=SKILL_PERMALINKS[id];if(permalink){const a=document.createElement("a");a.href="../pericias/"+permalink+".html";a.target="_blank";a.rel="noopener";a.textContent="Consultar verbete completo";detail.append(a);}
+ }
+ function render(){window.CodexGeneGraph.render(bookGeneRoot,{skills:nodes,branches:SKILL_BRANCHES,affinity:SKILL_AFFINITY,selected,filter:"all",showFuture,edit:false,onSelect:id=>{selected=id;describe(id);render();}});}
+ bookGeneRoot.addEventListener("click",event=>{if(event.target.closest('[data-action="gene-future"]')){showFuture=!showFuture;render();}});
+ render();describe("");return;
 }
 
 function skillCompactCard([id,baseName,detail,cost],wizard){
