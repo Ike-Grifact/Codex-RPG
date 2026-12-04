@@ -182,6 +182,30 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   await page.locator("#gene-owned-toggle").click();
   assert.equal(await page.locator("#gene-list").isVisible(),true);
   assert.equal(await page.locator("#gene-map").isVisible(),true);
+  // Técnica selecionada no grimório, custo apenas previsto; desmarcação e limpeza sincronizadas.
+  const fighter={schema:"codex-html-playtest-v1",character:{schema:"codex-html-playtest-v1",name:"Teste grimório",race:"humano",creationLocked:true,xpEarned:80,courage:10,
+   attributes:{forca:2,destreza:2},practices:{armas_conjuracao:2},skills:["armas-medias","golpe-fulminante"],
+   items:[{id:"espada-teste",name:"Espada de treinamento",type:"arma",weight:"medio",grade:1,qty:1,equipped:true,max:0,hp:0}]}};
+  await page.locator("#import-json").setInputFiles({name:"grimorio.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fighter))});
+  await page.locator('#equipped-shortcuts [data-action="repertoire-roll"]').first().click();
+  const technique=page.locator('#play-skills [data-quick-toggle][data-id="golpe-fulminante"]');
+  assert.equal(await technique.getAttribute("aria-pressed"),"false");
+  const courageBefore=await page.locator("#courage-text").innerText();
+  await technique.hover();
+  assert.equal(await page.locator("#fp-quick-skill-tooltip").isVisible(),true);
+  assert.match(await page.locator("#fp-quick-skill-tooltip").innerText(),/Golpe Fulminante/);
+  await technique.click();
+  assert.equal(await technique.getAttribute("aria-pressed"),"true");
+  assert.equal(await technique.locator('.fp-quick-selected-mark img').isVisible(),true);
+  assert.equal(await page.locator('#composer-content [data-option="fulminante"]').inputValue(),"golpe-fulminante");
+  assert.equal(await page.locator(".fp-selected-techniques").count(),0);
+  assert.equal(await page.locator("#courage-text").innerText(),courageBefore);
+  await technique.click();
+  assert.equal(await technique.getAttribute("aria-pressed"),"false");
+  assert.equal(await page.locator('#composer-content [data-option="fulminante"]').inputValue(),"");
+  await technique.click();
+  await page.locator('#composer-content [data-action="clear"]').click();
+  assert.equal(await technique.getAttribute("aria-pressed"),"false");
   await context.close();
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});

@@ -424,3 +424,5 @@ DIVERGÊNCIA IMPLEMENTACIONAL recuperada: Livro/SRD definem 25 VT iniciais num S
 04/12/2026 — Ajuste de layout do painel Jogar: equipamentos e elementos agrupados na mesma coluna, Perícias ocupam a antiga coluna de elementos. Mesmos IDs, eventos e automações. Validação visual pendente.
 
 04/12/2026 — Preparação compacta: atalhos do grimório reutilizam os mesmos controles internos; seleção de técnicas exibida como resumo removível. Ajuste alternativo de equipamento recolhido após seleção; controles de resolução preservados. Não altera os cálculos nem amplia o conjunto de automações. Validação em navegador pendente.
+
+04/12/2026 — Seleção visual de técnicas no grimório, sem duplicar resumo na preparação. Marcador de Coragem é previsão, não débito; seleção/desmarcação reutiliza campos atuais. Tooltip e consulta por toque; ativações imediatas inalteradas. Implementado em branch; validação funcional pendente.

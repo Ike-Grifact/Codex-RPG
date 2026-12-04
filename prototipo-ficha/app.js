@@ -2270,7 +2270,7 @@ const WIZARD_TRAINING_GUIDE={
  "practice:apresentacao":["Treinamento expressivo","Atuar, discursar, cantar e realizar apresentações.","Performances e expressão treinada."],
  "practice:coleta":["Treinamento de obtenção","Localizar, recolher e extrair recursos de um ambiente.","Obtenção técnica de materiais e recursos."]
 };
-const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,situation:"normal",
+const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,situation:"normal",quickPrepared:"",
   extraKeep:false,step:false,stepSourceId:"",fulminante:"",attackThrown:false,domarActivate:false,combatBonus:false,weightEnabled:false,attackWeight:"leve",targetWeight:"medio",
   shieldRaise:false,contextOK:false,equipmentId:"",equipmentManual:false,shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
   shieldThrowId:"",shieldThrowMeters:8,maosLeves:false,stealthAttack:false,potionResearch:false,asura:false,asuraDieId:"",sphereShot:false,strengthBlessing:0,
@@ -3527,6 +3527,66 @@ const QUICK_SKILL_ACTIONS={
  "sentido-elemental":["sentido-elemental-use","Analisar · 1 Coragem"]
 };
 const QUICK_SKILL_FIELDS={"golpe-fulminante":"fulminante","disparo-fulminante":"fulminante","golpe-furtivo":"stealthAttack","pesquisa-avancada-pocoes":"potionResearch","domar-criatura-pequena":"domarActivate","disparo-esferas-espirituais":"sphereShot","punho-supremo-de-asura":"asura"};
+// Indicador de intenção, não de gasto efetuado. Usa os campos atuais da preparação.
+const QUICK_COURAGE_SKILLS=new Set(["golpe-fulminante","disparo-fulminante","domar-criatura-pequena","escudo-bumerangue","punho-supremo-de-asura"]);
+function quickSkillSelected(id){
+ if(state.pending||editMode)return false;
+ if(id==="maos-leves")return !!draft.maosLeves;
+ if(id==="pericia-armadilha")return draft.quickPrepared===id&&draft.base?.group==="know"&&draft.base.key==="protecao"&&draft.situation==="vantagem";
+ if(id==="escudo-bumerangue")return !!draft.shieldThrowId;
+ const field=QUICK_SKILL_FIELDS[id];
+ return field==="fulminante"?draft.fulminante===id:!!(field&&draft[field]);
+}
+function syncQuickSkillSelections(){
+ const root=$("play-skills");if(!root)return;
+ for(const button of root.querySelectorAll("[data-quick-toggle]")){
+  const selected=quickSkillSelected(button.dataset.id);
+  button.setAttribute("aria-pressed",String(selected));
+  button.classList.toggle("is-prepared",selected);
+  const marker=button.querySelector(".fp-quick-selected-mark");
+  if(marker)marker.hidden=!selected;
+ }
+}
+function quickSkillToggle(id){
+ if(state.pending||editMode)return;
+ if(quickSkillSelected(id)){
+  const field=QUICK_SKILL_FIELDS[id];
+  if(field){
+   draft[field]=field==="fulminante"?"":false;
+   if(field==="fulminante")draft.attackThrown=false;
+   if(field==="asura"||field==="sphereShot")draft.asuraDieId="";
+  }else if(id==="pericia-armadilha"){
+   draft.quickPrepared="";draft.situation="normal";
+  }else{
+   const de=draft.de;draft=freshDraft();draft.de=de;
+  }
+  renderSources();renderComposer();return;
+ }
+ if(id==="maos-leves"){prepareMaosLeves();return;}
+ if(id==="pericia-armadilha"){prepareArmadilha();return;}
+ prepareQuickSkill(id);
+}
+function quickSkillMarker(id){
+ const cost=QUICK_COURAGE_SKILLS.has(id);
+ return '<span class="fp-quick-selected-mark" aria-hidden="true"'+(quickSkillSelected(id)?"":" hidden")+'>'+
+  (cost?'<img src="../assets/icons/codex/status-coragem.svg" alt="" width="20" height="20"><b>1</b>':'<span class="fp-quick-check">✓</span>')+'</span>';
+}
+function hideQuickSkillTooltip(){
+ const tip=$("fp-quick-skill-tooltip");if(tip)tip.hidden=true;
+}
+function showQuickSkillTooltip(anchor){
+ const tip=$("fp-quick-skill-tooltip");if(!tip||!anchor?.dataset.quickEffect)return;
+ tip.replaceChildren();
+ const heading=document.createElement("strong");heading.textContent=anchor.dataset.quickName||"Perícia";
+ const body=document.createElement("p");body.textContent=anchor.dataset.quickEffect;
+ tip.append(heading,body);
+ if(anchor.dataset.quickCost){const cost=document.createElement("small");cost.textContent=anchor.dataset.quickCost;tip.append(cost);}
+ tip.hidden=false;
+ const rect=anchor.getBoundingClientRect(),width=tip.offsetWidth,height=tip.offsetHeight;
+ const right=rect.right+8,left=right+width<=innerWidth-8?right:Math.max(8,rect.left-width-8);
+ tip.style.left=Math.max(8,Math.min(left,innerWidth-width-8))+"px";
+ tip.style.top=Math.max(8,Math.min(rect.top,innerHeight-height-8))+"px";
+}
 function quickSkillMetadataType(id){
  return window.CODEX_SKILL_PRESENTATION?.byId[id]?.type||playerSkillGuide(id)?.type||"";
 }
@@ -3588,15 +3648,19 @@ function renderOwnedPanel(){
  if(root){
   const opened=new Set([...root.querySelectorAll("details[open]")].map(el=>el.dataset.quickSkill||el.dataset.skillGroup));
   const scroll=root.scrollTop;
+  hideQuickSkillTooltip();
   const markup=([id,name,detail])=>{
    const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
-   const button=direct?'<button type="button" class="fp-spellbook-prepare" data-action="'+direct+'" data-id="'+esc(id)+'" title="Preparar '+esc(name)+'" aria-label="Preparar '+esc(name)+'"'+(disabled?' disabled':'')+'>ᚨ</button>':"";
-   const asura=id==="invocar-esfera-espiritual"?'<button type="button" class="fp-secondary" data-action="quick-skill-prepare" data-id="punho-supremo-de-asura"'+(disabled?' disabled':'')+'>Preparar Asura</button>':"";
-   return '<div class="fp-spellbook-row"><details class="fp-quick-skill" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong></summary><p>'+esc(description)+'</p>'+
+   const tooltipCost=QUICK_COURAGE_SKILLS.has(id)?(id==="domar-criatura-pequena"?"Auxílio do companheiro: 1 Coragem":"1 Coragem prevista"):(!direct?(window.CODEX_SKILL_PRESENTATION?.byId[id]?.cost||""):"");
+   const tipAttrs=' data-quick-name="'+esc(name)+'" data-quick-effect="'+esc(description)+'" data-quick-cost="'+esc(tooltipCost)+'"';
+   const button=direct?'<button type="button" class="fp-spellbook-pick'+(quickSkillSelected(id)?" is-prepared":"")+'" data-action="quick-skill-toggle" data-quick-toggle data-id="'+esc(id)+'" aria-pressed="'+quickSkillSelected(id)+'"'+tipAttrs+(disabled?' disabled':'')+'>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong>'+quickSkillMarker(id)+'</button>':"";
+   const asura=id==="invocar-esfera-espiritual"?'<button type="button" class="fp-spellbook-pick fp-asura-pick'+(quickSkillSelected("punho-supremo-de-asura")?" is-prepared":"")+'" data-action="quick-skill-toggle" data-quick-toggle data-id="punho-supremo-de-asura" aria-pressed="'+quickSkillSelected("punho-supremo-de-asura")+'" data-quick-name="Punho Supremo de Asura" data-quick-effect="Golpe com Disciplina e Força; consome todas as esferas e mantém um dado adicional sem custo de retenção." data-quick-cost="1 Coragem de ativação + esferas"'+(disabled?' disabled':'')+'><strong>Preparar Asura</strong>'+quickSkillMarker("punho-supremo-de-asura")+'</button>':"";
+   const details='<details class="fp-quick-skill'+(direct?' fp-quick-info':'')+'" data-quick-skill="'+esc(id)+'"><summary'+tipAttrs+(direct?' aria-label="Consultar '+esc(name)+'"':'')+'>'+ (direct?'<span aria-hidden="true">ⓘ</span>':codexSkillIcon(id)+'<strong>'+esc(name)+'</strong>')+'</summary><p>'+esc(description)+'</p>'+
     (action&&!action[0].endsWith("-prepare")?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(action[1])+'</button>':!action&&!prep?'<small>Consulte o efeito e aplique conforme a regra; sem atalho automático.</small>':"")+
-    asura+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>'+button+'</div>';
+    asura+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>';
+   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'">'+button+details+'</div>';
   };
   const groups=[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
   root.innerHTML=learned.length?groups.map(([kind,title])=>{
@@ -4858,6 +4922,7 @@ function prepareShot(){
 }
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
+ syncQuickSkillSelections();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
@@ -4941,16 +5006,6 @@ function renderComposer(){
   ': 1 Coragem neste turno, +1A; serpente envenena alvo em Sangramento (estado manual)</label>':"";
  // Os atalhos selecionam pelos mesmos campos e eventos do compositor; não repetimos a interface de ativação.
  const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
- const selectedTechniques=[
-  ["fulminante",draft.fulminante==="disparo-fulminante"?"Disparo Fulminante":"Golpe Fulminante","1 Coragem"],
-  ["domarActivate","Auxílio do companheiro","1 Coragem"],
-  ["asura","Punho Supremo de Asura","Esferas + 1 Coragem"],
-  ["sphereShot","Disparo de Esferas Espirituais","Todas as esferas"],
-  ["potionResearch","Pesquisa Avançada em Poções","+1E"],
-  ["stealthAttack","Golpe Furtivo","+1 dado"],
-  ["shieldRaise","Levantar Escudo físico",carriedShield?.embeddedWeapon?"−1E (Cravar)":""]
- ].filter(([field])=>draft[field]);
- const selectedMarkup=selectedTechniques.length?'<div class="fp-selected-techniques" aria-label="Técnicas selecionadas"><small>Técnicas preparadas</small>'+selectedTechniques.map(([field,name,cost])=>'<div class="fp-selected-technique"><span><strong>'+esc(name)+'</strong>'+(cost?'<small>'+esc(cost)+'</small>':"")+'</span><button type="button" data-action="clear-quick-technique" data-field="'+field+'" aria-label="Remover '+esc(name)+'">×</button></div>').join("")+'</div>':"";
  const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'> Manter 1 dado adicional (1 Coragem)</label>')+
  '<label class="fp-form-field full">Elevar fonte em 1 Grau nesta rolagem (1 Coragem) '+select("stepSourceId",[["","Não elevar"],...stepOptions],draft.stepSourceId)+'</label>'+
  (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'> Aplicar afinidade de peso do ataque × armadura do alvo / porte natural (se pertinente)</label>')+
@@ -4961,7 +5016,7 @@ function renderComposer(){
  const gearPrepared=isShared&&!draft.maosLeves&&(draft.equipmentId||draft.shieldRaise||throwingShield||spellSelection);
  const gearAdjustment=gearPrepared?'<details class="fp-adjust-gear"'+(box.querySelector(".fp-adjust-gear[open]")?' open':'')+'><summary>Alterar modo'+(spellSelection||throwingShield||draft.shieldRaise?'':' ou equipamento')+'</summary><div class="fp-form-grid">'+gearMode+(spellSelection||throwingShield||draft.shieldRaise?"":gearOptions)+'</div></details>':"";
  const preparedGearLabel=gearPrepared&&!spellSelection&&!throwingShield?'<p class="fp-prepared-gear"><strong>Equipamento:</strong> '+esc(draft.shieldRaise?(carriedShield?.name||"Escudo físico"):(selectedItem?.name||"Sem equipamento"))+'</p>':"";
- const options=quickInputs+selectedMarkup+preparedGearLabel+gearAdjustment+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
+ const options=quickInputs+preparedGearLabel+gearAdjustment+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
  '<div class="fp-form-grid">'+(gearPrepared?"":gearMode)+(draft.maosLeves?"":(gearPrepared?(spellSelection?gearOptions:""):gearOptions)+shotFields)+
  '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
@@ -5483,7 +5538,7 @@ function prepareMaosLeves(){
 function prepareArmadilha(){
  if(!ownsSkill("pericia-armadilha")||skillReq("pericia-armadilha")||state.pending||editMode){toast("Perícia em Armadilha indisponível: confira a compra e finalize qualquer rolagem.");return;}
 
- draft=freshDraft();draft.mode="normal";draft.situation="vantagem";
+ draft=freshDraft();draft.mode="normal";draft.situation="vantagem";draft.quickPrepared="pericia-armadilha";
  draft.base={group:"know",key:"protecao"};
  draft.attribute={group:"attr",key:(state.attributes.destreza||0)>0?"destreza":"inteligencia"};
  sheetPage="play";render();save();$("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"start"});
@@ -6104,6 +6159,7 @@ function onClick(event){
  case "repertoire-roll":quickRollItem(id);break;
  case "quick-shield-prepare":prepareEquippedShield(id);break;
  case "quick-skill-prepare":prepareQuickSkill(id);break;
+ case "quick-skill-toggle":hideQuickSkillTooltip();quickSkillToggle(id);break;
  case "shield-throw-prepare":prepareShieldBoomerang(id);break;
  case "maos-leves-prepare":prepareMaosLeves();break;
  case "armadilha-prepare":prepareArmadilha();break;
@@ -6590,6 +6646,26 @@ function onChange(event){
 }
 function bind(){
  document.addEventListener("click",onClick);
+ document.addEventListener("pointerover",event=>{
+  if(event.pointerType!=="mouse")return;
+  const anchor=event.target.closest?.("#play-skills [data-quick-effect]");
+  if(anchor&&!anchor.contains(event.relatedTarget))showQuickSkillTooltip(anchor);
+ });
+ document.addEventListener("pointerout",event=>{
+  const anchor=event.target.closest?.("#play-skills [data-quick-effect]");
+  if(anchor&&!anchor.contains(event.relatedTarget))hideQuickSkillTooltip();
+ });
+ document.addEventListener("focusin",event=>{
+  const anchor=event.target.closest?.("#play-skills [data-quick-effect]");
+  if(anchor&&anchor.matches(":focus-visible"))showQuickSkillTooltip(anchor);
+ });
+ document.addEventListener("focusout",event=>{
+  if(event.target.closest?.("#play-skills [data-quick-effect]"))hideQuickSkillTooltip();
+ });
+ document.addEventListener("click",hideQuickSkillTooltip);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")hideQuickSkillTooltip();});
+ window.addEventListener("scroll",hideQuickSkillTooltip,true);
+ window.addEventListener("resize",hideQuickSkillTooltip);
  bindInventorySlots();
  document.addEventListener("click",event=>{
   const button=event.target.closest("button[data-inventory-view]");
