@@ -499,3 +499,6 @@ Livro, verbetes, catálogo local/compartilhado, afinidades, layout e painel do C
 
 ## 04/12/2026 — Consulta de conjuração e constelações
 Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domínio Mágico); tabelas antigas identificadas como transição. Ícones oficiais 1–5 reaproveitados, novo SVG de seis estrelas no mesmo padrão. Sem mudanças no motor, compras, IDs ou Foundry. Validação estrutural; navegador e testes gerais ainda pendentes.
+
+
+04/12/2026 — Ressurreição corrigida para Psique Nv. 3, nível total 16. Sincronização editorial e de descrições do catálogo e inspetor; símbolo de Mana em SVG aplicado a referências editoriais. Sem implementação do motor de Mana ou das magias extraordinárias, sem Foundry.

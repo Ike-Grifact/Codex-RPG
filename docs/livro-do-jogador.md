@@ -2377,11 +2377,11 @@ Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e
 
 #### Magias secretas reveladas
 
-As três magias proibidas de conhecimento revelado são Banimento, Ressurreição e Fixar Alma. As demais magias secretas pertencem ao Narrador. Conhecer a composição não concede habilitação, acesso automático ou autorização. As três exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 15 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
+As três magias proibidas de conhecimento revelado são Banimento, Ressurreição e Fixar Alma. As demais magias secretas pertencem ao Narrador. Conhecer a composição não concede habilitação, acesso automático ou autorização. As três exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 16 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
 
 Banimento, também chamado Buraco Negro — Trevas Nv. 6 + Psique Nv. 6 + Sagrado Nv. 6 (Nv. 18). Descoberta durante as Guerras de Sangue e proibida até hoje. Apaga uma criatura da existência, criando uma anomalia ambiental; quem morre por essa magia é pulverizado em nível atômico. O que acontece além do horizonte de eventos permanece desconhecido no cenário.
 
-Ressurreição — Psique Nv. 2 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (Nv. 15). Até uma semana após a morte, permite fixar a alma no corpo. A proibição decorre da possibilidade de fixar uma alma em corpo alheio ou produzir abominações, homúnculos e quimeras. A prática é autorizada em ambientes hospitalares dentro do Tratado Arcano.
+Ressurreição — Psique Nv. 3 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (Nv. 16). Até uma semana após a morte, permite fixar a alma no corpo. A proibição decorre da possibilidade de fixar uma alma em corpo alheio ou produzir abominações, homúnculos e quimeras. A prática é autorizada em ambientes hospitalares dentro do Tratado Arcano.
 
 
 ### Ar — liberdade de movimento

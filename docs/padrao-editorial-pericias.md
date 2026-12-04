@@ -73,3 +73,6 @@ Consolidação de consulta no HTML: uma tabela de perfis completos com parâmetr
 
 ## 04/12/2026 — Consulta de conjuração
 Domínio Mágico apresenta benefício, reserva/recuperação de Mana, passos de conjuração, manifestações por nível, controle/deslocamento, sinergias e magias reveladas. Reutilizar constelações magia-grau-1–5 e acrescentar a sexta com o mesmo padrão; manter rótulo textual Nv. e G para distinguir o novo sistema da referência anterior. Não converter Graus antigos em níveis sem decisão. As oito Perícias elementais conservam tabelas de transição explicitamente identificadas; linkam a composição atual. Livro HTML separa as regras antigas em consulta recolhível. Revisão editorial, sem novos custos/efeitos/automação.
+
+
+04/12/2026 — Mana: ícone próprio `assets/icons/codex/status-mana.svg` (centelha dentro de órbita arcana, verde-azulado); conservar o texto e a quantidade, sem usar o ícone como substituto de informação. Aplicação inicial no Livro do Jogador e verbetes Domínio Mágico, Sangue e Recuperação Elemental. A cor identifica recurso, não elemento, grau ou tipo de Mana.
