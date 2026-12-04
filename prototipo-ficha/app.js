@@ -4508,6 +4508,7 @@ function wizardBuild(){
 function martialReviewMarkup(){
  const review=window.CODEX_MARTIAL_REVIEW;if(!review)return "";
  return '<details class="fp-wiz-vt-section" id="martial-review-catalog"><summary><strong>Equipamentos marciais em revisão · consulta</strong></summary><p>Estes registros não estão disponíveis para compra automática. Parâmetros ausentes não são valores zero. Consulte o <a href="../livro.html#catalogo-marcial-revisao" target="_blank" rel="noopener">catálogo completo no Livro do Jogador</a>. <a href="../livro.html#bancada-marcial" target="_blank" rel="noopener">Bancada de playtest (propostas não aprovadas)</a>.</p>'+
+ (window.CODEX_MARTIAL_PLAYTEST?'<p><strong>Perfis completos — experimental, resolução manual.</strong> <a href="../livro.html#perfis-marciais-playtest" target="_blank" rel="noopener">Armas, munições, Funda e procedimentos</a>.</p>'+window.CODEX_MARTIAL_PLAYTEST.models.map(m=>'<p><strong>'+esc(m.n)+'</strong> · G'+m.g+' · '+esc(m.w)+' · '+m.r+' m · '+m.c+'d'+m.d+' · '+m.t+'T · '+m.vt+' VT (consulte marcações experimentais no Livro)</p>').join(""):'')+
  review.models.map(it=>'<p><strong>'+esc(it.name)+'</strong> · G'+it.grade+' · '+esc(it.weightClass||"Peso em revisão")+' · '+it.hands+' mãos · '+esc(it.range==null?"Alcance em revisão":it.range+" m")+' · '+esc(it.reserve||"Reserva em revisão")+' · '+esc(it.fixedFear==null?"Temor fixo em revisão":it.fixedFear+"T")+'<br><small>'+esc(it.missing)+'</small></p>').join("")+
  '<p><strong>Munições:</strong> '+review.ammo.map(it=>esc(it.name)).join(" · ")+'</p><p><strong>Outros registros:</strong> '+review.other.map(it=>esc(it.name)).join(" · ")+'</p></details>';
 }
@@ -5022,7 +5023,7 @@ function prepareShot(){
  if(!plan.ok)return plan;
  if(draft.shotActivate&&(!ownsSkill("armas-longo-alcance")||skillReq("armas-longo-alcance")))return {ok:false,error:"Ativar característica do projétil exige Armas de Longo Alcance."};
  if(draft.shotActivate&&type==="Perfurante")return {ok:false,error:"Perfurante causa dano convencional, sem característica ativa de Ruptura."};
- if(draft.shotActivate&&type==="Cravar"&&multiple)return {ok:false,error:"Cravar com Disparo Múltiplo ainda não tem procedimento definido; resolva manualmente."};
+ if(draft.shotActivate&&type==="Cravar"&&multiple)return {ok:false,error:"Cravar com Disparo Múltiplo: no playtest, somente o alvo principal pode receber Cravar. Resolva a combinação manualmente."};
  return {...plan,multiple,cost:Number(!!draft.shotActivate)+multiple,effect:draft.shotActivate?(projectileFamily(weapon)==="zarabatana"?"Envenenar":type):""};
 }
 // A prévia usa as fontes da própria ação; não eleva um dado isolado ou equipamento.

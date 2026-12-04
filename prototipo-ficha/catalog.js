@@ -185,3 +185,337 @@ window.CODEX_MARTIAL_REVIEW = {
     }
   ]
 };
+
+
+// Variante manual: não integra CODEX_G1_CATALOG nem autoriza compra automática.
+window.CODEX_MARTIAL_PLAYTEST = {
+  "status": "EXPERIMENTAL",
+  "manualOnly": true,
+  "models": [
+    {
+      "n": "Revólver",
+      "g": 1,
+      "w": "Leve",
+      "h": 1,
+      "r": 16,
+      "c": 4,
+      "d": 6,
+      "t": 1,
+      "vt": 11,
+      "dr": 3,
+      "ammo": [
+        "Convencional",
+        "Impacto"
+      ],
+      "descarga": false,
+      "confirmed": [
+        "g",
+        "w",
+        "h",
+        "r",
+        "d",
+        "t",
+        "vt"
+      ],
+      "note": "Não trava; munição legada preservada."
+    },
+    {
+      "n": "Bacamarte",
+      "g": 1,
+      "w": "Médio",
+      "h": 2,
+      "r": 8,
+      "c": 1,
+      "d": 12,
+      "t": 2,
+      "vt": 13,
+      "dr": 3,
+      "ammo": [
+        "Convencional",
+        "Impacto",
+        "Dispersão"
+      ],
+      "descarga": false,
+      "confirmed": [
+        "g",
+        "w",
+        "h",
+        "r",
+        "c",
+        "d",
+        "t"
+      ],
+      "note": "Dispersão: cone de 3 m."
+    },
+    {
+      "n": "Mosquete",
+      "g": 1,
+      "w": "Médio",
+      "h": 2,
+      "r": 24,
+      "c": 1,
+      "d": 10,
+      "t": 1,
+      "vt": 12,
+      "dr": 3,
+      "ammo": [
+        "Convencional",
+        "Impacto"
+      ],
+      "descarga": false,
+      "confirmed": [
+        "g",
+        "w",
+        "h",
+        "r",
+        "c",
+        "t"
+      ],
+      "note": "Alcance superior; uma munição."
+    },
+    {
+      "n": "Pistola",
+      "g": 2,
+      "w": "Médio",
+      "h": 2,
+      "r": 16,
+      "c": 6,
+      "d": 10,
+      "t": 2,
+      "vt": 24,
+      "dr": 4,
+      "ammo": [
+        "Convencional",
+        "Impacto",
+        "Estilhaçante"
+      ],
+      "descarga": true,
+      "confirmed": [
+        "g",
+        "h",
+        "c",
+        "d"
+      ],
+      "note": "Descarga."
+    },
+    {
+      "n": "Metralhadora",
+      "g": 3,
+      "w": "Pesado",
+      "h": 2,
+      "r": 24,
+      "c": 8,
+      "d": 10,
+      "t": 3,
+      "vt": 38,
+      "dr": 5,
+      "ammo": [
+        "Convencional",
+        "Impacto",
+        "Estilhaçante"
+      ],
+      "descarga": true,
+      "confirmed": [
+        "g",
+        "h"
+      ],
+      "note": "Descarga; reserva extensa."
+    },
+    {
+      "n": "Doze / escopeta",
+      "g": 3,
+      "w": "Pesado",
+      "h": 2,
+      "r": 12,
+      "c": 3,
+      "d": 12,
+      "t": 3,
+      "vt": 32,
+      "dr": 5,
+      "ammo": [
+        "Convencional",
+        "Impacto",
+        "Dispersão",
+        "Incendiária"
+      ],
+      "descarga": false,
+      "confirmed": [
+        "g",
+        "h"
+      ],
+      "note": "Dispersão; cone de 3 m."
+    },
+    {
+      "n": "Fuzil / rifle",
+      "g": 4,
+      "w": "Pesado",
+      "h": 2,
+      "r": 32,
+      "c": 5,
+      "d": 12,
+      "t": 3,
+      "vt": 50,
+      "dr": 6,
+      "ammo": [
+        "Convencional",
+        "Impacto",
+        "Estilhaçante",
+        "Trespassante",
+        "Incendiária"
+      ],
+      "descarga": true,
+      "confirmed": [
+        "g",
+        "w",
+        "h",
+        "r",
+        "c",
+        "d"
+      ],
+      "note": "Trespassante e Descarga."
+    },
+    {
+      "n": "Lança-granadas",
+      "g": 5,
+      "w": "Pesado",
+      "h": 2,
+      "r": 24,
+      "c": 1,
+      "d": 12,
+      "t": 4,
+      "vt": 65,
+      "dr": 7,
+      "ammo": [
+        "Granada convencional"
+      ],
+      "descarga": false,
+      "confirmed": [
+        "g",
+        "h"
+      ],
+      "note": "Trajetória indireta conforme regra aprovada; acesso G5 não antecipado."
+    }
+  ],
+  "ammo": [
+    {
+      "n": "Convencional",
+      "lot": 5,
+      "vt": 5,
+      "load": 0.5,
+      "effect": "Dano convencional; sem ativação."
+    },
+    {
+      "n": "Impacto",
+      "lot": 5,
+      "vt": 7,
+      "load": 0.5,
+      "effect": "Empurrar 4 m; sem dano extra por deslocamento."
+    },
+    {
+      "n": "Dispersão",
+      "lot": 5,
+      "vt": 7,
+      "load": 0.5,
+      "effect": "Cone de 3 m a partir do alvo principal; até dois alvos adicionais dentro do alcance. DE acumulada; dano convencional integral no principal, metade do dano dos Êxitos nos adicionais, para baixo. Empurrar 4 m apenas o principal."
+    },
+    {
+      "n": "Estilhaçante",
+      "lot": 5,
+      "vt": 8,
+      "load": 0.5,
+      "effect": "Traumático conforme Golpe Traumático; exige perda efetiva de Vida."
+    },
+    {
+      "n": "Trespassante",
+      "lot": 5,
+      "vt": 8,
+      "load": 0.5,
+      "effect": "Declare um segundo alvo atrás do principal na trajetória livre e alcance. Se atingir a DE acumulada, o segundo sofre metade do dano dos Êxitos, arredondada para baixo. Não ignora proteções."
+    },
+    {
+      "n": "Incendiária",
+      "lot": 5,
+      "vt": 8,
+      "load": 0.5,
+      "effect": "Queimar: E + T ofensivo residual à Integridade, substitui a parcela normal de dano à Integridade; sem ponto direto à Vida. Não é magia."
+    },
+    {
+      "n": "Granada convencional",
+      "lot": 1,
+      "vt": 4,
+      "load": 0.5,
+      "effect": "Área circular de raio 3 m centrada no alvo principal, até dois adicionais; DE acumulada; principal dano convencional, adicionais metade do dano dos Êxitos arredondada para baixo. Não tem efeito elemental."
+    }
+  ],
+  "containers": [
+    {
+      "n": "Bandoleira",
+      "capacity": 10,
+      "vt": 5,
+      "load": 1,
+      "note": "Projéteis comuns de arma de fogo; compra de munição separada."
+    },
+    {
+      "n": "Bolsa de granadas",
+      "capacity": 3,
+      "vt": 5,
+      "load": 1,
+      "note": "Somente granadas."
+    },
+    {
+      "n": "Bolsa de projéteis de Funda",
+      "capacity": 20,
+      "vt": 5,
+      "load": 1,
+      "note": "Somente projéteis de Funda."
+    }
+  ],
+  "sling": {
+    "n": "Funda",
+    "g": 1,
+    "w": "Leve",
+    "h": 1,
+    "r": 16,
+    "d": 6,
+    "vt": 3,
+    "load": 1,
+    "ammoLot": 20,
+    "ammoVT": 2,
+    "ammoLoad": 0.5,
+    "kitVT": 10
+  },
+  "rules": [
+    [
+      "Temor fixo",
+      "Na fase experimental, mantenha duas reservas: Temor dos dados (ofensivo) e Temor fixo (risco). Antecipar pode anular um de qualquer reserva conforme a regra geral. Somente o Temor residual dos dados soma à DE e ao dano. O residual fixo soma ao dos dados para classificação do resultado, transferência e consequências; nunca multiplique o risco fixo pelo crítico. Não some Barulhenta outra vez se o modelo já tem Temor fixo."
+    ],
+    [
+      "Reserva, recarga e piso",
+      "Cada disparo consome uma munição antes de rolar, mesmo em falha. Recarregar ocupa uma ação própria, restaura até a capacidade usando munição compatível disponível no acesso rápido e não concede ataque na mesma ação. Uma ação completa, mesmo para recarga parcial. Sem Perícia, apenas um dado da munição reduzido dois passos, piso d4. A regra de d12→d20 em duas elevações permanece."
+    ],
+    [
+      "Falhas e Durabilidade",
+      "Uma falha arriscada (não alcançar a DE e Temor residual total maior que Êxitos válidos) reduz a Durabilidade em 1; modelos diferentes do Revólver também travam. Não repita perda por cada projétil de uma Descarga. Revólver perde Durabilidade nessa falha, mas nunca trava. Com Durabilidade zero, não dispara até reparo. Para destravar, gaste uma ação e teste Destreza + Engenharia contra DE 2, sem dado da arma, com Engenharia G1; falha mantém travamento. Destravar não repara Durabilidade. Recuperação material segue reparo pertinente, não recarga."
+    ],
+    [
+      "Descarga",
+      "Declare até dois alvos adicionais a 3 m do principal, todos dentro do alcance, com munição compatível de mesmo tipo; gaste uma munição por alvo e 1 Coragem antes de rolar (Fuzileiro segue gratuidade de característica da arma, não do impacto). Calcule a pilha a partir da reserva imediatamente anterior ao consumo. Uma rolagem, DE acumulada, em ordem declarada; a DE de formação coordenada conta uma vez. Se o principal falhar, nenhum adicional é atingido; adicionais só são atingidos quando sua DE acumulada é alcançada. Cada atingido recebe dano convencional da mesma rolagem; impacto especial pago só no principal, não replica; Temor fixo, transferência e crítico resolvidos uma vez por ação. Não concede +E. Não combine Descarga com Trespassante, Dispersão ou outro efeito de área no mesmo ataque neste playtest."
+    ],
+    [
+      "Munições e área",
+      "As munições especiais custam 1 Coragem antes de rolar; o efeito ocorre no acerto. Granada convencional tem área intrínseca e não exige pagamento de impacto adicional para a área. Em Dispersão, Trespassante e granada, compare a DE acumulada como em Descarga e não repita DE coordenada; sem acerto no principal, não há adicionais. Uma munição é consumida; cada alvo resolve sua proteção. Temor ofensivo e crítico conforme ataque normal; não multiplique Temor fixo nem transfira Temor uma vez por alvo. Munições mágicas excluídas; granadas mágicas permanecem fora desta etapa e serão tratadas na revisão de conjurações."
+    ],
+    [
+      "Estoque e economia",
+      "Os novos lotes de munição de arma de fogo custam o valor inteiro indicado e ocupam a carga proporcional ao restante. Compatibilidade da tabela é exclusiva; não misture tipos na mesma Descarga. A Bandoleira e a Bolsa de granadas ocupam carga própria; não aumentam capacidade corporal. Os três itens antigos de Munição de Revólver conservam seus preços, carga e identidade nas fichas salvas; não são convertidos ou recomprados pelo novo preço automaticamente. Para uma nova partida manual com a variante, use os novos lotes, sem combinar as duas economias na mesma compra."
+    ],
+    [
+      "Funda e Cravar",
+      "Funda é arma convencional de longo alcance, não arma de fogo, com projétil próprio. Habilitação Armas de Longo Alcance; usa Disparo Violento quando habilitado. Um projétil por ataque; conjunto inicial inclui bolsa e lote. Sem Cortante, Perfurante, Cravar ou veneno por analogia. Flecha Cravar continua exclusiva do Arco Longo; a Especialização em Arcos permite ativação gratuita de Cravar como primeira característica habilitada no acerto; declare o tipo de flecha antes de rolar, sem criar recuperação adicional. Em Disparo Múltiplo, somente o alvo principal pode receber Cravar e apenas uma vez; custos e consumo do Disparo Múltiplo permanecem. Resolva ambas as combinações manualmente."
+    ],
+    [
+      "Modificações",
+      "Candidatos de playtest manual: Baioneta 3 VT, somente Mosquete e Fuzil, uma por arma; Cortante com habilitação convencional do peso e, removida, funciona como Faca. Mira 5 VT, Pistola, Mosquete e Fuzil, reduz um nível de Desvantagem causada exclusivamente pela distância, sem vencer Desvantagem Extrema obrigatória. Silenciador 5 VT, Revólver e Pistola como opções abstratas do jogo, reduz Temor fixo em 1, mínimo 0. Uma modificação de cada tipo compatível, sem empilhar iguais; não altera mão, dado, alcance nem concede recarga. Não usar para construção de equipamento real."
+    ]
+  ]
+};
