@@ -377,7 +377,7 @@ const SKILLS=[
  [
   "maestria-manejo-duplo",
   "Ambidestria",
-  "Permite combinar Disciplina + Disciplina + Atributo em uma única ação, utilizando equipamentos compatíveis nas duas mãos: armas e focos compatíveis. Declare os golpes, disparos e conjurações habilitados e pague separadamente seus custos antes de rolar, inclusive Golpe Fulminante e Disparo Fulminante quando pertinentes; respeite o teto de 5 Coragens por turno e 9 dados rolados. Dano básico não é duplicado. Cada técnica exige sua habilitação e o equipamento correspondente. A resolução conjunta de efeitos mistos segue o Narrador até definição do procedimento completo.",
+  "Ambidestria permite executar duas técnicas compatíveis em uma única ação e rolagem, desde que nenhuma ocupe as duas mãos e haja mãos livres ou equipamentos compatíveis. Disciplina + Disciplina + Atributo continua disponível; com Especialização em Disciplina, combine as Aptidões pertinentes às duas técnicas, inclusive Força, Destreza, Inteligência ou Atletismo. A combinação não fica restrita ao arremesso. Respeite até três fontes, nove dados rolados, retenção do Marco, teto de cinco Coragens por turno e custos próprios de ambas as técnicas. Não duplique dano básico, recuperação crítica, ações ou recursos. Em conjuração simultânea, use uma única pilha elevada de Inteligência para as aplicações compatíveis; a espera da técnica mais demorada determina a conclusão conjunta. Não some níveis de duas técnicas independentes como se fossem uma única magia composta. A resolução exata de efeitos mistos permanece manual. A nova composição permanece manual.",
   1
  ],
  [

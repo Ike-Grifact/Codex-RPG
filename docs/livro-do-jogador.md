@@ -2345,21 +2345,31 @@ Psique privilegia um alvo por manifestação: concentrar Mana, atrair, repelir, 
 
 Mentalismo exige Especialização em Disciplina. Use Disciplina + Inteligência + terceira Aptidão pertinente à informação ou ilusão: Destreza para investigar Perícias de um adversário, Apresentação para ilusões, Conhecimento apropriado para extrair informações sobre projeto, receita ou conjuração conhecida pelo alvo. Não concede automaticamente domínio de uma Perícia, projeto, memória inexistente ou controle absoluto. DE e acesso às informações, duração e efeitos específicos em revisão.
 
-Com Perícia em Arremesso, habilitações da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico na mesma rolagem: Disciplina + Inteligência + Força ou Destreza. Esta é uma exceção expressa de dois Atributos restrita a essa sinergia, não altera a combinação geral. Puxe uma arma Leve de volta com 1 Mana Primordial livre; se toda Mana estiver sustentando o escudo, deve liberá-lo e aguardar a disponibilidade da Mana consumida, ou arremessar sem retorno. Com duas Manas, uma pode manter o escudo e outra executar o retorno na ação combinada. Sem segunda rolagem, ataque ou dano gratuito. Ordem, alcance, retorno quando o projétil fica alojado e interação entre nível, aceleração, gasto e recuperação em revisão.
+Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
-A Pedra da Alma é foco de Psique e Sangue; não possui recarga natural. Sangue empregado com Psique pode fornecer energia tratada como Mana Primordial, inclusive para elevar seus efeitos; conversão e limites serão definidos na revisão de Sangue. O método de Fixar Alma é conhecimento secreto, reservado a personagens que o descubram na narrativa.
+A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. O procedimento de Fixar Alma é conhecimento secreto, reservado a personagens que o descubram na narrativa.
 
-Referência anterior em revisão:
+| Nível | Manifestação | Aplicação |
+|---|---|---|
+| 1 | Projeção | Um objeto Muito Leve ou Leve; impacto Leve. |
+| 2 | Telecinese | Dois objetos Leves ou um Médio; impacto Médio. |
+| 3 | Manipulação | Um objeto Pesado; impacto Pesado. |
+| 4 | Levitação | Um objeto Muito Pesado; deslocamento de criaturas grandes. |
+| 5 | Supressão | Grandes massas e estruturas; controle de grande intensidade. |
+| 6 | Domínio | Manipulação extraordinária; pode derrubar um Gigante mediante teste e defesas. |
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Telecinese simples de objetos Muito Leves. |
-| G2 | Mover objetos Leves, impacto físico Leve, leitura de pensamentos e influência mental. |
-| G3 | Mover objetos Médios e produzir impacto físico Médio. |
-| G4 | Levitar objetos e produzir impacto físico Pesado. |
-| G5 | Com Maestria, aplicar mentalmente propriedades de outro elemento habilitado, ignorando resistência elemental. |
+Declare um alvo principal e, por Mana adicional investida, um alvo adicional. Compare E + T válidos às DEs acumuladas progressivamente, priorizando o principal, como em Golpe Colossal. Principal recebe dano integral; adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor. Não há +1E automático por Mana. O controle psíquico dura um turno; sustentá-lo além disso ocupa a ação e a Mana integralmente. Alcance, massa total e custos exatos além dos exemplos permanecem em revisão.
 
-Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência + Influência, exigindo Disciplina Avançada (Especialização em Disciplina). Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
+Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e uma manifestação ofensiva Leve sem efeitos custa, no exemplo autoral, 2 Manas Primordiais e 1 Coragem. O escudo imediato não eleva Inteligência e o dano Leve sem elevação segue o cálculo convencional. Se a ofensiva incluir propriedade superior e recorrer a focos, sua elevação de Inteligência também beneficia a proteção na mesma rolagem, mas a preparação da ação conjunta aumenta. Um Escudo de Fogo Nv. 1 oferece resistência a Fogo, não imunidade a dano físico. Se acompanhado de uma magia Nv. 4 com Derreter, preserve o tempo e os custos dessa manifestação; o conjunto só resolve depois da preparação. A distribuição exata das duas Manas entre potência, aceleração e sustentação, e a fórmula final do Escudo Arcano, ficam para a revisão dessa Perícia.
+
+#### Magias secretas reveladas
+
+As únicas magias secretas de conhecimento revelado são Banimento e Ressurreição. Conhecer sua existência e composição não concede habilitação, acesso automático ou autorização. Ambas exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 15 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
+
+Banimento, também chamado Buraco Negro — Trevas Nv. 6 + Psique Nv. 6 + Sagrado Nv. 6 (Nv. 18). Descoberta durante as Guerras de Sangue e proibida até hoje. Apaga uma criatura da existência, criando uma anomalia ambiental; quem morre por essa magia é pulverizado em nível atômico. O que acontece além do horizonte de eventos permanece desconhecido no cenário.
+
+Ressurreição — Psique Nv. 2 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (Nv. 15). Até uma semana após a morte, permite fixar a alma no corpo. A proibição decorre da possibilidade de fixar uma alma em corpo alheio ou produzir abominações, homúnculos e quimeras. A prática é autorizada em ambientes hospitalares dentro do Tratado Arcano.
+
 
 ### Ar — liberdade de movimento
 
@@ -3771,3 +3781,8 @@ O sistema ainda precisa finalizar o catálogo de armas, a geometria de magias, o
 **DEFINIDO (autor):** remover Ruptura de armas físicas, armas de fogo e Água; Terra perde Ruptura em G2 e Cravar em G3, recebe Ruptura em G4 (E+T à Integridade, sem dano direto adicional). Fogo conserva Queimar e Derreter, Fulminantes inalterados. Cravar passa a ser característica de arma compatível usada em arremesso habilitado, inicialmente lanças; uma única aplicação ativa por alvo, sem somar penalidades por repetição. Escudo: Desvantagem Extrema (−2E) na utilização do escudo; armadura: Desvantagem (−1A), cumulável com condições distintas segundo a escala existente. No acerto, a arma arremessada cai no chão à frente do inimigo salvo Cravar; resultados de falha preservados. Sem contabilizar Carga adicional de armas alojadas. **Interpretação operacional da revisão:** Lança e Lança de Arremesso no catálogo; preservar aquisição, habilitação de peso e custo de Arremesso (1 Coragem no acerto, gratuidade crítica conforme regra vigente), retirada por ação e teste contra DE igual ao Grau; Cravar somente na proteção física atingida, sem dano adicional nem regra de peso do escudo, uma aplicação por alvo e novas armas caem no chão. Sem ataque gratuito ao retirar. Não converter a sugestão anterior de retirada sem teste em decisão aprovada. Muito Pesada mantém redução física de Êxitos, ausência de dano físico de Temor e imunidade a Sangramento; não atribuir resistência automática ao novo efeito mágico de Terra. Munição de tipo legado Perfurante continua identificável, sem efeito Ruptura; não alterar IDs/salvamentos nem inferir novo efeito. **PENDENTE:** inclusão de flechas de arco longo em Cravar e requisitos/gatilhos próprios, substituição da antiga rotina de retirada se o autor desejar, migração do motor web e Foundry, conferência de referências legadas. Esta decisão substitui as regras conflitantes de Ruptura física/Água e Cravar cumulativo, inclusive PR #262 onde conflitante; demais regras de Arremesso preservadas.
 
 A referência de jogo atualizada fica em [Arremesso](../livro.html#arremesso), [Cravar](../mecanicas/caracteristicas-de-combate.html#cravar) e [Terra](../pericias/pericia-em-elemento-terra.html).
+
+
+## História — Guerras de Sangue e Tratado de Sangue
+
+As Guerras de Sangue opuseram Luckers de Sangue a Luckers Puros, Humanos e Runa Espinhos ao longo de dez mil anos. Ao fim das guerras, o Tratado de Sangue foi delimitado para impedir que as magias descobertas durante o conflito destruíssem o mundo. Todas as magias secretas são proibidas. Nas fronteiras das colônias do Tratado Arcano, quem for visto conjurando uma delas é sentenciado à morte e caçado. A Ressurreição é permitida em ambientes hospitalares dentro do Tratado. Luckers de Sangue condenados à morte são executados por Banimento. Após a guerra, cada cidade possui sua própria anomalia, usada para descarte de resíduos e, em casos extremos, banimento de criaturas. Ninguém sabe ao certo o que ocorre além de seu horizonte de eventos; pesquisadores ainda tentam compreender o fenômeno.

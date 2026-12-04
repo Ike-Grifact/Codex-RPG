@@ -483,3 +483,7 @@ Implementação editorial no Livro do Jogador, página de Características e ver
 
 ## 04/12/2026 — Psique e Elementalista
 Implementação editorial no Livro HTML/Markdown e nos verbetes Domínio Mágico, Ambidestria e Elementalista. Renomeação nos catálogos JS sem mudar IDs; demais referências legadas ainda precisam revisão. Segredo de Fixar Alma registrado no documento interno do Mestre, sem divulgação no texto do jogador. NÃO IMPLEMENTADO: combinação Disciplina + Inteligência + Força/Destreza, Mana de Psique, retorno de arma, controle dedicado, mentalismo flexível, dano dividido, Fixar Alma e Maestria Magus. Sem Foundry; validação estática parcial.
+
+
+## 04/12/2026 — Psique homologada, Ambidestria e lore
+Editorial: Livro HTML, Domínio Mágico/Psique, Ambidestria, Escudo Arcano, Elementalista/Magus, catálogo e registros. Blocos details de curiosidade/lore para nove elementos e seção histórica. Não implementar receita secreta de Fixar Alma publicamente. NÃO IMPLEMENTADO: composição flexível, tempo compartilhado, Mana, dano dividido, escudo conjunto, conversão de marcas, Magus e magias secretas. Validar renderização e referências antigas; Foundry não alterado.
