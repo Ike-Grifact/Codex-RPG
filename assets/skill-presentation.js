@@ -445,8 +445,8 @@ const metadata={
  },
  "criar-item-de-foco-e-magia": {
   "id": "criar-item-foco-magia",
-  "type": "Ativa",
-  "cost": "G1/G2: gratuito; graus superiores conforme a Perícia",
+  "type": "Passiva",
+  "cost": "Sem custo de ativação da habilitação",
   "icon": "magia-foco"
  },
  "escudo-arcano": {

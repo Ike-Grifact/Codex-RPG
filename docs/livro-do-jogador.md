@@ -494,7 +494,7 @@ Em conjunto com Agilidade, Destreza amplia seu <img src="../assets/icons/codex/s
 
 Inteligência representa sua capacidade de raciocinar, aprender e relacionar informações. Você pode investigar fenômenos desconhecidos, compreender mecanismos, elaborar estratégias e identificar fragilidades. É fundamental para a conjuração e, junto de Influência, para a liderança.
 
-A partir do Grau 1, você domina sua própria Psique. A conjuração desse elemento exige Criar Item de Foco e Magia. [Consulte a capacidade elemental em estudo](#capacidade-elemental).
+A partir do Grau 1, você domina sua própria Psique. A conjuração desse elemento exige Domínio Mágico. [Consulte a capacidade elemental em estudo](#capacidade-elemental).
 
 > **Em jogo**
 >
@@ -705,7 +705,7 @@ Leia [Armas, alcance e efeitos](#armas-alcance-e-efeitos) para aprender a resolv
 
 ##### Aplicações mágicas
 
-Disciplina e Inteligência permitem desenvolver a conjuração com as habilitações correspondentes. Criar Item de Foco e Magia é obrigatória para conjurar; adquirir uma Perícia elemental não concede conjuração por si só. As armas e manifestações podem ter diferentes alcances; as regras completas de posicionamento, efeitos e preparação ficam no combate tático.
+Disciplina e Inteligência permitem desenvolver a conjuração com as habilitações correspondentes. Domínio Mágico é obrigatória para conjurar; adquirir uma Perícia elemental não concede conjuração por si só. As armas e manifestações podem ter diferentes alcances; as regras completas de posicionamento, efeitos e preparação ficam no combate tático.
 
 <a id="disciplina-nove-elementos"></a>
 
@@ -751,7 +751,7 @@ Consulte [Furtividade, fuga e busca ativa](#furtividade-pratica) para as regras 
 
 *Transformar matéria em possibilidades.*
 
-Artesão representa a habilidade de trabalhar materiais com ferramentas, fabricar objetos, montar componentes e reparar equipamentos. Enquanto Engenharia explica como uma estrutura funciona, Artesão permite executar o trabalho. A fabricação depende de materiais, ferramentas e das habilitações exigidas; Criar Item de Foco e Magia requer Artesão 1, Disciplina 1 e Inteligência 1.
+Artesão representa a habilidade de trabalhar materiais com ferramentas, fabricar objetos, montar componentes e reparar equipamentos. Enquanto Engenharia explica como uma estrutura funciona, Artesão permite executar o trabalho. A fabricação depende de materiais, ferramentas e das habilitações exigidas; A fabricação de focos pertence a uma habilitação independente de Artesão em revisão.
 
 > **Possibilidades em jogo:** Artesão + Destreza para ajustar uma peça delicada; Artesão + Força para trabalhar um componente pesado; Artesão + Inteligência para executar um projeto.
 
@@ -892,7 +892,7 @@ Os Luckers habitam o continente há cerca de 20 mil anos. Os Puros preservaram a
 
 - Inteligência e Destreza têm custo reduzido: o Grau 1 de cada uma pode ser adquirido por 0 XP, à escolha do jogador.
 - Longevidade racial: não morrem naturalmente por envelhecimento.
-- Perícias comuns, inclusive Sagrado e Criar Item de Foco e Magia, são adquiridas normalmente.
+- Perícias comuns, inclusive Sagrado e Domínio Mágico, são adquiridas normalmente.
 
 **Vantagens:** XP reduzido em Inteligência e Destreza.
 
@@ -913,7 +913,7 @@ O Infortúnio privou os Luckers de Sangue das sensações físicas e emocionais,
 **Benefícios de origem**
 
 - Vigor e Agilidade têm custo reduzido: o Grau 1 de cada um pode ser adquirido por 0 XP, à escolha do jogador.
-- Transfusão Sanguinária é exclusiva da linhagem e gratuita. Não exige aquisição de Transfusão, Elemento Sangue ou Criar Item de Foco e Magia; não habilita conjuração comum.
+- Transfusão Sanguinária é exclusiva da linhagem e gratuita. Não exige aquisição de Transfusão, Elemento Sangue ou Domínio Mágico; não habilita conjuração comum.
 
 **Vantagens:** XP reduzido em Vigor e Agilidade.
 
@@ -934,7 +934,7 @@ Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa 
 **Benefícios de origem**
 
 - Vigor e Força têm custo reduzido: o Grau 1 de cada um pode ser adquirido por 0 XP, à escolha do jogador.
-- Explosão Rúnica é exclusiva da linhagem e gratuita. É uma manifestação inata, sem exigir Criar Item de Foco e Magia ou uma Perícia elemental.
+- Explosão Rúnica é exclusiva da linhagem e gratuita. É uma manifestação inata, sem exigir Domínio Mágico ou uma Perícia elemental.
 - **Sangue Elemental e fisiologia:** Você não possui sangue convencional: escolha Ar, Água, Terra ou Fogo para definir sua essência corporal (Sangue Elemental), sem receber a Perícia elemental correspondente. É imune a Sangramento, doenças e envenenamento, mas sofre traumas, maldições, bênçãos e efeitos climáticos normalmente. Recupera Vida pelos procedimentos e tempos convencionais. Acrescente 1 ponto de Vida em Incapacitado e 1 em Inconsciente.
 - **Explosão Rúnica:** A manifestação é inata e usa a essência corporal escolhida; não exige Perícias comuns. Pague 2 Coragens ao declarar a Explosão Rúnica. Você pode investir toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do limite convencional de 5 por turno, respeitando os limites de dados. Cargas de foco aceleram a conjuração conforme as regras normais. Ignore Desvantagens externas da conjuração, exceto as decorrentes do estado de Vida. A explosão é centrada em você, com raio mínimo de 5 m, ampliável conforme a magia e o elemento. Priorize um alvo principal e acumule as DE dos demais alvos na área; se E+T válidos não alcançarem a soma completa, atinja apenas o subconjunto alcançado, sempre priorizando o principal. Cada formação coordenada conta uma vez. Você e todos os alvos atingidos recebem o dano integral dos Êxitos e metade do Temor válido; não compare sua própria DE. Resolva individualmente as proteções e a perda de Vida. Se a conjuração não for instantânea, os alvos podem Antecipar para tentar se proteger com escudos. O dano pode deixá-lo Inconsciente ou matá-lo; a morte não é automática. [Consultar Perícia](../pericias/explosao-runica.html).
 
@@ -1382,7 +1382,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 #### Conjuração — aprendiz de Psique
 
-**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 (2), Criar Item de Foco e Magia (1). **Total: 15 XP.**
+**Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 opcional (2), Domínio Mágico (1). **Total: 15 XP.**
 
 **Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
 
@@ -2150,9 +2150,9 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 | Perícia | XP | Função |
 |---|---:|---|
 | Artes Marciais | 1 | Combinação desarmada com habilitação de Punhos; requisitos revisados ainda em teste |
-| **Criar Item de Foco e Magia** | **1** | Disciplina 1 + Inteligência 1 + Artesão 1; Psique e fabricação de focos, capacidade pelo peso. |
-| **Escudo Arcano** | **1** | Inteligência 2 + Criar Item de Foco e Magia; proteção pessoal ou área circular 3×3 m, duração 1 rodada |
-| **Conjuração Refinada** | **1** | Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2; especialização de alcance, metros e custo PENDENTES |
+| **Domínio Mágico** | **1** | Disciplina 1 + Inteligência 1; Psique e Mana Primordial. |
+| **Escudo Arcano** | **1** | Inteligência 2 + Domínio Mágico; proteção pessoal ou área circular 3×3 m, duração 1 rodada |
+| **Conjuração Refinada** | **1** | Disciplina 2 + Domínio Mágico + Inteligência 2 + Destreza 2; especialização de alcance, metros e custo PENDENTES |
 | **Perícia em Elemento Ar** | **1** | Disciplina 1 + Inteligência 1; G2–G4: deslocamento 4/8/12 m, sufocar, rajadas; amortecimento G2 4 m mesmo em falha. |
 | **Perícia em Elemento Água** | **1** | Disciplina 1 + Inteligência 1; G2 Congelar, G3 Empurrar, G4 Ruptura. |
 | **Perícia em Elemento Terra** | **1** | Disciplina 1 + Inteligência 1; G2 Empurrar, Ruptura e Sentido Sísmico 18 × 18 m; G3 enraizar, imobilizar e Cravar; G4 área. |
@@ -2220,11 +2220,17 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 <a id="disciplina-elementos"></a>
 
+### Composição e preparação de magias — em revisão
+
+Domínio Mágico habilita conjuração e Psique, sem fabricar focos. Concede 1 Mana Primordial; Luckers Puros começam com 2. Some 1 a cada três Graus de Inteligência base (máximos 3/4). Elevações temporárias e Maestria não aumentam a reserva. Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Mana ocupada por sustentação não recarrega e torna-se consumida ao encerrar o efeito. Mana Elemental pertence ao item compatível; foco comum recupera 1 por rodada; Pedra da Alma mantém exceção anterior enquanto revisada. Ambiente fornece elemento, não Mana. Foco compatível disponibiliza elemento ausente. Fabricação independente no ramo Artesão, requisitos e custo em revisão.
+
+Ar 2 + Fogo 2 compõem uma magia de nível 4, com quatro turnos de espera. Investir 3 Manas Primordiais deixa 1 turno de espera: conclui no próximo turno próprio. Temor abre interferência pelo protagonismo; a interrupção usa força E + piso(T/2), com acerto válido e empate suficiente. A tabela anterior de Graus, custos e tempos abaixo permanece como referência de transição, não se soma automaticamente a este exemplo. Níveis específicos, dados, sustentação, aceleração elemental, espera zero e demais parâmetros em revisão.
+
 ### Aplicações mágicas — conjuração e elementos
 
 A conjuração não cria elementos do nada. O conjurador move, modifica ou transforma elementos existentes, dentro de suas habilitações. As pedras elementais contêm o elemento em seu interior; manifestá-lo a partir da pedra é o fenômeno mais próximo da criação elemental.
 
-A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Criar Item de Foco e Magia é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
+A conjuração utiliza Disciplina para executar a técnica e Inteligência para organizar e moldar a magia. Você descreve a manifestação na hora, respeitando as habilitações, a fonte elemental e os limites da magia. Não é preciso memorizar feitiços. Domínio Mágico é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração.
 
 | Grau | Possibilidades | Inteligência | Tempo de conjuração sem aceleração |
 |---|---|---|---|
@@ -2265,7 +2271,7 @@ Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em at
 
 Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
 
-A conjuração combina normalmente Disciplina + Inteligência. Criar Item de Foco e Magia é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
+A conjuração combina normalmente Disciplina + Inteligência. Domínio Mágico é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
 
 Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos substituídos. As regras novas substituem os dados mágicos adicionais, os antigos Graus elementais e os tempos anteriores. As automações da ficha e do simulador ainda utilizam regras anteriores; resolva manualmente os novos procedimentos. Onde há pendência, não invente valores ou benefícios.
 
@@ -2294,7 +2300,7 @@ Uma invocação é uma ficha temporária derivada da conjuração, sem XP distri
 | G3 — Grande | Até 3 fontes usadas | 2 / 3 | 3 | 2 |
 | G4 — Gigante | Até 3 fontes usadas | 3 / 4 | 4 | 3 |
 
-Herde somente as fontes usadas na conjuração, incluindo a terceira quando habilitada por combinação avançada. A invocação nasce com Coragem cheia e recebe a Perícia do elemento e as Perícias mágicas utilizadas (Extração, Criar Item de Foco e Magia, Maestria, quando aplicáveis), com custos e gatilhos normais. Não pode criar outras invocações. Gaste 1 Coragem para manter o dado adicional, dentro do máximo do porte.
+Herde somente as fontes usadas na conjuração, incluindo a terceira quando habilitada por combinação avançada. A invocação nasce com Coragem cheia e recebe a Perícia do elemento e as Perícias mágicas utilizadas (Extração, Domínio Mágico, Maestria, quando aplicáveis), com custos e gatilhos normais. Não pode criar outras invocações. Gaste 1 Coragem para manter o dado adicional, dentro do máximo do porte.
 
 **Integridade:** resultado positivo de Êxitos menos Temores residuais (E − T) após Antecipar. A invocação não tem DE defensiva, Vida ou faixas de Saúde. Dano efetivo após imunidades e proteções reduz diretamente a Integridade; a zero ela é destruída. Não se reinvoca a mesma criatura, inclusive na necromancia. É imune ao elemento invocado e causa dano desse elemento quando aplicável.
 
@@ -2323,9 +2329,9 @@ Role quando declarar a magia, escolha os mantidos e aplique Antecipar; conclua o
 
 ### Extração e Maestria
 
-Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Criar Item de Foco e Magia. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
+Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Domínio Mágico. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
 
-Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
+Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
 
 <a id="capacidade-elemental"></a>
 
@@ -2337,9 +2343,9 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 
 ### Psique — domínio da mente
 
-Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Criar Item de Foco e Magia continua necessária para conjurar.
+Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Domínio Mágico continua necessária para conjurar.
 
-Habilitação: Criar Item de Foco e Magia.
+Habilitação: Domínio Mágico.
 
 | Grau | Aplicações |
 |---|---|
@@ -2407,7 +2413,7 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Domínio Mágico). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
 ### Veneno — acúmulo e combinação
 
@@ -2591,7 +2597,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Perícia em Elemento Terra](../pericias/pericia-em-elemento-terra.html)
 - [Sentido Elemental](../pericias/sentido-elemental.html)
 - [Perícia em Elemento Sagrado](../pericias/pericia-em-elemento-sagrado.html)
-- [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html)
+- [Domínio Mágico](../pericias/criar-item-de-foco-e-magia.html)
 - [Escudo Arcano](../pericias/escudo-arcano.html)
 - [Detecção Elemental](../pericias/deteccao-elemental.html)
 - [Espelho Mágico](../pericias/espelho-magico.html) †
@@ -2651,7 +2657,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 
 - [Resistência a Fogo](../pericias/resistencia-a-fogo.html)
 
-**Afinidades cruzadas:** [Perícia Druídica](../pericias/pericia-druidica.html); [Transformação Elemental](../pericias/transformacao-elemental.html); [Criar Item de Foco e Magia](../pericias/criar-item-de-foco-e-magia.html).
+**Afinidades cruzadas:** [Perícia Druídica](../pericias/pericia-druidica.html); [Transformação Elemental](../pericias/transformacao-elemental.html); [Domínio Mágico](../pericias/criar-item-de-foco-e-magia.html).
 
 #### Apresentação
 
@@ -2817,7 +2823,7 @@ O Aprendiz pode investir o **saldo livre de XP** em Perícias, desde que cumpra 
 | **Recuperação Vigorosa** | **PENDENTE** | **Vigor 3** | Recupera 2 Vida por dia após descanso longo válido somente em Saudável ou Ferido |
 | **Maestria em Recuperação Vigorosa em Movimento** | **PENDENTE** | **Recuperação Vigorosa + Vigor 6** | Recuperação natural em viagem após 8 h sem dano; demais prazos mantidos |
 | **Recobrar Coragem** | **1** | Não informado | Descanso curto/longo e cena narrativa proporcionam **2 Coragens** |
-| **Ambidestria** | **1** | Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia) | Disciplina + Disciplina + Atributo; técnicas de combate e conjuração combinadas; resolução de efeitos mistos em revisão |
+| **Ambidestria** | **1** | Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Domínio Mágico) | Disciplina + Disciplina + Atributo; técnicas de combate e conjuração combinadas; resolução de efeitos mistos em revisão |
 | **Instinto de Sobrevivência** | **PENDENTE** | **Vigor 3** | Ignora **−1A** de Incapacitado, sem apagar **−2E** |
 
 **Requisitos atualizados [DEFINIDO]:** toda menção de Armas 1 como requisito é substituída por Disciplina 1. Armas Leves exige Disciplina 1; Armas Médias e Pesadas mantêm seus requisitos específicos de Disciplina e Força. **Armas por peso [revisão autoral de 23/11/2026, SRD v0.97]:** gastar 1 Coragem após um acerto ativa **uma característica própria da arma da categoria habilitada**; no crítico, uma é gratuita. Uma segunda diferente, quando permitida, custa 1 Coragem. Não permite selecionar características não presentes no equipamento ou usar uma arma de outro peso como se fosse da categoria adquirida. **Leves** ignoram −1A contra armadura **Pesada/Muito Pesada**; **Médias** ignoram −1A contra armadura **Média**; **Pesadas** ignoram −1A contra armadura **Leve/Muito Leve**. Só é ignorada a Desvantagem natural da relação de peso, nunca as penalidades independentes. Os três grupos exigem seus graus e custos de XP próprios; a automatização não libera efeitos sem requisitos.
@@ -2836,9 +2842,9 @@ Medicina também trata os traumas de Práticas causados por Golpe Traumático, D
 
 <a id="cauterizacao-fogo"></a>
 
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Domínio Mágico). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
-**Encantar com Elemento [DEFINIDO — 20/11/2026]:** custa **1 XP**; requisitos **uma Perícia Elemental adquirida + Criar Item de Foco e Magia**. Em **armaduras e escudos**, paga **1 Coragem** para aplicar resistência ao elemento habilitado. Em **armas**, muda temporariamente o elemento da arma para o escolhido. **Todas as modalidades duram E − T, somente quando E − T > 0**, com símbolos válidos e sem duração-base adicional. Resistência: o elemento correspondente causa metade do dano dos Êxitos, e Temor não acrescenta dano desse elemento, embora conserve seus riscos. Não concede imunidade, dano extra ou efeitos elementais adicionais. **PENDENTE:** duração em turnos/rodadas, fontes/DE, custo específico para arma, resistências preexistentes e automação.
+**Encantar com Elemento [DEFINIDO — 20/11/2026]:** custa **1 XP**; requisitos **uma Perícia Elemental adquirida + Domínio Mágico**. Em **armaduras e escudos**, paga **1 Coragem** para aplicar resistência ao elemento habilitado. Em **armas**, muda temporariamente o elemento da arma para o escolhido. **Todas as modalidades duram E − T, somente quando E − T > 0**, com símbolos válidos e sem duração-base adicional. Resistência: o elemento correspondente causa metade do dano dos Êxitos, e Temor não acrescenta dano desse elemento, embora conserve seus riscos. Não concede imunidade, dano extra ou efeitos elementais adicionais. **PENDENTE:** duração em turnos/rodadas, fontes/DE, custo específico para arma, resistências preexistentes e automação.
 
 
 **Especializações por famílias de armas [DEFINIDO — 20/11/2026]:** Especializações individuais existem para **Adagas e Facas, Espadas, Machados, Martelos, Maças e Clavas (uma única família), Lanças e Hastes, Cajados e Bastões, Arcos, Bestas, Armas de Arremesso, Punhos, demais Armas de Longo Alcance e Armas de Fogo**. São Perícias **passivas, sem custo próprio de ativação**; eventuais gastos de Coragem são das características adicionais escolhidas, conforme a v0.101. Elas compartilham **um efeito da arma gratuito em acerto comum; dois diferentes gratuitos no crítico; terceiro diferente por 1 Coragem no crítico**, sempre limitado às características presentes no equipamento, à DE e à Perícia de Armas adequada. Para corpo a corpo, habilitação pelo peso; para longa distância, Armas de Longo Alcance; para arremesso, a habilitação de Arremesso; para Punhos, Pugilismo; para armas de fogo, Perícia em Armas de Fogo. **Especialização em Armas de Fogo é exclusiva da origem Humano e vem de graça**, sem conceder a Perícia em Armas de Fogo. **DEFINIDO:** todas as Maestrias de famílias de armas custam **1 XP nominal**. A aquisição de Adagas/Facas, Machados, Cajados/Bastões e Maças/Clavas tem requisitos próprios definidos na revisão v0.98; os graus para comprar Arcos, Bestas, Armas Arremessadas, Punhos e Armas de Longo Alcance Diversas continuam **PENDENTES**, mas o preço já não é pendente. A Perícia preexistente Maestria em Arremesso de Armas **não é renomeada nem substituída**.
@@ -2847,7 +2853,7 @@ Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite
 
 **Resistência a Fogo [DEFINIDO — 20/11/2026]:** **1 XP**, exige **Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2**. O portador sofre **metade do dano de ataques de Fogo que alcançaria a Vida**, sem proteção à Integridade da armadura. O dano direto à Vida de **Derreter G3 é 0** contra ele (o +1 fixo é anulado); **Derreter/Queimar continuam aplicando E + T à Integridade** normalmente. Não é imunidade e não há segunda redução cumulativa ao dano à Vida. Temor mantém seus riscos, outros elementos não recebem redução e não se alteram equipamentos. **PENDENTE:** arredondamento de frações na Vida e interações com outras resistências.
 
-**Ferreiro Elemental [DEFINIDO / PENDENTE — 20/11/2026]:** custa **1 XP** e exige **Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Criar Item de Foco e Magia + Encantar com Elemento**. A denominação «Criar magia + item de foco» foi interpretada como a Perícia vigente **Criar Item de Foco e Magia**, sem criar uma habilitação extra. A nova Perícia habilita **criar armas elementais e pedras elementais**, sem definir receita, Grau, custo, DE, propriedade ou bônus adicional por conta própria. **Encantar com Elemento já está cadastrada** (1 XP, uma Perícia Elemental + Criar Item de Foco e Magia), mas continua pré-requisito obrigatório, não concedido por Ferreiro Elemental. O +1E de Ferreiro não vira +1E genérico em qualquer criação elemental.
+**Ferreiro Elemental [DEFINIDO / PENDENTE — 20/11/2026]:** custa **1 XP** e exige **Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento**. A denominação «Criar magia + item de foco» foi interpretada como a Perícia vigente **Domínio Mágico**, sem criar uma habilitação extra. A nova Perícia habilita **criar armas elementais e pedras elementais**, sem definir receita, Grau, custo, DE, propriedade ou bônus adicional por conta própria. **Encantar com Elemento já está cadastrada** (1 XP, uma Perícia Elemental + Domínio Mágico), mas continua pré-requisito obrigatório, não concedido por Ferreiro Elemental. O +1E de Ferreiro não vira +1E genérico em qualquer criação elemental.
 
 **Ferreiro [DEFINIDO — 20/11/2026]:** 1 XP; requisitos **Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado** (que agora exige Artesão 3). Habilita criar armas e armaduras Médias e Pesadas Grau 1; consertar e modificar armas; preparar minérios e metais. Concede **+1 Êxito (E) somente nos testes de Forja**. Não transforma testes gerais de Artesão em Forja. Materiais, tempo, DE, resultados específicos de conserto/modificação e automação permanecem pendentes; comprar a Perícia não gera um item pronto.
 
@@ -2873,7 +2879,7 @@ Consulte Golpe Colossal para selecionar alvos adicionais e calcular o gasto de C
 
 **Disparo Múltiplo:** consulte o [verbete individual](../pericias/disparo-multiplo.html) e a seção Técnicas de combate e outras especializações para as regras de alvos adicionais, alcance e dano.
 
-**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional. No acerto crítico, uma manobra gratuita mesmo sem declaração prévia, com a recuperação normal de Coragem compensando Pugilismo, sem duplicação. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Ambidestria:** Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia). **Manejo Perfeito:** 1 XP, Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Vantagem Extrema se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
+**Artista Marcial:** uma manobra por ataque desarmado, ao acertar; Pugilismo ativado habilita a manobra sem custo adicional. No acerto crítico, uma manobra gratuita mesmo sem declaração prévia, com a recuperação normal de Coragem compensando Pugilismo, sem duplicação. **Recuperação em Movimento:** dano reinicia a contagem de 8 horas e não transforma automaticamente prazos semanais em 8h. **Ambidestria:** Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Domínio Mágico). **Manejo Perfeito:** 1 XP, Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo; usa Vantagem Absoluta contra oponente desfavorecido pela arma correta ou Vantagem Extrema se já havia Vantagem Absoluta. A entrada antiga Arma Certa não é uma segunda Perícia, conforme SRD v0.87.
 
 Os requisitos, custos e benefícios de cada Perícia constam de seus verbetes individuais. Detalhes de resolução ainda em estudo estão identificados nas respectivas mecânicas; as questões históricas de desenvolvimento são registradas em [Pendências](PENDENCIAS.md), não como instruções de jogo.
 
@@ -2896,7 +2902,7 @@ As **Perícias** detalham técnicas específicas e só produzem os efeitos de se
 | [Dilema](../pericias/dilema.html) | Com a habilitação marcial, estabelece duelo sem deslocamento até que um combatente fique inconsciente; aplicação resistida permanece pendente. |
 | [Passo Etéreo](../pericias/passo-etereo.html) | Consome 1 esfera para deslocar-se até 8 m em linha reta, em qualquer direção, quase como um teleporte, ignorando a esquiva de DE. Obstáculos sólidos e economia de ação em revisão. |
 
-**Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Criar Item de Foco e Magia, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. O tempo de fabricação e os Êxitos seguem a escala de criaturas artificiais do Grau correspondente (16E e 4h por Grau em oficina). Porte, materiais exatos, herança, controle e demais procedimentos continuam em revisão.
+**Bioética:** exige **Alquimia 3, Inteligência 3, Destreza 3**, Perícia em Sangue, Domínio Mágico, outra Perícia Elemental diferente de Sangue e Domar Criatura Média. O homúnculo é produzido com **sangue e tecidos vivos** de duas criaturas. Cada homúnculo possui **ficha própria**, com XP proporcional ao total atual do criador e custos da ficha de criatura do porte correspondente; a compra não gera automaticamente um homúnculo. O tempo de fabricação e os Êxitos seguem a escala de criaturas artificiais do Grau correspondente (16E e 4h por Grau em oficina). Porte, materiais exatos, herança, controle e demais procedimentos continuam em revisão.
 
 ## Perícias de combate, escudos e arremesso
 
@@ -2965,15 +2971,15 @@ A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a pr
 
 ## Perícias de conjuração e elementos
 
-### Criar Item de Foco e Magia [DEFINIDO / efeitos avançados PENDENTES]
+### Domínio Mágico
 
-**Compra:** 1 XP para todas as linhagens. **Requisitos:** Disciplina 1, Inteligência 1 e Artesão 1.
+**Compra:** 1 XP. **Requisitos:** Disciplina 1 + Inteligência 1. **Ativação:** sem custo.
 
-Criar Item de Foco e Magia é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Habilita Psique e fabricação de itens de foco. Crie e descreva magias livremente no momento da conjuração, dentro das habilitações. Não exige memorização. Não é pré-requisito geral para aprender outros elementos. Um foco válido permite conjurar seu elemento habilitado sem depender de sua presença no ambiente e pode acelerar a preparação. O foco não fornece dados próprios.
+Domínio Mágico habilita conjuração e Psique, sem fabricar focos. Concede 1 Mana Primordial; Luckers Puros começam com 2. Some 1 a cada três Graus de Inteligência base (máximos 3/4). Elevações temporárias e Maestria não aumentam a reserva. Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Mana ocupada por sustentação não recarrega e torna-se consumida ao encerrar o efeito. Mana Elemental pertence ao item compatível; foco comum recupera 1 por rodada; Pedra da Alma mantém exceção anterior enquanto revisada. Ambiente fornece elemento, não Mana. Foco compatível disponibiliza elemento ausente. Fabricação independente no ramo Artesão, requisitos e custo em revisão.
 
-Fabricação com Artesão. Capacidade e carga física: Leve 1, Médio 2, Pesado 3. Cargas vinculadas ao elemento; consumir carga não reduz peso físico. Um foco comum recupera uma carga a cada dois turnos próprios do conjurador, até o máximo. O início exato da contagem ainda está em revisão. Pedra da Alma não recarrega naturalmente. Preços e pendências na v0.188. Sem foco ou cristal físico gratuito na criação; compre o item. Nenhuma linhagem recebe esta Perícia automaticamente.
+Aplicações de Psique abaixo em revisão.
 
-Habilitação: Criar Item de Foco e Magia.
+Habilitação: Domínio Mágico.
 
 | Grau | Aplicações |
 |---|---|
@@ -2988,7 +2994,7 @@ Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência +
 
 ### Escudo Arcano [DEFINIDO / detalhes de aplicação PENDENTES]
 
-**Custo de aquisição: 1 XP. Requisitos vigentes: Inteligência 2 + Vigor 1 + Criar Item de Foco e Magia.**
+**Custo de aquisição: 1 XP. Requisitos vigentes: Inteligência 2 + Vigor 1 + Domínio Mágico.**
 
 **Ativação:** **1 Coragem** cria escudo pessoal, parede linear inicial de 3 m ou **área circular de 3×3 metros**, com **duração de 1 rodada**. A conjuração usa **Disciplina + Atributo pertinente** (mais uma fonte pertinente se houver Especialização em Disciplina). O total de **E + T válidos nos dados mantidos** forma a **DE inicial e a Integridade simbólica** da barreira. No desgaste, **1E do ataque anula 1E do escudo ou 2T; 1T anula 1T; 2T anulam 1E**. Não criar Vida extra para a proteção.
 
@@ -3002,7 +3008,7 @@ Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência +
 
 ### Conjuração Refinada [DEFINIDO no nome / alcance PENDENTE]
 
-**Compra histórica: 1 XP. Requisitos mantidos enquanto a técnica não for reescrita: Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2.**
+**Compra histórica: 1 XP. Requisitos mantidos enquanto a técnica não for reescrita: Disciplina 2 + Domínio Mágico + Inteligência 2 + Destreza 2.**
 
 Substitui a antiga **Conjuração Equilibrada** sem perder a compra salva. Seu novo objetivo é **ampliar o alcance de disparos e efeitos de magias**. Os metros adicionais, custo e condições ainda serão escritos pelo autor. A antiga mudança de peso Leve/Pesada mediante esta Perícia está **revogada** e não habilita dados maiores automaticamente. **A amplificação comum de 1 Coragem da v0.43 não depende desta Perícia.** Consulte [verbete atual](../pericias/conjuracao-refinada.html).
 
@@ -3065,7 +3071,7 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Criar Item de Foco e Magia). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Domínio Mágico). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
 
 
 ### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]
@@ -3105,13 +3111,13 @@ Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vi
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
 
-**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. É uma habilidade inata: não exige Transfusão, Perícia em Elemento Sangue ou Criar Item de Foco e Magia. Não concede essas Perícias nem altera as condições de consumo de marcas; procedimento, alcance e custos complementares permanecem em revisão.
+**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. É uma habilidade inata: não exige Transfusão, Perícia em Elemento Sangue ou Domínio Mágico. Não concede essas Perícias nem altera as condições de consumo de marcas; procedimento, alcance e custos complementares permanecem em revisão.
 
 A geração de novas marcas por dano direto da Hemomancia não é automática, conforme v0.186. A coleta e sua elegibilidade para Transfusão exigem validação. As demais regras específicas de Transfusão permanecem conforme o SRD v0.132.
 
-Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Criar Item de Foco e Magia. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
+Perícia ativa. Compra: 1 XP. Requisitos: Disciplina 1 + Inteligência 1 + Destreza 1. Gaste 1 Coragem para extrair um elemento realmente disponível na cena para a conjuração. Para conjurar, é obrigatório possuir Domínio Mágico. O elemento extraído não concede sua propriedade especial, dados extras, bônus passivo de Antecipar ou elevação automática do Grau. A antiga mescla de naturezas permanece em revisão.
 
-Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
+Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Extração Elemental e pelo menos uma Perícia elemental. Para misturar propriedades, ambos os elementos devem estar habilitados. Maestria conserva seu próprio +1A e o custo de mistura 1A, sem acumular o bônus revogado de Improviso. Habilita G5, sem d20 comum. Custo próprio e piso de preparação G5 permanecem em revisão.
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
 
@@ -3140,7 +3146,7 @@ Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno
 
 **Aura Sagrada** não é uma Perícia adicional a comprar. Ao realizar uma **Transformação Elemental em Sagrado**, as pessoas a até **3 metros** recebem **1 Coragem**, respeitando seus tetos. O benefício ocorre pela transformação, não a cada turno de permanência na aura.
 
-**Cancelar Magia (1 XP):** requer Criar Item de Foco e Magia, Extração Elemental e Inteligência, Agilidade e Destreza **grau 4**. Se perceber a conjuração inimiga a até **8 metros**, com **Temor mantido** pelo conjurador, pode gastar **1 Coragem** e tentar anular a magia com a Perícia do elemento apropriado. O resultado deve ser **igual ou maior** que a DE da conjuração adversária: **Empate cancela**. A comparação e a interrupção seguem o procedimento definido pelo Narrador quando houver lacunas.
+**Cancelar Magia (1 XP):** requer Domínio Mágico, Extração Elemental e Inteligência, Agilidade e Destreza **grau 4**. Se perceber a conjuração inimiga a até **8 metros**, com **Temor mantido** pelo conjurador, pode gastar **1 Coragem** e tentar anular a magia com a Perícia do elemento apropriado. O resultado deve ser **igual ou maior** que a DE da conjuração adversária: **Empate cancela**. A comparação e a interrupção seguem o procedimento definido pelo Narrador quando houver lacunas.
 
 **Mudança Elemental (1 XP):** com Transformação Elemental e Destreza 4 + Inteligência 4, permite alterar o elemento de uma criatura, armadura ou ambiente a até **8 metros**, para um elemento habilitado. A duração calculada é **E − T**, exigindo **E − T > 0**. Unidade temporal e custos não informados continuam pendentes.
 
@@ -3164,7 +3170,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 
 - **Golpe Fulminante:** Disciplina 2 + Força 2 + Armas Leves/Médias/Pesadas ou Pugilismo. Por 1 Coragem antes da rolagem, eleva Disciplina em 1 Grau temporário até G6, somando os dados normais da arma (máximo 9 rolados). No acerto, cada Temor não anulado causa 1 dano por T; crítico não dispensa ativação. Maestria/Perícia em Arremesso não satisfaz esse requisito.
 - **Golpe Colossal:** consulte a [regra de Golpe Colossal](#golpe-colossal-regra) e o [verbete individual](../pericias/golpe-colossal.html).
-- **Ambidestria:** 1 XP; Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Criar Item de Foco e Magia). Disciplina + Disciplina + Atributo em ação combinada conforme equipamentos nas duas mãos. Declare cada custo antes de rolar. Resolução dos efeitos mistos em revisão.
+- **Ambidestria:** 1 XP; Disciplina Avançada + Destreza 4 + Agilidade 1 + (uma Perícia em Armas Leves, Médias, Pesadas, Arremesso, Fogo ou Longo Alcance OU Domínio Mágico). Disciplina + Disciplina + Atributo em ação combinada conforme equipamentos nas duas mãos. Declare cada custo antes de rolar. Resolução dos efeitos mistos em revisão.
 
 ### Ramo de longa distância, arremesso e técnicas somáticas [DEFINIDO / ressalvas]
 
@@ -3176,7 +3182,7 @@ Consulte o capítulo de Conjuração e elementos para os procedimentos mágicos 
 - **Disparo Múltiplo:** compra 1 XP; Destreza 2 + Agilidade 2 + Disciplina 2 + (Longo Alcance OU Arremesso). Cada Coragem declarada concede +1 Êxito e até dois alvos adicionais a 3 m do principal. Some as DEs sem duplicar formações coordenadas; acerte progressivamente, priorizando o principal. Principal: dano integral; adicionais: metade do dano de Êxitos, arredondada para baixo, e metade do dano de Pavor arredondada para baixo somente com Disparo Fulminante. Disparo Múltiplo consome 3 munições na primeira Coragem e mais 2 por Coragem adicional, mesmo na falha; o consumo ocorre antes da rolagem. Descarregar Tambor: técnica exclusiva de armas de fogo em revisão, independente de Disparo Múltiplo. Requisitos, custo e resolução ainda não definidos.
 - **Disparo Violento:** compra 1 XP, Destreza 2 + Disciplina 2 + (Força 2 OU Força 1 + Atletismo 1) + (Longo Alcance OU Arremesso). Perícia ativa. 1 Coragem antes de rolar; no acerto derruba e empurra 4 m. Arco longo, besta de duas mãos (incluindo pesada), funda ou arremesso médio/pesado habilitado. Não se aplica a zarabatanas. Crítico não dispensa a ativação.
 - **Disparo Tático:** Perícia ativa de ataque à distância com arma habilitada, incluindo armas de fogo e arremessos. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Mesmo efeito de Golpe Traumático; Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados.
-- **Disparo Elemental:** 1 XP; 1 Coragem antes de rolar. Requisitos: Encantar com Elemento + Criar Item de Foco e Magia + Olhos de Águia. Focaliza a magia em alvo único, suprimindo área e preservando os demais efeitos, com +8 m de alcance mágico. Com arma de longo alcance habilitada, exceto arma de fogo, combina com Disparo Fulminante e Disparo Violento pagando seus custos e respeitando suas condições. Não se aplica a projéteis de armas de fogo.
+- **Disparo Elemental:** 1 XP; 1 Coragem antes de rolar. Requisitos: Encantar com Elemento + Domínio Mágico + Olhos de Águia. Focaliza a magia em alvo único, suprimindo área e preservando os demais efeitos, com +8 m de alcance mágico. Com arma de longo alcance habilitada, exceto arma de fogo, combina com Disparo Fulminante e Disparo Violento pagando seus custos e respeitando suas condições. Não se aplica a projéteis de armas de fogo.
 - Técnicas somáticas independentes podem ser ativadas na mesma oportunidade pagando cada custo.
 
 ### Armas de Fogo [DEFINIDO / dependência PENDENTE]
@@ -3323,7 +3329,7 @@ Utilize Artesão Avançado, Artesão + Atributo + Conhecimento pertinente; Alqui
 
 #### Itens de foco e fabricação elemental
 
-A fabricação de itens de foco utiliza Artesão e requer Criar Item de Foco e Magia. Para armas elementais e pedras elementais, respeite Ferreiro Elemental e seus pré-requisitos, inclusive Extração Elemental e Encantar com Elemento. Escolha suporte e componente elemental adequados à função. A classificação do projeto, combinação técnica específica, tempo, Êxitos, materiais e critérios de Grau desses produtos ainda estão em revisão. Não conceda uma pedra, foco, Perícia elemental ou dados gratuitos ao comprar a Perícia.
+A fabricação de itens de foco pertence a uma habilitação independente de Artesão em revisão. Para armas elementais e pedras elementais, respeite Ferreiro Elemental e seus pré-requisitos, inclusive Extração Elemental e Encantar com Elemento. Escolha suporte e componente elemental adequados à função. A classificação do projeto, combinação técnica específica, tempo, Êxitos, materiais e critérios de Grau desses produtos ainda estão em revisão. Não conceda uma pedra, foco, Perícia elemental ou dados gratuitos ao comprar a Perícia.
 
 #### Tabela geral de projetos
 
