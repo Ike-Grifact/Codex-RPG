@@ -3649,9 +3649,13 @@ function ownedSkillTypeLabel(id){
  const type=quickSkillMetadataType(id);
  return racialGrants(state).includes(id)?"Origem":/^Passiva/i.test(type)?"Passiva":/^Ativa/i.test(type)?"Ativa":quickSkillType(id)==="ativa"?"Atalho":"Consultar";
 }
+// Nomes de consulta pessoal não precisam repetir a exclusividade já validada na aquisição.
+function ownedSkillDisplayName(id,name){
+ return id==="transfusao-sanguinaria"?"Transfusão Sanguinária":name;
+}
 function ownedSkillRows(rows){
  if(!rows.length)return '<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
- return rows.map(([id,name])=>'<button type="button" class="fp-owned-skill-row" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong><small>'+ esc(ownedSkillTypeLabel(id))+'</small><span aria-hidden="true">›</span></button>').join("");
+ return rows.map(([id,name])=>'<button type="button" class="fp-owned-skill-row" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">'+codexSkillIcon(id)+'<strong>'+esc(ownedSkillDisplayName(id,name))+'</strong><small>'+ esc(ownedSkillTypeLabel(id))+'</small><span aria-hidden="true">›</span></button>').join("");
 }
 function prepareQuickSkill(id){
  const prerequisite=id==="punho-supremo-de-asura"?"invocar-esfera-espiritual":id;
@@ -3701,6 +3705,7 @@ function renderOwnedPanel(){
   const scroll=root.scrollTop;
   hideQuickSkillTooltip();
   const markup=([id,name,detail])=>{
+   name=ownedSkillDisplayName(id,name);
    const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
@@ -4676,7 +4681,7 @@ function vitalHelpDetails(kind){
  defense:["DE Defensiva","Dificuldade que o atacante precisa alcançar em todas as defesas. Teto da DE base 8 e total com modificadores limitado a 9.",
  "DE base: min(8, 2 + ⌊(AGI "+(a.agilidade||0)+" + VIG "+(a.vigor||0)+")/2⌋) = "+natural+". "+(armor?"Armadura "+armor.name+": "+(mod>=0?"+":"")+mod+" (Leve 0; Média −1; Pesada −2; Muito Pesada −3). ":"Sem armadura. ")+"Total = "+deDefense()+". Esquiva não duplica bônus.",
  "Cálculo atual da ficha · Livro do Jogador, defesa e armaduras."],
- integrity:["Integridade",armor?"Resistência restante da armadura "+armor.name+". Registre perda no Inventário.":"Não há armadura equipada; equipe uma peça no Inventário.",
+ integrity:["Integridade",armor?"Resistência restante da armadura "+armor.name+". Use − para registrar dano à Integridade e + para corrigir ou registrar reparos.":"Não há armadura equipada; equipe uma peça no Inventário.",
  armor?"Atual / máxima: "+(armor.hp??0)+" / "+(armor.max??0)+". O valor vem da própria peça equipada. Escudos possuem Integridade separada.":"Sem armadura, não se calcula Integridade adicional.",
  "SRD Playtest Nível 1 v1.0 · Proteções; Inventário da ficha."],
  balance:["Peso do personagem",NPC_MODE?"Peso natural de criatura: regra pendente.":state.race==="runa_espinhos"?"Runa Espinhos são sempre Pesados.":"Peso determinado pela armadura equipada: "+balance()+".","Carga transportada é independente do peso; sobrecarga não muda sua categoria.","SRD v0.138."],
@@ -4712,12 +4717,13 @@ function showVitalTooltip(button,pinned=false){
  stopVitalTooltipTimer();
  document.querySelectorAll(".fp-vital-open[aria-expanded='true']").forEach(b=>b.setAttribute("aria-expanded","false"));
  let controls="";
- if(kind==="life"||kind==="courage"){
-  const value=kind==="life"?state.life+" / "+maxLife():state.courage+" / "+maxCourage();
-  const minusLabel=kind==="life"?"Perder Vida":"Gastar Coragem",plusLabel=kind==="life"?"Recuperar Vida":"Recuperar Coragem";
+ const armor=kind==="integrity"?equippedArmor():null;
+ if(kind==="life"||kind==="courage"||armor){
+  const value=armor?armor.hp+" / "+armor.max:kind==="life"?state.life+" / "+maxLife():state.courage+" / "+maxCourage();
+  const minusLabel=armor?"Reduzir Integridade da armadura":kind==="life"?"Perder Vida":"Gastar Coragem",plusLabel=armor?"Aumentar Integridade da armadura":kind==="life"?"Recuperar Vida":"Recuperar Coragem";
   controls='<div class="fp-vital-tooltip-actions"><strong>'+esc(value)+'</strong>'+
-   '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="-1" aria-label="'+minusLabel+'">−</button>'+
-   '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="1" aria-label="'+plusLabel+'">+</button></div>';
+   '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="-1" aria-label="'+minusLabel+'"'+(armor&&armor.hp<=0?' disabled':'')+'>−</button>'+
+   '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="1" aria-label="'+plusLabel+'"'+(armor&&armor.hp>=armor.max?' disabled':'')+'>+</button></div>';
   if(kind==="courage")controls+='<div class="fp-round-controls"><small>Rodada: '+(state.courageRoundSpent||0)+'/5 Coragens gastas</small><button type="button" class="fp-secondary" data-action="advance-round"'+(state.pending||editMode?' disabled':'')+'>Nova rodada</button></div>';
  }
  tip.innerHTML='<div class="fp-vital-tooltip-heading"><strong id="fp-vital-tooltip-title">'+esc(info[0])+'</strong>'+
@@ -4969,8 +4975,33 @@ function prepareShot(){
  if(draft.shotActivate&&(!ownsSkill("armas-longo-alcance")||skillReq("armas-longo-alcance")))return {ok:false,error:"Ativar característica do projétil exige Armas de Longo Alcance."};
  return {...plan,multiple,cost:Number(!!draft.shotActivate)+multiple,effect:draft.shotActivate?(projectileFamily(weapon)==="zarabatana"?"Envenenar":type):""};
 }
+// A prévia usa as fontes da própria ação; não eleva um dado isolado ou equipamento.
+function previewElevationSource(id){
+ return [draft.base,draft.attribute,draft.third].find(source=>source&&key(source)===id&&Object.hasOwn(SOURCE_PROPS,source.group)&&(state[SOURCE_PROPS[source.group]]?.[source.key]||0)<6)||null;
+}
+function togglePreviewElevation(id){
+ if(state.pending||editMode||!previewElevationSource(id))return;
+ const selected=draft.step&&draft.stepSourceId===id;
+ draft.step=!selected;draft.stepSourceId=selected?"":id;
+ renderSources();renderComposer();
+}
+function previewDiceMarkup(pool){
+ const selectedId=draft.step?draft.stepSourceId:"";
+ const seen=new Set();
+ return pool.map(d=>{
+  const id=key(d),source=previewElevationSource(id),selected=!!source&&selectedId===id;
+  const first=!seen.has(id);seen.add(id);
+  const title=label(d.group,d.key),die=dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(title)+'</span>';
+  if(!source||editMode)return '<span class="fp-pool-die fp-preview-static" title="'+esc(title+(d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
+  const grade=state[SOURCE_PROPS[source.group]]?.[source.key]||0;
+  const effect=selected?"Clique novamente para cancelar a elevação.": "Elevar "+title+" em 1 Grau por 1 Coragem. Todos os dados desta fonte são recalculados.";
+  const marker=first?(selected?'<span class="fp-preview-cost">'+codexIcon("status-coragem")+'<b>1</b></span>':'<span class="fp-preview-up" aria-hidden="true">↑</span>'):"";
+  return '<button type="button" class="fp-pool-die fp-preview-elevate'+(selected?' is-elevated':'')+'" data-action="preview-elevate" data-id="'+esc(id)+'" aria-pressed="'+selected+'" aria-label="'+esc((selected?"Cancelar elevação de ":"Elevar ")+title+" · d"+d.sides+" · 1 Coragem")+'" title="'+esc(effect)+'">'+die+marker+'</button>';
+ }).join("");
+}
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
+ if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
  syncQuickSkillSelections();syncGearSelections();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
@@ -4996,7 +5027,6 @@ function renderComposer(){
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
  syncGearSelections();
- const moreOpen=!!box.querySelector("[data-roll-extras][open]")||!!(draft.extraKeep||draft.step||draft.weightEnabled||draft.trevas||draft.strengthBlessing||draft.attackThrown);
  const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  const removalShield=draft.cravarRemovalShieldId?
   state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
@@ -5022,12 +5052,6 @@ function renderComposer(){
  const shotFields=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?'<label class="fp-form-field full">Projétil (consome '+(draft.multipleShotCost?1+2*Number(draft.multipleShotCost):1)+' ao rolar) '+select("shotChoice",[["","Selecione a munição"],...shots.map(x=>[x.id+"|"+x.type,x.label])],draft.shotChoice)+'</label>'+
  (ownsSkill("disparo-multiplo")&&!skillReq("disparo-multiplo")?'<label class="fp-form-field full">Disparo Múltiplo · Coragem (0 = não ativar) <input type="number" min="0" max="5" data-option="multipleShotCost" value="'+Number(draft.multipleShotCost||0)+'"></label><p class="fp-caption">+1E por Coragem, consumo de 3 + 2 por Coragem adicional; DE acumulada e alvos adicionais no comparador.</p>':"")+
  (ownsSkill("armas-longo-alcance")&&!skillReq("armas-longo-alcance")?'<label class="fp-checkline full"><input type="checkbox" data-option="shotActivate"'+(draft.shotActivate?' checked':'')+'> Ativar característica do projétil por 1 Coragem (Zarabatana: somente com dardo preparado)</label>':""):'';
- const stepOptions=[draft.base,draft.attribute,...(draft.third?[draft.third]:[])].filter(source=>
-  source&&(state[SOURCE_PROPS[source.group]]?.[source.key]||0)<6).map(source=>{
-  const grade=state[SOURCE_PROPS[source.group]][source.key]||0;
-  return [key(source),label(source.group,source.key)+" · "+describeDicePool(spiritualPool(source,grade,false,source.key==='forca'?draft.strengthBlessing:0))+
-   " → "+describeDicePool(spiritualPool(source,grade,true,source.key==='forca'?draft.strengthBlessing:0))];
- });
  const carriedShield=state.items.find(it=>it.type==="escudo"&&it.equipped);
  const shieldRaiseChoice=isShared&&draft.mode==="armas"&&carriedShield&&!throwingShield&&!draft.maosLeves?
   '<label class="fp-checkline full"><input type="checkbox" data-option="shieldRaise"'+
@@ -5056,9 +5080,9 @@ function renderComposer(){
   ': 1 Coragem neste turno, +1A; serpente envenena alvo em Sangramento (estado manual)</label>':"";
  // Os atalhos selecionam pelos mesmos campos e eventos do compositor; não repetimos a interface de ativação.
  const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
- const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'> Manter 1 dado adicional (1 Coragem)</label>')+
- '<label class="fp-form-field full">Elevar fonte em 1 Grau nesta rolagem (1 Coragem) '+select("stepSourceId",[["","Não elevar"],...stepOptions],draft.stepSourceId)+'</label>'+
- (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'> Aplicar afinidade de peso do ataque × armadura do alvo / porte natural (se pertinente)</label>')+
+ const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
+
+ (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'><span><strong>Afinidade de peso</strong><small>Compare o ataque com a armadura ou porte do alvo, quando pertinente.</small></span></label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
  "";
  const throwDetails=throwingShield?'<div class="fp-alert"><strong>ESCUDO BUMERANGUE — '+esc(state.items.find(it=>it.id===draft.shieldThrowId)?.name||"Escudo")+'</strong><p>Lançamento: 1 Coragem; Disciplina + Atributo(s), até 8 m, sem dado adicional de escudo. No acerto, dano físico normal, características da peça conforme custos/gatilhos e retorno no mesmo turno. Na falha, queda conforme Arremesso de Armas.</p><label class="fp-form-field">Distância do alvo (m) <input type="number" data-option="shieldThrowMeters" min="1" max="8" value="'+draft.shieldThrowMeters+'"></label></div>':"";
@@ -5070,8 +5094,12 @@ function renderComposer(){
  '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
- removalHint+'</div><details class="fp-roll-extras" data-roll-extras'+(moreOpen?" open":"")+'><summary>Coragem e modificadores opcionais</summary><div class="fp-form-grid">'+checks+'</div></details>';
- const poolHTML='<div class="fp-pill-row">'+pool.map(d=>'<span class="fp-pool-die">'+dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(label(d.group,d.key))+'</span></span>').join("")+'</div>';
+ removalHint+'</div><section class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Coragem e modificadores"><div class="fp-roll-extras-heading">'+codexIcon("status-coragem")+'<strong>Coragem e modificadores</strong></div><div class="fp-form-grid">'+checks+'</div></section>';
+ const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
+ const poolHTML='<div class="fp-preview-heading"><strong>Prévia dos dados</strong><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></div>'+
+ '<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>'+
+ '<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+
+ (elevated?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
  box.innerHTML=step+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
  options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo previsto: '+cost+' Coragem.</p>'+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
@@ -5546,8 +5574,16 @@ function updateGrade(group,id,delta){
  if(delta>0)toast("Grau "+next+" comprado por "+purchaseCost+" XP.");
  else toast("Grau reduzido para "+next+". XP da ficha recalculado.");
 }
+function adjustItemIntegrity(item,delta){
+ if(!item||!["armadura","escudo"].includes(item.type)||![-1,1].includes(Number(delta)))return;
+ if(item.type==="escudo")changeShieldIntegrity(item,Number(delta));
+ else item.hp=clamp(item.hp+Number(delta),0,item.max);
+ renderInventory();renderVitals();save();
+}
 function adjustResource(resource,delta){
- if(!["life","courage"].includes(resource)||![-1,1].includes(Number(delta)))return;
+ if(![-1,1].includes(Number(delta)))return;
+ if(resource==="integrity"){adjustItemIntegrity(equippedArmor(),delta);return;}
+ if(!["life","courage"].includes(resource))return;
  if(resource==="courage"&&delta<0&&state.courage>0){
   if((state.courageRoundSpent||0)>=5){toast("Já gastou 5 Coragens nesta rodada.");return;}
   state.courageRoundSpent=(state.courageRoundSpent||0)+1;
@@ -6429,6 +6465,11 @@ function onClick(event){
   if(field==="shieldRaise")draft.equipmentManual=true;
   renderSources();renderComposer();break;
  }
+ case "preview-elevate":{
+  togglePreviewElevation(id);
+  if(event.detail===0)$("composer-content").querySelectorAll('[data-action="preview-elevate"]').forEach((el,i,all)=>{if(el.dataset.id===id&&all.find(x=>x.dataset.id===id)===el)el.focus();});
+  break;
+ }
  case "clear":draft=freshDraft();renderSources();renderComposer();break;
  case "roll":roll();break;
  case "wizard-vt-allocate":
@@ -6518,7 +6559,7 @@ function onClick(event){
   break;
  }
  case "integrity":{
-  const it=state.items.find(x=>x.id===id);if(it){if(it.type==="escudo")changeShieldIntegrity(it,Number(delta));else it.hp=clamp(it.hp+Number(delta),0,it.max);renderInventory();renderVitals();save();}break;
+  const it=state.items.find(x=>x.id===id);adjustItemIntegrity(it,Number(delta));break;
  }
  case "ammo-refill":refillAmmo(id);break;
  case "inventory-position":moveInventoryItem(id,button.dataset.position);break;
