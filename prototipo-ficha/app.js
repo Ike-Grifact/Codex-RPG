@@ -4975,8 +4975,33 @@ function prepareShot(){
  if(draft.shotActivate&&(!ownsSkill("armas-longo-alcance")||skillReq("armas-longo-alcance")))return {ok:false,error:"Ativar característica do projétil exige Armas de Longo Alcance."};
  return {...plan,multiple,cost:Number(!!draft.shotActivate)+multiple,effect:draft.shotActivate?(projectileFamily(weapon)==="zarabatana"?"Envenenar":type):""};
 }
+// A prévia usa as fontes da própria ação; não eleva um dado isolado ou equipamento.
+function previewElevationSource(id){
+ return [draft.base,draft.attribute,draft.third].find(source=>source&&key(source)===id&&Object.hasOwn(SOURCE_PROPS,source.group)&&(state[SOURCE_PROPS[source.group]]?.[source.key]||0)<6)||null;
+}
+function togglePreviewElevation(id){
+ if(state.pending||editMode||!previewElevationSource(id))return;
+ const selected=draft.step&&draft.stepSourceId===id;
+ draft.step=!selected;draft.stepSourceId=selected?"":id;
+ renderSources();renderComposer();
+}
+function previewDiceMarkup(pool){
+ const selectedId=draft.step?draft.stepSourceId:"";
+ const seen=new Set();
+ return pool.map(d=>{
+  const id=key(d),source=previewElevationSource(id),selected=!!source&&selectedId===id;
+  const first=!seen.has(id);seen.add(id);
+  const title=label(d.group,d.key),die=dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(title)+'</span>';
+  if(!source||editMode)return '<span class="fp-pool-die fp-preview-static" title="'+esc(title+(d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
+  const grade=state[SOURCE_PROPS[source.group]]?.[source.key]||0;
+  const effect=selected?"Clique novamente para cancelar a elevação.": "Elevar "+title+" em 1 Grau por 1 Coragem. Todos os dados desta fonte são recalculados.";
+  const marker=first?(selected?'<span class="fp-preview-cost">'+codexIcon("status-coragem")+'<b>1</b></span>':'<span class="fp-preview-up" aria-hidden="true">↑</span>'):"";
+  return '<button type="button" class="fp-pool-die fp-preview-elevate'+(selected?' is-elevated':'')+'" data-action="preview-elevate" data-id="'+esc(id)+'" aria-pressed="'+selected+'" aria-label="'+esc((selected?"Cancelar elevação de ":"Elevar ")+title+" · d"+d.sides+" · 1 Coragem")+'" title="'+esc(effect)+'">'+die+marker+'</button>';
+ }).join("");
+}
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
+ if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
  syncQuickSkillSelections();syncGearSelections();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
@@ -5027,12 +5052,6 @@ function renderComposer(){
  const shotFields=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?'<label class="fp-form-field full">Projétil (consome '+(draft.multipleShotCost?1+2*Number(draft.multipleShotCost):1)+' ao rolar) '+select("shotChoice",[["","Selecione a munição"],...shots.map(x=>[x.id+"|"+x.type,x.label])],draft.shotChoice)+'</label>'+
  (ownsSkill("disparo-multiplo")&&!skillReq("disparo-multiplo")?'<label class="fp-form-field full">Disparo Múltiplo · Coragem (0 = não ativar) <input type="number" min="0" max="5" data-option="multipleShotCost" value="'+Number(draft.multipleShotCost||0)+'"></label><p class="fp-caption">+1E por Coragem, consumo de 3 + 2 por Coragem adicional; DE acumulada e alvos adicionais no comparador.</p>':"")+
  (ownsSkill("armas-longo-alcance")&&!skillReq("armas-longo-alcance")?'<label class="fp-checkline full"><input type="checkbox" data-option="shotActivate"'+(draft.shotActivate?' checked':'')+'> Ativar característica do projétil por 1 Coragem (Zarabatana: somente com dardo preparado)</label>':""):'';
- const stepOptions=[draft.base,draft.attribute,...(draft.third?[draft.third]:[])].filter(source=>
-  source&&(state[SOURCE_PROPS[source.group]]?.[source.key]||0)<6).map(source=>{
-  const grade=state[SOURCE_PROPS[source.group]][source.key]||0;
-  return [key(source),label(source.group,source.key)+" · "+describeDicePool(spiritualPool(source,grade,false,source.key==='forca'?draft.strengthBlessing:0))+
-   " → "+describeDicePool(spiritualPool(source,grade,true,source.key==='forca'?draft.strengthBlessing:0))];
- });
  const carriedShield=state.items.find(it=>it.type==="escudo"&&it.equipped);
  const shieldRaiseChoice=isShared&&draft.mode==="armas"&&carriedShield&&!throwingShield&&!draft.maosLeves?
   '<label class="fp-checkline full"><input type="checkbox" data-option="shieldRaise"'+
@@ -5062,7 +5081,7 @@ function renderComposer(){
  // Os atalhos selecionam pelos mesmos campos e eventos do compositor; não repetimos a interface de ativação.
  const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
  const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
- '<label class="fp-form-field full fp-courage-elevate"><span class="fp-roll-field-heading"><strong>Elevar fonte em 1 Grau</strong><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></span>'+select("stepSourceId",[["","Não elevar"],...stepOptions],draft.stepSourceId)+'</label>'+
+
  (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'><span><strong>Afinidade de peso</strong><small>Compare o ataque com a armadura ou porte do alvo, quando pertinente.</small></span></label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
  "";
@@ -5076,7 +5095,11 @@ function renderComposer(){
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div><section class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Coragem e modificadores"><div class="fp-roll-extras-heading">'+codexIcon("status-coragem")+'<strong>Coragem e modificadores</strong></div><div class="fp-form-grid">'+checks+'</div></section>';
- const poolHTML='<div class="fp-pill-row">'+pool.map(d=>'<span class="fp-pool-die">'+dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(label(d.group,d.key))+'</span></span>').join("")+'</div>';
+ const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
+ const poolHTML='<div class="fp-preview-heading"><strong>Prévia dos dados</strong><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></div>'+
+ '<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>'+
+ '<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+
+ (elevated?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
  box.innerHTML=step+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
  options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo previsto: '+cost+' Coragem.</p>'+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
@@ -6441,6 +6464,11 @@ function onClick(event){
   if(field==="asura"||field==="sphereShot")draft.asuraDieId="";
   if(field==="shieldRaise")draft.equipmentManual=true;
   renderSources();renderComposer();break;
+ }
+ case "preview-elevate":{
+  togglePreviewElevation(id);
+  if(event.detail===0)$("composer-content").querySelectorAll('[data-action="preview-elevate"]').forEach((el,i,all)=>{if(el.dataset.id===id&&all.find(x=>x.dataset.id===id)===el)el.focus();});
+  break;
  }
  case "clear":draft=freshDraft();renderSources();renderComposer();break;
  case "roll":roll();break;

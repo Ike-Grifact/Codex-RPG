@@ -430,3 +430,5 @@ DIVERGÊNCIA IMPLEMENTACIONAL recuperada: Livro/SRD definem 25 VT iniciais num S
 04/12/2026 — Atalhos de equipamento e elemento passam a refletir o rascunho de rolagem; remoção da duplicação no compositor, sem débito por seleção. Mantida configuração contextual de magia e munição. Implementado em branch; validação de navegador pendente.
 
 04/12/2026 — HUD: ajuste manual da Integridade da armadura pelo indicador superior, compartilhando a mesma atualização do inventário e salvamento. Coragem e modificadores sempre visíveis na preparação, sem alteração de custo. Nome abreviado de Transfusão Sanguinária apenas em listas pessoais. Implementado em branch; validação de navegador pendente.
+
+04/12/2026 — Elevação temporária na prévia da pilha: botões por dado de fonte elegível, rascunho step/stepSourceId e cálculo existente preservados; fonte removida cancela seleção. Sem débito ao preparar. Implementado em branch; validação de navegador pendente.
