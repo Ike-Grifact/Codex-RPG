@@ -4507,7 +4507,7 @@ function wizardBuild(){
 }
 function martialReviewMarkup(){
  const review=window.CODEX_MARTIAL_REVIEW;if(!review)return "";
- return '<details class="fp-wiz-vt-section" id="martial-review-catalog"><summary><strong>Equipamentos marciais em revisão · consulta</strong></summary><p>Estes registros não estão disponíveis para compra automática. Parâmetros ausentes não são valores zero. Consulte o <a href="../livro.html#catalogo-marcial-revisao" target="_blank" rel="noopener">catálogo completo no Livro do Jogador</a>.</p>'+
+ return '<details class="fp-wiz-vt-section" id="martial-review-catalog"><summary><strong>Equipamentos marciais em revisão · consulta</strong></summary><p>Estes registros não estão disponíveis para compra automática. Parâmetros ausentes não são valores zero. Consulte o <a href="../livro.html#catalogo-marcial-revisao" target="_blank" rel="noopener">catálogo completo no Livro do Jogador</a>. <a href="../livro.html#bancada-marcial" target="_blank" rel="noopener">Bancada de playtest (propostas não aprovadas)</a>.</p>'+
  review.models.map(it=>'<p><strong>'+esc(it.name)+'</strong> · G'+it.grade+' · '+esc(it.weightClass||"Peso em revisão")+' · '+it.hands+' mãos · '+esc(it.range==null?"Alcance em revisão":it.range+" m")+' · '+esc(it.reserve||"Reserva em revisão")+' · '+esc(it.fixedFear==null?"Temor fixo em revisão":it.fixedFear+"T")+'<br><small>'+esc(it.missing)+'</small></p>').join("")+
  '<p><strong>Munições:</strong> '+review.ammo.map(it=>esc(it.name)).join(" · ")+'</p><p><strong>Outros registros:</strong> '+review.other.map(it=>esc(it.name)).join(" · ")+'</p></details>';
 }
