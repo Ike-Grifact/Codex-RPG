@@ -2236,11 +2236,11 @@ A conjuração utiliza Disciplina para executar a técnica e Inteligência para 
 
 No livro digital, o número de estrelas da constelação identifica o Grau, não a quantidade de turnos. Consulte Conjuração e elementos para os procedimentos de preparação e aceleração por focos.
 
-O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Maestria Elemental permite a combinação de propriedades especiais habilitadas em G5.
+O Grau da magia determina suas propriedades, a elevação temporária dos dados de Inteligência e o tempo de conjuração; não é o Grau permanente de Disciplina. Extração Elemental gasta 1 Coragem para extrair um elemento da cena. G1/G2 têm custo-base de 0 Coragem; conjurar G3 ou G4 custa 1 Coragem por conjuração, não por passo. Pagar na declaração; cargas de foco reduzem tempo, não custo. Custos específicos permanecem distintos. O custo-base e o piso de aceleração de G5 ainda estão em revisão. Elementalista permite a combinação de propriedades especiais habilitadas em G5.
 
 #### Combinando dois elementos — Grau 5
 
-Com Maestria Elemental, você pode combinar propriedades de dois elementos para produzir uma única manifestação de Grau 5. Ambos os efeitos precisam estar habilitados. A conjuração eleva temporariamente Inteligência em três Graus, e a mistura custa 1 Antecipar (1A), conforme a Perícia. O tempo natural varia entre 2, 4 e 6 turnos, de acordo com a intensidade dos efeitos escolhidos.
+Com Elementalista, você pode combinar propriedades de dois elementos para produzir uma única manifestação de Grau 5. Ambos os efeitos precisam estar habilitados. A conjuração eleva temporariamente Inteligência em três Graus, e a mistura custa 1 Antecipar (1A), conforme a Perícia. O tempo natural varia entre 2, 4 e 6 turnos, de acordo com a intensidade dos efeitos escolhidos.
 
 A tabela apresenta a correspondência de intensidades como referência de interpretação, ainda sujeita à confirmação.
 
@@ -2277,7 +2277,7 @@ Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos 
 | 2 | Primeiros efeitos especiais do elemento habilitado | Inalterada | 1 |
 | 3 | Efeitos superiores | +1 Grau temporário | 2 |
 | 4 | Efeitos avançados | +2 Graus temporários | 3 |
-| 5 | Mistura de propriedades especiais habilitada por Maestria Elemental | +3 Graus temporários | 2, 4 ou 6 |
+| 5 | Mistura de propriedades especiais habilitada por Elementalista | +3 Graus temporários | 2, 4 ou 6 |
 
 A elevação usa a pilha inteira de Inteligência; não somar antigos dados mágicos extras. O d20 não pertence à Maestria comum. Respeitar fontes, DE, limites, custos e preparação. Inimigo próximo em G3/G4/G5: −1A/−1E/−2E; aliado na trajetória soma um nível apenas em ataque de alvo único. Condições gerais acumulam conforme a escala. Efeitos temporários de elevação e redução duram uma ação do beneficiário/alvo, salvo regras específicas (Veneno, Cravar, Bênção e Aflição, conforme suas durações próprias). Acesso exato a efeitos e outras lacunas de resolução devem ser fechados antes de automação.
 
@@ -2340,6 +2340,16 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Domínio Mágico continua necessária para conjurar.
 
 Habilitação: Domínio Mágico.
+
+Psique privilegia um alvo por manifestação: concentrar Mana, atrair, repelir, segurar e manipular. Diferencia-se das trajetórias de Ar e dos controles materiais persistentes de Terra. Seus efeitos de controle duram um turno; manter a contenção exige dedicação integral da ação e da Mana, sem agir independentemente. Dano e manipulação imediatos exigem Mana livre de Psique; a Mana comprometida em Escudo Arcano não pode ser usada. Com reserva livre adicional, é possível preservar o escudo e executar uma manifestação imediata, sem conceder uma segunda concentração duradoura geral. A ampliação de alvos usa Mana adicional e dano dividido segundo procedimento em revisão inspirado em Golpe Colossal, sem copiar automaticamente seus bônus. Exemplos autorais: Nv. 2 manipula dois objetos Leves ou produz impacto Médio; Nv. 6 pode derrubar um Gigante mediante teste e defesa aplicáveis, não automaticamente. Demais pesos, alcance, duração exata, custo e distribuição de dano por nível em revisão.
+
+Mentalismo exige Especialização em Disciplina. Use Disciplina + Inteligência + terceira Aptidão pertinente à informação ou ilusão: Destreza para investigar Perícias de um adversário, Apresentação para ilusões, Conhecimento apropriado para extrair informações sobre projeto, receita ou conjuração conhecida pelo alvo. Não concede automaticamente domínio de uma Perícia, projeto, memória inexistente ou controle absoluto. DE e acesso às informações, duração e efeitos específicos em revisão.
+
+Com Perícia em Arremesso, habilitações da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico na mesma rolagem: Disciplina + Inteligência + Força ou Destreza. Esta é uma exceção expressa de dois Atributos restrita a essa sinergia, não altera a combinação geral. Puxe uma arma Leve de volta com 1 Mana Primordial livre; se toda Mana estiver sustentando o escudo, deve liberá-lo e aguardar a disponibilidade da Mana consumida, ou arremessar sem retorno. Com duas Manas, uma pode manter o escudo e outra executar o retorno na ação combinada. Sem segunda rolagem, ataque ou dano gratuito. Ordem, alcance, retorno quando o projétil fica alojado e interação entre nível, aceleração, gasto e recuperação em revisão.
+
+A Pedra da Alma é foco de Psique e Sangue; não possui recarga natural. Sangue empregado com Psique pode fornecer energia tratada como Mana Primordial, inclusive para elevar seus efeitos; conversão e limites serão definidos na revisão de Sangue. O método de Fixar Alma é conhecimento secreto, reservado a personagens que o descubram na narrativa.
+
+Referência anterior em revisão:
 
 | Grau | Aplicações |
 |---|---|
@@ -2576,7 +2586,7 @@ O índice abaixo reúne os 104 verbetes públicos atuais. Primeiro vêm as Prát
 - [Conjuração Refinada](../pericias/conjuracao-refinada.html)
 - [Invocar Esfera Espiritual](../pericias/invocar-esfera-espiritual.html)
 - [Especialização em Armas de Fogo](../pericias/maestria-em-armas-fogo.html)
-- [Maestria Elemental](../pericias/maestria-elemental.html)
+- [Elementalista](../pericias/maestria-elemental.html)
 - [Especialização em Arcos](../pericias/maestria-em-arcos.html)
 - [Especialização em Bestas](../pericias/maestria-em-bestas.html)
 - [Especialização em Fundas e Zarabatanas](../pericias/maestria-em-longo-alcance.html)

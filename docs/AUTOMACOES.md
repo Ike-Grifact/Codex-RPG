@@ -479,3 +479,7 @@ Implementação editorial: Livro HTML/Markdown, verbetes Domínio Mágico e Recu
 
 ## 04/12/2026 — Cortante, Perfurante e propriedades protegidas
 Implementação editorial no Livro do Jogador, página de Características e verbete Fogo. NÃO IMPLEMENTADO: distribuição Perfurante no catálogo, resolução automática de Sangramento por peso, degradação de propriedades e nova escala numérica. Não alterar IDs, Foundry ou revisão marcial anterior. Psique em discussão; níveis não publicados como definidos.
+
+
+## 04/12/2026 — Psique e Elementalista
+Implementação editorial no Livro HTML/Markdown e nos verbetes Domínio Mágico, Ambidestria e Elementalista. Renomeação nos catálogos JS sem mudar IDs; demais referências legadas ainda precisam revisão. Segredo de Fixar Alma registrado no documento interno do Mestre, sem divulgação no texto do jogador. NÃO IMPLEMENTADO: combinação Disciplina + Inteligência + Força/Destreza, Mana de Psique, retorno de arma, controle dedicado, mentalismo flexível, dano dividido, Fixar Alma e Maestria Magus. Sem Foundry; validação estática parcial.
