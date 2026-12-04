@@ -495,3 +495,7 @@ Editorial: escala de levitação e empurrão no Livro HTML/Markdown e Domínio M
 
 ## 04/12/2026 — Sincronização de Perícias de magia
 Livro, verbetes, catálogo local/compartilhado, afinidades, layout e painel do Codex Genético atualizados. Recuperação Elemental: compra/requisitos implementados, recarga manual. Magus: verbete e nó futuros, compra bloqueada. Não implementado: motor de Mana, Fixar Alma, Ambidestria ampliada, novas rolagens e rework Sangue. Sem CI ou navegador; validar antes de integrar.
+
+
+## 04/12/2026 — Consulta de conjuração e constelações
+Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domínio Mágico); tabelas antigas identificadas como transição. Ícones oficiais 1–5 reaproveitados, novo SVG de seis estrelas no mesmo padrão. Sem mudanças no motor, compras, IDs ou Foundry. Validação estrutural; navegador e testes gerais ainda pendentes.
