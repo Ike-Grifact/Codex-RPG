@@ -79,14 +79,14 @@ const metadata={
  },
  "sacrificio-heroico": {
   "id": "sacrificio-heroico",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Em revisão — intervenção",
+  "cost": "Custo de Coragem em revisão",
   "icon": "armadura-escudo"
  },
  "escudo-refletor": {
   "id": "escudo-refletor",
   "type": "Passiva",
-  "cost": "Sem custo de ativação",
+  "cost": "Sem custo próprio; ao receber dano com escudo físico equipado",
   "icon": "armadura-escudo"
  },
  "sentido-elemental": {
@@ -121,8 +121,8 @@ const metadata={
  },
  "maos-leves": {
   "id": "maos-leves",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Em revisão — técnica ativa",
+  "cost": "Custo em revisão",
   "icon": "categoria-furtividade"
  },
  "pericia-armadilha": {
@@ -181,8 +181,8 @@ const metadata={
  },
  "dilema": {
   "id": "dilema",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Em revisão",
+  "cost": "Custo em revisão",
   "icon": "arma-punhos"
  },
  "impacto-psiquico": {
@@ -254,7 +254,7 @@ const metadata={
  "provocacao-sofisticada": {
   "id": "provocacao-sofisticada",
   "type": "Passiva",
-  "cost": "Sem custo próprio; Provocar mantém seu procedimento",
+  "cost": "Sem custo próprio; procedimento de Provocar",
   "icon": "categoria-influencia"
  },
  "golpe-baixo": {
@@ -266,13 +266,13 @@ const metadata={
  "pericia-em-furtividade": {
   "id": "furtividade",
   "type": "Passiva",
-  "cost": "Sem custo de ativação",
+  "cost": "Sem custo próprio",
   "icon": "categoria-furtividade"
  },
  "furtividade-avancada": {
   "id": "furtividade-avancada",
   "type": "Passiva",
-  "cost": "Sem custo de ativação",
+  "cost": "Sem custo próprio",
   "icon": "categoria-furtividade"
  },
  "protecao-avancada": {
