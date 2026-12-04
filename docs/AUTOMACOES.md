@@ -504,3 +504,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 04/12/2026 — Ressurreição corrigida para Psique Nv. 3, nível total 16. Sincronização editorial e de descrições do catálogo e inspetor; símbolo de Mana em SVG aplicado a referências editoriais. Sem implementação do motor de Mana ou das magias extraordinárias, sem Foundry.
 
 04/12/2026 — Ajuste autoral final de Ressurreição: Psique Nv. 4 e total Nv. 17. Catálogos e textos sincronizados; motor de Mana e magias extraordinárias ainda não implementado. PR #269 autorizado para integração.
+
+
+04/12/2026 — Procedimento geral de conjuração aprovado editorialmente e implementado no HTML. Aviso genérico retirado do verbete e seção correspondente do Livro do Jogador. NÃO IMPLEMENTADO / não validado funcionalmente: motor de Mana, resolução de conjuração por níveis, efeitos e combinações extraordinárias conforme registros anteriores. Nenhuma alteração de JS ou Foundry nesta correção.
