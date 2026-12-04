@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261203-rolador-pericias-v2">
+  <link rel="stylesheet" href="./styles.css?v=20261204-atalhos-duas-colunas">
   <script src="./catalog.js?v=20261129-v0217-armadura" defer></script>
   <script src="./gene-graph.js?v=20261203-especializacoes-base" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261203-disparos-provocar" defer></script>
-  <script src="./app.js?v=20261203-rolador-pericias-v2" defer></script>
+  <script src="./app.js?v=20261204-atalhos-duas-colunas" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -177,10 +177,17 @@
               <label>Espécie <select id="small-companion-species"><option value="outro">Outra criatura</option><option value="serpente">Serpente</option></select></label>
               <p id="small-companion-info">A compra da Perícia não concede animal automaticamente. A ajuda em turno custa 1 Coragem; serpente pode aplicar Envenenado se o alvo estiver Sangrando. O efeito não causa dano periódico automático.</p>
             </section>
-      <section class="fp-panel fp-active-panel" id="play-talents" aria-label="Atalhos de equipamento e elementos">
+      <section class="fp-panel fp-active-panel" id="play-talents" aria-label="Atalhos de equipamento, elementos e Perícias">
             <div class="fp-play-talent-grid">
-              <div class="fp-weapons-action"><h4>Equipamentos</h4><div id="equipped-shortcuts" class="fp-owned-list"></div></div>
-              <div class="fp-magic-action"><h4>Elementos</h4><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
+              <div class="fp-gear-elements">
+                <h4>Equipamentos e elementos</h4>
+                <div class="fp-weapons-action"><div id="equipped-shortcuts" class="fp-owned-list" aria-label="Equipamentos equipados"></div></div>
+                <div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
+              </div>
+              <details class="fp-spellbook" id="play-skill-panel" open>
+          <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
+          <div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
+        </details>
             </div>
             <details class="fp-actions-hemo" id="hemo-details" hidden><summary>Hemomancia · marcas e amplificação</summary>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
@@ -275,10 +282,6 @@
           <a class="fp-roll-jump" href="#source-grid">↑ Escolher aptidões</a>
           <div id="composer-content"></div>
         </section>
-        <details class="fp-panel fp-spellbook" id="play-skill-panel" open>
-          <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
-          <div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
-        </details>
       </aside>
 
     </div>

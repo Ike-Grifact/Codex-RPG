@@ -2185,14 +2185,12 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 #gene-list:not([hidden]){max-height:60dvh;overflow:auto;scrollbar-width:thin;margin:0 0 12px}
 @media(min-width:1160px){
  .fp-playing .fp-shell{max-width:1800px;padding-inline:clamp(12px,2vw,34px)}
- .fp-playing .fp-workspace{grid-template-columns:minmax(0,1fr) minmax(485px,43%);column-gap:10px}
- .fp-playing .fp-workspace>.fp-side-column{grid-template-columns:minmax(285px,1fr) minmax(155px,34%);overflow:visible;max-height:none}
- .fp-playing .fp-side-column>.fp-composer{max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin}
- .fp-playing .fp-spellbook{position:sticky;top:12px;max-height:calc(100dvh - 24px)}
+ .fp-playing .fp-workspace{grid-template-columns:minmax(0,1fr) clamp(315px,29vw,405px);column-gap:12px}
+ .fp-playing .fp-workspace>.fp-side-column{grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
  .fp-playing .fp-source-grid{gap:5px}
  .fp-playing .fp-source-panel{padding:9px 6px}
 }
-@media(max-width:1159px){.fp-playing .fp-spellbook{grid-row:1}.fp-spellbook-scroll{max-height:260px}}
+@media(max-width:1159px){.fp-spellbook-scroll{max-height:260px}}
 @media(max-width:600px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fp-owned-skill-row{padding:7px;gap:5px}.fp-owned-skill-row small{font-size:9px}}
 
 .fp-spellbook-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
@@ -2200,3 +2198,12 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-spellbook-row:not(:has(.fp-spellbook-prepare))>.fp-quick-skill,.fp-spellbook-row:has(.fp-quick-skill[open])>.fp-quick-skill{grid-column:1/-1}
 .fp-spellbook-prepare{width:29px;min-height:34px;padding:3px;font-size:17px!important}
 .fp-spellbook-row:has(.fp-quick-skill[open])>.fp-spellbook-prepare{grid-column:2}
+
+/* Ajuste autoral: equipamentos e elementos juntos; grimório ocupa a antiga coluna dos elementos. */
+.fp-playing #play-talents .fp-play-talent-grid{align-items:start}
+.fp-playing #play-talents .fp-gear-elements{display:flex;flex-direction:column;min-width:0;gap:8px}
+.fp-playing #play-talents .fp-gear-elements h4{margin:0;color:var(--fp-gold);font-weight:750}
+.fp-playing #play-talents .fp-gear-elements .fp-magic-action{border-top:1px solid var(--fp-stroke);padding-top:8px}
+.fp-playing #play-talents .fp-spellbook{border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-deep);padding:8px}
+.fp-playing #play-talents .fp-spellbook-scroll{max-height:260px}
+@media(max-width:380px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:1fr}}

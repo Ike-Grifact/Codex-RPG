@@ -154,10 +154,18 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   await mSelector.selectOption(originalId);
   assert.equal(await m.locator('[data-wizard-field="name"]').inputValue(),"Original");
   await mobile.close();
-  // Ficha de exemplo concluída: painel lateral e controles sem nova rodada na área de rolagem.
+  // Ficha de exemplo concluída: duas colunas de atalhos e controles sem nova rodada na área de rolagem.
   await page.locator("#demo-load").click();
   assert.equal(await page.locator("#play-skill-panel").isVisible(),true);
-  assert.equal(await page.locator("#play-skill-panel").locator("xpath=..").locator("#composer-panel").count(),1);
+  const quickGrid=page.locator("#play-talents .fp-play-talent-grid");
+  assert.equal(await quickGrid.locator(".fp-gear-elements #equipped-shortcuts").count(),1);
+  assert.equal(await quickGrid.locator(".fp-gear-elements #owned-elements").count(),1);
+  assert.equal(await quickGrid.locator(":scope > #play-skill-panel").count(),1);
+  assert.equal(await page.locator(".fp-side-column #composer-panel").count(),1);
+  const gearRect=await quickGrid.locator(".fp-gear-elements").boundingBox();
+  const skillRect=await quickGrid.locator("#play-skill-panel").boundingBox();
+  assert.ok(skillRect.x>gearRect.x+gearRect.width-1,"Perícias à direita de equipamentos e elementos");
+  assert.ok(Math.abs(skillRect.y-gearRect.y)<3,"as duas colunas começam juntas");
   assert.equal(await page.locator(".fp-workspace [data-action='advance-round']").count(),0);
   await page.locator('[data-vital-open="courage"]').click();
   assert.equal(await page.locator("#fp-vital-tooltip [data-action='advance-round']").isVisible(),true);
