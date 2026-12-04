@@ -571,3 +571,7 @@ DEFINIDO pelo autor: Fixar Alma — Psique + Sangue + Trevas + Sagrado, conjurad
 
 ## 04/12/2026 — Correção autoral de Ressurreição
 **DEFINIDO:** o componente Psique de Ressurreição é Nv. 3, não Nv. 2. Com Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1, o nível final é 16 (3 + 6 + 6 + 1). Requer Magus. Substitui apenas o requisito de Psique e o total anterior 15; preserva efeito, prazo, restrições, demais componentes e pendências de resolução. Fonte: decisão explícita do autor na revisão editorial de conjuração de 04/12/2026.
+
+
+## 04/12/2026 — Ajuste final de Ressurreição
+**DEFINIDO pelo autor:** Psique Nv. 4 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 = Ressurreição Nv. 17 (4 + 6 + 6 + 1). Requer Magus. Substitui o requisito de Psique Nv. 3 e o total 16 registrados na revisão imediatamente anterior. Permanecem os demais componentes, efeito, prazo, restrições e pendências de resolução. Fonte: autorização explícita do autor para aplicar o PR #269, com ajuste de Psique para Nv. 4, em 04/12/2026.

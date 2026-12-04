@@ -153,7 +153,7 @@ const SKILLS=[
   1
  ],
  ["recuperacao-elemental","Recuperação Elemental","1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",1],
- ["magus","Magus","1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 16 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão.",1],
+ ["magus","Magus","1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 17 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão.",1],
  [
   "escudo-arcano",
   "Escudo Arcano",
