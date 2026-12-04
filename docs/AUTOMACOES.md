@@ -510,3 +510,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 04/12/2026 — Inspetor de Domínio Mágico sincronizado com o verbete aprovado: quatro benefícios curtos, Mana com ícone oficial, magias reveladas em seção separada, sem repetição de XP/requisitos nem nota genérica de resolução manual. Catálogo compartilhado sincronizado e cache do app versionado. Teste de regressão do inspetor ampliado; execução pendente. Sem alteração de compras, regras, motor de Mana ou Foundry.
+
+
+04/12/2026 — Domínio Mágico: painel do Codex Genético com tabela compacta de seis níveis de Psique e constelações, Mana, controle, alvos e dano. Magias proibidas retiradas do painel e do verbete; fórmulas visuais e lore concentrados no Livro do Jogador. Links e teste de regressão ajustados. Sem mudança normativa, de aquisição ou motor; teste de navegador pendente.

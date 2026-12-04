@@ -79,3 +79,6 @@ Domínio Mágico apresenta benefício, reserva/recuperação de Mana, passos de 
 
 
 04/12/2026 — Inspetor de Domínio Mágico: benefícios de compra em lista breve, ícone de Mana, seção Magias reveladas separada de benefícios, referências e botão de verbete preservados. Não repetir XP/requisitos do cabeçalho, não tratar magias de Magus como benefício de Domínio Mágico e não exibir notas técnicas genéricas no resumo.
+
+
+04/12/2026 — Por decisão editorial do autor, não apresentar magias proibidas no resumo ou no verbete de Domínio Mágico. Concentrar fórmulas e lore no Livro do Jogador, manter referências pertinentes da Pedra da Alma. Inspetor prioriza Mana, seis níveis de Psique com constelações e regras resumidas de controle, deslocamento, alvos e dano. Substitui a orientação anterior de seção Magias reveladas no inspetor.

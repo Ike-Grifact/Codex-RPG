@@ -53,7 +53,12 @@ async function check(page,mapId,detailId,phase){
  assert.match(benefitText,/Inteligência base G6/);
  assert.doesNotMatch(benefitText,/Fixar Alma|Resolução manual|1 XP/);
  assert.ok(await benefits.locator('img[src$="status-mana.svg"]').count()>=3);
- assert.match(await magicBody.locator(".fp-gene-revealed-spells").innerText(),/Ressurreição \(Nv\. 17\).*Fixar Alma.*Magus/);
+ assert.doesNotMatch(await magicBody.innerText(),/Banimento|Ressurreição|Fixar Alma|Magias reveladas/);
+ const levels=magicBody.locator(".fp-gene-guide-table");
+ assert.equal(await levels.locator("tbody tr").count(),6);
+ assert.equal(await levels.locator('img[src*="magia-grau-"]').count(),6);
+ assert.match(await levels.innerText(),/16 m/);
+ assert.match(await magicBody.locator(".fp-gene-player-note").first().innerText(),/DEs acumuladas/);
  assert.equal(await panel.locator(".fp-gene-inspector-footer .fp-gene-verbete").count(),1);
  await panel.locator('[data-action="gene-close-detail"]').click();
 }
