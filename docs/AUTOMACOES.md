@@ -422,3 +422,5 @@ DIVERGÊNCIA IMPLEMENTACIONAL recuperada: Livro/SRD definem 25 VT iniciais num S
 03/12/2026 — Interface web de combate: atalhos de equipamento/elemento e painel vertical de Perícias junto ao compositor. Preparação usa os campos existentes (quando presentes); não implica automatizar Perícias ainda manuais. Levantar escudo reutiliza a combinação e validação do rolador. Nova rodada acessível na Coragem, preservando teto e contadores. Evolução e Codex Genético apresentam lista adquirida e acesso aos verbetes. IMPLEMENTADO em branch; validação em navegador pendente. Sem alteração normativa.
 
 04/12/2026 — Ajuste de layout do painel Jogar: equipamentos e elementos agrupados na mesma coluna, Perícias ocupam a antiga coluna de elementos. Mesmos IDs, eventos e automações. Validação visual pendente.
+
+04/12/2026 — Preparação compacta: atalhos do grimório reutilizam os mesmos controles internos; seleção de técnicas exibida como resumo removível. Ajuste alternativo de equipamento recolhido após seleção; controles de resolução preservados. Não altera os cálculos nem amplia o conjunto de automações. Validação em navegador pendente.

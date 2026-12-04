@@ -2207,3 +2207,23 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-playing #play-talents .fp-spellbook{border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-deep);padding:8px}
 .fp-playing #play-talents .fp-spellbook-scroll{max-height:260px}
 @media(max-width:380px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:1fr}}
+
+/* Preparação à direita dos atalhos, com resumo dos campos já definidos. */
+.fp-playing .fp-workspace>.fp-primary-column{min-width:0}
+.fp-playing .fp-primary-column>#play-talents{margin-top:0}
+.fp-playing .fp-side-column>.fp-composer{margin-top:0}
+.fp-selected-techniques{display:grid;gap:4px;margin:9px 0}
+.fp-selected-techniques>small{color:var(--fp-gold);font-size:10px;font-weight:750}
+.fp-selected-technique{display:flex;align-items:center;gap:7px;justify-content:space-between;background:var(--fp-raised);border:1px solid var(--fp-stroke);border-radius:7px;padding:5px 8px}
+.fp-selected-technique>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;min-width:0;font-size:11px}
+.fp-selected-technique small{color:var(--fp-muted);font-size:10px}
+.fp-selected-technique button{flex:none;background:transparent;border:0;color:var(--fp-gold);font-weight:750;font-size:18px!important;min-width:24px;min-height:24px}
+.fp-prepared-gear{font-size:12px;margin:8px 0 3px!important}
+.fp-adjust-gear{margin:4px 0 9px;font-size:11px;color:var(--fp-muted)}
+.fp-adjust-gear>summary{cursor:pointer;color:var(--fp-gold)}
+.fp-adjust-gear[open]>.fp-form-grid{margin-top:8px}
+@media(min-width:981px){
+ .fp-playing .fp-workspace{align-items:start}
+ .fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fp-playing .fp-side-column{align-self:start}
+}

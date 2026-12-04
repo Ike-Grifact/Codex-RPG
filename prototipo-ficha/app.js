@@ -2272,7 +2272,7 @@ const WIZARD_TRAINING_GUIDE={
 };
 const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,situation:"normal",
   extraKeep:false,step:false,stepSourceId:"",fulminante:"",attackThrown:false,domarActivate:false,combatBonus:false,weightEnabled:false,attackWeight:"leve",targetWeight:"medio",
-  shieldRaise:false,contextOK:false,equipmentId:"",shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
+  shieldRaise:false,contextOK:false,equipmentId:"",equipmentManual:false,shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
   shieldThrowId:"",shieldThrowMeters:8,maosLeves:false,stealthAttack:false,potionResearch:false,asura:false,asuraDieId:"",sphereShot:false,strengthBlessing:0,
   magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
 // Múltiplas fichas de jogadores compartilham a lógica da ficha, nunca suas compras ou saldos.
@@ -3568,7 +3568,6 @@ function prepareQuickSkill(id){
  }
  if(input.type==="checkbox")input.checked=true;else input.value=id;
  input.dispatchEvent(new Event("change",{bubbles:true}));
- const extras=$("composer-content").querySelector("[data-roll-extras]");if(extras)extras.open=true;
  $("composer-panel").scrollIntoView?.({block:"nearest"});
 }
 function prepareEquippedShield(id){
@@ -4878,11 +4877,11 @@ function renderComposer(){
    magicComposerFields()+
    '<div class="fp-composer-actions"><button type="button" class="fp-secondary" data-action="clear">Limpar seleção</button></div>';return;
  }
- if(usingDiscipline()&&!draft.maosLeves&&!draft.shieldThrowId&&!draft.equipmentId&&!(draft.mode==="conjuracao"&&draft.magicElement)){
+ if(usingDiscipline()&&!draft.maosLeves&&!draft.shieldThrowId&&!draft.shieldRaise&&!draft.equipmentManual&&!draft.equipmentId&&!(draft.mode==="conjuracao"&&draft.magicElement)){
   const eligible=state.items.filter(x=>combatItem(x,draft.mode).length>0);
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
- const moreOpen=!!box.querySelector("[data-roll-extras][open]")||!!(draft.extraKeep||draft.step||draft.fulminante||draft.weightEnabled||draft.shieldRaise||draft.asura||draft.sphereShot||draft.stealthAttack||draft.potionResearch||draft.domarActivate||draft.trevas||draft.strengthBlessing);
+ const moreOpen=!!box.querySelector("[data-roll-extras][open]")||!!(draft.extraKeep||draft.step||draft.weightEnabled||draft.trevas||draft.strengthBlessing||draft.attackThrown);
  const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  const removalShield=draft.cravarRemovalShieldId?
   state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
@@ -4933,31 +4932,44 @@ function renderComposer(){
  ].filter(([id])=>ownsSkill(id));
  const fulminanteControls=fulminanteSkills.length&&isShared&&draft.mode==="armas"?
   '<label class="fp-form-field full">Técnica Fulminante (1 Coragem, Disciplina +1 Grau) '+
-  select("fulminante",[["","Não ativar"],...fulminanteSkills],draft.fulminante)+'</label>'+
-  (ownsSkill("maestria-arremesso-armas")?
-   '<label class="fp-checkline full"><input type="checkbox" data-option="attackThrown"'+
-   (draft.attackThrown?' checked':'')+'> Ataque de arremesso (Disparo Fulminante)</label>':""):"";
+  select("fulminante",[["","Não ativar"],...fulminanteSkills],draft.fulminante)+'</label>':"";
+ const thrownControl=draft.fulminante==="disparo-fulminante"&&ownsSkill("maestria-arremesso-armas")?
+  '<label class="fp-checkline full"><input type="checkbox" data-option="attackThrown"'+(draft.attackThrown?' checked':'')+'> Ataque de arremesso</label>':"";
  const companionControl=ownsSkill("domar-criatura-pequena")&&state.smallCompanion?.present?
   '<label class="fp-checkline full"><input type="checkbox" data-option="domarActivate"'+
   (draft.domarActivate?' checked':'')+'> Auxílio de '+esc(state.smallCompanion.name||"criatura Pequena")+
   ': 1 Coragem neste turno, +1A; serpente envenena alvo em Sangramento (estado manual)</label>':"";
- const checks=fulminanteControls+companionControl+asuraControls+strengthBlessingControl+potionCheckbox+stealthCheckbox+shieldRaiseChoice+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'> Manter 1 dado adicional (1 Coragem)</label>')+
+ // Os atalhos selecionam pelos mesmos campos e eventos do compositor; não repetimos a interface de ativação.
+ const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
+ const selectedTechniques=[
+  ["fulminante",draft.fulminante==="disparo-fulminante"?"Disparo Fulminante":"Golpe Fulminante","1 Coragem"],
+  ["domarActivate","Auxílio do companheiro","1 Coragem"],
+  ["asura","Punho Supremo de Asura","Esferas + 1 Coragem"],
+  ["sphereShot","Disparo de Esferas Espirituais","Todas as esferas"],
+  ["potionResearch","Pesquisa Avançada em Poções","+1E"],
+  ["stealthAttack","Golpe Furtivo","+1 dado"],
+  ["shieldRaise","Levantar Escudo físico",carriedShield?.embeddedWeapon?"−1E (Cravar)":""]
+ ].filter(([field])=>draft[field]);
+ const selectedMarkup=selectedTechniques.length?'<div class="fp-selected-techniques" aria-label="Técnicas selecionadas"><small>Técnicas preparadas</small>'+selectedTechniques.map(([field,name,cost])=>'<div class="fp-selected-technique"><span><strong>'+esc(name)+'</strong>'+(cost?'<small>'+esc(cost)+'</small>':"")+'</span><button type="button" data-action="clear-quick-technique" data-field="'+field+'" aria-label="Remover '+esc(name)+'">×</button></div>').join("")+'</div>':"";
+ const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'> Manter 1 dado adicional (1 Coragem)</label>')+
  '<label class="fp-form-field full">Elevar fonte em 1 Grau nesta rolagem (1 Coragem) '+select("stepSourceId",[["","Não elevar"],...stepOptions],draft.stepSourceId)+'</label>'+
  (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'> Aplicar afinidade de peso do ataque × armadura do alvo / porte natural (se pertinente)</label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
  "";
  const throwDetails=throwingShield?'<div class="fp-alert"><strong>ESCUDO BUMERANGUE — '+esc(state.items.find(it=>it.id===draft.shieldThrowId)?.name||"Escudo")+'</strong><p>Lançamento: 1 Coragem; Disciplina + Atributo(s), até 8 m, sem dado adicional de escudo. No acerto, dano físico normal, características da peça conforme custos/gatilhos e retorno no mesmo turno. Na falha, queda conforme Arremesso de Armas.</p><label class="fp-form-field">Distância do alvo (m) <input type="number" data-option="shieldThrowMeters" min="1" max="8" value="'+draft.shieldThrowMeters+'"></label></div>':"";
- const options=throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
- '<div class="fp-form-grid">'+(isShared&&!draft.maosLeves?'<label class="fp-form-field full">Uso da Prática compartilhada '+select("mode",modes,draft.mode)+'</label>':"")+(draft.maosLeves?"":gearOptions+shotFields)+
+ const gearMode=isShared&&!draft.maosLeves?'<label class="fp-form-field full">Uso da Prática compartilhada '+select("mode",modes,draft.mode)+'</label>':"";
+ const gearPrepared=isShared&&!draft.maosLeves&&(draft.equipmentId||draft.shieldRaise||throwingShield||spellSelection);
+ const gearAdjustment=gearPrepared?'<details class="fp-adjust-gear"'+(box.querySelector(".fp-adjust-gear[open]")?' open':'')+'><summary>Alterar modo'+(spellSelection||throwingShield||draft.shieldRaise?'':' ou equipamento')+'</summary><div class="fp-form-grid">'+gearMode+(spellSelection||throwingShield||draft.shieldRaise?"":gearOptions)+'</div></details>':"";
+ const preparedGearLabel=gearPrepared&&!spellSelection&&!throwingShield?'<p class="fp-prepared-gear"><strong>Equipamento:</strong> '+esc(draft.shieldRaise?(carriedShield?.name||"Escudo físico"):(selectedItem?.name||"Sem equipamento"))+'</p>':"";
+ const options=quickInputs+selectedMarkup+preparedGearLabel+gearAdjustment+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
+ '<div class="fp-form-grid">'+(gearPrepared?"":gearMode)+(draft.maosLeves?"":(gearPrepared?(spellSelection?gearOptions:""):gearOptions)+shotFields)+
  '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
- removalHint+'</div><details class="fp-roll-extras" data-roll-extras'+(moreOpen?" open":"")+'><summary>Técnicas, Coragem e modificadores opcionais</summary><div class="fp-form-grid">'+checks+'</div></details>';
+ removalHint+'</div><details class="fp-roll-extras" data-roll-extras'+(moreOpen?" open":"")+'><summary>Coragem e modificadores opcionais</summary><div class="fp-form-grid">'+checks+'</div></details>';
  const poolHTML='<div class="fp-pill-row">'+pool.map(d=>'<span class="fp-pool-die">'+dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(label(d.group,d.key))+'</span></span>').join("")+'</div>';
- box.innerHTML=step+'<div class="fp-prepare-title">'+esc(usage)+'</div><p class="fp-prepare-description">A Base determina o tipo de ação. Atributo e complemento não alteram sua natureza automaticamente.</p>'+
+ box.innerHTML=step+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
  options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo previsto: '+cost+' Coragem.</p>'+poolHTML+
- (draft.third?'<p class="fp-caption">Para trocar o complemento, escolha outra fonte pertinente. Com a Perícia Avançada da Base, pode acrescentar outra fonte pertinente, inclusive outro Atributo.</p>':
- '<p class="fp-caption">'+(mayThird()?"Uma terceira fonte pode ser acrescentada por clique, respeitando a habilitação e o contexto.":"Sem Perícia Avançada, são duas fontes; com a especialização Avançada da fonte predominante, pode selecionar até três fontes pertinentes.")+'</p>')+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
  '<button class="fp-primary-btn" type="button" data-action="roll"'+(errors.length?" disabled":"")+'>Rolar dados →</button></div>';
@@ -6302,6 +6314,15 @@ function onClick(event){
    break;
   }
   case "gene-close-detail":geneInspectorOpen=false;renderGenetic();break;
+ case "clear-quick-technique":{
+  const field=button.dataset.field;
+  if(state.pending||editMode||!["fulminante","domarActivate","asura","sphereShot","potionResearch","stealthAttack","shieldRaise"].includes(field))break;
+  draft[field]=field==="fulminante"?"":false;
+  if(field==="fulminante")draft.attackThrown=false;
+  if(field==="asura"||field==="sphereShot")draft.asuraDieId="";
+  if(field==="shieldRaise")draft.equipmentManual=true;
+  renderSources();renderComposer();break;
+ }
  case "clear":draft=freshDraft();renderSources();renderComposer();break;
  case "roll":roll();break;
  case "wizard-vt-allocate":
@@ -6503,7 +6524,7 @@ function onChange(event){
   if(!Object.hasOwn(draft,k))return;
   draft[k]=el.type==="checkbox"?el.checked:el.type==="number"?clamp(Math.floor(el.value),0,30):el.value;
   if(k==="stepSourceId")draft.step=!!draft.stepSourceId;
-  if(k==="equipmentId"||k==="mode"){draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;}
+  if(k==="equipmentId"||k==="mode"){draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;draft.equipmentManual=k==="equipmentId";}
   if(k==="mode"){draft.third=null;draft.contextOK=false;draft.equipmentId="";draft.fulminante="";draft.attackThrown=false;draft.trevas=false;draft.shieldRaise=false;draft.asura=false;draft.sphereShot=false;draft.asuraDieId="";}
   if(k==="asura"||k==="sphereShot"){if(draft[k]){draft.extraKeep=false;draft[k==="asura"?"sphereShot":"asura"]=false;}}
   if(k==="equipmentId"&&draft.mode==="conjuracao"&&draft.magicElement){draft.magicFocusId=draft.equipmentId;alignMagicDraft();}
