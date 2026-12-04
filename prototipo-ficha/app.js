@@ -259,7 +259,7 @@ const SKILLS=[
   1
  ],
  ["recuperacao-elemental","Recuperação Elemental","1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",1],
- ["magus","Magus","1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 17 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão.",1],
+ ["magus","Magus","1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",1],
  [
   "escudo-arcano",
   "Escudo Arcano",
@@ -1332,7 +1332,7 @@ const CARD_REQUIREMENTS={
  "transformacao-elemental": "Domínio Mágico + ao menos uma Perícia Elemental",
  "criar-item-foco-magia": "Disciplina 1 + Inteligência 1",
  "recuperacao-elemental":"Domínio Mágico + Disciplina 2 + Inteligência 2",
- "magus":"Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6 (futura)",
+ "magus":"Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6",
  "escudo-arcano": "Inteligência 2, Vigor 1, Criar Foco",
  "conjuracao-equilibrada": "Disciplina 2, Inteligência 2, Destreza 2, Criar Foco",
  "improviso": "Disciplina 1, Inteligência 1 e Destreza 1",
@@ -1427,7 +1427,7 @@ const CARD_EFFECTS={
  "transformacao-elemental": "1 XP; requer Domínio Mágico e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
  "criar-item-foco-magia": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
  "recuperacao-elemental":"1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",
- "magus":"1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 17 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão.",
+ "magus":"1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",
  "escudo-arcano": "Barreira de 1 rodada, com DE e Integridade simbólicas dos Êxitos e Pavor mantidos; cobertura conforme sua forma.",
  "conjuracao-equilibrada": "Especialização de alcance de efeitos mágicos; distância e procedimento pendentes.",
  "improviso": "+1A e elemento disponível na cena sem efeito especial.",
@@ -1576,6 +1576,7 @@ const CARD_BRIEFS={
 };
 
 const CARD_ACTIVATIONS={
+ "magus":"1 Coragem",
  "golpe-traumatico":"1 Coragem antes de rolar",
  "manejo-perfeito":"Passiva — sem custo de ativação",
  "disciplina-avancada":"Passiva — sem custo de ativação",
@@ -1695,7 +1696,7 @@ const PLAYER_SKILL_COPY={
  "impacto-psiquico":{"type":"Ativa","intro":"Canalize energia psíquica em golpes marciais.","benefits":["Impacto. Realize golpes psíquicos capazes de aplicar efeitos de armas habilitados. Não concede dado nem dano adicional automaticamente."],"synergies":[["disparo-esferas-espirituais","Disparo de Esferas Espirituais","Combine os efeitos de Impacto com o disparo físico. Pague 1 Coragem de Impacto e consuma todas as esferas conforme o disparo."]],"note":"Efeitos de armas elegíveis, composição da rolagem e interação com proteções em revisão.","related":[["artista-marcial","Artista Marcial"]]},
  "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["Habilita conjuração e domínio de Psique: atrair, repelir, segurar e manipular.","Mana Primordial: 1 Mana de base; 2 Manas para Lucker Puro. Inteligência base G6 acrescenta 1 à capacidade (máximos 2/3).","Recupere 1 Mana consumida por turno próprio. Mana sustentada não recarrega enquanto ocupada.","Psique causa contusão psíquica; objetos materiais arremessados causam dano físico. Mentalismo exige Especialização em Disciplina."],"related":[["escudo-arcano","Escudo Arcano"],["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"],["pericia-em-elemento-sangue","Sangue"]],"table":{"headers":["Nível","Manifestação de Psique"],"rows":[["Nv. 1","Projeção — objeto Muito Leve ou Leve; impacto Leve."],["Nv. 2","Telecinese — dois Leves ou um Médio; impacto Médio."],["Nv. 3","Manipulação — objeto Pesado; levitação/empurrão 4 m."],["Nv. 4","Levitação — objeto Muito Pesado; deslocamento 8 m."],["Nv. 5","Supressão — grandes massas e estruturas; 12 m."],["Nv. 6","Domínio — pode derrubar Gigante mediante teste e defesas; 16 m."]]},"note":"Deslocamentos da tabela referem-se a alvo Médio: −4 m por categoria superior, mínimo zero. Controle dura um turno; sustentá-lo ocupa ação e Mana integralmente. Um alvo adicional por Mana extra, com DEs acumuladas: dano integral no principal e metade do dano dos Êxitos nos adicionais, arredondada para baixo, sem dano de Temor."},
  "recuperacao-elemental":{"type":"Ativa","intro":"Restaure Mana consumida dos focos.","benefits":["1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual."],"related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
- "magus":{"type":"Futura","intro":"Combine até quatro elementos.","benefits":["1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Combina até quatro elementos na mesma conjuração. Banimento Nv. 18, Ressurreição Nv. 17 e Fixar Alma são composições extraordinárias. Compra futura, resolução em revisão."],"note":"Compra bloqueada; efeitos extraordinários em revisão.","related":[["maestria-elemental","Elementalista"]]},
+ "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis das manifestações: preparação natural igual ao total; elevação temporária de Inteligência igual ao total menos 1.","Aplique aceleração por Mana, abundância, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
  "escudo-arcano":{"type":"Ativa","intro":"Conjure uma barreira mágica pessoal ou proteja uma área.","benefits":["Proteção. Por 1 Coragem, crie escudo pessoal, parede de 3 m ou círculo de 3×3 m por 1 rodada. Cada Coragem adicional amplia a proteção conforme sua forma.","Resistência. Role Disciplina + Atributo pertinente; Êxitos e Pavor válidos mantidos definem DE e Integridade simbólica. Resolva o desgaste pelas equivalências da barreira.","Cobertura. Escudo pessoal e circular protegem em todas as direções; parede protege conforme a geometria. O excedente segue para armadura e Vida.","Afinidade. A barreira preserva as imunidades elementais, exceções e combinações com Improviso e Maestria descritas no verbete."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Ruptura pertence a Terra G4; a antiga anulação de Ruptura física não é mais uma regra vigente."},
  "armas-fogo":{intro:"Você domina armas de fogo leves e médias.",type:"Passiva + impacto ativo",benefits:["Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica."],note:"Armas pesadas exigem a especialização correspondente. Na variante manual, consulte os perfis de equipamentos, a recarga e o Temor fixo no Livro do Jogador."},
  "armas-fogo-pesadas":{intro:"Você domina armas de fogo pesadas.",type:"Passiva",benefits:["Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem."]},
@@ -2981,7 +2982,7 @@ function skillReq(id,s=state){
  if(id==="concentracao-refinada"&&disc<2)return"Requer Disciplina 2.";
  if(id==="criar-item-foco-magia"&&(disc<1||(s.attributes.inteligencia||0)<1))return"Requer Disciplina 1 e Inteligência 1.";
  if(id==="recuperacao-elemental"&&(!has("criar-item-foco-magia")||disc<2||intelligence<2))return "Requer Domínio Mágico + Disciplina 2 + Inteligência 2.";
- if(id==="magus")return "Perícia futura: Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6; compra bloqueada até revisão.";
+ if(id==="magus"&&(!has("mestre")||disc<6||intelligence<6||dex<6||vig<6||art<6))return "Requer Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6.";
  if(["vento","agua","terra","fogo"].includes(id)&&(disc<1||(s.attributes.inteligencia||0)<1))return"Requer Disciplina 1 e Inteligência 1. A compra da Perícia elemental é independente; conjurar exige Domínio Mágico.";
  if(id==="sagrado"&&(disc<2||(s.attributes.inteligencia||0)<2))return"Requer Disciplina 2 e Inteligência 2. A compra da Perícia elemental é independente; conjurar exige Domínio Mágico.";
  if(id==="escudo-arcano"&&((s.attributes.inteligencia||0)<2||vig<1||!has("criar-item-foco-magia")))return"Requer Inteligência 2, Vigor 1 e Domínio Mágico.";
@@ -3888,6 +3889,7 @@ function geneStageGrade(id,delta){
 // a partir das linhas temáticas do grafo. Cada sublista é uma alternativa válida.
 // a=Atributo, k=Conhecimento, p=Prática, s=Perícia.
 const GENE_AUTO_REQUIREMENTS={
+ "magus":[["s:mestre","p:armas_conjuracao:6","a:inteligencia:6","a:destreza:6","a:vigor:6","p:artesao:6"]],
  "saque-rapido":[["a:agilidade:2","a:destreza:1","p:armas_conjuracao:2"]],
  "manejo-perfeito":WEIGHT_SKILL_IDS.flatMap(w=>MELEE_MASTERY_IDS.map(m=>["p:armas_conjuracao:3","a:destreza:2","s:disciplina-avancada","s:"+w,"s:"+m])),
  "maos-leves":[["p:furtividade:3","p:armas_conjuracao:3","k:protecao:2"]],

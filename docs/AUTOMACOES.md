@@ -513,3 +513,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 04/12/2026 — Domínio Mágico: painel do Codex Genético com tabela compacta de seis níveis de Psique e constelações, Mana, controle, alvos e dano. Magias proibidas retiradas do painel e do verbete; fórmulas visuais e lore concentrados no Livro do Jogador. Links e teste de regressão ajustados. Sem mudança normativa, de aquisição ou motor; teste de navegador pendente.
+
+
+04/12/2026 — Magus: compra de 1 XP liberada no catálogo local e compartilhado, requisitos e planejamento de compra conjunta sincronizados, ativação 1 Coragem em metadados e verbetes. IMPLEMENTADO: aquisição e descrição. NÃO VALIDADO: compra no navegador e regressão geral. NÃO IMPLEMENTADO: motor de composição/Mana e ativação automática da técnica. Foundry intacto. Próxima etapa Sangue.

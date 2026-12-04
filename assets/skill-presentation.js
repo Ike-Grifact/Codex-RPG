@@ -468,7 +468,7 @@ const metadata={
   "icon": "magia-circulo"
  },
  "recuperacao-elemental":{"id":"recuperacao-elemental","type":"Ativa","cost":"1 Coragem","icon":"magia-foco"},
- "magus":{"id":"magus","type":"Futura","cost":"1 XP; compra futura","icon":"categoria-elementos"},
+ "magus":{"id":"magus","type":"Ativa","cost":"1 Coragem","icon":"categoria-elementos"},
  "maestria-elemental": {
   "id": "mestre",
   "type": "Pendente",
