@@ -126,14 +126,14 @@ const metadata={
  },
  "pericia-armadilha": {
   "id": "pericia-armadilha",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Passiva",
+  "cost": "Sem custo próprio",
   "icon": "categoria-furtividade"
  },
  "golpe-furtivo": {
   "id": "golpe-furtivo",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Passiva",
+  "cost": "Sem custo próprio",
   "icon": "arma-adaga"
  },
  "bioetica": {
@@ -246,14 +246,14 @@ const metadata={
  },
  "pericia-em-armas-de-fogo": {
   "id": "armas-fogo",
-  "type": "Ativa",
-  "cost": "1 Coragem",
+  "type": "Ativa + benefício passivo",
+  "cost": "1 Coragem antes de rolar por efeito de impacto da munição",
   "icon": "arma-pistola"
  },
  "provocacao-sofisticada": {
   "id": "provocacao-sofisticada",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Passiva",
+  "cost": "Sem custo próprio; Provocar mantém seu procedimento",
   "icon": "categoria-influencia"
  },
  "golpe-baixo": {

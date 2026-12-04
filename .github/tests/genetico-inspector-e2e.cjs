@@ -10,8 +10,8 @@ async function check(page,mapId,detailId,phase){
  await panel.waitFor({state:"visible"});
  const body=panel.locator(".fp-gene-inspector-body");
  const meta=body.locator(".fp-gene-skill-meta");
- assert.match(await meta.innerText(),/Requisitos/);
- assert.match(await meta.innerText(),/1 Coragem por esfera/);
+ assert.match((await meta.innerText()).replace(/\s+/g," "),/Requisitos/);
+ assert.match((await meta.innerText()).replace(/\s+/g," "),/1 Coragem por esfera/);
  assert.equal(await body.locator(".fp-gene-skill-meta + .fp-gene-player-intro").count(),1,"metadados antes da descrição");
  assert.ok(await body.locator(".fp-gene-player-benefits li").count()>=3);
  const link=panel.locator(".fp-gene-inspector-footer .fp-gene-verbete");
