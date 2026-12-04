@@ -154,6 +154,20 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   await mSelector.selectOption(originalId);
   assert.equal(await m.locator('[data-wizard-field="name"]').inputValue(),"Original");
   await mobile.close();
+  // Ficha de exemplo concluída: painel lateral e controles sem nova rodada na área de rolagem.
+  await page.locator("#demo-load").click();
+  assert.equal(await page.locator("#play-skill-panel").isVisible(),true);
+  assert.equal(await page.locator("#play-skill-panel").locator("xpath=..").locator("#composer-panel").count(),1);
+  assert.equal(await page.locator(".fp-workspace [data-action='advance-round']").count(),0);
+  await page.locator('[data-vital-open="courage"]').click();
+  assert.equal(await page.locator("#fp-vital-tooltip [data-action='advance-round']").isVisible(),true);
+  await page.locator("#fp-vital-tooltip [data-action='advance-round']").click();
+  await page.locator('#sheet-navigation [data-sheet-page="evolution"]').click();
+  assert.equal(await page.locator("#owned-skills").isVisible(),true);
+  await page.locator('#sheet-navigation [data-sheet-page="genetic"]').click();
+  await page.locator("#gene-owned-toggle").click();
+  assert.equal(await page.locator("#gene-list").isVisible(),true);
+  assert.equal(await page.locator("#gene-map").isVisible(),true);
   await context.close();
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});

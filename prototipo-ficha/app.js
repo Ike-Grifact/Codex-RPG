@@ -2231,7 +2231,7 @@ let wizardCategory="",wizardTab="attr",wizardMode="genetic",wizardAdvanced=false
 let wizardStarterPhase="attr",wizardStarterAttribute="",wizardStarterTraining="",wizardStarterPurchased="";
 let wizardShopCategory="all",wizardShopWeight="all",wizardTradePreferred="ervas";
 let tradeShopType="all",tradeShopWeight="all",inventoryType="all",inventoryWeight="all";
-let sheetPage="play",geneFilter="related",geneSelected="",geneSearch="",geneListOpen=false;
+let sheetPage="play",geneFilter="related",geneSelected="",geneSearch="",geneListOpen=false,geneListOwned=false;
 let geneShowFuture=false,geneDraft=new Map(),genePendingSkills=new Set(),geneInspectorOpen=false;
 const WIZARD_STEPS=[
  ["Identidade","Quem é seu Aprendiz?","Nome, raça e conceito"],
@@ -2348,7 +2348,7 @@ function resetPlayerView(wizard={}){
  draft=freshDraft();editMode=false;viewMode=state.creationLocked?"sheet":"builder";sheetPage="play";
  tradeDraft=null;tradeOwner=null;
  geneDraft.clear();genePendingSkills.clear();geneSelected="";geneInspectorOpen=false;geneShowFuture=false;
- geneFilter="related";geneSearch="";geneListOpen=false;
+ geneFilter="related";geneSearch="";geneListOpen=false;geneListOwned=false;
  restoreWizard(wizard);
 }
 function activatePlayerSheet(id){
@@ -2981,16 +2981,17 @@ function renderXP(){
  $("build-status").textContent=editMode?"Modo edição · corrigindo a ficha":state.creationLocked?"Progressão · compras permanentes":"Aprendiz · orçamento experimental";
  $("lock-creation").disabled=state.creationLocked||!!state.pending||x.free<0||!hasStarterSources()||!raceChoicesComplete();
  $("lock-creation").textContent=state.creationLocked?"Criação concluída ✓":"Concluir criação";
+ $("lock-creation").hidden=state.creationLocked;
  $("level-up").disabled=state.level>=20||!!state.pending||x.free<0;
  $("xp-award").disabled=!!state.pending||(state.xpEarned||0)>=maxEarnedXP();
  $("xp-next-level").textContent=state.level>=20?"Nível máximo":XP_LEVEL_REFERENCE[state.level+1]+" XP*";
  for(const [type,used,id] of [["attr",x.attributes,"xp-attr"],["training",x.training,"xp-training"],["skills",x.skills,"xp-skill"]]){
   const cap=initialXP();
-  $(id+"-caption").textContent=used+" XP (orçamento global: "+initialXP()+" XP)";
+  $(id+"-caption").textContent=used+" XP";
   const bar=$(id+"-bar");bar.style.width=Math.min(100,used/cap*100)+"%";bar.classList.toggle("over",used>cap);
  }
  $("xp-feedback").textContent=x.free<0?"Saldo excedido no orçamento do playtest de "+initialXP()+" XP. Investimentos anteriores foram preservados: revise as compras antes de continuar.":
- initialXP()+" XP iniciais compartilhados; teto de playtest: "+XP_LEVEL_REFERENCE[20]+" XP totais no nível 20 ("+maxEarnedXP()+" XP de evolução). "+x.total+" investidos, "+x.free+" disponíveis. "+
+ initialXP()+" XP iniciais compartilhados · "+x.total+" investidos · "+x.free+" disponíveis. "+
   ((state.xpEarned||0)>maxEarnedXP()?"Ficha legada acima do teto: XP preservado, novas concessões bloqueadas. ":"")+
   (editMode?"Edição: correções dependem do Narrador.":"Os requisitos individuais permanecem válidos.");
  $("char-level").value=state.level;
@@ -3497,6 +3498,8 @@ function applySheetPage(){
  const chosen=sheetPage;
  const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play";
  $("play-talents").hidden=!show||!isPlay;
+ $("play-skill-panel").hidden=!show||!isPlay;
+ document.body.classList.toggle("fp-playing",show&&isPlay);
  $("genetic-view").hidden=!show||!isGene;
  $("progressao").hidden=!show||!isEvolve;
  $("pericias").hidden=true; // O catálogo fica na página Codex Genético, não na tela de XP.
@@ -3514,28 +3517,77 @@ function applySheetPage(){
  "Seus equipamentos, materiais e Valor de Troca num espaço próprio.":isEvolve?
  "XP, fontes e Perícias para construir sua próxima especialização.":"Uma ficha de jogo limpa: recursos, rolagens e somente as habilidades que você adquiriu.";
 }
+// As ações existentes continuam sendo a única fonte de custo e validação.
+const QUICK_SKILL_ACTIONS={
+ "maos-leves":["maos-leves-prepare","Preparar teste"],"pericia-armadilha":["armadilha-prepare","Preparar Proteção"],
+ "corpo-fechado":["corpo-fechado-use","Ativar · 1 Coragem"],"impacto-psiquico":["impacto-psiquico-use","Ativar · 1 Coragem"],
+ "invocar-esfera-espiritual":["sphere-create","Criar esfera · 1 Coragem"],"absorver-esferas":["sphere-absorb","Absorver esferas"],
+ "passo-etereo":["sphere-spend","Passo Etéreo · 1 esfera"],"cancelar-magia":["cancelar-magia-use","Tentar cancelar · 1 Coragem"],
+ "sentido-elemental":["sentido-elemental-use","Analisar · 1 Coragem"]
+};
+const QUICK_SKILL_FIELDS={"golpe-fulminante":"fulminante","disparo-fulminante":"fulminante","golpe-furtivo":"stealthAttack","pesquisa-avancada-pocoes":"potionResearch","domar-criatura-pequena":"domarActivate","disparo-esferas-espirituais":"sphereShot","punho-supremo-de-asura":"asura"};
+function quickSkillType(id){
+ const type=window.CODEX_SKILL_PRESENTATION?.byId[id]?.type||playerSkillGuide(id)?.type||"";
+ return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
+}
+function ownedSkillRows(rows){
+ if(!rows.length)return '<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
+ return rows.map(([id,name])=>'<button type="button" class="fp-owned-skill-row" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong><small>'+ (racialGrants(state).includes(id)?"Origem":quickSkillType(id)==="ativa"?"Ativa":quickSkillType(id)==="passiva"?"Passiva":"Consultar")+'</small><span aria-hidden="true">›</span></button>').join("");
+}
+function prepareQuickSkill(id){
+ if(!ownsSkill(id)||skillReq(id)||state.pending||editMode){toast("Perícia indisponível: confira requisitos e finalize a ação.");return;}
+ if(id==="escudo-bumerangue"){const shield=state.items.find(it=>it.type==="escudo"&&it.equipped);if(shield)prepareShieldBoomerang(shield.id);else toast("Equipe um escudo físico.");return;}
+ const field=QUICK_SKILL_FIELDS[id];if(!field)return;
+ // Reutiliza os controles do compositor: não cria combinações ou custos alternativos.
+ const input=$("composer-content").querySelector('[data-option="'+field+'"]');
+ if(!input||input.disabled||(field==="fulminante"&&![...input.options].some(o=>o.value===id))){
+  toast("Selecione as fontes e o equipamento adequados para preparar esta Perícia.");$("composer-panel").scrollIntoView?.({block:"nearest"});return;
+ }
+ if(input.type==="checkbox")input.checked=true;else input.value=id;
+ input.dispatchEvent(new Event("change",{bubbles:true}));
+ const extras=$("composer-content").querySelector("[data-roll-extras]");if(extras)extras.open=true;
+ $("composer-panel").scrollIntoView?.({block:"nearest"});
+}
+function prepareEquippedShield(id){
+ const shield=state.items.find(it=>it.id===id&&it.type==="escudo"&&it.equipped);
+ if(!shield||state.pending||editMode){toast("Equipe um escudo e finalize a ação anterior.");return;}
+ const attribute=preferredQuickAttribute({type:"escudo"});
+ if(!attribute){toast("Selecione um Atributo treinado.");return;}
+ const de=draft.de;
+ draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:attribute};draft.mode="armas";draft.shieldRaise=true;draft.de=de;
+ sheetPage="play";render();$("composer-panel").scrollIntoView?.({block:"nearest"});
+}
 function renderOwnedPanel(){
- // Ações aparecem antes das fontes: botões compactos abrem a especialização ou preparam o teste.
  const learned=SKILLS.filter(([id])=>ownsSkill(id)&&!HIDDEN_CATALOG_SKILLS.has(id));
- const basic=learned; // Consulta na Evolução inclui também Perícias elementais.
- const skillsEmpty='<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
- const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(basic.length);
- const playCount=$("play-skills-count");if(playCount)playCount.textContent=String(basic.length);
- const quickActions={"maos-leves":["maos-leves-prepare","Preparar teste"],"pericia-armadilha":["armadilha-prepare","Preparar Proteção"],"corpo-fechado":["corpo-fechado-use","Ativar · 1 Coragem"],"impacto-psiquico":["impacto-psiquico-use","Ativar · 1 Coragem"],"invocar-esfera-espiritual":["sphere-create","Criar esfera · 1 Coragem"],"absorver-esferas":["sphere-absorb","Absorver esferas"],"passo-etereo":["sphere-spend","Passo Etéreo · 1 esfera"],"cancelar-magia":["cancelar-magia-use","Tentar cancelar · 1 Coragem"],"sentido-elemental":["sentido-elemental-use","Analisar · 1 Coragem"]};
- const skillMarkup=basic.length?basic.map(([id,name,detail])=>{
-  const description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
-  const slug=SKILL_PERMALINKS[id],action=quickActions[id];
-  return '<details class="fp-quick-skill" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong></summary>'+
-   '<p>'+esc(description)+'</p>'+(action?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(state.pending||editMode?' disabled':'')+'>'+esc(action[1])+'</button> ':'')+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a> ':'')+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>';
- }).join(""):skillsEmpty;
- for(const root of [$("owned-skills"),$("play-skills")].filter(Boolean)){
-  const opened=new Set([...root.querySelectorAll("details[open]")].map(d=>d.dataset.quickSkill));root.innerHTML=skillMarkup;
-  for(const d of root.querySelectorAll("details[data-quick-skill]"))d.open=opened.has(d.dataset.quickSkill);
+ const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(learned.length);
+ const playCount=$("play-skills-count");if(playCount)playCount.textContent=String(learned.length);
+ const owned=$("owned-skills");if(owned)owned.innerHTML=ownedSkillRows(learned);
+ const root=$("play-skills");
+ if(root){
+  const opened=new Set([...root.querySelectorAll("details[open]")].map(el=>el.dataset.quickSkill||el.dataset.skillGroup));
+  const scroll=root.scrollTop;
+  const markup=([id,name,detail])=>{
+   const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue",slug=SKILL_PERMALINKS[id];
+   const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
+   const button=prep?'<button type="button" class="fp-spellbook-prepare" data-action="quick-skill-prepare" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>Preparar</button>':action&&action[0].endsWith("-prepare")?'<button type="button" class="fp-spellbook-prepare" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>Preparar</button>':"";
+   return '<div class="fp-spellbook-row"><details class="fp-quick-skill" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong></summary><p>'+esc(description)+'</p>'+
+    (action&&!action[0].endsWith("-prepare")?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(action[1])+'</button>':!action&&!prep?'<small>Consulte o efeito e aplique conforme a regra; sem atalho automático.</small>':"")+
+    (slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>'+button+'</div>';
+  };
+  const groups=[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
+  root.innerHTML=learned.length?groups.map(([kind,title])=>{
+   const rows=learned.filter(([id])=>quickSkillType(id)===kind);
+   return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
+  }).join(""):'<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
+  for(const el of root.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill||el.dataset.skillGroup))el.open=true;
+  if(!root.dataset.initialized){const first=root.querySelector(".fp-spellbook-group");if(first)first.open=true;root.dataset.initialized="1";}
+  root.scrollTop=scroll;
  }
  renderMagicActions();
  // A área de armas mostra apenas armamento equipado; focos ficam no preparador de magia.
- const weapons=state.items.filter(it=>it.equipped&&it.type==="arma");
+ const weapons=state.items.filter(it=>it.equipped&&["arma","escudo"].includes(it.type));
  $("equipped-shortcuts").innerHTML=weapons.length?weapons.map(it=>{
+  if(it.type==="escudo")return '<button type="button" class="fp-action-weapon" data-action="quick-shield-prepare" data-id="'+esc(it.id)+'"><span class="fp-owned-heading">'+codexItemIcon(it)+'<strong>'+esc(it.name)+'</strong></span><small>Levantar</small></button>';
   const mode="armas",dice=combatItem(it,mode);
   const chosen=preferredQuickAttribute(it),ready=dice.length>0&&!!chosen;
   const labelText=dice.length?dice.map(n=>"d"+n).join(" + "):"Requer Perícia";
@@ -4006,14 +4058,16 @@ function renderGenetic(){
  if(sheetActions)sheetActions.innerHTML=geneActionsPanel();
  const list=$("gene-list");
  if(list){list.hidden=!geneListOpen;
-  if(geneListOpen)list.innerHTML=SKILLS.filter(row=>!HIDDEN_CATALOG_SKILLS.has(row[0])).map(row=>skillCompactCard(row,false)).join("");
+  if(geneListOpen)list.innerHTML=geneListOwned?ownedSkillRows(SKILLS.filter(([id])=>ownsSkill(id)&&!HIDDEN_CATALOG_SKILLS.has(id))):SKILLS.filter(row=>!HIDDEN_CATALOG_SKILLS.has(row[0])).map(row=>skillCompactCard(row,false)).join("");
+   $("gene-owned-toggle")?.setAttribute("aria-pressed",String(geneListOpen&&geneListOwned));
+   $("gene-list-toggle")?.setAttribute("aria-pressed",String(geneListOpen&&!geneListOwned));
  }
 }
 function openSheetPage(page,focusSkill=""){
  if(!["play","evolution","genetic","inventory"].includes(page)||viewMode!=="sheet")return;
  sheetPage=page;
  if(page==="inventory")inventoryPane="bag";
- if(focusSkill)geneSelected=focusSkill;
+ if(focusSkill){geneSelected=focusSkill;geneInspectorOpen=true;geneListOpen=false;}
  if((page==="play"||page==="inventory")&&editMode)editMode=false;
  render();
  $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
@@ -4436,7 +4490,7 @@ function renderSmallCompanion(){
   "Comprar Domar Criatura Pequena não cria automaticamente um companheiro nem concede +1 Vida. Registre-o após a domesticação.";
 }
 function renderVitals(){
- const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Coragem gasta nesta rodada: "+(state.courageRoundSpent||0)+"/5";
+ const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Rodada: "+(state.courageRoundSpent||0)+"/5 gastos";
  const lifeMaxValue=maxLife();state.life=clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
  $("life-text").textContent=state.life+" / "+lifeMaxValue;
  $("courage-text").textContent=state.courage+" / "+maxCourage();
@@ -4525,6 +4579,7 @@ function showVitalTooltip(button,pinned=false){
   controls='<div class="fp-vital-tooltip-actions"><strong>'+esc(value)+'</strong>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="-1" aria-label="'+minusLabel+'">−</button>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="1" aria-label="'+plusLabel+'">+</button></div>';
+  if(kind==="courage")controls+='<div class="fp-round-controls"><small>Rodada: '+(state.courageRoundSpent||0)+'/5 Coragens gastas</small><button type="button" class="fp-secondary" data-action="advance-round"'+(state.pending||editMode?' disabled':'')+'>Nova rodada</button></div>';
  }
  tip.innerHTML='<div class="fp-vital-tooltip-heading"><strong id="fp-vital-tooltip-title">'+esc(info[0])+'</strong>'+
   '<button type="button" class="fp-vital-tooltip-close" data-vital-close aria-label="Fechar explicação">×</button></div>'+
@@ -4749,7 +4804,7 @@ function buildPool(){
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   (draft.mode==="conjuracao"&&draft.magicElement?lifeStage().coragem:0);
  if(totalPreparationCost>5)errors.push("Máximo de 5 Coragens por rolagem, incluindo Grau, amplificação e condição.");
- if(totalPreparationCost+Number(state.courageRoundSpent||0)>5)errors.push("Máximo de 5 Coragens por rodada. Confirme a próxima rodada antes de agir novamente.");
+ if(totalPreparationCost+Number(state.courageRoundSpent||0)>5)errors.push("Máximo de 5 Coragens por rodada. Use Nova rodada nos controles de Coragem.");
  if(totalPreparationCost>state.courage)errors.push("Coragem insuficiente para a magia e os custos de preparação.");
  if(draft.de<0||draft.de>30)errors.push("DE deve ficar entre 0 e 30.");
  if(draft.cravarRemovalShieldId){
@@ -6008,6 +6063,8 @@ function onClick(event){
   break;
  }
  case "repertoire-roll":quickRollItem(id);break;
+ case "quick-shield-prepare":prepareEquippedShield(id);break;
+ case "quick-skill-prepare":prepareQuickSkill(id);break;
  case "shield-throw-prepare":prepareShieldBoomerang(id);break;
  case "maos-leves-prepare":prepareMaosLeves();break;
  case "armadilha-prepare":prepareArmadilha();break;
@@ -6026,9 +6083,9 @@ function onClick(event){
   state.courageRoundSpent=clamp((state.courageRoundSpent||0)+1,0,5);logSkillAction("Impacto Psíquico","Golpe psíquico declarado; efeitos de armas pendentes de resolução.");render();save();toast("Impacto Psíquico: −1 Coragem; registre e resolva o golpe.");break;
  }
  case "sphere-create":{
-  if((state.courageRoundSpent||0)>=5){toast("Limite de 5 Coragens na rodada. Confirme nova rodada.");break;}
+  if((state.courageRoundSpent||0)>=5){toast("Limite de 5 Coragens na rodada. Use Nova rodada nos controles de Coragem.");break;}
   if(!ownsSkill("invocar-esfera-espiritual")||skillReq("invocar-esfera-espiritual")||state.pending||editMode){toast("Invocar Esfera Espiritual indisponível.");break;}
-  if(state.spiritualSpheres.createdThisRound>=5){toast("Limite de 5 esferas criadas nesta rodada; confirme a próxima rodada antes de repetir.");break;}
+  if(state.spiritualSpheres.createdThisRound>=5){toast("Limite de 5 esferas criadas nesta rodada; use Nova rodada nos controles de Coragem antes de repetir.");break;}
   if(sphereCount()>=5){toast("Teto de 5 Esferas Espirituais armazenadas atingido.");break;}
   if(state.courage<1){toast("Invocar Esfera Espiritual exige 1 Coragem.");break;}
   if(!confirm("Converter 1 Coragem em 1 Esfera Espiritual? Limite de 5 criações por rodada e de 5 esferas armazenadas."))break;
@@ -6052,7 +6109,7 @@ function onClick(event){
   if(state.pending||editMode){toast("Finalize a ação ou edição antes de avançar a rodada.");break;}
 
   state.courageRoundSpent=0;state.spiritualSpheres.createdThisRound=0;
-  render();save();toast("Nova rodada registrada.");break;
+  closeVitalTooltip();render();save();toast("Nova rodada registrada.");break;
  }
  case "sphere-next-round":{
   if(!ownsSkill("invocar-esfera-espiritual")||!state.spiritualSpheres.createdThisRound||state.pending||editMode)break;
@@ -6522,7 +6579,8 @@ function bind(){
   if(event.target.matches("[data-gene-search]")){geneSearch=event.target.value.slice(0,100);renderGenetic();}
  });
  $("gene-search")?.addEventListener("input",event=>{geneSearch=event.target.value.slice(0,100);renderGenetic();});
- $("gene-list-toggle")?.addEventListener("click",()=>{geneListOpen=!geneListOpen;renderGenetic();});
+ $("gene-list-toggle")?.addEventListener("click",()=>{geneListOpen=!geneListOpen||geneListOwned;geneListOwned=false;renderGenetic();});
+ $("gene-owned-toggle")?.addEventListener("click",()=>{geneListOpen=!geneListOpen||!geneListOwned;geneListOwned=true;renderGenetic();});
  document.addEventListener("click",event=>{
   const dlg=$("skill-detail-dialog");
   if(event.target.closest("#skill-detail-close")){dlg.close();return;}

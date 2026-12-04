@@ -2146,3 +2146,51 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-wiz-mode-top p{font-size:12px;margin-top:4px}
 .fp-wiz-mode-top .fp-wiz-view-switch{margin:0}
 @media(max-width:560px){.fp-creation-dialog{padding:16px}.fp-creation-options{grid-template-columns:1fr;gap:8px;margin:12px 0}.fp-creation-choice{padding:12px;gap:5px}.fp-wiz-mode-top{align-items:flex-start}.fp-wiz-mode-top .fp-wiz-view-switch{flex-wrap:wrap}}
+
+/* 03/12/2026 — atalhos de combate e livro de Perícias compacto. */
+.fp-playing .fp-primary-column>#play-talents{padding:12px}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid>div:last-child{grid-column:auto}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid h4{font-size:11px}
+.fp-playing .fp-workspace>.fp-side-column{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.fp-playing .fp-side-column>.fp-composer{min-width:0}
+.fp-spellbook{padding:10px;min-width:0}
+.fp-spellbook>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;list-style:none;color:var(--fp-gold);font-weight:750}
+.fp-spellbook>summary::after{content:"▸";margin-left:2px}
+.fp-spellbook[open]>summary::after{content:"▾"}
+.fp-spellbook summary::-webkit-details-marker{display:none}
+.fp-spellbook-scroll{display:flex;flex-direction:column;gap:9px;max-height:min(64dvh,550px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-top:10px}
+.fp-spellbook-group>summary{cursor:pointer;color:var(--fp-muted);font-size:11px;font-weight:700;padding:4px 1px;display:flex;justify-content:space-between;gap:4px}
+.fp-spellbook-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;margin:5px 0}
+.fp-spellbook-row>.fp-quick-skill{flex:1 1 100%;padding:7px;background:var(--fp-deep)}
+.fp-spellbook-row .fp-quick-skill summary{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.fp-spellbook-row .fp-quick-skill summary .fp-codex-icon{width:20px;height:20px}
+.fp-spellbook-row .fp-quick-skill button,.fp-spellbook-row .fp-quick-skill a{margin:3px 0;max-width:100%;overflow-wrap:anywhere}
+.fp-spellbook-prepare{flex:1;border:1px solid var(--fp-gold);border-radius:7px;background:var(--fp-raised);color:var(--fp-gold);padding:5px;font-size:11px!important}
+.fp-round-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.fp-round-controls small{color:var(--fp-muted)}
+#evolution-skills h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+#evolution-skills .fp-owned-list,#gene-list:has(.fp-owned-skill-row){display:grid;grid-template-columns:1fr;gap:5px}
+.fp-owned-skill-row{width:100%;display:flex;align-items:center;gap:10px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:8px;padding:8px 12px;text-align:left;min-width:0}
+.fp-owned-skill-row .fp-codex-icon{width:24px;height:24px;flex:none}
+.fp-owned-skill-row strong{font-size:12px;flex:1;min-width:0;overflow-wrap:anywhere}
+.fp-owned-skill-row small{font-size:10px;color:var(--fp-muted)}
+.fp-owned-skill-row:hover{border-color:var(--fp-gold)}
+.fp-evolve-genetic{margin:10px 0}
+.fp-respec-box>summary{cursor:pointer;font-weight:650;font-size:12px}
+.fp-respec-box[open]>summary{margin-bottom:10px}
+.fp-respec-list{grid-template-columns:1fr}
+.fp-gene-view-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fp-gene-view-options button[aria-pressed="true"]{border-color:var(--fp-gold);color:var(--fp-gold)}
+#gene-list:not([hidden]){max-height:60dvh;overflow:auto;scrollbar-width:thin;margin:0 0 12px}
+@media(min-width:1160px){
+ .fp-playing .fp-shell{max-width:1800px;padding-inline:clamp(12px,2vw,34px)}
+ .fp-playing .fp-workspace{grid-template-columns:minmax(0,1fr) minmax(485px,43%);column-gap:10px}
+ .fp-playing .fp-workspace>.fp-side-column{grid-template-columns:minmax(285px,1fr) minmax(155px,34%);overflow:visible;max-height:none}
+ .fp-playing .fp-side-column>.fp-composer{max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin}
+ .fp-playing .fp-spellbook{position:sticky;top:12px;max-height:calc(100dvh - 24px)}
+ .fp-playing .fp-source-grid{gap:5px}
+ .fp-playing .fp-source-panel{padding:9px 6px}
+}
+@media(max-width:1159px){.fp-playing .fp-spellbook{grid-row:1}.fp-spellbook-scroll{max-height:260px}}
+@media(max-width:600px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fp-owned-skill-row{padding:7px;gap:5px}.fp-owned-skill-row small{font-size:9px}}
