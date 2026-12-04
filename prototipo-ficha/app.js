@@ -2349,6 +2349,7 @@ function resetPlayerView(wizard={}){
  tradeDraft=null;tradeOwner=null;
  geneDraft.clear();genePendingSkills.clear();geneSelected="";geneInspectorOpen=false;geneShowFuture=false;
  geneFilter="related";geneSearch="";geneListOpen=false;geneListOwned=false;
+ const spellbook=$("play-skills");if(spellbook){spellbook.innerHTML="";delete spellbook.dataset.initialized;}
  restoreWizard(wizard);
 }
 function activatePlayerSheet(id){
@@ -3526,20 +3527,42 @@ const QUICK_SKILL_ACTIONS={
  "sentido-elemental":["sentido-elemental-use","Analisar · 1 Coragem"]
 };
 const QUICK_SKILL_FIELDS={"golpe-fulminante":"fulminante","disparo-fulminante":"fulminante","golpe-furtivo":"stealthAttack","pesquisa-avancada-pocoes":"potionResearch","domar-criatura-pequena":"domarActivate","disparo-esferas-espirituais":"sphereShot","punho-supremo-de-asura":"asura"};
+function quickSkillMetadataType(id){
+ return window.CODEX_SKILL_PRESENTATION?.byId[id]?.type||playerSkillGuide(id)?.type||"";
+}
 function quickSkillType(id){
- const type=window.CODEX_SKILL_PRESENTATION?.byId[id]?.type||playerSkillGuide(id)?.type||"";
+ const type=quickSkillMetadataType(id);
  return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
+}
+function ownedSkillTypeLabel(id){
+ const type=quickSkillMetadataType(id);
+ return racialGrants(state).includes(id)?"Origem":/^Passiva/i.test(type)?"Passiva":/^Ativa/i.test(type)?"Ativa":quickSkillType(id)==="ativa"?"Atalho":"Consultar";
 }
 function ownedSkillRows(rows){
  if(!rows.length)return '<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
- return rows.map(([id,name])=>'<button type="button" class="fp-owned-skill-row" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong><small>'+ (racialGrants(state).includes(id)?"Origem":quickSkillType(id)==="ativa"?"Ativa":quickSkillType(id)==="passiva"?"Passiva":"Consultar")+'</small><span aria-hidden="true">›</span></button>').join("");
+ return rows.map(([id,name])=>'<button type="button" class="fp-owned-skill-row" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong><small>'+ esc(ownedSkillTypeLabel(id))+'</small><span aria-hidden="true">›</span></button>').join("");
 }
 function prepareQuickSkill(id){
- if(!ownsSkill(id)||skillReq(id)||state.pending||editMode){toast("Perícia indisponível: confira requisitos e finalize a ação.");return;}
+ const prerequisite=id==="punho-supremo-de-asura"?"invocar-esfera-espiritual":id;
+ if(!ownsSkill(prerequisite)||skillReq(prerequisite)||state.pending||editMode){toast("Perícia indisponível: confira requisitos e finalize a ação.");return;}
  if(id==="escudo-bumerangue"){const shield=state.items.find(it=>it.type==="escudo"&&it.equipped);if(shield)prepareShieldBoomerang(shield.id);else toast("Equipe um escudo físico.");return;}
  const field=QUICK_SKILL_FIELDS[id];if(!field)return;
  // Reutiliza os controles do compositor: não cria combinações ou custos alternativos.
- const input=$("composer-content").querySelector('[data-option="'+field+'"]');
+ let input=$("composer-content").querySelector('[data-option="'+field+'"]');
+ // Golpes espirituais têm combinação explícita; não escolhemos arma nem alvo pelo jogador.
+ if((field==="sphereShot"||field==="asura")&&(!input||!usingDiscipline()||draft.attribute?.key!=="forca")&&sphereCount()>0){
+  const de=draft.de;draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:"forca"};draft.mode="armas";draft.de=de;
+  renderSources();renderComposer();input=$("composer-content").querySelector('[data-option="'+field+'"]');
+ }
+ // Um único armamento habilitado pode iniciar o teste; com várias opções, o jogador escolhe.
+ if((field==="fulminante"||field==="stealthAttack")&&!input){
+  const candidates=state.items.filter(it=>{
+   if(!it.equipped||it.type!=="arma"||!combatItem(it,"armas").length)return false;
+   const ranged=(it.properties||[]).includes("À Distância")||/^(arco|besta|zarabatana)/i.test(it.name);
+   return id==="golpe-fulminante"?!ranged&&!it.firearm:id==="disparo-fulminante"?ranged&&!it.firearm:true;
+  });
+  if(candidates.length===1){quickRollItem(candidates[0].id);input=$("composer-content").querySelector('[data-option="'+field+'"]');}
+ }
  if(!input||input.disabled||(field==="fulminante"&&![...input.options].some(o=>o.value===id))){
   toast("Selecione as fontes e o equipamento adequados para preparar esta Perícia.");$("composer-panel").scrollIntoView?.({block:"nearest"});return;
  }
@@ -3569,10 +3592,12 @@ function renderOwnedPanel(){
   const markup=([id,name,detail])=>{
    const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
-   const button=prep?'<button type="button" class="fp-spellbook-prepare" data-action="quick-skill-prepare" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>Preparar</button>':action&&action[0].endsWith("-prepare")?'<button type="button" class="fp-spellbook-prepare" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>Preparar</button>':"";
+   const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
+   const button=direct?'<button type="button" class="fp-spellbook-prepare" data-action="'+direct+'" data-id="'+esc(id)+'" title="Preparar '+esc(name)+'" aria-label="Preparar '+esc(name)+'"'+(disabled?' disabled':'')+'>ᚨ</button>':"";
+   const asura=id==="invocar-esfera-espiritual"?'<button type="button" class="fp-secondary" data-action="quick-skill-prepare" data-id="punho-supremo-de-asura"'+(disabled?' disabled':'')+'>Preparar Asura</button>':"";
    return '<div class="fp-spellbook-row"><details class="fp-quick-skill" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<strong>'+esc(name)+'</strong></summary><p>'+esc(description)+'</p>'+
     (action&&!action[0].endsWith("-prepare")?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(action[1])+'</button>':!action&&!prep?'<small>Consulte o efeito e aplique conforme a regra; sem atalho automático.</small>':"")+
-    (slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>'+button+'</div>';
+    asura+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>'+button+'</div>';
   };
   const groups=[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
   root.innerHTML=learned.length?groups.map(([kind,title])=>{
@@ -3580,7 +3605,9 @@ function renderOwnedPanel(){
    return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
   }).join(""):'<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
   for(const el of root.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill||el.dataset.skillGroup))el.open=true;
-  if(!root.dataset.initialized){const first=root.querySelector(".fp-spellbook-group");if(first)first.open=true;root.dataset.initialized="1";}
+  const first=root.querySelector(".fp-spellbook-group");
+  if(first&&!root.dataset.initialized){first.open=true;root.dataset.initialized="1";}
+  if(!first)delete root.dataset.initialized;
   root.scrollTop=scroll;
  }
  renderMagicActions();
