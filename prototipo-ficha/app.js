@@ -2040,7 +2040,7 @@ function quickRollItem(id){
  if(state.pending){toast("Finalize primeiro a rolagem pendente.");return;}
  if(editMode){toast("Conclua a edição antes de rolar.");return;}
  const mode=item.type==="foco"?"conjuracao":"armas";
- if(!combatItem(item,mode).length){
+ if(!combatItem(item,mode).length&&!(mode==="armas"&&projectileFamily(item))){
   toast("O dado de "+item.name+" exige a Perícia de manejo ou foco pertinente; revise a ficha.");return;
  }
  const attr=preferredQuickAttribute(item);
@@ -3420,20 +3420,71 @@ function prepareMagic(element=""){
  $("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
  toast("Conjuração de "+(known.find(([id])=>id===chosen)?.[1]||chosen)+" preparada; defina os gastos e confirme a rolagem.");
 }
+function gearSelected(kind,id){
+ if(state.pending||editMode||!usingDiscipline())return false;
+ if(kind==="element")return draft.mode==="conjuracao"&&draft.magicElement===id;
+ if(kind==="shield")return draft.mode==="armas"&&(draft.shieldThrowId===id||draft.shieldRaise&&state.items.find(it=>it.type==="escudo"&&it.equipped)?.id===id);
+ return draft.mode==="armas"&&!draft.shieldRaise&&!draft.shieldThrowId&&draft.equipmentId===id;
+}
+function gearSecondarySelected(kind,id){
+ return !state.pending&&!editMode&&kind==="element"&&usingDiscipline()&&draft.mode==="conjuracao"&&draft.magicGrade===4&&draft.magicSecondElement===id;
+}
+function gearMarker(kind,id){
+ const selected=gearSelected(kind,id),secondary=gearSecondarySelected(kind,id);
+ const cost=kind==="element"&&selected?magicCourageCost():0;
+ return '<span class="fp-gear-mark" aria-hidden="true"'+(selected||secondary?"":" hidden")+'>'+
+  (cost?'<img src="../assets/icons/codex/status-coragem.svg" alt="" width="17" height="17"><b>'+cost+'</b>':secondary?'<span>2º</span>':'<span>✓</span>')+'</span>';
+}
+function syncGearSelections(){
+ const root=$("play-talents");if(!root)return;
+ for(const button of root.querySelectorAll("[data-gear-kind]")){
+  const kind=button.dataset.gearKind,id=button.dataset.id;
+  const selected=gearSelected(kind,id)||gearSecondarySelected(kind,id);
+  button.classList.toggle("is-prepared",selected);
+  button.classList.toggle("selected",selected);
+  button.setAttribute("aria-pressed",String(selected));
+  const marker=button.querySelector(".fp-gear-mark");if(marker)marker.outerHTML=gearMarker(kind,id);
+  button.disabled=!!state.pending||editMode;
+ }
+}
+function toggleGear(kind,id){
+ if(state.pending||editMode)return;
+ if(gearSecondarySelected(kind,id)){
+  draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicCharges=0;draft.magicTimeConfirmed=false;
+  alignMagicDraft();renderComposer();return;
+ }
+ if(!gearSelected(kind,id)){
+  if(kind==="element")prepareMagic(id);
+  else if(kind==="shield")prepareEquippedShield(id);
+  else quickRollItem(id);
+  return;
+ }
+ if(kind==="weapon"){
+  draft.equipmentId="";draft.equipmentManual=true;draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;
+  draft.stealthAttack=false;draft.fulminante="";draft.attackThrown=false;
+ }else{
+  const {base,attribute,third,de,situation}=draft;
+  draft=freshDraft();Object.assign(draft,{base,attribute,third,de,situation,mode:"armas",equipmentManual:true});
+ }
+ renderSources();renderComposer();
+}
+function gearInfoAttrs(name,effect,cost=""){
+ return ' data-quick-name="'+esc(name)+'" data-quick-effect="'+esc(effect)+'" data-quick-cost="'+esc(cost)+'"';
+}
+function gearInfoButton(name,effect,cost=""){
+ return '<button type="button" class="fp-gear-info" data-action="gear-info" aria-label="Consultar '+esc(name)+'"'+gearInfoAttrs(name,effect,cost)+'>ⓘ</button>';
+}
 function renderMagicActions(){
  const root=$("magic-actions"),elementsRoot=$("owned-elements");
  if(!root||!elementsRoot)return;
  const elements=magicKnownElements();
- if(!elements.length){
-  root.innerHTML='<span class="fp-owned-empty">Nenhuma magia habilitada</span>';
-  elementsRoot.innerHTML="";return;
- }
- const chosen=elements.some(([id])=>id===draft.magicElement)?draft.magicElement:elements[0][0];
- root.innerHTML='<button type="button" class="fp-action-cast" data-action="magic-prepare" title="Preparar Disciplina e configurar Grau, foco e custos no rolador">ᚨ Conjurar magia</button>';
- elementsRoot.innerHTML=elements.map(([id,name])=>
-  '<button type="button" class="fp-magic-element'+(chosen===id&&draft.mode==="conjuracao"?" selected":"")+
-  '" data-action="magic-element" data-id="'+esc(id)+'" aria-pressed="'+(chosen===id&&draft.mode==="conjuracao"?'true':'false')+'" title="Conjurar '+esc(name)+'">'+
-  '<span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+'</span></button>').join("");
+ root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhuma magia habilitada</span>';
+ elementsRoot.innerHTML=elements.map(([id,name])=>{
+  const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Criar Item de Foco e Magia. Configure Grau, foco e cargas na preparação.":"Conjuração elemental: consulte o verbete.");
+  const cost="Coragem conforme Grau e amplificação.";
+  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+'</div>';
+ }).join("");
+ syncGearSelections();
 }
 function magicComposerFields(){
  if(draft.mode!=="conjuracao"||!draft.magicElement)return "";
@@ -3451,7 +3502,7 @@ function magicComposerFields(){
  "Ácido: Fogo + Veneno exige Maestria Elemental para ativar juntos Queimar e Veneno. Improviso Elemental só adapta o tipo de dano, sem transmitir Veneno. A mistura normal custa 1A e respeita Graus; registro manual."):
  "";
  const focusOptions=[["","Sem foco"],...foci.map(item=>[item.id,item.name+" · "+(item.focusCharges??item.grade)+"/"+item.grade+" cargas · sem dado adicional"])];
- return '<div class="fp-magic-composer"><strong class="fp-magic-heading"><span class="fp-element-icon">'+codexSkillIcon(chosen)+'</span><span>Conjurar '+esc(chosenName)+'</span></strong>'+
+ return '<div class="fp-magic-composer">'+(NPC_MODE?'<strong class="fp-magic-heading"><span class="fp-element-icon">'+codexSkillIcon(chosen)+'</span><span>Conjurar '+esc(chosenName)+'</span></strong>':"")+
   '<div class="fp-magic-config">'+
   '<label>Grau da magia<select data-magic-field="magicGrade">'+options([[1,"G1 · +1d6 · imediato"],[2,"G2 · +1d10 · 2 turnos / 1 carga = 1 turno"],[3,"G3 · +1d12 · até 2 cargas"],[4,"G4 · +2d12 · dois elementos G3 · mínimo 3 turnos"]],grade)+'</select></label>'+
   '<label>Foco elemental principal<select data-magic-field="magicFocusId">'+options(focusOptions,focus?.id||"")+'</select></label>'+
@@ -3572,7 +3623,7 @@ function quickSkillMarker(id){
   (cost?'<img src="../assets/icons/codex/status-coragem.svg" alt="" width="20" height="20"><b>1</b>':'<span class="fp-quick-check">✓</span>')+'</span>';
 }
 function hideQuickSkillTooltip(){
- const tip=$("fp-quick-skill-tooltip");if(tip)tip.hidden=true;
+ const tip=$("fp-quick-skill-tooltip");if(tip){tip.hidden=true;delete tip.dataset.gearInfo;}
 }
 function showQuickSkillTooltip(anchor){
  const tip=$("fp-quick-skill-tooltip");if(!tip||!anchor?.dataset.quickEffect)return;
@@ -3677,18 +3728,16 @@ function renderOwnedPanel(){
  // A área de armas mostra apenas armamento equipado; focos ficam no preparador de magia.
  const weapons=state.items.filter(it=>it.equipped&&["arma","escudo"].includes(it.type));
  $("equipped-shortcuts").innerHTML=weapons.length?weapons.map(it=>{
-  if(it.type==="escudo")return '<button type="button" class="fp-action-weapon" data-action="quick-shield-prepare" data-id="'+esc(it.id)+'"><span class="fp-owned-heading">'+codexItemIcon(it)+'<strong>'+esc(it.name)+'</strong></span><small>Levantar</small></button>';
-  const mode="armas",dice=combatItem(it,mode);
-  const chosen=preferredQuickAttribute(it),ready=dice.length>0&&!!chosen;
-  const labelText=dice.length?dice.map(n=>"d"+n).join(" + "):"Requer Perícia";
-  const hint=ready?labelText+" · Preparar":dice.length?"Selecione um Atributo treinado":"Perícia de manejo/foco necessária";
-  const icon=codexItemIcon(it),name=esc(it.name);
-  return ready?
-   '<button type="button" class="fp-action-weapon" data-action="repertoire-roll" data-id="'+esc(it.id)+'" title="Preparar '+name+' com Disciplina + '+esc(label("attr",chosen))+'">'+
-    '<span class="fp-owned-heading">'+icon+'<strong>'+name+'</strong></span><small>'+esc(hint)+'</small></button>':
-   '<div class="fp-action-weapon is-unavailable" title="'+esc(equipmentDetails(it))+'">'+
-    '<span class="fp-owned-heading">'+icon+'<strong>'+name+'</strong></span><small>'+esc(hint)+'</small></div>';
+  const shield=it.type==="escudo",kind=shield?"shield":"weapon",dice=shield?[]:combatItem(it,"armas");
+  const chosen=preferredQuickAttribute(it),ready=shield||!!chosen&&(dice.length>0||projectileFamily(it));
+  const hint=shield?"Levantar":dice.length?dice.map(n=>"d"+n).join(" + "):ready?"Preparar projétil":"Requer Perícia";
+  const effect=equipmentDetails(it)+(shield?"; Levantar escudo físico.":dice.length?"; Dados da arma: "+dice.map(n=>"d"+n).join(" + "):"");
+  const markup='<span class="fp-owned-heading">'+codexItemIcon(it)+'<strong>'+esc(it.name)+'</strong></span><small>'+esc(hint)+'</small>';
+  return '<div class="fp-gear-row">'+(ready?
+   '<button type="button" class="fp-action-weapon" data-action="'+(shield?"quick-shield-prepare":"repertoire-roll")+'" data-gear-kind="'+kind+'" data-id="'+esc(it.id)+'" aria-pressed="false"'+gearInfoAttrs(it.name,effect)+'>'+markup+gearMarker(kind,it.id)+'</button>':
+   '<div class="fp-action-weapon is-unavailable"'+gearInfoAttrs(it.name,effect)+'>'+markup+'</div>')+gearInfoButton(it.name,effect)+'</div>';
  }).join(""):'<button type="button" class="fp-action-inventory" data-sheet-page="inventory">Equipar arma ou foco no Inventário</button>';
+ syncGearSelections();
 }
 // SRD v0.71 — protótipo manual. Não converte dano automaticamente em sangue ou cura.
 function renderHemomancy(){
@@ -4922,7 +4971,7 @@ function prepareShot(){
 }
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
- syncQuickSkillSelections();
+ syncQuickSkillSelections();syncGearSelections();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
@@ -4946,6 +4995,7 @@ function renderComposer(){
   const eligible=state.items.filter(x=>combatItem(x,draft.mode).length>0);
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
+ syncGearSelections();
  const moreOpen=!!box.querySelector("[data-roll-extras][open]")||!!(draft.extraKeep||draft.step||draft.weightEnabled||draft.trevas||draft.strengthBlessing||draft.attackThrown);
  const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  const removalShield=draft.cravarRemovalShieldId?
@@ -5014,10 +5064,9 @@ function renderComposer(){
  const throwDetails=throwingShield?'<div class="fp-alert"><strong>ESCUDO BUMERANGUE — '+esc(state.items.find(it=>it.id===draft.shieldThrowId)?.name||"Escudo")+'</strong><p>Lançamento: 1 Coragem; Disciplina + Atributo(s), até 8 m, sem dado adicional de escudo. No acerto, dano físico normal, características da peça conforme custos/gatilhos e retorno no mesmo turno. Na falha, queda conforme Arremesso de Armas.</p><label class="fp-form-field">Distância do alvo (m) <input type="number" data-option="shieldThrowMeters" min="1" max="8" value="'+draft.shieldThrowMeters+'"></label></div>':"";
  const gearMode=isShared&&!draft.maosLeves?'<label class="fp-form-field full">Uso da Prática compartilhada '+select("mode",modes,draft.mode)+'</label>':"";
  const gearPrepared=isShared&&!draft.maosLeves&&(draft.equipmentId||draft.shieldRaise||throwingShield||spellSelection);
- const gearAdjustment=gearPrepared?'<details class="fp-adjust-gear"'+(box.querySelector(".fp-adjust-gear[open]")?' open':'')+'><summary>Alterar modo'+(spellSelection||throwingShield||draft.shieldRaise?'':' ou equipamento')+'</summary><div class="fp-form-grid">'+gearMode+(spellSelection||throwingShield||draft.shieldRaise?"":gearOptions)+'</div></details>':"";
- const preparedGearLabel=gearPrepared&&!spellSelection&&!throwingShield?'<p class="fp-prepared-gear"><strong>Equipamento:</strong> '+esc(draft.shieldRaise?(carriedShield?.name||"Escudo físico"):(selectedItem?.name||"Sem equipamento"))+'</p>':"";
- const options=quickInputs+preparedGearLabel+gearAdjustment+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
- '<div class="fp-form-grid">'+(gearPrepared?"":gearMode)+(draft.maosLeves?"":(gearPrepared?(spellSelection?gearOptions:""):gearOptions)+shotFields)+
+ const contextualGear=NPC_MODE?gearMode+gearOptions:(gearPrepared?"":gearMode)+(spellSelection?gearOptions:"");
+ const options=quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
+ '<div class="fp-form-grid">'+(draft.maosLeves?"":contextualGear+shotFields)+
  '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
@@ -6143,7 +6192,7 @@ function onClick(event){
  }
  case "prepare-element":prepareElementSkill(id);break;
  case "magic-prepare":prepareMagic();break;
- case "magic-element":prepareMagic(id);break;
+ case "magic-element":toggleGear("element",id);break;
  case "focus-round":{
   // Registro manual de encerramento de rodada: sem supor que "Novo turno" encerrou a rodada.
   if(state.pending){toast("Finalize a ação antes de atualizar cargas do foco.");break;}
@@ -6156,8 +6205,9 @@ function onClick(event){
   toast(item.name+": "+item.focusCharges+"/"+item.grade+" cargas disponíveis.");
   break;
  }
- case "repertoire-roll":quickRollItem(id);break;
- case "quick-shield-prepare":prepareEquippedShield(id);break;
+ case "repertoire-roll":if(button.dataset.gearKind)toggleGear("weapon",id);else quickRollItem(id);break;
+ case "quick-shield-prepare":if(button.dataset.gearKind)toggleGear("shield",id);else prepareEquippedShield(id);break;
+ case "gear-info":{const tip=$("fp-quick-skill-tooltip");if(!tip.hidden&&tip.dataset.gearInfo===button.dataset.quickName){hideQuickSkillTooltip();}else{showQuickSkillTooltip(button);tip.dataset.gearInfo=button.dataset.quickName;}break;}
  case "quick-skill-prepare":prepareQuickSkill(id);break;
  case "quick-skill-toggle":hideQuickSkillTooltip();quickSkillToggle(id);break;
  case "shield-throw-prepare":prepareShieldBoomerang(id);break;
@@ -6648,21 +6698,21 @@ function bind(){
  document.addEventListener("click",onClick);
  document.addEventListener("pointerover",event=>{
   if(event.pointerType!=="mouse")return;
-  const anchor=event.target.closest?.("#play-skills [data-quick-effect]");
+  const anchor=event.target.closest?.("#play-talents [data-quick-effect]");
   if(anchor&&!anchor.contains(event.relatedTarget))showQuickSkillTooltip(anchor);
  });
  document.addEventListener("pointerout",event=>{
-  const anchor=event.target.closest?.("#play-skills [data-quick-effect]");
+  const anchor=event.target.closest?.("#play-talents [data-quick-effect]");
   if(anchor&&!anchor.contains(event.relatedTarget))hideQuickSkillTooltip();
  });
  document.addEventListener("focusin",event=>{
-  const anchor=event.target.closest?.("#play-skills [data-quick-effect]");
+  const anchor=event.target.closest?.("#play-talents [data-quick-effect]");
   if(anchor&&anchor.matches(":focus-visible"))showQuickSkillTooltip(anchor);
  });
  document.addEventListener("focusout",event=>{
-  if(event.target.closest?.("#play-skills [data-quick-effect]"))hideQuickSkillTooltip();
+  if(event.target.closest?.("#play-talents [data-quick-effect]"))hideQuickSkillTooltip();
  });
- document.addEventListener("click",hideQuickSkillTooltip);
+ document.addEventListener("click",event=>{if(!event.target.closest('[data-action="gear-info"]'))hideQuickSkillTooltip();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")hideQuickSkillTooltip();});
  window.addEventListener("scroll",hideQuickSkillTooltip,true);
  window.addEventListener("resize",hideQuickSkillTooltip);

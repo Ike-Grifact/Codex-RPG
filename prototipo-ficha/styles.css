@@ -2246,3 +2246,14 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-quick-skill-tooltip strong{display:block;color:var(--fp-gold);font-size:13px;margin-bottom:4px}
 .fp-quick-skill-tooltip p{margin:0}
 .fp-quick-skill-tooltip small{display:block;margin-top:6px;color:var(--fp-muted)}
+
+/* Armas, escudos e elementos seguem a seleção do grimório. */
+.fp-playing #play-talents .fp-gear-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;align-items:center;min-width:0}
+.fp-playing #play-talents .fp-gear-row>.fp-action-weapon,.fp-playing #play-talents .fp-gear-row>.fp-magic-element{min-width:0;display:flex;align-items:center;gap:5px;text-align:left}
+.fp-playing #play-talents .fp-gear-row>.is-prepared{border-color:var(--fp-gold);background:var(--fp-raised);box-shadow:inset 2px 0 var(--fp-gold)}
+.fp-gear-mark{display:inline-flex;align-items:center;gap:2px;color:var(--fp-gold);font-size:11px;font-weight:750;flex:none}
+.fp-gear-mark[hidden]{display:none!important}
+.fp-gear-mark img{width:17px;height:17px;object-fit:contain}
+.fp-gear-info{padding:3px;border:0;background:transparent;color:var(--fp-muted);font-size:15px!important;cursor:pointer;min-width:24px;min-height:30px}
+.fp-gear-info:hover,.fp-gear-info:focus-visible{color:var(--fp-gold)}
+.fp-playing #play-talents .fp-gear-row .fp-element-label,.fp-playing #play-talents .fp-gear-row .fp-owned-heading{flex:1;min-width:0;overflow-wrap:anywhere}
