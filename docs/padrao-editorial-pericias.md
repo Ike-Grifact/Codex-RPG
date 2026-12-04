@@ -69,3 +69,10 @@ Treze verbetes públicos de proteção, combate, furtividade e Provocação Sofi
 
 ## Fechamento editorial da variante marcial manual — 04/12/2026
 Consolidação de consulta no HTML: uma tabela de perfis completos com parâmetros recuperados/experimentais distinguidos, link direto da regra de combate e dos verbetes, comparação de reserva em leitura opcional (histórico de candidatos permanece nos registros internos). Criador exibe uma única relação de perfis experimentais em vez de duplicar registros parciais, com link para munições e procedimentos. Espelhos de Disparo Múltiplo, Disparo Violento, Especialização em Armas de Fogo e Barulhenta harmonizados; não há mudança de valores, compras, regras homologadas, motores, Foundry ou IDs. Última validação recuperada do commit 3ac8c39: inspector-e2e 144964894902 passou, creator-e2e 144964894445 e conflito-e2e 144964894661 falharam. Não integrar a revisão ampla à main sem triagem e validação de regressão. Granadas mágicas, homologação de variantes, automação e visualização seguem separadas. A revisão de conjurações pode começar em branch própria sem reabrir este bloco de redação.
+
+
+## 04/12/2026 — Consulta de conjuração
+Domínio Mágico apresenta benefício, reserva/recuperação de Mana, passos de conjuração, manifestações por nível, controle/deslocamento, sinergias e magias reveladas. Reutilizar constelações magia-grau-1–5 e acrescentar a sexta com o mesmo padrão; manter rótulo textual Nv. e G para distinguir o novo sistema da referência anterior. Não converter Graus antigos em níveis sem decisão. As oito Perícias elementais conservam tabelas de transição explicitamente identificadas; linkam a composição atual. Livro HTML separa as regras antigas em consulta recolhível. Revisão editorial, sem novos custos/efeitos/automação.
+
+
+04/12/2026 — Mana: ícone próprio `assets/icons/codex/status-mana.svg` (centelha dentro de órbita arcana, verde-azulado); conservar o texto e a quantidade, sem usar o ícone como substituto de informação. Aplicação inicial no Livro do Jogador e verbetes Domínio Mágico, Sangue e Recuperação Elemental. A cor identifica recurso, não elemento, grau ou tipo de Mana.
