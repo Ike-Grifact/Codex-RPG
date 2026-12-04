@@ -157,7 +157,7 @@ const metadata={
  "invocar-esfera-espiritual": {
   "id": "invocar-esfera-espiritual",
   "type": "Ativa",
-  "cost": "1 Coragem",
+  "cost": "1 Coragem por esfera; Asura: 1 Coragem e todas as esferas",
   "icon": "magia-circulo"
  },
  "passo-etereo": {
@@ -169,13 +169,13 @@ const metadata={
  "absorver-esferas": {
   "id": "absorver-esferas",
   "type": "Ativa",
-  "cost": "Todas as Esferas Espirituais",
+  "cost": "Todas as esferas armazenadas",
   "icon": "magia-circulo"
  },
  "disparo-esferas-espirituais": {
   "id": "disparo-esferas-espirituais",
   "type": "Ativa",
-  "cost": "1 Esfera Espiritual",
+  "cost": "Todas as esferas armazenadas",
   "icon": "magia-circulo"
  },
  "dilema": {
@@ -211,7 +211,7 @@ const metadata={
  "pericia-em-manejo-duplo": {
   "id": "maestria-manejo-duplo",
   "type": "Passiva",
-  "cost": "Custos das técnicas declaradas",
+  "cost": "Sem custo próprio; custos das técnicas declaradas",
   "icon": "arma-espada"
  },
  "pericia-em-armas-de-longo-alcance": {

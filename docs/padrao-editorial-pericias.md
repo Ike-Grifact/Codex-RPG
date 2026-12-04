@@ -55,3 +55,5 @@ Separar tipo e custo de ativação do XP. Perícia passiva não exige custo pró
 
 
 02/12/2026 — revisão dos ramos Corpo a Corpo, Psíquico e Longo Alcance: destacar combinações comprovadas, distinguindo habilitações de técnicas (seção Técnicas compatíveis, quando útil) e recursos compartilhados consumidos em momentos distintos (Perícias relacionadas). Não apresentar requisito, uso alternativo de recurso ou afinidade como autorização de ativação simultânea. Quando custos ou resolução forem parcialmente definidos, conservar indicação de revisão; não deduzir interação entre técnicas não autorizadas.
+
+04/12/2026 — Inspetor genético: título e estado, requisitos, XP, tipo e ativação no topo, seguidos da descrição breve, benefícios, condições, tabelas quando úteis, sinergias comprovadas e referências. Ações de aquisição e link ao verbete preservados. Não repetir requisitos no benefício; não mostrar histórico técnico como regra. Arremesso, Ambidestria, Psíquico e Esferas revisados com base nos verbetes completos; custo de Disparo de Esferas corrigido para todas as esferas armazenadas, Invocação por esfera e Asura distinto da retenção gratuita. Sem mudança normativa.
