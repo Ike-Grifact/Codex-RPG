@@ -42,6 +42,20 @@ async function check(page,mapId,detailId,phase){
   assert.match((await panel.locator(".fp-gene-player-benefits").first().innerText()).replace(/\s+/g," "),benefit);
   await panel.locator('[data-action="gene-close-detail"]').click();
  }
+ const magic=map.locator('.fp-gene-skill[data-gene-id="criar-item-foco-magia"]');
+ if(!await magic.count())await map.locator(".fp-gene-future-float").click();
+ await magic.dispatchEvent("click");
+ const magicBody=panel.locator(".fp-gene-inspector-body");
+ const benefits=magicBody.locator(".fp-gene-player-benefits").first();
+ assert.equal(await benefits.locator("li").count(),4);
+ const benefitText=await benefits.innerText();
+ assert.match(benefitText,/Mana Primordial/);
+ assert.match(benefitText,/Inteligência base G6/);
+ assert.doesNotMatch(benefitText,/Fixar Alma|Resolução manual|1 XP/);
+ assert.ok(await benefits.locator('img[src$="status-mana.svg"]').count()>=3);
+ assert.match(await magicBody.locator(".fp-gene-revealed-spells").innerText(),/Ressurreição \(Nv\. 17\).*Fixar Alma.*Magus/);
+ assert.equal(await panel.locator(".fp-gene-inspector-footer .fp-gene-verbete").count(),1);
+ await panel.locator('[data-action="gene-close-detail"]').click();
 }
 async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
  const map=page.locator("#"+mapId),host=map.locator('xpath=ancestor::*[@data-gene-fullscreen-host][1]');

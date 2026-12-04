@@ -76,3 +76,6 @@ Domínio Mágico apresenta benefício, reserva/recuperação de Mana, passos de 
 
 
 04/12/2026 — Mana: ícone próprio `assets/icons/codex/status-mana.svg` (centelha dentro de órbita arcana, verde-azulado); conservar o texto e a quantidade, sem usar o ícone como substituto de informação. Aplicação inicial no Livro do Jogador e verbetes Domínio Mágico, Sangue e Recuperação Elemental. A cor identifica recurso, não elemento, grau ou tipo de Mana.
+
+
+04/12/2026 — Inspetor de Domínio Mágico: benefícios de compra em lista breve, ícone de Mana, seção Magias reveladas separada de benefícios, referências e botão de verbete preservados. Não repetir XP/requisitos do cabeçalho, não tratar magias de Magus como benefício de Domínio Mágico e não exibir notas técnicas genéricas no resumo.

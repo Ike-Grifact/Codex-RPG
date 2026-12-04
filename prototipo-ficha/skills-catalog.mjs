@@ -149,7 +149,7 @@ const SKILLS=[
  [
   "criar-item-foco-magia",
   "Domínio Mágico",
-  "1 XP. Disciplina 1 + Inteligência 1. Habilita Psique e conjuração; 1 Mana Primordial, Lucker Puro 2, +1 em Inteligência base G6 (máx. 2/3). Recupere 1 consumida por turno próprio. Psique: contusão, telecinese, mentalismo com Especialização em Disciplina; levitação/empurrão Nv. 3–6: 4/8/12/16 m em alvo Médio, −4 m por categoria superior. Controle 1 turno; manutenção exige dedicação integral. Pedra da Alma não recarrega naturalmente; Fixar Alma proibida. 3 marcas de Sangue = 1 Mana Primordial para Psique. Resolução manual.",
+  "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
   1
  ],
  ["recuperacao-elemental","Recuperação Elemental","1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",1],

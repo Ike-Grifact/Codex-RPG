@@ -507,3 +507,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 04/12/2026 — Procedimento geral de conjuração aprovado editorialmente e implementado no HTML. Aviso genérico retirado do verbete e seção correspondente do Livro do Jogador. NÃO IMPLEMENTADO / não validado funcionalmente: motor de Mana, resolução de conjuração por níveis, efeitos e combinações extraordinárias conforme registros anteriores. Nenhuma alteração de JS ou Foundry nesta correção.
+
+
+04/12/2026 — Inspetor de Domínio Mágico sincronizado com o verbete aprovado: quatro benefícios curtos, Mana com ícone oficial, magias reveladas em seção separada, sem repetição de XP/requisitos nem nota genérica de resolução manual. Catálogo compartilhado sincronizado e cache do app versionado. Teste de regressão do inspetor ampliado; execução pendente. Sem alteração de compras, regras, motor de Mana ou Foundry.
