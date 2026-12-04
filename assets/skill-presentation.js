@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const metadata={
+ "pericia-em-armas-de-fogo-pesadas":{"id":"armas-fogo-pesadas","type":"Passiva","cost":"Sem custo próprio; impactos da munição exigem 1 Coragem antes de rolar","icon":"arma-pistola"},
  "disparo-elemental":{"id":"disparo-elemental","type":"Ativa","cost":"1 Coragem antes de rolar","icon":"magia-foco"},
  "saque-rapido": {"id":"saque-rapido","type":"Passiva","cost":"Sem custo próprio; acesso rápido: 1 Antecipar para evitar a penalidade","icon":"arma-espada"},
  "pericia-em-armas-leves": {
@@ -78,14 +79,14 @@ const metadata={
  },
  "sacrificio-heroico": {
   "id": "sacrificio-heroico",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Em revisão — intervenção",
+  "cost": "Custo de Coragem em revisão",
   "icon": "armadura-escudo"
  },
  "escudo-refletor": {
   "id": "escudo-refletor",
   "type": "Passiva",
-  "cost": "Sem custo de ativação",
+  "cost": "Sem custo próprio; ao receber dano com escudo físico equipado",
   "icon": "armadura-escudo"
  },
  "sentido-elemental": {
@@ -120,20 +121,20 @@ const metadata={
  },
  "maos-leves": {
   "id": "maos-leves",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Em revisão — técnica ativa",
+  "cost": "Custo em revisão",
   "icon": "categoria-furtividade"
  },
  "pericia-armadilha": {
   "id": "pericia-armadilha",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Passiva",
+  "cost": "Sem custo próprio",
   "icon": "categoria-furtividade"
  },
  "golpe-furtivo": {
   "id": "golpe-furtivo",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Passiva",
+  "cost": "Sem custo próprio",
   "icon": "arma-adaga"
  },
  "bioetica": {
@@ -157,7 +158,7 @@ const metadata={
  "invocar-esfera-espiritual": {
   "id": "invocar-esfera-espiritual",
   "type": "Ativa",
-  "cost": "1 Coragem",
+  "cost": "1 Coragem por esfera; Asura: 1 Coragem e todas as esferas",
   "icon": "magia-circulo"
  },
  "passo-etereo": {
@@ -169,19 +170,19 @@ const metadata={
  "absorver-esferas": {
   "id": "absorver-esferas",
   "type": "Ativa",
-  "cost": "Todas as Esferas Espirituais",
+  "cost": "Todas as esferas armazenadas",
   "icon": "magia-circulo"
  },
  "disparo-esferas-espirituais": {
   "id": "disparo-esferas-espirituais",
   "type": "Ativa",
-  "cost": "1 Esfera Espiritual",
+  "cost": "Todas as esferas armazenadas",
   "icon": "magia-circulo"
  },
  "dilema": {
   "id": "dilema",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Em revisão",
+  "cost": "Custo em revisão",
   "icon": "arma-punhos"
  },
  "impacto-psiquico": {
@@ -211,7 +212,7 @@ const metadata={
  "pericia-em-manejo-duplo": {
   "id": "maestria-manejo-duplo",
   "type": "Passiva",
-  "cost": "Custos das técnicas declaradas",
+  "cost": "Sem custo próprio; custos das técnicas declaradas",
   "icon": "arma-espada"
  },
  "pericia-em-armas-de-longo-alcance": {
@@ -246,14 +247,14 @@ const metadata={
  },
  "pericia-em-armas-de-fogo": {
   "id": "armas-fogo",
-  "type": "Ativa",
-  "cost": "1 Coragem",
+  "type": "Ativa + benefício passivo",
+  "cost": "1 Coragem antes de rolar por efeito de impacto da munição",
   "icon": "arma-pistola"
  },
  "provocacao-sofisticada": {
   "id": "provocacao-sofisticada",
-  "type": "Pendente",
-  "cost": "Pendente",
+  "type": "Passiva",
+  "cost": "Sem custo próprio; procedimento de Provocar",
   "icon": "categoria-influencia"
  },
  "golpe-baixo": {
@@ -265,13 +266,13 @@ const metadata={
  "pericia-em-furtividade": {
   "id": "furtividade",
   "type": "Passiva",
-  "cost": "Sem custo de ativação",
+  "cost": "Sem custo próprio",
   "icon": "categoria-furtividade"
  },
  "furtividade-avancada": {
   "id": "furtividade-avancada",
   "type": "Passiva",
-  "cost": "Sem custo de ativação",
+  "cost": "Sem custo próprio",
   "icon": "categoria-furtividade"
  },
  "protecao-avancada": {
@@ -444,8 +445,8 @@ const metadata={
  },
  "criar-item-de-foco-e-magia": {
   "id": "criar-item-foco-magia",
-  "type": "Ativa",
-  "cost": "G1/G2: gratuito; graus superiores conforme a Perícia",
+  "type": "Passiva",
+  "cost": "Sem custo de ativação da habilitação",
   "icon": "magia-foco"
  },
  "escudo-arcano": {
@@ -466,6 +467,8 @@ const metadata={
   "cost": "Sem custo de ativação",
   "icon": "magia-circulo"
  },
+ "recuperacao-elemental":{"id":"recuperacao-elemental","type":"Ativa","cost":"1 Coragem","icon":"magia-foco"},
+ "magus":{"id":"magus","type":"Futura","cost":"1 XP; compra futura","icon":"categoria-elementos"},
  "maestria-elemental": {
   "id": "mestre",
   "type": "Pendente",

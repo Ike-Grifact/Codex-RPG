@@ -8,6 +8,12 @@ async function check(page,mapId,detailId,phase){
  if(!await node.count())await map.locator(".fp-gene-future-float").click();
  await node.dispatchEvent("click");
  await panel.waitFor({state:"visible"});
+ const body=panel.locator(".fp-gene-inspector-body");
+ const meta=body.locator(".fp-gene-skill-meta");
+ assert.match((await meta.innerText()).replace(/\s+/g," "),/Requisitos/);
+ assert.match((await meta.innerText()).replace(/\s+/g," "),/1 Coragem por esfera/);
+ assert.equal(await body.locator(".fp-gene-skill-meta + .fp-gene-player-intro").count(),1,"metadados antes da descrição");
+ assert.ok(await body.locator(".fp-gene-player-benefits li").count()>=3);
  const link=panel.locator(".fp-gene-inspector-footer .fp-gene-verbete");
  await link.scrollIntoViewIfNeeded();
  const geometry=await panel.evaluate(el=>{
@@ -28,6 +34,14 @@ async function check(page,mapId,detailId,phase){
  const popupPromise=page.waitForEvent("popup");await link.click();const popup=await popupPromise;
  await popup.waitForLoadState("domcontentloaded");assert.match(popup.url(),/\/pericias\/invocar-esfera-espiritual\.html/);await popup.close();
  await panel.locator('[data-action="gene-close-detail"]').click();assert.equal(await panel.isHidden(),true);
+ for(const [id,pattern,benefit] of [["maestria-arremesso-armas",/1 Coragem no acerto/,/Cravar/],["maestria-manejo-duplo",/Sem custo próprio/,/Disciplina \+ Disciplina \+ Atributo/],["disparo-esferas-espirituais",/Todas as esferas armazenadas/,/mesmo na falha/],["impacto-psiquico",/1 Coragem/,/sem dado|Não concede dado/i],["passo-etereo",/1 Esfera Espiritual/,/8 m/],["absorver-esferas",/Todas as esferas armazenadas/,/recupere 1 Coragem/]]){
+  const target=map.locator('.fp-gene-skill[data-gene-id="'+id+'"]');
+  if(!await target.count())await map.locator(".fp-gene-future-float").click();
+  await target.dispatchEvent("click");
+  assert.match((await panel.locator(".fp-gene-skill-meta").innerText()).replace(/\s+/g," "),pattern);
+  assert.match((await panel.locator(".fp-gene-player-benefits").first().innerText()).replace(/\s+/g," "),benefit);
+  await panel.locator('[data-action="gene-close-detail"]').click();
+ }
 }
 async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
  const map=page.locator("#"+mapId),host=map.locator('xpath=ancestor::*[@data-gene-fullscreen-host][1]');

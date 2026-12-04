@@ -157,3 +157,39 @@ test("Kits por modelo: capacidade 20, mistura, preços e pesos de lote",()=>{
  assert.equal(r.moved,5);assert.equal(h.ammoCount(r.to),20);assert.equal(h.ammoCount(r.from),15);
  assert.equal(h.ammoCount(r.to)+h.ammoCount(r.from),35);
 });
+
+
+test("Consulta marcial: oito modelos documentados, sem compra de registros incompletos",()=>{const review=browserContext.window.CODEX_MARTIAL_REVIEW;assert.equal(review.models.length,7);assert.equal(siteCatalog.filter(x=>x.kind==="firearm").length,1);assert.equal(new Set([...review.models.map(x=>x.name),...siteCatalog.filter(x=>x.kind==="firearm").map(x=>x.name)]).size,8);assert.equal(review.ammo.length,7);for(const x of [...review.models,...review.ammo,...review.other]){assert.equal(x.purchasable,false);assert.equal(x.priceVT,null);assert.ok(!siteCatalog.some(y=>y.name===x.name));}const book=readFileSync(new URL("../livro.html",import.meta.url),"utf8");assert.ok(book.includes('id="catalogo-marcial-revisao"'));for(const x of review.models)assert.ok(book.includes(x.name));});
+
+test("Flechas Cravar: estoque exclusivo do Arco Longo e compatibilidade de fichas",()=>{
+ const js=readFileSync(new URL("./app.js",import.meta.url),"utf8");
+ const source=js.slice(js.indexOf("function projectileFamily("),js.indexOf("function catalogPurchaseRows("));
+ const h=runInNewContext(source+";({projectileFamily,shotChoices,planShot,ammoTypesFor,normalizeAmmoMix,moveAmmoMix,chooseAmmoMix,ammoCount})",{prompt:(()=>{const q=["7","8"];return()=>q.shift()??null;})(),toast:()=>{}});
+ for(const family of ["arco-curto","besta-1m","besta-2m","zarabatana"])assert.ok(!h.ammoTypesFor(family).includes("Cravar"));
+ assert.equal(h.ammoTypesFor("arco-longo").includes("Cravar"),true);
+ assert.equal(h.ammoCount(h.chooseAmmoMix("arco-longo")),20);
+ assert.equal(h.normalizeAmmoMix({Cortante:7,Perfurante:13},"arco-longo").Cravar,0);
+ assert.equal(h.normalizeAmmoMix({Cortante:7,Perfurante:5,Cravar:8},"arco-longo").Cravar,8);
+ assert.equal(h.ammoCount(h.normalizeAmmoMix({Cortante:7,Perfurante:5,Cravar:90},"arco-longo")),20);
+ const box={id:"a",name:"Aljava Longa",ammoRole:"container",ammoFamily:"arco-longo",position:"quick",ammoMix:{Cortante:7,Perfurante:5,Cravar:8}};
+ const long={name:"Arco Longo"};
+ assert.equal(h.shotChoices([box],long).length,3);
+ assert.equal(h.shotChoices([box],{name:"Arco Curto"}).length,0);
+ assert.equal(h.shotChoices([box],{name:"Besta de duas mãos"}).length,0);
+ assert.equal(h.shotChoices([{...box,position:"bag"}],long).length,0);
+ const shot=h.planShot([box],long,"a","Cravar");
+ assert.ok(shot.ok);assert.equal(shot.shot.remaining,7);assert.equal(box.ammoMix.Cravar,8);
+ assert.equal(h.planShot([box],long,"a","Cravar",9).ok,false);
+ const move=h.moveAmmoMix({Cravar:8},{Cortante:15},h.ammoTypesFor("arco-longo"));
+ assert.equal(move.moved,5);assert.equal(move.to.Cravar,5);assert.equal(move.from.Cravar,3);
+ const prepare=js.slice(js.indexOf("function prepareShot()"),js.indexOf("// A prévia usa as fontes"));
+ const draft={mode:"armas",base:{key:"armas_conjuracao"},equipmentId:"w",shotChoice:"a|Cravar",shotActivate:true};
+ const state={items:[{...long,id:"w",equipped:true},box]};
+ const plan=(d,owned=true)=>runInNewContext(prepare+";prepareShot()",{draft:d,state,ownsSkill:()=>owned,skillReq:()=>false,projectileFamily:h.projectileFamily,planShot:h.planShot});
+ assert.ok(plan(draft).ok);assert.equal(plan(draft).cost,1);assert.equal(plan(draft).effect,"Cravar");
+ assert.equal(plan(draft,false).ok,false);
+ assert.equal(plan({...draft,multipleShotCost:1}).ok,false);
+ assert.equal(plan({...draft,shotActivate:false}).cost,0);
+ assert.equal(plan({...draft,shotChoice:"a|Perfurante"}).ok,false);
+ assert.deepEqual(siteCatalog.filter(x=>x.ammoTypes?.includes("Cravar")).map(x=>x.name).sort(),["Aljava Longa","Flechas para Arco Longo (20 unidades)"].sort());
+});

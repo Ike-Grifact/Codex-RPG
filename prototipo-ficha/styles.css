@@ -2287,3 +2287,7 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-preview-cost img{width:16px;height:16px}
 .fp-preview-selected{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--fp-gold);margin:5px 0}
 .fp-preview-selected button{border:1px solid var(--fp-stroke);background:var(--fp-deep);color:var(--fp-gold);border-radius:5px;min-width:25px;min-height:25px;font-size:16px;cursor:pointer}
+
+/* Metadados de aquisição antes dos efeitos; um só fluxo de rolagem no inspetor. */
+.fp-gene-float-detail .fp-gene-skill-meta,.fp-gene-detail .fp-gene-skill-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;padding:11px;margin:10px 0 14px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep)}
+.fp-gene-skill-meta>div{min-width:0}.fp-gene-skill-meta .fp-gene-meta-wide{grid-column:1/-1}.fp-gene-skill-meta dt{margin:0 0 3px}.fp-gene-skill-meta dd{overflow-wrap:anywhere;line-height:1.5}.fp-gene-table-wrap{overflow-x:auto;margin:8px 0 12px}.fp-gene-guide-table{width:100%;border-collapse:collapse;font-size:11px;color:var(--fp-text);text-align:left}.fp-gene-guide-table :is(th,td){padding:7px 5px;border-bottom:1px solid var(--fp-stroke)}.fp-gene-guide-table th{color:var(--fp-gold);font-weight:700}.fp-gene-player-benefits a,.fp-gene-player-note a{color:var(--fp-gold)}
