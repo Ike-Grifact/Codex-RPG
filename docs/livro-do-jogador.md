@@ -2024,7 +2024,7 @@ O tipo de arma, sua categoria de **ataque leve, médio ou pesado**, seu alcance,
 
 **Retirar arma cravada:** DE igual ao Grau da arma (G1 = DE 1 até G6 = DE 6). Para retirar do escudo, combine Disciplina ou Atletismo com Força, Vigor ou Destreza. Cada tentativa consome ação própria, mesmo se falhar, e não exige Perícia de armas. No sucesso, a arma deixa de contar na Carga do escudo e remove apenas sua penalidade; com mão livre, quem a retirou recebe a arma imediatamente; sem mão livre, ela cai no chão. Na falha, permanece presa. Para armas alojadas no corpo, quem primeiro superar a DE igual ao Grau da arma consegue retirá-la. A retirada não concede habilitação para aplicar Cravar.
 
-**Sangramento:** a propriedade cortante habilitada aplica o **estado Sangrando ao alvo, ignorando a armadura apenas para estabelecer a condição, exceto contra armadura Muito Pesada, que é imune a Sangramento**. Não reduz Vida, não acrescenta dano imediato nem periódico e não cria penalidade automática. O **dano normal do golpe**, se existir, continua passando por escudo, Integridade de armadura e eventual excedente; somente **o estado**, não o dano físico, ignora a armadura. A condição exige os gatilhos e habilitações do efeito, não é automática para todo ataque cortante.
+**Sangramento:** Cortante aplica Sangramento superficial no acerto habilitado contra alvo sem armadura ou com armadura Leve ou Média. Perfurante aplica a mesma condição também através de armadura Pesada. Armadura Muito Pesada impede ambos enquanto protege o alvo. Sangramento não causa dano direto ou periódico; não ignora escudo, imunidade biológica ou demais exigências de ativação. Perfurante não é Ruptura nem concede Cravar automaticamente; a distribuição das propriedades por equipamento está em revisão.
 
 O estado Sangrando **permite aplicar veneno fisicamente** (por arma previamente envenenada e habilitada), pode viabilizar a **transmissão de veneno por magia de Sangue** e **habilita as aplicações pertinentes de magia de Sangue**. Nenhuma dessas interações é gratuita: permanecem os requisitos e custos das técnicas e os limites de doses. **PENDENTE:** procedimento e custo da transmissão de veneno com magia de Sangue, além da reconciliação entre a exigência autoral recente de que o próprio conjurador esteja Sangrando e os custos históricos de conjurar sem esse estado.
 
@@ -2404,6 +2404,8 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar
 | G3 | Queimar: E+T à Integridade, área 4×4. |
 | G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
 | G5 | Mistura por Maestria, como Ácido. |
+
+**Interação com proteções:** Contra proteção resistente a Fogo, Derreter resolve como Queimar e Queimar como dano convencional de Fogo, sem escalonar duas vezes na mesma proteção. Anti-Fogo suprime ambos os efeitos especiais; imunidade anula a propriedade pertinente. A regra vale na camada efetivamente protegida (armadura/escudo ou personagem), não concede resistência pessoal pelo equipamento. Redução numérica de dano, interações de camadas e as propriedades de outros elementos ainda exigem revisão; preserve a regra de transição de dano até homologação.
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 
@@ -3062,6 +3064,8 @@ Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar
 | G3 | Queimar: E+T à Integridade, área 4×4. |
 | G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
 | G5 | Mistura por Maestria, como Ácido. |
+
+**Interação com proteções:** Contra proteção resistente a Fogo, Derreter resolve como Queimar e Queimar como dano convencional de Fogo, sem escalonar duas vezes na mesma proteção. Anti-Fogo suprime ambos os efeitos especiais; imunidade anula a propriedade pertinente. A regra vale na camada efetivamente protegida (armadura/escudo ou personagem), não concede resistência pessoal pelo equipamento. Redução numérica de dano, interações de camadas e as propriedades de outros elementos ainda exigem revisão; preserve a regra de transição de dano até homologação.
 
 Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
 

@@ -475,3 +475,7 @@ IMPLEMENTAÇÃO PARCIAL: nome, requisitos de compra sem Artesão, guia, apresent
 
 ## 04/12/2026 — Níveis, Mana e focos
 Implementação editorial: Livro HTML/Markdown, verbetes Domínio Mágico e Recuperação Elemental, catálogo público, capacidade por peso, nível 1–12, ruptura e proposta de resistências. Descrição de Domínio Mágico ajustada nos catálogos JS. NÃO IMPLEMENTADOS: compras de Recuperação Elemental, novos cards, capacidade real, migração de focos, recargas, ruptura, motor de conjuração, resistências; não alterar Foundry. Validação estrutural parcial, sem navegador/CI.
+
+
+## 04/12/2026 — Cortante, Perfurante e propriedades protegidas
+Implementação editorial no Livro do Jogador, página de Características e verbete Fogo. NÃO IMPLEMENTADO: distribuição Perfurante no catálogo, resolução automática de Sangramento por peso, degradação de propriedades e nova escala numérica. Não alterar IDs, Foundry ou revisão marcial anterior. Psique em discussão; níveis não publicados como definidos.
