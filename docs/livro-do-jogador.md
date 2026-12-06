@@ -3053,101 +3053,27 @@ Substitui a antiga **Conjuração Equilibrada** sem perder a compra salva. Seu n
 
 ### Perícia em Elemento Ar [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
-| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
-| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
-| G5 | Mistura de propriedades por Maestria. |
-
-Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Ar G2/G3/G4 amortece 4/8/12 m, mesmo em falha, acumulando com redução defensiva convencional quando pertinente. Sufocar por Ar causa dano convencional, primeiro à Integridade. Em ambiente sem ar ou submerso, Vigor + Atletismo; saldo positivo E−T indica duração do fôlego; depois, dano direto à Vida a critério do Narrador.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-ar.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Água [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
-| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
-| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
-| G5 | Mistura por Maestria. |
-
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de Integridade e libertação simultânea dos controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-agua.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Terra [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
-| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
-| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
-| G5 | Mistura por Maestria. |
-
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de Integridade e libertação simultânea dos controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-terra.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Fogo [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Disparo convencional, conduzir e iluminar chamas. |
-| G3 | Queimar: E+T à Integridade, área 4×4. |
-| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
-| G5 | Mistura por Maestria, como Ácido. |
-
-**Interação com proteções:** Contra proteção resistente a Fogo, Derreter resolve como Queimar e Queimar como dano convencional de Fogo, sem escalonar duas vezes na mesma proteção. Anti-Fogo suprime ambos os efeitos especiais; imunidade anula a propriedade pertinente. A regra vale na camada efetivamente protegida (armadura/escudo ou personagem), não concede resistência pessoal pelo equipamento. Redução numérica de dano, interações de camadas e as propriedades de outros elementos ainda exigem revisão; preserve a regra de transição de dano até homologação.
-
-Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
-
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Domínio Mágico). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-fogo.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]
 
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza neutra sagrada. |
-| G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo, por 1 rodada. |
-| G4 | Dano normal e possibilidade de anular Temor. |
-
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 rodada. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
-
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 rodada. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
-
+Disciplina 2 + Inteligência 2; 2 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-sagrado.html) e na seção Conjuração e elementos.
 
 ### Hemomancia e Transfusão Sanguinária
 
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
-
-| Grau | Técnica | Aplicação |
-|---|---|---|
-| G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
-| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
-| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
-| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
-
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
-
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa Perícia marcial como requisito adicional. Medicina trata esses traumas. Todas as Práticas são reduzidas em 1 Grau por ponto de Vida efetivamente perdido pelo ataque, em Golpe Traumático, Disparo Tático e Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados.
-
- Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Disciplina 2 + Inteligência 2; 2 XP inclusive para Luckers de Sangue. Consulte o [verbete de Sangue](../pericias/pericia-em-elemento-sangue.html) e a seção Conjuração e elementos para as novas propriedades.
 
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
