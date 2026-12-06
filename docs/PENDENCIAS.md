@@ -362,3 +362,7 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 04/12/2026 — Magus definida
 **DEFINIDO pelo autor:** Magus deixa de ser futura. Custo de aquisição 1 XP; requisitos preservados: Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativa, 1 Coragem. Combina até quatro elementos distintos dominados na mesma conjuração, com soma dos níveis e procedimento geral aprovado. Interpretação operacional: pagar a ativação na declaração, sem substituir custos específicos dos efeitos; 24 é o máximo aritmético da soma de quatro componentes de Nv. 6, não novo teto de dados nem autorização de efeito. Não fechar por inferência custos e parâmetros próprios de magias proibidas, nem alterar Elementalista ou Sangue. Substitui o estado futuro e o bloqueio de aquisição anterior. Fonte: decisão explícita do autor em 04/12/2026.
+
+
+## 06/12/2026 — Psique modular
+Definidos Pulso Psíquico Nv. 1, Mentalismo Nv. 2, Ilusão Nv. 3, progressão de peso e 1 m por Pulso. Pendente: massas acima de Muito Pesado, distribuição e custos por alvo na composição, sustentação simultânea, DE/duração mental, significado dos componentes de Psique nas fórmulas proibidas e consolidação da nova regra geral de Mana/preparação. Não restabelecer o deslocamento antigo nem inferir alterações nos demais elementos.
