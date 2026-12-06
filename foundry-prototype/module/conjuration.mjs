@@ -65,9 +65,10 @@ export function spellPlan(actor,input){
  return {level,elevation,raisedIntelligence,manualDice,turns,mana,focusId,focusSpend,environment,
   element:components[0].element,components,courage:Number(components.length>2),modern:true};
 }
+export const castingUsesCombat=(cast,combat)=>Boolean(cast.modern&&combat?.started&&cast.combatId&&combat.turns.length===cast.turnCount);
 export function castingProgress(cast,combat){
  if(!cast.modern)return cast.turns;
- if(!combat?.started||!cast.combatId||combat.turns.length!==cast.turnCount)return cast.progress??0;
+ if(!castingUsesCombat(cast,combat))return cast.progress??0;
  return Math.max(cast.progress??0,(combat.round-cast.round)*cast.turnCount+combat.turn-cast.turn);
 }
 

@@ -46,7 +46,7 @@
   {{#if codex.mana.max}}<p class="codex-mana"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""> Mana Primordial · {{codex.mana.available}} / {{codex.mana.max}}</p>{{/if}}
   {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
     <p>Conjuração · Nv. {{codex.castingPending.grade}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos</p>
-    {{#if codex.castingPending.modern}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}
+    {{#if codex.castingPending.manualClock}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}
     {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Confirmar efeito</button>
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}

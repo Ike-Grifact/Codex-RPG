@@ -16,7 +16,7 @@ import {confirmPurchase,formatLoad,loadCaption,renderPurchasePreview} from "./tr
 import {openSkillDefinition} from "./compendium-data.mjs";
 import {iconPath,skillIconId} from "./iconography.mjs";
 import {RACES,allOwnedSkills,hasSkill,racialBand,racialGrants,skillNameFor,isRuna} from "./races.mjs";
-import {spellPlan,compatibleFoci,focusElement,focusMana,primordialMana,castingProgress,availableElements} from "./conjuration.mjs";
+import {spellPlan,compatibleFoci,focusElement,focusMana,primordialMana,castingProgress,castingUsesCombat,availableElements} from "./conjuration.mjs";
 import {prepareCombatAction,selectionOptions,changeRollSource} from "./combat-action.mjs";
 import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
 import {historicalBardNames} from "./bard.mjs";
@@ -121,6 +121,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const available=s[actionResource(actor)]??0,resourceName=usesLocal(actor)?"Pavor local":"Coragem";
   const companion=hasSkill(s,"domar-criatura-pequena")?{...s.companion,serpente:s.companion?.species==="serpente",active:hasSmallCompanion(s)}:null;
   const castingPending=castingFor(actor);
+  const castingCombat=castingPending?game.combats.get(castingPending.combatId):null;
   if(this._pending)this._editing=false;
   const canOpenDNA=actor.isOwner&&!attributesOnly;
   if(!canOpenDNA&&this._sheetPage==="genetic")this._sheetPage="play";
@@ -154,7 +155,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:s.life.value,lifeMax:lifeMax(s),medical:s.life.medical,
    health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
-    elapsed:castingProgress(castingPending,game.combats.get(castingPending.combatId))}:null,mana:primordialMana(s),resourceName,
+    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,mana:primordialMana(s),resourceName,
    courageSpent:spentInRound(actor,game.combat),inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
@@ -377,6 +378,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     if(this._pending||token.uuid!==this._lastTargetId)return;
     this._targetLost=true;
     if(this._draft.second)void this.render();
+   })],
+   ["updateCombat",Hooks.on("updateCombat",(combat,changes)=>{
+    if(castingFor(this.actor)?.combatId===combat.id&&("turn" in changes||"round" in changes))void this.render();
    })],
    ["canvasReady",Hooks.on("canvasReady",()=>{
     this._lastTargetId=null;

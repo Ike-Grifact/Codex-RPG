@@ -15,7 +15,7 @@ import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
 
-import {castingProgress,focusMana,primordialMana} from "./conjuration.mjs";
+import {castingProgress,castingUsesCombat,focusMana,primordialMana} from "./conjuration.mjs";
 
 const query = `${NS}.roll`;
 const xpHistory = "xpHistory";
@@ -111,7 +111,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     const combat=game.combats.get(cast.combatId);
     const progress=castingProgress(cast,combat);
     if(request.advance&&cast.modern){
-      if(combat?.started&&combat.turns.length===cast.turnCount)throw Error("Avance o turno no combate.");
+      if(castingUsesCombat(cast,combat))throw Error("Avance o turno no combate.");
       await actor.setFlag(NS,"casting",{...cast,progress:Math.min(cast.turns,progress+1)});
       return;
     }
