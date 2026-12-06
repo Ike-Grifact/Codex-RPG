@@ -43,7 +43,7 @@ Hooks.once("init",()=>{
  });
 });
 Hooks.on("updateCombat",(combat,changes)=>{
- if(!game.user.isActiveGM||!combat.started||(!Object.hasOwn(changes,"turn")&&!Object.hasOwn(changes,"round")))return;
+ if(!changes||!game.user.isActiveGM||!combat.started||(!Object.hasOwn(changes,"turn")&&!Object.hasOwn(changes,"round")))return;
  const active=combat.combatant?.actor;
  const actors=Object.hasOwn(changes,"round")?[...new Map(combat.turns.filter(turn=>turn.actor)
   .map(turn=>[turn.actor.uuid,turn.actor])).values()]:active?[active]:[];

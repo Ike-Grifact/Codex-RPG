@@ -380,7 +380,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     if(this._draft.second)void this.render();
    })],
    ["updateCombat",Hooks.on("updateCombat",(combat,changes)=>{
-    if(castingFor(this.actor)?.combatId===combat.id&&("turn" in changes||"round" in changes))void this.render();
+    if(changes&&castingFor(this.actor)?.combatId===combat.id&&("turn" in changes||"round" in changes))void this.render();
    })],
    ["canvasReady",Hooks.on("canvasReady",()=>{
     this._lastTargetId=null;
