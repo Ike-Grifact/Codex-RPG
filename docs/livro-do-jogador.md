@@ -2212,7 +2212,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Cada elemento possui manifestações de nível 1 a 6; duas manifestações de elementos diferentes podem compor uma magia de até nível 12, com as habilitações pertinentes. Com Magus, combine até quatro elementos distintos dominados por 1 Coragem na declaração. Nível final = soma dos níveis; elevação temporária de Inteligência = nível final menos 1; preparação natural = nível final. Cada Mana investida na declaração reduz um turno, sem reduzir a elevação; Elemento Primordial Natural (abundância ambiental) reduz no máximo mais um turno por conjuração. Mana de sustentação e de potência não é usada novamente na aceleração. A declaração não conta como espera; turnos efetivamente resolvidos do conflito avançam a preparação, inclusive ações aliadas e inimigas. A magia é disparada ao fim da espera, respeitando intervenções válidas; não concede outra ação gratuita. Role na declaração e mantenha o resultado. Temor residual pode abrir interferência. Ataque válido que iguale ou supere a força da magia (E + piso(T/2)) interrompe a preparação antes da conclusão, independentemente de dano à Vida; recursos já gastos perdidos. Conjurações extraordinárias com múltiplos d20 precisam de uma oportunidade válida de resposta da oposição; sem ataque gratuito.
+Cada elemento possui manifestações com níveis próprios; em Psique, some os níveis dos Pulsos repetidos; duas manifestações de elementos diferentes podem compor uma magia de até nível 12, com as habilitações pertinentes. Com Magus, combine até quatro elementos distintos dominados por 1 Coragem na declaração. Nível final = soma dos níveis; elevação temporária de Inteligência = nível final menos 1; preparação natural = nível final. Cada Mana investida na declaração reduz um turno, sem reduzir a elevação; Elemento Primordial Natural (abundância ambiental) reduz no máximo mais um turno por conjuração. Mana de sustentação e de potência não é usada novamente na aceleração. A declaração não conta como espera; turnos efetivamente resolvidos do conflito avançam a preparação, inclusive ações aliadas e inimigas. A magia é disparada ao fim da espera, respeitando intervenções válidas; não concede outra ação gratuita. Role na declaração e mantenha o resultado. Temor residual pode abrir interferência. Ataque válido que iguale ou supere a força da magia (E + piso(T/2)) interrompe a preparação antes da conclusão, independentemente de dano à Vida; recursos já gastos perdidos. Conjurações extraordinárias com múltiplos d20 precisam de uma oportunidade válida de resposta da oposição; sem ataque gratuito.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2335,47 +2335,46 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 
 
 
-### Psique — domínio da mente
+### Psique — manipulação, mente e percepção
 
-Psique pode ser conjurada sem foco, respeitando seu tempo natural. A Pedra da Alma é um foco compatível com Psique e Sangue, permitindo a aceleração pelas cargas pertinentes; não recupera cargas naturalmente. G1/G2 são instantâneos, G3/G4 têm 2/3 turnos totais e G5 tem tempo natural variável de 2, 4 ou 6 turnos conforme a intensidade dos efeitos combinados, quando habilitados. A Perícia Domínio Mágico continua necessária para conjurar.
+Habilitação: Domínio Mágico. Psique permite manipular matéria, investigar a mente e alterar percepções. Controle dura um turno; manter ocupa ação e Mana integralmente. A Mana comprometida com Escudo Arcano não pode ser reutilizada.
 
-Habilitação: Domínio Mágico.
+| Nível | Manifestação | Aplicação |
+|---|---|---|
+| 1 | Pulso Psíquico | Atrair, repelir, levitar, arremessar e manipular matéria. Começa no peso Leve; admite intensidade acumulável. |
+| 2 | Mentalismo | Investigar informações, Perícias e conhecimentos de outra criatura. |
+| 3 | Ilusão | Alterar a percepção de outra criatura. |
 
-Psique privilegia um alvo por manifestação: concentrar Mana, atrair, repelir, segurar e manipular. Diferencia-se das trajetórias de Ar e dos controles materiais persistentes de Terra. Seus efeitos de controle duram um turno; manter a contenção exige dedicação integral da ação e da Mana, sem agir independentemente. Dano e manipulação imediatos exigem Mana livre de Psique; a Mana comprometida em Escudo Arcano não pode ser usada. Com reserva livre adicional, é possível preservar o escudo e executar uma manifestação imediata, sem conceder uma segunda concentração duradoura geral. A ampliação de alvos usa Mana adicional e dano dividido segundo procedimento em revisão inspirado em Golpe Colossal, sem copiar automaticamente seus bônus. Exemplos autorais: Nv. 2 manipula dois objetos Leves ou produz impacto Médio; Nv. 6 pode derrubar um Gigante mediante teste e defesa aplicáveis, não automaticamente. Demais pesos, alcance, duração exata, custo e distribuição de dano por nível em revisão.
+#### Pulso Psíquico — intensidade e deslocamento
 
-Mentalismo exige Especialização em Disciplina. Use Disciplina + Inteligência + terceira Aptidão pertinente à informação ou ilusão: Destreza para investigar Perícias de um adversário, Apresentação para ilusões, Conhecimento apropriado para extrair informações sobre projeto, receita ou conjuração conhecida pelo alvo. Não concede automaticamente domínio de uma Perícia, projeto, memória inexistente ou controle absoluto. DE e acesso às informações, duração e efeitos específicos em revisão.
+Cada Pulso Psíquico acrescenta um nível à conjuração. Quando concentrados no mesmo alvo, os pulsos elevam a categoria de peso manipulável e acrescentam 1 m de deslocamento por pulso. Dois pulsos podem manipular dois objetos Leves ou um Médio; três podem concentrar-se em um objeto Pesado. O peso natural não classificado fica a critério do Narrador. Deslocamento não é alcance de conjuração, Carga nem dano fixo.
+
+| Intensidade | Peso | Deslocamento máximo |
+|---|---|---|
+| 1 | Leve | 1 m |
+| 2 | Médio | 2 m |
+| 3 | Pesado | 3 m |
+| 4 | Muito Pesado | 4 m |
+
+Declare os alvos e a intensidade de cada Pulso. Enquanto a resolução de múltiplos alvos estiver em revisão, preserve a comparação de E + T válidos às DEs acumuladas, priorizando o principal; o dano integral vai ao principal e os adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor. Mana não concede +1E.
+
+A classificação de peso acima de Muito Pesado, a distribuição de deslocamento e dano entre múltiplos alvos, seus custos de Mana e a sustentação de efeitos simultâneos estão em revisão. Não duplique a inclusão de um alvo pela repetição do Pulso e pela antiga regra de Mana adicional.
+
+O dano psíquico básico é de contusão, de natureza psíquica; um objeto material arremessado por telecinese causa dano físico. Contusão não concede automaticamente manobras de Contundente.
+
+Mentalismo (Nv. 2) e Ilusão (Nv. 3) exigem Especialização em Disciplina. Combine Disciplina + Inteligência + uma Aptidão pertinente: Destreza para investigar Perícias, Conhecimento para projetos, receitas e conjurações conhecidas pelo alvo, ou Apresentação para ilusões. Não concede domínio automático, memórias inexistentes ou controle absoluto. DE, acesso, duração e efeitos específicos estão em revisão.
 
 Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
 A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. A recarga ritual da Pedra da Alma (Fixar Alma) é proibida pelo Tratado. Sua fórmula é conhecida, juntamente com Banimento e Ressurreição. A exceção hospitalar de Ressurreição não autoriza Fixar Alma.
 
-| Nível | Manifestação | Aplicação |
-|---|---|---|
-| 1 | Projeção | Um objeto Muito Leve ou Leve; impacto Leve. |
-| 2 | Telecinese | Dois objetos Leves ou um Médio; impacto Médio. |
-| 3 | Manipulação | Um objeto Pesado; impacto Pesado. |
-| 4 | Levitação | Um objeto Muito Pesado; deslocamento de criaturas grandes. |
-| 5 | Supressão | Grandes massas e estruturas; controle de grande intensidade. |
-| 6 | Domínio | Manipulação extraordinária; pode derrubar um Gigante mediante teste e defesas. |
-
-#### Levitação, empurrão e contusão
-
-A partir do Nv. 3, Psique pode levitar e empurrar um alvo individual. Contra alvo de peso Médio (referência: um humano), o deslocamento máximo é 4 m no Nv. 3, 8 m no Nv. 4, 12 m no Nv. 5 e 16 m no Nv. 6. Cada categoria acima de Médio reduz a distância em 4 m, com mínimo zero. A levitação sustentada exige dedicação integral da ação e da Mana conforme o controle psíquico. Não confundir distância de deslocamento com alcance de conjuração, Carga de inventário ou dano. O peso natural de criaturas sem classificação definida continua a critério do Narrador; não se concede bônus automático de distância a alvos abaixo de Médio enquanto essa interação não for especificada.
-
-| Nível | Médio | Pesado | Muito Pesado |
-|---|---:|---:|---:|
-| 3 | 4 m | 0 m | 0 m |
-| 4 | 8 m | 4 m | 0 m |
-| 5 | 12 m | 8 m | 4 m |
-| 6 | 16 m | 12 m | 8 m |
-
-O dano psíquico básico é de contusão, de natureza psíquica; um objeto material arremessado por telecinese causa dano físico. Contusão não concede automaticamente as manobras de Contundente.
-
-Declare um alvo principal e, por Mana adicional investida, um alvo adicional. Compare E + T válidos às DEs acumuladas progressivamente, priorizando o principal, como em Golpe Colossal. Principal recebe dano integral; adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor. Não há +1E automático por Mana. O controle psíquico dura um turno; sustentá-lo além disso ocupa a ação e a Mana integralmente. Alcance, massa total e custos exatos além dos exemplos permanecem em revisão.
-
 Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e uma manifestação ofensiva Leve sem efeitos custa, no exemplo autoral, 2 Manas Primordiais e 1 Coragem. O escudo imediato não eleva Inteligência e o dano Leve sem elevação segue o cálculo convencional. Se a ofensiva incluir propriedade superior e recorrer a focos, sua elevação de Inteligência também beneficia a proteção na mesma rolagem, mas a preparação da ação conjunta aumenta. Um Escudo de Fogo Nv. 1 oferece resistência a Fogo, não imunidade a dano físico. Se acompanhado de uma magia Nv. 4 com Derreter, preserve o tempo e os custos dessa manifestação; o conjunto só resolve depois da preparação. A distribuição exata das duas Manas entre potência, aceleração e sustentação, e a fórmula final do Escudo Arcano, ficam para a revisão dessa Perícia.
 
+Psique pode ser conjurada sem foco, respeitando o procedimento geral de conjuração; a Pedra da Alma permite aceleração pelas cargas pertinentes.
+
 #### Magias secretas reveladas
+
+Em revisão: identificação das propriedades específicas de Psique nas fórmulas; níveis totais e efeitos extraordinários preservados.
 
 As três magias proibidas de conhecimento revelado são Banimento, Ressurreição e Fixar Alma. As demais magias secretas pertencem ao Narrador. Conhecer a composição não concede habilitação, acesso automático ou autorização. As três exigem Magus para combinar mais de dois elementos. Seus níveis 18 e 17 confirmam exceções ao teto comum de Nv. 12. Custos, teste, preparação exata, limites de uso e contramedidas ainda não definidos; não interpretar o efeito narrativo como acerto automático.
 
