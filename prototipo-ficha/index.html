@@ -9,11 +9,11 @@
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
   <link rel="stylesheet" href="./styles.css?v=20261204-marcial-consulta-final">
-  <script src="./catalog.js?v=20261204-marcial-consulta-final" defer></script>
+  <script src="./catalog.js?v=20261206-compra-focos" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261206-conjuracao-modular" defer></script>
+  <script src="./app.js?v=20261206-compra-focos" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -478,11 +478,11 @@
               <button type="button" class="fp-primary-btn" data-action="trade-buy">Comprar por VT</button><button type="button" class="fp-secondary" data-action="trade-buy-equip">Comprar e empunhar</button>
             </div>
             <div id="trade-purchase-load" class="fp-trade-load-preview" aria-live="polite"><small>Escolha um equipamento para visualizar a carga após a compra.</small></div>
-            <small>Preços e alcances sugeridos para playtest. A compra usa recursos reais na ficha, descontando primeiro o recurso escolhido e depois os demais.</small>
+            <small>Preços e alcances sugeridos para playtest. Para comprar um foco pronto, selecione o modelo, confirme o elemento e o preço total com a mesa. A compra usa o saldo real e registra o item no inventário.</small>
           </div>
           <div class="fp-trade-shop" id="stone-shop" aria-label="Pedras elementais">
             <h4>Pedras Elementais — compra por VT restante</h4>
-            <p class="fp-muted">DEFINIDO: pedras comuns custam igualmente; Veneno, Sagrado e Trevas custam exatamente 3× o valor de cada pedra comum. Sangue (Pedra da Alma) não pode ser comprado no nível 1. Valores exatos de VT ainda PENDENTES.</p>
+            <p class="fp-muted">Pedras de Fogo, Água, Ar, Terra e Sagrado. Para playtest, Sagrado usa a faixa de 3× a comum; preços devem ser confirmados pela mesa. Psique, Veneno e Trevas não possuem pedras elementais independentes; Pedra da Alma não é comprável no nível 1.</p>
             <div class="fp-trade-shop-grid">
               <label>Pedra <select id="stone-element"><option value="">Escolha uma pedra</option></select></label>
               <label>Preço-base comum de playtest em VT <input type="number" id="stone-price-common" data-stone-price="common" min="1" max="3333" placeholder="Definir em mesa"></label>
