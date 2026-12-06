@@ -3,13 +3,13 @@ import {advancementPlan,creationMissing} from "./advancement.mjs";
 import {starterPurchasePlan,xpLedger,lifeMax} from "./rules.mjs";
 import {armorFits} from "./equipment-logic.mjs";
 import {racialChoicesComplete} from "./races.mjs";
-import {purchaseItemsPlan,startingResources,walletValue,RESOURCE_NAMES} from "./equipment-workflow.mjs";
+import {purchaseItemsPlan,startingWealth,walletValue} from "./equipment-workflow.mjs";
 
 export function newCharacterDraft(){
  return {
   step:0,identity:{name:"",concept:"",race:"humano",element:"",virtue:"",personality:"",img:""},
   starter:{attribute:"",training:""},confirmed:"",advances:[],
-  allocation:Object.fromEntries(Object.keys(RESOURCE_NAMES).map(key=>[key,4])),
+  allocation:null,
   preferredResource:"ervas",orders:[],
  };
 }
@@ -55,18 +55,20 @@ export function characterBuild(draft){
 }
 
 export function characterInventory(draft,system=creationIdentity(draft).system){
- let items=startingResources(draft.allocation);
- const resourceCount=items.length;
+ let items=startingWealth(draft.allocation);
+ const purchases=[];
  for(const order of draft.orders){
-  const {items:next}=purchaseItemsPlan(items,{...order,preferredResource:order.preferredResource??draft.preferredResource});
+  const index=items.length;
+  const {items:next,purchased}=purchaseItemsPlan(items,{...order,preferredResource:order.preferredResource??draft.preferredResource});
   items=next;
-  const item=items.at(-1);
+  const item=purchased[0];
   item.system.equipped=order.equipped===true&&(item.system.kind!=="armor"||armorFits(system,item));
   if(item.system.equipped&&item.system.kind==="armor"){
-   for(const previous of items.slice(resourceCount,-1).filter(row=>row.system.kind==="armor"))previous.system.equipped=false;
+   for(const previous of items.slice(0,index).filter(row=>row.system.kind==="armor"))previous.system.equipped=false;
   }
+  purchases.push(index);
  }
- return {items,purchases:items.slice(resourceCount),vt:walletValue({items})};
+ return {items,purchases:purchases.map(index=>items[index]),vt:walletValue({items})};
 }
 
 export function completeCharacterDraft(draft){

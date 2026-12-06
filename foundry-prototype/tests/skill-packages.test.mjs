@@ -21,13 +21,13 @@ test("calcula fontes, custos e Perícias intermediárias dos sete pacotes solici
  const snapshot=structuredClone(system);
  const cases=[
   ["fogo",4,[],{inteligencia:1,armas_conjuracao:1}],
-  ["furtividade-avancada",10,["furtividade"],{furtividade:2,destreza:2,agilidade:1}],
+  ["furtividade-avancada",14,["furtividade"],{furtividade:3,destreza:2,agilidade:1}],
   ["criar-antidoto",15,["criar-veneno"],{inteligencia:2,alquimia:2,medicina:2,artesao:1}],
-  ["mestre",26,["criar-item-foco-magia","improviso","vento"],{inteligencia:3,destreza:3,armas_conjuracao:3,artesao:1}],
+  ["mestre",24,["criar-item-foco-magia","improviso","vento"],{inteligencia:3,destreza:3,armas_conjuracao:3}],
   ["olhos-de-aguia",17,["armas-longo-alcance"],{destreza:3,armas_conjuracao:3}],
-  ["invocacao-elemental",11,["criar-item-foco-magia","domar-criatura-pequena"],{inteligencia:1,influencia:2,armas_conjuracao:1,artesao:1}],
-  ["pericia-druidica",8,["criar-item-foco-magia","terra"],
-   {inteligencia:1,armas_conjuracao:1,artesao:1}],
+  ["invocacao-elemental",9,["criar-item-foco-magia","domar-criatura-pequena"],{inteligencia:1,influencia:2,armas_conjuracao:1}],
+  ["pericia-druidica",6,["criar-item-foco-magia","terra"],
+   {inteligencia:1,armas_conjuracao:1}],
  ];
  for(const [id,cost,intermediates,increases] of cases){
   const p=plan(id,system);
@@ -69,7 +69,7 @@ test("a cor acompanha o plano inteiro e a reserva de formação, com orçamento 
  assert.equal(plan("armas-leves").status,"potential");
  assert.equal(plan("armas-leves",{...green,skills:["armas-leves"]}).status,"owned");
  const unfunded=plan("pericia-druidica",build({creationBudget:0}));
- assert.equal(unfunded.cost,8);
+ assert.equal(unfunded.cost,6);
  assert.equal(unfunded.status,"locked");
  assert.match(unfunded.blocker,/XP insuficiente/);
  const creation=build({attributes:{forca:3,influencia:3,agilidade:0}});

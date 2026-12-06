@@ -6,7 +6,7 @@ import {generateRuneFaces} from "../scripts/rune-faces-generator.mjs";
 import {mkdtempSync,readdirSync,readFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {buildPool, FACES, resolveRoll, xpLedger} from "../module/rules.mjs";
+import {buildPool, FACES, CRITICAL_FACES, resolveRoll, xpLedger} from "../module/rules.mjs";
 
 test("converte a ficha exportada com seu inventário e recursos de troca", () => {
   const [draft] = importSiteData({
@@ -72,7 +72,7 @@ test("Dice So Nice usa as faces atuais e anima a mesma pilha para toda a mesa", 
    assert.deepEqual(presets.find(preset => preset.type === "d10").labels,faceImageLabels(10));
   assert.equal(colorsets.length,1);
   assert.equal(colorsets[0].background,"#181a1d");
-  assert.deepEqual(faceLabels(10)[9],"ᛋᛋ ᚨ");
+  assert.deepEqual(faceLabels(10)[6],"ᛋᛋ");
   for (const [sides, faces] of Object.entries(FACES)) {
     const labels = faceLabels(sides);
     assert.equal(labels.length, Number(sides));
@@ -81,7 +81,7 @@ test("Dice So Nice usa as faces atuais e anima a mesma pilha para toda a mesa", 
       assert.equal(label, ["ᛋ".repeat(e),"ᚨ".repeat(a),"ᚦ".repeat(p)].filter(Boolean).join(" ")||" ");
       assert.ok(!label.endsWith(".png"),"Rótulos rúnicos Unicode continuam disponíveis para depuração");
       assert.match(faceImageLabels(sides)[i],/assets\/dice\/runes\/e\d+-a\d+-p\d+(?:-max)?\.png$/);
-      assert.equal(faceImageLabels(sides)[i].endsWith("-max.png"),i===faces.length-1);
+      assert.equal(faceImageLabels(sides)[i].endsWith("-max.png"),i+1===CRITICAL_FACES[sides]);
     });
   }
   const user = {id: "player"};
@@ -102,19 +102,20 @@ test("Dice So Nice usa as faces atuais e anima a mesma pilha para toda a mesa", 
   assert.equal(calls.length, 1);
 });
 
-test("o empacotamento gera 21 texturas rúnicas e cinco faces máximas douradas",()=>{
+test("o empacotamento gera as texturas rúnicas, destacando somente as faces críticas",()=>{
  const target=mkdtempSync(join(tmpdir(),"codex-runas-"));
  try{
-  assert.equal(generateRuneFaces(target),26);
+  const count=generateRuneFaces(target);
   const files=readdirSync(target);
-  assert.equal(files.length,26);
-  assert.ok(files.includes("e2-a1-p0.png"));
-  const image=readFileSync(join(target,"e2-a1-p0.png"));
+  assert.equal(files.length,count);
+  for(const url of Object.keys(FACES).flatMap(sides=>faceImageLabels(sides)))assert.ok(files.includes(url.split('/').at(-1)));
+  assert.ok(files.includes("e2-a1-p1.png"));
+  const image=readFileSync(join(target,"e2-a1-p1.png"));
   assert.deepEqual([...image.subarray(0,8)],[137,80,78,71,13,10,26,10]);
   assert.equal(image.readUInt32BE(16),256);
   assert.equal(image.readUInt32BE(20),256);
   assert.ok(image.includes(Buffer.from([38,122,69,35,105,187,84,33,118,221,225,232])));
-  const maximum=readFileSync(join(target,"e2-a1-p0-max.png"));
+  const maximum=readFileSync(join(target,"e2-a0-p0-max.png"));
   assert.ok(maximum.includes(Buffer.from([215,188,136])));
   assert.notDeepEqual(maximum,image);
  }finally{rmSync(target,{recursive:true,force:true});}

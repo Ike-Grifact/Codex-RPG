@@ -22,7 +22,8 @@ test("confirmar formação compra os dois graus de uma vez e o rascunho é reexe
  assert.equal(actor.system.attributes.agilidade,1);
  assert.equal(actor.system.practices.armas_conjuracao,1);
  assert.equal(xpLedger(actor.system).left,11);
- assert.equal(actor.items.length,5);
+ assert.equal(actor.items.length,1);
+ assert.equal(actor.items[0].system.quantity,25);
  assert.deepEqual(completeCharacterDraft(draft),actor);
  draft.starter.attribute="vigor";
  assert.throws(()=>completeCharacterDraft(draft),/Confirme/);
@@ -32,7 +33,7 @@ test("origem gratuita e custos raciais afetam a escolha explícita sem alterar a
  const draft=start("lucker_sangue");
  assert.equal(creationStarter(draft).cost,3);
  const base=actorData("character",draft.identity).system;
- assert.equal(starterPurchasePlan(base,"forca","practice","armas_conjuracao").cost,2);
+ assert.equal(starterPurchasePlan(base,"forca","practice","armas_conjuracao").cost,3);
  draft.starter.attribute="vigor";
  draft.starter.training="practice:apresentacao";
  assert.equal(creationStarter(draft).cost,3);

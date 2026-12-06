@@ -1,0 +1,24 @@
+/* Codex RPG — um livro, duas seções; cabeçalho persistente na leitura web. */
+html.codex-unified-book{--codex-header-height:80px;scroll-padding-top:calc(var(--codex-header-height) + 12px)}
+.codex-unified-book body>.site-header{position:sticky;top:0;z-index:80;background:var(--bg);box-shadow:0 2px 12px #0002}
+.codex-unified-book .book-shell>.toc{top:calc(var(--codex-header-height) + 12px);max-height:calc(100vh - var(--codex-header-height) - 24px)}
+.codex-unified-book .book-content [id],.codex-unified-book #jogador{scroll-margin-top:8px}
+.book-quick-nav{display:none}
+.codex-unified-book .book-quick-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 13px;color:var(--muted);border-radius:8px;font-size:.85rem;text-decoration:none}
+.codex-unified-book .book-quick-nav a.active,.codex-unified-book .book-quick-nav a:hover{background:var(--surface2);color:var(--ink)}
+.codex-unified-book .book-quick-nav a.active{box-shadow:inset 0 -2px var(--accent)}
+.codex-unified-book .book-quick-nav a:focus-visible,.codex-unified-book .site-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media screen and (max-width:1250px){
+ .codex-unified-book .book-quick-nav{display:flex;gap:4px;align-items:center}
+ .codex-unified-book .site-header .site-nav.open{max-height:calc(100dvh - var(--codex-header-height) - 12px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media screen and (max-width:720px){
+ html.codex-unified-book{--codex-header-height:116px}
+ html.codex-unified-book.book-mobile-ready{scroll-padding-top:calc(var(--codex-header-height) + 60px)}
+ .codex-unified-book body>.site-header{height:auto;gap:6px 8px;padding-block:6px}
+ .codex-unified-book .book-quick-nav{order:4;flex:1 0 100%;justify-content:center;padding-top:3px;border-top:1px solid var(--line)}
+ .codex-unified-book .book-quick-nav a{flex:1;min-height:36px;max-width:220px}
+ .codex-unified-book .book-mobile-toggle{top:var(--codex-header-height);z-index:19}
+ .codex-unified-book .book-shell>.toc{position:static;max-height:none}
+}
+@media print{.book-quick-nav{display:none!important}html.codex-unified-book{scroll-padding-top:0}.codex-unified-book body>.site-header{display:none!important}}

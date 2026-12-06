@@ -1,6 +1,6 @@
 import {G1_CATALOG} from "./catalog.mjs";
 
-const previousMaxima = {"muito-leve": [3], leve: [7, 10], medio: [12, 15], pesado: [17, 20]};
+const previousMaxima = {"muito-leve": [3], leve: [5, 7, 10], medio: [12, 15], pesado: [17, 20]};
 const previousClothingDescription = "Armadura Muito Leve G1 com Integridade 3 (corrigido); mantém +2 DE.";
 
 export function catalogArmorMigration(item) {

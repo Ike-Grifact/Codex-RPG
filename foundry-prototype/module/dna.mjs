@@ -6,7 +6,7 @@ import {openSkillDefinition} from './compendium-data.mjs';
 import {escapeHTML as esc} from "./roll-engine.mjs";
 import {dieSvg} from "./dice-icons.mjs";
 import {iconBase,iconMarkup,skillIconId} from "./iconography.mjs";
-import {RACES,PURE_ELEMENTS,RUNE_ELEMENTS,usesRacialRules,racialChoicesComplete,racialGrants,allOwnedSkills,skillNameFor,isRuna} from "./races.mjs";
+import {RACES,RUNE_ELEMENTS,usesRacialRules,racialChoicesComplete,racialGrants,allOwnedSkills,skillNameFor,isRuna} from "./races.mjs";
 
 import {canUseTechnique} from "./techniques.mjs";
 import {summonPlan} from "./summon-planning.mjs";
@@ -334,7 +334,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   this.refresh();
   const map=this.element.querySelector("[data-dna-map]");
   if(this.listMode)return;
-  window.CodexGeneGraph.reveal(map,this.selected);
+  window.CodexGeneGraph.reveal?.(map,this.selected);
   map.querySelector('.fp-gene-skill[data-gene-id="'+CSS.escape(this.selected)+'"]')?.focus({preventScroll:true});
  }
  static async declareTechnique(){
@@ -389,13 +389,10 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   const choices=(list,current)=>'<option value="">Escolha</option>'+list.map(([id,name])=>
    '<option value="'+esc(id)+'"'+(current===id?" selected":"")+'>'+esc(name)+'</option>').join("");
   const meta=Object.hasOwn(RACES,draft.race)?RACES[draft.race]:null;
-  const pureLocked=stored.race==="lucker_puro"&&!this.actor.getFlag(ns,"creationPending");
-  const field=(id,label,list,value)=>'<label>'+label+'<select data-origin-element="'+id+'"'+
-   (id==="pure"&&pureLocked?" disabled":"")+'>'+choices(list,value)+'</select></label>';
-  const elements=draft.race==="lucker_puro"?field("pure","Elemento inicial",PURE_ELEMENTS,draft.pureElement):
-   draft.race==="runa_espinhos"?field(0,"Elemento inicial",RUNE_ELEMENTS,draft.runeElements[0]):"";
+  const elements=draft.race==="runa_espinhos"?
+   '<label>Essência corporal<select data-origin-element="0">'+choices(RUNE_ELEMENTS,draft.runeElements[0])+'</select></label>':"";
   const favors=meta?.favored.map(key=>gradeDetails(system,"attribute",key).name)??[];
-  const notice=favors.length?'<p>G1 gratuito · '+esc(favors.join(" e "))+'</p>':"";
+  const notice=favors.length?'<p>XP reduzido · '+esc(favors.join(" e "))+'</p>':"";
   panel.innerHTML=(canEdit?'<fieldset'+(locked?" disabled":"")+'><legend>Origem / Raça</legend>'+
    '<label>Linhagem<select data-origin-race>'+choices(Object.entries(RACES).map(([id,row])=>[id,row.name]),draft.race)+'</select></label>'+
    elements+'<button type="button" data-action="saveOrigin">Salvar origem</button></fieldset>':
@@ -403,8 +400,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
    (meta?'<p>'+esc(meta.description)+'</p>'+notice:"")+
    (stored.race==="humano"?'<button type="button" data-action="perseverance"'+(locked||system.perseverancaUsed?" disabled":"")+
     '>'+ (system.perseverancaUsed?"Perseverança usada":"Marcar uso da Perseverança")+'</button>':"")+
-   (isRuna(system)?'<p><strong>Escudo Rúnico</strong> · '+(system.runeShieldFreeUsed?"Uso diário gasto. Próxima ativação custa 1 Coragem.":"Uma ativação gratuita disponível.")+'</p>'+
-    (game.user.isGM&&system.runeShieldFreeUsed?'<button type="button" data-action="resetRuneShield"'+(locked?" disabled":"")+'>Renovar uso diário</button>':""):"");
+   (isRuna(system)?'<p><strong>Explosão Rúnica</strong> · Consulte o verbete para resolver na mesa.</p>':"");
  }
  static async saveOrigin(){
   const root=this.element.querySelector(".codex-dna-root");

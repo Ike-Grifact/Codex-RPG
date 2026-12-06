@@ -1,6 +1,7 @@
 import test from "node:test";
+import "./armor-integrity.test.mjs"; // Inclui regressões de armadura no CI do Criar Conflito.
 import assert from "node:assert/strict";
-import {blank,normalize,stats,dice,ledger,encounterSummary,remainingKinds,WEIGHT,quickHumanoid,KINDS,isHumanoidKind,SKILLS,normalizeCompanions,companionEncounterXP} from "./rules.mjs";
+import {blank,normalize,stats,dice,ledger,encounterSummary,remainingKinds,WEIGHT,quickHumanoid,KINDS,isHumanoidKind,SKILLS,canBuyDomarMedium,canBuyDomarGrande,normalizeCompanions,companionEncounterXP} from "./rules.mjs";
 
 test("Criaturas comuns têm d6 por grau 1; extraordinários d10",()=>{
  const animal=blank("criatura"),monster=blank("monstro");
@@ -13,12 +14,12 @@ test("Criaturas comuns têm d6 por grau 1; extraordinários d10",()=>{
  assert.deepEqual(dice(monster,"agilidade"),[10,10]);
  assert.equal(ledger(monster).spent,10);
 });
-test("Humanoide utiliza 20 XP experimentais mais XP extra; Formação compartilhada",()=>{
+test("Humanoide utiliza 15 XP compartilhados mais XP extra; Formação compartilhada",()=>{
  const h=blank("humanoide");
  h.attributes.forca=1;h.practices.atletismo=1;
  assert.deepEqual({spent:ledger(h).spent,grant:ledger(h).grant,remaining:ledger(h).remaining},
-  {spent:3,grant:20,remaining:17});
- h.xp=4;assert.equal(ledger(h).grant,24);
+  {spent:3,grant:15,remaining:12});
+ h.xp=4;assert.equal(ledger(h).grant,19);
 });
 test("Monstro tem Vida, DE e teto local por grau, retenção condicionada",()=>{
  const m=blank("monstro");m.attributes.forca=2;m.attributes.vigor=1;
@@ -40,9 +41,9 @@ test("Pavor público é independente do local, teto 2 + jogadores",()=>{
 });
 test("Carga informa quantidades alternativas leves, médias e pesadas",()=>{
  const h=blank("humanoide");
- assert.deepEqual(remainingKinds(h),{leve:8,medio:2,pesado:1});
+ assert.deepEqual(remainingKinds(h),{leve:8,medio:4,pesado:2});
  h.items.push({id:"x",name:"Espada",weight:WEIGHT.medio,qty:1});
- assert.deepEqual(remainingKinds(h),{leve:4,medio:1,pesado:0});
+ assert.deepEqual(remainingKinds(h),{leve:6,medio:3,pesado:2});
 });
 test("Importação saneia campos e impede grau/capacidade fora do limite",()=>{
  const t=normalize({kind:"monstro",name:"Dragão",threatGrade:99,
@@ -59,11 +60,11 @@ test("Humano comum rápido começa com investimento mínimo, saldo livre e Perí
  assert.equal(t.attributes.forca,1);
  assert.equal(t.practices.armas_conjuracao,1);
  assert.deepEqual({spent:ledger(t).spent,grant:ledger(t).grant,remaining:ledger(t).remaining},
-  {spent:3,grant:20,remaining:17});
+  {spent:3,grant:15,remaining:12});
  assert.equal(t.life,stats(t).life);
  assert.deepEqual(t.skills,[]);
  t.skills.push("armas-leves");
- assert.equal(ledger(t).remaining,15);
+ assert.equal(ledger(t).remaining,10);
  const restored=normalize(t);
  assert.equal(restored.skills.includes("armas-leves"),true);
  assert.equal(restored.practices.armas_conjuracao,1);
@@ -85,7 +86,7 @@ test("NPC DNA conserva Combate e Armas 1 com XP oficial da Ficha",()=>{
  assert.deepEqual(copy.skills,["combate","armas"]);
  assert.equal(ledger(copy).skills,3);
  assert.equal(ledger(copy).spent,6);
- assert.equal(ledger(copy).remaining,14);
+ assert.equal(ledger(copy).remaining,9); // 15 XP iniciais menos 6 investidos
 });
 
 
@@ -98,7 +99,7 @@ test("Os três tipos novos de ameaça possuem custos distintos sem alterar hist�
  assert.equal(ledger(hybrid).attrs,2);
  assert.deepEqual(dice(beast,"forca"),[10]);
  assert.deepEqual(dice(hybrid,"forca"),[6],"Tabela de XP não inventa dado extraordinário para Humanoide Monstro");
- assert.equal(ledger(human).grant,20);
+ assert.equal(ledger(human).grant,15);
  assert.equal(ledger(hybrid).grant,0,"Orçamento monstruoso é fornecido pelo Narrador, não gera 20 XP automáticos");
  assert.equal(ledger(beast).grant,0);
  human.practices.atletismo=1;hybrid.practices.atletismo=1;
@@ -205,12 +206,12 @@ test("Concentração Refinada custa 1 XP no catálogo de humanoides, sem nova co
  assert.equal(item.length,1);
  assert.equal(item[0].cost,1);
  assert.ok(item[0].detail.includes("Disciplina 2"));
- assert.ok(item[0].detail.includes("8 metros"));
+ assert.match(item[0].detail,/8 m/);
  assert.equal(SKILLS.some(x=>x.id==="antecipacao"),false);
  const npc=blank("humanoide");npc.practices.armas_conjuracao=2;
  npc.skills=["concentracao-refinada"];
  assert.equal(ledger(npc).skills,1);
- assert.equal(ledger(npc).spent,9); // Disciplina 2 (8 XP acumulados) + Perícia 1 XP.
+ assert.equal(ledger(npc).spent,5); // Disciplina 2 (4 XP na ficha atual) + Perícia 1 XP.
  const restored=normalize(npc);
  assert.ok(restored.skills.includes("concentracao-refinada"));
 });
@@ -222,7 +223,7 @@ test("Olhos de Águia: custo 1 XP e descrição exige Destreza 3, Disciplina 3 e
  assert.equal(perks[0].cost,1);
  assert.match(perks[0].detail,/Destreza 3/);
  assert.match(perks[0].detail,/Disciplina 3/);
- assert.match(perks[0].detail,/OU Armas de Fogo/);
+ assert.match(perks[0].detail,/OU (?:Perícia em )?Armas de Fogo/);
  assert.match(perks[0].detail,/8 m/);
  const npc=blank("humanoide");
  npc.attributes.destreza=3;
@@ -231,4 +232,53 @@ test("Olhos de Águia: custo 1 XP e descrição exige Destreza 3, Disciplina 3 e
  const actual=ledger(npc);
  assert.equal(actual.skills,4); // 3 XP em Armas de Fogo + 1 XP em Olhos de Águia.
  assert.equal(normalize(npc).skills.includes("olhos-de-aguia"),true);
+});
+
+test("Domar Média exige Domar Pequena e Influência 3, Inteligência 1, Apresentação 1",()=>{
+ const t=blank("humanoide");
+ t.attributes.influencia=3;t.attributes.inteligencia=1;t.practices.apresentacao=1;
+ assert.equal(canBuyDomarMedium(t),false);
+ t.skills=["domar-criatura-pequena"];
+ assert.equal(canBuyDomarMedium(t),true);
+ assert.equal(SKILLS.find(x=>x.id==="domar-criatura-media")?.cost,1);
+ assert.match(SKILLS.find(x=>x.id==="domar-criatura-media")?.detail||"",/Domar Criatura Pequena/);
+ t.attributes.influencia=2;assert.equal(canBuyDomarMedium(t),false);
+ t.attributes.influencia=3;t.practices.apresentacao=0;assert.equal(canBuyDomarMedium(t),false);
+});
+
+test("Domar Grande exige explicitamente Pequena, Média e Apresentação 2, sem novas cobranças",()=>{
+ const t=blank("humanoide");
+ t.attributes.influencia=4;t.attributes.inteligencia=1;t.practices.apresentacao=2;
+ assert.equal(canBuyDomarGrande(t),false,"não pode comprar Grande sem antecedente");
+ t.skills=["domar-criatura-pequena"];
+ assert.equal(canBuyDomarGrande(t),false,"falta Média");
+ t.skills=["domar-criatura-media"];
+ assert.equal(canBuyDomarGrande(t),false,"falta Pequena");
+ t.skills=["domar-criatura-pequena","domar-criatura-media"];
+ assert.equal(canBuyDomarGrande(t),true);
+ assert.equal(SKILLS.find(x=>x.id==="domar-criatura-grande")?.cost,1);
+ assert.match(SKILLS.find(x=>x.id==="domar-criatura-grande")?.detail||"",/Domar Criatura Pequena/);
+ assert.match(SKILLS.find(x=>x.id==="domar-criatura-grande")?.detail||"",/Domar Criatura Média/);
+ t.attributes.influencia=3;assert.equal(canBuyDomarGrande(t),false);
+ t.attributes.influencia=4;t.practices.apresentacao=1;assert.equal(canBuyDomarGrande(t),false,"Grande exige Apresentação 2");
+ t.practices.apresentacao=0;assert.equal(canBuyDomarGrande(t),false);
+});
+
+
+test("v0.149: humanoides usam 2 + piso((AGI+VIG)/2), sem Atletismo; monstros preservados",()=>{
+ const h=blank("humanoide");
+ h.attributes.agilidade=1;h.attributes.destreza=2;h.attributes.vigor=3;h.practices.atletismo=3;
+ assert.equal(stats(h).de,4);
+ const hm=blank("humanoide-monstro");
+ hm.attributes.agilidade=1;hm.attributes.destreza=2;hm.attributes.vigor=3;hm.practices.atletismo=3;
+ assert.equal(stats(hm).de,4);
+ const m=blank("monstro");
+ m.attributes.agilidade=1;m.attributes.destreza=2;m.attributes.vigor=3;
+ assert.equal(stats(m).de,2);
+});
+
+test("Nova escala: categorias antigas são convertidas em Cargas sem mudar peso de combate",()=>{
+ const h=normalize({kind:"humanoide",attributes:{forca:2,vigor:1},items:[{name:"Pequenos",weight:.0125,qty:2},{name:"Espada",category:"medio",weight:.5,qty:1},{name:"Montante",category:"pesado",weight:1,qty:1}]});
+ assert.equal(stats(h).capacity,10);assert.equal(stats(h).used,6);
+ assert.equal(h.items[2].category,"pesado");assert.equal(normalize(h).items[2].load,3);
 });

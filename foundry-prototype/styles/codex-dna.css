@@ -27,7 +27,8 @@
 }
 .codex-dna-map text{fill:var(--cx-text);font-family:Inter,system-ui,sans-serif}
 .codex-dna-map .fp-gene-column-title{fill:var(--cx-gold);font-size:24px;font-weight:750}
-.codex-dna-map .fp-gene-card-title,.codex-dna-map .fp-gene-node-label{font-size:17px;font-weight:650}
+.codex-dna-map .fp-gene-card-title{font-size:17px;font-weight:650}
+.codex-dna-map .fp-gene-node-label{font-size:14px;font-weight:650}
 .codex-dna-map .fp-gene-card-grade,.codex-dna-map .fp-gene-die-name{font-size:13px}
 .codex-dna-map .fp-gene-node{cursor:pointer}
 .codex-dna-map .fp-gene-card-fill{fill:var(--cx-panel2);stroke:var(--cx-line);stroke-width:2px}

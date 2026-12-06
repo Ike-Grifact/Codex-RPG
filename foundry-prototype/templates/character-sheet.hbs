@@ -43,8 +43,10 @@
     </div>
   </header>
 
+  {{#if codex.mana.max}}<p class="codex-mana"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""> Mana Primordial · {{codex.mana.available}} / {{codex.mana.max}}</p>{{/if}}
   {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
-    <p>Conjuração G{{codex.castingPending.grade}} em preparação · {{codex.castingPending.turns}} turnos</p>
+    <p>Conjuração · Nv. {{codex.castingPending.grade}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos</p>
+    {{#if codex.castingPending.modern}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}
     {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Confirmar efeito</button>
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
@@ -103,7 +105,7 @@
     </section>
     <section id="{{codex.appId}}-vital-movement" class="codex-vital-detail" data-vital-panel="movement" hidden>
       <h3>Deslocamento</h3>
-      <p><strong>{{codex.movement}} m</strong> · 8 m + Agilidade + Atletismo ÷ 3 (graus completos)</p>
+      <p><strong>{{codex.movement}} m</strong>{{#if codex.standardLoad}} · 8 m + ⌊(Agilidade + Destreza) ÷ 2⌋{{#if codex.overloaded}} · metade por sobrecarga{{/if}}{{/if}}</p>
     </section>
     {{#unless codex.attributesOnly}}
     <section id="{{codex.appId}}-vital-courage" class="codex-vital-detail" data-vital-panel="courage" hidden>
@@ -132,9 +134,9 @@
       <h3>Peso da armadura e carga</h3>
       <p>Peso da armadura · <strong>{{codex.armorWeight}}</strong></p>
       <p>Carga transportada · {{codex.loadText}}</p>
-      <p>Capacidade · 1 + ⌊(Força + Vigor + Atletismo) ÷ 3⌋</p>
-      <p>Espaço restante: {{codex.loadFree}} Alto · {{codex.carryClasses.leve}} Leves · {{codex.carryClasses.medio}} Médios · {{codex.carryClasses.pesado}} Pesados</p>
-      {{#if codex.overloaded}}<p class="codex-warning">Sobrecarga anotada.</p>{{/if}}
+      {{#if codex.standardLoad}}<p>Capacidade · 8 + Força + ⌊Vigor ÷ 2⌋ ({{codex.bodyCapacity}} no corpo + 3 na mochila)</p>{{/if}}
+      <p>Espaço restante · {{codex.loadFree}}</p>
+      {{#if codex.overloaded}}<p class="codex-warning">Sobrecarga{{#if codex.standardLoad}} · −2E nos testes e metade do deslocamento{{/if}}.</p>{{/if}}
     </section>
   </div>
 
@@ -164,16 +166,6 @@
       <button type="button" data-action="sheetPage" data-page="play">Ver fontes na ficha</button>
     </div>
 
-    {{#if codex.pureChoices}}
-    <fieldset class="codex-starter-fields" data-pure-choice>
-      <legend>Elemento inicial do Lucker Puro</legend>
-      <label>Perícia elemental gratuita<select required>
-        <option value="">Escolha um elemento</option>
-        {{#each codex.pureChoices}}<option value="{{id}}">{{name}}</option>{{/each}}
-      </select></label>
-      <button type="button" data-action="regularizePure" class="codex-primary">Confirmar elemento</button>
-    </fieldset>
-    {{/if}}
     {{#unless codex.attributesOnly}}
     <section class="codex-owned-skills">
       <h3>Perícias adquiridas</h3>
@@ -271,6 +263,8 @@
           {{#if @root.codex.editing}}
           <div class="codex-source-static"><strong class="codex-source-name">{{this.label}}</strong>{{#if this.xpLabel}}<small>{{this.xpLabel}}</small>{{/if}}<span class="codex-dice-strip">{{#each this.dice}}<span class="codex-small-die" title="d{{this.sides}}">{{{this.icon}}}<b>d{{this.sides}}</b></span>{{/each}}</span></div>
           <div class="codex-grade"><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="-1">−</button><b>{{this.grade}}</b><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="1">+</button></div>
+          {{#if this.canUpgrade}}<button type="button" data-action="convertMonsterDie" data-key="{{this.key}}" data-expected="{{this.upgrades}}" data-delta="1">d12 → d20 · 60 XP</button>{{/if}}
+          {{#if this.upgrades}}<button type="button" data-action="convertMonsterDie" data-key="{{this.key}}" data-expected="{{this.upgrades}}" data-delta="-1">Devolver conversão d20</button>{{/if}}
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
@@ -345,7 +339,7 @@
         <div><small>BASE</small>{{#if codex.prepare.lockedDiscipline}}<strong>Disciplina</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.baseName}}</strong>{{else}}
           <select data-roll-source="base" aria-label="Fonte base">{{#each codex.prepare.baseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
         <div><small>{{#if codex.prepare.lockedDiscipline}}ATRIBUTO{{else}}2ª FONTE{{/if}}</small>
-          {{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.secondName}}</strong>{{else}}<select data-roll-source="second" aria-label="Segunda fonte">{{#each codex.prepare.secondOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}</div>
+          {{#if codex.prepare.lockedIntelligence}}<strong>Inteligência</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.secondName}}</strong>{{else}}<select data-roll-source="second" aria-label="Segunda fonte">{{#each codex.prepare.secondOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
         {{#if codex.prepare.complementOptions.length}}<div><small>COMPLEMENTO</small>
           {{#if codex.prepare.repeatedDiscipline}}<strong>Disciplina</strong>{{else}}
           <select data-roll-source="complement" aria-label="Complemento"><option value="">Nenhum</option>{{#each codex.prepare.complementOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
@@ -359,33 +353,21 @@
         {{#each codex.prepare.equipmentOptions}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
        </select>{{#if codex.prepare.effectiveRange}}<small>Alcance efetivo {{codex.prepare.effectiveRange}} m</small>{{/if}}</label>
        {{/unless}}{{/if}}
-       {{#if codex.prepare.casting}}
-       <label>Elemento<select data-roll-option="element">{{#each codex.prepare.elements}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-       {{#if codex.prepare.magic.foci}}
-       <label>Foco<select data-roll-option="focusId">
-        <option value="">Sem foco</option>
-        {{#each codex.prepare.magic.foci}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} · {{charges}}/{{grade}} cargas</option>{{/each}}
-       </select></label>
-       {{/if}}
-       <label>Grau da magia<select data-roll-option="magicGrade">{{#each codex.prepare.magic.grades}}<option value="{{value}}" {{#if selected}}selected{{/if}}>G{{value}}</option>{{/each}}</select></label>
        {{#with codex.prepare.magic}}
-        {{#if fullMagic}}
-        <label>Segundo elemento <select data-roll-option="magicSecondElement"><option value="">Escolha outro elemento</option>
-         {{#each secondElements}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-        {{#if secondFoci}}<label>Segundo foco <select data-roll-option="magicSecondFocusId"><option value="">Sem segundo foco</option>
-         {{#each secondFoci}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} · {{charges}} cargas</option>{{/each}}</select></label>{{/if}}
-        <p>Mistura G4 · 1 Antecipar e 2 {{@root.codex.resourceName}}.</p>
-        {{/if}}
-        {{#if maxCharges}}<label>Cargas para acelerar<input type="number" min="0" max="{{maxCharges}}" step="1" value="{{charges}}" data-roll-option="magicCharges"></label>{{/if}}
-        {{#if hasFocus}}<label class="codex-check"><input type="checkbox" data-roll-option="magicAmplify" {{#if amplify}}checked{{/if}}> Amplificar com foco (+1 {{@root.codex.resourceName}})</label>{{/if}}
-        {{#if confirmGrade}}<label class="codex-check"><input type="checkbox" data-roll-option="magicGradeConfirmed" {{#if gradeConfirmed}}checked{{/if}}> Grau e efeito autorizados</label>{{/if}}
-        <p>Preparação · {{turns}} turno(s). Role na declaração.</p>
-        {{#if wind}}<label>Trajetória de Ar em metros<input type="number" min="0" max="{{windRange}}" step="any" value="{{pathMeters}}" placeholder="Opcional" data-roll-option="magicPathMeters"><small>Até {{windRange}} m somando todos os trechos por passagem aberta.</small></label>{{/if}}
-        {{#if canShield}}<label class="codex-check"><input type="checkbox" data-roll-option="runeShield" {{#if shield}}checked{{/if}}> Erguer Escudo Rúnico</label>{{/if}}
-        {{#if courage}}<p>Conjuração · {{courage}} {{@root.codex.resourceName}} ao finalizar.</p>{{/if}}
-        {{#if acid}}<details><summary>Ácido · Fogo + Veneno</summary><p>Registre a mistura na mesa e reserve 1A. {{#if mastery}}Em acerto, se aplicar Queimar junto ao efeito de Veneno, registre um acúmulo por 2 rodadas.{{else}}Improviso adapta o tipo de dano. Para aplicar ambos os efeitos, exige Maestria Elemental.{{/if}}</p></details>{{/if}}
+       {{#each components}}
+       <label>Elemento<select data-magic-element="{{index}}"><option value="">Nenhum</option>{{#each elements}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+       <label>Nível da manifestação<input type="number" data-magic-level="{{index}}" min="1" max="6" value="{{level}}"></label>
+       {{/each}}
+       <label>Mana Primordial para acelerar<input type="number" data-roll-option="magicMana" min="0" max="{{maxMana}}" value="{{mana}}"><small>{{maxMana}} disponível</small></label>
+       {{#if foci}}<label>Foco<select data-roll-option="focusId"><option value="">Sem foco</option>
+        {{#each foci}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} · {{available}}/{{max}} Mana{{#if unstable}} · Instável{{/if}}</option>{{/each}}
+       </select></label>{{/if}}
+       {{#if maxFocusMana}}<label>Mana Elemental para acelerar<input type="number" data-roll-option="magicFocusMana" min="0" max="{{maxFocusMana}}" value="{{focusSpend}}"></label>{{/if}}
+       <label class="codex-check"><input type="checkbox" data-roll-option="magicEnvironment" {{#if environment}}checked{{/if}}> Elemento abundante na cena (−1 turno)</label>
+       {{#if total}}<p>Magia Nv. {{total}} · {{turns}} turno(s) de preparação · +{{elevation}} graus temporários de Inteligência.</p>{{/if}}
+       {{#if courage}}<p>Magus · {{courage}} {{@root.codex.resourceName}} na declaração.</p>{{/if}}
+       <small>Descreva o efeito escolhido. O Narrador resolve efeitos específicos conforme o verbete.</small>
        {{/with}}
-       {{/if}}
        {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar o dado da arma por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.companionHelp}}<label class="codex-check"><input type="checkbox" data-roll-option="companionHelp" {{#if codex.prepare.companionActive}}checked{{/if}}> Auxílio do companheiro · +1 Antecipar por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.stealthAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="stealthAttack" {{#if codex.prepare.stealthAttack}}checked{{/if}}> Golpe Furtivo · +1 dado de arma</label>{{/if}}
@@ -409,18 +391,22 @@
           <option value="0" {{#if codex.prepare.extraZero}}selected{{/if}}>0 (2 dados)</option>
           <option value="1" {{#if codex.prepare.extraOne}}selected{{/if}}>+1 (3 dados, se habilitado)</option>
           <option value="2" {{#if codex.prepare.extraTwo}}selected{{/if}}>+2 (4 dados, Graus 2–6)</option>
+          {{#if codex.prepare.extendedKeep}}
+          <option value="3" {{#if codex.prepare.extraThree}}selected{{/if}}>+3 (5 dados)</option>
+          <option value="4" {{#if codex.prepare.extraFour}}selected{{/if}}>+4 (6 dados)</option>
+          {{/if}}
         </select></label>
         {{else}}
         {{#unless codex.isAnimal}}<label class="codex-check"><input type="checkbox" data-roll-option="extraKeep" {{#if codex.prepare.extraKeep}}checked{{/if}}> Manter +1 dado por 1 {{codex.resourceName}}</label>{{/unless}}
         {{/if}}
         {{#unless codex.isAnimal}}
-         <label class="codex-check"><input type="checkbox" data-roll-option="step" {{#if codex.prepare.step}}checked{{/if}}> Elevar uma fonte inteira por 1 {{codex.resourceName}}</label>
+         {{#if codex.prepare.canReinforce}}<label class="codex-check"><input type="checkbox" data-roll-option="step" {{#if codex.prepare.step}}checked{{/if}}> Elevar uma fonte inteira por 1 {{codex.resourceName}}</label>
          {{#if codex.prepare.step}}
          <label>Fonte a elevar<select data-roll-option="stepDieId">
            <option value="">Selecione uma fonte para subir um Grau</option>
            {{#each codex.prepare.stepOptions}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
          </select></label>
-         {{/if}}
+         {{/if}}{{/if}}
          {{/unless}}
         {{#if codex.prepare.hasCombatSkill}}<label class="codex-check"><input type="checkbox" data-roll-option="combatBonus" {{#if codex.prepare.combatBonus}}checked{{/if}}> Perícia Combate: +1A (se pertinente)</label>{{/if}}
         {{#unless codex.prepare.fixedSources}}<label class="codex-check"><input type="checkbox" data-roll-option="weightEnabled" {{#if codex.prepare.weightEnabled}}checked{{/if}}> Aplicar afinidade de peso e balanço (somente se pertinente)</label>{{/unless}}
@@ -538,10 +524,11 @@
       <dl class="codex-stat-cards">
         <div><dt>Itens</dt><dd>{{codex.equipment.itemCount}}</dd></div>
         <div><dt>Equipados</dt><dd>{{codex.equipment.equippedCount}}</dd></div>
-        <div><dt>Carga</dt><dd>{{codex.loadUsed}} / {{codex.capacity}} Alto</dd></div>
+        <div><dt>Mãos ocupadas</dt><dd>{{codex.equipment.handsUsed}} / 2</dd></div>
+        <div><dt>Carga</dt><dd>{{codex.loadUsed}} / {{codex.capacity}} Carga</dd></div>
       </dl>
-      <div class="codex-load-track {{#if codex.overloaded}}is-overloaded{{/if}}" role="progressbar" aria-label="Capacidade de carga" aria-valuemin="0" aria-valuemax="{{codex.capacity}}" aria-valuenow="{{codex.loadMeter}}" aria-valuetext="{{codex.loadUsed}} de {{codex.capacity}} Alto{{#if codex.overloaded}} · sobrecarga{{/if}}"><span style="width:{{codex.loadPercent}}%"></span></div>
-      <p class="codex-inventory-caption">Carga · {{codex.loadText}} · {{codex.loadFree}} Alto livres{{#if codex.overloaded}} · Sobrecarga{{/if}}</p>
+      <div class="codex-load-track {{#if codex.overloaded}}is-overloaded{{/if}}" role="progressbar" aria-label="Capacidade de carga" aria-valuemin="0" aria-valuemax="{{codex.capacity}}" aria-valuenow="{{codex.loadMeter}}" aria-valuetext="{{codex.loadUsed}} de {{codex.capacity}} Carga{{#if codex.overloaded}} · sobrecarga{{/if}}"><span style="width:{{codex.loadPercent}}%"></span></div>
+      <p class="codex-inventory-caption">Carga · {{codex.loadText}} · {{codex.loadFree}} Carga livres{{#if codex.overloaded}} · Sobrecarga{{/if}}</p>
       <div class="codex-inventory-surface">
       <h3>Mochila e equipamentos</h3>
       <details class="codex-repertoire-panel" data-sync="repertoire">
@@ -568,7 +555,7 @@
       {{#each codex.equipment.gear}}
         {{#if this.groupTitle}}<h3>{{this.groupTitle}}</h3>{{/if}}
         <details data-sync="equipment-{{this.id}}" class="codex-equipment-row">
-          <summary><span class="codex-inventory-icon">{{{this.icon}}}</span><strong>{{this.name}}</strong><small>{{this.quantity}} × · {{this.weightName}} · {{this.weight}} Alto</small><span class="codex-item-state {{#if this.equipped}}is-equipped{{/if}}">{{#if this.equipped}}Equipado{{else}}Guardado{{/if}}</span></summary>
+          <summary><span class="codex-inventory-icon">{{{this.icon}}}</span><strong>{{this.name}}</strong><small>{{this.quantity}} × · {{this.weightName}} · {{this.load}} Carga{{#if this.hands}} · {{this.hands}} mão(s){{/if}}</small><span class="codex-item-state {{#if this.equipped}}is-equipped{{/if}}">{{#if this.equipped}}Equipado{{else}}Guardado{{/if}}</span></summary>
           <div class="codex-item-fields">
             <p>{{this.description}}</p>
             <label>Quantidade<input type="number" min="1" value="{{this.quantity}}" data-item-field="quantity" data-id="{{this.id}}"></label>
@@ -599,6 +586,7 @@
           <div><h3>Bolsa e Valor de Troca</h3><p>Recursos disponíveis para negociar e comprar.</p></div>
           <output>{{codex.equipment.balance}} VT</output>
         </div>
+        {{#if codex.equipment.seal}}<p>Selo de Troca · {{codex.equipment.seal}} VT · 0,5 Carga</p>{{/if}}
         <dl class="codex-stat-cards codex-wallet-resources">
           {{#each codex.equipment.resources}}
           <div><dt>{{name}}</dt><dd>{{quantity}}</dd></div>

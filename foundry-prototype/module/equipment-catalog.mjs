@@ -59,7 +59,7 @@ export function equipmentDetails(item){
  if(item.die>0)info.push("d"+item.die+" com Perícia");
  if(kind==="armor"||kind==="armadura"){
   info.push("Integridade "+(item.integrity?.max??item.max??0));
-  info.push(({muito_leve:"+2 DE",leve:"+1 DE",medio:"0 DE",pesado:"−1 DE",extremo:"−2 DE"})[equipmentWeight(item)]||"DE a conferir");
+  info.push(({muito_leve:"0 DE",leve:"0 DE",medio:"−1 DE",pesado:"−2 DE",extremo:"−3 DE"})[equipmentWeight(item)]||"DE a conferir");
  }else if(kind==="shield"||kind==="escudo")info.push("Integridade "+(item.integrity?.max??item.max??0));
  if(item.range>0)info.push("Alcance "+item.range+" m");
  if(p.length)info.push(p.join(" · "));

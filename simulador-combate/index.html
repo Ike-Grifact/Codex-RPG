@@ -3,123 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Simulador tático experimental do Codex RPG: fichas, terreno, distância e rolagens simbólicas em um tabuleiro.">
-<title>Simulador de Combate — Codex RPG</title>
+<meta name="description" content="Comparador de combate Codex RPG: fichas deste navegador, alvos, dados, armadura, Vida e Pavor sem tabuleiro VTT.">
+<title>Comparador de Combate — Codex RPG</title>
 <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
-<link rel="stylesheet" href="../assets/theme.css">
-<link rel="stylesheet" href="./styles.css?v=0.2">
-<script src="../assets/site.js" defer></script>
-<script src="../prototipo-ficha/catalog.js?v=0.50-1" defer></script>
-<script type="module" src="./app.mjs?v=0.4"></script>
+<link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
+<link rel="stylesheet" href="./styles.css?v=20261122-weapon-status-crit-v2">
+<script src="../assets/site.js?v=20261123-mecanicas-v097" defer></script>
+<script src="../prototipo-ficha/catalog.js?v=20261204-cravar" defer></script>
+<script type="module" src="./app.mjs?v=20261202-tecnicas-independentes"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
- <a class="brand" href="../index.html" aria-label="Codex RPG, início"><img class="brand-logo" src="../assets/codex-logo.svg" alt="" width="54" height="51"><span class="brand-text">CODEX <strong>RPG</strong></span></a>
- <nav class="site-nav" aria-label="Menu principal">
-  <a href="../index.html">Início</a><a href="../livro.html">Livro do Jogador</a><a href="../pericias/">Perícias</a><a href="../narrador.html">Livro do Mestre</a><a href="../prototipo-ficha/">Ficha</a><a href="../criar-conflito/">Criar Conflito</a><a href="./" class="active">Simulador</a>
- </nav>
- <button class="mobile-toggle" type="button" data-menu aria-label="Abrir menu" aria-expanded="false">☰</button>
-</header>
-<main id="conteudo" class="tc shell">
- <section class="tc-intro">
-  <div><span class="eyebrow">FERRAMENTA EXPERIMENTAL DE PLAYTEST · SRD v0.44</span>
-   <h1>Simulador de <em>Combate.</em></h1>
-   <p>Tabuleiro, fichas e rolagens em uma só tela. Teste alcance, paredes, cobertura, esquivas e recursos antes de tirar conclusões sobre balanceamento.</p>
-  </div>
-  <div class="tc-intro-actions">
-   <button id="preset" type="button" class="tc-primary">Carregar confronto 3×3</button>
-   <button id="load-saves" type="button">Importar fichas deste navegador</button>
-   <label class="tc-upload" for="json-import">Importar JSON <input id="json-import" type="file" accept=".json,application/json"></label>
-   <button id="export" type="button">Exportar playtest</button>
-   <button id="export-csv" type="button">Histórico CSV</button>
+  <a class="brand" href="../index.html" aria-label="Codex RPG, início"><img class="brand-logo" src="../assets/codex-logo.svg" alt="" width="64" height="58"><span class="brand-text">CODEX <strong>RPG</strong></span></a>
+  <nav class="site-nav" aria-label="Menu principal">
+   <a href="../index.html">Início</a>
+   <a href="../livro.html">Livro do Jogador</a>
+   <a href="../pericias/">Perícias</a>
+   <a href="../narrador.html">Livro do Mestre</a>
+   <a href="../prototipo-ficha/">Meus personagens</a>
+   <a href="../criar-conflito/">Meus inimigos</a>
+   <a href="../simulador-combate/" class="active" aria-current="page">Simulador tático</a>
+  </nav>
+  <button class="mobile-toggle" type="button" data-menu aria-label="Abrir menu" aria-expanded="false">☰</button>
+ </header>
+<main class="cc shell" id="conteudo">
+ <section class="cc-header">
+  <div><span class="eyebrow">PLAYTEST · COMPARAÇÃO DE ROLAGENS · SEM VTT</span>
+   <h1>Comparador de <em>Combate.</em></h1><p class="cc-explain"><strong>Em revisão:</strong> Cravar e Ruptura ainda usam rotinas antigas. Resolva manualmente conforme <a href="../mecanicas/caracteristicas-de-combate.html#cravar">Cravar</a> e <a href="../pericias/pericia-em-elemento-terra.html">Terra G4</a>.</p>
+   <p>Use as fichas salvas no navegador, escolha atacante e alvo, compare DE, peso das armas e dados mantidos. Registre Integridade, Vida e Pavor separadamente.</p></div>
+  <div class="cc-controls">
+   <button id="demo" type="button">Exemplo 2 × 2</button>
+   <button id="next-round" type="button" class="cc-primary">Próxima rodada</button>
+   <button id="export" type="button">Exportar confronto</button>
   </div>
  </section>
- <div class="tc-rules-note" role="note">
-  <strong>Sem regras inventadas:</strong> cada quadrado é uma referência visual de <strong>1 m</strong>; percursos usam quatro direções nesta experiência. Parede bloqueia visada; cobertura parcial é indicada, mas <strong>não fornece DE automática</strong>. Escudo Arcano e dano à Vida exigem validação do Narrador. Não existe iniciativa automática.
- </div>
- <section class="tc-workspace" aria-label="Tabuleiro e ações">
-  <aside class="tc-panel tc-roster" aria-label="Fichas do combate">
-   <div class="tc-panel-head"><h2>Combatentes</h2><span id="counter">0 fichas</span></div>
-   <div id="roster" class="tc-roster-list"></div>
-   <div class="tc-inline">
-    <label>Nova ficha de teste
-     <select id="new-side"><option value="jogadores">Jogadores</option><option value="inimigos">Inimigos</option></select>
-    </label>
-    <button id="add-token" type="button">+ Adicionar</button>
+ <p class="cc-explain"><strong>Regra de dano [DEFINIDO para este playtest]:</strong> acerto com <strong>5 ou mais pontos válidos (E + P)</strong> causa <strong>2 de dano à Vida</strong> somente <strong>sem armadura equipada</strong>. Com armadura, o dano à Integridade segue uma conta separada. Abaixo de cinco pontos, o novo patamar de Vida ainda requer definição. <strong>Nenhum dano é aplicado sem confirmação.</strong></p>
+ <section class="cc-panel" aria-label="Importar fichas do navegador">
+  <div class="cc-section-head"><h2>1. Fichas deste navegador</h2><button id="scan-sheets" type="button">Atualizar lista</button></div>
+  <div class="cc-import">
+   <label>Ficha disponível <select id="available"><option value="">Clique em Atualizar lista</option></select></label>
+   <button id="add-ally" type="button">Adicionar aos jogadores</button>
+   <button id="add-enemy" type="button">Adicionar aos inimigos</button>
+   <label class="cc-file">Importar JSON <input id="json-import" type="file" accept=".json,application/json"></label>
+  </div>
+  <p class="cc-help" id="available-info">Fichas de jogadores, NPCs e elenco do Criar Conflito são lidos do mesmo navegador e endereço do site. Após adicionar ao confronto, use “Ver ficha” para consultar graus, Perícias e equipamento da cópia, mesmo sem voltar ao editor de origem. As fichas originais não são modificadas.</p>
+ </section>
+ <section class="cc-panel" aria-label="Resumo de combatentes">
+  <div class="cc-section-head"><h2>2. Resumo do combate</h2><span id="round">Rodada 1</span></div>
+  <div class="cc-two-cols">
+   <div><h3>Jogadores</h3><div class="cc-roster" id="allies"><p>Sem jogadores importados.</p></div></div>
+   <div><h3>Inimigos</h3><div class="cc-roster" id="enemies"><p>Sem inimigos importados.</p></div></div>
+  </div>
+  <div class="cc-strip">
+   <span id="counter">0 combatentes</span>
+   <span id="public-pavor-label">Pavor público: 0</span>
+   <button type="button" id="public-minus" title="Reduzir Pavor público manualmente">− P público</button>
+   <button type="button" id="public-plus" title="Adicionar Pavor público manualmente">+ P público</button>
+   <span id="opportunity">Jogadores podem agir.</span>
+  </div>
+ </section>
+ <div class="cc-columns">
+  <section class="cc-panel" aria-label="Confronto e rolagens">
+   <div class="cc-section-head"><h2>3. Confrontar</h2><span id="action-state">Aguardando declaração</span></div>
+   <div class="cc-form cc-duo">
+    <label>Atacante <select id="actor"><option value="">Escolha</option></select></label>
+    <label>Alvo <select id="target"><option value="">Escolha</option></select></label>
    </div>
-   <div id="actor-summary" class="tc-actor-info" aria-live="polite">Selecione um combatente para conferir recursos e deslocamento.</div>
-  </aside>
-  <section class="tc-panel tc-stage" aria-label="Mapa tático">
-   <div class="tc-stage-top">
-    <div><h2>Mapa tático</h2><p><span id="round">Rodada 1</span> · <span id="distance">Selecione dois combatentes</span></p></div>
-    <div class="tc-stage-actions">
-     <button id="next-round" type="button" class="tc-primary">Nova rodada</button>
-     <button id="clear-map" type="button">Limpar terreno</button>
+   <div class="cc-versus"><div><small>Atacante</small><strong id="actor-name">—</strong></div><span>contra</span><div><small>Alvo</small><strong id="target-name">—</strong></div></div>
+   <div class="cc-sheet-quick-actions" role="group" aria-label="Consultar fichas selecionadas">
+    <button type="button" data-inspect-selected="actor">Ver ficha do atacante</button>
+    <button type="button" data-inspect-selected="target">Ver ficha do alvo</button>
+   </div>
+   <p class="cc-help">Formação: selecione um aliado como atacante e, no cartão de outro aliado do mesmo lado, use “Formar com atacante”. A DE individual é duplicada até 30 enquanto houver pelo menos dois integrantes vivos. A mesa confirma o raio de 5 m e dissolve a formação quando necessário.</p><div id="target-info" class="cc-help">Escolha um alvo para conferir defesa e proteção.</div>
+   <label class="cc-check-throw"><input type="checkbox" id="target-bleeding"> Alvo está em Sangramento (condição registrada manualmente)</label>
+   <p id="target-poison-state" class="cc-help">Envenenamento: sem registro.</p>
+   <div class="cc-form cc-duo">
+    <label>Fonte base (ou 1º Atributo do monstro) <select id="base-source"></select></label>
+    <label>Atributo de apoio <select id="attribute-source"></select></label>
+    <label>Terceira fonte habilitada <select id="extra-source"><option value="">Não usar</option></select></label>
+    <label>Elevar uma fonte (G+1 temporário) <select id="step-source"><option value="">Não elevar</option></select></label>
+    <label>Retenção do monstro <select id="monster-keep"><option value="2">2 dados</option></select></label>
+    <label>Disciplina <select id="discipline-mode"><option value="normal">Normal</option><option value="armas">Armas</option><option value="conjuracao">Conjuração</option></select></label>
+    <label>Natureza do ataque (modo Normal) <select id="attack-damage-type"><option value="fisico">Físico</option><option value="magico">Mágico / não físico</option></select></label>
+    <label>Arma para atacar <select id="weapon-source"><option value="">Sem dado de arma</option></select></label>
+    <div id="draw-controls" hidden><label>Guardar para liberar mãos (se necessário; seleção múltipla) <select id="draw-stow" multiple size="3"></select></label><p id="draw-info" class="cc-help"></p></div>
+    <label class="cc-check-throw"><input type="checkbox" id="attack-thrown"> Ataque de arremesso com a arma selecionada (exige Perícia de Arremesso)</label>
+    <label>Grau da magia (conjuração habilitada) <select id="spell-grade"><option value="1">G1 · +1d6, sem dano ofensivo automático</option><option value="2">G2 · +1d10</option><option value="3">G3 · +1d12</option><option value="4">G4 · +2d12</option></select></label>
+    <label>Condição situacional <select id="situation"><option value="neutral">Normal</option><option value="advantage">Vantagem (+1A)</option><option value="disadvantage">Desvantagem (−1A)</option><option value="superior">Vantagem absoluta (+1E)</option><option value="inferior">Desvantagem absoluta (−1E)</option></select></label>
+    <label>Dificuldade de Êxito (DE) <input id="difficulty" type="number" min="0" max="31" value="1"></label>
+   </div>
+   <div class="cc-checkboxes">
+    <label><input id="context-approved" type="checkbox"> Terceira fonte pertinente, aprovada pelo Narrador</label>
+    <label><input id="extra-keep" type="checkbox"> Declarar dado adicional antes de rolar (1 Coragem para jogador)</label>
+   </div>
+   <div class="cc-affinity" id="weight-affinity">Peso da arma: selecione uma arma e um alvo.</div>
+   <section class="cc-activation" id="martial-panel" hidden aria-label="Combate desarmado">
+    <h3>Combate desarmado</h3>
+    <label id="pugilism-toggle" hidden><input type="checkbox" id="pugilism-on"> Ativar Pugilismo (1 recurso)</label>
+    <label id="punch-weight-wrap" hidden>Peso do soco <select id="punch-weight"><option value="leve">Leve</option><option value="pesado">Pesado</option></select></label>
+    <label id="martial-manoeuvre-wrap" hidden>Artista Marcial — manobra no acerto <select id="martial-manoeuvre"><option value="">Nenhuma</option><option>Empurrar</option><option>Agarrar</option><option>Derrubar</option><option>Desarmar</option></select></label>
+    <p class="cc-help" id="martial-info">Peso Médio por padrão.</p>
+   </section>
+   <section class="cc-activation" aria-label="Características especiais da arma">
+    <h3>Características da arma e efeitos de status</h3>
+    <p class="cc-help">Declare as características antes de rolar. O custo da tentativa é pago antes dos dados; o efeito depende do acerto e, quando exigido, do crítico. Especializações conservam a primeira característica gratuita. As propriedades passivas permanecem automáticas.</p>
+    <div id="weapon-effects" class="cc-skill-multi" aria-label="Características selecionadas da arma"></div>
+    <p id="weapon-effect-info" class="cc-help">Selecione uma arma equipada para ver suas características.</p>
+    <label class="cc-check-throw"><input id="perfurante-blocked" type="checkbox"> Perfurante anulado por escudo físico levantado ou Escudo Arcano Psíquico (confirmado pelo Narrador)</label>
+   </section>
+   <p id="marco-info" class="cc-help">Marcos e custos de retenção aparecerão após selecionar o atacante.</p>
+   <p id="health-info" class="cc-help">Estado de Saúde do atacante aparecerá aqui.</p>
+   <p id="round-budget" class="cc-help">Gasto do turno: 0/5 Coragens (jogadores).</p><p id="declaration-budget" class="cc-affinity" aria-live="polite">Declare a ação para conferir o custo.</p>
+   <section class="cc-activation" aria-label="Ativação de Perícias adquiridas">
+    <h3>Ativar Perícias adquiridas (até 5 Coragens por turno)</h3>
+    <div class="cc-form cc-duo">
+     <label>Perícia da ficha <select id="active-skill"><option value="">Sem ativação adicional</option></select></label>
+     <label>Custo em recurso do atacante <input id="skill-courage" type="number" min="0" max="5" step="1" value="0"></label>
     </div>
+    <div id="active-extra-skills" class="cc-skill-multi" aria-label="Perícias adicionais na mesma ação"></div>
+    <label class="cc-activation-confirm"><input id="skill-approved" type="checkbox"> Conferi os custos, requisitos e gatilhos de todas as Perícias escolhidas</label>
+    <div id="colossal-controls" hidden><label>Golpe Colossal — alvos adicionais dentro de 3 m (seleção múltipla) <select id="colossal-targets" multiple size="5"></select></label><label>DE total da área (opcional, para formações coordenadas) <input id="colossal-area-de" type="number" min="0" step="1" placeholder="Soma automática"></label><p class="cc-help">Na DE principal, informe a defesa que protege o alvo principal. A interação de áreas com formações coordenadas está em revisão; resolva manualmente.</p><p id="colossal-info" class="cc-help"></p></div><p id="skill-info" class="cc-help">Escolha uma Perícia adquirida. A Coragem declarada é debitada antes de gerar os dados e permanece gasta na falha. O efeito especializado não é inventado.</p>
+   </section>
+   <div class="cc-actions">
+    <button id="roll" type="button" class="cc-primary">Pagar e rolar</button><button id="end-pending" type="button" hidden>Encerrar sem resolver (sem reembolso)</button>
+    <button id="suggest" type="button" disabled>Sugerir dados mantidos</button>
+    <label class="cc-auto-goal">Objetivo <select id="auto-goal"><option value="balanced">Equilibrado</option><option value="safety">Acerto limpo e segurança</option><option value="damage">Dano e crítico</option></select></label>
    </div>
-   <div class="tc-tools" role="group" aria-label="Ferramentas do tabuleiro">
-    <button data-tool="mover" aria-pressed="true" type="button">Mover / escolher</button>
-    <button data-tool="alvo" aria-pressed="false" type="button">Marcar alvo</button>
-    <button data-tool="parede" aria-pressed="false" type="button">Parede</button>
-    <button data-tool="cobertura" aria-pressed="false" type="button">Cobertura</button>
-    <button data-tool="apagar" aria-pressed="false" type="button">Apagar terreno</button>
+   <p id="suggest-info" class="cc-help">A seleção automática verifica todas as combinações permitidas, conversões de Antecipar e custos reais.</p>
+   <div class="cc-dice" id="dice" aria-live="polite"><p>Declare o atacante e o alvo antes de rolar.</p></div>
+   <div id="roll-origins" class="cc-origins" aria-live="polite">Os símbolos mantidos serão identificados por fonte, equipamento e modificadores.</div>
+   <div class="cc-form cc-duo">
+    <label>Anular P com A <input id="cancel-p" type="number" min="0" max="9" value="0"></label>
+    <label>Converter 2A → 1E (pares) <input id="convert-a" type="number" min="0" max="9" value="0"></label>
    </div>
-   <div class="tc-map-scroll" tabindex="0" aria-label="Mapa rolável horizontalmente">
-    <div id="board" class="tc-board" role="grid" aria-label="Mapa de 20 por 12 metros"></div>
-   </div>
-   <div class="tc-map-key"><span><i class="tc-key-ally"></i> Aliado</span><span><i class="tc-key-enemy"></i> Ameaça</span><span><i class="tc-key-wall"></i> Parede</span><span><i class="tc-key-cover"></i> Cobertura parcial</span><span><i class="tc-key-shield"></i> Escudo Arcano declarado</span></div>
-   <p class="tc-small" id="map-status" aria-live="polite">Clique em um combatente e depois no destino. O deslocamento e a linha de visão serão verificados.</p>
+   <div id="roll-result" class="cc-result" aria-live="polite">Nenhuma rolagem pendente.</div>
+   <section id="critical-martial-controls" class="cc-activation" hidden><h3>Artista Marcial — acerto crítico</h3><p class="cc-help">Escolha uma manobra gratuita. A recuperação normal do crítico já compensa a Coragem de Pugilismo, se investida.</p><label>Manobra <select id="critical-martial-choice"><option value="">Nenhuma</option><option>Empurrar</option><option>Agarrar</option><option>Derrubar</option><option>Desarmar</option></select></label></section>
+   <section id="disarm-controls" class="cc-activation" hidden><h3>Desarmar — destino da arma</h3><label>Arma do alvo <select id="disarm-weapon"></select></label><label>Destino <select id="disarm-destination"><option value="ground">Chão</option><option value="hands">Minhas mãos</option><option value="bag">Meu inventário (Saque Rápido)</option></select></label></section>
+   <button id="confirm" type="button" class="cc-primary cc-full" disabled>Confirmar rolagem e transferir Pavor</button>
   </section>
-  <aside class="tc-panel tc-roller" aria-label="Rolador e resolução">
-   <div class="tc-panel-head"><h2>Ação e rolagem</h2><span id="action-state">Pendente</span></div>
-   <div class="tc-versus"><div><small>Origem</small><strong id="actor-name">—</strong></div><span>contra</span><div><small>Alvo</small><strong id="target-name">—</strong></div></div>
-   <div id="target-info" class="tc-small">Selecione um alvo para ver DE, distância e cobertura.</div>
-   <div class="tc-fields">
-    <label>Base (Conhecimento/Prática ou Atributo)<select id="base-source"></select></label>
-    <label>Atributo de apoio<select id="attribute-source"></select></label>
-    <label>Terceira fonte pertinente (opcional)<select id="extra-source"><option value="">Não usar terceira fonte</option></select></label>
-    <label class="tc-check"><input id="context-approved" type="checkbox"> Narrador aprovou a pertinência da terceira fonte</label>
-    <label>Equipamento equipado e habilitado<select id="equipment-source"><option value="">Sem dado de equipamento</option></select></label>
-    <label>Modo de Disciplina<select id="discipline-mode"><option value="normal">Normal</option><option value="armas">Armas</option><option value="conjuracao">Conjuração</option></select></label>
-    <label>Situação (confirmada pelo Narrador)<select id="situation"><option value="neutral">Normal</option><option value="advantage">Vantagem</option><option value="disadvantage">Desvantagem</option><option value="superior">Vantagem absoluta</option><option value="inferior">Desvantagem absoluta</option></select></label>
-    <label>DE da rolagem <input type="number" id="difficulty" min="0" max="30" value="1"></label>
-    <label>Alcance declarado (metros) <input id="range" type="number" min="0" max="300" step="1" value="12"></label>
-    <label>Grau da magia<select id="spell-grade"><option value="2" selected>Grau 2 · ataque pode causar dano</option><option value="1">Grau 1 · apenas efeitos, sem dano</option></select></label>
-    <label class="tc-check"><input type="checkbox" id="extra-keep"> Autorizar retenção extra (Coragem)</label>
-    <label class="tc-check"><input type="checkbox" id="dodge"> Alvo esquivando (bônus somente neste teste)</label>
-    <label class="tc-check"><input type="checkbox" id="narrator-cover"> Cobertura: situação já adjudicada pelo Narrador</label>
+  <section class="cc-panel" aria-label="Gerenciar Integridade e recursos">
+   <div class="cc-section-head"><h2>4. Recursos e consequências</h2></div>
+   <div class="cc-form">
+    <label>Combatente <select id="resource-actor"></select></label>
    </div>
-   <div class="tc-inline tc-roll-actions">
-    <button id="roll" type="button" class="tc-primary">Rolar dados</button>
-    <button id="suggest" type="button" disabled>Sugerir mantidos</button>
+   <div id="resource-summary" class="cc-resource-summary"><p>Selecione uma ficha.</p></div><p><strong>Armas no chão:</strong> <span id="ground-weapons">Nenhuma arma no chão.</span></p>
+   <section id="manoeuvre-controls" class="cc-activation" hidden><h3>Condições de combate</h3><button type="button" id="stand-up" hidden>Levantar (4 movimentos)</button><div id="escape-wrap" hidden><p class="cc-help" id="grapple-info"></p><label>Total válido do teste de libertação <input type="number" min="0" step="1" id="escape-total"></label><button type="button" id="escape-grapple">Registrar teste de libertação</button></div><p class="cc-help">Deslocamento é resolvido na mesa. <a href="../mecanicas/caracteristicas-de-combate.html">Consultar características de combate</a>.</p></section>
+   <div class="cc-form cc-duo">
+    <label>Recurso <select id="resource-kind"><option value="integridade">Integridade da armadura/escudo</option><option value="vida">Vida</option><option value="coragem">Coragem</option><option value="pavor">Pavor local</option></select></label>
+    <label>Equipamento <select id="resource-item"></select></label>
+    <label>Valor para ajustar <input id="resource-amount" type="number" min="1" max="100" value="1"></label>
    </div>
-   <div id="dice" class="tc-dice" aria-live="polite"><p>Prepare uma pilha antes de rolar.</p></div>
-   <div class="tc-inline tc-antecipar">
-    <label>Anular P <input id="cancel-p" type="number" min="0" max="9" value="0"></label>
-    <label>2A → 1E (pares) <input id="convert-a" type="number" min="0" max="4" value="0"></label>
-    <button id="preview" type="button" disabled>Prévia</button>
+   <div class="cc-actions">
+    <button type="button" id="resource-minus">Reduzir</button>
+    <button type="button" id="resource-plus">Recuperar / adicionar</button>
    </div>
-   <div id="roll-result" class="tc-result">Nenhum resultado ainda.</div>
-   <button id="confirm" class="tc-primary tc-full" type="button" disabled>Confirmar e registrar rolagem</button>
-   <div class="tc-break"></div>
-   <h3>Resolução tática</h3>
-   <p class="tc-small">Dano à Integridade/Vida e consequências de cobertura são aplicados manualmente até haver procedimento completo aprovado.</p>
-   <div class="tc-inline">
-    <label>Recurso a reduzir <select id="resource"><option value="integridade">Integridade</option><option value="vida">Vida</option><option value="coragem">Coragem</option><option value="pavorLocal">Pavor local</option></select></label>
-    <label>Quantidade <input id="resource-amount" type="number" value="1" min="1" max="100"></label>
-    <button id="apply-resource" type="button">Aplicar ao alvo</button>
+   <div class="cc-separator"></div>
+   <h3>Última rolagem confirmada</h3>
+   <div id="last-action" class="cc-result">Ainda não há rolagem confirmada.</div>
+   <div class="cc-actions">
+    <button id="apply-integrity" type="button" disabled>Aplicar dano: Integridade e Vida</button>
+    <button id="apply-life" type="button" disabled hidden>Vida (incluída no dano)</button>
    </div>
-   <div class="tc-inline"><button id="roll-shield" class="tc-primary" type="button">Rolar Escudo Arcano em si</button><button id="arcane-shield" type="button">Declarar Escudo Arcano (custo e DE manuais)</button></div>
-   <p class="tc-small">Escudo dura 1 rodada e exige Perícia e preparação adequadas. A barreira fica indicada no mapa, mas não bloqueia balas nem soma Integridade automaticamente.</p>
-  </aside>
+   <p class="cc-help">Os botões aplicam o resultado somente após a confirmação. Ajustes manuais são registrados no histórico. Efeitos de armas com regra definida são registrados quando selecionados e habilitados; Empurrar registra deslocamento, Agarrar e Derrubar registram condições; Cravar e Desarmar conservam seus procedimentos específicos. Dano excedente é convertido individualmente; interrupções e efeitos especiais não definidos continuam sob arbitragem.</p>
+  </section>
+ </div>
+ <section class="cc-panel" aria-label="Ação conjunta"><div class="cc-section-head"><h2>Ação conjunta · resolução assistida</h2></div><p class="cc-help">Escolha o alvo atual e informe duas ou três contribuições independentes na ordem de rolagem. Digite E e T finais após gastos de Antecipar e o dano individual já calculado, após técnicas e outras proteções pertinentes (não desconte a Integridade da armadura aqui). Não confirme as rolagens como ataques individuais. Custos, críticos, convocações, efeitos especiais e protagonismo são conferidos na mesa antes de confirmar. Este painel não gera novas rolagens.</p><div id="joint-rows" class="cc-form"></div><label class="cc-check-throw"><input type="checkbox" id="joint-approved"> Confirmei turnos, custos e convocação (inclusive quem já agiu) e os danos individuais; nenhuma contribuição foi aplicada antes.</label><div class="cc-actions"><button id="joint-resolve" type="button" class="cc-primary">Resolver ataque conjunto e aplicar dano</button></div><div id="joint-result" class="cc-result" aria-live="polite">Escolha os participantes.</div></section>
+ <section class="cc-panel" aria-label="Histórico de rolagens">
+  <div class="cc-section-head"><h2>5. Histórico</h2><button id="clear-history" type="button">Limpar histórico</button></div>
+  <div id="history" class="cc-history" aria-live="polite">Nenhuma ação registrada.</div>
  </section>
- <section class="tc-panel tc-history-panel">
-  <div class="tc-panel-head"><h2>Histórico do playtest</h2><button id="clear-history" type="button">Limpar histórico</button></div>
-  <div id="history" class="tc-history" aria-live="polite"><p>Movimentos, ataques e alterações serão registrados aqui.</p></div>
- </section>
+ <dialog id="combatant-sheet" class="cc-sheet-dialog" aria-labelledby="combatant-sheet-title">
+  <div class="cc-sheet-head">
+   <div><small>FICHA DO COMBATENTE · CONSULTA</small><h2 id="combatant-sheet-title">Ficha</h2></div>
+   <button type="button" id="close-combatant-sheet" aria-label="Fechar ficha do combatente">Fechar ficha</button>
+  </div>
+  <div id="combatant-sheet-content" class="cc-sheet-content"></div>
+ </dialog>
 </main>
-<div id="notice" class="tc-notice" role="status" aria-live="polite" hidden></div>
-<footer class="footer shell"><div class="footer-inner"><p>Codex RPG · Simulador experimental · Não altera o SRD</p><a href="../criar-conflito/">Voltar ao Criar Conflito</a></div></footer>
+<div id="notice" class="cc-notice" role="status" aria-live="polite" hidden></div>
+<footer class="footer shell"><div class="footer-inner"><p>Codex RPG · comparador de combate experimental · regras registradas separadamente</p><a href="../criar-conflito/">Criar Conflito</a></div></footer>
 </body>
 </html>

@@ -44,7 +44,7 @@ test("Foundry empacota o grafo e as regras de invocação do site, com estilos p
 
 test("constelações incluem todo o catálogo visível sem colisões no plano virtual",()=>{
  const window={};
- runInNewContext(raw.replace("{render,zoom,reveal}","{render,zoom,reveal,position,splitSkillLabel,W}"),{window});
+ runInNewContext(raw.replace("{render,zoom,reveal}","{render,zoom,reveal,position,splitSkillLabel,W}"),{window,document:{addEventListener(){}}});
  const {position,splitSkillLabel,W}=window.CodexGeneGraph;
  const sources=[["attr",ATTRIBUTES],["know",KNOWLEDGES],["practice",PRACTICES]].flatMap(([type,list])=>
   list.map(([key,name])=>({type,id:type+":"+key,key,name})));
@@ -53,18 +53,19 @@ test("constelações incluem todo o catálogo visível sem colisões no plano vi
  for(const count of sizes){
   const nodes=[...sources,...skills.slice(0,count)].map(n=>({...n}));
   const {height,groups}=position(nodes);
-  assert.equal(groups.flatMap(group=>[...group.nodes]).length,count);
+  assert.equal(new Set(groups.flatMap(group=>group.nodes.map(node=>node.id))).size,count);
   if(count===skills.length){
-   assert.equal(groups.filter(group=>group.id!=="outros").length,18);
-   assert.ok(!groups.some(group=>group.id==="outros"),"O catálogo ativo usa somente os ramos temáticos.");
-   const byId=new Map(nodes.map(n=>[n.id,n]));
-   for(const [id,family] of [["invocacao-elemental","elementos"],["pericia-druidica","natureza"],["fogo","elementos"],["concentracao-refinada","conjuracao"],["olhos-de-aguia","disparos"]])
-    assert.equal(byId.get(id)?.geneFamily,family);
+   const families=JSON.parse(readFileSync(new URL("../reference/site-catalog.json",import.meta.url),"utf8")).families;
+   for(const group of groups.filter(group=>group.id!=="outros")){
+    const source=families.find(family=>family.id===group.id);
+    assert.ok(source,group.id);
+    assert.ok(group.nodes.every(node=>source.skills.includes(node.id)),group.id);
+   }
   }
   const boxes=nodes.map(n=>{
    if(n.type!=="skill")return {id:n.id,x1:n.x-171,x2:n.x+171,y1:n.y-43,y2:n.y+43};
    const lines=splitSkillLabel(n.name,16);
-   const width=Math.max(30,...lines.map(line=>line.length*9.5));
+   const width=Math.max(30,...lines.map(line=>line.length*7.4));
    return {id:n.id,x1:n.x-width/2,x2:n.x+width/2,y1:n.y-15,y2:n.y+62};
   });
   for(let i=0;i<boxes.length;i++){

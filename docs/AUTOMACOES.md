@@ -1,0 +1,518 @@
+# Estado das automações
+Consolidado em 28/11/2026, main ca0cc29501dc67ff72a64ea2263535ebb77471d9 e revisão 1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f. Separado do estado das regras. Os resultados anteriores são relatos de implementação, não testes reexecutados. A tabela inicial é o retrato histórico de 27/11 da [sincronização v0.194](https://github.com/Ike-Grifact/Codex-RPG/blob/07b47b7845e00d4db7811709dc00b7f9485444aa/docs/sincronizacao-conjuracao-v0.194.md); os estados abaixo das versões são registros da revisão e não implicam publicação na main.
+
+### Verificação desta consolidação
+| Recurso | Main | Revisão / evidência |
+|---|---|---|
+| Furtividade v0.198–v0.203 | Documentação publicada; automação de ocultação e comparação não validada | Relato de não implementação nos adendos |
+| Detecção Elemental | Verbete individual ausente na árvore; ID/nome não encontrados nos catálogos e arquivos de aplicação consultados | Verbete existente no commit de revisão; aquisição e débito manual relatados na v0.201 em branch de ferramentas, não confirmados por execução nesta auditoria |
+| Rerrolagem seletiva, persistência da localização, requisito duplo de Furtividade Elemental | NÃO IMPLEMENTADO conforme registros; sem teste funcional novo | Manual conforme v0.201 e v0.203 |
+| Conjuração, Ruptura, Escudo Arcano | Não revalidados funcionalmente nesta integração | Estados registrados nas seções abaixo; não promover teste isolado a validação integral |
+| Foundry | Sem alterações | Instalação externa não verificada |
+
+Não se alteram código, regras, catálogo, UI ou dados de fichas nesta consolidação.
+| Recurso | Estado registrado |
+|---|---|
+| Catálogo da ficha e 12 Perícias mágicas | Atualizado na branch de sincronização, ainda não na main no momento auditado. 112 IDs/custos preservados segundo relatório. |
+| Conjuração G1–G4 | Progressão básica e custo atualizados na branch. |
+| Focos | Capacidade, retirada da gratuidade e recarga manual na branch; preço informado pelo Narrador. Números recuperados em DECISOES FOC-03. |
+| Comparador | Básico G1–G4, alvo único; elementos e tempo confirmados pelo Narrador. |
+| G5, Sagrado, Sangue, Psique mental, Bênção/Aflição, dano múltiplo, invocação | Total ou parcialmente manuais na branch. Não equivale a regra indefinida. |
+| Testes | Relatório: 112 pares ID/custo, 12 descrições, 56 casos de elevação e quatro builds; faltam testes integrados de navegador, persistência, comércio, combate completo. |
+| Foundry | Não alterado por esta sincronização. Instalações externas não verificadas. |
+Esta branch documental não altera código ou validação funcional. Antes de mesclar a branch de sincronização, corrigir a expressão genérica “preços oficiais pendentes” e confrontar DIV-01 a DIV-09 com as decisões recuperadas. Não alterar custos/efeitos por inferência.
+
+## Impacto das decisões de 28/11/2026 — não implementado nesta revisão
+- Recarga: retirar exigência de esgotamento e restaurar 1 carga a cada 2 turnos próprios até o máximo, mantendo exceção Pedra da Alma.
+- Hemomancia: preservar neutralização da propriedade pelo Escudo Arcano de Sangue, sem restaurar custos antigos por inferência.
+- Invocação Pequena: distinguir apoio +1A de ataque independente como ação conjunta com ficha básica e somente 1 dado mantido. Preservar limites de atuação.
+Fonte: [Decisão autoral de 28/11/2026 — v0.195](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.195.md). Código, interface, persistência e testes funcionais não foram alterados.
+
+## Impacto da v0.196
+Dano convencional G1 para todos os elementos; revisar habilitação de efeitos especiais de Água/Terra e seus gatilhos em ficha, criador de conflitos e simulador. Não aplicar efeitos automaticamente, não alterar requisitos/XP/IDs. Preços fixos dos focos não implementados: criador ainda usa preço de mesa e proporção histórica das pedras, aguardando recuperação da classificação de focos prontos. [v0.196 — decisão autoral de 28/11/2026](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.196.md). A revisão de textos não equivale à automação ou teste de navegador.
+
+## v0.197 — Ruptura
+Renomear rótulos públicos da propriedade e descrições; preservar chaves legadas Perfurante, perfurante, perfurar, campos de munição, IDs e lógica. Não implica automatizar efeitos elementais ou alterar o dano. Validação de navegador e publicação separadas. [v0.197 — decisão autoral de 28/11/2026](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.197.md).
+
+## v0.198 — Furtividade
+NÃO IMPLEMENTADO nesta revisão: guardar faces originais mantidas, comparar multiconjuntos de mantidos por tipo e E/A/T, aplicar −2E mesmo localizando; distinguir ocultação elemental e percepção pertinente. Sem automatizar detecção, duração, quebra ou custos não definidos. [v0.198](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.198.md).
+
+## v0.199 — Ataque surpresa
+NÃO IMPLEMENTADO nesta revisão: estado oculto, bônus de surpresa +1E, exposição ao atacar, retirada do −2E e da comparação de faces após revelação; revide imediato quando válido e nova ocultação em ação própria conforme habilitações. Não modificar regras gerais de Temor, Antecipar, alcance, turnos ou transformação. [v0.199](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.199.md).
+
+## v0.200 — Busca ativa e Detecção Elemental
+NÃO IMPLEMENTADO: busca dedicada com correspondência dos mantidos, localização individual e ataque posterior sem penalidade da ocultação quando válido. Detecção Elemental foi habilitada na v0.201; rerrolagem ainda manual. Preservar Sentido Elemental e Sentido Sísmico vigentes, sem mudar custo, IDs ou alcance. [v0.200](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.200.md).
+
+## v0.201 — Detecção Elemental
+PARCIALMENTE IMPLEMENTADO na branch de sincronização: aquisição, cinco requisitos, catálogo humanoide, plano genético e declaração manual com débito de 1 Coragem. NÃO IMPLEMENTADO: rerrolagem seletiva, comparação e persistência de localização. Teste de requisitos adicionado; execução de suíte e navegador não confirmada. [v0.201](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.201.md).
+
+## v0.202 — sincronização editorial
+VALIDADO no escopo de comparação isolada relatada na revisão: 124 entradas do catálogo da ficha e compartilhado coincidem integralmente (ID, nome, descrição, XP); IDs e XP anteriores preservados. Sem alteração do trecho de cálculo de Manejo Perfeito/Golpe Certo. Escudo Arcano não recebeu automação de proteção; navegador e suíte integral não testados. [v0.202](https://github.com/Ike-Grifact/Codex-RPG/blob/1b3fffcd3d5e12c90dc1164ff0dd308ea6ee201f/docs/srd-continuidade-v0.202.md).
+
+## v0.203 — Furtividade Elemental
+NÃO IMPLEMENTADO: verificar ambas as Perícias na resolução da ocultação elemental. Nenhuma compra independente nem custo adicional. [v0.203](srd-continuidade-v0.203.md).
+
+## Critério de fechamento
+VALIDADO somente no escopo explicitamente testado, com versão/branch e evidência. A igualdade histórica das 124 entradas refere-se à revisão/branch de ferramentas, não valida o catálogo da main. Para integração futura, verificar diffs e testes de compatibilidade, salvamento, importação/exportação, mobile e comparador; não considerar este documento uma execução de testes.
+
+
+## Publicação documental seletiva — 28/11/2026
+Main: alteração exclusivamente documental nesta publicação; automações novas permanecem IMPLEMENTADAS NA BRANCH, NÃO INTEGRADAS à main ([PR #226](https://github.com/Ike-Grifact/Codex-RPG/pull/226)). Cinco testes de Furtividade passaram também no GitHub Actions. Suítes gerais do Criar Conflito e criador falharam antes de iniciar navegador; validação integral pendente. Catálogos da revisão: 124 entradas idênticas, 123 IDs e custos antigos preservados. Duração, contexto e efeitos especiais elementais continuam manuais.
+
+
+## v0.206 — DE inimiga oculta
+Documentação HTML/Markdown aprovada para publicação seletiva. Visibilidade no simulador, rolador e Foundry NÃO VERIFICADA nesta etapa; nenhum código alterado. Fonte [v0.206](srd-continuidade-v0.206.md). Revisão de ferramentas separada no PR #226.
+
+
+## v0.207 — Furtividade conjunta e livro
+Revisão exclusivamente documental em branch separada. NÃO IMPLEMENTADO nesta etapa: transferência de dados entre pilhas, busca conjunta e nova correspondência superior→inferior. Preservar custos, IDs, imunidades e lógica de Furtividade existente. Validação estrutural HTML: âncoras anteriores preservadas, sem novas duplicatas e divs/figuras equilibradas por seção; renderização no navegador ainda não verificada. Catálogos, verbetes, simulador, rolador e Foundry não alterados; sincronização futura após esclarecimentos. Fonte [v0.207](srd-continuidade-v0.207.md).
+
+Esclarecimento autoral: a correspondência superior→inferior considera os símbolos originais, inclusive a particularidade do d4 (1A isolado exclusivo); não usar índice numérico de face como identificador de correspondência. Sem alterações de código nesta revisão.
+
+
+## v0.208 — Durabilidade
+NÃO IMPLEMENTADO: desgaste material das armas, regras de reparo e mudança de rótulos públicos. Registro documental apenas. Não renomear campos internos de Integridade ou migrar fichas sem necessidade. [v0.208](srd-continuidade-v0.208.md).
+
+Escala aprovada 2/3/4 e Resistente +2: NÃO IMPLEMENTADO no catálogo e automações. Redação do Livro do Jogador em revisão, sem mudança de IDs ou dados persistidos.
+
+Pacotes de Aprendiz: NÃO IMPLEMENTADO no criador, apenas proposta editorial de composições. Não adicionar itens automaticamente, alterar preços avulsos, capacidade de carga ou concessões de Perícias.
+
+Orçamento inicial 25 VT: DEFINIDO, NÃO IMPLEMENTADO nas ferramentas. Atualização do livro em revisão; não alterar saldo de fichas existentes nem preços de catálogo.
+
+Fontes mágicas v0.208: classificação e 20 VT de itens amaldiçoados registrados na revisão documental; NÃO IMPLEMENTADO no catálogo, criador ou rolador. Não alterar campos de foco, requisitos e cargas por inferência.
+
+MAG-14: natureza elemental e Psique sem aceleração registradas no Livro em revisão. NÃO VERIFICADO/NÃO IMPLEMENTADO nesta etapa nas ferramentas; manter tempos-base e compatibilidade da Pedra da Alma com Psique conforme MAG-15.
+
+MAG-15: Pedra da Alma compatível com Psique/Sangue e foco ambiental −1 turno DEFINIDOS, NÃO IMPLEMENTADOS/VALIDADOS nesta revisão documental. Substitui orientação de vedar foco de Psique; preservar campos e cargas existentes.
+
+MAG-15 — acúmulo da redução ambiental com cargas, aplicação simétrica e recarga inalterada: DEFINIDO, NÃO IMPLEMENTADO/VALIDADO nas ferramentas nesta etapa. Não criar cargas ambientais no inventário. Preservar regra específica de G5.
+
+MAG-16: tempo variável de G5 registrado no Livro do Jogador (tabelas e visualização) e adendo. NÃO IMPLEMENTADO/VALIDADO nas ferramentas. Preservar tempo G1–G4, regras de dados, Maestria e aceleração; não automatizar mistura de intensidade diferente ou piso não aprovados.
+
+## Organização editorial do livro (28/11/2026)
+Mapas estáticos e índice por Aptidão gerados a partir do catálogo público e das afinidades do criador. Nenhuma automação alterada; não constitui validação dos requisitos, benefícios, compra ou mapa interativo.
+
+
+## Provocar — revisão editorial (28/11/2026)
+Livro e verbete público atualizados conforme SRD v0.44. Nenhuma mudança de identificadores, compra, lógica de combate, ficha ou Foundry; estado funcional não revalidado. Publicação documental não implica automação validada.
+
+
+## ECO-01 — NÃO IMPLEMENTADO (28/11/2026)
+Economia e Selos de Troca definidos/documentados; nenhum campo de banco, depósito, taxa, selo, propriedade ou contratação automatizado nesta revisão. Não converter saldo inicial, retirar Carga de recursos físicos ou alterar fichas existentes. Peso do selo definido posteriormente por ECO-03; procedimentos operacionais ainda não definidos.
+
+
+## ECO-02 — NÃO IMPLEMENTADO (29/11/2026)
+Preços de serviços, patrimônio, montarias, transporte por km e consequência da morte de cavalo alugado apenas documentados. Captura DE 30 e domesticação individual DE 18 de exóticas são experimentais, não automatizadas nem validadas. Não alterar catálogo inicial, fichas, Perícias, rolador, simulador ou Foundry nesta revisão.
+
+
+## ECO-03 — NÃO IMPLEMENTADO (29/11/2026)
+Selo único inicial de 25 VT, peso fixo 0,5 Carga, documentado no livro e mecânica. Criador, inventário, compras, importação, fichas existentes e simulador não modificados. Não aplicar migração nem taxa inicial por inferência. Validar a separação entre saldo bancário e mercadorias antes de automatizar.
+
+
+## ECO-04 — NÃO IMPLEMENTADO (29/11/2026)
+Autenticação genética, desconto do saldo e substituição do selo único definidos documentalmente. Não há implementação de banco ou fluxo de pagamento nesta revisão; não coletar dados genéticos reais nas ferramentas. Preservar fichas existentes e não inventar procedimentos de segurança ou resgate.
+
+
+## ECO-05 — NÃO IMPLEMENTADO (29/11/2026)
+Distinção entre centros com tecnologia de Selos de Troca e povoados com escambo documentada. Não há automatização de disponibilidade regional, conversão de saldo, coleta ou remuneração de serviços. Preservar fichas e catálogo; sem introduzir taxas ou tabelas regionais por inferência.
+
+## Medicina e afecções — v0.214 (29/11/2026)
+PARCIALMENTE IMPLEMENTADO: descrição do Kit de Medicina no catálogo inclui ervas medicinais, sem alteração de nome, preço, carga, propriedades ou identificadores. NÃO IMPLEMENTADO: Debilitante (redução de 1 a 6 Graus por doença/clima; 1 Grau de Conhecimento por aplicação de veneno debilitante, acumulável e combinável), tratamento, duração, recuperação e efeitos derivados. Não migrar fichas nem alterar rolagens, combate ou Foundry.
+
+NÃO IMPLEMENTADO: persistência de veneno debilitante até antídoto, doenças geralmente até tratamento, clima até resolver a causa ambiental, contagem de 2 turnos próprios por acúmulo de veneno-base e 1 turno para Bênção/Aflição, neutralização/atenuação por Sagrado + Veneno e restrição da Aflição a Atributos e de Veneno a Conhecimentos, inclusive na mistura. Nenhuma alteração de código, fichas, rolagens, descanso, requisitos ou simulador nesta revisão.
+
+NÃO IMPLEMENTADO: produção de medicamentos por Alquimia e aplicação mediante Medicina. A fabricação e as receitas são livres, a critério do Narrador; sem catálogo obrigatório. Combinação Alquimia + Medicina com Alquimia Avançada ou Medicina Avançada, conforme regras de fontes; a habilitação específica não foi validada em código nesta revisão. Apenas documentação; nenhuma receita, item comprável, Perícia ou lógica de rolagem introduzida.
+
+NÃO IMPLEMENTADO: restrições de categorias da debilitação e trauma de Práticas condicionado a dano à Vida e Perícia futura; nenhum código, catálogo de Perícias, simulador ou Foundry alterado.
+
+Golpe Traumático: verbete documental PROPOSTO, não disponível no criador; NÃO IMPLEMENTADO para rolagens, aplicação de trauma ou tratamento. Nenhuma alteração de código.
+
+NÃO IMPLEMENTADO/VALIDADO nesta revisão: nova resolução de Hemomancia G2 como ataque que converte dano redirecionado à Vida pela tabela comum e habilita trauma de Práticas. Alterações exclusivamente documentais; nenhuma mudança de rolador, simulador, fichas ou Foundry.
+
+Golpe Traumático: conversão convencional de dano à Vida registrada; efeito de trauma ainda NÃO IMPLEMENTADO. Não alterar a escala geral de dano.
+
+NÃO IMPLEMENTADO: debilitação de Práticas proporcional à Vida efetivamente perdida (1 Grau por Vida), em Golpe Traumático e Hemomancia G2. Nenhuma alteração de código.
+
+NÃO IMPLEMENTADO/VALIDADO: cauterização terapêutica de Fogo sem dano com Medicina + Disciplina + Destreza; tratamento dos traumas e redução proporcional à Vida. Alteração documental, sem alteração de rolador, catálogo comprável, simulador ou Foundry.
+
+## Armadura Muito Pesada — v0.215
+PARCIALMENTE IMPLEMENTADO: catálogo web G1 com 17 de Integridade e preço nulo (sem compra automática); liberação do equipamento desde nível 1 no criador e em conflitos; imunidade a Sangramento e resistência a Ruptura documentadas, sem implementação/validação funcional de combate. Foundry não alterado. Testes de regressão atualizados, execução ainda não verificada.
+
+## Armadura Muito Pesada — v0.216
+IMPLEMENTADO (não validado em navegador): preço 40 VT no catálogo web e compra pelo fluxo convencional; categoria Muito Pesada nos filtros. Simulador aplica metade dos Êxitos físicos após crítico, zero dano de Temor inclusive Ruptura/Fulminante e bloqueia Sangramento por Cortante; Temor preservado na rolagem e transferência. Natureza física/mágica declarada no modo Normal; Armas é físico e Conjuração é mágico. Golpe Colossal adicional também passa pela proteção. Condições manuais e efeitos mágicos específicos permanecem sob arbitragem. Testes de regressão escritos; Foundry não alterado. Regras gerais de dano excedente à Vida não modificadas.
+
+## Armaduras — v0.217
+IMPLEMENTADO: preços avulsos web G1 Leve 5 / Média 10 / Pesada 15 / Muito Pesada 40 VT; preço de referência em fichas G1 identificadas pelo catálogo atualizado sem cobrar novamente; redução física no comparador limitada à Integridade disponível; manobras preservadas. Excedente/dano à Vida permanece manual conforme estado anterior do comparador. Foundry preservado, diferença de preços web registrada nos testes de paridade. Testes de regressão escritos; validar execução antes de integrar.
+
+## Consulta do Codex Genético — revisão didática 29/11/2026
+IMPLEMENTADO: mapa-consulta.html reutiliza gene-graph.js e catálogo da ficha, sem executar inicialização, compra ou salvamento da ficha em modo consulta. Validação estática realizada; testar navegação, zoom, pesquisa e celular no navegador antes de classificar como VALIDADO. Modo narrativo por faixas documentado, sem conversão automática de alcance/área/deslocamento.
+
+
+## Blocos Em revisão — 29/11/2026
+IMPLEMENTADO (estático): listas, tags e material de comparação HTML expansível nos dois livros. NÃO VALIDADO em navegador; sem alteração de rolagens, fichas, simulador ou Foundry.
+
+
+## Navegação do livro único — 29/11/2026
+IMPLEMENTADO: capítulos do Narrador integrados ao livro.html; rota narrador.html compatível com âncoras antigas; cabeçalho sticky, atalhos e sumário compensados pela altura do cabeçalho; lista e conteúdo Em revisão unificados. Validação estática; validação visual em navegador pendente. Sem alteração de mecânicas, fichas, simulador ou Foundry.
+
+
+## Equipar armaduras e Carga corporal — 29/11/2026
+IMPLEMENTADO (inspeção estática): o criador de personagens já verifica bodyLoad(next) contra bodyCapacity() no ato de equipar. O criador de conflitos possui controle de carga total e restrições de origem/Grau, mas não foi encontrada verificação equivalente de compartimento corporal no ato de equipar. DIVERGÊNCIA DE IMPLEMENTAÇÃO: conferir a paridade em etapa de automações; nenhuma alteração funcional nesta revisão editorial, nem validação em navegador.
+
+
+## Demonstrações editoriais de Atributos
+Retiradas do livro as duas demonstrações opcionais de Defesa/Movimento e perda de Vida e a carga do script isolado de demonstração; preservadas as tabelas, exemplos estáticos e ferramentas de ficha. Nenhuma mudança na automação de regras.
+
+
+## Afecções e ficha de criação — 30/11/2026
+NÃO IMPLEMENTADO: doenças individualizadas somente nos dados, recuperação por dias/Grau, recuperação de trauma 1:1 com Vida, proteção Sagrado/Sangue contra trauma e estimulantes temporários. Registro manual adicionado às fichas imprimíveis, sem alterar o criador, rolador, simulador ou Foundry. Revisão editorial e validação estrutural das fichas não equivalem a validação funcional.
+
+
+## Ficha de três páginas — 30/11/2026
+IMPLEMENTADO editorialmente: layout imprimível e referência de mesa. NÃO VALIDADO visualmente/na impressão A4. Sem alteração no criador digital, rolador, simulador ou Foundry; posicionamento do ponto opcional da criatura pequena e efeitos temporários continuam sem migração de automação.
+
+
+## Controle tático — 30/11/2026 (histórico; substituído pelo registro abaixo)
+NÃO IMPLEMENTADO na regra nova: libertação conjunta pela própria DE e recuperação de Caído/Atordoado/buracos por movimento (8 m de referência) ou auxílio. Comparador antigo usa DE do agressor e levantamento por 4 movimentos com −1A enquanto caído. Atualização normativa/editorial concluída, automação e validação funcional pendentes. Não modificar efeitos próprios de afecções ou outras condições.
+
+
+## Buffs, Debuffs e Controles por Integridade — 30/11/2026
+NÃO IMPLEMENTADO no comparador/rolador/criador de conflitos: duração de Buff/Debuff, Integridade por controle, reaplicação por máximo, penalidades por condições distintas e libertação conjunta por redução. IMPLEMENTADO editorialmente em branch de revisão: exemplo didático isolado com resultado informado manualmente, sem alterar fichas ou rolagens. Validação funcional e publicação ainda não verificadas. Foundry não alterado.
+
+
+## Intensidade de controles elementais — 30/11/2026
+NÃO IMPLEMENTADO: intensidade própria por Grau e forma, conjuração focada/área, composição de penalidades de intensidades distintas. Exemplo interativo do livro representa controles básicos. HTML e referências em branch de revisão; simulador, ficha e Foundry não alterados.
+
+
+## Escala de intensidade e alvos das magias — 30/11/2026
+NÃO IMPLEMENTADO no simulador/rolador: seleção de intensidade e limite de alvos por Grau, validação individual dos alvos e controles com intensidade variável. Tabela editorial no Livro e Mecânicas; exemplo de libertação permanece restrito a controles básicos.
+
+
+## Fabricação modular — 30/11/2026
+NÃO IMPLEMENTADO: projetos persistentes, progresso de fabricação, tempo mínimo, perdas e consumo de materiais, melhoria de itens, composição mista, integração dos dados de arma à fonte Disciplina e elevação por Grau. Aguardam detalhamento operacional. Não alterar simulador, inventário, IDs ou Foundry nesta etapa de design.
+
+
+## Oficina, conserto e qualidade de materiais — 30/11/2026
+NÃO IMPLEMENTADO: proteção de oficina (anula ceil(T/2)), conserto em metade do tempo com mesma exigência de E, degradação 1 unidade por T, recuperação/refinamento e qualidade resultante. Sem alteração de reparo publicado, inventário, simulador ou Foundry.
+
+
+## Refinamento e Alquimia — 30/11/2026
+NÃO IMPLEMENTADO: transições de qualidade por 1h, fabricação alquímica por tempo correspondente de armas/armaduras e requisitos de ferramentas/estações. Kits existentes apenas inspecionados; nenhum item ou código alterado.
+
+
+## Fabricação — edição do livro
+IMPLEMENTADO editorialmente na branch: seção #fabricacao e subseções, tabela de E/tempo, esquemas e medidores estáticos, sumário, lista de revisão e bloco Em revisão. NÃO IMPLEMENTADO em ferramentas: cálculo de progressão por Grau, inventário, consumo, projetos ou rolagens. Sem mudança no Foundry.
+
+## Fabricação de projetos complexos — 30/11/2026
+[Registro autoral](srd-fabricacao-projetos-complexos-2026-11-30.md). IMPLEMENTADO editorialmente em branch: livro HTML, tabela de fabricação, referência de Bioética e registros. NÃO IMPLEMENTADO em ferramenta de fabricação, fichas, inventário, rolagens ou Foundry. Sem validação de navegador ou playtest.
+
+## Projetos, Aptidões e materiais relativos — 30/11/2026
+[Registro autoral](srd-projetos-aptidoes-materiais-2026-11-30.md). IMPLEMENTADO editorialmente: tabela geral, classificação e combinação de fontes no livro HTML, verbetes e SRD. NÃO IMPLEMENTADO nas ferramentas: projetos, validação de fontes por etapa, quantidades, cooperação, progresso persistente. Sem alteração de compras, inventário, Foundry ou fichas. Validação visual e playtest pendentes.
+
+## Organização dos apêndices — 30/11/2026
+IMPLEMENTADO editorialmente: apêndices separados no HTML unificado, sumário e referência na criação; âncoras antigas preservadas. Sem automação de fabricação, validação visual ou mudança em fichas e Foundry.
+
+## Esclarecimento editorial — catálogo de Equipamentos Gerais
+Correção editorial: restaurada a sequência anterior dos equipamentos, armaduras, reparos e focos no HTML do livro. Apêndice Equipamentos Gerais contém 100 registros (95 não legados e cinco legados) derivados de prototipo-ficha/catalog.js; exibição estática, sem modificar o catálogo, os preços, a loja, fichas ou automações. Verificação de ordem, preservação de âncoras e contagem de registros realizada; publicação do Pages e renderização ainda não verificadas.
+
+## Revisão editorial — materiais e crafts básicos
+IMPLEMENTADO editorialmente no HTML e no espelho interno: materiais, qualidade, propriedades, refinamento, oficinas, procedimento comum, armas, armaduras, consertos, preparados, focos e tabela geral. Verificação estática de 217 IDs anteriores, cinco figuras e preservação integral dos blocos de inventário e catálogo. Sem mudanças nas automações, fichas, preços, catálogo cadastrado ou Foundry. Publicação e renderização não confirmadas.
+
+
+## Runa Espinhos — revisão racial e acerto em área (01/12/2026)
+[Decisão autoral](srd-runa-espinhos-explosao-2026-12-01.md). **DEFINIDO:** Explosão Rúnica gratuita substitui Escudo Rúnico, fisiologia elemental e +1 Vida em cada uma das faixas Incapacitado e Inconsciente, recuperação convencional, imunidade a Sangramento, doenças e venenos; demais condições preservadas. Ativação 2 Coragens, investimento de toda reserva restante de uma vez, raio mínimo 5 m, acerto progressivo por E+T com alvo principal prioritário; dano integral de E e metade de T em todos atingidos e no próprio usuário, sem comparar a própria DE. Revoga regra anterior de morte automática e o modelo de acerto integral/exclusivo do principal de Golpe Colossal v0.121; preserva dano reduzido e limite de Coragem próprios do Colossal. **IMPLEMENTADO:** livro HTML/Markdown e verbetes (commit 2062b59), concessões e faixas de Vida em ficha e Criar Conflito, catálogo compartilhado e comparador (e23db25). Comparador bloqueia Sangramento/Envenenamento de Runa Espinhos e limpa essas condições na normalização; Explosão Rúnica tem resolução manual, sem botão que cobre custos incorretos. Seis verificações isoladas aprovadas: sintaxe da ficha, concessões/compra convencional, Vida e faixas, acerto progressivo/falha/DE coordenada integral, imunidades no comparador, catálogo. Suíte completa, CI e navegação ainda não verificadas. **PENDENTE:** prioridade formal dos adicionais, custo-base da conjuração junto às 2 Coragens, escudo próprio/autodano e falha, consequência mínima de Inconsciência, expansão exata por magia, cargas corporais e perda permanente de Grau não recuperada. DE total manual de formação não informa custos marginais; resolução parcial nesse caso permanece manual. Fichas legadas com Escudo Arcano registrado como adquirido sem origem discriminada exigem conferência manual, não apagar compra legítima nem conceder novamente benefício racial. Doenças e demais efeitos não têm automação completa. Foundry não alterado.
+
+
+## Modalidades de ataque e CC — 01/12/2026
+IMPLEMENTADO EDITORIALMENTE no livro; NÃO IMPLEMENTADO nas automações: seleção da modalidade antes da rolagem, DE integral, dano e Integridade híbridos reduzidos separadamente, reaplicação pelo maior valor após modalidade, manutenção das penalidades na libertação. Foundry não alterado. Validação visual e integração com simulador pendentes.
+
+
+## Fulminantes e mapa — 01/12/2026
+IMPLEMENTADO: ficha web e comparador elevam Disciplina, preservam contribuição da arma e permitem Golpe Fulminante desarmado com Pugilismo. Dano de Temor preservado. Catálogo compartilhado atualizado; Criar Conflito não tinha fluxo de ativação Fulminante específico, não foi acrescentado um fluxo novo. Teste isolado de composição armado/desarmado e layout do mapa aprovado; suíte completa, interação real e renderização pendentes. Foundry não alterado.
+
+
+## Constelação Raciais — 01/12/2026
+IMPLEMENTADO visualmente: ramo Raciais, Perseverança Humana consultável como benefício sem compra, referências de especializações e ícone. Não alteradas concessões, custos, uso de Perseverança ou salvamentos. DIVERGÊNCIA recuperada: concessões v0.132 de Armas de Fogo e Transfusão Sanguinária ainda não migradas aos criadores. Migração de compras legadas permanece pendente; Foundry preservado.
+
+
+## Distribuição de XP racial — 01/12/2026
+IMPLEMENTADO: concessões automáticas de Humanos e Sangue conforme v0.132; Puros recebem Sagrado e um básico, Foco condicionado; Runa 16 XP iniciais, teto acumulado 260; Trevas 3 XP; exclusivas raciais 0 XP. Saldo recalculado sem remover compras de Trevas. Testes isolados de concessões, custo e teto; suíte completa, visual e migração de fichas reais não validadas. Foundry preservado.
+
+## Linhagens — 02/12/2026
+IMPLEMENTADO na revisão web: 15 XP universais; somente concessões exclusivas; custos normais das Perícias comuns; G1 favorecido opcional; essência corporal separada da Perícia; registro manual de Transfusão disponível para Lucker de Sangue sem Sangue, mas amplificação comum continua restrita à Perícia Sangue. Explosão Rúnica mantém resolução manual. Fichas registradas preservadas e recalculadas com aviso de revisão. Testes isolados das funções reais de criação confirmaram orçamento, concessões, G1 opcional, preço de Foco e Armas de Fogo e exclusividade. Suíte completa, navegador, migração E2E e publicação efetiva devem ser verificadas separadamente. Foundry preservado.
+
+## Artista Marcial — 02/12/2026
+IMPLEMENTADO no comparador: escolha gratuita após acerto crítico desarmado se nenhuma manobra foi declarada; resolução pela mesma rotina de manobras, sem novo crédito de Coragem. Catálogo/ficha atualizados; ficha individual não possuía fluxo específico de manobra e continua manual, usando recuperação normal de crítico. Criar Conflito conserva resolução manual de manobras. Cravar e Colossal: revisão editorial sem mudar automações. Testes isolados e navegação visual registrados no PR; Foundry não alterado.
+
+## Ambidestria e especializações — 02/12/2026
+IMPLEMENTADO: requisitos de peso na aquisição e no uso das especializações corpo a corpo, requisitos de Ambidestria e Manejo Perfeito, catálogo compartilhado, compra conjunta, nomes e layout do mapa. Comparador mantém exigência da categoria exata e valida especialização para Manejo Perfeito. Chicotes cadastrado em revisão, compra bloqueada. PARCIALMENTE IMPLEMENTADO: Ambidestria (aquisição, descrição e pré-requisitos); a composição de dois usos de Disciplina e a resolução mista permanecem manuais, não automatizadas pelos modos de ação existentes. Testes isolados de aquisição, exigência de peso, alternativa Foco e validações do comparador: 21 verificações aprovadas; validação visual/E2E e CI completas pendentes. Sem mudança de Foundry.
+
+
+## Codex Genético — órbitas por Aptidão (02/12/2026)
+IMPLEMENTADO na branch `ui/codex-genetico-aptidoes-20261202` ([PR #248](https://github.com/Ike-Grifact/Codex-RPG/pull/248)): layout compartilhado por criador, mapa de consulta e Criar Conflito; sem mudança nas regras, IDs ou persistência. VALIDADO no escopo isolado: sintaxe JavaScript, inventário dos IDs configurados e 128 configurações geométricas sem colisões entre grupos/cartas. E2E atualizado, não executado: os workflows [criador](https://github.com/Ike-Grifact/Codex-RPG/actions/runs/46808110304) e [conflitos](https://github.com/Ike-Grifact/Codex-RPG/actions/runs/46808110305) falharam antes do Chromium em testes de requisitos legados (MELEE_MASTERY_IDS ausente no contexto isolado), expectativas anteriores de especialização e outros testes de regras/importação, fora do escopo visual. Não declarar validação de navegador, merge ou publicação. Foundry não alterado.
+
+
+## Especialização em Chicotes e painel do Codex Genético — 02/12/2026
+
+IMPLEMENTADO na revisão: aquisição de Chicotes por 1 XP com Destreza 3, Agilidade 1 e uma Perícia de peso, inclusive compra conjunta no criador e humanoides; comparador valida graus e conserva habilitação do peso exato. Verbete, catálogo, livro e apresentação sincronizados. Painel de detalhes confinado ao mapa, com corpo rolável único, cabeçalho e link do verbete separados da rolagem; correção específica para evolução. Nenhum ID, ficha salva ou regra de outros efeitos foi alterado. Validação real de navegador e publicação devem ser confirmadas separadamente.
+
+
+## Codex Genético — largura e modo tela cheia (02/12/2026)
+
+Decisão visual do autor: aproveitar as bordas do navegador e retirar controles duplicados. Criador e evolução expandem a largura somente na visualização genética; barra única no mapa com zoom, centralização, futuras ramificações e tela cheia. O seletor oferece visão geral de todo o mapa. Tela cheia nativa quando disponível e modo expandido no navegador como fallback; Esc ou botão para sair. Orçamento e confirmação/descarte de XP permanecem no mesmo contêiner, sem clonar compras. Na criação, confirmar pode reconstruir a etapa e encerrar a tela cheia. Consulta do Livro e mapa de conflito usam a mesma navegação. Regras, IDs, persistência e Foundry inalterados.
+
+IMPLEMENTADO; teste independente de navegador ampliado para verificar largura, tela cheia nativa/alternativa, saldo, descarte, detalhes e link. A execução anterior do teste de inspector falhou na navegação da etapa de VT (não chegou a verificar o painel); fluxo corrigido. Validação no navegador deve ser confirmada pelo resultado do workflow.
+
+
+## Codex Genético — Corpo Fechado e Dilema (02/12/2026)
+
+Decisão autoral visual: Corpo Fechado e Dilema pertencem ao ramo Vigor e Recuperação, abaixo das Aptidões. Retirados do ramo Corpo a Corpo e Armas, preservando a sequência dos demais nós, IDs, custos, requisitos e benefícios. Substitui os agrupamentos anteriores em Proteção/Corpo a Corpo; não altera regras. As duas Perícias ocupam uma linha própria no ramo Vigor.
+
+
+## Artista Marcial e organização do ramo Corpo a Corpo — 02/12/2026
+
+**DEFINIDO (autor):** Artista Marcial concede +1 A (Antecipar) ao agarrar um alvo ou objeto; preservam-se requisitos, custo, manobras, sinergia com Pugilismo e crítico. Aplicação operacional adotada: bônus no teste destinado a agarrar, não durante a manutenção de Agarrado. No comparador, aplica-se à manobra Agarrar declarada antes da rolagem; não se recalcula retroativamente um crítico com manobra escolhida depois. Agarrar objetos e demais contextos sem declaração automatizada continuam manuais. A organização do mapa passa a seis linhas: Pugilismo e Artista Marcial; Armas Leves, Médias, Pesadas e Saque Rápido; Golpe Fulminante e Golpe Colossal; duas linhas de especializações; Ambidestria, Especialização em Disciplina e Manejo Perfeito. IDs e custos preservados.
+
+IMPLEMENTADO: bônus na declaração marcial do comparador, texto no site e catálogo compartilhado. Validação isolada de sete cenários de declaração; E2E e publicação ainda não confirmados.
+
+
+## Codex Genético — controles superiores e busca (02/12/2026)
+
+Decisão visual: zoom −/centralizar/+, porcentagem, tela cheia e mostrar/ocultar futuras no topo esquerdo; seletor de ramo e pesquisa por nome no topo direito. Em celular, duas faixas responsivas. Busca incremental por Aptidão ou Perícia, insensível a acentos e maiúsculas, sem rearranjar o grafo; selecionar resultado centraliza e consulta o nó, inclusive futuro individual sem liberar as demais ramificações. Enter escolhe o primeiro resultado; Esc fecha sugestões. Removidos campos de busca externos duplicados. Compartilhado por criador, evolução, consulta e Criar Conflito; nenhuma alteração em regras ou XP.
+
+IMPLEMENTADO: sintaxe e quatro verificações de pesquisa isolada aprovadas; teste de navegador ampliado, resultado ainda não confirmado.
+
+
+## Golpe Colossal e Domínio Psíquico — 02/12/2026
+
+**DEFINIDO (autor):** Golpe Colossal combinado com Golpe Fulminante causa também metade do dano de Pavor nos alvos adicionais atingidos. O principal conserva dano integral; os adicionais recebem metade do dano de Êxitos e, somente com Golpe Fulminante ativo, metade do dano de Pavor. Convenção: multiplicador crítico antes do arredondamento para baixo, por componente, preservando proteção Muito Pesada. DE acumulada progressiva por ordem declarada, principal prioritário; cada formação coordenada conta uma vez. Sem atingir o principal, nenhum adicional é atingido. Custos, raio, quantidade de alvos e transferência de Pavor preservados.
+
+**DEFINIDO (autor):** Domínio Psíquico é Perícia racial exclusiva dos Luckers Puros, concedida gratuitamente conforme regra geral racial; reduz em 1 turno a conjuração de magias psíquicas. Convenção operacional: mínimo de 1 turno (imediata), após reduções de foco, sem alterar cargas ou Coragem. G4 misto não recebe redução automática até definição de escopo. Não concede Foco nem outras habilitações.
+
+IMPLEMENTADO: comparador calcula dano adicional e progressão individual; DE coordenada total sem decomposição ainda depende de arbitragem parcial. Domínio Psíquico integrado ao catálogo, criador, mapa e concessão humanoide; tempo efetivo aplicado no compositor de magia da ficha, comparador mantém confirmação manual de preparo. Foundry não alterado. Validação de navegador pendente.
+
+
+## Esferas Espirituais — 02/12/2026
+IMPLEMENTADO editorialmente em branch: verbetes, catálogo público e livro HTML/Markdown. Automação deve ser atualizada separadamente; não considerar a revisão editorial validação de rolagens. Foundry preservado.
+
+
+IMPLEMENTADO em branch: requisito Especialização em Disciplina, elevação temporária de Força na pilha do criador, retirada da conversão arbitrária em d20, consumo total e retenção gratuita nos dois golpes. Entrada de Bênção manual. PARCIAL: manobras de Disparo e Impacto, alcance, comparador independente e visualização; sem validação de navegador/CI. Tabela temporária G7–G11 em revisão.
+
+Revisão de consistência: botão de gasto unitário do Disparo removido; a ação utiliza a preparação de Disciplina + Força. Retenção gratuita exibida na composição. Validação sintática do app: passed.
+
+Retenção espiritual automática: função comum para limite, custo de retenção (zero no golpe espiritual) e consumo total. Compositor substitui checkbox pago por aviso automático; finalização e descarte de rolagem já revelada consomem as esferas (proteção operacional contra re-rolagem gratuita). Sintaxe JS verificada e 72 asserções isoladas de retenção/custo/consumo aprovadas. Sem teste de navegador ou regressão integral.
+
+Organização autoral: mapa genético, catálogo público, catálogo da ficha, resumo do Livro e ações da ficha reorganizados; scripts do criador e mapa de consulta com versão de cache atualizada. Foundry preservado.
+
+Longo alcance: requisitos, catálogo, verbetes, mapa e resolução de DE/dano em área no comparador atualizados em branch. Validação sintática isolada; consumo de munição por alvo adicional, integração visual e regressão integral pendentes.
+
+IMPLEMENTADO: consumo em lote para projéteis de recipiente rápido no rolador e comparador, bloqueio de estoque insuficiente, débito antes das faces. Comparador mantém confirmação manual de consumo para arremessos/famílias sem estoque automatizado. Rolador individual calcula bônus e custo; resolução de alvos adicionais no comparador. Golpe Traumático e Disparo Tático exibidos sem compra/automação. Verificações isoladas de munição; validação visual e regressão integral pendentes.
+Teste isolado de munição: 72 asserções aprovadas nos dois planejadores (C0–C5, estoque suficiente/insuficiente, não mutação).
+
+
+02/12/2026 — Golpe Traumático e Disparo Tático: IMPLEMENTADO na apresentação dos verbetes e requisitos no catálogo/criador; compra bloqueada por XP pendente. NÃO IMPLEMENTADO: seleção e consumo da ativação de 1 Coragem nos roladores, aplicação de trauma proporcional à Vida efetivamente perdida, redução temporária de dados e recuperação de trauma no comparador. Validação de navegador e regressão integral pendentes. Foundry fora do escopo.
+
+
+02/12/2026 — IMPLEMENTADO: custos de 1 XP em Golpe Traumático e Disparo Tático nos dois catálogos, removido bloqueio incondicional e mantidos os requisitos. Verificação estrutural dos custos e 88 combinações de requisitos por modelo em teste isolado equivalente. NÃO IMPLEMENTADO: ativação nos roladores, aplicação do trauma, piso 1d6 nas rolagens afetadas e restauração automática por cura. Navegador e regressão integral pendentes. Foundry não alterado.
+
+
+02/12/2026 — Trauma generalizado: verbetes, Livro do Jogador e textos de catálogo/criador atualizados; aquisição de 1 XP e requisitos preservados. NÃO IMPLEMENTADO: ativação, debilitação simultânea de todas as Práticas, piso G0, estado de tratamento médico e recuperação simultânea por Vida recuperada. Não reduzir Graus comprados nem XP. Validar rolagens e simulador após implementar; Foundry inalterado.
+
+
+02/12/2026 — Tratamento médico: IMPLEMENTADO na redação do Livro do Jogador, seção de Narrador incorporada ao livro, Medicina Avançada (como referência à Medicina comum) e documentação. NÃO IMPLEMENTADO: modo de teste E − T ≥ 5 com cooperação, aplicação de 1 Vida, limite diário por paciente, vínculo com tratamento e restauração simultânea de trauma. Preservar recuperação natural de descanso e demais tratamentos. Validação visual pendente.
+
+
+02/12/2026 — Atualizados textos de Medicina e Recuperação Vigorosa no site, catálogo e criador. NÃO IMPLEMENTADO: resolução automática dos dois limiares médicos, habilitação de descanso por tratamento, limite diário, trava por faixa de Saúde e restauração de trauma. XP de Recuperação Vigorosa continua indefinido, compra bloqueada. Validação visual pendente.
+
+
+02/12/2026 — Organização editorial: tratamento médico em seção própria do Livro do Jogador, âncora tratamento-medico preservada, referências e tabela. Sem alteração nos roladores ou automações. Validação estrutural e visual são independentes.
+
+
+02/12/2026 — Nomes de exibição das quatro especializações de longo alcance/arremesso atualizados nos catálogos e no mapa genético; IDs, slugs, compra e mecânicas preservados. Validação estrutural, sem teste visual de navegador.
+
+
+## Trajetória e cobertura — 02/12/2026
+NÃO IMPLEMENTADO nesta revisão: seleção de criatura intermediária, disparo indireto exclusivo de arcos com alcance efetivo/ausência de Furtividade/cobertura livre, bloqueio de trajetória e precedência obrigatória de Golpe de Sorte sobre Vantagens. O comparador não contém mapa, distância nem cobertura estruturados; o seletor situacional não expõe o estado `luck` embora o motor comum o possua. A validação de vantagens automáticas, afinidade e bônus não classificados como Vantagem exige revisão transversal. Sem alterar o motor, catálogos de itens ou Foundry. Regra definida no Livro HTML e na página de Mecânicas; publicação e testes de navegador pendentes.
+
+
+## d20 — 02/12/2026
+IMPLEMENTADO na branch: tabelas de faces d20 do criador de ficha e motor compartilhado atualizadas, mantendo faces 1–12 e índice crítico 20. Livro HTML/Markdown sincronizados. Ataque indireto de lança-granadas permanece NÃO IMPLEMENTADO; geometria e condição de Golpe de Sorte também. Sem alteração de Foundry, acesso a dados ou parâmetros de equipamento. Validação isolada e navegador separadas.
+
+
+## Endgame — 02/12/2026
+DEFINIDO em SRD-ATUAL: d20 final, limite de um d20 rolado por jogador, coordenação ×2 da DE individual do alvo, acerto conjunto com dano individual e Integridade compartilhada processada na ordem, G6 até 9 mantidos com custo normal. IMPLEMENTADO nesta branch: tabela de faces nos dois motores web e Livro (commits 948e2c1, 09a576b, 9b678b8); cache renovado para 20261202-endgame. Validação isolada: 20 faces, primeiras 12 iguais ao d12, totais E/A/T 28/10/21, crítico 20=4E+2A, quatro exemplos de dano individual conferidos por cálculo de referência (não são testes do comparador). NÃO IMPLEMENTADO: limite transversal de d20 por pilha, seleção/pagamento até 9 mantidos G6, coordenação e resolução de dano conjunto (inclusive transição Integridade/Vida), XP e compra monstruosa de d20, áreas/chefes compostos. Não confundir regra definida com comportamento atual do comparador. Não alterar Foundry. Testes E2E e validação visual pendentes.
+
+
+## Endgame — revisão autoral de 02/12/2026
+NÃO IMPLEMENTADO nesta revisão documental: substituir limite G6 de 9 por 6 mantidos, custo de conversão por 60 XP, Atributo efetivo = 3 × Grau + conversões para Vida/DE de monstros extraordinários. Preservar os 2 mantidos naturais, custo por adicional e reserva de 8T. Não aplicar teto defensivo monstruoso de 30 automaticamente enquanto em estudo. Implementação anterior do d20 final preservada; continuam pendentes as demais automações de endgame, validação de fichas, combate e navegador. Sem alteração de site, motores, Foundry ou publicação na main.
+
+
+02/12/2026 — IMPLEMENTADO editorialmente na branch de balanceamento: `livro.html` (5c65cc3), MD Jogador (1cded51), MD Mestre (897ffe9), `mecanicas/index.html` (f1cf680). Conferência de âncoras e redirecionamento, limites, fórmulas (34/28 e 35/31) e presença das regras de dano individual nos dois capítulos, MD e Mecânicas aprovada. NÃO IMPLEMENTADO nesta etapa: compra de conversões, retenção G6, valores derivados monstruosos, coordenação/DE e dano conjunto nos motores. Sem navegador, regressão integral, Foundry ou publicação na main.
+
+
+## Automação de endgame G6 — 02/12/2026
+IMPLEMENTADO na branch: Criar Conflito compra/devolve d20 por 60 XP para cada d12 disponível, registra conversões por Atributo no JSON e no saldo, bloqueia redução de Grau incompatível, usa ×3 + conversões nos derivados de Vida/DE de monstro extraordinário, seis mantidos G6 com custo de 1T por extra e reserva de 8T; botão explícito de preencher reserva ao iniciar novo conflito, sem recuperação automática por rodada. Comparador importa as conversões, recalcula defesa/saúde e permite seis mantidos na sugestão. Limite de 1d20 no rolador da ficha do jogador e comparador (bloqueia pilha inválida, não apaga compras). Formação no comparador: selecionar aliado como atacante, formar com outro do mesmo lado, DE de cada alvo ×2 (teto coordenado 30), dissolução ao restar menos de dois vivos, saída manual para movimento/alvos diferentes; geometria conferida na mesa. DE natural monstruosa bruta 31 permitida até decisão do teto, não altera teto narrativo 30. Dano convencional individual: Integridade primeiro, excedente à Vida pela escala vigente, aplicação única. Registros de dano antigos ficam para conferência manual. PARCIALMENTE IMPLEMENTADO: ação conjunta assistida, entradas manuais E/T finais e dano individual pós-modificadores, 2–3 participantes distintos, alvo comum, soma apenas para acerto, dano sequencial e transferência de T, registro de turnos. Não é fluxo de rolagem conjunta completo: custos, convocação progressiva, efeitos e críticos são conferidos externamente; trava legada de ação individual por rodada permanece. NÃO IMPLEMENTADO: integração de rolagens/Antecipar/protagonismo, áreas em formação (bloqueadas no comparador para técnicas cumulativas), chefes compostos, barreiras e dano especializado não definido; crítico monstruoso de 5–6 faces críticas é bloqueado com aviso, sem extrapolação. Escopo humanoide monstruoso preservado. Validação: sintaxe de sete JS/MJS sem imports/exports em runtime isolado; 20 asserções com funções extraídas dos módulos e dependências reais do catálogo; mais 3 de formação (mesmo lado, morte, saída), todas aprovadas; sem navegador, suíte E2E, CI ou teste de interface móvel. Fichas antigas sem conversões recebem zero; Vida atual absoluta preservada dentro do novo máximo, sem cura automática. Foundry e main não alterados.
+
+
+02/12/2026 — IMPLEMENTADO: crítico máximo 4 em resolveRoll e criticalFaces; retirado bloqueio de cinco/seis mantidos críticos, dano dobrado uma vez, recuperação 2, sem descartar símbolos. Rótulos indicam grau, não quantidade de faces. Livro HTML e espelhos internos sincronizados. Cache web renovado. Validação isolada dos graus 2–6 e seleção mista: seis testes aprovados; sem publicação na main, navegador ou Foundry.
+
+
+02/12/2026 — IMPLEMENTADO: Disparo Elemental no verbete, catálogo público, Livro, catálogo da ficha, catálogo compartilhado do Criador de Conflitos, metadados, requisitos cumulativos e mapa genético (cinco linhas 3/2/4/4/2, Saque Rápido e Olhos de Águia na segunda linha). Oito combinações de requisitos no catálogo compartilhado aprovadas; sintaxe JS isolada conferida. NÃO IMPLEMENTADO: aplicação automática de alcance, supressão de área, validação de arma na declaração e combinação de efeitos; usar resolução manual até sincronização. Sem testes visuais de navegador/Foundry/main.
+
+
+02/12/2026 — PUBLICADO NA MAIN: PR #260 redirecionado da branch intermediária para main e integrado mediante autorização expressa do autor. Merge 48f6518e7ada608da6d315226d21a8ff01987041, preservando histórico. Conferidos Disparo Elemental, ordem 3/2/4/4/2 no mapa e teto de crítico no motor na main. Publicação do site hospedado e validação visual ainda exigem conferência independente; pendências de automação anteriores continuam abertas.
+
+
+02/12/2026 — Sinergias: alteração exclusivamente editorial no site (CSS compartilhado e nove verbetes), sem alterações nos motores ou compras. Verificação estrutural dos blocos; renderização em navegador e migração dos demais verbetes pendentes. Publicado no código da main; implantação hospedada não confirmada.
+
+
+02/12/2026 — revisão editorial dos 38 verbetes distintos nos ramos Corpo a Corpo, Psíquico e Longo Alcance. Alterações em 11 verbetes HTML na main (Disparo de Esferas, Impacto, Artista Marcial, Invocar, Absorver, Passo Etéreo, Arremesso, Golpe Fulminante e três Perícias de peso). CSS compartilhado existente; links e presença de blocos conferidos estruturalmente. Não altera motores, requisitos ou aquisição. Sem validação visual ou implantação hospedada confirmada.
+
+
+02/12/2026 — IMPLEMENTADO na main: retirada dos pré-requisitos Fulminantes de Colossal e Múltiplo em verbetes, Livro HTML/MD, catálogo público, validação da ficha, catálogo compartilhado/Criar Conflito, sugestões de requisitos do mapa e seleção do comparador. Comparador também verifica os demais requisitos existentes de Múltiplo; versões dos scripts atualizadas. 13 testes isolados de compra e seleção no comparador aprovados; sintaxe isolada conferida. Sem alteração dos efeitos ou custos, Foundry, navegador ou implantação hospedada validada.
+
+
+## 03/12/2026 — Armas de fogo e Furtividade
+IMPLEMENTAÇÃO EDITORIAL na branch revisao/armas-fogo-furtividade-20261203: Livro HTML, verbetes, nome Fuzileiro e requisitos no protótipo; regra de preenchimento e substituição de dados inferiores de Atributo por munição excedente descrita nos verbetes e textos do criador. NÃO IMPLEMENTADO/VALIDADO: motor de reserva de munição, substituição efetiva na rolagem, redução sem habilitação, consumo, falhas, Durabilidade, recarga, Descarga, impactos, modificações e degradação da ocultação no comparador. Não confundir texto/validação de compra com automação de combate. Foundry preservado. Validação de navegador e regressão pendentes.
+
+
+## 03/12/2026 — Peso das armaduras em testes físicos
+IMPLEMENTADO editorialmente no Livro do Jogador HTML e na referência de Vantagens e Desvantagens: condições por peso em Furtividade e Atletismo, com +1T apenas em Furtividade nas armaduras Média, Pesada e Muito Pesada. Automação nos roladores e comparador NÃO IMPLEMENTADA/VALIDADA nesta etapa. Não confundir merge com publicação ou validação de navegador.
+
+
+## 03/12/2026 — Nome e bloco de Especialização em Armas de Fogo
+Correção editorial e de apresentação: ID e permalink preservados; especialização de 1 XP no bloco Longo Alcance do mapa e catálogo público, Fuzileiro racial separado. Sem alteração de requisitos ou automação de combate. Validação de navegador pendente.
+
+
+03/12/2026 — Mapa genético: reposicionada Especialização em Armas de Fogo junto às demais especializações na base do bloco Longo Alcance; disposição em seis fileiras, sem alterar os nós disponíveis. Versão do script atualizada no HTML para evitar cache antigo. Verificação estrutural; renderização no navegador pendente.
+
+
+03/12/2026 — Perícia em Arremesso: IMPLEMENTADO no Livro HTML, verbete, índice e catálogo do criador: requisito Atletismo 1, afinidades, validação de compra e rotas de aquisição automática. NOVA REGRA de objetos e corpos descrita, NÃO IMPLEMENTADA no motor de combate, simulador, cálculo de resistência ou colisões. Validação de navegador pendente; Foundry não alterado.
+
+03/12/2026 — Correção de verbetes, classificação ativa e custo de Disparo Tático no painel, redação de Disparo Violento, renovação de Provocar e remoção de Agarrado como requisito do arremesso corporal. Trauma generalizado, provocação com expiração automática, resistência e colisão do arremesso de corpos ainda exigem implementação e validação. Não confundir redação com automação. Foundry inalterado.
+
+03/12/2026 — Comparador (IMPLEMENTADO SOMENTE NA BRANCH PR #262, NÃO INTEGRADO À MAIN): custo fixo de 1 Coragem para Disparo Tático, Golpe Traumático e Disparo Violento (Pavor local para inimigos segundo o fluxo preexistente). Disparo Violento valida compatibilidade de arma e aplica Caído e aviso de deslocamento de 4 m no acerto principal; deslocamento e quedas de altura permanecem manuais. Corrigida divergência de Caído: levantar consome 8 m, sem penalidade automática de símbolos; auxílio continua manual. Trauma apenas orientado no resultado, não automatizado, pois a aplicação de dano efetivo é posterior; não alterar Graus investidos. Provocação, resistência e colisão corporal continuam manuais. Validação estática e de navegador são distintas.
+
+03/12/2026 — Bênção e Aflição: duração de 1 rodada sincronizada no Livro HTML, Mecânicas, verbetes e Markdown. NÃO IMPLEMENTADA a aplicação/expiração automática desses efeitos no comparador; entrada de modificadores externos permanece manual. Não alterar Graus adquiridos nem valores derivados. Foundry inalterado.
+
+03/12/2026 — Arremesso sem armadura: regra de categoria Leve (6 m) registrada no Livro HTML, verbete e SRD. Arremesso corporal continua NÃO IMPLEMENTADO no comparador; nenhuma mudança em outras categorias de peso ou defesas.
+
+03/12/2026 — Deslocamento Forçado: princípio de resistência apenas diante de perigo e arremesso ofensivo convencional registrados no Livro HTML e Mecânicas. NÃO IMPLEMENTADA resolução de colisão, arremesso corporal ou deslocamentos perigosos; regras específicas de queda permanecem manuais. Nenhuma mudança de motor, Foundry ou custos.
+
+03/12/2026 — Fechamento de manobras e perigos: regras HTML e registros atualizados. NÃO IMPLEMENTADAS no comparador as mudanças de libertação/Integridade e intensidade, Caído com movimento menor, Cravar corporal e destruição de escudo, Contundente/Enganchar/Longa, amortecimento, sufocamento, colisões e atualização de rodada. O comparador ainda contém regra antiga de Agarrar pela DE do agressor; migração exige validação de estado e economia de ações. Sem alteração Foundry. Catálogo de Arremesso sincronizado editorialmente; não confundir com implementação de combate.
+
+
+03/12/2026 — Publicação seletiva autorizada: Livro HTML, Mecânicas, verbetes, textos/metadados/requisitos do catálogo e criador e registros do PR #262. Os três arquivos do simulador permanecem na branch original; não considerar as respectivas automações publicadas. O estado de validação é textual; CI integral e renderização ainda pendentes. Pareamento web/Foundry (PRs #263/#264) separado até homologação.
+
+
+## Publicação seletiva — Companheiros, invocações e Ataque Feral (03/12/2026)
+[Decisão autoral de 30/11/2026](srd-domesticacao-invocacao-ataque-feral-2026-11-30.md) recuperada do PR #243 e publicada seletivamente. IMPLEMENTADO editorialmente: novas seções do Livro HTML e espelhos, verbetes, índice público e referência de características naturais. NÃO IMPLEMENTADO: cálculos de companheiros, compra de Ataque Feral, automação de invocações, migração de fichas ou Foundry. O catálogo do criador ainda requer sincronização específica. Validação visual pendente.
+
+
+## Catálogo de equipamentos, pacotes e patrimônio — 03/12/2026
+Sincronização autorizada: [PR #264](https://github.com/Ike-Grifact/Codex-RPG/pull/264), branch integracao/fichas-site-foundry-v14, commit 94719f2f31b536aea00c5822cf5daef4685ca0d1. IMPLEMENTADO na branch: espelho integral dos 100 registros de prototipo-ficha/catalog.js da main (90 anteriores + 10 ausentes), metadados de carga/empunhadura/munição/estado preservados no modelo e no compendium, bloqueio de registros legados e pendentes na loja, compra avulsa ou kit com três componentes e débito único de VT para os seis conjuntos de longo alcance; munição entra em lote separado, composição e transferência manuais. Workflow regenera os LevelDB a partir das definições antes dos testes e do ZIP, sem publicar release por push de branch. Conferência de identidade JSON e seis somas de preços/famílias aprovada; testes Node registrados, [CI](https://github.com/Ike-Grifact/Codex-RPG/actions/runs/47216704311) ainda não confirmado. Instalação local, migração integral de itens possuídos, motor de Carga, condições por peso, proteção especial de armaduras e automação de munição NÃO VALIDADOS/NÃO MIGRADOS nesta etapa. O preço novo no catálogo não cobra nem altera retroativamente a compra original.
+DIVERGÊNCIA IMPLEMENTACIONAL recuperada: Livro/SRD definem 25 VT iniciais num Selo de Troca de 0,5 Carga (ECO-03/v0.211), mas site e Foundry ainda iniciam com 20 VT em recursos de troca. Pacotes de Aprendiz de 5 VT de básico + composição opcional por profissão (propostas de playtest) existem em tabela do Livro, NÃO IMPLEMENTADOS como compra conjunta no criador ou Foundry. Corrigir economia inicial para fichas novas sem crédito retroativo silencioso e sem substituir saldos/itens existentes; definir representação do conjunto básico compacto e manter Conjurador condicionado ao foco pronto. Não confundir os seis kits de armas com pacotes de profissão. Nenhuma alteração de valores ou de regra aprovada.
+
+
+03/12/2026 — Patrimônio e pacotes do Aprendiz: implementação web autorizada de 25 VT em Selo de Troca único (campo trade.seal, 0,5 Carga fixa inclusive saldo zero) para fichas novas de PJ, sem crédito retroativo em fichas legadas/NPC. Mercadorias físicas separadas, 10 VT/Carga; compras usam selo primeiro e mercadorias restantes quando necessário (convenção de interface). Pacotes opcionais da tabela do Livro disponíveis na etapa de patrimônio; Conjurador bloqueado pelo foco pendente. Conjunto básico representado por item compacto único de 3 Cargas e 5 VT (PROPOSTO), com conteúdo descrito e material para tochas sem quantidade inventada; não adiciona mochila. Permite comprar básico separadamente e depois uma composição profissional por subtotal, sem duplicar básico; compra não concede XP, Perícias ou equipa automaticamente. Carga total estimada e avisos; distribuição corporal e mochila manual. Sem implementação bancária, depósito, resgate ou taxa de compra; Foundry exige adaptação do Selo de Troca e intercâmbio antes de homologação. 
+
+
+03/12/2026 — Solicitação autoral de interface: criação guiada ou avançada; esta pula as compras iniciais, abre Codex Genético diretamente e permite alternar XP/equipamentos antes da revisão. Formação mínima, linhagem, requisitos e teto de XP continuam obrigatórios na conclusão; ajustes pendentes no mapa exigem confirmar/descartar. Escolha persistida no rascunho; compras existentes não são estornadas ao escolher avançada. Rolador: retirar confirmações de autorização de Grau de magia/Fogo e DE de retirada, concentrar técnicas opcionais em detalhes expansíveis, reduzir confirmações de armadilha e nova rodada. Preparação de magia em vários turnos continua com registro explícito de conclusão, sem eliminar custo ou tempo. DE de retirada de Cravar corrigida para Grau G1–G6 conforme Livro. Consulta rápida na aba Jogar com resumos, verbetes e atalhos para ações já implementadas; não automatiza efeitos novos. Escopo web, sem alteração Foundry. Validação sintática e fluxo isolado; renderização e CI pendentes.
+
+03/12/2026 — Interface web de combate: atalhos de equipamento/elemento e painel vertical de Perícias junto ao compositor. Preparação usa os campos existentes (quando presentes); não implica automatizar Perícias ainda manuais. Levantar escudo reutiliza a combinação e validação do rolador. Nova rodada acessível na Coragem, preservando teto e contadores. Evolução e Codex Genético apresentam lista adquirida e acesso aos verbetes. IMPLEMENTADO em branch; validação em navegador pendente. Sem alteração normativa.
+
+04/12/2026 — Ajuste de layout do painel Jogar: equipamentos e elementos agrupados na mesma coluna, Perícias ocupam a antiga coluna de elementos. Mesmos IDs, eventos e automações. Validação visual pendente.
+
+04/12/2026 — Preparação compacta: atalhos do grimório reutilizam os mesmos controles internos; seleção de técnicas exibida como resumo removível. Ajuste alternativo de equipamento recolhido após seleção; controles de resolução preservados. Não altera os cálculos nem amplia o conjunto de automações. Validação em navegador pendente.
+
+04/12/2026 — Seleção visual de técnicas no grimório, sem duplicar resumo na preparação. Marcador de Coragem é previsão, não débito; seleção/desmarcação reutiliza campos atuais. Tooltip e consulta por toque; ativações imediatas inalteradas. Implementado em branch; validação funcional pendente.
+
+04/12/2026 — Atalhos de equipamento e elemento passam a refletir o rascunho de rolagem; remoção da duplicação no compositor, sem débito por seleção. Mantida configuração contextual de magia e munição. Implementado em branch; validação de navegador pendente.
+
+04/12/2026 — HUD: ajuste manual da Integridade da armadura pelo indicador superior, compartilhando a mesma atualização do inventário e salvamento. Coragem e modificadores sempre visíveis na preparação, sem alteração de custo. Nome abreviado de Transfusão Sanguinária apenas em listas pessoais. Implementado em branch; validação de navegador pendente.
+
+04/12/2026 — Elevação temporária na prévia da pilha: botões por dado de fonte elegível, rascunho step/stepSourceId e cálculo existente preservados; fonte removida cancela seleção. Sem débito ao preparar. Implementado em branch; validação de navegador pendente.
+
+03/12/2026 — DEFINIDO no design: Arremesse uma arma com Cravar, como uma lança, e alcance a DE. Com a Perícia em Arremesso e as habilitações exigidas, ative a característica no acerto. Um alvo só pode sofrer um Cravar por vez. No escudo, Levantar Escudo fica em Desvantagem Extrema (−2E); na armadura, aplica Desvantagem (−1A), que combina com outras condições pertinentes pela escala geral. Não some Carga nem penalidades por novas armas. Ruptura apenas Terra G4; Fogo e Fulminantes preservados. Atualização editorial do site e catálogo de armas novas em branch. NÃO IMPLEMENTADO no motor: migração de propriedades legadas em fichas, estados de armas alojadas, penalidade única, queda, Cravar em arremesso, remoção de Ruptura física/munição e Terra G4. Foundry não alterado. Aplicar manualmente o novo procedimento até validação; não promover testes sintáticos a validação funcional.
+
+04/12/2026 — Avisos Em revisão visíveis no rolador, comparador e Criar Conflito para orientar resolução manual de Cravar e Ruptura até migração. Conferida sintaxe do catálogo, 100 registros preservados e IDs HTML das páginas revisadas. Não validado visualmente em navegador.
+
+04/12/2026 — Inspetor genético: metadados de todas as Perícias antes do corpo; guias estruturados de Arremesso, Ambidestria, cinco Perícias do ramo Psíquico e Esferas, Criar Foco e Escudo Arcano. Corrigidos metadados e textos de consulta de custos (não motor). Testes de DOM acrescentados à suíte do inspetor; validação visual e execução E2E pendentes.
+
+
+## 03/12/2026 — fechamento editorial marcial, etapa de continuidade
+Sem novas regras autorais. Registro de consulta dos sete modelos de armas de fogo restantes (o Revólver permanece comprável), sete tipos de munição/granadas, Funda, projéteis de Funda e recipientes ainda não parametrizados, separado do catálogo G1. Livro HTML e criação guiada exibem a consulta; compra bloqueada por ausência de parâmetros homologados. Não preencher valores por analogia. Flechas de arco longo já têm lote e aljava; efeitos e eventual Cravar continuam em revisão. Cravar físico permanece restrito às armas compatíveis já aprovadas, sem estender a projéteis. Acrescentados guias estruturados de Disparo Fulminante/Múltiplo, proteção, furtividade, Golpe Baixo, Provocação Sofisticada, Corpo Fechado e Dilema; custos incertos não foram inventados. Normalização de espaços no teste do inspetor para as runas. Preservados IDs, catálogo G1 e economia de compra. Sem alteração do motor, Foundry ou revisão das conjurações; validação de navegador e integração à main pendentes.
+
+03/12/2026 — Consulta do mapa embutido no Livro passa a ler os mesmos guias estruturados e metadados de ativação da ficha, sem iniciar salvamento ou compras. Corrigida normalização de quebras de linha de runas também nas asserções de Arremesso e benefícios. Teste de integridade do catálogo de consulta acrescentado. CI anterior falhou em testes legados do criador e Criar Conflito; primeiro teste de Esferas passou após normalização, Arremesso expôs a mesma quebra de linha. Nova execução necessária.
+
+
+## Continuidade marcial — conferência normativa e validação
+Sem nova decisão de regra. Confirmada a precedência do SRD v0.150 de 25/11: DE natural humanoide 2 + piso((AGI+VIG)/2), teto natural 8 e final 9; supera o teto 12 do SRD v0.89. Maestria em Escudos preservada. Removida autorização obsoleta de Ruptura nos projéteis em Perícia em Armas de Longo Alcance e avisos históricos conflitantes do catálogo de Perícias. Tipo Perfurante legado preservado, sem Ruptura; efeitos específicos Cortantes e Cravar de flechas longas continuam em revisão. O teste de inspetor (run 47251921974, job 144769573474) passou em Chromium 1280 e 390 px para criação e evolução. Testes gerais de Criar Conflito e Criador falharam; automações não homologadas. Motor, Foundry e catálogo de compras não alterados. Nenhuma nova definição de equipamentos por analogia.
+
+03/12/2026 — Removidas divergências restantes nos cartões públicos de Água, Terra e Escudo Arcano quanto a Cravar/Ruptura e na referência a Descarga em Disparo Múltiplo; apenas propagação de decisões existentes, sem iniciar revisão de conjuração. Parâmetros de equipamentos ainda não recuperados: capacidade e recarga de Revólver, preços e recargas dos modelos restantes, dado-base Mosquete, peso/alcance/reserva/Temor fixo conforme modelo, compatibilidade e lotes de munição, recipientes, Funda e projéteis, efeitos de flecha Cortante e inclusão/gatilho de Cravar no Arco Longo. Não promover a consulta a compra. PR #257 confirma explicitamente ausência de Funda parametrizada; não usar estimativas como regras.
+
+
+## Continuidade — Cravar em flechas de Arco Longo (playtest)
+A solicitação “Continue”, imediatamente após a proposta, foi interpretada como autorização de implementação experimental em branch, não como aprovação inequívoca de cada detalhe. Flechas e Aljava Longa admitem o tipo Cravar além dos dois tipos legados; lote de 20 e preço atual de 5 VT preservados. Compra, estoque, reposição e seleção no rolador implementados; aplicação da condição manual após acerto em proteção física. Proibida ativação automatizada combinada com Disparo Múltiplo até procedimento específico. Sem conversão de estoque Perfurante, sem Ruptura física. 25 verificações isoladas do JS real passaram (compatibilidade de famílias, estoque legado, capacidade 20, consumo, reposição, custo, habilitação e bloqueios); teste de regressão acrescentado. Motor legado de Cravar ainda pode mostrar −1E no escudo, acumular efeitos ou usar lógica antiga; não aplicar essas rotinas ao novo efeito. A retirada por DE do Grau e o preço compartilhado do lote são interpretações operacionais de playtest; confirmar interação de Especialização em Arcos e Disparo Múltiplo. Funda e parâmetros restantes de armas de fogo não recuperados como aprovados. Nenhuma alteração em Foundry ou publicação na main. Inspetor anterior (job 144775768315) passou; testes gerais do criador e conflito falharam. Nova regressão e visualização da compra de flechas pendentes.
+
+
+## 04/12/2026 — Bancada marcial, sem nova regra aprovada
+No Livro do Jogador, seção de consulta em revisão, criado bloco recolhível de propostas separado da regra e da loja; link no criador. **PROPOSTO** (não comprar): Revólver 4 munições como cenário inicial (comparar 3/6); Bacamarte 13 VT; Mosquete d10, 12 VT; Funda G1 Leve, 1 mão, d6, 16 m, 3 VT, lote de 20 projéteis convencionais 2 VT/0,5 Carga e bolsa de 20 5 VT/1 Carga. Valores candidatos, sem autorização de preço, efeito ou capacidade no catálogo executável. G2–G5 preservam os números aprovados; não inventar parâmetros restantes sem distinguir identidade, Temor fixo, recarga, munições e Descarga. Nenhuma decisão do autor foi registrada como DEFINIDO nesta etapa.
+Comparação exata da produção de Êxitos brutos, Disciplina G2 + Atributo G2, sem Fuzileiro, crítico, Temor fixo, conversão de A, vantagens ou Coragem adicional. Dois/três mantidos escolhidos para maximizar E. A pilha de Pistola substitui um d6 do Atributo por d10; não substitui Disciplina. Hipótese: elevação unitária de d12 não chega a d20. Não é probabilidade de acerto nem dano; três mantidos são sensibilidade, sem redefinir Marco. Resultados no HTML. Inspetor anterior 144789916725 passou; creator 144789916246 e conflito 144789917862 falharam; catálogo/Foundry divergem em carga, propriedades e preços, com Foundry preservado; validação visual e suíte geral não homologadas. Nenhum item comprado, preço vigente, motor ou Foundry modificado. Próxima decisão necessária: papel de Temor fixo, recarga e compatibilidade/estoque das munições; não tratar propostas como aprovadas pelo pedido genérico de continuar.
+
+
+## 04/12/2026 — Fechamento da variante marcial manual (EXPERIMENTAL)
+Fonte: autorização do autor “Pode fazer então” para fechar design e descrições antes da revisão de Conjurações. Os valores candidatos foram elaborados pelo colaborador, não constituem decisões numéricas expressas do autor. Perfis completos e executáveis manualmente no HTML `livro.html#perfis-marciais-playtest`; marcação * distingue parâmetros novos dos recuperados. Nova estrutura de consulta `CODEX_MARTIAL_PLAYTEST` separada da loja G1, sem alterar compras ou fichas existentes. Temor fixo tratado como risco e não contribuição à DE/dano; recarga consome ação; falha arriscada desgasta e trava exceto Revólver; piso d4; Descarga com DE acumulada e impacto no principal; compatibilidade, preços, cargas, recipientes e modificações da variante definidos para teste; Funda G1 e kit 10 VT; Cravar com Especialização em Arcos gratuito como primeira característica, Disparo Múltiplo só principal. Todas estas escolhas novas são experimentais, manuais e não homologadas; granadas mágicas e acesso G5 seguem pendência da revisão de Conjurações/progressão. Nenhum novo preço ou perfil entrou na loja, a economia legada do Revólver é preservada. Não alterar Foundry. Último inspetor 144958145445 passou; criador 144958145919 e conflito 144958145725 falharam. A branch permanece revisável, não declarar validação visual ou publicação.
+
+
+## Fechamento editorial da variante marcial manual — 04/12/2026
+Consolidação de consulta no HTML: uma tabela de perfis completos com parâmetros recuperados/experimentais distinguidos, link direto da regra de combate e dos verbetes, comparação de reserva em leitura opcional (histórico de candidatos permanece nos registros internos). Criador exibe uma única relação de perfis experimentais em vez de duplicar registros parciais, com link para munições e procedimentos. Espelhos de Disparo Múltiplo, Disparo Violento, Especialização em Armas de Fogo e Barulhenta harmonizados; não há mudança de valores, compras, regras homologadas, motores, Foundry ou IDs. Última validação recuperada do commit 3ac8c39: inspector-e2e 144964894902 passou, creator-e2e 144964894445 e conflito-e2e 144964894661 falharam. Não integrar a revisão ampla à main sem triagem e validação de regressão. Granadas mágicas, homologação de variantes, automação e visualização seguem separadas. A revisão de conjurações pode começar em branch própria sem reabrir este bloco de redação.
+
+
+## 04/12/2026 — Domínio Mágico
+IMPLEMENTAÇÃO PARCIAL: nome, requisitos de compra sem Artesão, guia, apresentação e plano genético na ficha e catálogo compartilhado; ID e URL preservados. Livro HTML/Markdown e catálogo público atualizados. NÃO IMPLEMENTADO: reservas de Mana, cards de foco, sustentação, recarga, nível composto, interrupção geral e nova rolagem. Resolver manualmente; automação anterior sinalizada. Sem Foundry. Validação estática, sem navegador ou CI completo nesta etapa.
+
+
+## 04/12/2026 — Níveis, Mana e focos
+Implementação editorial: Livro HTML/Markdown, verbetes Domínio Mágico e Recuperação Elemental, catálogo público, capacidade por peso, nível 1–12, ruptura e proposta de resistências. Descrição de Domínio Mágico ajustada nos catálogos JS. NÃO IMPLEMENTADOS: compras de Recuperação Elemental, novos cards, capacidade real, migração de focos, recargas, ruptura, motor de conjuração, resistências; não alterar Foundry. Validação estrutural parcial, sem navegador/CI.
+
+
+## 04/12/2026 — Cortante, Perfurante e propriedades protegidas
+Implementação editorial no Livro do Jogador, página de Características e verbete Fogo. NÃO IMPLEMENTADO: distribuição Perfurante no catálogo, resolução automática de Sangramento por peso, degradação de propriedades e nova escala numérica. Não alterar IDs, Foundry ou revisão marcial anterior. Psique em discussão; níveis não publicados como definidos.
+
+
+## 04/12/2026 — Psique e Elementalista
+Implementação editorial no Livro HTML/Markdown e nos verbetes Domínio Mágico, Ambidestria e Elementalista. Renomeação nos catálogos JS sem mudar IDs; demais referências legadas ainda precisam revisão. Segredo de Fixar Alma registrado no documento interno do Mestre, sem divulgação no texto do jogador. NÃO IMPLEMENTADO: combinação Disciplina + Inteligência + Força/Destreza, Mana de Psique, retorno de arma, controle dedicado, mentalismo flexível, dano dividido, Fixar Alma e Maestria Magus. Sem Foundry; validação estática parcial.
+
+
+## 04/12/2026 — Psique homologada, Ambidestria e lore
+Editorial: Livro HTML, Domínio Mágico/Psique, Ambidestria, Escudo Arcano, Elementalista/Magus, catálogo e registros. Blocos details de curiosidade/lore para nove elementos e seção histórica. Não implementar receita secreta de Fixar Alma publicamente. NÃO IMPLEMENTADO: composição flexível, tempo compartilhado, Mana, dano dividido, escudo conjunto, conversão de marcas, Magus e magias secretas. Validar renderização e referências antigas; Foundry não alterado.
+
+
+## 04/12/2026 — Psique: fechamento de deslocamento
+Editorial: escala de levitação e empurrão no Livro HTML/Markdown e Domínio Mágico, contusão e proibição da recarga da Pedra da Alma. NÃO IMPLEMENTADO: resolução automática por peso, deslocamento, dano de contusão e Fixar Alma. Sem alteração de regras de Ar, armas, Foundry ou main.
+
+
+## 04/12/2026 — Sincronização de Perícias de magia
+Livro, verbetes, catálogo local/compartilhado, afinidades, layout e painel do Codex Genético atualizados. Recuperação Elemental: compra/requisitos implementados, recarga manual. Magus: verbete e nó futuros, compra bloqueada. Não implementado: motor de Mana, Fixar Alma, Ambidestria ampliada, novas rolagens e rework Sangue. Sem CI ou navegador; validar antes de integrar.
+
+
+## 04/12/2026 — Consulta de conjuração e constelações
+Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domínio Mágico); tabelas antigas identificadas como transição. Ícones oficiais 1–5 reaproveitados, novo SVG de seis estrelas no mesmo padrão. Sem mudanças no motor, compras, IDs ou Foundry. Validação estrutural; navegador e testes gerais ainda pendentes.
+
+
+04/12/2026 — Ressurreição corrigida para Psique Nv. 3, nível total 16. Sincronização editorial e de descrições do catálogo e inspetor; símbolo de Mana em SVG aplicado a referências editoriais. Sem implementação do motor de Mana ou das magias extraordinárias, sem Foundry.
+
+04/12/2026 — Ajuste autoral final de Ressurreição: Psique Nv. 4 e total Nv. 17. Catálogos e textos sincronizados; motor de Mana e magias extraordinárias ainda não implementado. PR #269 autorizado para integração.
+
+
+04/12/2026 — Procedimento geral de conjuração aprovado editorialmente e implementado no HTML. Aviso genérico retirado do verbete e seção correspondente do Livro do Jogador. NÃO IMPLEMENTADO / não validado funcionalmente: motor de Mana, resolução de conjuração por níveis, efeitos e combinações extraordinárias conforme registros anteriores. Nenhuma alteração de JS ou Foundry nesta correção.
+
+
+04/12/2026 — Inspetor de Domínio Mágico sincronizado com o verbete aprovado: quatro benefícios curtos, Mana com ícone oficial, magias reveladas em seção separada, sem repetição de XP/requisitos nem nota genérica de resolução manual. Catálogo compartilhado sincronizado e cache do app versionado. Teste de regressão do inspetor ampliado; execução pendente. Sem alteração de compras, regras, motor de Mana ou Foundry.
+
+
+04/12/2026 — Domínio Mágico: painel do Codex Genético com tabela compacta de seis níveis de Psique e constelações, Mana, controle, alvos e dano. Magias proibidas retiradas do painel e do verbete; fórmulas visuais e lore concentrados no Livro do Jogador. Links e teste de regressão ajustados. Sem mudança normativa, de aquisição ou motor; teste de navegador pendente.
+
+
+04/12/2026 — Magus: compra de 1 XP liberada no catálogo local e compartilhado, requisitos e planejamento de compra conjunta sincronizados, ativação 1 Coragem em metadados e verbetes. IMPLEMENTADO: aquisição e descrição. NÃO VALIDADO: compra no navegador e regressão geral. NÃO IMPLEMENTADO: motor de composição/Mana e ativação automática da técnica. Foundry intacto. Próxima etapa Sangue.

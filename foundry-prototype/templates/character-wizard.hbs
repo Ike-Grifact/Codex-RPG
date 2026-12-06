@@ -21,7 +21,7 @@
           <label>Virtude<input type="text" maxlength="60" value="{{identity.virtue}}" data-wizard-text="virtue"></label>
           <label>Personalidade<input type="text" maxlength="100" value="{{identity.personality}}" data-wizard-text="personality"></label>
           {{#if elements}}
-          <label class="is-wide">Elemento inicial<select data-wizard-select="element">
+          <label class="is-wide">Essência corporal<select data-wizard-select="element">
             <option value="">Escolha um elemento</option>{{#each elements}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
           </select></label>
           {{/if}}
@@ -64,11 +64,12 @@
 
       {{#if tradeStep}}
       <h3>VT e equipamentos</h3>
-      <p>Distribua {{startingVT}} VT entre os recursos de troca. Você pode começar sem comprar itens.</p>
+      {{#if hasAllocation}}<p>Este rascunho usa a distribuição anterior de 20 VT em recursos.</p>
       <div class="codex-wizard-vt">
-        {{#each resources}}<label>{{label}}<input type="number" min="0" max="{{@root.startingVT}}" step="1" value="{{qty}}" data-wizard-vt="{{id}}"></label>{{/each}}
+        {{#each resources}}<label>{{label}}<input type="number" min="0" max="20" step="1" value="{{qty}}" data-wizard-vt="{{id}}"></label>{{/each}}
       </div>
       <button type="button" data-action="wizardAllocation">Aplicar distribuição</button>
+      {{else}}<p>Você começa com um Selo de Troca de {{startingVT}} VT, que ocupa 0,5 Carga.</p>{{/if}}
       <div class="codex-wizard-shop">
         <h4>Catálogo de equipamentos G1</h4>
         <div class="codex-wizard-shop-form">

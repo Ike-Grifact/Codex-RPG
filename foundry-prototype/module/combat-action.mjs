@@ -10,7 +10,7 @@ export const sameSource=(a,b)=>!!a&&!!b&&a.group===b.group&&a.key===b.key;
 export function prepareCombatAction(actor,action,previous={},equipmentId=""){
  const system=actor.system;
  if(action==="spell"&&(attributesOnly(system)||!availableElements(system).length)){
-  throw Error("Conjurar exige uma habilitação elemental ou Criar Item de Foco e Magia.");
+  throw Error("Conjurar exige uma habilitação elemental ou Domínio Mágico.");
  }
  const mode=action==="spell"?"conjuracao":"armas";
  const item=actor.items.get(equipmentId);
@@ -25,7 +25,7 @@ export function prepareCombatAction(actor,action,previous={},equipmentId=""){
   return {base:{group:"attribute",key:first},second:{group:"attribute",key:second},complement:null};
  }
  const selected=[previous.second,previous.base,previous.complement].find(source=>source?.group==="attribute");
- const key=selected?.key??(action==="spell"?"inteligencia":preferredQuickAttribute(system,item??{system:{}},previous)||"forca");
+ const key=action==="spell"?"inteligencia":selected?.key??preferredQuickAttribute(system,item??{system:{}},previous)??"forca";
  return {base:{group:"practice",key:"armas_conjuracao"},second:{group:"attribute",key},complement:null};
 }
 

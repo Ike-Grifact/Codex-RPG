@@ -5,15 +5,17 @@ import {lookupTarget, readDefense, sealDefense} from "./roll-targets.mjs";
 import {xpLedger} from "./rules.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
 import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
-import {armorFits} from "./equipment-logic.mjs";
+import {armorFits,equipmentHands} from "./equipment-logic.mjs";
 import {animalTransformationPlan} from './transformations.mjs';
 import {maxCourage,lifeMax,hasSmallCompanion} from './rules.mjs';
 import {advancementPlan, creationMissing, gradeDetails, originChangePlan, skillRefundPlan, xpAdjustmentPlan} from "./advancement.mjs";
-import {racialChoicesComplete,usesRacialRules,hasSkill,isRuna,regularizePureElement} from "./races.mjs";
+import {racialChoicesComplete,usesRacialRules,hasSkill,isRuna} from "./races.mjs";
 import {spherePlan,sphereRound,canUseTechnique} from "./techniques.mjs";
 import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
+
+import {castingProgress,focusMana,primordialMana} from "./conjuration.mjs";
 
 const query = `${NS}.roll`;
 const xpHistory = "xpHistory";
@@ -65,11 +67,6 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     await actor.setFlag(NS,"attackShortcuts",ids);
     return;
   }
-  if(request.action==="regularizePureElement"){
-    if(pending||actor.getFlag(NS,"creationPending"))throw Error("Conclua a rolagem ou a criação antes de regularizar a origem.");
-    await actor.update(regularizePureElement(actor.system,request.element));
-    return;
-  }
   if(request.action==="origin"){
     if(pending)throw Error("Finalize a rolagem antes de mudar a origem.");
     const creating=Boolean(actor.getFlag(NS,"creationPending"));
@@ -85,13 +82,40 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     await actor.update(changes);
     return;
   }
+  if(request.action==="refreshMana"){
+    if(!user.isGM)return;
+    const changes={};
+    if(Number.isSafeInteger(request.round)&&request.focusKey&&actor.getFlag(NS,"manaFocusRound")!==request.focusKey){
+      const all=[...actor.items.values()];
+      const recovering=all.filter(item=>item.system.kind==="focus"&&!item.system.broken&&!/pedra da alma/i.test(item.name)&&
+        focusMana(item).available<focusMana(item).max);
+      if(recovering.length)changes.items=all.map(item=>{
+        const data=item.toObject();
+        if(recovering.includes(item))data.system.focusCharges=focusMana(item).available+1;
+        return data;
+      });
+      changes["flags."+NS+".manaFocusRound"]=request.focusKey;
+    }
+    if(request.turnKey&&actor.getFlag(NS,"manaOwnTurn")!==request.turnKey&&primordialMana(actor.system).max){
+      changes["system.manaSpent"]=Math.max(0,(actor.system.manaSpent??0)-1);
+      changes["flags."+NS+".manaOwnTurn"]=request.turnKey;
+    }
+    if(Object.keys(changes).length)await actor.update(changes);
+    return;
+  }
   if(request.action==="resolveCast"){
     if(!user.isGM)throw Error("A conclusão da conjuração exige o Narrador.");
     if(pending)throw Error("Publique a rolagem antes de resolver a conjuração.");
     const cast=castingFor(actor);
     if(!cast||cast.id!==request.id)return;
     const combat=game.combats.get(cast.combatId);
-    if(!request.cancel&&combat?.started&&combat.round<cast.round+cast.turns-1)
+    const progress=castingProgress(cast,combat);
+    if(request.advance&&cast.modern){
+      if(combat?.started&&combat.turns.length===cast.turnCount)throw Error("Avance o turno no combate.");
+      await actor.setFlag(NS,"casting",{...cast,progress:Math.min(cast.turns,progress+1)});
+      return;
+    }
+    if(!request.cancel&&(cast.modern?progress<cast.turns:combat?.started&&combat.round<cast.round+cast.turns-1))
       throw Error("A conjuração ainda está em preparação.");
     if(!request.cancel&&cast.impact)await applyAttackImpact(cast.impact,cast.id+"-efeito",game,resolveUuid);
     await actor.unsetFlag(NS,"casting");
@@ -197,6 +221,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     let value=request.value;
     if(path==='equipped'){
       value=value===true;
+      if(value&&equipmentHands(item)){
+        const occupied=[...actor.items].filter(other=>other.id!==item.id&&other.system.equipped)
+          .reduce((total,other)=>total+equipmentHands(other),0);
+        if(occupied+equipmentHands(item)>2)throw Error("Mãos ocupadas. Guarde uma arma ou escudo antes de equipar.");
+      }
       if(value&&item.system.kind==="armor"){
         if(isRuna(actor.system))throw Error("Runa Espinhos não pode equipar armaduras físicas.");
         if(!armorFits(actor.system,item))throw Error("A ficha não atende aos requisitos para equipar esta armadura.");
@@ -327,7 +356,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   let selected = pending.selected;
   if (request.action === "keep") {
     const ids = request.ids;
-    if (!Array.isArray(ids) || ids.length > keepForActor(actor, config.extraKeep)
+    if (!Array.isArray(ids) || ids.length > keepForActor(actor, config.extraKeep,pending.version??7)
       || new Set(ids).size !== ids.length || ids.some(id => !pending.dice.some(die => die.id === id))) {
       throw Error("Seleção de dados inválida ou acima do limite.");
     }
@@ -380,7 +409,7 @@ async function publish(actor, user, pending, game, chat, resolveUuid) {
         _id: publication.id, author: publication.author, speaker: chat.getSpeaker({actor}),
         content: impactText?publication.content.replace(/<\/div>\s*$/,`<p class="codex-chat-impact">${escapeHTML(impactText)}</p></div>`):publication.content,
         flags: {[NS]: {
-          rollId: pending.id, result: publication.result, dice: pending.dice, kept: pending.selected,
+          rollId: pending.id, rollVersion:pending.version??7, result: publication.result, dice: pending.dice, kept: pending.selected,
           adjudication: publication.adjudication,
         }},
       }, {keepId: true});

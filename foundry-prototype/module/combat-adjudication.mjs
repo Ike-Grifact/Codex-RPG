@@ -74,7 +74,7 @@ export function registerCombatAdjudication() {
     if (Array.isArray(dice) && dice.length === faces.length) faces.forEach((face, i) => {
       const die = dice[i];
       if (!Array.isArray(die?.symbols)) return;
-      const maximum = isMaximumFace(die);
+      const maximum = isMaximumFace(die,message.getFlag(NS,"rollVersion")??7);
       face.innerHTML = faceIcons(die.symbols, maximum);
       if (maximum) face.setAttribute("aria-label", `Face ${die.face} · máxima`);
     });

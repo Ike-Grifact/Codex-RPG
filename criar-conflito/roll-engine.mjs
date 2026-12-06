@@ -1,11 +1,11 @@
 /* Rolagem básica de criaturas do Criar Conflito.
    Reutiliza as faces e a resolução oficiais do Foundry. Sem automação de alvos,
    dano corporal, transferência de Pavor residual ou iniciação de turnos. */
-import {sourceDice,faceSymbols,resolveRoll,buildPool,keepLimit,SITUATIONS,narratorCap} from "./codex-rules.mjs";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,toSystem,stats} from "./rules.mjs?v=20261115-kinds1";
+import {sourceDice,faceSymbols,isCriticalFace,resolveRoll,buildPool,keepLimit,SITUATIONS,narratorCap} from "./codex-rules.mjs?v=20261202-tecnicas-independentes";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,ADVANCED_SOURCE_DEFS,isHumanoidKind,humanoidHasFocus,humanoidSkillRequirement,toSystem,stats} from "./rules.mjs?v=20261202-tecnicas-independentes";
 
 const keys=new Set(ATTRIBUTES.map(([key])=>key));
-export {faceSymbols,SITUATIONS};
+export {faceSymbols,isCriticalFace,SITUATIONS};
 
 export function creaturePool(unit,primary,secondary){
  if(!unit||isHumanoidKind(unit.kind))return {ok:false,error:"Humanoides devem usar a rolagem com Prática/Conhecimento e Atributo na ficha completa."};
@@ -38,26 +38,26 @@ export function previewHumanoidRoll(unit,rolled,keptIds,options={}){
  // mas o teto inimigo de quatro dados é uma regra própria do Grau, não do Marco.
  const naturalKeep=Number(unit.threatGrade)>=2?3:2;
  const limit=Math.min(4,naturalKeep+Number(extraKeep));
- // Pagar só pelo quarto dado efetivamente mantido: ativar o controle sem usá-lo
- // não consome Coragem. A autorização ainda é necessária para passar do limite natural.
+ // Ameaças humanoides usam somente Pavor local; não possuem Coragem.
  const paidExtraKeep=extraKeep&&kept.length>naturalKeep;
- const courageCost=Number(paidExtraKeep)+Number(!!options.stepDieId);
+ const cost=Number(paidExtraKeep)+Number(!!options.stepDieId);
  if(!Array.isArray(rolled)||rolled.length<2||rolled.length>9||new Set(rolled.map(d=>d.id)).size!==rolled.length)
   return {ok:false,error:"Pilha de dados inválida."};
- if(!Number.isInteger(de)||de<0||de>30)return {ok:false,error:"Informe DE entre 0 e 30."};
+ if(!Number.isInteger(de)||de<0||de>31)return {ok:false,error:"Informe DE entre 0 e 31 (31 apenas para defesa monstruosa bruta)."};
  if(!Object.hasOwn(SITUATIONS,situation))return {ok:false,error:"Modificador de situação desconhecido."};
  if(kept.length<1||kept.length>limit)return {ok:false,error:"Escolha de 1 até "+limit+" dados mantidos neste Marco."};
- if(courageCost>Number(unit.courage??10))return {ok:false,error:"Coragem insuficiente para retenção e elevação."};
+ if(cost>Number(unit.pavorLocal||0))return {ok:false,error:"Pavor local insuficiente para retenção e elevação ("+cost+"P)."};
  if(kept.some(id=>!rolled.some(d=>d.id===id)))return {ok:false,error:"Dado não pertence à pilha."};
  const cancelP=Number(options.cancelP||0),convertPairs=Number(options.convertPairs||0),passA=!!options.passA;
  if(!Number.isInteger(cancelP)||!Number.isInteger(convertPairs))
   return {ok:false,error:"Gastos de Antecipar precisam ser inteiros."};
  const result=resolveRoll(rolled,kept,{de,situation,level:Number(unit.level||1),
   monster:false,hostile:true,enemyKeepLimit:limit,extraKeep:paidExtraKeep,
-  courage:Number(unit.courage??10),cancelP,convertPairs});
+  courage:10,cancelP,convertPairs,
+  weight:Number(options.weight||0),bonusA:Number(options.bonusA||0),bonusP:Number(options.bonusP||0),skillBonusE:Number(options.skillBonusE||0),drawMode:options.drawMode||"none"});
  if(!result.ok)return {ok:false,error:result.errors.join("; ")};
  if(passA&&result.aRemaining<1)return {ok:false,error:"Falta Antecipar para passar a oportunidade."};
- return {ok:true,cost:0,courageCost,result,passA,remainingA:result.aRemaining-Number(passA),
+ return {ok:true,cost,courageCost:0,result,passA,remainingA:result.aRemaining-Number(passA),
   criticalPavor:result.monsterCriticalPavor||0};
 }
 
@@ -79,12 +79,13 @@ export function composeActionPool(unit,selection={},stepDieId=""){
   ids.add(id);
  }
  if(human&&!["knowledge","practice"].includes(selection.baseGroup))errors.push("Escolha Conhecimento ou Prática como Base.");
- if(human&&selection.baseKey==="armas_conjuracao"&&selection.mode==="conjuracao"&&!unit.skills.includes("criar-item-foco-magia"))
+ if(human&&selection.baseKey==="armas_conjuracao"&&selection.mode==="conjuracao"&&!humanoidHasFocus(unit))
   errors.push("Conjuração exige Criar Item de Foco e Magia.");
  if(extra){
-  const advanced=human&&(
-    selection.baseKey==="armas_conjuracao"&&unit.skills.includes("disciplina-avancada")&&Number(unit.practices.armas_conjuracao)>=2||
-    selection.baseKey==="furtividade"&&unit.skills.includes("furtividade-avancada")&&Number(unit.practices.furtividade)>=2
+  const advanced=human&&ADVANCED_SOURCE_DEFS.some(row=>
+    (row.group==="know"?"knowledge":row.group)===selection.baseGroup&&row.key===selection.baseKey&&unit.skills.includes(row.id)&&
+    Number(unit[row.group==="practice"?"practices":"knowledges"]?.[row.key]||0)>=3&&
+    !humanoidSkillRequirement(unit,row.id)
   );
   if(!(advanced||!human&&Number(unit.threatGrade)>=5))errors.push("Terceira fonte exige habilitação apropriada.");
   if(!selection.contextOK)errors.push("Confirme a pertinência da terceira fonte com o Narrador.");
@@ -119,7 +120,7 @@ export function previewCreatureRoll(unit,rolled,keptIds,options={}){
  if(!unit||isHumanoidKind(unit.kind))return {ok:false,error:"Este simulador é para criaturas não humanoides."};
  if(!Array.isArray(rolled)||rolled.length<2||rolled.length>9||new Set(rolled.map(d=>d.id)).size!==rolled.length)
   return {ok:false,error:"Pilha de dados inválida."};
- if(!Number.isInteger(de)||de<0||de>30)return {ok:false,error:"Informe DE entre 0 e 30."};
+ if(!Number.isInteger(de)||de<0||de>31)return {ok:false,error:"Informe DE entre 0 e 31 (31 apenas para defesa monstruosa bruta)."};
  if(!Object.hasOwn(SITUATIONS,situation))return {ok:false,error:"Modificador de situação desconhecido."};
  if(count<1||count>Math.min(cap,Number(unit?.keep||2)))return {ok:false,error:"Selecione até "+Math.min(cap,Number(unit?.keep||2))+" dados mantidos."};
  if(kept.some(id=>!rolled.some(d=>d.id===id)))return {ok:false,error:"Um dado mantido não pertence à pilha."};
@@ -127,7 +128,8 @@ export function previewCreatureRoll(unit,rolled,keptIds,options={}){
  const cancelP=Number(options.cancelP||0),convertPairs=Number(options.convertPairs||0),passA=!!options.passA;
  if(!Number.isInteger(cancelP)||!Number.isInteger(convertPairs))return {ok:false,error:"Gastos de Antecipar precisam ser inteiros."};
  const result=resolveRoll(rolled,kept,{de,situation,monster:true,hostile:true,threatGrade:unit.threatGrade,
-   extraKeep:Math.max(0,count-2),cancelP,convertPairs});
+   extraKeep:Math.max(0,count-2),cancelP,convertPairs,
+  weight:Number(options.weight||0),bonusA:Number(options.bonusA||0),bonusP:Number(options.bonusP||0),skillBonusE:Number(options.skillBonusE||0),drawMode:options.drawMode||"none"});
  if(!result.ok)return {ok:false,error:result.errors.join("; ")};
  if(passA&&result.aRemaining<1)return {ok:false,error:"Falta Antecipar para passar a oportunidade."};
  return {ok:true,cost,result,passA,remainingA:result.aRemaining-Number(passA),

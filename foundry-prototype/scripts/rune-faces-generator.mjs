@@ -3,7 +3,7 @@
 import {mkdirSync,writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {deflateSync} from "node:zlib";
-import {FACES} from "../module/rules.mjs";
+import {FACES,CRITICAL_FACES} from "../module/rules.mjs";
 import {runeTextureFile} from "../module/dice-icons.mjs";
 
 const SIZE=256;
@@ -84,9 +84,9 @@ function raster(symbols,maximum){
 export function generateRuneFaces(directory){
  mkdirSync(directory,{recursive:true});
  const files=new Map();
- for(const faces of Object.values(FACES)){
+ for(const [sides,faces] of Object.entries(FACES)){
   for(const symbols of faces)files.set(runeTextureFile(symbols),{symbols,maximum:false});
-  const maximum=faces.at(-1);
+  const maximum=faces[CRITICAL_FACES[sides]-1];
   files.set(runeTextureFile(maximum,true),{symbols:maximum,maximum:true});
  }
  for(const [name,{symbols,maximum}] of files)writeFileSync(join(directory,name),raster(symbols,maximum));
@@ -94,5 +94,5 @@ export function generateRuneFaces(directory){
 }
 export const faceImagePath=(sides,face)=>{
  const faces=FACES[sides];
- return `systems/codex-rpg-foundry/assets/dice/runes/${runeTextureFile(faces[face-1],face===faces.length)}`;
+ return `systems/codex-rpg-foundry/assets/dice/runes/${runeTextureFile(faces[face-1],face===CRITICAL_FACES[sides])}`;
 };

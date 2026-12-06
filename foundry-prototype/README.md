@@ -1,33 +1,25 @@
 # Codex RPG — Protótipo de Sistema Foundry VTT v14
 
-> **Playtest 0.2.1.34.** A ficha usa recursos compactos e abas para Jogar, Evolução, Codex Genético e Inventário. Dentro do Inventário, use Mochila e equipamentos, Bolsa · VT ou Mercado e compras. Use **Atacar** ou **Conjurar** para preparar a ação ofensiva. Selecione fontes na ficha para preparar um teste comum. Arraste a barra **Rolagem** no PC ou use as setas com a barra em foco. Em telas pequenas e com toque, a preparação permanece na ficha.
+> **Playtest 0.2.1.35.** A ficha usa recursos compactos e abas para Jogar, Evolução, Codex Genético e Inventário. Dentro do Inventário, use Mochila e equipamentos, Bolsa · VT ou Mercado e compras. Use **Atacar** ou **Conjurar** para preparar a ação ofensiva. Selecione fontes na ficha para preparar um teste comum. Arraste a barra **Rolagem** no PC ou use as setas com a barra em foco. Em telas pequenas e com toque, a preparação permanece na ficha.
 
 **Estado:** sistema experimental. Use o canal de playtest em uma User Data separada ou em um mundo de testes. A versão instalada aparece em **Game Systems**.
 
 A **Maestria em Apresentação** reúne os 17 efeitos do Bardo no Codex Genético e no Compendium. Perícia em Instrumentos e Voz Encantadora continuam independentes, com XP de aquisição pendente. Registros antigos podem ser conferidos em **Evolução → Histórico do Bardo para revisão**.
 
-Em **Inventário → Bolsa · VT**, o Narrador adiciona VT na forma de um dos cinco recursos. O **Mercado** e o **Criador** mostram o impacto líquido na carga antes da confirmação, já descontando o peso dos recursos do pagamento. O peso tático exibido na ficha vem da armadura equipada. A capacidade física usa Força, Vigor e Atletismo somados. Em **Evolução**, consulte as Perícias adquiridas e regularize, quando necessário, o elemento gratuito do Lucker Puro.
+## Revisão do site de 4 de dezembro
 
-## Sincronização com o SRD v0.91
+A revisão toma como referência a [versão oficial do site](https://github.com/Ike-Grifact/Codex-RPG/tree/d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2). O Compendium inclui 118 Perícias e 100 definições de equipamento, com IDs estáveis.
 
-- Roupas Simples, Armadura Leve, Média e Pesada G1 têm respectivamente 2, 5, 8 e 12 de Integridade. Ao abrir o mundo com o Narrador ativo, peças padrão com máximos conhecidos são migradas em itens do mundo, de Actors e de tokens desvinculados. A migração conserva o dano, ignora equipamentos customizados e é idempotente.
-- A DE humana soma Agilidade, metade da soma de Vigor e Destreza arredondada para baixo e um ponto por três graus de Atletismo. Armadura e Maestria em Escudos são contabilizadas uma vez. Criaturas não humanoides seguem sua fórmula própria.
-- O grau da magia fornece d6, d10, d12 ou 2d12. Focos compatíveis gastam cargas para acelerar. A mesa rola e publica na declaração; para preparações de vários turnos, o Narrador confirma ou encerra o efeito na ficha.
-- A Saúde afeta ambos os lados. Inimigos usam Pavor local e PCs têm teto de 5 Coragens por rodada no rastreador. A elevação temporária usa o Grau inteiro da fonte. Fulminantes e auxílio do companheiro são selecionados antes de rolar.
-- Acertos com pelo menos 5 E + P válidos causam 2 de Vida a quem estiver sem armadura, conforme o adendo. Dano inferior, crítico complexo e excedente de Integridade exigem adjudicação. A ficha registra Sangramento e Envenenado sem dano periódico automático.
+- Aprendizes novos começam com Selo de Troca de 25 VT (0,5 Carga). O Mercado e o Criador confirmam a ocupação projetada antes de cobrar. A Bolsa permite ao Narrador acrescentar recursos físicos. Saldos e compras de fichas antigas permanecem registrados.
+- A capacidade total humanoide é 8 + Força + piso(Vigor/2), com 3 Cargas de mochila já incluídas. A partir de 100% o deslocamento cai pela metade e os testes sofrem −2E. O peso tático segue a armadura equipada ou a proteção natural da origem.
+- A DE natural humanoide é 2 + piso((Agilidade + Vigor)/2), com teto 8 e teto final 9. Armaduras G1 Leve, Média, Pesada e Muito Pesada têm 4, 8, 12 e 17 de Integridade. Apenas peças padrão reconhecidas são atualizadas ao abrir o mundo com o Narrador ativo. A migração conserva o dano existente.
+- Domínio Mágico usa o ID anterior e custa 1 XP, com Disciplina 1 e Inteligência 1. A reserva primordial e os focos têm Mana. Em Conjurar, componha manifestações de nível 1 a 6 e confira o tempo, a elevação temporária de Inteligência e os recursos gastos na declaração. Elementalista permite dois elementos. Magus permite até quatro por 1 Coragem.
+- A preparação usa turnos do rastreador. Fora dele, o Narrador registra a passagem de turnos e confirma o efeito. Pilhas que ultrapassam a tabela de Inteligência G6, Mana sustentada e os efeitos individuais de magia exigem resolução na mesa. A ruptura quebra o foco e indica que a manifestação retorna ao conjurador.
+- Críticos usam d4 na face 4, d6 na 6, d10 na 7, d12 na 12 e d20 na 20. O d20 é limitado a um em rolagens comuns de jogadores. Monstros G6 podem manter seis dados, com custo normal de Pavor. Conversões monstruosas de d12 em d20 custam 60 XP por dado. Rolagens já pendentes conservam a tabela anterior.
 
 ## Criador de personagem
 
 Na ficha, use **Criar personagem**, ao lado de **Editar ficha**. O diretório de Actors oferece o mesmo botão para quem ainda não tem uma ficha própria. O assistente passa por Identidade, Escolhas iniciais, Distribuir XP, VT e equipamentos e Revisão. O rascunho é salvo neste cliente para o usuário e mundo atuais. O Actor só é criado ao concluir a revisão. O Narrador encontra o fluxo de NPCs e ameaças em **Criação rápida / NPC**.
-
-## Conteúdo sincronizado com o site
-
-- O Codex Genético tem 18 constelações temáticas, seletor de ramos e filtro de Perícias futuras. O Compendium distribui 109 verbetes, incluindo os registros legados. Custos ou requisitos pendentes continuam bloqueados para compra.
-- A ficha usa a referência de progressão da v0.83. Criação com 15 XP e teto de 260 XP totais no nível 20. A tabela orienta a mesa e o Narrador concede XP no Codex Genético. Valores legados permanecem na ficha.
-- **Conjurar** oferece elemento, foco, G1–G3, declaração de preparação, cargas para acelerar G3 e amplificação. Cargas e custo da magia são debitados ao finalizar.
-- Runa Espinhos recebe um elemento inicial, conserva o segundo antigo como histórico e usa Escudo Rúnico para registrar sua barreira. O Narrador pode renovar o uso gratuito pelo Codex Genético. A aplicação da resistência e o desgaste da barreira são resolvidos na mesa.
-- A preparação registra a metragem total de Ar. Consulte as instruções de Ácido no rolador de Fogo ou Veneno quando habilitado. A mesa resolve o trajeto, a mistura, Queimar e os acúmulos de Veneno.
-- Esferas Espirituais, Asura, Mãos Leves, Golpe Furtivo e Pesquisa Avançada em Poções têm ações de ficha ou de rolagem. Passo Etéreo, disparos de esferas, Sentido Elemental, Corpo Fechado e Impacto Psíquico registram o custo; a mesa resolve seus efeitos.
 
 ## Desenvolvimento local
 
@@ -93,7 +85,7 @@ O [relatório de feedback](https://github.com/Ike-Grifact/Codex-RPG/blob/feat/cr
 
 A ficha de Personagem/Humanoide oferece **Compras mínimas orientadas**. A compra usa os custos vigentes para a origem e cobra apenas os graus ainda ausentes. Para um Humano novo, Atributo G1 e Conhecimento ou Prática G1 custam 3 dos 15 XP.
 
-Em **Codex Genético → Identidade**, escolha Humano, Lucker de Sangue, Lucker Puro ou Runa Espinhos. As origens não humanas concedem os Graus e as Perícias indicados. O custo dos graus segue as faixas raciais do criador e os benefícios gratuitos ficam separados das aquisições pagas. O jogador escolhe durante a criação e o Narrador pode ajustar fichas já concluídas. Origens narrativas antigas e graus comprados são preservados. A Perseverança Humana tem uma marca de uso manual, restaurada no descanso longo.
+Em **Codex Genético → Identidade**, escolha Humano, Lucker de Sangue, Lucker Puro ou Runa Espinhos. As origens usam as faixas raciais de XP e concedem as Perícias descritas no criador. O custo dos graus segue as faixas raciais do criador e os benefícios gratuitos ficam separados das aquisições pagas. O jogador escolhe durante a criação e o Narrador pode ajustar fichas já concluídas. Origens narrativas antigas e graus comprados são preservados. A Perseverança Humana tem uma marca de uso manual, restaurada no descanso longo.
 
 O comparador oferece botão **“Usar estes dados mantidos”** para aplicar uma seleção alternativa dentro da **mesma rolagem já realizada**. Isso não rerrola, não consome recursos e não publica mensagem: somente a finalização confirmada produz efeitos.
 
@@ -103,17 +95,15 @@ O comparador oferece botão **“Usar estes dados mantidos”** para aplicar uma
 2. Use **Atacar** para preparar Disciplina + Atributo, com mãos vazias ou uma arma equipada e habilitada. Use **Conjurar** para escolher um elemento adquirido ou um foco habilitado. As criaturas que só têm Atributos atacam com duas fontes naturais. Altere as aptidões na própria preparação. No Inventário, **Criar atalho de ataque** fixa uma arma na barra da ficha. A mesa declara a presença do elemento, a preparação e a pertinência do complemento durante o jogo.
 3. Use a ferramenta **Selecionar alvos** do Foundry e clique em **um token** no mapa. Passe o cursor sobre o token e pressione **T** para usar o atalho. O Codex aplica a DE defensiva da ficha e mantém a DE reservada para jogadores sem permissão de consulta. Use **DE manual** para testes sem alvo.
    A carta de ataque oferece **Abrir ficha do alvo** para quem tem permissão de consulta. Em tokens desvinculados, Vida, Pavor e rolagens pendentes pertencem àquele token. Para continuar uma rolagem salva, clique em **Retomar rolagem** na ficha correspondente.
-4. Role a pilha de até nove dados e **escolha quais manter**. O Atributo precisa entrar na pilha e pode ser descartado. As cartas mostram uma runa por símbolo. As runas das faces máximas aparecem em dourado, mesmo em dados descartados. O crítico só se confirma quando todos os mantidos estão na face máxima, com pelo menos dois dados.
+4. Role a pilha de até nove dados e **escolha quais manter**. O Atributo precisa entrar na pilha e pode ser descartado. As cartas mostram uma runa por símbolo. As runas das faces críticas aparecem em dourado, mesmo em dados descartados. O crítico só se confirma quando todos os mantidos estão na face crítica, com pelo menos dois dados e grau de crítico limitado a quatro.
 5. Escolha quantos A usar para cancelar Pavor ou converter 2A→1E. Escolha as características da arma que deseja ativar, seguindo a regra **uma grátis no crítico e mais uma pagando**, ou uma paga no acerto comum.
 6. Finalize a ação. O chat mostra acerto, falha, DE atingida, símbolos, dano básico, crítico e os custos. Crítico devolve Coragem segundo o teto de nível; monstro recebe recompensa em Pavor. PP histórico permanece sem uso nas ações atuais. A elevação comum paga 1 Coragem uma vez na rodada e sobe um dado na cadeia d4→d6→d10→d12.
 
 **Comparativo das faces já roladas:** o bloco "Comparar escolhas" apresenta até quatro alternativas de dados mantidos, com DE, Êxito, Antecipar, Pavor e dano. A comparação não rerrola dados, não aplica a alternativa nem gasta recursos automaticamente.
 
-**Alcance e movimento no mapa.** O Repertório mostra o alcance de armas. A conferência de alcance do ataque continua na mesa. O deslocamento padrão é 8 m + Agilidade + 1 m por 3 Graus completos de Atletismo. Durante um combate iniciado no rastreador, a régua soma os movimentos do token no turno atual e reinicia a contagem quando o turno avança. A linha, as casas marcadas e o rótulo ficam verdes até o limite, azuis até o dobro e roxos acima do dobro. Cenas em pés são convertidas para metros e cenas com o campo de unidade em branco usam metros. Fora do combate, a régua informa a distância do trajeto atual. A mesa decide sobre deslocamentos especiais.
+**Alcance e movimento no mapa.** O Repertório mostra o alcance de armas. A conferência de alcance do ataque continua na mesa. O deslocamento padrão é 8 m + piso((Agilidade + Destreza)/2) para humanoides. Durante um combate iniciado no rastreador, a régua soma os movimentos do token no turno atual e reinicia a contagem quando o turno avança. A linha, as casas marcadas e o rótulo ficam verdes até o limite, azuis até o dobro e roxos acima do dobro. Cenas em pés são convertidas para metros e cenas com o campo de unidade em branco usam metros. Fora do combate, a régua informa a distância do trajeto atual. A mesa decide sobre deslocamentos especiais.
 
-**Carga no Foundry:** a ficha soma os pesos e quantidades dos equipamentos, informa a capacidade restante e o número alternativo de Leves, Médios e Pesados que cabem. Adicionar um item G1 acima da capacidade avisa sobre sobrecarga, sem inventar penalidades. As compras VT do site não são importadas automaticamente.
-
-As seis classificações de situação não são classes de ataque separadas. Quando a ação não supera a DE, o chat diferencia falha sem símbolos, falha com Êxito e falha com Pavor. Quando supera a DE, diferencia acerto limpo, acerto neutro com Pavor e acerto com Pavor predominante.
+**Carga no Foundry.** A ficha mostra o peso de combate, as mãos ocupadas, a capacidade total e a projeção das compras. A seção Bolsa mostra o Selo e os cinco recursos de troca.
 
 ## Pavor do Narrador
 
@@ -123,15 +113,9 @@ Ao finalizar um ataque ou conjuração com um único alvo, o Narrador ativo sinc
 
 ## Itens e Perícias
 
-- Itens Foundry `equipment`: arma, arma de fogo, armadura, escudo, foco e recursos genéricos. Campos de Grau, Carga, dado adicional, alcance, Integridade, Durabilidade, VT, características, elemento, munição, cartucho e recarga.
-- O Compendium **Codex RPG — Equipamentos** contém as 90 entradas do catálogo oficial, com IDs estáveis, dados estruturados e indicação de preços pendentes. A Loja usa os mesmos dados e debita VT. O Narrador pode conceder equipamento por arrasto nativo; o jogador deve comprar pela Loja.
-- O Compendium **Codex RPG — Perícias** contém 66 definições consultáveis, incluindo registros legados. Consulta, aquisição e devolução ficam no Codex Genético. Aquisições pagas continuam em `Actor.system.skills` e as de origem são calculadas a partir da linhagem. Arrastar uma definição não concede uma Perícia.
-- O dado da arma exige equipamento válido e Perícia. Na magia, o dado vem do Grau declarado e focos compatíveis aceleram por meio de cargas. Efeitos simultâneos complexos continuam com o Narrador.
-- A Perícia **Criar Item de Foco e Magia** custa 1 XP e exige **Disciplina 1 + Inteligência 1 + Artesão 1**. Seu Cristal Elemental inicial é uma regra definida, mas a escolha e entrega automática do item ainda não têm formulário próprio.
+As Perícias pagas ficam em `Actor.system.skills`. Os benefícios de origem são calculados pela linhagem. O Codex Genético permite consultar requisitos, comprar e devolver Perícias. Arrastar uma definição do Compendium mantém a consulta separada da aquisição. Os equipamentos usam nomes, preços e categorias do catálogo oficial, inclusive conjuntos de projéteis do mercado.
 
-## Limites da automação atual
-
-Em **Atacar** e **Conjurar**, o dano convencional desgasta a Integridade da armadura equipada. A opção de mundo **Aplicar perda experimental de Vida** aplica o patamar de 2 Vida definido no adendo. Os demais casos ficam sinalizados no chat. Barreiras e proteções especiais podem ser resolvidas na mesa pela opção avançada de dano manual.
+A opção de mundo de perda de Vida aplica a escala convencional após a Integridade. A resolução de proteção especial e de efeitos complexos pode ser feita na mesa. Os pacotes profissionais do site, a coordenação completa de ataques de múltiplos participantes e a resolução de Descarga e propriedades especiais de munições permanecem com a mesa. Disparos comuns treinados usam a reserva da arma e consomem uma munição.
 
 ## Testes de regras
 

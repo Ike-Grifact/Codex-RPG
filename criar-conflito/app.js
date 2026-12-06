@@ -1,16 +1,16 @@
 /* Codex RPG — Criar Conflito: editor local e independente de contas. */
 import {KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
- PRACTICES,SKILLS,encounterSummary,narratorCap,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP}
- from "./rules.mjs?v=20261115-kinds1";
-import {skillPrerequisite} from "../foundry-prototype/module/equipment-logic.mjs";
-import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,SITUATIONS}
- from "./roll-engine.mjs?v=20261115-kinds1";
+ PRACTICES,SKILLS,humanoidSourceCost,humanoidSkillCost,humanoidHasFocus,humanoidRacialGrants,humanoidSkillRequirement,isPlayerCatalogSkill,isVisiblePlayerSkill,canBuyDomarMedium,canBuyDomarGrande,encounterSummary,narratorCap,maxCourage,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP,equippedArmor,canEquipArmor,itemCategory,chargePerItem,itemLoadFor}
+ from "./rules.mjs?v=20261202-tecnicas-independentes";
+import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,isCriticalFace,SITUATIONS}
+ from "./roll-engine.mjs?v=20261202-tecnicas-independentes";
+import {planSkillPurchase} from "../prototipo-ficha/skill-auto-plan.mjs?v=20261202-colossal-psiquico";
 const KEY="codex-rpg-criar-conflito-v1";
 const HUMANOID_INBOX_KEY="codex-rpg-conflito-humanoide-inbox-v1";
 const el=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
-const catalog=(window.CODEX_G1_CATALOG||[]).filter(x=>Number(x.grade)===1&&x.kind!=="focus");
+const catalog=(window.CODEX_G1_CATALOG||[]).filter(x=>Number(x.grade)===1&&x.kind!=="focus"&&!x.legacy);
 const diePath={
  4:'<polygon points="21,4 39,36 3,36"/><path d="M21 4 L21 27 L3 36 M21 27 L39 36"/>',
  6:'<polygon points="21,3 37,12 37,30 21,39 5,30 5,12"/><path d="M5 12 L21 21 L37 12 M21 21 L21 39"/>',
@@ -105,6 +105,41 @@ function consumeQuickHumanoid(){
  }catch(e){return "Não foi possível importar a ficha rápida. A construção permanece no criador de humanoides.";}
 }
 
+// Criador NPC reutiliza a Ficha real por iframe de mesma origem, sem navegação externa.
+// A transferência mantém o protocolo de inbox para compatibilidade com fichas antigas.
+function toggleNpcWorkspace(show,scroll=true){
+ const workspace=el("cf-npc-workspace"),trigger=el("add-human-quick");
+ if(!workspace||!trigger)return;
+ workspace.hidden=!show;
+ trigger.setAttribute("aria-expanded",String(show));
+ trigger.textContent=show?"Criador aberto abaixo":"Criar humanoide pelo DNA aqui";
+ if(show&&scroll)workspace.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.addEventListener("message",event=>{
+ const frame=el("cf-npc-frame");
+ if(!frame||event.origin!==window.location.origin||event.source!==frame.contentWindow)return;
+ if(event.data?.type==="codex-rpg:npc-resumo-v1"){
+  const p=event.data,summary=el("cf-npc-preview");if(!summary)return;
+  const remaining=Number.isFinite(p.xpRemaining)?Math.floor(p.xpRemaining):0;
+  summary.textContent="Rascunho: "+String(p.name||"Sem nome").slice(0,70)+" · "+String(p.race||"Humano").slice(0,50)+
+   " · XP livre "+remaining+" · Perícias "+(Number(p.skills)||0)+" · Itens "+(Number(p.items)||0)+
+   (p.ready?" · Pronto para adicionar ao encontro":p.hasStarter?" · Revise os requisitos antes de enviar":" · Compre o mínimo de Atributo e Formação");
+  summary.classList.toggle("is-ready",!!p.ready);
+  return;
+ }
+ if(event.data?.type!=="codex-rpg:npc-enviado-v1")return;
+ const raw=localStorage.getItem(HUMANOID_INBOX_KEY);
+ if(!raw)return;
+ const result=consumeQuickHumanoid();
+ if(!result)return;
+ if(result.startsWith("Humano comum adicionado")){
+  conflictMode="edit";creatureRoll=null;rollDraft=null;
+  toggleNpcWorkspace(false,false);render();
+  el("editor-shell")?.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ notice(result);
+});
+
 const selected=()=>model.roster.find(x=>x.id===model.active)||null;
 function save(){
  try{localStorage.setItem(KEY,JSON.stringify(model));}
@@ -158,14 +193,14 @@ function publicJointSpend(n){
 }
 function renderRoster(){
  el("roster").innerHTML=model.roster.length?model.roster.map(t=>{
-  const x=stats(t),chosen=t.id===model.active,over=x.xp.remaining<0;
+  const x=stats(t),chosen=t.id===model.active,over=x.xp.remaining<0,armor=equippedArmor(t);
   return '<article class="cf-threat-card'+(chosen?' is-active':'')+'">'+
    '<button type="button" class="cf-threat-pick" data-open="'+esc(t.id)+'" aria-pressed="'+chosen+'"><span><strong>'+esc(t.name||"Sem nome")+'</strong><small>'+esc(KINDS[t.kind]||LEGACY_KINDS[t.kind]||t.kind)+
    ' · Grau '+t.threatGrade+'</small></span><span aria-hidden="true">'+(t.leader?'★':'›')+'</span></button>'+
    '<div class="cf-threat-counts"><span>'+t.life+'/'+x.life+' Vida</span><span>DE '+x.de+'</span>'+
    '<span class="is-purple">'+t.pavorLocal+'/'+x.limitLocal+' P</span>'+
    '<span'+(over?' style="color:#e6a1a1"':'')+'>'+x.xp.spent+'/'+x.xp.grant+' XP</span>'+
-   (t.items.some(it=>it.kind==="armor")?'<span>Armadura '+t.items.filter(it=>it.kind==="armor").map(it=>it.integrity+"/"+it.integrityMax).join(", ")+'</span>':'')+
+   (armor?'<span>Armadura equipada: '+esc(armor.name)+' · '+armor.integrity+'/'+armor.integrityMax+'</span>':isHumanoidKind(t.kind)?'<span>Sem armadura equipada</span>':'')+
    '</div>'+
    '<div class="cf-threat-actions"><button type="button" data-copy="'+esc(t.id)+'">Duplicar</button>'+
    '<button type="button" data-delete="'+esc(t.id)+'">Excluir</button></div></article>';
@@ -185,39 +220,229 @@ function gradeCards(t,group,entries){
  return '<div class="cf-grade-group">'+entries.map(([key,name])=>{
   const grade=Number(t[prop][key]||0);
   const numbers=group==="attr"?dice(t,key):(()=>{const diceTable=[[6],[10],[10,10],[10,10,10],[10,10,12],[10,12,12],[12,12,12]];return diceTable[grade];})();
-  const cost=group==="attr"?(monsterAttributeCost(t.kind)?[0,2,8,20,38,66,102]:[0,1,3,7,15,31,55]):
+  const cost=t.kind==="humanoide"?humanoidSourceCost(t,group,key):
+   group==="attr"?(monsterAttributeCost(t.kind)?[0,2,8,20,38,66,102]:[0,1,3,7,15,31,55]):
    [0,2,8,20,38,66,102];
-  const note=grade<6?"Próximo grau: "+(cost[grade+1]-cost[grade])+" XP":"Grau máximo";
+  const racialG1=t.kind==="humanoide"&&group==="attr"&&cost[1]===0;
+  const note=grade<6?"Próximo grau: "+(cost[grade+1]-cost[grade])+" XP":
+   "Grau máximo";
   return '<div class="cf-grade is-'+group+'"><strong>'+esc(name)+' · Grau '+grade+'</strong>'+
    '<div class="cf-grade-controls"><button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="-1"'+(grade===0?' disabled':'')+' aria-label="Diminuir '+esc(name)+'">−</button>'+
    '<div class="cf-die-row">'+dieIcons(numbers)+'</div>'+
    '<button type="button" data-grade="'+group+'" data-key="'+key+'" data-delta="1"'+(grade===6?' disabled':'')+' aria-label="Aumentar '+esc(name)+'">+</button></div>'+
-   '<small>'+note+'</small></div>';
+   '<small>'+(racialG1&&grade===1?'Grau 1 adquirido por 0 XP · ':'')+note+'</small>'+(t.kind==='monstro'&&group==='attr'?'<div class="cf-grade-controls"><button type="button" data-d20="-1" data-key="'+esc(key)+'"'+(!Number(t.d20Conversions?.[key])?' disabled':'')+'>− d20</button><small>'+Number(t.d20Conversions?.[key]||0)+' convertido(s) · 60 XP cada</small><button type="button" data-d20="1" data-key="'+esc(key)+'"'+(!numbers.includes(12)||ledger(t).remaining<60?' disabled':'')+'>+ d20</button></div>':'')+'</div>';
  }).join("")+'</div>';
 }
 function canBuySkill(t,id){
- if(id==="concentracao-refinada")return Number(t?.practices?.armas_conjuracao||0)>=2;
- if(id==="olhos-de-aguia")return Number(t?.attributes?.destreza||0)>=3&&Number(t?.practices?.armas_conjuracao||0)>=3&&(t?.skills||[]).some(s=>s==="armas-longo-alcance"||s==="armas-fogo");
- if(id==="invocacao-elemental"){
-  const skills=new Set(t?.skills||[]);
-  // Criar Item de Foco e Magia também é a Perícia de Psique.
-  return skills.has("criar-item-foco-magia")&&skills.has("domar-criatura-pequena");
+ const skill=SKILLS.find(x=>x.id===id);
+ if(!skill)return false;
+ if(humanoidRacialGrants(t).includes(id))return true;
+ if(!isVisiblePlayerSkill(id)||!Number.isInteger(skill.cost))return false;
+ return !humanoidSkillRequirement(t,id);
+}
+const skillFilterState={query:"",scope:"all"};
+// O mapa e a lista são duas visões da MESMA ficha do encontro.
+const enemyGeneUI={view:"list",selected:"",showFuture:true};
+const SKILL_SOURCE_GROUPS={attr:["attributes",ATTRIBUTES],know:["knowledges",KNOWLEDGES],practice:["practices",PRACTICES]};
+// O planejamento faz apenas compras aprovadas. Alternativas de requisitos são
+// as mesmas de geneAutoPlan do criador; o cálculo de XP usa ledger da ameaça.
+const enemyPackageCache={signature:"",values:new Map()};
+function enemySkillPackage(t,id){
+ if(!t||!isHumanoidKind(t.kind)||!isVisiblePlayerSkill(id)||t.skills.includes(id)||
+    humanoidRacialGrants(t).includes(id))return null;
+ const signature=JSON.stringify([t.id,t.kind,t.race,t.pureElement,t.runeElements,
+   t.xp,t.attributes,t.knowledges,t.practices,t.skills]);
+ if(enemyPackageCache.signature!==signature){
+  enemyPackageCache.signature=signature;enemyPackageCache.values.clear();
  }
- if(["domar-criatura-pequena","domar-criatura-media","domar-criatura-grande"].includes(id))
-  return Number(t?.attributes?.influencia||0)>=(id==="domar-criatura-pequena"?2:id==="domar-criatura-media"?3:4)&&Number(t?.attributes?.inteligencia||0)>=1&&Number(t?.practices?.apresentacao||0)>=1;
- return skillPrerequisite({...t,monsterRules:false},id);
+ if(!enemyPackageCache.values.has(id)){
+  const plan=planSkillPurchase(id,t,{catalog:SKILLS,ledger,
+   requirements:(candidate,skillId)=>humanoidSkillRequirement(candidate,skillId),
+   grants:humanoidRacialGrants,groups:SKILL_SOURCE_GROUPS,eligible:isVisiblePlayerSkill});
+  enemyPackageCache.values.set(id,plan);
+ }
+ return enemyPackageCache.values.get(id);
+}
+function buyEnemySkillPackage(id){
+ const t=selected();if(!t||!isHumanoidKind(t.kind)||!isVisiblePlayerSkill(id))return;
+ const plan=enemySkillPackage(t,id);
+ if(!plan)return notice("Requisitos ou XP insuficientes para a compra conjunta desta Perícia.");
+ const chosen=SKILLS.find(x=>x.id===id);
+ const gradeSummary=plan.grades.map(g=>g.name+" "+g.from+" → "+g.to);
+ const skillSummary=plan.skills.map(sk=>sk.name+" ("+humanoidSkillCost(plan.state,sk.id)+" XP)");
+ const prompt="Comprar "+(chosen?.name||id)+" e todos os requisitos por "+plan.cost+" XP?\n\n"+
+  (gradeSummary.length?"Graus:\n• "+gradeSummary.join("\n• ")+"\n\n":"")+
+  (skillSummary.length?"Perícias:\n• "+skillSummary.join("\n• ")+"\n\n":"")+
+  "Saldo: "+plan.before+" XP → "+plan.after+" XP.";
+ if(!confirm(prompt))return;
+ // Alterar a ficha de uma só vez. Nunca gravar fonte ou Perícia intermediária isoladamente.
+ const before={attributes:t.attributes,knowledges:t.knowledges,practices:t.practices,
+  skills:t.skills,life:t.life,courage:t.courage};
+ t.attributes={...plan.state.attributes};t.knowledges={...plan.state.knowledges};
+ t.practices={...plan.state.practices};t.skills=[...plan.state.skills];
+ const invalid=plan.skills.find(sk=>humanoidSkillRequirement(t,sk.id));
+ if(ledger(t).remaining<0||invalid){
+  Object.assign(t,before);
+  return notice("Compra desfeita: requisitos ou XP não atendidos no estado final.");
+ }
+ t.life=Math.min(before.life,stats(t).life);
+ t.courage=0;creatureRoll=null;rollDraft=null;
+ enemyGeneUI.selected=id;save();render();
+ notice("Compra conjunta concluída: "+plan.cost+" XP. Saldo restante: "+ledger(t).remaining+" XP.");
+}
+function enemyGeneSource(t,id){
+ const [group,key]=String(id).split(":"),entry=SKILL_SOURCE_GROUPS[group];
+ if(!entry)return null;
+ const row=entry[1].find(([sid])=>sid===key);if(!row)return null;
+ const grade=Number(t[entry[0]][key]||0),costs=humanoidSourceCost(t,group,key);
+ const next=grade<6?costs[grade+1]-costs[grade]:null;
+ const remaining=ledger(t).remaining,minimum=0;
+ const diceFaces=group==="attr"?dice(t,key):
+  ([[6],[10],[10,10],[10,10,10],[10,10,12],[10,12,12],[12,12,12]][grade]);
+ return {id,group,key,type:group,name:row[1],grade,previewGrade:grade,minGrade:minimum,
+  next,canRaise:next!==null&&remaining>=next,
+  dice:diceFaces.map(x=>"d"+x),state:grade>0?"owned":next!==null&&remaining>=next?"available":"locked",
+  label:(minimum?"Grau 1 gratuito da origem. ":"")+(next===null?"Grau máximo.":"Próximo grau: "+next+" XP.")};
+}
+function enemyGeneInspector(t,id){
+ if(!id)return '<p class="cf-note">Selecione uma fonte ou Perícia para consultar dados, requisitos e opções de compra.</p>';
+ const src=enemyGeneSource(t,id);
+ if(src){
+  const canDown=src.grade>src.minGrade;
+  return '<span class="eyebrow">FONTE DO CODEX GENÉTICO</span><h4>'+esc(src.name)+'</h4>'+
+   '<p>'+({attr:"Capacidade fundamental",know:"Estudo e conhecimento",practice:"Treinamento prático"}[src.group])+
+   ' · Grau '+src.grade+' · '+src.dice.join(" + ")+'</p>'+
+   '<p>'+esc(src.label)+' XP livre: '+ledger(t).remaining+'.</p>'+
+   '<div class="cf-gene-detail-actions"><button type="button" data-enemy-gene-grade="'+src.group+'" data-key="'+esc(src.key)+
+   '" data-delta="-1"'+(canDown?'':' disabled')+'>− Grau</button>'+
+   '<button type="button" data-enemy-gene-grade="'+src.group+'" data-key="'+esc(src.key)+
+   '" data-delta="1"'+(src.canRaise?'':' disabled')+'>+ Grau'+(src.next===null?'':' · '+src.next+' XP')+'</button></div>';
+ }
+ const skill=SKILLS.find(x=>x.id===id&&isVisiblePlayerSkill(x.id));
+ if(!skill)return '<p class="cf-note">Selecione uma capacidade disponível no catálogo do Codex.</p>';
+ const racial=humanoidRacialGrants(t).includes(id),owned=(t.skills||[]).includes(id);
+ const purchaseCost=humanoidSkillCost(t,id),pending=!Number.isInteger(purchaseCost);
+ const reason=racial?"Concedida gratuitamente pela origem":humanoidSkillRequirement(t,id);
+ const canBuy=!owned&&!racial&&canBuySkill(t,id)&&ledger(t).remaining>=purchaseCost;
+ const packagePlan=!owned&&!racial&&!pending&&!canBuy?enemySkillPackage(t,id):null;
+ const cost=racial?"0 XP (origem)":pending?"XP PENDENTE":purchaseCost+" XP";
+ const button=racial?'<p class="cf-gene-skill-owned">Perícia racial gratuita, não removível.</p>':
+  owned?'<button type="button" data-enemy-skill-refund="'+esc(id)+'">Devolver Perícia · revisar XP</button>':
+  packagePlan?'<button type="button" class="cf-primary" data-enemy-skill-package="'+esc(id)+'">'+
+   'Comprar Perícia + requisitos · '+packagePlan.cost+' XP</button>':
+  '<button type="button" class="cf-primary" data-enemy-skill-buy="'+esc(id)+'"'+(canBuy?'':' disabled')+
+  '>Comprar Perícia · '+esc(cost)+'</button>';
+ return '<span class="eyebrow">PERÍCIA · '+esc(cost)+'</span><h4>'+esc(skill.name)+'</h4>'+
+  '<p>'+esc(skill.detail||"Ver regras no SRD.")+'</p>'+
+  '<p class="cf-gene-req"><strong>Requisitos:</strong> '+esc(reason||"Atendidos")+'</p>'+
+  '<p class="cf-note">XP restante: '+ledger(t).remaining+'. '+
+  (pending?"Aquisição PENDENTE: sem custo autorizado.":owned?"Já adquirida na ficha.":canBuy?"Compra disponível.":packagePlan?"Pacote completo de requisitos disponível por "+packagePlan.cost+" XP.":"Requisitos ou XP insuficientes para comprar o pacote completo.")+'</p>'+
+  (packagePlan?'<p class="cf-note"><strong>Pacote:</strong> '+esc(packagePlan.grades.map(g=>g.name+" "+g.from+"→"+g.to)
+    .concat(packagePlan.skills.map(sk=>sk.name)).join(" · "))+'</p>':"")+
+  '<div class="cf-gene-detail-actions">'+button+'</div>';
+}
+function enemyGeneInspectorMarkup(t){
+ return '<div class="cf-gene-inspector-top"><strong>DETALHES DO CODEX</strong>'+
+  '<button type="button" data-enemy-inspector-close aria-label="Fechar detalhes da Perícia">×</button></div>'+
+  enemyGeneInspector(t,enemyGeneUI.selected);
+}
+function refreshEnemyGeneInspector(t){
+ const inspector=el("cf-gene-inspector");
+ if(!inspector||!t)return;
+ inspector.hidden=!enemyGeneUI.selected;
+ if(enemyGeneUI.selected)inspector.innerHTML=enemyGeneInspectorMarkup(t);
+}
+function renderEnemyGeneMap(t){
+ if(enemyGeneUI.view!=="genetic"||!t)return;
+ const root=el("cf-enemy-gene-map");if(!root)return;
+ if(!window.CodexGeneGraph?.render){root.textContent="Mapa indisponível: use a lista de Perícias.";return;}
+ const sources=Object.entries(SKILL_SOURCE_GROUPS).flatMap(([group,[field,entries]])=>
+  entries.map(([key])=>enemyGeneSource(t,group+":"+key)));
+ const remaining=ledger(t).remaining;
+ const nodes=sources.concat(SKILLS.filter(row=>isVisiblePlayerSkill(row.id)).map(it=>{
+  const owned=(t.skills||[]).includes(it.id)||humanoidRacialGrants(t).includes(it.id);
+  const ready=canBuySkill(t,it.id)&&remaining>=it.cost;
+  const potential=!owned&&!ready&&Number.isInteger(it.cost)&&!!enemySkillPackage(t,it.id);
+  return {type:"skill",id:it.id,name:it.name,state:owned?"owned":ready?"available":potential?"potential":"locked",
+   label:owned?"Adquirida":ready?"Comprável agora":potential?"Pacote de requisitos cabe no XP":
+    humanoidSkillRequirement(t,it.id)||"XP ou custo pendente"};
+ }));
+ window.CodexGeneGraph.render(root,{skills:nodes,branches:[],affinity:{},
+  selected:enemyGeneUI.selected,showFuture:enemyGeneUI.showFuture,filter:"all",edit:true,
+  onSelect:id=>{
+   enemyGeneUI.selected=id;
+   refreshEnemyGeneInspector(selected());
+   renderEnemyGeneMap(selected());
+   if(window.matchMedia("(max-width:780px)").matches)
+    el("cf-gene-inspector")?.scrollIntoView({block:"nearest",behavior:"smooth"});
+  },
+  onAdjust:(id,delta)=>{const [group,key]=id.split(":");gradeChange(group,key,delta);}
+ });
+}
+
+const foldSkillText=text=>String(text||"").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function refreshSkillFilters(){
+ const q=foldSkillText(skillFilterState.query);let visible=0;
+ document.querySelectorAll("#cf-skills .cf-skill-card").forEach(card=>{
+  const match=!q||foldSkillText(card.textContent).includes(q);
+  const matchesStatus=skillFilterState.scope==="all"||card.dataset.skillStatus===skillFilterState.scope;
+  card.hidden=!(match&&matchesStatus);
+  if(!card.hidden)visible++;
+ });
+ const result=el("cf-skill-filter-count");
+ if(result)result.textContent=visible+" de "+document.querySelectorAll("#cf-skills .cf-skill-card").length+" Perícias listadas";
 }
 function skillPanel(t){
  if(!isHumanoidKind(t.kind))return '<p>Capacidades naturais de criaturas são registradas como texto, sem conceder poderes humanos automaticamente.</p>';
- return '<p>Humanoides usam Perícias de personagens. A ferramenta contabiliza o XP, mas requisitos ainda não verificados pelo protótipo exigem consulta ao SRD.</p>'+
-  '<details open><summary>Selecionar Perícias e ver custo</summary><p class="cf-note">Marque uma Perícia quando os requisitos e o XP permitirem. As demais ficam desabilitadas até desenvolver as fontes necessárias.</p><div class="cf-skills">'+SKILLS.filter(it=>Number.isInteger(it.cost)&&(!["combate","armas"].includes(it.id)||t.skills.includes(it.id))).map(it=>{
-   const valid=canBuySkill(t,it.id);
-   return '<label class="cf-skill"><input type="checkbox" data-skill="'+esc(it.id)+'"'+(t.skills.includes(it.id)?' checked':'')+
-    (valid?'':' disabled')+'><span>'+esc(it.name)+' · '+it.cost+' XP'+(valid?'':' (requisito pendente)')+'</span></label>';
-  }).join("")+'</div></details>';
+ const remaining=ledger(t).remaining,owned=new Set(t.skills||[]),free=new Set(humanoidRacialGrants(t));
+ const listed=SKILLS.filter(it=>isVisiblePlayerSkill(it.id));
+ const cards=listed.map(it=>{
+  const racial=free.has(it.id),has=owned.has(it.id),purchaseCost=humanoidSkillCost(t,it.id),pending=!Number.isInteger(purchaseCost);
+  const requirement=!racial?humanoidSkillRequirement(t,it.id):null;
+  const ready=!pending&&!requirement&&remaining>=purchaseCost;
+  const potential=!has&&!ready&&!pending?enemySkillPackage(t,it.id):null;
+  const status=has?"owned":pending?"pending":ready?"ready":potential?"potential":"locked";
+  const disabled=racial||pending||!has&&!ready;
+  const explanation=racial?"Origem · 0 XP":pending?"Aquisição / custo de XP PENDENTE":
+   has?"Adquirida · "+purchaseCost+" XP":
+   potential?"Comprar Perícia + requisitos · "+potential.cost+" XP":
+   requirement?requirement:remaining<purchaseCost?"XP insuficiente":"Disponível · "+purchaseCost+" XP";
+  return '<article class="cf-skill-card'+(enemyGeneUI.selected===it.id?' is-inspected':'')+'" data-skill-status="'+status+'">'+
+   '<label class="cf-skill" title="'+esc(explanation)+'">'+
+   '<input type="checkbox" data-skill="'+esc(it.id)+'"'+(has?' checked':'')+(disabled?' disabled':'')+' aria-label="Adquirir '+esc(it.name)+'">'+
+   '<span><button type="button" class="cf-skill-open" data-enemy-skill-open="'+esc(it.id)+'" aria-label="Abrir detalhes de '+esc(it.name)+'">'+
+   esc(it.name)+'</button><small>'+esc(explanation)+'</small></span></label>'+
+   '</article>';
+ }).join("");
+ const list= '<div class="cf-skill-toolbar"><label>Pesquisar Perícia <input id="cf-skill-search" type="search" '+
+  'placeholder="Nome, efeito ou requisito" value="'+esc(skillFilterState.query)+'" autocomplete="off"></label>'+
+  '<label>Exibir <select id="cf-skill-scope">'+
+  [['all','Todas'],['ready','Compra direta'],['potential','Com requisitos e XP'],['owned','Adquiridas'],['pending','XP pendente'],['locked','Indisponíveis']].map(([id,label])=>
+   '<option value="'+id+'"'+(skillFilterState.scope===id?' selected':'')+'>'+label+'</option>').join('')+
+  '</select></label><small id="cf-skill-filter-count" aria-live="polite"></small></div>'+
+  '<div class="cf-skills" id="cf-skills">'+cards+'</div>';
+ return '<p>Mesma ficha, XP e requisitos do criador. Clique no nome da Perícia para consultar seus efeitos e comprar; '+
+  'o Codex Genético oferece o mesmo fluxo por afinidades temáticas, sem alterar os requisitos.</p>'+
+  '<div class="cf-skill-view-switch" role="group" aria-label="Visualização do Codex">'+
+  '<button type="button" data-enemy-skill-view="list" aria-pressed="'+(enemyGeneUI.view==="list")+'">Lista de Perícias</button>'+
+  '<button type="button" data-enemy-skill-view="genetic" aria-pressed="'+(enemyGeneUI.view==="genetic")+'">Codex Genético</button></div>'+
+  '<div class="cf-enemy-skill-layout is-'+enemyGeneUI.view+'" data-gene-fullscreen-host>'+
+  '<section class="cf-enemy-skill-list"'+(enemyGeneUI.view!=="list"?' hidden':'')+' aria-label="Lista de Perícias">'+list+'</section>'+
+  '<section class="cf-enemy-skill-genetic"'+(enemyGeneUI.view!=="genetic"?' hidden':'')+' aria-label="Mapa genético do inimigo">'+
+  '<p class="cf-note">As conexões são afinidades temáticas, não pré-requisitos. Toque em um nó para consultar; + e − usam as mesmas compras da ficha.</p>'+
+  '<div id="cf-enemy-gene-map" class="fp-gene-canvas" aria-label="Codex Genético do inimigo"></div></section>'+
+  '<aside id="cf-gene-inspector" class="cf-gene-inspector" aria-label="Detalhes da capacidade selecionada"'+
+  (enemyGeneUI.selected?'':' hidden')+'>'+enemyGeneInspectorMarkup(t)+'</aside></div>';
 }
-function itemOptions(){
- return catalog.map((it,i)=>'<option value="'+i+'">'+esc(it.name)+' · '+it.priceVT+' VT* · '+fmt(catalogWeight(it))+' Alto</option>').join("");
+function itemOptions(t){
+ const groups=[["armor","Armaduras G1"],["shield","Escudos G1"],["weapon","Armas G1"],
+  ["firearm","Armas de fogo G1"],["other","Outros equipamentos G1"]];
+ return groups.map(([kind,label])=>{
+  const options=catalog.map((it,i)=>({it,i})).filter(({it})=>
+   kind==="other"?!["armor","shield","weapon","firearm"].includes(it.kind):it.kind===kind);
+  return options.length?'<optgroup label="'+label+'">'+options.map(({it,i})=>
+   '<option value="'+i+'">'+esc(it.name)+' · '+esc(it.priceVT??"Preço pendente")+' VT* · '+fmt(isHumanoidKind(t.kind)?chargePerItem(it):catalogWeight(it))+' '+(isHumanoidKind(t.kind)?'Cargas':'Alto')+'</option>').join("")+'</optgroup>':"";
+ }).join("");
 }
 function catalogWeight(it){
  const base=Number(it.weight)||WEIGHT[it.category==="pesado"?"pesado":it.category==="medio"?"medio":"leve"];
@@ -237,28 +462,67 @@ function inventory(t,x){
  return '<section class="cf-panel"><h3>Equipamento e carga</h3>'+
   '<p>Inventário do encontro. Os preços G1 são propostos; adicionar um item aqui não simula uma compra com VT nem concede uma Perícia.</p>'+
   '<div class="cf-weight-status">'+
-  '<strong'+(free<-1e-9?' style="color:#e9a7a7"':'')+'>Carga física: '+fmt(x.used)+' / '+fmt(x.capacity)+' Alto</strong>'+
-  (free<-1e-9?'<p class="cf-warning">Capacidade de carga excedida por '+fmt(-free)+' Alto. Penalidade mecânica pendente.</p>':'')+
+  '<strong'+(free<-1e-9?' style="color:#e9a7a7"':'')+'>Carga física: '+fmt(x.used)+' / '+fmt(x.capacity)+' '+(isHumanoidKind(t.kind)?'Cargas':'Alto')+'</strong>'+
+  (free<-1e-9?'<p class="cf-warning">Capacidade de carga excedida por '+fmt(-free)+' '+(isHumanoidKind(t.kind)?'Cargas. Sobrecarga.':'Alto. Penalidade mecânica pendente.')+'</p>':'')+
   '<div class="cf-weight-counts"><span><b>'+counts.leve+'</b> leves</span><span><b>'+counts.medio+'</b> médios</span><span><b>'+counts.pesado+'</b> pesados</span></div>'+
   '<p class="cf-note">Quantidades alternativas, não somadas. Itens equipados também pesam.</p></div>'+
-  (catalog.length?'<div class="cf-form-row"><label>Adicionar do catálogo G1<select id="catalog-choose">'+itemOptions()+'</select></label>'+
+  (catalog.length?'<div class="cf-form-row"><label>Adicionar do catálogo G1<select id="catalog-choose">'+itemOptions(t)+'</select></label>'+
    '<label>Quantidade<input id="item-quantity" type="number" min="1" max="99" value="1"></label>'+
    '<button type="button" data-add-catalog>Adicionar ao inventário</button></div>':
    '<p class="cf-note">Catálogo indisponível nesta página.</p>')+
   '<div class="cf-items">'+(t.items.length?t.items.map(it=>
    '<div class="cf-item"><div class="cf-item-descriptor"><strong>'+esc(it.name)+'</strong>'+
-   '<small>'+it.qty+' un. · '+fmt(it.weight*it.qty)+' Alto · '+esc(it.kind==="armor"?"Armadura":it.kind==="shield"?"Escudo":"Equipamento")+'</small>'+
+   '<small>'+it.qty+' un. · '+fmt(itemLoadFor(t,it)*it.qty)+' '+(isHumanoidKind(t.kind)?'Cargas':'Alto')+' · '+esc(it.kind==="armor"?"Armadura":it.kind==="shield"?"Escudo":"Equipamento")+'</small>'+
    (rangedInventoryRange(t,it)?'<small>Alcance efetivo: '+rangedInventoryRange(t,it).effective+' m'+(rangedInventoryRange(t,it).bonus?' (base '+rangedInventoryRange(t,it).base+' m + Olhos de Águia)':'')+'</small>':'')+
+   (it.kind==="armor"||it.kind==="shield"?'<small>'+(it.equipped?"Equipado":"Guardado")+'</small>':'')+
    (it.kind==="armor"||it.kind==="shield"?'<span class="cf-integrity-label">Integridade: <strong>'+
     (it.integrityMax?it.integrity+" / "+it.integrityMax:"Sem Integridade definida")+'</strong></span>':'')+'</div>'+
    ((it.kind==="armor"||it.kind==="shield")&&it.integrityMax?'<div class="cf-integrity-actions">'+
     '<button type="button" data-integrity="'+esc(it.id)+'" data-delta="-1" aria-label="Reduzir Integridade de '+esc(it.name)+'">−</button>'+
     '<button type="button" data-integrity="'+esc(it.id)+'" data-delta="1" aria-label="Recuperar Integridade de '+esc(it.name)+'">+</button></div>':'')+
+   ((it.kind==="armor"||it.kind==="shield")?'<button type="button" data-equip-item="'+esc(it.id)+'"'+
+    (!it.equipped&&it.kind==="armor"&&!canEquipArmor(t,it)?' disabled title="Requisitos não atendidos"':'')+
+    ' aria-label="'+(it.equipped?"Guardar ":"Equipar ")+esc(it.name)+'">'+(it.equipped?"Guardar":"Equipar")+'</button>':'')+
    '<button type="button" data-remove-item="'+esc(it.id)+'" aria-label="Remover '+esc(it.name)+'">Remover</button></div>').join(""):
    '<p class="cf-note">Nenhum item cadastrado.</p>')+
-  '<p class="cf-note">Integridades G1 conforme SRD v0.44: Muito Leve 0, Leve 7, Média 12, Pesada 17. Para Graus superiores sem valor documentado, o total permanece PENDENTE. O dano deve ser registrado manualmente.</p></div></section>';
+  '<p class="cf-note">Integridades G1 vigentes: Leve 4, Média 8, Pesada 12. Dano e reparos são registrados manualmente; os Graus superiores sem valor documentado permanecem PENDENTES.</p></div></section>';
 }
 
+
+function armorPanel(t){
+ const x=stats(t),armor=equippedArmor(t),items=(t.items||[]).filter(it=>it.kind==="armor"||it.kind==="shield");
+ const human=isHumanoidKind(t.kind);
+ return '<section class="cf-panel cf-armor-panel" aria-label="Armadura e Integridade durante o conflito">'+
+  '<h3>Armadura e Integridade</h3>'+
+  (human?'<p class="cf-note">DE '+x.de+' = base '+x.baseDE+
+    (x.armorDE?' · armadura '+(x.armorDE>0?'+':'')+x.armorDE:'')+
+    (x.shieldDE?' · Maestria em Escudos +1':'')+
+    '. Apenas uma armadura equipada modifica a DE.</p>':
+   '<p class="cf-note">Integridade registrada manualmente; a DE natural da criatura mantém sua regra própria.</p>')+
+  (!items.length?'<p class="cf-note">Nenhuma armadura ou escudo cadastrado'+
+   (human?'. Abra Edição → Equipamento e carga para adicionar uma armadura G1.':'.')+'</p>':
+   '<div class="cf-armor-list">'+items.map(it=>{
+    const armored=it.kind==="armor",allowed=canEquipArmor(t,it);
+    return '<div class="cf-armor-row"><div><strong>'+esc(it.name)+'</strong>'+
+     '<small>'+(armored?"Armadura":"Escudo")+' · '+(it.equipped?"Equipado":"Guardado")+
+     (armored&&itemCategory(it)?" · "+esc(itemCategory(it)):"")+'</small></div>'+
+     '<div class="cf-integrity-actions">'+
+     '<button type="button" data-integrity="'+esc(it.id)+'" data-delta="-1"'+
+       (it.integrity<=0?' disabled':'')+' aria-label="Reduzir Integridade de '+esc(it.name)+'">−</button>'+
+     '<label class="cf-integrity-entry">Integridade atual <input type="number" min="0" max="'+it.integrityMax+
+       '" step="1" data-integrity-set="'+esc(it.id)+'" value="'+it.integrity+'" aria-label="Integridade atual de '+esc(it.name)+'"></label>'+
+     '<span> / '+it.integrityMax+'</span>'+
+     '<button type="button" data-integrity="'+esc(it.id)+'" data-delta="1"'+
+       (it.integrity>=it.integrityMax?' disabled':'')+' aria-label="Recuperar Integridade de '+esc(it.name)+'">+</button>'+
+     '<button type="button" data-equip-item="'+esc(it.id)+'"'+
+       (armored&&!it.equipped&&!allowed?' disabled title="Requisitos de equipamento não atendidos"':'')+
+       ' aria-label="'+(it.equipped?"Guardar ":"Equipar ")+esc(it.name)+'">'+
+       (it.equipped?"Guardar":"Equipar")+'</button></div></div>';
+   }).join("")+'</div>')+
+   (armor?'<p class="cf-note">Armadura equipada: '+esc(armor.name)+' · '+
+     armor.integrity+' / '+armor.integrityMax+'. Dano na armadura não é descontado automaticamente da Vida.</p>':'')+
+  '</section>';
+}
 
 function rollSourceCards(t){
  const d=draftFor(t),human=isHumanoidKind(t.kind);
@@ -360,7 +624,7 @@ function prepareThreatAction(kind,skillId,itemId){
  if(kind==="skill"&&!row)return notice("A Perícia não foi adquirida neste NPC.");
  if(kind==="weapon"&&!item)return notice("O equipamento não pertence à ficha.");
  if(kind==="skill"&&ELEMENTAL_NPC_SKILLS.has(skillId)){
-  if(!t.skills.includes("criar-item-foco-magia"))return notice("Conjuração requer Criar Item de Foco e Magia e foco habilitado.");
+  if(!humanoidHasFocus(t))return notice("Conjuração requer Criar Item de Foco e Magia realmente adquirido; Lucker Puro deve comprar por 0 XP após Disciplina 1, Inteligência 1 e Artesão 1.");
   d.baseGroup="practice";d.baseKey="armas_conjuracao";d.mode="conjuracao";
  }else if(kind==="weapon"&&isHumanoidKind(t.kind)){
   d.baseGroup="practice";d.baseKey="armas_conjuracao";d.mode="armas";
@@ -376,10 +640,8 @@ function rollWorkspace(t){
   '<h2>'+esc(t.name||"Ameaça")+'</h2><p>Selecione fontes, prepare a pilha e registre cada teste.'+
   (stats(t).playerEquivalentLevel?' Grau 2 corresponde à ameaça de um jogador nível 5, mas a retenção usa o Grau.':'')+'</p></div>'+
   '<div class="cf-roll-resources"><span>Pavor local <b>'+t.pavorLocal+' / '+stats(t).limitLocal+'</b></span>'+
-  (isHumanoidKind(t.kind)?'<span>Coragem <b>'+t.courage+' / 10</b>'+
-   ' <button type="button" data-courage="-1" aria-label="Gastar Coragem manualmente">−</button>'+
-   ' <button type="button" data-courage="1" aria-label="Recuperar Coragem manualmente">+</button></span>':'')+
-  '</div></div><div class="cf-roll-layout"><div class="cf-roll-sources">'+rollSourceCards(t)+'</div>'+
+  '<span>Sem Coragem: inimigos usam exclusivamente Pavor local.</span>'+
+  '</div></div>'+armorPanel(t)+'<div class="cf-roll-layout"><div class="cf-roll-sources">'+rollSourceCards(t)+'</div>'+
   '<div class="cf-roll-primary">'+threatActions(t)+rollPane(t)+'</div></div>'+historyPanel(t)+'</div>';
 }
 
@@ -420,7 +682,7 @@ function rollPane(t){
  const dice=r?'<div class="cf-roll-dice">'+r.dice.map(d=>{
   const kept=sel.includes(d.id);
   const marks=faceSymbols(d.sides,d.face).map((qty,i)=>
-   Array(qty).fill(0).map(()=>'<span class="cf-symbol cf-symbol-'+colors[i]+(d.face===d.sides?' is-max':'')+'">'+runes[i]+'</span>').join("")).join("")||"Vazio";
+   Array(qty).fill(0).map(()=>'<span class="cf-symbol cf-symbol-'+colors[i]+(isCriticalFace(d.sides,d.face)?' is-max':'')+'">'+runes[i]+'</span>').join("")).join("")||"Vazio";
   return '<label class="cf-roll-die'+(kept?' is-kept':'')+'">'+
    '<input type="checkbox" data-roll-keep="'+esc(d.id)+'"'+(kept?' checked':'')+'>'+
    dieIcons([d.sides])+'<b>Face '+d.face+'</b><span>'+marks+'</span>'+
@@ -429,22 +691,22 @@ function rollPane(t){
  const outcome=r?'<div class="cf-roll-outcome">'+(result.ok?
   '<strong>'+esc(result.result.outcome)+' · '+result.result.reached+' / DE '+r.de+'</strong>'+
   '<p>ᛋ '+result.result.e+'E · ᚨ '+result.remainingA+'A livre · ᚦ '+result.result.p+'P residual · Dano básico '+result.result.damage+'</p>'+
-  '<p>Gasto de retenção: '+result.cost+'P local · '+(result.courageCost||0)+' Coragem'+(result.criticalPavor?' · Crítico gera '+result.criticalPavor+'P nas reservas':'')+'</p>':
+  '<p>Gasto de retenção/elevação: '+result.cost+'P local'+(result.criticalPavor?' · Crítico gera '+result.criticalPavor+'P nas reservas':'')+'</p>':
   '<p class="cf-warning">'+esc(result.error)+'</p>')+
   '<button type="button" data-roll-confirm class="cf-primary"'+(result.ok?'':' disabled')+'>Confirmar resultado e recursos</button></div>':"";
  const last=model.lastRoll?.id===t.id?'<p class="cf-note">Última rolagem confirmada: '+esc(model.lastRoll.outcome)+
   ' · '+model.lastRoll.e+'E / '+model.lastRoll.p+'P · custo local '+model.lastRoll.spent+'P.</p>':"";
  const help=human?
-  'Escolha uma Prática ou Conhecimento e um Atributo pertinente. Disciplina marcial básica é permitida; Conjuração requer a habilitação pertinente. Sem Perícia ou equipamento automático: efeitos especiais e bônus devem ser resolvidos à parte. A retenção adicional por Coragem é registrada e descontada ao confirmar a rolagem.':
+  'Escolha uma Prática ou Conhecimento e um Atributo pertinente. Disciplina marcial básica é permitida; Conjuração requer a habilitação pertinente. Sem Perícia ou equipamento automático: efeitos especiais e bônus devem ser resolvidos à parte. Retenção e elevação gastam Pavor local, sem Coragem para inimigos.':
   'Escolha dois Atributos pertinentes. Dados descartados não produzem símbolos. Fontes adicionais, equipamentos, alvos e efeitos especiais ainda exigem resolução específica.';
  const allowed=human?stats(t).keepBase+Number(!!(r?.extraKeep??d.extraKeep)):t.keep;
  const originalPool=composeActionPool(t,selectionFor(t,d),"");
  const stepOptions=originalPool.ok?originalPool.pool.filter(x=>[4,6,10].includes(x.baseSides)):[];
  const prepare=!r&&(human||t.kind==="monstro")?'<div class="cf-roll-config cf-roll-preparation">'+
   (human?'<label class="cf-roll-switch"><input type="checkbox" id="cf-roll-extra"'+(d.extraKeep?' checked':'')+
-   '> Manter dado adicional (1 Coragem)</label>':'')+
+   '> Manter dado adicional (1 Pavor local)</label>':'')+
   '<label class="cf-roll-switch"><input type="checkbox" id="cf-roll-step"'+(d.step?' checked':'')+
-  '> Elevar dado antes de rolar ('+(human?'1 Coragem':'1 Pavor local')+')</label>'+
+  '> Elevar dado antes de rolar ('+'1 Pavor local'+')</label>'+
   (d.step?'<label>Escolher dado elegível<select id="cf-roll-step-die"><option value="">Selecione o dado</option>'+
    stepOptions.map(x=>'<option value="'+esc(x.id)+'"'+(d.stepDieId===x.id?' selected':'')+'>'+
    esc(x.group+" · "+x.key+" · d"+x.baseSides+" → d"+({4:6,6:10,10:12}[x.baseSides]))+
@@ -460,8 +722,7 @@ function rollPane(t){
    '<option value="'+key+'"'+((r?.situation||d.situation)===key?' selected':'')+'>'+esc(v.label)+'</option>').join("")+'</select></label></div>'+
   prepare+extraHint+'<div class="cf-roll-toolbar"><button class="cf-primary" type="button" data-roll-start>'+(r?'Rolar novamente':'Rolar dados')+'</button>'+
   (r?'<button type="button" data-roll-clear>Alterar fontes</button>':"")+
-  '<span>Até '+allowed+' dados mantidos'+(human?' · Coragem '+t.courage+'/10':
-   ' · '+Math.max(0,t.keep-2)+'P local se mantiver todos os planejados')+'</span></div>'+
+  '<span>Até '+allowed+' dados mantidos · Pavor local '+t.pavorLocal+'/'+stats(t).limitLocal+'</span></div>'+
   dice+(r?'<div class="cf-roll-config">'+
    '<label>Anular P (1A por P)<input type="number" data-roll-param="cancelP" min="0" max="9" value="'+r.cancelP+'"></label>'+
    '<label>2A → 1E<input type="number" data-roll-param="convertPairs" min="0" max="9" value="'+r.convertPairs+'"></label>'+
@@ -488,10 +749,8 @@ function beginCreatureRoll(){
  if(creatureRoll?.id===t.id&&!confirm("Descartar a rolagem não confirmada e gerar novos dados?"))return;
  const composed=composeActionPool(t,selectionFor(t,d),d.step?d.stepDieId:"");
  if(!composed.ok)return notice(composed.error);
- const courageCost=human?Number(!!d.extraKeep)+Number(!!d.step):0;
- const pavorCost=t.kind==="monstro"?Number(!!d.step):0;
- if(human&&courageCost>t.courage)return notice("Coragem insuficiente para preparar a rolagem.");
- if(pavorCost>t.pavorLocal)return notice("Pavor local insuficiente para elevar o dado.");
+ const pavorCost=Number(!!d.step)+Number(human&&!!d.extraKeep);
+ if(pavorCost>t.pavorLocal)return notice("Pavor local insuficiente para preparar a rolagem.");
  const generated=rollCreatureFaces(composed.pool);
  const planned=human?stats(t).keepBase+Number(!!d.extraKeep):t.kind==="monstro"?t.keep:2;
  const count=Math.min(planned,generated.length);
@@ -513,7 +772,7 @@ function confirmCreatureRoll(){
  const settlement=settleCreatureRoll(t,model.publicPavor,model.players,preview);
  if(!settlement.ok)return notice(settlement.error);
  if(!confirm("Confirmar esta rolagem e registrar no playtest? "+
-  "Custo: "+(settlement.spent||0)+" Pavor local e "+(settlement.courageSpent||0)+" Coragem. "+
+  "Custo: "+(settlement.spent||0)+" Pavor local. "+
   "Dano básico "+preview.result.damage+" e Pavor residual "+settlement.residualPavor+
   " exigem interpretação/aplicação pelo Narrador."))return;
  const index=model.roster.findIndex(x=>x.id===t.id);if(index<0)return;
@@ -525,19 +784,27 @@ function confirmCreatureRoll(){
  notice("Rolagem confirmada e registrada no histórico para playtest.");
 }
 function editorHTML(t){
- const x=stats(t),human=isHumanoidKind(t.kind),extra=x.keepCostP,pLocal=x.limitLocal;
- const keepAvail=human?x.keepBase:x.keepBase+Math.min(t.pavorLocal,2);
- return '<div class="cf-edit-hero"><div><span class="eyebrow">FICHA DE AMEAÇA · '+esc(KINDS[t.kind]||LEGACY_KINDS[t.kind]||t.kind)+'</span>'+
+ const x=stats(t),human=isHumanoidKind(t.kind),extra=x.keepCostP,pLocal=x.limitLocal,armor=equippedArmor(t);
+ const keepAvail=human?x.keepBase:Math.min(x.keepMax,x.keepBase+t.pavorLocal);
+ const guide=human?'<nav class="cf-human-navigation" aria-label="Ir à etapa da ficha de humanoide">'+
+  [['cf-identity','1 · Identidade'],['cf-training','2 · Graus / XP'],['cf-specialties','3 · Perícias'],
+   ['cf-equipment','4 · Equipamento'],['cf-notes','5 · Narrativa']].map(([id,label])=>
+   '<button type="button" data-editor-jump="'+id+'">'+label+'</button>').join('')+'</nav>'+
+  '<p class="cf-human-guide-note">Fluxo sugerido: identidade → graus e XP → Perícias → itens → combate. As mudanças são salvas aqui mesmo; XP livre: <strong>'+x.xp.remaining+'</strong>.</p>':'';
+ return guide+'<div class="cf-edit-hero"><div><span class="eyebrow">FICHA DE AMEAÇA · '+esc(KINDS[t.kind]||LEGACY_KINDS[t.kind]||t.kind)+'</span>'+
   '<h2>'+esc(t.name||"Ameaça sem nome")+'</h2>'+
+  (t.kind==="humanoide"&&t.race?
+   '<p class="cf-identity-origin">Origem: <strong>'+esc(({humano:"Humano",lucker_sangue:"Lucker de Sangue",lucker_puro:"Lucker Puro",runa_espinhos:"Runa Espinhos"})[t.race]||t.race)+
+   '</strong> · benefícios raciais gratuitos preservados do criador</p>':'')+
   '<p>Grau e orçamento de XP são independentes. Compre os graus usando os valores oficiais e confira requisitos especiais antes da sessão.</p></div>'+
   '<div class="cf-actions"><button type="button" data-open-roll class="cf-primary">Modo Rolagem</button><button type="button" data-copy="'+esc(t.id)+'">Duplicar ficha</button>'+
    '<button type="button" data-delete="'+esc(t.id)+'">Excluir</button></div></div>'+
-  '<div class="cf-fields">'+field("Nome","name",{wide:true})+
+  '<div class="cf-fields"'+(human?' id="cf-identity"':'')+'>'+field("Nome","name",{wide:true})+
   field("Tipo de criatura","kind",{type:"select",choices:Object.entries({...KINDS,...(t.kind==="criatura"?LEGACY_KINDS:{})})})+
   field("Grau da ameaça","threatGrade",{type:"number",min:1,max:6})+
   field("Conceito / origem","concept",{wide:true})+
   (human?field("Nível do humanoide","level",{type:"number",min:1,max:20}):"")+
-  field(t.kind==="humanoide"?"XP adicional (20 iniciais)":"Orçamento de XP definido pelo Mestre","xp",{type:"number",min:0,max:50000})+
+  field(t.kind==="humanoide"?"XP adicional (15 iniciais)":"Orçamento de XP definido pelo Mestre","xp",{type:"number",min:0,max:50000})+
   '<label class="cf-check"><input type="checkbox" data-field="leader"'+(t.leader?' checked':'')+'> É Líder</label></div>'+
   (x.playerEquivalentLevel?'<p class="cf-note">Equivalência de ameaça: Grau 2 ≈ jogador de nível 5. O Grau define seu teto próprio de 4 dados mantidos; a equivalência não altera XP nem nível da ficha.</p>':'')+
   '<div class="cf-stat-grid">'+
@@ -549,21 +816,30 @@ function editorHTML(t){
   '<small>Máximo calculado pelos Atributos; aumentos não curam automaticamente.</small></div>'+
   [['DE',x.de],['XP GASTO',x.xp.spent+' / '+x.xp.grant],['XP LIVRE',x.xp.remaining],['DADOS MANTIDOS',(human?x.keepMax:t.keep)+' / '+x.keepMax]]
    .map(([label,val],i)=>'<div class="cf-stat'+(i===2&&x.xp.remaining<0?' is-warning':i===3?' is-purple':'')+'"><small>'+label+'</small><strong>'+val+'</strong></div>').join("")+
-  '</div>'+(x.xp.remaining<0?'<p class="cf-warning">XP gasto excede o orçamento em '+(-x.xp.remaining)+' XP. Aumente o orçamento ou reduza graus.</p>':"")+
+  '<div class="cf-stat cf-stat-armor"><small>INTEGRIDADE DA ARMADURA</small>'+
+  (armor?'<strong>'+armor.integrity+' / '+armor.integrityMax+'</strong>'+
+   '<small title="'+esc(armor.name)+'">'+esc(armor.name)+'</small>'+
+   '<div class="cf-armor-summary-actions">'+
+   '<button type="button" data-integrity="'+esc(armor.id)+'" data-delta="-1"'+(armor.integrity<=0?' disabled':'')+' aria-label="Reduzir Integridade da armadura">−</button>'+
+   '<button type="button" data-integrity="'+esc(armor.id)+'" data-delta="1"'+(armor.integrity>=armor.integrityMax?' disabled':'')+' aria-label="Restaurar Integridade da armadura">+</button></div>'+
+   '<small>Desgaste manual · Vida independente</small>':
+   '<strong>—</strong><small>Sem armadura equipada</small>'+
+   (human?'<button type="button" data-editor-jump="cf-equipment">Ver equipamentos</button>':''))+
+  '</div></div>'+(x.xp.remaining<0?'<p class="cf-warning">XP gasto excede o orçamento em '+(-x.xp.remaining)+' XP. Aumente o orçamento ou reduza graus.</p>':"")+
   '<section class="cf-panel"><h3>Pavor local e retenção</h3>'+
   '<div class="cf-local-row"><strong>Pavor '+t.pavorLocal+' / '+pLocal+'</strong>'+
   '<button type="button" data-local="-1"'+(t.pavorLocal===0?' disabled':'')+'>− P local</button>'+
-  '<button type="button" data-local="1"'+(t.pavorLocal>=pLocal?' disabled':'')+'>+ P local</button></div>'+
+  '<button type="button" data-local="1"'+(t.pavorLocal>=pLocal?' disabled':'')+'>+ P local</button><button type="button" data-local-full'+(t.pavorLocal>=pLocal?' disabled':'')+'>Iniciar conflito: preencher reserva</button></div>'+
   '<div class="cf-local-row"><span>'+(human?'Limite de retenção pelo Grau':'Dados mantidos planejados')+': <b>'+(human?x.keepMax:t.keep)+'</b></span>'+
   (human?'':'<button type="button" data-keep="-1"'+(t.keep<=2?' disabled':'')+'>−</button>')+
   (human?'':'<button type="button" data-keep="1"'+(t.keep>=x.keepMax?' disabled':'')+'>+</button>')+'</div>'+
-  '<p class="cf-note">'+(human?'Retenção de inimigo pelo Grau da ameaça (independente do nível): Grau 1 permite 2 naturais + 1 por Coragem; Grau 2+ permite 3 naturais + 1 por Coragem, total 4. A Coragem efetivamente gasta é descontada ao confirmar a rolagem.':
+  '<p class="cf-note">'+(human?'Retenção pelo Grau: G1 mantém 2 naturalmente; G2+ mantém 3 naturalmente; +1 dado custa 1 Pavor local, máximo 4. Inimigos não têm Coragem.':
    'Ação básica: 2 dados. Cada dado adicional mantido custa 1P local, e somente com dados/capacidades disponíveis.')+
   (human?'':' Retenção planejada: '+extra+'P por oportunidade.')+'</p>'+
   (!human&&extra>t.pavorLocal?'<p class="cf-warning">São necessários '+extra+'P para manter '+t.keep+' dados nesta oportunidade, mas a ficha possui '+t.pavorLocal+'P. O teto da ficha não concede esse Pavor gratuitamente.</p>':"")+
   (keepAvail<t.keep&&!human?'<p class="cf-note">Acumule Pavor antes de executar a retenção pretendida.</p>':"")+'</section>'+
 
-  '<section class="cf-panel"><h3>Atributos · dados e graus</h3>'+
+  '<section class="cf-panel"'+(human?' id="cf-training"':'')+'><h3>Atributos · dados e graus</h3>'+
   '<p>'+(t.kind==="monstro"?'Criatura/Monstro: Atributos usam a tabela de Conhecimentos/Práticas, com a escala de dados de criaturas extraordinárias.':
   t.kind==="humanoide-monstro"?'Humanoide Monstro: Atributos, Conhecimentos e Práticas usam a tabela de treinamento; Perícias mantêm os próprios custos. Sua rolagem permanece no modelo humanoide até definição específica.':
   'Humanoide: Atributo grau 1 custa 1 XP; Conhecimentos e Práticas seguem a tabela de treinamento.')+
@@ -571,10 +847,10 @@ function editorHTML(t){
   gradeCards(t,"attr",ATTRIBUTES)+'</section>'+
   (human?'<section class="cf-panel"><h3>Conhecimentos</h3>'+gradeCards(t,"know",KNOWLEDGES)+'</section>'+
    '<section class="cf-panel"><h3>Práticas · Disciplina é uma única Prática</h3>'+gradeCards(t,"practice",PRACTICES)+'</section>':"")+
-  '<section class="cf-panel"><h3>Perícias e capacidades</h3>'+skillPanel(t)+
+  '<section class="cf-panel"'+(human?' id="cf-specialties"':'')+'><h3>Perícias e capacidades</h3>'+skillPanel(t)+
   '<label class="cf-form-row" style="display:flex;flex-direction:column;align-items:stretch;margin-top:12px">Capacidades naturais, imunidades e observações de uso<textarea class="cf-note-input" data-field="abilities" rows="4" maxlength="4000">'+esc(t.abilities)+'</textarea></label></section>'+
-  inventory(t,x)+
-  '<section class="cf-panel"><h3>Condução narrativa</h3><label>Objetivos, comportamento, condições e anotações do encontro'+
+  (human?'<div id="cf-equipment">':'')+armorPanel(t)+inventory(t,x)+(human?'</div>':'')+
+  '<section class="cf-panel"'+(human?' id="cf-notes"':'')+'><h3>Condução narrativa</h3><label>Objetivos, comportamento, condições e anotações do encontro'+
   '<textarea class="cf-note-input" data-field="notes" rows="4" maxlength="4000">'+esc(t.notes)+'</textarea></label>'+
   '<p class="cf-note">Ação conjunta, passagem de protagonismo e distribuição de Pavor exigem decisões do Narrador. Nenhum Pavor público é descontado automaticamente.</p></section>';
 }
@@ -588,21 +864,23 @@ function render(){
    '" class="'+(conflictMode==="roll"?"is-active":"")+'">Rolagem</button></div>':"";
  el("editor").innerHTML=t?tabs+(conflictMode==="roll"?rollWorkspace(t):editorHTML(t)):
   '<div class="cf-empty">Adicione a primeira criatura para montar o encontro.</div>';
+ refreshSkillFilters();
+ renderEnemyGeneMap(t);
 }
 function update(field,value){
  const t=selected();if(!t)return;
  if(field==="kind"){
   if(!Object.hasOwn(KINDS,value)||t.kind===value)return;
   if(!confirm("Mudar o tipo aplica outra tabela de XP e dados. Manter os graus, mas recalcular seus custos?"))return render();
-  const previousKind=t.kind;t.kind=value;creatureRoll=null;
+  const previousKind=t.kind;if(previousKind==="monstro"&&Object.values(t.d20Conversions||{}).some(n=>n>0)&&!confirm("As conversões em d20 serão devolvidas ao mudar de tipo. Continuar?"))return render();t.kind=value;t.d20Conversions={};creatureRoll=null;
   if(!isHumanoidKind(value)){t.knowledges=blank().knowledges;t.practices=blank().practices;t.skills=[];}
-  else if(!isHumanoidKind(previousKind))t.courage=10;
+  else if(!isHumanoidKind(previousKind))t.courage=0;
  }else if(field==="leader")t.leader=!!value;
  else if(["name","concept","notes","abilities"].includes(field))t[field]=String(value).slice(0,field==="notes"||field==="abilities"?4000:160);
  else if(["threatGrade","level","xp","life","pavorLocal","keep"].includes(field)){
   const oldGrade=t.threatGrade;
   t[field]=Math.floor(clamp(value,field==="keep"?2:field==="level"||field==="threatGrade"?1:0,
-   field==="keep"?4:field==="level"?20:field==="threatGrade"?6:field==="xp"?50000:999));
+   field==="keep"?stats(t).keepMax:field==="level"?20:field==="threatGrade"?6:field==="xp"?50000:999));
   if(field==="threatGrade"&&oldGrade!==t.threatGrade){
    rollDraft=null;creatureRoll=null; // nunca reaproveitar uma prévia de Grau antigo
   }
@@ -610,16 +888,24 @@ function update(field,value){
  t.pavorLocal=Math.min(t.pavorLocal,stats(t).limitLocal);
  t.keep=Math.min(t.keep,stats(t).keepMax);
  t.life=Math.min(t.life,stats(t).life);
+ t.courage=0;
  save();render();
 }
 function gradeChange(group,key,delta){
  const t=selected();if(!t)return;
  const prop={attr:"attributes",know:"knowledges",practice:"practices"}[group];
  if(!prop||(group!=="attr"&&!isHumanoidKind(t.kind))||!Object.hasOwn(t[prop],key))return;
- const prev=t[prop][key],next=Math.floor(clamp(prev+delta,0,6));if(prev===next)return;
+ const prev=t[prop][key],next=Math.floor(clamp(prev+delta,0,6));
+ if(t.kind==="monstro"&&group==="attr"&&Number(t.d20Conversions?.[key]||0)>Math.max(0,next-3))return notice("Devolva as conversões em d20 antes de reduzir este Grau.");
+ if(prev===next)return;
  t[prop][key]=next;creatureRoll=null;
  if(delta>0&&ledger(t).remaining<0){t[prop][key]=prev;return notice("XP insuficiente. Ajuste o orçamento de XP antes de comprar o próximo grau.");}
+ if(delta<0){
+  const affected=t.skills.find(id=>isPlayerCatalogSkill(id)&&!humanoidRacialGrants(t).includes(id)&&humanoidSkillRequirement(t,id));
+  if(affected){t[prop][key]=prev;return notice("O grau é necessário para "+(SKILLS.find(s=>s.id===affected)?.name||affected)+".");}
+ }
  t.life=Math.min(t.life,stats(t).life);
+ t.courage=0;
  save();render();
 }
 function addKind(kind){
@@ -658,24 +944,44 @@ function remove(id){
 }
 function toggleSkill(id,checked){
  const t=selected(),item=SKILLS.find(x=>x.id===id);if(!t||!isHumanoidKind(t.kind)||!item)return;
- if(checked&&!canBuySkill(t,id))return notice("Requisitos não atendidos.");
+ if(humanoidRacialGrants(t).includes(id))return notice("Perícia de origem é gratuita e não pode ser removida.");
+ if(checked&&!Number.isInteger(item.cost))return notice("O custo de XP desta Perícia está PENDENTE; compra indisponível.");
+ if(checked&&!canBuySkill(t,id))return notice(humanoidSkillRequirement(t,id)||"Requisitos não atendidos.");
+ if(!checked&&id==="domar-criatura-pequena"&&t.skills.some(s=>s==="domar-criatura-media"||s==="domar-criatura-grande"))
+  return notice("Domar Criatura Pequena é requisito das Perícias Média e Grande. Remova primeiro as Perícias dependentes.");
+ if(!checked&&id==="domar-criatura-media"&&t.skills.includes("domar-criatura-grande"))
+  return notice("Domar Criatura Média é requisito de Domar Criatura Grande. Remova Grande primeiro.");
+ const before=[...t.skills];
  if(checked&&!t.skills.includes(id))t.skills.push(id);
  else if(!checked)t.skills=t.skills.filter(x=>x!==id);
- if(ledger(t).remaining<0){t.skills=t.skills.filter(x=>x!==id);return notice("XP insuficiente para esta Perícia.");}
+ const invalid=t.skills.find(sid=>isPlayerCatalogSkill(sid)&&!humanoidRacialGrants(t).includes(sid)&&humanoidSkillRequirement(t,sid));
+ if(invalid){t.skills=before;return notice("Esta alteração invalidaria os requisitos de "+(SKILLS.find(x=>x.id===invalid)?.name||invalid)+".");}
+ if(ledger(t).remaining<0){t.skills=before;return notice("XP insuficiente para esta Perícia.");}
+ enemyGeneUI.selected=id;save();render();
+}
+function adjustIntegrity(id,delta,absolute=false){
+ const t=selected(),item=t?.items.find(x=>x.id===id);
+ if(!item||!["armor","shield"].includes(item.kind)||item.integrityMax<=0)return;
+ item.integrity=Math.floor(clamp(absolute?delta:item.integrity+delta,0,item.integrityMax));
  save();render();
 }
-function adjustIntegrity(id,delta){
+function toggleEquipment(id){
  const t=selected(),item=t?.items.find(x=>x.id===id);
- if(!item||item.integrityMax<=0)return;
- item.integrity=Math.floor(clamp(item.integrity+delta,0,item.integrityMax));
+ if(!item||!["armor","shield"].includes(item.kind))return;
+ if(!item.equipped&&item.kind==="armor"){
+  if(!canEquipArmor(t,item))return notice("Esta armadura não pode ser equipada: confira origem, Grau, nível e requisitos.");
+  for(const other of t.items)if(other!==item&&other.kind==="armor")other.equipped=false;
+ }
+ item.equipped=!item.equipped;
  save();render();
 }
 function addCatalogItem(){
  const t=selected(),idx=Math.floor(Number(el("catalog-choose")?.value)),it=catalog[idx];if(!t||!it)return;
  const qty=Math.floor(clamp(el("item-quantity")?.value,1,99)),weight=catalogWeight(it);
- const next=afterItem(t,{weight,qty}),limit=stats(t).capacity;
- if(next>limit+1e-9&&!confirm("ATENÇÃO: "+qty+" × "+it.name+" ultrapassam a carga ("+fmt(next)+" / "+fmt(limit)+" Alto). A penalidade por sobrecarga está PENDENTE. Adicionar mesmo assim?"))return;
- t.items.push({id:uid(),name:it.name,weight,qty,kind:it.kind,
+ const next=afterItem(t,{...it,weight,qty}),limit=stats(t).capacity;
+ if(next>limit+1e-9&&!confirm("ATENÇÃO: "+qty+" × "+it.name+" ultrapassam a carga ("+fmt(next)+" / "+fmt(limit)+(isHumanoidKind(t.kind)?" Cargas). Sobrecarga: −2E e metade do movimento.":" Alto). Penalidade por sobrecarga pendente.")+" Adicionar mesmo assim?"))return;
+ t.items.push({id:uid(),name:it.name,weight,load:chargePerItem(it),qty,kind:it.kind,
+ category:itemCategory(it),grade:Number(it.grade)||1,
  integrityMax:Math.max(0,Number(it.integrity?.max)||0),
  integrity:Math.max(0,Number(it.integrity?.value)||0),equipped:false});
  save();render();notice("Item adicionado à ficha: "+it.name+".");
@@ -702,16 +1008,41 @@ async function importJson(file){
 document.addEventListener("click",event=>{
  const b=event.target.closest("button");if(!b)return;
  if(b.id==="add-threat"||b.id==="add-quick")return addKind(el("new-kind").value);
- if(b.id==="add-human-quick"){window.location.assign("../prototipo-ficha/?npc=1");return;}
+ if(b.id==="add-human-quick"){toggleNpcWorkspace(true);return;}
+ if(b.id==="cf-close-npc"){toggleNpcWorkspace(false,false);return;}
+ if(b.dataset.editorJump){document.getElementById(b.dataset.editorJump)?.scrollIntoView({behavior:"smooth",block:"start"});return;}
+ if(b.dataset.enemySkillView){
+  enemyGeneUI.view=b.dataset.enemySkillView==="genetic"?"genetic":"list";render();
+  el("cf-specialties")?.scrollIntoView({block:"start",behavior:"smooth"});return;
+ }
+ if(b.dataset.enemySkillOpen){enemyGeneUI.selected=b.dataset.enemySkillOpen;
+  refreshEnemyGeneInspector(selected());
+  el("cf-gene-inspector")?.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
+ if(b.hasAttribute("data-enemy-inspector-close")){
+  enemyGeneUI.selected="";
+  refreshEnemyGeneInspector(selected());
+  if(enemyGeneUI.view==="genetic")renderEnemyGeneMap(selected());
+  return;
+ }
+ if(b.dataset.enemySkillPackage)return buyEnemySkillPackage(b.dataset.enemySkillPackage);
+ if(b.dataset.enemySkillBuy)return toggleSkill(b.dataset.enemySkillBuy,true);
+ if(b.dataset.enemySkillRefund){
+  if(!confirm("Devolver esta Perícia e o XP correspondente? Requisitos de outras Perícias adquiridas serão conferidos."))return;
+  return toggleSkill(b.dataset.enemySkillRefund,false);
+ }
+ if(b.dataset.enemyGeneGrade)return gradeChange(b.dataset.enemyGeneGrade,b.dataset.key,Number(b.dataset.delta));
+ if(b.dataset.action==="gene-future"){
+  enemyGeneUI.showFuture=!enemyGeneUI.showFuture;
+  renderEnemyGeneMap(selected());return;
+ }
   if(b.id==="add-human-basic")return addQuickHumanoid();
  if(b.hasAttribute("data-life-full"))return adjustLife(0,true);
  if(b.dataset.life)return adjustLife(Number(b.dataset.life));
  if(b.id==="export-encounter")return exportJson();
  if(b.hasAttribute("data-open-roll")){conflictMode="roll";render();scrollToRoll();return;}
  if(b.dataset.conflictMode){conflictMode=b.dataset.conflictMode==="roll"?"roll":"edit";render();return;}
- if(b.dataset.courage){const t=selected();if(!t||!isHumanoidKind(t.kind))return;
-  t.courage=Math.floor(clamp(t.courage+Number(b.dataset.courage),0,10));save();render();return;}
  if(b.dataset.integrity){adjustIntegrity(b.dataset.integrity,Number(b.dataset.delta)||0);return;}
+ if(b.dataset.equipItem){toggleEquipment(b.dataset.equipItem);return;}
  if(b.hasAttribute("data-export-rolls")){exportRollHistory();return;}
  if(b.hasAttribute("data-clear-rolls")){if(confirm("Apagar todo o histórico de rolagens? Exporte CSV ou JSON antes de limpar.")){
    model.rollHistory=[];save();render();}return;}
@@ -748,14 +1079,23 @@ document.addEventListener("click",event=>{
  if(b.hasAttribute("data-joint"))return publicJointSpend(Number(b.dataset.joint));
  if(b.dataset.players){model.players=Math.floor(clamp(model.players+Number(b.dataset.players),0,30));model.publicPavor=Math.min(model.publicPavor,narratorCap(model.players));model.companions=normalizeCompanions(model.companions,model.players);save();renderSummary();return;}
  if(b.dataset.public)return pavorDelta(Number(b.dataset.public));
+ if(b.dataset.d20){const t=selected(),key=b.dataset.key,delta=Number(b.dataset.d20);if(!t||t.kind!=="monstro"||!Object.hasOwn(t.attributes,key)||![1,-1].includes(delta))return;const n=Number(t.d20Conversions?.[key]||0);if(delta===1&&(!dice(t,key).includes(12)||ledger(t).remaining<60)||delta===-1&&n<1)return notice("Conversão indisponível.");t.d20Conversions={...t.d20Conversions,[key]:n+delta};t.life=Math.min(t.life,stats(t).life);creatureRoll=null;rollDraft=null;save();render();return;}
  if(b.dataset.grade)return gradeChange(b.dataset.grade,b.dataset.key,Number(b.dataset.delta));
+ if(b.hasAttribute("data-local-full")){const t=selected();if(!t)return;if(!confirm("Preencher Pavor local para iniciar um novo conflito? Não use a cada rodada."))return;t.pavorLocal=stats(t).limitLocal;save();render();return;}
  if(b.dataset.local){const t=selected();if(!t)return;t.pavorLocal=Math.floor(clamp(t.pavorLocal+Number(b.dataset.local),0,stats(t).limitLocal));save();render();return;}
  if(b.dataset.keep){const t=selected();if(!t)return;t.keep=Math.floor(clamp(t.keep+Number(b.dataset.keep),2,stats(t).keepMax));save();render();return;}
  if(b.hasAttribute("data-add-catalog"))return addCatalogItem();
  if(b.dataset.removeItem){const t=selected();if(!t)return;t.items=t.items.filter(i=>i.id!==b.dataset.removeItem);save();render();}
 });
+document.addEventListener("input",event=>{
+ if(event.target.id==="cf-skill-search"){
+  skillFilterState.query=event.target.value;
+  refreshSkillFilters();
+ }
+});
 document.addEventListener("change",event=>{
  const target=event.target;
+ if(target.id==="cf-skill-scope"){skillFilterState.scope=target.value;refreshSkillFilters();return;}
  if(target.dataset.rollKeep&&creatureRoll){
    const t=selected(),r=creatureRoll,id=target.dataset.rollKeep,max=isHumanoidKind(t.kind)?stats(t).keepBase+Number(!!r.extraKeep):t.kind==="monstro"?t.keep:2;
    if(target.checked){if(r.selected.length>=max){notice("Desmarque antes um dado.");return refreshRoll();}r.selected.push(id);}
@@ -807,6 +1147,7 @@ document.addEventListener("change",event=>{
    model.companions=normalizeCompanions(data,model.players);
    save();renderSummary();return;
   }
+ if(target.dataset.integritySet){adjustIntegrity(target.dataset.integritySet,Number(target.value),true);return;}
  if(target.id==="import-encounter"){void importJson(target.files?.[0]);target.value="";return;}
  if(target.dataset.skill){toggleSkill(target.dataset.skill,target.checked);return;}
  if(target.dataset.field)update(target.dataset.field,target.type==="checkbox"?target.checked:target.value);

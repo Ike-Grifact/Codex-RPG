@@ -5,7 +5,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
 import {requestRoll} from "./roll-workflow.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
-import {equippedDie,equippedArmor,defenseDisplay,effectiveWeaponRange,carriedWeight,armorWeightLabel,loadStatus} from "./equipment-logic.mjs";
+import {equippedDie,equippedArmor,defenseDisplay,effectiveWeaponRange,carriedWeight,armorWeightLabel,loadStatus,itemLoad,firearmPlan} from "./equipment-logic.mjs";
 import {actorKinds} from "./creation.mjs";
 import {createCodexActor,createCodexItem} from "./creation-ui.mjs";
 import {showCodexDice} from "./dice-so-nice.mjs";
@@ -15,8 +15,8 @@ import {purchasePlan} from "./equipment-workflow.mjs";
 import {confirmPurchase,formatLoad,loadCaption,renderPurchasePreview} from "./trade-ui.mjs";
 import {openSkillDefinition} from "./compendium-data.mjs";
 import {iconPath,skillIconId} from "./iconography.mjs";
-import {RACES,PURE_ELEMENTS,allOwnedSkills,hasSkill,racialBand,racialGrants,needsPureElement,skillNameFor,isRuna} from "./races.mjs";
-import {spellPlan,compatibleFoci,focusElement,focusCharges,magicTiming,availableElements} from "./conjuration.mjs";
+import {RACES,allOwnedSkills,hasSkill,racialBand,racialGrants,skillNameFor,isRuna} from "./races.mjs";
+import {spellPlan,compatibleFoci,focusElement,focusMana,primordialMana,castingProgress,availableElements} from "./conjuration.mjs";
 import {prepareCombatAction,selectionOptions,changeRollSource} from "./combat-action.mjs";
 import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
 import {historicalBardNames} from "./bard.mjs";
@@ -26,8 +26,7 @@ const NS="codex-rpg-foundry";
 const draft=()=>({base:null,second:null,complement:null});
 const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
  weightEnabled:false,attackWeight:"leve",targetWeight:"medio",combatBonus:false,
- cancelP:0,convertPairs:0,equipmentId:"",element:"",focusId:"",magicGrade:1,magicSecondElement:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,
- magicGradeConfirmed:false,magicPathMeters:0,runeShield:false,
+ cancelP:0,convertPairs:0,equipmentId:"",focusId:"",magicComponents:[],magicMana:0,magicFocusMana:0,magicEnvironment:false,
  fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
 const desktopRollMedia="(min-width: 851px) and (hover: hover) and (pointer: fine)";
@@ -53,13 +52,9 @@ function acquiredSkills(system){
  return SKILLS.filter(skill=>owned.has(skill.id)).map(skill=>({
   id:skill.id,name:skillNameFor(system,skill),racial:grants.has(skill.id),
   icon:iconPath(skillIconId(skill.id,skill.family)),
-  detail:isRuna(system)&&skill.id==="escudo-arcano"
-   ?"Barreira racial com uma ativação gratuita por dia. As ativações seguintes custam 1 Coragem. A resistência segue o elemento escolhido na ativação."
-   :skill.detail
+  detail:skill.detail
  })).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
 }
-const carryClasses=(capacity,used)=>Object.fromEntries([["leve",.125],["medio",.5],["pesado",1]]
- .map(([k,w])=>[k,Math.floor((Math.max(0,capacity-used)+1e-9)/w)]));
 function selectedItem(actor,opts){return actor.items.get(opts.equipmentId)||null;}
 const isRepeat=d=>isDiscipline(d.complement)&&[d.base,d.second].some(isDiscipline);
 export class CodexCharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2){
@@ -69,7 +64,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
  resourceDetails(_event,target){this._selectResource(target.dataset.vital);},
  createCharacter(){return createCodexActor();},
- resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true"});},
+ resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",advance:target.dataset.advance==="true"});},
  saveCompanion(){
   const form=this.element.querySelector("[data-small-companion]");
   return this._request({action:"companion",name:form.querySelector("[data-companion-name]").value,
@@ -94,9 +89,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(!quantity.reportValidity())return;
   return this._request({action:"grantVT",id:crypto.randomUUID(),resource:group.querySelector("[data-vt-resource]").value,quantity:quantity.valueAsNumber});
  },
- regularizePure(_event,target){
-  const select=target.closest("[data-pure-choice]").querySelector("select");
-  if(select.reportValidity())return this._request({action:"regularizePureElement",element:select.value});
+ convertMonsterDie(_event,target){
+  return this._request({action:"advance",advance:{kind:"monsterD20",key:target.dataset.key,
+   delta:Number(target.dataset.delta),expected:Number(target.dataset.expected)}});
  },
  consultOwnedSkill(_event,target){return openSkillDefinition(target.dataset.id);},prepareAction:CodexCharacterSheet.prepareAction,
  prepareEquipment:CodexCharacterSheet.prepareEquipment,cravarEquipment:CodexCharacterSheet.cravarEquipment,
@@ -146,7 +141,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    }:null,
    lightHands:canPrepare&&!attributesOnly&&canUseTechnique(s,"maos-leves"),
    equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),transformed:!!s.transformation?.kind,
-   movement:standardMovement(s),canAttack:canPrepare,canCast:canPrepare&&!attributesOnly&&elements.length>0,
+   movement:standardMovement(s,actor.items),canAttack:canPrepare,canCast:canPrepare&&!attributesOnly&&elements.length>0,
    actorName:actor.name,portrait:actor.img,defaultPortrait:actor.img==="icons/svg/mystery-man.svg",editing:this._editing&&actor.isOwner,
    canOpenDNA,canCreateCharacter:Actor.implementation.canUserCreate(game.user),appId:this.id,isGM:game.user.isGM,
    pages:sheetTabs.filter(([id])=>id!=="genetic"||canOpenDNA).map(([id,label,description])=>({id,label,description})),
@@ -158,17 +153,16 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    concept:s.concept,race:RACES[s.race]?.name,virtue:s.virtue,personality:s.personality,
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:s.life.value,lifeMax:lifeMax(s),medical:s.life.medical,
-   health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending,resourceName,
+   health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
+    elapsed:castingProgress(castingPending,game.combats.get(castingPending.combatId))}:null,mana:primordialMana(s),resourceName,
    courageSpent:spentInRound(actor,game.combat),inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
    armorWeight:armorWeightLabel(actor),capacity:load.capacity,loadUsed:formatLoad(load.used),
    loadFree:formatLoad(Math.max(0,load.capacity-load.used)),loadText:loadCaption(load),
-   carryClasses:carryClasses(load.capacity,load.used),overloaded:load.overloaded,
+   standardLoad:!monster&&!animal,bodyCapacity:load.capacity-3,overloaded:load.overloaded,
    loadPercent:Math.min(100,load.percent),loadMeter:Math.min(load.used,load.capacity),
    ownedSkills:acquiredSkills(s),
-   pureChoices:actor.isOwner&&!this._pending&&!actor.getFlag(NS,"creationPending")&&needsPureElement(s)?
-    PURE_ELEMENTS.map(([id,name])=>({id,name})):null,
     historicalBard:historicalBardNames(actor),
     xp:s.xp,canAdjustXP:game.user.isGM&&!this._pending,xpLedger:ledger,hasCreationMinimum:s.monsterHumanoidRules||(hasFirstAttribute&&hasTraining),
     starterAttributes:ATTRIBUTES.map(([id,name])=>({id,name})),
@@ -179,7 +173,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    isMonster:monster,isAnimal:animal,attributesOnly,isHumanoid:["humanoid","monsterHumanoid"].includes(actor.type),
    threatGrade:s.threatGrade,pavorLocal:s.pavorLocal,pavorCap:monsterCap(s.threatGrade),
    catalog:G1_CATALOG.map((row,i)=>({id:String(i),name:row.name})),
-   attributes:cards(ATTRIBUTES,"attribute",s,d),
+   attributes:cards(ATTRIBUTES,"attribute",s,d).map(row=>({...row,
+    upgrades:s.monsterD20?.[row.key]??0,canUpgrade:monster&&row.dice.some(die=>die.sides===12)&&ledger.left>=60
+   })),
    knowledges:attributesOnly?[]:cards(KNOWLEDGES,"knowledge",s,d),
    practices:attributesOnly?[]:cards(PRACTICES,"practice",s,d),
    gear:actor.items.filter(i=>i.type==="equipment").map(i=>({
@@ -195,21 +191,20 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   };
   if(ctx.codex.preparing){
    const {mode,actionType}=this._opts;
-   const casting=mode==="conjuracao",foci=casting?compatibleFoci(actor,this._opts.element):[];
+   const casting=mode==="conjuracao";
+   const foci=casting?[...new Set(this._opts.magicComponents.flatMap(row=>compatibleFoci(actor,row.element)))]:[];
    const item=casting?foci.find(i=>i.id===this._opts.focusId):selectedItem(actor,this._opts);
    const die=item?equippedDie(actor,item,mode):0;
-   const secondFoci=casting&&this._opts.magicGrade===4?compatibleFoci(actor,this._opts.magicSecondElement):[];
-   const secondFocus=secondFoci.find(i=>i.id===this._opts.magicSecondFocusId);
-   const grade=this._opts.magicGrade,fullMagic=grade===4;
-   const maxCharges=item?Math.min({1:0,2:1,3:2,4:3}[grade],focusCharges(item),fullMagic?(secondFocus?focusCharges(secondFocus):0):Infinity):0;
-   const fulminante=actionType==="attack"?fulminanteFor(actor,item):"";
+   const fulminante=actionType==="attack"&&item?.system.kind!=="firearm"?fulminanteFor(actor,item):"";
+   let firearm,firearmError;
+   if(mode==="armas"&&item?.system.kind==="firearm")try{firearm=firearmPlan(actor,item);}catch(error){firearmError=error.message;}
    const companionHelp=Boolean(actionType&&companion?.active);
    let magic;
    if(casting)try{magic=spellPlan(actor,this._opts);}catch(error){magic={error:error.message};}
    const stealthAvailable=actionType==="attack"&&item?.system.kind==="weapon"&&die&&canUseTechnique(s,"golpe-furtivo");
    const potionAvailable=mode==="normal"&&!this._opts.lightHands&&canUseTechnique(s,"pesquisa-avancada-pocoes");
    const asuraAvailable=actionType==="attack"&&canAsura(s,round,item,available);
-   const buildOptions={mode,actionType,contextApproved:true,equipmentDie:die,magicGrade:grade,fulminante:this._opts.fulminante?fulminante:"",lightHands:this._opts.lightHands,
+   const buildOptions={mode,actionType,contextApproved:true,equipmentDie:die,firearmDice:firearm?.dice,magicIntelligence:casting?(magic?.manualDice?s.attributes.inteligencia:magic?.raisedIntelligence??s.attributes.inteligencia):null,fulminante:this._opts.fulminante?fulminante:"",lightHands:this._opts.lightHands,
     stealthAttack:this._opts.stealthAttack&&stealthAvailable};
    const rawPlan=buildPool(s,d,buildOptions);
    const plan=buildPool(s,d,{...buildOptions,step:this._opts.step,stepDieId:this._opts.stepDieId,asuraDieId:this._opts.asuraDieId});
@@ -219,9 +214,11 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    try{spendActionResource(actor,cost,game.combat);}catch(error){plan.errors.push(error.message);}
    if(casting&&castingPending)plan.errors.push("Resolva primeiro a conjuração em preparação.");
    if(this._opts.equipmentId&&!die){plan.errors.push("Equipamento indisponível para esta ação.");plan.ok=false;}
+   if(firearmError)plan.errors.push(firearmError);
+   if(magic?.manualDice)plan.errors.push("Pilha acima de Inteligência G6: resolva os dados extraordinários na mesa.");
    if(magic?.error){plan.errors.push(magic.error);plan.ok=false;}
    if(this._opts.asuraDieId&&!asuraAvailable){plan.errors.push("Asura precisa de arma corpo a corpo ou mãos vazias.");plan.ok=false;}
-   const targets=this._opts.runeShield?[]:[...game.user.targets];
+   const targets=[...game.user.targets];
    let target=null,targetError="";
    if(targets.length===1){
     this._lastTargetId=targets[0].document?.uuid;
@@ -229,7 +226,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
      target=await requestRoll(actor,{action:"target",sceneId:canvas.scene?.id,targetIds:targets.map(token=>token.id)});
     }catch(error){targetError=error.message;}
    }else if(targets.length>1)targetError="Selecione apenas um alvo para esta ação.";
-   else if(this._targetLost&&!this._opts.runeShield)targetError="O alvo saiu do mapa. Selecione outro Token.";
+   else if(this._targetLost)targetError="O alvo saiu do mapa. Selecione outro Token.";
    if(targetError)plan.errors.push(targetError);
    plan.ok=plan.errors.length===0;
    ctx.codex.prepare={
@@ -239,31 +236,27 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     offensive:Boolean(actionType),lockedDiscipline:Boolean(actionType&&!attributesOnly),
     repeatedDiscipline:isRepeat(d),canRepeatDisc:mode==="armas"&&canRepeatDiscipline(s,d.base,d.second)&&(!d.complement||isRepeat(d)),
     modeArmas:mode==="armas",casting,fulminante,fulminanteActive:this._opts.fulminante,companionHelp,companionActive:this._opts.companionHelp,
+    lockedIntelligence:casting,
     magic:casting?{
-     grades:[1,2,3,4].map(value=>({value,selected:value===this._opts.magicGrade})),
-     confirmGrade:this._opts.magicGrade>1,gradeConfirmed:this._opts.magicGradeConfirmed,
-     turns:magicTiming(this._opts.magicGrade,this._opts.magicCharges),
-     courage:magic?.courage??0,
-     charges:this._opts.magicCharges,maxCharges,fullMagic,
-     secondElements:elements.filter(([id])=>id!==this._opts.element).map(([key,label])=>({key,label,selected:this._opts.magicSecondElement===key})),
-     secondFoci:secondFoci.map(i=>({id:i.id,name:i.name,charges:focusCharges(i),selected:i.id===secondFocus?.id})),
-     amplify:this._opts.magicAmplify,hasFocus:Boolean(item),
-     wind:this._opts.element==="vento",pathMeters:this._opts.magicPathMeters||"",windRange:[4,8,16,16][grade-1],
-     canShield:isRuna(s)&&this._opts.magicGrade===1&&this._opts.element!=="psiquico",shield:this._opts.runeShield,
-     acid:["fogo","veneno"].includes(this._opts.element)&&["fogo","veneno","improviso"].every(id=>hasSkill(s,id)),
-     mastery:hasSkill(s,"mestre"),
-     foci:foci.map(i=>({id:i.id,name:i.name,charges:focusCharges(i),grade:i.system.grade,selected:i.id===item?.id})),
+     components:Array.from({length:hasSkill(s,"magus")?4:hasSkill(s,"mestre")?2:1},(_,index)=>{
+      const row=this._opts.magicComponents[index];
+      return {index,level:row?.level??1,elements:elements.map(([key,label])=>({key,label,selected:row?.element===key}))};
+     }),
+     total:magic?.level,turns:magic?.turns,elevation:magic?.elevation,courage:magic?.courage,
+     mana:this._opts.magicMana,maxMana:primordialMana(s).available,
+     focusSpend:this._opts.magicFocusMana,maxFocusMana:item?focusMana(item).available:0,
+     environment:this._opts.magicEnvironment,
+     foci:foci.map(i=>({id:i.id,name:i.name,...focusMana(i),unstable:i.system.unstable,selected:i.id===item?.id})),
     }:null,
     de:this._opts.de,manualDamage:this._opts.manualDamage,
     baseOptions:selectionOptions(s,d,"base",Boolean(actionType)),secondOptions:selectionOptions(s,d,"second",Boolean(actionType)),
     complementOptions:this._opts.lightHands?[]:selectionOptions(s,d,"complement",Boolean(actionType)),
-    elements:elements.map(([key,label])=>({key,label,selected:this._opts.element===key})),
     situations:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
     weightEnabled:this._opts.weightEnabled,attackWeight:this._opts.attackWeight,targetWeight:this._opts.targetWeight,
     attackWeightLeve:this._opts.attackWeight==="leve",attackWeightMedio:this._opts.attackWeight==="medio",attackWeightPesado:this._opts.attackWeight==="pesado",
     targetWeightLeve:this._opts.targetWeight==="leve",targetWeightMedio:this._opts.targetWeight==="medio",targetWeightPesado:this._opts.targetWeight==="pesado",
-    extraKeep:this._opts.extraKeep,extraZero:Number(this._opts.extraKeep)===0,extraOne:Number(this._opts.extraKeep)===1,extraTwo:Number(this._opts.extraKeep)===2,
-    step:this._opts.step,combatBonus:false,hasCombatSkill:false,
+    extraKeep:this._opts.extraKeep,extraZero:Number(this._opts.extraKeep)===0,extraOne:Number(this._opts.extraKeep)===1,extraTwo:Number(this._opts.extraKeep)===2,extraThree:Number(this._opts.extraKeep)===3,extraFour:Number(this._opts.extraKeep)===4,extendedKeep:s.threatGrade===6,
+    canReinforce:!casting,step:this._opts.step,combatBonus:false,hasCombatSkill:false,
     stepOptions:[d.base,d.second,d.complement].filter(source=>source&&canElevateSource(s,source))
      .map(source=>({id:source.group+"."+source.key,label:sourceLabel(source.group,source.key,s)}))
      .filter((source,index,all)=>all.findIndex(other=>source.id===other.id)===index)
@@ -279,8 +272,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }
   if(this._pending){
    const p=this._pending,item=selectedItem(actor,p.options);
-   const symbolsFor=die=>die.symbols??faceSymbols(die.sides,die.face,p.version<4);
-   const markerHTML=die=>faceIcons(symbolsFor(die),isMaximumFace(die));
+   const symbolsFor=die=>die.symbols??faceSymbols(die.sides,die.face,p.version<4,p.version??7);
+   const markerHTML=die=>faceIcons(symbolsFor(die),isMaximumFace(die,p.version??7));
    let summary=null,comparisons=[];
    if(!p.publication)try{
     if(p.options.privateDefense){
@@ -298,12 +291,12 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
       .filter(Boolean).map(d=>({sides:d.sides,face:d.face,symbolsHTML:markerHTML(d),icon:dieSvg(d.sides)}))}));
    const propertyNames=(item?.system.properties??[]).filter(name=>name!=="Barulhenta");
    const mastery=canUseTechnique(s,weaponMastery(item));
-   const extra=Math.max(0,p.selected.length-keepForActor(actor,0));
-   const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
+   const extra=Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7));
+   const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.modern?0:p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
     Number(Boolean(p.options.fulminante))+Number(Boolean(p.options.companionHelp))+extra;
    ctx.codex.pending={
     dice:p.dice.map(x=>({...x,icon:dieSvg(x.sides),label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),
-      selected:p.selected.includes(x.id),symbolsText:markerText(symbolsFor(x)),symbolsHTML:markerHTML(x),maximum:isMaximumFace(x)})),
+      selected:p.selected.includes(x.id),symbolsText:markerText(symbolsFor(x)),symbolsHTML:markerHTML(x),maximum:isMaximumFace(x,p.version??7)})),
     selectedCount:p.selected.length,canFinalize:!this._busy&&actor.isOwner&&(p.publication||summary?.ok),summary,errors:summary?.errors||[],
     publishing:!!p.publication,targetOptions:(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id}))??[],
     de:p.options.privateDefense?"Reservada":p.options.de,formula:p.formula,targetName:p.options.targetName||"",hasTarget:!!p.options.targetName,
@@ -312,7 +305,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     hasProperties:propertyNames.length>0,canThird:p.version>=7&&mastery&&summary?.critical,
     canBlockPiercing:game.user.isGM&&[p.options.characteristic,p.options.secondCharacteristic,p.options.thirdCharacteristic].includes("Perfurante"),
     piercingBlocked:p.options.piercingBlocked,
-    limit:keepForActor(actor,p.options.extraKeep),extraKeep:p.options.extraKeep,
+    limit:keepForActor(actor,p.options.extraKeep,p.version??7),extraKeep:p.options.extraKeep,
     cancelP:p.options.cancelP,convertPairs:p.options.convertPairs,
     rawP:summary?.raw?.p||0,rawA:summary?.raw?.a||0,
     localCost:usesLocal(actor)?pendingCost:0,courageCost:usesLocal(actor)?0:pendingCost
@@ -420,21 +413,20 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    }
    await this.actor.update({[el.dataset.field]:value});return;
   }
+  if(el.dataset.magicElement!==undefined||el.dataset.magicLevel!==undefined){
+   const index=Number(el.dataset.magicElement??el.dataset.magicLevel);
+   const component=this._opts.magicComponents[index]??={element:"",level:1};
+   if(el.dataset.magicElement!==undefined){
+    component.element=el.value;
+    this._opts.focusId="";
+    this._opts.magicFocusMana=0;
+   }else component.level=el.valueAsNumber;
+   return this.render();
+  }
   if(el.dataset.rollOption){
    const key=el.dataset.rollOption;if(!Object.hasOwn(this._opts,key))return;
-   this._opts[key]=el.type==="checkbox"?el.checked:el.type==="number"||["extraKeep","magicGrade"].includes(key)?Number(el.value):el.value;
-   if(["element","focusId","magicGrade","magicSecondElement","magicSecondFocusId"].includes(key)){
-    this._opts.magicCharges=0;
-    if(key==="magicSecondElement")this._opts.magicSecondFocusId="";
-    if(key==="element"&&this._opts.magicSecondElement===this._opts.element){this._opts.magicSecondElement="";this._opts.magicSecondFocusId="";}
-    if(key==="element"){
-     this._opts.focusId="";this._opts.magicPathMeters=0;
-    }
-    if(key==="magicGrade"||key==="element"){
-     this._opts.magicGradeConfirmed=false;this._opts.runeShield=false;
-    }
-    if(!this._opts.focusId)this._opts.magicAmplify=false;
-   }
+   this._opts[key]=el.type==="checkbox"?el.checked:el.type==="number"||key==="extraKeep"?Number(el.value):el.value;
+   if(key==="focusId")this._opts.magicFocusMana=0;
    if(key==="de")this._opts.de=Math.max(0,Math.min(30,Number(this._opts.de)||0));
    if(["equipmentId","focusId"].includes(key)||(key==="step"&&!this._opts.step))this._opts.stepDieId="";
    if(["equipmentId","stealthAttack"].includes(key))this._opts.asuraDieId="";
@@ -442,6 +434,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    this.render();return;
   }
   if(el.dataset.rollSource&&this._draft.second&&!this._pending&&!this._editing&&!this._opts.lightHands){
+   if(this._opts.actionType==="spell"&&el.dataset.rollSource==="second")return;
    const selection=changeRollSource(this.actor.system,this._draft,el.dataset.rollSource,el.value,Boolean(this._opts.actionType));
    if(selection){this._draft=selection;this._opts.stepDieId="";this._opts.asuraDieId="";await this.render();}
    return;
@@ -702,10 +695,10 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }
  }
  static executeRoll(){
-  if(this._pending||this._editing||(this._targetLost&&!game.user.targets.size&&!this._opts.runeShield))return;
+  if(this._pending||this._editing||(this._targetLost&&!game.user.targets.size))return;
   return this._request({
    action:"start",selection:this._draft,options:{...this._opts,contextApproved:true},
-   sceneId:canvas.scene?.id,targetIds:this._opts.runeShield?[]:[...game.user.targets].map(token=>token.id)
+   sceneId:canvas.scene?.id,targetIds:[...game.user.targets].map(token=>token.id)
   });
  }
  static async discardRoll(){
@@ -787,7 +780,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    this._opts={...defaults(),de:this._opts.de,actionType,mode:actionType==="spell"?"conjuracao":"armas",equipmentId};
    if(actionType==="spell"){
     const item=this.actor.items.get(equipmentId);
-    this._opts.element=item?focusElement(item):availableElements(this.actor.system)[0]?.[0]??"";
+    this._opts.magicComponents=[{element:item?focusElement(item):availableElements(this.actor.system)[0]?.[0]??"",level:1}];
     this._opts.focusId=equipmentId;
     this._opts.equipmentId="";
    }
@@ -809,11 +802,11 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const n=Number(this.element?.querySelector("[data-catalog-choice]")?.value),row=G1_CATALOG[n];
   if(!row)return;
   const {name,...system}=structuredClone(row);
-  const projected=carriedWeight(this.actor)+(Number(system.weight)||0)*Math.max(1,Number(system.quantity)||1),
+  const projected=carriedWeight(this.actor)+itemLoad({name,type:'equipment',system},this.actor.system),
     capacity=loadCapacity(this.actor.system);
-  if(projected>capacity+1e-9)
+  if(loadStatus(this.actor.system,projected).overloaded)
    ui.notifications.warn("ATENÇÃO: "+name+" excederá a capacidade de carga ("+projected.toFixed(3)+" / "+capacity+
-    " Alto). As penalidades exatas por sobrecarga ainda são PENDENTES no SRD.");
+    " Carga).");
   await this.actor.createEmbeddedDocuments("Item",[{name,type:"equipment",system}]);
  }
  static async openEquipment(event,target){

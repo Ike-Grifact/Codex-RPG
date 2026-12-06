@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 
-export const SOURCE_COMMIT='2ca8aadbc29b0f4b51d75aad0d1817b988097dc3';
+export const SOURCE_COMMIT='d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2';
 // O repertório do Bardo mantém a decisão autoral publicada na v0.87.
 const BARD_SOURCE_COMMIT='d48a886395b1fb50c0be40212ffbf0d2a01592a8';
 const BARD_SOURCE_PATH='docs/playtest-bardo-2026-11-21.md';
@@ -18,11 +18,19 @@ export function readSiteRules(){
  const code=section(app,'const ADVANCED_SOURCE_DEFS=','// IDs de Perícias legadas')+
   section(app,'const GENE_AUTO_REQUIREMENTS=','function geneCandidateCopy')+
   section(graph,'const GENE_CONSTELLATIONS=','function position(')+
-  section(app,'const XP_LEVEL_REFERENCE=','const MAX_EARNED_XP=')+
-  '\nJSON.stringify({skills:SKILLS,requirements:GENE_AUTO_REQUIREMENTS,advanced:ADVANCED_SOURCE_DEFS,families:GENE_CONSTELLATIONS,levels:XP_LEVEL_REFERENCE,masteries:WEAPON_MASTERY_TYPES,approvedMasteries:APPROVED_WEAPON_MASTERY_PURCHASE})';
+  section(app,'const XP_LEVEL_REFERENCE=','const ADVANCED_SOURCE_DEFS=')+
+  '\nJSON.stringify({skills:SKILLS,requirements:GENE_AUTO_REQUIREMENTS,advanced:ADVANCED_SOURCE_DEFS,families:GENE_CONSTELLATIONS,levels:XP_LEVEL_REFERENCE,masteries:WEAPON_MASTERY_TYPES,meleeMasteries:MELEE_MASTERY_IDS,weightSkills:WEIGHT_SKILL_IDS,approvedMasteries:APPROVED_WEAPON_MASTERY_PURCHASE})';
  const data=JSON.parse(vm.runInContext(code,context,{timeout:2000}));
  // O validador clássico e o verbete aprovado exigem a Perícia adquirida e Destreza 2.
- data.requirements["manejo-perfeito"]=[["a:destreza:2","s:disciplina-avancada"]];
+ data.requirements["manejo-perfeito"]??=[["a:destreza:2","s:disciplina-avancada"]];
+ // Requisitos executados por skillReq() que a tabela do planejador do site ainda omite.
+ data.requirements["golpe-traumatico"]=[["a:forca:4","s:golpe-fulminante","s:manejo-perfeito","s:disciplina-avancada"]];
+ data.requirements["disparo-tatico"]=["armas-fogo","armas-longo-alcance","maestria-arremesso-armas"]
+  .map(id=>["s:disparo-fulminante","s:olhos-de-aguia","s:disciplina-avancada","s:"+id]);
+ data.requirements["recuperacao-elemental"]=[["s:criar-item-foco-magia","p:armas_conjuracao:2","a:inteligencia:2"]];
+ for(const id of ["invocar-esfera-espiritual","maestria-manejo-duplo"]){
+  data.requirements[id]=data.requirements[id].map(branch=>[...branch,"p:armas_conjuracao:3"]);
+ }
  const bardApp=read('prototipo-ficha/app.js',BARD_SOURCE_COMMIT);
  const bardIds=JSON.parse(vm.runInNewContext(
   section(bardApp,'const BARD_INTERNAL_EFFECTS=','const HIDDEN_CATALOG_SKILLS=')+'JSON.stringify(BARD_INTERNAL_EFFECTS)',
@@ -44,7 +52,7 @@ export function readSiteRules(){
  const bard={sourceCommit:BARD_SOURCE_COMMIT,sourcePath:BARD_SOURCE_PATH,summary:bardSummary,effects};
  data.skills=data.skills.filter(([id])=>!bardIds.includes(id));
  data.requirements=Object.fromEntries(Object.entries(data.requirements).filter(([id])=>!bardIds.includes(id)));
- const cards=JSON.parse(vm.runInContext(section(app,'const CARD_REQUIREMENTS=','function skillCompactCard')+'\nJSON.stringify({activation:CARD_ACTIVATIONS,effects:CARD_EFFECTS,briefs:CARD_BRIEFS})',context,{timeout:2000}));
+ const cards=JSON.parse(vm.runInContext(section(app,'const CARD_REQUIREMENTS=','const PLAYER_SKILL_COPY=')+'\nJSON.stringify({activation:CARD_ACTIVATIONS,effects:CARD_EFFECTS,briefs:CARD_BRIEFS})',context,{timeout:2000}));
  cards.activation['invocar-esfera-espiritual']='1 Coragem por esfera · Até 5 criadas por rodada e 5 armazenadas';
  return {...data,bard,cards,requirementFunction:section(app,'function skillReq(','function dependentsValid('),commit:SOURCE_COMMIT,app};
 }

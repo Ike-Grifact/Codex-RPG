@@ -4,16 +4,15 @@ export const formatLoad=value=>new Intl.NumberFormat("pt-BR",{maximumFractionDig
 const formatPercent=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2});
 
 export function loadCaption(load){
- return formatLoad(load.used)+" / "+formatLoad(load.capacity)+" Alto · "+formatPercent.format(load.percent)+"% · "+load.balance;
+ return formatLoad(load.used)+" / "+formatLoad(load.capacity)+" Carga · "+formatPercent.format(load.percent)+"% · "+load.balance;
 }
 
 function purchaseCaption(load){
- return "Carga atual "+formatLoad(load.before)+" / "+formatLoad(load.capacity)+" Alto. Itens +"+
-  formatLoad(load.added)+" Alto · recursos gastos −"+formatLoad(load.spent)+" Alto. Após a compra: "+loadCaption(load)+".";
+ return "Carga atual "+formatLoad(load.before)+" / "+formatLoad(load.capacity)+" Carga. Itens +"+
+  formatLoad(load.added)+" Carga · recursos gastos −"+formatLoad(load.spent)+" Carga. Após a compra: "+loadCaption(load)+".";
 }
 
-const warning=load=>load.overloaded?"A compra excede a capacidade de carga.":
- "A carga ficará "+load.balance.toLowerCase()+".";
+const warning=()=>"A compra deixará a ficha em sobrecarga.";
 
 export function renderPurchasePreview(output,load,error=""){
  output.hidden=!load&&!error;

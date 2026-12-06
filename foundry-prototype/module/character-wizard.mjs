@@ -1,8 +1,8 @@
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,sourceDice,xpLedger,maxCourage} from "./rules.mjs";
 import {advancementPlan} from "./advancement.mjs";
-import {RACES,PURE_ELEMENTS,RUNE_ELEMENTS,allOwnedSkills,gradeXPTable,skillNameFor,isRuna} from "./races.mjs";
+import {RACES,RUNE_ELEMENTS,allOwnedSkills,gradeXPTable,skillNameFor,isRuna} from "./races.mjs";
 import {G1_CATALOG} from "./catalog.mjs";
-import {RESOURCE_NAMES,STARTING_VT,startingResources,purchasableEquipment,purchaseQuote} from "./equipment-workflow.mjs";
+import {RESOURCE_NAMES,STARTING_VT,startingResources,purchasableEquipment,purchaseQuote,catalogPrice} from "./equipment-workflow.mjs";
 import {carriedWeight,loadStatus,armorFits} from "./equipment-logic.mjs";
 import {loadCaption,renderPurchasePreview,confirmPurchase} from "./trade-ui.mjs";
 import {standardMovement} from "./movement.mjs";
@@ -19,7 +19,7 @@ const sourceGroups=[
  {id:"practice",field:"practices",label:"Práticas",rows:PRACTICES},
 ];
 const resourceRows=Object.entries(RESOURCE_NAMES);
-const elementChoices=race=>race==="lucker_puro"?PURE_ELEMENTS:race==="runa_espinhos"?RUNE_ELEMENTS:[];
+const elementChoices=race=>race==="runa_espinhos"?RUNE_ELEMENTS:[];
 const optionRows=(rows,value)=>rows.map(([id,label])=>({id,label,selected:id===value}));
 const blankPortrait="icons/svg/mystery-man.svg";
 let wizard;
@@ -78,8 +78,8 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
   const {system}=characterBuild(this.draft);
   const ledger=xpLedger(system);
   const inventory=characterInventory(this.draft,system);
-  return {system,ledger,inventory,life:system.life.value,courage:maxCourage(system.level),movement:standardMovement(system),
-   load:loadCaption(loadStatus(system,carriedWeight(inventory)))};
+  return {system,ledger,inventory,life:system.life.value,courage:maxCourage(system.level),movement:standardMovement(system,inventory.items),
+   load:loadCaption(loadStatus(system,carriedWeight({...inventory,system})))};
  }
  async _prepareContext(){
   const {identity,starter,step}=this.draft;
@@ -104,13 +104,13 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
    raceName:RACES[identity.race]?.name,raceDescription:RACES[identity.race]?.description,elements:optionRows(elementChoices(identity.race),identity.element),
    racialGifts:RACES[identity.race]?.favored.map(id=>ATTRIBUTES.find(([key])=>key===id)?.[1]).join(" e "),
    choices:choices.map(group=>({...group,starterGroup:group.id==="attribute"?"attribute":"training"})),
-   plan:plan.ok?plan:null,resources:resourceRows.map(([id,label])=>({id,label,qty:this.draft.allocation[id]})),
-   payment:optionRows(resourceRows,this.draft.preferredResource),startingVT:STARTING_VT,
-   catalog:G1_CATALOG.filter(purchasableEquipment).map(row=>({name:row.name,cost:row.priceVT})),
+   plan:plan.ok?plan:null,resources:resourceRows.map(([id,label])=>({id,label,qty:this.draft.allocation?.[id]??0})),
+   payment:optionRows(resourceRows,this.draft.preferredResource),startingVT:STARTING_VT,hasAllocation:Boolean(this.draft.allocation),
+   catalog:G1_CATALOG.filter(purchasableEquipment).map(row=>({name:row.name,cost:catalogPrice(row)})),
    purchases:inventory.purchases.map((item,index)=>({index,name:item.name,quantity:item.system.quantity,
     icon:iconMarkup(equipmentIconId({name:item.name,...item.system})),equipped:item.system.equipped,
     cannotEquip:item.system.kind==="armor"&&!armorFits(system,item)})),
-   wallet:inventory.items.filter(item=>item.system.kind==="resource").map(item=>({name:item.name,quantity:item.system.quantity})),
+   wallet:inventory.items.filter(item=>["resource","tradeSeal"].includes(item.system.kind)).map(item=>({name:item.name,quantity:item.system.quantity})),
    sources:sourceGroups.map(group=>({label:group.label,rows:group.rows.filter(([id])=>system[group.field][id]>=1)
     .map(([id,label])=>({label,grade:system[group.field][id]}))})),
    skills:SKILLS.filter(row=>ownedSkills.has(row.id)).map(row=>skillNameFor(system,row)),
@@ -176,7 +176,7 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
    if(el)el.textContent=ledger[key]+" XP";
   }
   this.element.querySelector('[data-wizard-stat="life"]').textContent=system.life.value;
-  this.element.querySelector('[data-wizard-stat="movement"]').textContent=standardMovement(system)+" m";
+  this.element.querySelector('[data-wizard-stat="movement"]').textContent=standardMovement(system,characterInventory(this.draft,system).items)+" m";
  }
  async choosePortrait(){
   const picker=new foundry.applications.apps.FilePicker.implementation({

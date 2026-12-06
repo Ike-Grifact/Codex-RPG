@@ -4,7 +4,12 @@ import {equippedDie,carriedWeight,loadStatus} from './equipment-logic.mjs';
 
 export const RESOURCE_NAMES={ervas:'Ervas',espolios:'Espólios',couro:'Couro',comida:'Comida',minerios:'Minérios'};
 const ns='codex-rpg-foundry';
-export const STARTING_VT=20;
+export const STARTING_VT=25;
+const legacyVT=20;
+export const tradeSeal=quantity=>({name:"Selo de Troca",type:"equipment",system:{
+ kind:"tradeSeal",category:"muito-leve",quantity,load:.5,weight:0,priceVT:1
+}});
+export const startingWealth=allocation=>allocation?startingResources(allocation):[tradeSeal(STARTING_VT)];
 const resourceData=(key,quantity)=>({name:RESOURCE_NAMES[key],type:'equipment',
  system:{kind:'resource',quantity,weight:.0125,priceVT:1},flags:{[ns]:{resourceKey:key}}});
 const resourceKey=item=>Object.hasOwn(RESOURCE_NAMES,item.flags?.[ns]?.resourceKey)?item.flags[ns].resourceKey:
@@ -15,15 +20,18 @@ export function startingResources(allocation){
  const resources=Object.entries(RESOURCE_NAMES);
  if(allocation){
   const values=resources.map(([key])=>allocation[key]);
-  if(values.some(value=>!Number.isInteger(value)||value<0)||values.reduce((total,value)=>total+value,0)!==STARTING_VT)
-   throw Error("Distribua exatamente "+STARTING_VT+" VT entre os cinco recursos.");
+  if(values.some(value=>!Number.isInteger(value)||value<0)||values.reduce((total,value)=>total+value,0)!==legacyVT)
+   throw Error("Distribua exatamente "+legacyVT+" VT entre os cinco recursos.");
  }
  return resources.map(([key])=>resourceData(key,allocation?.[key]??4));
 }
 export function isTradeResource(item){
  return item.type==='equipment'&&item.system.kind==='resource'&&Boolean(resourceKey(item));
 }
-export function walletValue(actor){return [...actor.items].filter(isTradeResource).reduce((n,item)=>n+item.system.quantity,0);}
+const isSeal=item=>item.type==="equipment"&&item.system.kind==="tradeSeal";
+export function walletValue(actor){
+ return [...actor.items].filter(item=>isTradeResource(item)||isSeal(item)).reduce((n,item)=>n+item.system.quantity,0);
+}
 
 export function grantVTPlan(actor,{id,resource,quantity}){
  if(!validOperationId(id)||!Object.hasOwn(RESOURCE_NAMES,resource)||!Number.isSafeInteger(quantity)||quantity<1)
@@ -43,44 +51,58 @@ export function purchasePlan(actor,request){
 
 export function purchaseQuote(system,inventory,request){
  const plan=purchaseItemsPlan(inventory,request);
- const before=carriedWeight({items:inventory});
- const added=carriedWeight({items:[plan.items.at(-1)]});
- const after=carriedWeight({items:plan.items});
+ const before=carriedWeight({system,items:inventory});
+ const added=carriedWeight({system,items:plan.purchased});
+ const after=carriedWeight({system,items:plan.items});
  const load={...loadStatus(system,after),before,added,spent:Math.max(0,before+added-after)};
  return {...plan,load};
 }
 
-export function purchasableEquipment(row){
- return Boolean(row&&row.kind!=='focus'&&row.category!=='pendente'&&Number.isFinite(row.priceVT)&&row.priceVT>0);
+export function purchaseCatalogRows(row){
+ if(!row)return [];
+ if(!row.kitContainer)return [row];
+ const container=G1_CATALOG.find(item=>item.name===row.kitContainer);
+ const ammo=G1_CATALOG.find(item=>item.name===row.kitAmmo);
+ return container&&ammo?[row,container,ammo]:[];
 }
+export function purchasableEquipment(row){
+ const rows=purchaseCatalogRows(row);
+ return rows.length>0&&rows.every(item=>!item.legacy&&item.kind!=="focus"&&item.category!=="pendente"&&
+  Number.isFinite(item.priceVT)&&item.priceVT>=0)&&rows.some(item=>item.priceVT>0);
+}
+export function catalogPrice(row){return purchaseCatalogRows(row).reduce((sum,item)=>sum+item.priceVT,0);}
 
 export function purchaseItemsPlan(inventory,request){
- if(!validOperationId(request.id))throw Error('Identificador de compra inválido.');
+ if(!validOperationId(request.id))throw Error("Identificador de compra inválido.");
  const quantity=request.quantity;
- if(!Number.isInteger(quantity)||quantity<1||quantity>99)throw Error('Informe quantidade de 1 a 99.');
+ if(!Number.isInteger(quantity)||quantity<1||quantity>99)throw Error("Informe quantidade de 1 a 99.");
  const row=G1_CATALOG.find(row=>row.name===request.name);
- if(!purchasableEquipment(row))throw Error('Preço ou fabricação pendente. Item indisponível para compra.');
- const total=row.priceVT*quantity;
+ if(!purchasableEquipment(row))throw Error("Preço ou fabricação pendente. Item indisponível para compra.");
+ const unitPrice=catalogPrice(row),total=unitPrice*quantity;
  const balance=walletValue({items:inventory});
- if(total>balance)throw Error('Recursos insuficientes. A compra exige '+total+' VT e a ficha possui '+balance+' VT.');
- if(inventory.length>=150)throw Error('Inventário cheio.');
+ if(total>balance)throw Error("Recursos insuficientes. A compra exige "+total+" VT e a ficha possui "+balance+" VT.");
+ const rows=purchaseCatalogRows(row);
+ if(inventory.length+rows.length>150)throw Error("Inventário cheio.");
  const items=structuredClone(inventory);
  const resources=items.filter(isTradeResource);
  if(request.preferredResource&&Object.hasOwn(RESOURCE_NAMES,request.preferredResource)){
   const preferred=resources.findIndex(item=>resourceKey(item)===request.preferredResource);
   if(preferred>0)resources.unshift(...resources.splice(preferred,1));
  }
- let due=total;
  const spent=[];
- for(const item of resources){
+ let due=total;
+ for(const item of [...items.filter(isSeal),...resources]){
   const used=Math.min(item.system.quantity,due);
   item.system.quantity-=used;due-=used;
   if(used)spent.push({itemId:item._id,name:item.name,quantity:used});
  }
- const {name,...system}=structuredClone(row);
- items.push({name,type:'equipment',system:{...system,quantity,equipped:false,catalogId:name,
-  ammo:{value:row.packSize??0,max:row.packSize??0,reload:0,cartucho:''}}});
- return {items,entry:{id:request.id,name,quantity,unitPrice:row.priceVT,total,spent,balanceBefore:balance,balanceAfter:balance-total}};
+ const purchased=rows.map(row=>{
+  const {name,...system}=structuredClone(row);
+  return {name,type:"equipment",system:{...system,quantity,equipped:false,catalogId:name,
+   ammo:{value:row.packSize??0,max:row.packSize??row.storageCapacity??0,reload:0,cartucho:""}}};
+ });
+ items.push(...purchased);
+ return {items,purchased,entry:{id:request.id,name:row.name,quantity,unitPrice,total,spent,balanceBefore:balance,balanceAfter:balance-total}};
 }
 
 export function preferredQuickAttribute(system,item,selection){

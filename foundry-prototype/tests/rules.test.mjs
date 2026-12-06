@@ -36,15 +36,15 @@ test("Recuperação Vigorosa preserva o XP de fichas antigas e aguarda custo def
 test("Runas 3D do d10 não exibem polígonos nem Pavor na face máxima",()=>{
  const labels=faceLabels(10);
  assert.equal(labels.length,10);
- assert.equal(labels[9],"ᛋᛋ ᚨ");
- assert.ok(!labels[9].includes("ᚦ"));
+ assert.equal(labels[6],"ᛋᛋ");
+ assert.ok(!labels[6].includes("ᚦ"));
  assert.ok(labels.every(label=>!label.includes(".png")));
  assert.equal(faceLabels(4).length,4);
 });
 test("SRD v0.44: d10 máximo 2E + 1A sem Pavor em crítico",()=>{
  const dice=[{id:"a",group:"attribute",sides:6,face:1},
  {id:"b",group:"practice",sides:10,face:10},{id:"c",group:"practice",sides:10,face:10}];
- const result=resolveRoll(dice,["b","c"],{de:4});
+ const result=resolveRoll(dice,["b","c"],{de:4,version:7});
  assert.equal(result.ok,true);assert.equal(result.critical,2);
  assert.equal(result.reached,4);assert.equal(result.p,0);
  assert.equal(result.aRemaining,2);assert.equal(result.damage,4);
@@ -58,9 +58,9 @@ test("Perícia revogada não consome XP e Conjuração Refinada mantém ID",()=>
 });
 test("faces simbólicas mantêm a identidade do Codex",()=>{
  for(const n of [4,6,10,12,20])assert.equal(FACES[n].length,n);
- assert.deepEqual(faceSymbols(10,10),[2,1,0]);
- assert.deepEqual(faceSymbols(12,12),[0,0,2]);
- assert.deepEqual(faceSymbols(20,20),[8,0,0]);
+ assert.deepEqual(faceSymbols(10,7),[2,0,0]);
+ assert.deepEqual(faceSymbols(12,12),[3,0,0]);
+ assert.deepEqual(faceSymbols(20,20),[4,2,0]);
 });
 test("Elevação aplica a composição inteira da fonte e para em G6",()=>{
  const s=human();s.attributes.inteligencia=2;s.knowledges.medicina=1;
@@ -92,7 +92,7 @@ test("crítico usa somente dados mantidos, sem obrigar Atributo mantido",()=>{
  {id:"c",group:"practice",sides:10,face:10},
  {id:"descartado",group:"equipment",sides:12,face:12}
  ];
- const r=resolveRoll(dice,["b","c"],{de:4,level:1});
+ const r=resolveRoll(dice,["b","c"],{de:4,level:1,version:7});
  assert.equal(r.ok,true);assert.equal(r.critical,2);assert.equal(r.e,4);assert.equal(r.p,0);assert.equal(r.aRemaining,2);
  assert.equal(r.outcome,"Acerto sem Pavor");
  assert.equal(r.freeCharacteristics,1);assert.equal(r.criticalRefundCourage,1);
@@ -110,7 +110,7 @@ test("crítico com dois d12 máxima pode acertar com Pavor predominante",()=>{
  {id:"a",group:"attribute",sides:12,face:12},
  {id:"b",group:"practice",sides:12,face:12}
  ];
- const r=resolveRoll(d,["a","b"],{de:4});
+ const r=resolveRoll(d,["a","b"],{de:4,version:7});
  assert.equal(r.critical,2);assert.equal(r.e,1);assert.equal(r.p,3);
  assert.equal(r.outcome,"Acerto com Pavor");
 });
@@ -122,7 +122,7 @@ test("crítico acumula benefícios, exige acerto para dobrar e permite descartar
   {id:"d12",group:"practice",sides:12,face:12},
   {id:"extra",group:"equipment",sides:6,face:6},
  ];
- const options={level:6,extraKeep:1,de:1,requireAttributeInPool:true};
+ const options={level:6,extraKeep:1,de:1,requireAttributeInPool:true,version:7};
  const withD4=resolveRoll(dice,["attr","d10"],options);
  const two=resolveRoll(dice,["d10","d6"],options);
  const three=resolveRoll(dice,["d10","d6","d12"],options);
@@ -138,14 +138,15 @@ test("crítico acumula benefícios, exige acerto para dobrar e permite descartar
 });
 test("Conversão de Antecipar não reutiliza símbolos",()=>{
  const d=[{id:"a",group:"attribute",sides:10,face:8},{id:"b",group:"practice",sides:12,face:11}];
- const one=resolveRoll(d,["a","b"],{de:3,convertPairs:1,cancelP:1});
+ const one=resolveRoll(d,["a","b"],{version:7,de:3,convertPairs:1,cancelP:1});
  assert.equal(one.ok,true);
- const illegal=resolveRoll(d,["a","b"],{de:3,convertPairs:2,cancelP:1});
+ const illegal=resolveRoll(d,["a","b"],{version:7,de:3,convertPairs:2,cancelP:1});
  assert.equal(illegal.ok,false);
 });
 test("Retenção de jogadores e monstros e os tetos de Pavor",()=>{
  assert.equal(keepLimit(1),2);assert.equal(keepLimit(1,true),3);
- assert.equal(keepLimit(6),3);assert.equal(keepLimit(6,true),4);
+ assert.equal(keepLimit(9),2);assert.equal(keepLimit(10),3);assert.equal(keepLimit(10,true),4);
+ assert.equal(keepLimit(6,4,true),6);
  assert.equal(keepLimit(1,0,true),2);assert.equal(keepLimit(1,1,true),3);
  assert.equal(keepLimit(2,0,true),2);assert.equal(keepLimit(2,2,true),4);
  assert.equal(keepLimit(5,0,true),2);assert.equal(keepLimit(5,2,true),4);
@@ -175,7 +176,7 @@ test("Compra de XP usa progressões distintas e perícias sem custo inventado",(
  assert.equal(xp.training,2);
  assert.equal(xp.skills,2);
  assert.equal(xp.grant,15);
- assert.equal(naturalDE(s),2); // AGI1 + piso((VIG1 + DES1)/2)
+ assert.equal(naturalDE(s),3); // 2 + piso((AGI1 + VIG1)/2)
  assert.equal(lifeMax(s),5);
  assert.equal(maxPP(1),0);assert.equal(maxPP(5),0);
  assert.equal(skillPrerequisite({...s,practices:{...s.practices,artesao:1}},"criar-item-foco-magia"),false);
@@ -187,10 +188,12 @@ test("Disciplina com arma habilitada adiciona dado extra, sem aumentar retençã
  const b=buildPool(s,{base:{group:"practice",key:"armas_conjuracao"},attribute:{group:"attribute",key:"forca"}},{mode:"armas",equipmentDie:6});
  assert.equal(b.ok,true);assert.equal(b.pool.length,3);assert.equal(keepLimit(1),2);
 });
-test("Criar Item de Foco e Magia exige Artesão 1",()=>{
+test("Domínio Mágico exige Disciplina e Inteligência, dispensando Artesão",()=>{
  const s=human();s.skills=["criar-item-foco-magia"];s.attributes.inteligencia=1;
+ assert.equal(skillPrerequisite(s,"criar-item-foco-magia"),true);
+ s.practices.armas_conjuracao=0;
  assert.equal(skillPrerequisite(s,"criar-item-foco-magia"),false);
- s.practices.artesao=1;
+ s.practices.armas_conjuracao=1;
  assert.equal(skillPrerequisite(s,"criar-item-foco-magia"),true);
 });
 test("Catálogo experimental contém arma mista e armaduras G1",()=>{
@@ -198,7 +201,7 @@ test("Catálogo experimental contém arma mista e armaduras G1",()=>{
  const rev=G1_CATALOG.find(x=>x.name==="Revólver");
  assert.deepEqual(montante.properties,["Cortante","Contundente","Longa"]);
  assert.deepEqual(rev.properties,["À Distância","Barulhenta"]);
- assert.equal(G1_CATALOG.find(x=>x.name==="Armadura Leve").integrity.max,5);
+ assert.equal(G1_CATALOG.find(x=>x.name==="Armadura Leve").integrity.max,4);
  assert.equal(G1_CATALOG.find(x=>x.name==="Armadura Média").integrity.max,8);
  assert.equal(G1_CATALOG.find(x=>x.name==="Armadura Pesada").integrity.max,12);
  assert.equal(G1_CATALOG.find(x=>x.name==="Escudo Pesado").integrity.max,4);
@@ -207,32 +210,22 @@ test("DE do alvo inclui o modificador de armadura em todas as defesas",()=>{
  const s=human();s.attributes.agilidade=2;s.attributes.destreza=2;s.attributes.vigor=2;
  const heavy={type:"equipment",system:{kind:"armor",equipped:true,category:"pesado"}};
  const light={type:"equipment",system:{kind:"armor",equipped:true,category:"leve"}};
- assert.equal(defenseDE({system:s,items:[heavy]}),3); // 2+1+1-1
- assert.equal(defenseDE({system:s,items:[light]}),5);
+ assert.equal(defenseDE({system:s,items:[heavy]}),2); // Base 4 − 2
+ assert.equal(defenseDE({system:s,items:[light]}),4);
 });
 
-test("Armadura: Muito Leve +2 e Leve +1 na DE geral sem acumular peças",()=>{
+test("DE com armadura usa modificadores atuais sem empilhar",()=>{
  const s=human();s.attributes.agilidade=2;s.attributes.destreza=2;s.attributes.vigor=2;
  const make=(category,equipped=true)=>({type:"equipment",system:{kind:"armor",equipped,category}});
- const normal={system:s,items:[]},veryLight={system:s,items:[make("muito-leve")]},
-       light={system:s,items:[make("leve")]},medium={system:s,items:[make("medio")]},
-       heavy={system:s,items:[make("pesado")]},extreme={system:s,items:[make("muito-pesado")]},
-       stored={system:s,items:[make("muito-leve",false)]};
- assert.equal(defenseDE(normal),4);assert.equal(dodgeDE(normal),4);
- assert.equal(defenseDE(veryLight),6);assert.equal(dodgeBonus(veryLight),2);assert.equal(dodgeDE(veryLight),6);
- assert.equal(defenseDE(light),5);assert.equal(dodgeBonus(light),1);assert.equal(dodgeDE(light),5);
- assert.equal(defenseDE(medium),4);assert.equal(dodgeDE(medium),4);
- assert.equal(defenseDE(heavy),3);assert.equal(dodgeDE(heavy),3);
- assert.equal(defenseDE(extreme),4);assert.equal(dodgeDE(extreme),4); // Vigor e Atletismo ainda não habilitam a peça.
- assert.equal(dodgeDE(stored),4);
- assert.equal(dodgeDE({system:s,items:[make("leve"),make("muito-leve")]}),5,"Não empilhar duas armaduras");
- const displayed=defenseDisplay(veryLight);
- assert.equal(displayed.de,6,"DE final única inclui bônus de Esquiva");
- assert.equal(displayed.calculation,"Natural 4 + 2 (Muito Leve) = 6");
- assert.match(displayed.condition,/todas as defesas/);
- assert.equal(defenseDisplay(light).de,5);
- assert.equal(defenseDisplay(heavy).de,3);
- assert.equal(defenseDisplay(normal).calculation,"Natural 4 · sem modificadores = 4");
+ for(const [category,de] of [["muito-leve",4],["leve",4],["medio",3],["pesado",2],["muito-pesado",1]]){
+  const actor={system:s,items:[make(category)]};
+  assert.equal(defenseDE(actor),de);
+  assert.equal(dodgeDE(actor),de);
+  assert.equal(dodgeBonus(actor),0);
+ }
+ assert.equal(dodgeDE({system:s,items:[make("pesado"),make("muito-leve")]}),2);
+ assert.equal(dodgeDE({system:s,items:[make("pesado",false)]}),4);
+ assert.match(defenseDisplay({system:s,items:[make("medio")]}).calculation,/− 1/);
 });
 test("Orçamento monstruoso usa tabela da Formação e humanoide novo usa 15 XP compartilhados",()=>{
  const m={monsterRules:true,xp:20,attributes:{forca:1,agilidade:2},skills:[],knowledges:{},practices:{}};
@@ -240,15 +233,15 @@ test("Orçamento monstruoso usa tabela da Formação e humanoide novo usa 15 XP 
  assert.equal(xpLedger(m).grant,20);
  assert.equal(xpLedger(human()).grant,15);
 });
-test("Capacidade de carga soma Força, Vigor e Atletismo antes de dividir",async()=>{
+test("Capacidade humanoide usa Força e Vigor com três Cargas de mochila",async()=>{
  const {loadCapacity}=await import("../module/rules.mjs");
- const s=human();assert.equal(loadCapacity(s),1);
+ const s=human();assert.equal(loadCapacity(s),9);
  s.attributes.forca=2;s.attributes.vigor=1;s.practices.atletismo=1;
- assert.equal(loadCapacity(s),2);
+ assert.equal(loadCapacity(s),10);
  s.practices.armas_conjuracao=6;
- assert.equal(loadCapacity(s),2);
+ assert.equal(loadCapacity(s),10);
  s.attributes.forca=6;s.attributes.vigor=6;s.practices.atletismo=6;
- assert.equal(loadCapacity(s),7);
+ assert.equal(loadCapacity(s),17);
 });
 
 test("Comparativo de mantidos oferece alternativas sem modificar a rolagem",()=>{
@@ -330,14 +323,15 @@ test("Disciplina Avançada permite um complemento e Manejo Duplo permite duas Di
  assert.equal(buildPool(dual,{base:discipline,second:discipline},{mode:"armas"}).ok,false);
 });
 
-test("v0.46 usa d4 E/A/P/vazio e rolagens anteriores mantêm o d4 original",()=>{
- assert.deepEqual(FACES[4],[[1,0,0],[0,1,0],[0,0,1],[0,0,0]]);
+test("d4 final tem Êxito crítico na face 4 e rolagens anteriores conservam suas tabelas",()=>{
+ assert.deepEqual(FACES[4],[[0,0,0],[0,1,0],[0,0,1],[1,0,0]]);
  const die=[{id:"d",sides:4,face:4}];
- assert.equal(resolveRoll(die,["d"]).reached,0);
+ assert.equal(resolveRoll(die,["d"],{version:7}).reached,0);
+ assert.equal(resolveRoll(die,["d"]).reached,1);
  assert.equal(resolveRoll(die,["d"],{legacyD4Faces:true}).reached,1);
  const crit=resolveRoll([...die,{id:"outro",sides:4,face:4}],["d","outro"]);
  assert.equal(crit.critical,2);
- assert.equal(crit.e,0);
+ assert.equal(crit.e,2);
 });
 test("Saúde distribui Vida e conta Pavor do estado para DE e anulação",()=>{
  const s=human();s.attributes.forca=2;s.attributes.vigor=2;

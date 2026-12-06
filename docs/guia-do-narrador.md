@@ -1,5 +1,7 @@
 # Codex RPG — Guia do Narrador
 
+> **Atualização prioritária — SRD v0.150 (25/11/2026), DEFINIDO:** DE natural humanoide = min(8; 2 + piso((Agilidade + Vigor)/2)); Destreza não entra. Leve 0, Média −1, Pesada −2, Muito Pesada −3; Muito Leve retirada do catálogo de armaduras. Maestria em Escudos: 1 XP, Vigor 2 + Destreza 2 + Força 1 + Proteção 1; +1 DE passiva e +1 Integridade material com escudo físico equipado; teto final 9. Runa Espinhos pode usar escudo físico normalmente, mantendo proibição de armadura física. Prevalece sobre descrições anteriores abaixo.
+
 **Edição editorial: 11 de novembro de 2026.** Este documento acompanha a página [Guia do Narrador](../narrador.html). É distinto do [Livro do Jogador](livro-do-jogador.md). Regras normativas e precedência: [SRD de Continuidade v0.38](srd-continuidade-v0.38.md).
 
 ## 1. O papel do Narrador
@@ -8,6 +10,10 @@ A proposta do Codex combina **interpretação narrativa e combate tático**, com
 
 O resultado pode **alcançar a DE e ainda conservar Pavor**. A falha limpa não cria punição automática. Não há obrigação de jogar cada cena com todos os detalhamentos táticos; os mesmos dados servem a cenas narrativas e conflitos com posicionamento.
 
+### Quando solicitar um teste?
+
+Fora de conflitos, solicite testes quando a falha, o grau de eficiência ou o Temor puderem interferir significativamente na narrativa. Se não houver incerteza relevante, narre o resultado sem exigir rolagem; se a ação for inviável, explicite a limitação e permita outra abordagem. Considere as Aptidões, condições e recursos disponíveis. Não transforme o potencial máximo de uma pilha em sucesso garantido. A escala de DE por nível, composição e cooperação do grupo ainda será revisada.
+
 ## 2. Pavor do Narrador e Pavor dos inimigos [DEFINIDO]
 
 - **Existe apenas Pavor (P)**, não outra moeda chamada Pressão.
@@ -15,16 +21,18 @@ O resultado pode **alcançar a DE e ainda conservar Pavor**. A falha limpa não 
 - **Reserva local de uma ameaça:** tem teto igual ao **Grau da criatura**; o Pavor que nela couber é preservado para a rodada seguinte. Uma criatura paga **1P para ativar seu turno**, podendo gastar até **4P na ativação** quando suas capacidades o permitirem.
 - Não confundir a **entrada de um conflito** com a **ativação de um inimigo**. Não contabilizar o mesmo Pavor duas vezes.
 - **Dados descartados não geram Pavor** na continuidade vigente; Êxito e Antecipar descartados também não são utilizados.
-- Falhas com Pavor de inimigos podem conceder Coragem aos jogadores nas proporções previstas pela continuidade; não definir outro cálculo por suposição.
+- Ataques de inimigos recuperam 1 Coragem do personagem jogador atacado por Temor mantido e não anulado, mesmo em falha, respeitando o teto individual.
+- Em ataques em área, direcione o Temor restante ao alvo principal declarado, ao adversário mais próximo do centro da magia ou a um adversário efetivamente acertado, conforme a configuração do ataque. Não duplique o Temor entre todos os alvos. Regras específicas de distribuição de uma Perícia continuam aplicáveis. A prioridade entre destinatários igualmente válidos, o caso de uma área sem alvo principal e sem nenhum adversário acertado e as ações sem adversário atacado ainda precisam de definição.
 
 ## 3. Intervenções e protagonismo [DEFINIDO]
 
 | Resultado | Consequência |
 |---|---|
 | Acerto limpo | O mesmo jogador pode continuar ou passar voluntariamente a ação a um aliado |
-| Falha limpa | A oportunidade passa ao próximo jogador; sem complicação negativa automática |
+| Falha Limpa | A oportunidade passa a um aliado elegível se o grupo conservou o protagonismo: sem Temor residual nos turnos anteriores ou com Antecipar que tenha preservado a sequência; sem perda de Coragem pelo resultado |
 | Acerto com Pavor | A ação foi bem-sucedida, mas conserva oportunidade de intervenção |
-| Falha com Pavor | Possível intervenção e normalmente **−1 Coragem** |
+| Falha Mista | Possível intervenção, sem perda de Coragem pelo resultado |
+| Falha Arriscada | Possível intervenção e **−1 Coragem** |
 | Passar com **1A** | Antecipar passa a ação antes da intervenção, mas **não anula o Pavor** nem produz outro |
 
 O Narrador pode expressar a intervenção por alteração de terreno, posicionamento, novos perigos, ameaça ou informação pertinente. Não transformar toda intervenção em dano não previsto pelas técnicas.
@@ -45,7 +53,7 @@ Para exemplos de condução e a separação entre DEFINIDO/PENDENTE, consulte o 
 
 ## 4. DE, ameaças e ações conjuntas [DEFINIDO / EXPERIMENTAL]
 
-**DE natural individual = min(9, Agilidade + ⌊Destreza/2⌋ + ⌊Vigor/2⌋ + ⌊Atletismo/3⌋)**. **Tipo de armadura não depende de Grau:** Muito Leve +2 DE na esquiva, Leve +1 DE na esquiva, Média 0, Pesada −1 DE, Muito Pesada −2 DE. **Muito Pesada** requer **Vigor 6 e Atletismo 6** e tem imunidade física natural **em qualquer Grau**. No G2 recebe resistência elemental; no G4 pode acrescentar imunidade elemental **sem perder a resistência**. Graus 2/3/4 exigem níveis 5/10/20. **Psíquico é neutro, não físico:** Integridade primeiro e depois Vida, não ignorando proteção automaticamente. Modificadores de DE são aplicados após o teto natural e bônus da Leve/Muito Leve somente na esquiva.
+**DE natural humanoide = min(8, 2 + ⌊(Agilidade + Vigor)/2⌋)** (SRD v0.149). **Tipo de armadura não depende de Grau:** Muito Leve 0, Leve −1 DE, Média −2 DE, Pesada −3 DE, Muito Pesada −4 DE em todas as defesas. **Muito Pesada** requer **Vigor 6 e Atletismo 6** e tem imunidade física natural **em qualquer Grau**. No G2 recebe resistência elemental; no G4 pode acrescentar imunidade elemental **sem perder a resistência**. Graus 2/3/4 exigem níveis 5/10/20. **Psíquico é neutro, não físico:** Integridade primeiro e depois Vida, não ignorando proteção automaticamente. Modificadores de DE são aplicados após o teto natural; Maestria em Escudos com escudo equipado concede +1 uma vez, com DE final entre 0 e 12. Monstros não humanoides preservam a fórmula própria.
 
 A **DE conjunta** mantém **teto 30**, com coordenação e demais regras específicas. Até **três participantes** podem atuar em ataques conjuntos. Ataque em área que efetivamente atinge três criaturas separadas pode atingir três fichas; uma criatura composta de **uma ficha** não sofre dano multiplicado por suas partes abstratas.
 
@@ -53,7 +61,7 @@ A **DE conjunta** mantém **teto 30**, com coordenação e demais regras especí
 
 ## 5. Críticos de monstros [DEFINIDO]
 
-Os monstros usam as mesmas condições de crítico dos jogadores: todos os **dados mantidos** (pelo menos dois) devem ser **suas respectivas faces máximas**; Atributo obrigatório **na rolagem**, não entre os dados mantidos.
+Os monstros usam as mesmas condições de crítico dos jogadores: todos os **dados mantidos** (pelo menos dois) devem ser **suas respectivas faces críticas (d4: 4; d6: 6; d10: 7; d12: 12; d20: 20)**; Atributo obrigatório **na rolagem**, não entre os dados mantidos.
 
 - **2 máximos:** converter 1P próprio em 1E, se houver, e gerar **2P** em vez das recuperações de PP/Coragem.
 - **3 máximos:** benefícios anteriores, **+1E, +1A** e **4P gerados no total**.

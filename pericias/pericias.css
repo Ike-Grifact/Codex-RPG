@@ -17,6 +17,11 @@
 .skill-article h2{font:normal 27px Georgia,serif;margin:30px 0 12px}
 .skill-article h3{font:normal 20px Georgia,serif;margin:23px 0 11px}
 .skill-article p{margin:0 0 14px}
+.skill-benefits{padding-left:1.4rem;margin:0 0 22px;display:grid;gap:13px}
+.skill-benefits li{padding-left:4px;line-height:1.7}
+.skill-benefits li::marker{color:var(--codex-accent,#267a45)}
+.skill-note{padding:14px 17px;border-left:3px solid var(--codex-edge);background:color-mix(in srgb,currentColor 3%,transparent);border-radius:0 9px 9px 0}
+
 .skill-article .table-scroll{overflow:auto;margin:15px 0 20px}
 .skill-article table{width:100%;border-collapse:collapse;font-size:13px}
 .skill-article th,.skill-article td{padding:12px;border-bottom:1px solid var(--codex-edge);text-align:left;vertical-align:top}
@@ -40,3 +45,20 @@
 .skill-catalog-empty{margin-top:18px;opacity:.75}
 @media(max-width:780px){.skill-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.skill-shell{padding:20px 14px 55px}.skill-hero{padding:19px}.skill-stats{gap:8px}.skill-stat{padding:11px}.skill-catalog-grid{grid-template-columns:1fr}.skill-article h2{font-size:23px}}
+
+/* Sinergias explícitas: destaque editorial, não lista de requisitos. */
+.skill-synergies{margin:24px 0 28px;padding:20px 22px;border:1px solid var(--codex-edge);border-left:4px solid var(--accent,#be8b2f);border-radius:12px;background:color-mix(in srgb,var(--accent,#be8b2f) 7%,transparent);overflow-wrap:anywhere}
+.skill-synergies h2{font:normal 25px/1.25 Georgia,serif;margin:0 0 8px;color:var(--accent,#be8b2f)}
+.skill-synergies-intro,.skill-synergy-note{font-size:14px;line-height:1.6;margin:0 0 14px}
+.skill-synergy-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.skill-synergy-list li{padding:13px 15px;border:1px solid var(--codex-edge);border-radius:9px;background:var(--surface,transparent);min-width:0}
+.skill-synergy-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-bottom:6px}
+.skill-synergy-heading a{color:inherit;text-decoration:underline;text-underline-offset:3px}.skill-synergy-heading a:focus-visible{outline:2px solid var(--accent,#be8b2f);outline-offset:3px}
+.skill-synergy-cost{font-size:13px;font-weight:650;color:var(--accent,#be8b2f)}
+.skill-synergy-list p{font-size:14px;line-height:1.6;margin:0}.skill-synergy-note{margin:15px 0 0;padding-top:12px;border-top:1px solid var(--codex-edge)}
+@media(max-width:560px){.skill-synergies{padding:16px 12px}.skill-synergy-heading{align-items:flex-start;flex-direction:column}.skill-synergy-list li{padding:12px}}
+
+/* Constelações mágicas: o número textual distingue nível novo de Grau legado. */
+.magic-level{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;vertical-align:middle;font-weight:650}.magic-level img{width:36px;height:36px;object-fit:contain;flex:none;max-width:36px;box-shadow:none;border:0;margin:0}.magic-level span{font-size:.92em}.magic-steps{padding-left:1.5em;line-height:1.6}.magic-steps li{margin:.45em 0}.magic-legacy{margin:1em 0;padding:.8em 1em;border:1px solid var(--codex-edge,var(--line));border-radius:8px}.magic-legacy>summary{cursor:pointer;font-weight:650}.magic-note{font-size:.92em;line-height:1.55}.magic-article-nav{display:flex;flex-wrap:wrap;gap:.5em 1em;margin:1em 0}.magic-formula{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .6em;margin:.6em 0}.magic-formula>span{display:inline-flex;align-items:center;gap:.25em}.magic-formula img{width:28px;height:28px;object-fit:contain}.magic-formula .magic-level img{width:36px;height:36px}@media(max-width:560px){.magic-level img{width:30px;height:30px}.magic-formula{gap:.3em .5em}}
+
+.mana-label{display:inline-flex;align-items:center;gap:.22em;vertical-align:baseline;white-space:nowrap}.mana-label img.mana-icon{display:inline-block;flex:none;width:1.2em;height:1.2em;max-width:1.2em;object-fit:contain;margin:0;border:0;box-shadow:none;vertical-align:middle}

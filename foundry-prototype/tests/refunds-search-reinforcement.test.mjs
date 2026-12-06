@@ -56,7 +56,7 @@ test("devolução consolidada exige Narrador e registra um único ajuste na fila
 });
 
 test("busca parcial por nome ignora acentos e caixa e inclui legadas apenas quando adquiridas",()=>{
- assert.deepEqual(searchSkills("  ReCuPeRaCaO ",{skills:[]}).map(x=>x.id),["recuperacao-vigorosa","recuperacao-movimento"]);
+ assert.deepEqual(searchSkills("  ReCuPeRaCaO ",{skills:[]}).map(x=>x.id),["recuperacao-elemental","recuperacao-vigorosa","recuperacao-movimento"]);
  assert.equal(searchSkills("INVOCAÇÃO",{skills:[]})[0].id,"invocacao-elemental");
  assert.equal(searchSkills("sons inexistentes",{skills:[]}).length,0);
  assert.deepEqual(searchSkills("combate",{skills:["combate"]}).map(x=>x.id),["combate"]);

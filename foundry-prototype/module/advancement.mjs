@@ -1,4 +1,4 @@
-import {ATTRIBUTES, KNOWLEDGES, PRACTICES, SKILLS, xpLedger, starterPurchasePlan, lifeMax} from "./rules.mjs";
+import {ATTRIBUTES, KNOWLEDGES, PRACTICES, SKILLS, MONSTER_DICE, MONSTER_D20_XP, xpLedger, starterPurchasePlan, lifeMax} from "./rules.mjs";
 import {hasSkill, racialGrants, racialChoicesComplete, racialGradeFloor, gradeXPTable, racialBand, withRacialOrigin, canUseRacialSkill, RACES, skillNameFor} from "./races.mjs";
 
 import {requirements,XP_LEVEL_REFERENCE} from "./skill-catalog.mjs";
@@ -19,7 +19,7 @@ function purchaseBlocker(skill,system){
   if(!skill)return "Perícia indisponível.";
   if(skill.legacy)return "Compra encerrada. Perícia preservada em fichas existentes.";
   if(!canUseRacialSkill(system,skill.id))return "Perícia exclusiva da origem "+RACES[skill.origin].name+".";
-  return purchasable(skill)?"":"Compra pendente de custo ou regra de aquisição.";
+  return skill.blockedReason||(purchasable(skill)?"":"Compra pendente de custo ou regra de aquisição.");
 }
 
 function decodeRequirement(value){
@@ -52,7 +52,7 @@ export function skillDetails(system,id){
   const alternatives=(requirements[id]??[]).map(branch=>branch.map(entry=>requirement(system,entry)));
   const owned=ownsSkill(system,id);
   const racial=racialGrants(system).includes(id);
-  const met=racial||canUseRacialSkill(system,id)&&(!alternatives.length||alternatives.some(branch=>branch.every(item=>item.met)));
+  const met=racial||!skill.blockedReason&&canUseRacialSkill(system,id)&&(!alternatives.length||alternatives.some(branch=>branch.every(item=>item.met)));
   const pending=!Number.isSafeInteger(skill.cost)||skill.cost<0;
   const left=xpLedger(system).left;
   const missing=alternatives.filter(branch=>branch.some(item=>!item.met)).map(branch=>branch.filter(item=>!item.met).map(item=>item.name).join(" + "));
@@ -113,8 +113,6 @@ function gradeRemovalBlocker(previous,next){
 
 export function originChangePlan(system, request, creationPending=false) {
   const next=withRacialOrigin(system,request);
-  if(!creationPending&&system.race==="lucker_puro"&&next.race===system.race&&next.pureElement!==system.pureElement)
-    throw Error(racialChoicesComplete(system)?"A escolha elemental de uma ficha concluída já está registrada.":"Regularize o elemento inicial na aba Evolução.");
   if(!racialChoicesComplete(next))throw Error("Escolha os elementos iniciais exigidos pela origem.");
   if(racialGrants(next).some(id=>system.skills?.includes(id)&&!racialGrants(system).includes(id))){
     throw Error("Devolva primeiro a Perícia comprada que será concedida pela nova origem.");
@@ -245,6 +243,19 @@ export function skillRefundPlan(system,id){
 }
 
 export function advancementPlan(system,request,creationPending=false){
+  if(request.kind==="monsterD20"){
+    const {key,delta,expected}=request;
+    if(!system.monsterRules||!ATTRIBUTES.some(([id])=>id===key)||![-1,1].includes(delta))
+      throw Error("Conversão de dado monstruoso inválida.");
+    const current=system.monsterD20?.[key]??0,max=MONSTER_DICE[system.attributes[key]??0].filter(sides=>sides===12).length;
+    if(expected!==current)throw Error("As conversões mudaram. Confira o novo saldo.");
+    if(current+delta<0||current+delta>max)throw Error("O Atributo não possui d12 para esta conversão.");
+    if(delta>0&&xpLedger(system).left<MONSTER_D20_XP)throw Error("A conversão exige 60 XP disponíveis.");
+    const next={...system,monsterD20:{...system.monsterD20,[key]:current+delta}};
+    const life=system.life?.value??0;
+    return {["system.monsterD20."+key]:current+delta,
+      "system.life.value":life?Math.max(0,Math.min(lifeMax(next),life+lifeMax(next)-lifeMax(system))):0};
+  }
   if(request.kind==="grade"){
     const {group,key,delta}=request;
     if(![-1,1].includes(delta))throw Error("Alteração de Grau inválida.");
@@ -253,6 +264,9 @@ export function advancementPlan(system,request,creationPending=false){
     if(request.expectedGrade!==undefined&&row.grade!==request.expectedGrade){
       throw Error("Este Grau mudou. Confira o valor atual e tente novamente.");
     }
+    if(delta<0&&system.monsterRules&&group==="attribute"&&(system.monsterD20?.[key]??0)>
+      (MONSTER_DICE[Math.max(0,row.grade-1)]??[]).filter(sides=>sides===12).length)
+      throw Error("Devolva a conversão de d20 antes de reduzir o Grau.");
     const blocker=delta>0?row.raiseBlocker:row.lowerBlocker;
     if(blocker)throw Error(blocker);
     return {["system."+row.field+"."+key]:row.grade+delta};

@@ -5,8 +5,8 @@ import {CodexSkillSheet} from './skill-sheet.mjs';
 import {migrateRules} from './rules-migration.mjs';
 import {registerCombatAdjudication} from "./combat-adjudication.mjs";
 import {registerDefenseSettings} from "./roll-targets.mjs";
-import {registerRollQueries} from "./roll-workflow.mjs";
-import {startingResources} from "./equipment-workflow.mjs";
+import {registerRollQueries,enqueueRoll} from "./roll-workflow.mjs";
+import {startingWealth} from "./equipment-workflow.mjs";
 import {CodexCharacterSheet} from "./sheet.mjs";
 import {CodexEquipmentSheet} from "./item-sheet.mjs";
 import {registerCodexCreation} from "./creation-ui.mjs";
@@ -38,9 +38,22 @@ Hooks.once("init",()=>{
  registerCodexMovement();
  game.settings.register("codex-rpg-foundry","experimentalLifeDamage",{
   name:"Aplicar perda experimental de Vida",
-  hint:"Acerto com pelo menos 5 Êxitos + Pavor válidos tira 2 de Vida de alvo sem armadura. Abaixo do patamar e o excedente de Integridade são adjudicados.",
+  hint:"Aplica a perda convencional de Vida do dano que ultrapassar a Integridade. Efeitos especiais podem exigir resolução na mesa.",
   scope:"world",config:true,type:Boolean,default:true
  });
+});
+Hooks.on("updateCombat",(combat,changes)=>{
+ if(!game.user.isActiveGM||!combat.started||(!Object.hasOwn(changes,"turn")&&!Object.hasOwn(changes,"round")))return;
+ const active=combat.combatant?.actor;
+ const actors=Object.hasOwn(changes,"round")?[...new Map(combat.turns.filter(turn=>turn.actor)
+  .map(turn=>[turn.actor.uuid,turn.actor])).values()]:active?[active]:[];
+ for(const actor of actors){
+  const round=combat.round,turn=combat.turn;
+  void enqueueRoll(actor,game.user,{action:"refreshMana",round,
+   focusKey:Object.hasOwn(changes,"round")?combat.id+":"+round:null,
+   turnKey:actor.uuid===active?.uuid?combat.id+":"+round+":"+turn:null
+  }).then(()=>{if(actor.sheet?.rendered)void actor.sheet.render();}).catch(error=>ui.notifications.warn(error.message));
+ }
 });
 Hooks.once("ready",()=>{
  if(game.user.isActiveGM)void migrateRules().catch(error=>ui.notifications.error('Codex: '+error.message));
@@ -81,8 +94,8 @@ Hooks.on('preCreateActor',(actor)=>{
    items:[...(old?.items??[]),...legacyItems]
   };
  }
- const needsResources=data.type==='character'&&!flags?.imported&&!items.some(item=>item.system?.kind==='resource');
- if(needsResources)changes.items=startingResources();
+ const needsResources=data.type==='character'&&!flags?.imported&&!items.some(item=>["resource","tradeSeal"].includes(item.system?.kind));
+ if(needsResources)changes.items=startingWealth();
  actor.updateSource(changes);
  // Antes da criação, a coleção só modifica o rascunho. O original já está na flag de histórico.
  for(const item of legacyItems)actor.items.delete(item._id);
@@ -92,7 +105,7 @@ Hooks.on("preUpdateActor",(_actor,changes,options,userId)=>{
  if(game.users.get(userId)?.isGM&&_actor.system.transformation?.size==='pequena'&&typeof life==='number'&&life<_actor.system.life.value)foundry.utils.setProperty(changes,'system.transformation',{});
  if(game.users.get(userId)?.isGM)return;
  const paths=Object.keys(foundry.utils.flattenObject(changes)).map(path=>path.replace(/(^|\.)-=/g,"$1"));
- const protectedPath=/^(items|system\.(xp|creationBudget|transformation|attributes|knowledges|practices|skills|race|pureElement|runeElements|racialInitialAttributes|perseverancaUsed|runeShieldFreeUsed|spiritualSpheres|companion)|flags\.codex-rpg-foundry\.(rulesMigration|purchases|vtGrants|xpHistory|skillRefundHistory|creationPending|pendingRoll|tokenPendingRoll|lastElevation|impactReceipts|attackShortcuts|bardLegacy|courageSpent|casting))(\.|$)/;
+ const protectedPath=/^(items|system\.(xp|creationBudget|manaSpent|monsterD20|transformation|attributes|knowledges|practices|skills|race|pureElement|runeElements|racialInitialAttributes|perseverancaUsed|runeShieldFreeUsed|spiritualSpheres|companion)|flags\.codex-rpg-foundry\.(rulesMigration|purchases|vtGrants|xpHistory|skillRefundHistory|creationPending|pendingRoll|tokenPendingRoll|lastElevation|impactReceipts|attackShortcuts|bardLegacy|courageSpent|manaFocusRound|manaOwnTurn|casting))(\.|$)/;
  if(paths.some(path=>protectedPath.test(path)||["system","flags","flags.codex-rpg-foundry"].includes(path))||
    (options.recursive===false&&("system" in changes||"flags" in changes))){
   ui.notifications.warn("Use a evolução autorizada pelo Narrador para alterar graus, Perícias ou XP.");

@@ -12,6 +12,7 @@ function fixture(){
  const doc=(row,index)=>({...row,id:row._id??String(index),_id:row._id??String(index),toObject(){const {toObject,update,...data}=this;return structuredClone(data);},async update(changes){for(const [key,value] of Object.entries(changes)){const parts=key.split('.');let obj=this;for(const part of parts.slice(0,-1))obj=obj[part];obj[parts.at(-1)]=value;}}});
  items[Symbol.iterator]=function*(){yield* this.values();};
  items.find=predicate=>[...items].find(predicate);
+ items.filter=predicate=>[...items].filter(predicate);
  for(const [index,row] of startingResources().entries())items.set(String(index),doc(row,index));
  const flags={};
  const actor={uuid:'Actor.shop',type:'character',items,system:{level:1,attributes:{forca:1,destreza:2,inteligencia:1,agilidade:0,vigor:0},practices:{armas_conjuracao:1},skills:['armas-leves']},
@@ -22,7 +23,7 @@ function fixture(){
  return actor;
 }
 test('catálogo Foundry é idêntico à origem oficial e filtros não alteram carga ou preço',()=>{
- const rows=JSON.parse(readFileSync(new URL('../../prototipo-ficha/catalog.js',import.meta.url),'utf8').match(/=\s*(\[[\s\S]*\]);?\s*$/)[1]);
+ const rows=JSON.parse(readFileSync(new URL('../../prototipo-ficha/catalog.js',import.meta.url),'utf8').match(/^window\.CODEX_G1_CATALOG\s*=\s*(\[[^\r\n]+\]);?$/m)[1]);
  assert.deepEqual(G1_CATALOG,rows);
  const sword=rows.find(r=>r.name==='Espada Curta'),saved=structuredClone(sword);
  assert.equal(equipmentFamily(sword),'espadas');assert.equal(equipmentWeight(sword),'leve');
@@ -38,7 +39,7 @@ test('compra debita VT exato, respeita quantidades e rejeita saldo insuficiente 
  assert.deepEqual([plan.entry.total,plan.entry.balanceAfter,plan.items.at(-1).system.quantity],[4,16,2]);
  assert.equal(walletValue(actor),20);
  assert.throws(()=>purchasePlan(actor,{id:'compra-002',name:'Espada Curta',quantity:99}),/insuficientes/);
- for(const name of ['Katana','Foco de Magia Leve G1'])assert.throws(()=>purchasePlan(actor,{id:'compra-003',name,quantity:1}),/pendente/);
+ for(const name of ['Roupas Simples','Foco de Magia Leve G1'])assert.throws(()=>purchasePlan(actor,{id:'compra-003',name,quantity:1}),/pendente/);
 });
 test('fila do Narrador impede compra duplicada, preserva saldo e valida dono e pendência',async()=>{
  const actor=fixture(),user={id:'player'},game={user:{id:'gm',isActiveGM:true}};
@@ -57,7 +58,7 @@ test('atalho mantém Atributo e DE, habilita um dado e separa armas, foco e prot
  const plan=quickEquipmentPlan(actor,'sword',{base:{group:'attribute',key:'forca'}},{de:7,situation:'advantage'});
  assert.equal(plan.selection.second.key,'forca');assert.equal(plan.options.de,7);assert.equal(plan.options.equipmentId,'sword');
  assert.equal(quickEquipmentPlan(actor,'sword').selection.second.key,'destreza');
- actor.system.skills=[];assert.throws(()=>quickEquipmentPlan(actor,'sword'),/Perícia/);
+ actor.system.skills=[];assert.equal(quickEquipmentPlan(actor,'sword').options.equipmentId,'sword');
  actor.system.skills=['criar-item-foco-magia'];item.system={kind:'focus',equipped:true,die:6,grade:1,category:'leve'};
  assert.equal(quickEquipmentPlan(actor,'sword').selection.second.key,'inteligencia');
  actor.system.practices.armas_conjuracao=0;assert.throws(()=>quickEquipmentPlan(actor,'sword'),/Disciplina/);
@@ -84,22 +85,18 @@ test("a prévia debita o peso real dos recursos selecionados e sinaliza o limite
  const request={action:'purchase',id:'compra-007',name:'Espada Curta',quantity:5,preferredResource:'ervas'};
  const {load,entry}=purchasePlan(actor,request);
  assert.deepEqual(entry.spent.map(row=>row.quantity),[4,4,2]);
- assert.ok(Math.abs(load.before-.4)<1e-12);
- assert.equal(load.added,.625);
- assert.ok(Math.abs(load.spent-.275)<1e-12);
- assert.ok(Math.abs(load.used-.75)<1e-12);
- assert.equal(load.percent,75);
- assert.equal(load.balance,'Pesado');
- assert.equal(load.warning,true);
- assert.equal(load.overloaded,false);
- assert.equal(loadStatus(actor.system,1).balance,'Muito Pesado');
- assert.equal(loadStatus(actor.system,1).overloaded,false);
- assert.equal(loadStatus(actor.system,1.0125).overloaded,true);
- actor.items.get('0').system.weight=.06;
+ assert.equal(load.before,2);
+ assert.equal(load.added,5);
+ assert.equal(load.spent,1);
+ assert.equal(load.used,6);
+ assert.equal(load.warning,false);
+ assert.equal(loadStatus(actor.system,9).overloaded,true);
+ assert.equal(loadStatus(actor.system,8.99).overloaded,false);
+ actor.items.get('0').system.quantity=5;
  await assert.rejects(enqueueRoll(actor,gm,{...request,expectedLoad:JSON.stringify(load)},{game}),/mudou/);
- assert.equal(walletValue(actor),20);
+ assert.equal(walletValue(actor),21);
  await enqueueRoll(actor,gm,{...request,expectedLoad:JSON.stringify(purchasePlan(actor,request).load)},{game});
- assert.equal(walletValue(actor),10);
+ assert.equal(walletValue(actor),11);
 });
 
 test("o Narrador adiciona VT a um recurso existente ou novo sem duplicar operações",async()=>{
@@ -120,8 +117,8 @@ test("a armadura equipada define o peso tático, independentemente do peso na mo
  const armor={id:'armor',type:'equipment',system:{kind:'armor',category:'pesado',weight:1,equipped:true}};
  actor.items.set(armor.id,armor);
  assert.equal(armorWeightLabel(actor),'Pesada');
- assert.equal(carriedWeight(actor),1.25);
+ assert.equal(carriedWeight(actor),5);
  armor.system.equipped=false;
  assert.equal(armorWeightLabel(actor),'Sem armadura');
- assert.equal(carriedWeight(actor),1.25);
+ assert.equal(carriedWeight(actor),5);
 });

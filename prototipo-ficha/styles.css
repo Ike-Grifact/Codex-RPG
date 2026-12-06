@@ -178,6 +178,54 @@ body.fp-body{background:var(--fp-bg);color:var(--fp-text);font:14px/1.5 Inter,"S
 .fp-load-bar{background:var(--fp-deep);border:1px solid var(--fp-stroke);height:8px;border-radius:8px;overflow:hidden}
 .fp-load-bar>span{width:0;display:block;height:100%;background:var(--fp-gold)}
 .fp-load-bar>span.over{background:#ba5563}
+.fp-load-blocks{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;width:100%;margin-top:7px}
+.fp-load-block{height:10px;min-width:0;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:2px;overflow:hidden;position:relative}
+.fp-load-block::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--fp-fill,0%);background:var(--fp-gold)}
+.fp-load-block.over::before{background:#ba5563}
+/* v0.67 — retângulo ilustrativo da carga (0,05 Alto por célula). Não cria espaços mecânicos adicionais. */
+.fp-cargo-panel{
+  --fp-cargo-arma:#7799bb;--fp-cargo-armadura:#ba9774;--fp-cargo-escudo:#9aa99d;
+  --fp-cargo-foco:#b28ac9;--fp-cargo-outro:#9e9fba;--fp-cargo-recurso:#d7bd76;
+  border:1px solid var(--fp-stroke);border-radius:13px;background:var(--fp-deep);
+  padding:15px;margin:0 0 14px;min-width:0;
+}
+.fp-cargo-panel[hidden],.fp-cargo-overflow[hidden]{display:none}
+.fp-cargo-heading{display:flex;justify-content:space-between;align-items:start;gap:13px;margin-bottom:11px;flex-wrap:wrap}
+.fp-cargo-heading h4{font:normal 20px/1.18 Georgia,serif;color:var(--fp-text);margin:4px 0}
+.fp-cargo-heading small{font-size:11px;color:var(--fp-muted)}
+.fp-cargo-balance{border:1px solid var(--fp-gold);border-radius:24px;color:var(--fp-gold);font-size:11px;line-height:1.2;padding:7px 10px;white-space:nowrap}
+.fp-cargo-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:9px;
+ border:1px solid var(--fp-stroke);border-radius:10px;background:var(--fp-surface);min-width:0}
+.fp-cargo-cell{display:flex;overflow:hidden;min-width:0;height:23px;border:1px solid var(--fp-stroke);border-radius:4px;background:var(--fp-deep)}
+.fp-cargo-part{flex:none;height:100%;min-width:0;opacity:.93}
+.fp-cargo-part-arma,.fp-cargo-key-arma::before{background:var(--fp-cargo-arma)}
+.fp-cargo-part-armadura,.fp-cargo-key-armadura::before{background:var(--fp-cargo-armadura)}
+.fp-cargo-part-escudo,.fp-cargo-key-escudo::before{background:var(--fp-cargo-escudo)}
+.fp-cargo-part-foco,.fp-cargo-key-foco::before{background:var(--fp-cargo-foco)}
+.fp-cargo-part-outro,.fp-cargo-key-outro::before{background:var(--fp-cargo-outro)}
+.fp-cargo-part-recurso,.fp-cargo-key-recurso::before{background:var(--fp-cargo-recurso)}
+.fp-cargo-grid-hint{font-size:10px;line-height:1.5;margin-top:7px!important}
+.fp-cargo-legend{display:flex;flex-wrap:wrap;gap:5px 13px;margin:10px 0 13px}
+.fp-cargo-key{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--fp-muted)}
+.fp-cargo-key::before{content:"";width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.fp-capacity-breakdown{border-top:1px solid var(--fp-stroke);padding-top:12px}
+.fp-capacity-breakdown>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.fp-capacity-breakdown strong{font-size:12px;color:var(--fp-text)}
+.fp-capacity-breakdown small{font-size:10px;color:var(--fp-muted)}
+.fp-capacity-sources{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.fp-capacity-source{border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-surface);padding:8px;min-width:0}
+.fp-capacity-source small{display:block;margin-bottom:4px;line-height:1.3}
+.fp-capacity-source strong{font-size:15px;color:var(--fp-gold);font-variant-numeric:tabular-nums}
+.fp-cargo-overflow{font-size:11px;color:#d87778!important;margin-top:10px!important}
+@media(max-width:850px){.fp-capacity-sources{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .fp-cargo-panel{padding:10px}
+ .fp-cargo-heading h4{font-size:17px}
+ .fp-cargo-grid{padding:5px;gap:2px}
+ .fp-cargo-cell{height:17px;border-radius:2px}
+ .fp-capacity-sources{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 .fp-load-caption{margin:7px 0 11px!important}
 .fp-inventory-list{display:flex;flex-direction:column;gap:7px}
 .fp-item{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,1fr) minmax(65px,.7fr) minmax(95px,1fr);gap:6px;align-items:center;padding:8px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:8px}
@@ -360,14 +408,16 @@ html[data-theme="light"] .fp-brand img{background:#ffffff}
 .fp-wiz-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
 .fp-wiz-field{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:800;letter-spacing:.045em;color:var(--fp-muted);text-transform:uppercase}
 .fp-wiz-field.wide{grid-column:span 2}
-.fp-wiz-field input{min-width:0;width:100%;padding:13px;color:var(--fp-text);background:var(--fp-deep);
+.fp-wiz-field input,.fp-wiz-field select{min-width:0;width:100%;padding:13px;color:var(--fp-text);background:var(--fp-deep);
  border:1px solid var(--fp-stroke);border-radius:10px;outline:none;font-size:14px;letter-spacing:normal;text-transform:none}
 .fp-wiz-field.wide input{font:normal 23px Georgia,serif}
-.fp-wiz-field input:focus{border-color:var(--fp-gold)}
+.fp-wiz-field input:focus,.fp-wiz-field select:focus{border-color:var(--fp-gold)}
+.fp-wiz-field select{font:inherit;font-size:14px;font-weight:500;letter-spacing:normal;text-transform:none;cursor:pointer;min-height:48px}
 .fp-wiz-reminder{margin-top:21px;border-left:3px solid var(--fp-gold);background:var(--fp-raised);
  border-radius:7px;padding:15px 16px;font-size:11px;line-height:1.65}
 .fp-wiz-reminder b,.fp-wiz-reminder strong{color:var(--fp-gold);font-size:12px}
 .fp-wiz-reminder p{margin-top:4px;color:var(--fp-muted)}
+.fp-wiz-race-info{grid-column:1/-1;margin-top:0}
 .fp-wiz-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .fp-wiz-source{border:1px solid var(--fp-stroke);background:var(--fp-deep);
  border-radius:12px;padding:13px;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -686,6 +736,14 @@ html[data-theme="light"] .fp-brand img{background:#ffffff}
 .fp-gene-detail h4{font-size:19px;color:var(--fp-text);margin:10px 0}
 .fp-gene-detail p{line-height:1.6;color:var(--fp-muted);font-size:12px;max-height:160px;overflow:auto}
 .fp-gene-detail dl{display:grid;gap:5px;margin:15px 0;font-size:11px}
+.fp-gene-detail .fp-gene-player-intro{font-size:13px;line-height:1.55;color:var(--fp-text);max-height:none;overflow:visible}
+.fp-gene-player-subtitle{font-size:12px;color:var(--fp-gold);font-weight:750;margin:18px 0 8px}
+.fp-gene-player-benefits{padding-left:19px;margin:0 0 13px;display:grid;gap:10px;color:var(--fp-text);font-size:12px;line-height:1.65}
+.fp-gene-player-benefits li{padding-left:2px}
+.fp-gene-detail .fp-gene-player-note{font-size:11px;line-height:1.6;padding:10px 12px;border-left:2px solid var(--fp-stroke);max-height:none;overflow:visible}
+.fp-skill-quick .fp-skill-quick-benefit{grid-column:1/-1}
+.fp-skill-quick .fp-skill-quick-benefit dd{display:block;-webkit-line-clamp:unset;overflow:visible}
+
 .fp-gene-detail dt{color:var(--fp-gold);font-weight:700;margin-top:9px}
 .fp-gene-detail dd{color:var(--fp-text);margin:0;line-height:1.5}
 .fp-gene-detail-status{display:inline-flex;padding:6px 9px;border-radius:40px;border:1px solid var(--fp-stroke);
@@ -968,6 +1026,36 @@ html:not([data-theme="light"]) .fp-gene-card.type-practice{--gene-tint:#f5f5f5}
 .fp-gene-grade-button:hover:not(.is-disabled) rect,
 .fp-gene-grade-button:focus-visible:not(.is-disabled) rect{stroke-width:3}
 .fp-gene-branch-rule{stroke:var(--fp-stroke);stroke-width:2}
+
+/* Navegação temática do Codex Genético: atalho independente de arraste e pinça. */
+.fp-gene-family-jump{position:absolute;top:12px;right:12px;z-index:4;display:flex;flex-direction:column;gap:3px;
+ max-width:min(270px,52%);padding:8px;border:1px solid var(--fp-stroke);border-radius:10px;
+ background:color-mix(in srgb,var(--fp-surface) 95%,transparent);box-shadow:0 4px 16px rgba(0,0,0,.24);
+ touch-action:manipulation}
+.fp-gene-family-jump label{font-size:10px;font-weight:700;color:var(--fp-muted);letter-spacing:.03em}
+.fp-gene-family-jump select{width:100%;min-width:0;min-height:36px;padding:6px 7px;border-radius:7px;
+ border:1px solid var(--fp-stroke);background:var(--fp-raised);color:var(--fp-text);font-size:12px;touch-action:manipulation}
+@media(max-width:620px){.fp-gene-family-jump{top:8px;right:8px;max-width:57%;padding:6px}
+ .fp-gene-family-jump select{min-height:38px;font-size:11px}.fp-gene-gesture-hint{max-width:38%;font-size:9px}}
+
+/* Controle persistente dentro da área do mapa (sem rolar a página). */
+.fp-gene-future-float{position:absolute;left:12px;bottom:12px;z-index:4;
+ min-height:43px;max-width:calc(100% - 340px);padding:9px 13px;border-radius:10px;
+ border:1px solid var(--fp-gold);background:color-mix(in srgb,var(--fp-surface) 94%,transparent);
+ color:var(--fp-text);font-size:12px;font-weight:750;cursor:pointer;
+ box-shadow:0 6px 20px rgba(0,0,0,.25);touch-action:manipulation}
+.fp-gene-future-float[aria-pressed="true"]{background:color-mix(in srgb,var(--fp-gold) 18%,var(--fp-surface))}
+.fp-gene-future-float:focus-visible{outline:2px solid var(--fp-a);outline-offset:3px}
+.fp-gene-skill-hit{fill:transparent;pointer-events:all;cursor:pointer}
+.fp-gene-orbit-guide{fill:none;stroke:var(--fp-gold);stroke-width:2;stroke-opacity:.13;stroke-dasharray:10 18;pointer-events:none}
+@media(max-width:620px){
+ .fp-gene-future-float{left:8px;bottom:75px;max-width:calc(100% - 16px);min-height:41px;padding:9px 11px}
+ .fp-gene-family-jump{max-width:60%;padding:5px;gap:0}
+ .fp-gene-family-jump label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .fp-gene-family-jump select{min-height:40px}
+ .fp-gene-gesture-hint{font-size:9px;max-width:35%;padding:5px 7px}
+}
+
 /* Grupos orbitais do Codex Genético. Ícones individuais podem ocupar o nó
    sem modificar os IDs nem a lógica de compra das Perícias. */
 .fp-gene-constellation{pointer-events:none}
@@ -1235,3 +1323,971 @@ html:not([data-theme="light"]) .fp-gene-legend .potential{color:#bf91e7}
  padding:10px 12px;margin:5px 0;border:1px solid var(--fp-gold);border-radius:8px;
  background:transparent;color:var(--fp-gold);text-align:center;text-decoration:none;font-weight:700;font-size:12px}
 .fp-gene-verbete:hover,.fp-gene-verbete:focus-visible{background:var(--fp-surface);text-decoration:underline;outline-offset:2px}
+
+
+/* Biblioteca local de fichas de jogadores; compartilhada pelo criador e pela ficha final. */
+.fp-player-sheets{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;padding:15px 20px;margin:0 0 22px}
+.fp-player-sheets[hidden]{display:none!important}
+.fp-player-sheets-picker{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.fp-player-sheets-picker label{font-size:10px;font-weight:800;letter-spacing:.10em;color:var(--fp-gold)}
+.fp-player-sheets-picker select{width:100%;min-height:40px;max-width:100%;border:1px solid var(--fp-stroke);
+ background:var(--fp-deep);color:var(--fp-text);border-radius:9px;padding:8px 12px;font-size:14px}
+.fp-player-sheets-picker select:focus{outline:2px solid var(--fp-gold);outline-offset:1px}
+.fp-player-sheets-picker small{color:var(--fp-muted);font-size:11px}
+.fp-player-sheets-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fp-player-sheets-actions button{min-height:40px}
+.fp-player-sheets-actions button:disabled{opacity:.4;cursor:not-allowed}
+.fp-player-sheets .fp-danger-button:not(:disabled):hover{color:#bf615d;border-color:#bf615d}
+.fp-player-sheets-help{flex:1 0 100%;font-size:11px;line-height:1.5;color:var(--fp-muted);margin:0}
+@media(max-width:600px){
+ .fp-player-sheets{padding:14px 15px;gap:10px}
+ .fp-player-sheets-actions{width:100%}
+ .fp-player-sheets-actions button{flex:1 1 95px;padding:10px 7px}
+}
+
+/* SRD v0.64 — indicadores de custo racial. Azul/verde/roxo dos graus e
+   Perícias permanecem sem alterações. As setas são legíveis sem cor. */
+:root{--fp-xp-discount:#087d6b;--fp-xp-elevated:#a95b19}
+html:not([data-theme="light"]){--fp-xp-discount:#49c6ae;--fp-xp-elevated:#f2ad65}
+.fp-racial-xp-marker{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ width:max-content;max-width:100%;padding:3px 8px;border-radius:20px;
+ font-size:10px;font-weight:800;letter-spacing:.015em;line-height:1.35;
+ border:1px solid currentColor;background:var(--fp-deep);white-space:normal}
+.fp-racial-xp-marker.is-discount{color:var(--fp-xp-discount)}
+.fp-racial-xp-marker.is-elevated{color:var(--fp-xp-elevated);border-style:dashed}
+.fp-racial-xp-legend{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:12px 0}
+.fp-racial-xp-legend small{color:var(--fp-muted);font-size:10px;line-height:1.45}
+.fp-gene-card.is-xp-discount .fp-gene-card-fill{stroke:var(--fp-xp-discount);stroke-opacity:1;stroke-width:3.7}
+.fp-gene-card.is-xp-elevated .fp-gene-card-fill{stroke:var(--fp-xp-elevated);stroke-opacity:1;stroke-width:3.7;stroke-dasharray:10 4}
+.fp-gene-card.is-xp-discount:is(:hover,:focus-visible,.is-selected) .fp-gene-card-fill,
+.fp-gene-card.is-xp-elevated:is(:hover,:focus-visible,.is-selected) .fp-gene-card-fill{stroke-width:4.8}
+.fp-gene-racial-mark{pointer-events:none}
+.fp-gene-racial-mark circle{fill:var(--fp-deep);stroke-width:2.8}
+.fp-gene-racial-mark text{font-size:19px;font-weight:900;pointer-events:none}
+.fp-gene-racial-mark.is-discount circle{stroke:var(--fp-xp-discount)}
+.fp-gene-racial-mark.is-discount text{fill:var(--fp-xp-discount)}
+.fp-gene-racial-mark.is-elevated circle{stroke:var(--fp-xp-elevated)}
+.fp-gene-racial-mark.is-elevated text{fill:var(--fp-xp-elevated)}
+.fp-wiz-focus-card.is-xp-discount,.fp-wiz-source.is-xp-discount{
+ border:2px solid var(--fp-xp-discount);box-shadow:inset 3px 0 0 var(--fp-xp-discount)}
+.fp-wiz-focus-card.is-xp-elevated,.fp-wiz-source.is-xp-elevated{
+ border:2px dashed var(--fp-xp-elevated);box-shadow:inset 3px 0 0 var(--fp-xp-elevated)}
+.fp-wiz-focus-card.is-active:is(.is-xp-discount,.is-xp-elevated){background:color-mix(in srgb,var(--fp-gold) 9%,var(--fp-deep))}
+.fp-wiz-source>.fp-racial-xp-marker{align-self:flex-start}
+.fp-source-item.is-xp-discount{outline:2px solid var(--fp-xp-discount);outline-offset:-2px}
+.fp-source-item.is-xp-elevated{outline:2px dashed var(--fp-xp-elevated);outline-offset:-2px}
+.fp-source-pick>.fp-racial-xp-marker{align-self:flex-start;font-size:9px;padding:2px 6px}
+.fp-gene-detail>.fp-racial-xp-marker,.fp-gene-float-detail>.fp-racial-xp-marker{margin:4px 0 6px}
+@media(max-width:620px){
+ .fp-racial-xp-legend{gap:6px}
+ .fp-racial-xp-marker{font-size:9px}
+}
+
+
+/* SRD v0.71 — protótipo manual de Hemomancia. O layout nunca representa curas automáticas. */
+.fp-hemo-panel{margin-top:18px;padding:18px;border:1px solid color-mix(in srgb,var(--fp-p) 44%,var(--fp-stroke));border-radius:13px;background:var(--fp-deep);min-width:0}
+.fp-hemo-panel[hidden]{display:none}
+.fp-hemo-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.fp-hemo-heading h4{font:normal 23px/1.2 Georgia,serif;margin:5px 0 0;color:var(--fp-text)}
+.fp-hemo-status{font-size:10px;color:var(--fp-muted);border:1px solid var(--fp-stroke);border-radius:18px;padding:5px 8px}
+.fp-hemo-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.fp-hemo-counter{border:1px solid var(--fp-stroke);border-radius:10px;background:var(--fp-surface);padding:13px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.fp-hemo-counter>strong,.fp-hemo-actions strong,.fp-hemo-transfusion strong{font-size:12px;color:var(--fp-text)}
+.fp-hemo-counter p{font-size:11px;color:var(--fp-muted);line-height:1.5;flex:1}
+.fp-hemo-counter p strong{font-weight:750;color:var(--fp-p)}
+.fp-hemo-counter-row{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:5px}
+.fp-hemo-counter-row button{width:37px;height:37px;flex:none;border-radius:8px;border:1px solid var(--fp-stroke);background:var(--fp-raised);color:var(--fp-text);font-size:20px}
+.fp-hemo-counter-row button:hover{border-color:var(--fp-p)}
+.fp-hemo-counter-row output{font:normal 27px Georgia,serif;min-width:50px;text-align:center;color:var(--fp-p);font-variant-numeric:tabular-nums}
+.fp-hemo-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.fp-hemo-actions>div{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.fp-hemo-actions small,.fp-hemo-transfusion small{font-size:11px;line-height:1.5;color:var(--fp-muted)}
+.fp-hemo-actions button,.fp-hemo-transfusion button{border:1px solid var(--fp-p);border-radius:8px;background:var(--fp-raised);color:var(--fp-text);padding:10px 11px;font-size:11px;min-height:40px;font-weight:700;text-align:center}
+.fp-hemo-actions button[aria-pressed="true"]{background:color-mix(in srgb,var(--fp-p) 22%,var(--fp-raised));color:var(--fp-text)}
+.fp-hemo-actions button:disabled,.fp-hemo-transfusion button:disabled{opacity:.48;cursor:not-allowed}
+.fp-hemo-transfusion{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--fp-stroke);padding-top:13px;margin-top:14px}
+.fp-hemo-transfusion>div{flex:1;min-width:0}
+.fp-hemo-transfusion small{display:block;margin-top:4px}
+.fp-hemo-transfusion p{font-size:11px;line-height:1.4;margin-top:7px;color:var(--fp-muted)}
+.fp-hemo-transfusion button{max-width:240px}
+.fp-hemo-footnote{font-size:10px;line-height:1.6;margin-top:13px!important;color:var(--fp-muted)}
+@media(max-width:650px){
+ .fp-hemo-panel{padding:11px}
+ .fp-hemo-heading h4{font-size:19px}
+ .fp-hemo-counters,.fp-hemo-actions{grid-template-columns:1fr}
+ .fp-hemo-transfusion{align-items:stretch;flex-direction:column}
+ .fp-hemo-transfusion button{max-width:none;width:100%}
+}
+
+/* v0.71: gasto explícito de sangue; sem lançar automaticamente o dano */
+.fp-hemo-spend{display:block;width:100%;padding:10px 9px;border:1px solid var(--fp-p);
+  border-radius:8px;background:color-mix(in srgb,var(--fp-p) 13%,var(--fp-raised));
+  color:var(--fp-text);font-size:11px;font-weight:700;cursor:pointer}
+.fp-hemo-spend:hover:not(:disabled){background:color-mix(in srgb,var(--fp-p) 24%,var(--fp-raised))}
+.fp-hemo-spend:disabled{cursor:not-allowed;opacity:.48}
+
+/* SRD v0.72 — inserir múltiplas marcas correspondentes a pontos de Vida perdidos */
+.fp-hemo-register{margin-top:12px;padding:12px;border:1px solid var(--fp-stroke);border-radius:10px;background:var(--fp-surface)}
+.fp-hemo-register-heading{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.fp-hemo-register-heading strong{font-size:12px;color:var(--fp-text)}
+.fp-hemo-register small{font-size:11px;line-height:1.5;color:var(--fp-muted)}
+.fp-hemo-register-fields{display:grid;grid-template-columns:minmax(80px,1fr) minmax(140px,1.4fr) auto;gap:9px;align-items:end;margin:10px 0 7px}
+.fp-hemo-register-fields label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--fp-muted)}
+.fp-hemo-register-fields input,.fp-hemo-register-fields select{min-width:0;width:100%;padding:9px 10px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-raised);color:var(--fp-text);font:inherit;font-size:12px;min-height:38px}
+.fp-hemo-register-fields button{padding:9px 12px;min-height:38px;border-radius:8px;border:1px solid var(--fp-p);background:color-mix(in srgb,var(--fp-p) 14%,var(--fp-raised));color:var(--fp-text);font-size:11px;font-weight:700}
+.fp-hemo-register-fields button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){.fp-hemo-register-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fp-hemo-register-fields button{grid-column:1/-1;width:100%}}
+
+/* SRD v0.73: reserva única de sangue inimigo e dois pagamentos alternativos. */
+.fp-hemo-panel .fp-hemo-counters{grid-template-columns:minmax(0,1fr)}
+.fp-hemo-panel .fp-hemo-register-fields{grid-template-columns:minmax(0,1fr) auto}
+.fp-hemo-effect-label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--fp-muted)}
+.fp-hemo-effect-label select{min-width:0;width:100%;min-height:38px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-raised);color:var(--fp-text);font-size:12px;padding:8px 10px}
+.fp-hemo-payments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fp-hemo-payments button{min-width:0}
+#hemo-boost-status{display:block;font-weight:700}
+@media(max-width:650px){
+ .fp-hemo-panel .fp-hemo-register-fields{grid-template-columns:minmax(0,1fr)}
+ .fp-hemo-payments{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Atlas SVG de contorno: recursos e famílias de constelações. */
+.fp-vital-label.fp-icon-life,.fp-vital-label.fp-icon-de,.fp-vital-label.fp-icon-integrity{
+ background-repeat:no-repeat;background-position:left center;background-size:21px 21px;
+ padding-left:28px;min-height:22px;align-items:center
+}
+.fp-vital-label.fp-icon-life{background-image:url("../assets/icons/codex/status-vida.svg")}
+.fp-vital-label.fp-icon-de{background-image:url("../assets/icons/codex/status-de.svg")}
+.fp-vital-label.fp-icon-integrity{background-image:url("../assets/icons/codex/status-integridade.svg")}
+.fp-gene-constellation-icon,.fp-gene-skill-pictogram{pointer-events:none;user-select:none}
+.fp-gene-constellation-icon{opacity:.95}
+.fp-gene-skill-pictogram{opacity:.94}
+.fp-gene-skill.is-locked .fp-gene-skill-pictogram{opacity:.54}
+.fp-gene-skill.is-selected .fp-gene-skill-pictogram{opacity:1}
+@media(max-width:650px){
+ .fp-vital-label.fp-icon-life,.fp-vital-label.fp-icon-de,.fp-vital-label.fp-icon-integrity{background-size:18px 18px;padding-left:24px}
+}
+
+/* Iconografia V2 — armas, elementos e inscrições Druídicas legíveis. */
+.fp-codex-icon{display:inline-block;width:27px;height:27px;min-width:27px;object-fit:contain;flex-shrink:0;vertical-align:middle}
+.fp-skill-heading,.fp-owned-heading,.fp-shop-label,.fp-inventory-name,.fp-gene-detail-heading{
+ display:inline-flex;align-items:center;gap:9px;min-width:0
+}
+.fp-skill-heading strong,.fp-shop-label strong,.fp-owned-heading strong{min-width:0}
+.fp-gene-detail-heading{margin:0 0 9px}
+.fp-gene-detail-heading .fp-codex-icon{width:34px;height:34px;min-width:34px}
+.fp-wiz-shop-item .fp-wiz-item-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fp-wiz-shop-item .fp-shop-label{flex:1}
+.fp-inventory-name{width:100%;min-width:0}
+.fp-inventory-name input{flex:1;min-width:0}
+.fp-element-icon{display:inline-flex;align-items:center;justify-content:center;color:inherit}
+.fp-element-icon .fp-codex-icon{width:34px;height:34px;min-width:34px}
+.fp-owned-gear .fp-owned-heading{display:flex}
+.fp-gene-skill.is-locked{opacity:.60}
+.fp-gene-skill.is-locked .fp-gene-node-label{opacity:.72}
+.fp-gene-skill.is-locked .fp-gene-skill-pictogram{opacity:1}
+.fp-gene-skill-pictogram{opacity:1}
+html[data-theme="light"] .fp-gene-skill-pictogram{filter:brightness(.68) contrast(1.1)}
+html:not([data-theme="light"]) .fp-gene-skill-pictogram{filter:brightness(1.18)}
+@media(max-width:560px){
+ .fp-codex-icon{width:24px;height:24px;min-width:24px}
+ .fp-element-icon .fp-codex-icon{width:30px;height:30px;min-width:30px}
+}
+
+/* Equipment UX v1 — filtros e listas de compra/inventário compactos. */
+.fp-equip-filters{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+.fp-equip-filters label{display:grid;gap:4px;color:var(--fp-muted);font-size:10px;min-width:130px;flex:1}
+.fp-equip-filters select{width:100%;min-width:0;min-height:34px;background:var(--fp-surface);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:8px;padding:6px;font-size:12px}
+.fp-filter-count{font-size:11px;color:var(--fp-muted);white-space:nowrap;padding:7px 0}
+.fp-shop-filters-wrap{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:4px 0 12px}
+.fp-shop-filters-wrap .fp-equip-filters{flex:1;min-width:min(320px,100%)}
+.fp-wiz-shop-catalog{gap:6px}
+.fp-shop-group-title{grid-column:1/-1;margin:12px 0 2px;color:var(--fp-gold);text-transform:uppercase;letter-spacing:.09em;font-size:10px}
+.fp-wiz-shop-item.fp-shop-compact{display:block;min-width:0;min-height:0;padding:0;margin:0;border-radius:8px}
+.fp-shop-compact .fp-shop-summary{display:grid;grid-template-columns:28px minmax(110px,1fr) minmax(120px,1.1fr) auto;gap:9px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none}
+.fp-shop-compact .fp-shop-summary::-webkit-details-marker{display:none}
+.fp-shop-compact .fp-shop-summary::marker{content:""}
+.fp-shop-compact .fp-shop-summary strong{font-size:12px;min-width:0}
+.fp-shop-compact .fp-shop-summary small{font-size:10px;line-height:1.4;color:var(--fp-muted);min-width:0}
+.fp-shop-compact .fp-shop-summary b{font-size:11px;color:var(--fp-gold);white-space:nowrap}
+.fp-shop-compact .fp-shop-expand{padding:9px 12px 12px 48px;border-top:1px solid var(--fp-stroke);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fp-shop-compact .fp-shop-expand p{font-size:11px;line-height:1.5;margin:0;flex:1;min-width:180px}
+.fp-shop-compact .fp-shop-expand button{background:var(--fp-raised);color:var(--fp-text);border:1px solid var(--fp-gold);border-radius:8px;padding:8px 11px;cursor:pointer}
+.fp-shop-compact .fp-shop-expand button:disabled{opacity:.48;cursor:not-allowed}
+.fp-inventory-filterbar{margin:12px 0}
+.fp-inventory-list{display:grid;gap:7px}
+.fp-inventory-list>.fp-shop-group-title{margin:13px 0 0}
+.fp-item.fp-item-compact{display:block;padding:0;min-width:0}
+.fp-item-compact .fp-item-summary{display:grid;grid-template-columns:28px minmax(110px,1fr) minmax(90px,1.4fr) auto;gap:9px;align-items:center;padding:10px;cursor:pointer;list-style:none}
+.fp-item-compact .fp-item-summary::-webkit-details-marker{display:none}
+.fp-item-compact .fp-item-summary::marker{content:""}
+.fp-item-compact .fp-item-summary strong{font-size:12px;min-width:0}
+.fp-item-compact .fp-item-summary small{font-size:10px;line-height:1.4;color:var(--fp-muted)}
+.fp-inventory-status{color:var(--fp-gold);font-size:10px;white-space:nowrap}
+.fp-item-compact .fp-item-editor{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,1fr) minmax(65px,.7fr) minmax(95px,1fr);gap:6px;align-items:center;border-top:1px solid var(--fp-stroke);padding:10px}
+.fp-owned-gear .fp-gear-main{color:var(--fp-gold);font-weight:650;font-size:11px}
+.fp-owned-gear .fp-owned-roll{justify-self:start;width:100%;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--fp-text);background:var(--fp-raised);border:1px solid var(--fp-gold);font-size:11px;font-weight:750}
+.fp-owned-gear .fp-owned-roll:disabled{border-color:var(--fp-stroke);cursor:not-allowed;opacity:.65}
+.fp-owned-gear .fp-owned-noroll{font-size:10px;color:var(--fp-muted)}
+.fp-owned-gear:has(.fp-owned-roll:not(:disabled)){border-color:var(--fp-gold)}
+@media(max-width:780px){
+ .fp-shop-compact .fp-shop-summary,.fp-item-compact .fp-item-summary{grid-template-columns:25px minmax(90px,1fr) auto}
+ .fp-shop-compact .fp-shop-summary small,.fp-item-compact .fp-item-summary small{grid-column:2/-1}
+ .fp-item-compact .fp-item-editor{grid-template-columns:minmax(0,1fr) minmax(70px,.7fr)}
+ .fp-equip-filters label{min-width:120px}
+}
+@media(max-width:440px){
+ .fp-shop-compact .fp-shop-summary,.fp-item-compact .fp-item-summary{gap:6px;padding:9px}
+ .fp-shop-compact .fp-shop-summary b{font-size:10px}
+ .fp-item-compact .fp-item-summary strong{font-size:11px}
+ .fp-shop-compact .fp-shop-expand{padding:10px;gap:6px}
+}
+
+.fp-owned-gear-action{width:100%;color:var(--fp-text);font:inherit;text-align:left;cursor:pointer}
+.fp-owned-gear-action:hover,.fp-owned-gear-action:focus-visible{border-color:var(--fp-gold);box-shadow:0 0 0 2px rgba(215,188,136,.14)}
+.fp-owned-gear-action .fp-owned-roll{display:block;text-align:center;padding:8px 10px;background:var(--fp-raised);color:var(--fp-gold);border:1px solid var(--fp-gold);border-radius:7px;font-size:11px;font-weight:750}
+
+
+/* 19/11/2026 — visão rápida dos sete recursos; detalhes ao toque/clique. */
+.fp-vitals{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:10px 0 15px}
+.fp-vital{min-width:0;min-height:108px;position:relative;gap:7px;padding:12px 10px;justify-content:flex-start}
+.fp-vital:has(.fp-vital-open[aria-expanded="true"]){border-color:var(--fp-gold)}
+.fp-vital-label{min-height:22px;align-items:center;justify-content:flex-start;gap:5px;letter-spacing:.055em;font-size:10px;overflow:visible}
+.fp-vital small{margin-top:auto;font-size:10px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.fp-vital strong{font-variant-numeric:tabular-nums}
+.fp-vital-basic>strong{font-size:clamp(17px,2vw,27px);line-height:1.1;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+.fp-vital-main{gap:2px}
+.fp-vital-main strong{font-size:clamp(16px,1.65vw,23px)}
+.fp-life-boxes{margin-top:1px}
+.fp-vital-open{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border:0;border-radius:12px;background:transparent;cursor:help;color:var(--fp-muted)}
+.fp-vital-open::after{content:"ⓘ";position:absolute;right:7px;top:8px;font-size:12px;line-height:1;color:var(--fp-muted);opacity:.65}
+.fp-vital-open:hover::after,.fp-vital-open[aria-expanded="true"]::after{color:var(--fp-gold);opacity:1}
+.fp-vital-open:focus-visible{outline:2px solid var(--fp-gold);outline-offset:3px}
+.fp-vital-main .fp-counter{position:relative;z-index:2;cursor:pointer}
+.fp-vital-tooltip{position:fixed;z-index:10000;box-sizing:border-box;width:min(355px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:15px 17px;border:1px solid var(--fp-gold);border-radius:12px;background:var(--fp-raised);color:var(--fp-text);box-shadow:0 14px 42px #0008;font-size:12px;line-height:1.55;text-align:left}
+.fp-vital-tooltip[hidden]{display:none}
+.fp-vital-tooltip strong{display:block;font:normal 20px/1.2 Georgia,serif;color:var(--fp-gold);margin-bottom:8px}
+.fp-vital-tooltip p{margin:7px 0}
+.fp-vital-tooltip-formula{padding:10px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:8px}
+.fp-vital-tooltip small{display:block;margin-top:9px;color:var(--fp-muted);line-height:1.5;font-size:10px}
+.fp-vital-label.fp-icon-courage,.fp-vital-label.fp-icon-movement,.fp-vital-label.fp-icon-load{background-repeat:no-repeat;background-position:left center;background-size:21px 21px;padding-left:28px}
+.fp-vital-label.fp-icon-courage{background-image:url("../assets/icons/codex/status-coragem.svg")}
+.fp-vital-label.fp-icon-movement{background-image:url("../assets/icons/codex/status-movimento.svg")}
+.fp-vital-label.fp-icon-load{background-image:url("../assets/icons/codex/status-peso.svg")}
+@media(max-width:1370px){.fp-vitals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1120px){
+ .fp-workspace{display:flex;flex-direction:column;gap:13px}
+ .fp-primary-column,.fp-side-column{width:100%;min-width:0}
+ .fp-side-column{order:-1;position:static}
+}
+@media(max-width:850px){.fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .fp-vitals{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .fp-vital{min-height:101px;padding:10px 9px}
+ .fp-vital-label{font-size:9px}
+ .fp-vital-label.fp-icon-courage,.fp-vital-label.fp-icon-movement,.fp-vital-label.fp-icon-load{background-size:18px 18px;padding-left:24px}
+ .fp-vital-main strong{font-size:19px}
+}
+
+/* Navegação bidirecional entre compositor e fontes quando ficam empilhados. */
+.fp-roll-jump{display:none}
+@media(max-width:1120px){
+ .fp-roll-jump{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:8px 12px;border:1px solid var(--fp-stroke);border-radius:8px;color:var(--fp-gold);background:var(--fp-deep);font-size:11px;font-weight:700;text-decoration:none}
+ .fp-roll-jump:hover,.fp-roll-jump:focus-visible{border-color:var(--fp-gold)}
+ #source-grid,#composer-panel{scroll-margin-top:15px}
+}
+
+
+/* 20/11/2026 — faixa compacta: apenas símbolos e valores; conceito no painel. */
+.fp-vitals{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin:8px 0 13px}
+.fp-vital{display:inline-flex;flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;min-width:0;min-height:0;max-width:100%;gap:6px;padding:7px 10px 7px 8px;border-radius:9px}
+.fp-vital-label,.fp-vital-label.fp-icon-courage,.fp-vital-label.fp-icon-movement,.fp-vital-label.fp-icon-load,.fp-vital-label.fp-icon-balance{display:block;flex:0 0 20px;width:20px;height:20px;min-height:20px;line-height:0;font-size:0;letter-spacing:0;color:transparent;overflow:hidden;padding:0;background-repeat:no-repeat;background-position:center;background-size:20px 20px}
+.fp-vital-label.fp-icon-balance{background-image:url("../assets/icons/codex/status-balanco.svg")}
+.fp-vital .fp-vital-main{flex:0 0 auto;justify-content:flex-start;gap:0}
+.fp-vital strong,.fp-vital .fp-vital-main strong,.fp-vital.fp-vital-basic>strong{display:inline-block;font:normal 17px/1.1 Georgia,serif;letter-spacing:-.02em;white-space:nowrap;overflow-wrap:normal;margin:0;color:var(--fp-text);font-variant-numeric:tabular-nums}
+.fp-vital .fp-counter,.fp-vital small,.fp-vital .fp-life-boxes,.fp-vital .fp-load-blocks{display:none}
+.fp-vital-open{border-radius:9px;cursor:pointer}
+.fp-vital-open::after{display:none}
+.fp-vital:hover{border-color:var(--fp-gold)}
+.fp-vital-tooltip{width:min(440px,calc(100vw - 24px));padding:17px 18px}
+.fp-vital-tooltip-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:9px}
+.fp-vital-tooltip-heading strong{margin-bottom:0}
+.fp-vital-tooltip-close{width:29px;height:29px;flex:none;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep);color:var(--fp-text);font-size:20px;line-height:1;cursor:pointer}
+.fp-vital-tooltip-close:hover,.fp-vital-tooltip-close:focus-visible{border-color:var(--fp-gold);color:var(--fp-gold)}
+.fp-vital-tooltip-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid var(--fp-stroke);background:var(--fp-deep);border-radius:8px}
+.fp-vital-tooltip-actions strong{margin:0 auto 0 0;color:var(--fp-text);font:normal 19px/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.fp-vital-tooltip-actions .fp-counter{display:block;position:static;z-index:auto;min-width:32px;min-height:32px;cursor:pointer}
+@media(max-width:600px){
+ .fp-vitals{display:flex;flex-wrap:wrap;gap:5px}
+ .fp-vital{flex:0 0 auto;min-width:0;min-height:0;gap:5px;padding:6px 8px}
+ .fp-vital-label,.fp-vital-label.fp-icon-courage,.fp-vital-label.fp-icon-movement,.fp-vital-label.fp-icon-load,.fp-vital-label.fp-icon-balance{flex-basis:18px;width:18px;height:18px;min-height:18px;font-size:0;background-size:18px 18px;padding:0}
+ .fp-vital strong,.fp-vital .fp-vital-main strong,.fp-vital.fp-vital-basic>strong{font-size:16px}
+}
+
+/* Sobrescreve também as regras antigas de padding lateral dos ícones. */
+.fp-vital .fp-vital-label{padding:0;background-size:20px 20px;background-position:center center}
+.fp-vital-tooltip-source{display:inline-block;margin-top:11px;color:var(--fp-gold);font-size:11px;font-weight:700;text-underline-offset:3px}
+.fp-vital-tooltip-source:hover,.fp-vital-tooltip-source:focus-visible{color:var(--fp-text)}
+@media(max-width:600px){.fp-vital .fp-vital-label{padding:0;background-size:18px 18px}}
+
+
+/* 20/11/2026 — aptidões e perícias à esquerda, rolador à direita durante toda a montagem. */
+@media(min-width:981px){
+ .fp-workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,29vw,370px);grid-template-rows:auto auto;column-gap:12px;row-gap:13px;align-items:start}
+ .fp-workspace>.fp-primary-column{grid-column:1;grid-row:1;width:auto;min-width:0;order:0}
+ .fp-workspace>.fp-side-column{grid-column:2;grid-row:1/span 2;width:auto;min-width:0;position:sticky;top:12px;align-self:start;order:0;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
+ .fp-workspace>#play-talents{grid-column:1;grid-row:2;min-width:0;margin-bottom:0}
+ .fp-workspace .fp-source-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .fp-workspace .fp-roll-jump{display:none}
+}
+@media(min-width:981px) and (max-width:1370px){
+ .fp-workspace>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .fp-workspace>#play-talents .fp-play-talent-grid>div:last-child{grid-column:1/-1}
+}
+@media(max-width:980px){
+ .fp-workspace{display:flex;flex-direction:column;gap:12px}
+ .fp-workspace>.fp-primary-column{order:0;width:100%;min-width:0}
+ .fp-workspace>.fp-side-column{order:1;width:100%;min-width:0;position:static;max-height:none;overflow:visible}
+ .fp-workspace>#play-talents{order:2;width:100%;min-width:0;margin:0}
+ .fp-workspace .fp-roll-jump{display:inline-flex}
+}
+
+/* Ao evoluir as aptidões, usar toda a largura: o compositor só existe no modo Jogar. */
+@media(min-width:981px){
+ .fp-editing-sources .fp-workspace{display:block}
+ .fp-editing-sources .fp-workspace>.fp-primary-column{display:block;width:100%}
+ .fp-editing-sources .fp-workspace>.fp-side-column{display:none}
+}
+
+
+/* 20/11/2026 — hierarquia dos indicadores: quatro vitais, três utilitários. */
+.fp-vitals{display:flex;flex-wrap:wrap;gap:9px 15px;align-items:center;justify-content:flex-start;margin:8px 0 13px}
+.fp-vitals-primary,.fp-vitals-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}
+.fp-vitals-secondary{gap:6px;border-left:1px solid var(--fp-stroke);padding-left:13px}
+.fp-vitals-primary .fp-vital{min-height:51px;padding:8px 11px 8px 9px;gap:9px}
+.fp-vitals-primary .fp-vital .fp-vital-label{width:32px;height:32px;min-height:32px;flex:0 0 32px;padding:0;background-size:32px 32px;background-position:center}
+.fp-vitals-primary .fp-vital strong,
+.fp-vitals-primary .fp-vital .fp-vital-main strong,
+.fp-vitals-primary .fp-vital.fp-vital-basic>strong{font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+.fp-vitals-primary .fp-life-vital,.fp-vitals-primary .fp-armor-integrity-vital{border-color:color-mix(in srgb,var(--fp-gold) 42%,var(--fp-stroke))}
+.fp-vitals-primary .fp-movement-vital{border-color:color-mix(in srgb,var(--fp-a) 50%,var(--fp-stroke))}
+.fp-vitals-secondary .fp-vital{min-height:36px;padding:6px 9px;gap:6px}
+.fp-vitals-secondary .fp-vital .fp-vital-label{width:20px;height:20px;min-height:20px;flex:0 0 20px;padding:0;background-size:20px 20px;background-position:center}
+.fp-vitals-secondary .fp-vital strong,
+.fp-vitals-secondary .fp-vital .fp-vital-main strong,
+.fp-vitals-secondary .fp-vital.fp-vital-basic>strong{font-size:16px;line-height:1.1;margin:0;white-space:nowrap}
+.fp-vital-label.fp-icon-inventory{background-image:url("../assets/icons/codex/status-inventario.svg")}
+button.fp-vital-inventory{position:relative;cursor:pointer;appearance:none;font:inherit;color:var(--fp-text)}
+.fp-vital-inventory-text{color:var(--fp-gold);font-size:12px;line-height:1;font-weight:750;white-space:nowrap}
+button.fp-vital-inventory:hover,button.fp-vital-inventory:focus-visible{border-color:var(--fp-gold);background:var(--fp-raised);outline-offset:2px}
+@media(max-width:1020px){
+ .fp-vitals{align-items:flex-start;flex-direction:column;gap:7px}
+ .fp-vitals-secondary{border-left:0;padding-left:0}
+}
+@media(max-width:600px){
+ .fp-vitals-primary,.fp-vitals-secondary{gap:5px}
+ .fp-vitals-primary .fp-vital{min-height:45px;padding:7px 9px 7px 7px;gap:7px}
+ .fp-vitals-primary .fp-vital .fp-vital-label{width:26px;height:26px;min-height:26px;flex-basis:26px;background-size:26px 26px}
+ .fp-vitals-primary .fp-vital strong,
+ .fp-vitals-primary .fp-vital .fp-vital-main strong,
+ .fp-vitals-primary .fp-vital.fp-vital-basic>strong{font-size:21px}
+ .fp-vitals-secondary .fp-vital{min-height:34px;padding:6px 8px}
+ .fp-vitals-secondary .fp-vital .fp-vital-label{width:19px;height:19px;min-height:19px;flex-basis:19px;background-size:19px 19px}
+}
+
+
+/* 20/11/2026 — Ações rápidas na parte superior, antes da seleção das aptidões. */
+.fp-primary-column>#play-talents{margin:0 0 15px;padding:12px 14px 14px}
+.fp-primary-column>#play-talents>.fp-panel-heading{margin:0 0 10px}
+.fp-primary-column>#play-talents>.fp-panel-heading h3{font-size:21px}
+.fp-primary-column>#play-talents>.fp-panel-heading small{font-size:10px}
+.fp-primary-column>#play-talents .fp-play-talent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.fp-primary-column>#play-talents .fp-play-talent-grid>div{min-width:0}
+.fp-primary-column>#play-talents .fp-play-talent-grid h4{font-size:10px;letter-spacing:.06em;margin:0 0 7px}
+.fp-primary-column>#play-talents .fp-owned-list,.fp-primary-column>#play-talents .fp-owned-elements{display:flex;flex-direction:column;gap:5px;max-height:154px;overflow-y:auto;scrollbar-width:thin;padding-right:3px}
+.fp-primary-column>#play-talents .fp-action-skill,.fp-primary-column>#play-talents .fp-action-weapon,.fp-primary-column>#play-talents .fp-action-inventory,.fp-primary-column>#play-talents .fp-element-prep{display:flex;min-width:0;width:100%;min-height:42px;gap:6px;align-items:center;justify-content:space-between;padding:8px 9px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep);color:var(--fp-text);text-align:left;font:inherit;font-size:11px}
+.fp-primary-column>#play-talents .fp-action-skill,.fp-primary-column>#play-talents .fp-action-inventory,.fp-primary-column>#play-talents .fp-action-weapon:not(.is-unavailable),.fp-primary-column>#play-talents .fp-element-prep{cursor:pointer}
+.fp-primary-column>#play-talents .fp-action-skill:hover,.fp-primary-column>#play-talents .fp-action-weapon:not(.is-unavailable):hover,.fp-primary-column>#play-talents .fp-action-inventory:hover,.fp-primary-column>#play-talents .fp-element-prep:hover,
+.fp-primary-column>#play-talents .fp-action-skill:focus-visible,.fp-primary-column>#play-talents .fp-action-weapon:focus-visible,.fp-primary-column>#play-talents .fp-action-inventory:focus-visible,.fp-primary-column>#play-talents .fp-element-prep:focus-visible{border-color:var(--fp-gold);background:var(--fp-raised);outline-offset:1px}
+.fp-primary-column>#play-talents .fp-owned-heading{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1}
+.fp-primary-column>#play-talents .fp-owned-heading strong{min-width:0;font-size:11px;white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+.fp-primary-column>#play-talents .fp-owned-heading .fp-codex-icon{width:24px;height:24px;min-width:24px}
+.fp-primary-column>#play-talents .fp-action-hint,.fp-primary-column>#play-talents .fp-action-weapon small,.fp-primary-column>#play-talents .fp-element-prep small{font-size:9px;line-height:1.2;color:var(--fp-gold);font-weight:700;white-space:normal;text-align:right;max-width:76px;flex-shrink:0}
+.fp-primary-column>#play-talents .fp-action-weapon.is-unavailable{opacity:.65;cursor:default}
+.fp-primary-column>#play-talents .fp-owned-empty{font-size:10px;padding:8px;min-height:42px}
+.fp-primary-column>#play-talents .fp-element-prep .fp-element-icon{display:inline-flex;flex:0 0 25px}
+.fp-primary-column>#play-talents .fp-element-prep .fp-element-icon .fp-codex-icon{width:25px;height:25px;min-width:25px}
+.fp-primary-column>#play-talents .fp-element-prep>span:nth-child(2){flex:1;min-width:0;font-size:11px}
+.fp-primary-column>#play-talents .fp-owned-crystal{padding:8px}
+.fp-actions-hemo{margin-top:11px;border:1px solid var(--fp-stroke);border-radius:9px;padding:0 10px;background:var(--fp-deep)}
+.fp-actions-hemo>summary{cursor:pointer;padding:10px 2px;color:var(--fp-gold);font-size:11px;font-weight:750}
+.fp-actions-hemo .fp-hemo-panel{margin:8px 0 12px}
+@media(max-width:1170px){.fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fp-primary-column>#play-talents .fp-play-talent-grid>div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.fp-primary-column>#play-talents{padding:11px}.fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:1fr}.fp-primary-column>#play-talents .fp-play-talent-grid>div:last-child{grid-column:auto}.fp-primary-column>#play-talents .fp-owned-list,.fp-primary-column>#play-talents .fp-owned-elements{max-height:118px}}
+
+/* Inventário: posses primeiro, Bolsa VT à parte, carga detalhada e loja recolhidas. */
+.fp-inventory-panel{padding:17px}
+.fp-inventory-heading{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.fp-inventory-heading>div{flex:1;min-width:160px}
+.fp-inventory-stats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.fp-inventory-stats>div{min-width:110px;display:flex;flex-direction:column;gap:4px;padding:10px 13px;border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-deep)}
+.fp-inventory-stats small{font-size:9px;letter-spacing:.07em;color:var(--fp-muted);font-weight:800}
+.fp-inventory-stats strong{font-size:16px;color:var(--fp-gold);font-variant-numeric:tabular-nums}
+.fp-inventory-load-summary{margin:0 0 14px;padding:0 2px}
+.fp-inventory-load-summary .fp-load-caption{margin-top:5px;font-size:10px}
+.fp-inventory-owned{border:1px solid var(--fp-stroke);background:var(--fp-deep);border-radius:12px;padding:15px;margin:12px 0}
+.fp-inventory-section-heading{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.fp-inventory-section-heading h4{margin:0;color:var(--fp-gold);font-size:16px;line-height:1.2}
+.fp-inventory-section-heading small{font-size:11px;line-height:1.5;color:var(--fp-muted)}
+.fp-inventory-owned .fp-inventory-filterbar{margin:0 0 11px}
+.fp-inventory-owned .fp-inventory-list{display:grid;gap:5px}
+.fp-inventory-owned .fp-item.fp-item-compact{background:var(--fp-surface);border:1px solid var(--fp-stroke);border-radius:7px}
+.fp-inventory-owned .fp-item-compact .fp-item-summary{grid-template-columns:29px minmax(135px,1.1fr) minmax(120px,1.8fr) minmax(60px,auto);gap:12px;align-items:center;padding:8px 12px}
+.fp-inventory-owned .fp-item-compact .fp-item-summary strong{font-size:12px}
+.fp-inventory-owned .fp-item-compact .fp-item-summary small{font-size:10px}
+.fp-inventory-owned .fp-shop-group-title{margin:14px 0 2px;font-size:10px}
+.fp-inventory-rules{margin-top:13px;border-top:1px solid var(--fp-stroke);padding-top:10px}
+.fp-inventory-rules summary{font-size:11px;color:var(--fp-muted);cursor:pointer}
+.fp-inventory-rules .fp-footnote{margin:10px 0 0;line-height:1.6}
+.fp-inventory-panel .fp-inventory-purse{margin:12px 0;gap:9px;padding:15px;background:var(--fp-deep)}
+.fp-inventory-purse .fp-trade-heading{display:flex;align-items:center;gap:9px}
+.fp-inventory-purse .fp-trade-balance{background:var(--fp-surface);padding:7px 12px;border:1px solid var(--fp-gold);border-radius:9px}
+.fp-inventory-purse .fp-trade-balance strong{font-size:23px}
+.fp-inventory-purse .fp-trade-wallet{gap:5px}
+.fp-inventory-purse .fp-trade-token{padding:7px 10px;background:var(--fp-surface)}
+.fp-inventory-purse .fp-trade-distribute{margin-top:5px}
+.fp-inventory-collect{border-top:1px solid var(--fp-stroke);padding-top:10px;margin-top:2px}
+.fp-inventory-collect>summary{cursor:pointer;font-size:11px;color:var(--fp-gold);font-weight:700}
+.fp-inventory-collect .fp-trade-collect{margin-top:10px}
+.fp-inventory-capacity,.fp-inventory-store{border:1px solid var(--fp-stroke);border-radius:12px;background:var(--fp-deep);margin:12px 0;overflow:hidden}
+.fp-inventory-capacity>summary,.fp-inventory-store>summary{display:flex;flex-direction:column;gap:4px;list-style:none;cursor:pointer;position:relative;padding:16px 40px 16px 16px;color:var(--fp-gold);font-size:15px;font-weight:800}
+.fp-inventory-capacity>summary::-webkit-details-marker,.fp-inventory-store>summary::-webkit-details-marker{display:none}
+.fp-inventory-capacity>summary::after,.fp-inventory-store>summary::after{content:"+";font-size:20px;position:absolute;right:17px;top:14px;color:var(--fp-gold)}
+.fp-inventory-capacity[open]>summary::after,.fp-inventory-store[open]>summary::after{content:"−"}
+.fp-inventory-capacity>summary small,.fp-inventory-store>summary small{font-size:11px;color:var(--fp-muted);line-height:1.4;font-weight:400}
+.fp-inventory-capacity[open]>summary,.fp-inventory-store[open]>summary{border-bottom:1px solid var(--fp-stroke)}
+.fp-inventory-capacity .fp-cargo-panel{margin:14px;padding:13px}
+.fp-inventory-store-content{padding:16px;display:grid;gap:14px}
+.fp-inventory-store-content .fp-trade-shop{border:1px solid var(--fp-stroke);border-radius:9px;padding:12px}
+.fp-inventory-store-focus{border-top:1px solid var(--fp-stroke);padding-top:13px}
+@media(max-width:730px){.fp-inventory-owned .fp-item-compact .fp-item-summary{grid-template-columns:26px minmax(90px,1fr) auto;gap:7px}.fp-inventory-owned .fp-item-compact .fp-item-summary small{grid-column:2/-1}.fp-inventory-owned{padding:10px}.fp-inventory-stats>div{flex:1;min-width:94px}.fp-inventory-panel{padding:12px}.fp-inventory-purse .fp-trade-heading{align-items:stretch}}
+
+
+/* Subnavegação: bagagens, poder de troca e compras são telas distintas. */
+.fp-inventory-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 14px;margin:4px 0 13px;border-bottom:1px solid var(--fp-stroke)}
+.fp-inventory-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:9px 13px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep);color:var(--fp-muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.fp-inventory-tabs button span{font-size:16px;color:var(--fp-gold)}
+.fp-inventory-tabs button:hover,.fp-inventory-tabs button:focus-visible{border-color:var(--fp-gold);outline-offset:2px}
+.fp-inventory-tabs button.active,.fp-inventory-tabs button[aria-current="page"]{border-color:var(--fp-gold);color:var(--fp-text);background:var(--fp-raised);box-shadow:inset 0 -2px var(--fp-gold)}
+.fp-inventory-pane{min-width:0}
+.fp-inventory-pane[hidden]{display:none!important}
+.fp-inventory-pane[data-inventory-pane="bag"] .fp-inventory-owned{margin:10px 0}
+.fp-inventory-pane[data-inventory-pane="wallet"]>.fp-inventory-purse{margin:0}
+.fp-inventory-pane[data-inventory-pane="shop"]>.fp-inventory-store{margin:0}
+.fp-inventory-pane[data-inventory-pane="shop"]>.fp-inventory-store .fp-trade-panel select,
+.fp-inventory-pane[data-inventory-pane="shop"] select,
+.fp-inventory-pane[data-inventory-pane="shop"] input{min-width:0;max-width:100%;width:100%;min-height:36px;padding:7px 9px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-raised);color:var(--fp-text);font-size:12px}
+.fp-inventory-pane[data-inventory-pane="shop"] .fp-trade-shop-grid{gap:9px}
+.fp-inventory-stone-owned{font-size:11px;color:var(--fp-muted);line-height:1.5}
+@media(max-width:570px){.fp-inventory-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.fp-inventory-tabs button{justify-content:center;font-size:10px;padding:8px 6px;gap:4px}.fp-inventory-tabs button span{font-size:13px}}
+
+
+/* 20/11/2026 · Conjuração livre: elemento, Grau, fonte e aceleração dentro de Ações. */
+.fp-magic-action{min-width:0;display:grid;gap:7px;align-content:start}
+.fp-magic-actions{display:grid;gap:6px;min-width:0}
+.fp-magic-action .fp-magic-element-list{display:flex;gap:5px}
+.fp-primary-column>#play-talents .fp-magic-action .fp-owned-elements{
+ display:flex;flex-flow:row wrap;align-content:flex-start;gap:5px;max-height:none;overflow:visible;padding:0
+}
+.fp-primary-column>#play-talents .fp-magic-element{
+ display:inline-flex;align-items:center;justify-content:center;min-height:30px;max-width:100%;
+ padding:6px 9px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep);
+ color:var(--fp-text);font-size:10px;font-weight:650;cursor:pointer
+}
+.fp-primary-column>#play-talents .fp-magic-element.selected,
+.fp-primary-column>#play-talents .fp-magic-element[aria-pressed="true"]{
+ border-color:var(--fp-gold);background:var(--fp-raised);color:var(--fp-gold)
+}
+.fp-primary-column>#play-talents .fp-magic-element:hover,.fp-primary-column>#play-talents .fp-magic-element:focus-visible{
+ border-color:var(--fp-gold);outline-offset:2px
+}
+.fp-primary-column>#play-talents .fp-action-cast{width:100%;padding:9px 10px;border:1px solid var(--fp-gold);border-radius:9px;background:var(--fp-raised);color:var(--fp-gold);font-weight:750;font-size:12px;cursor:pointer;text-align:center}
+.fp-primary-column>#play-talents .fp-action-cast:hover,.fp-primary-column>#play-talents .fp-action-cast:focus-visible{
+ box-shadow:0 0 0 2px rgba(215,188,136,.14);outline-offset:2px
+}
+.fp-primary-column>#play-talents .fp-magic-config{display:grid;gap:6px;min-width:0}
+.fp-magic-config label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:10px;color:var(--fp-muted);font-weight:650}
+.fp-magic-config select{width:100%;min-width:0;padding:7px 8px;border:1px solid var(--fp-stroke);background:var(--fp-deep);color:var(--fp-text);font-size:11px;border-radius:7px}
+.fp-magic-config .fp-magic-check{display:flex;flex-direction:row;gap:7px;align-items:flex-start;line-height:1.4;color:var(--fp-text);cursor:pointer}
+.fp-magic-check input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:var(--fp-gold)}
+.fp-magic-check:has(input:disabled){opacity:.5;cursor:default}
+.fp-magic-note{font-size:10px;color:var(--fp-muted);line-height:1.5}
+.fp-magic-composer{border:1px solid var(--fp-stroke);border-radius:9px;padding:12px;margin:9px 0;background:var(--fp-deep);display:grid;gap:6px}
+.fp-magic-composer strong{font-size:13px;color:var(--fp-gold)}
+.fp-magic-composer small,.fp-magic-composer p{font-size:11px;line-height:1.45;color:var(--fp-muted);margin:0}
+.fp-focus-charge-editor{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.fp-focus-charge-editor label{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.fp-focus-charge-editor select{max-width:140px}
+.fp-focus-charge-editor input{max-width:62px}
+.fp-focus-charge-editor button{min-height:29px;font-size:10px}
+.fp-focus-charge-editor small{flex:0 0 100%;font-size:10px;line-height:1.5;color:var(--fp-muted)}
+@media(max-width:600px){.fp-magic-config{grid-template-columns:1fr}.fp-primary-column>#play-talents .fp-magic-element{min-height:32px}}
+
+
+/* Ações v2: duas faixas horizontais compactas; controles de magia no compositor. */
+.fp-primary-column>#play-talents{padding:13px 14px;margin-bottom:14px}
+.fp-primary-column>#play-talents .fp-panel-heading{margin-bottom:9px}
+.fp-primary-column>#play-talents .fp-play-talent-grid{
+ display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;column-gap:16px;row-gap:8px
+}
+.fp-primary-column>#play-talents .fp-play-talent-grid>div:last-child{grid-column:auto}
+.fp-primary-column>#play-talents .fp-play-talent-grid h4{
+ flex:0 0 100%;margin:0 0 2px;font-size:10px;letter-spacing:.055em
+}
+.fp-primary-column>#play-talents .fp-magic-action,.fp-primary-column>#play-talents .fp-weapons-action{
+ display:flex;flex-flow:row wrap;align-content:flex-start;gap:6px;min-width:0
+}
+.fp-primary-column>#play-talents .fp-magic-actions{display:flex;flex:0 0 auto;gap:5px}
+.fp-primary-column>#play-talents .fp-action-cast{
+ display:inline-flex;width:auto;align-items:center;justify-content:center;min-height:36px;
+ padding:7px 10px;line-height:1.2;white-space:nowrap;font-size:11px
+}
+.fp-primary-column>#play-talents .fp-magic-action .fp-owned-elements{
+ display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;
+ overflow:visible;gap:5px;max-height:none;padding:0
+}
+.fp-primary-column>#play-talents .fp-magic-element{min-height:36px;padding:6px 9px;font-size:11px}
+.fp-primary-column>#play-talents .fp-magic-element .fp-element-icon .fp-codex-icon{height:20px;width:20px}
+.fp-primary-column>#play-talents .fp-weapons-action .fp-owned-list{
+ display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-width:0
+}
+.fp-primary-column>#play-talents .fp-action-weapon{
+ flex:0 1 auto;display:flex;align-items:center;gap:7px;min-height:36px;
+ width:auto;max-width:100%;padding:7px 10px
+}
+.fp-primary-column>#play-talents .fp-action-weapon .fp-owned-heading{min-width:0}
+.fp-primary-column>#play-talents .fp-action-weapon small{font-size:10px}
+.fp-primary-column>#play-talents .fp-action-inventory{min-height:36px}
+.fp-primary-column>#play-talents .fp-actions-hemo{margin-top:10px}
+
+.fp-evolution-skills{margin-top:20px;padding:12px 14px;border:1px solid var(--fp-stroke);
+ background:var(--fp-deep);border-radius:10px}
+.fp-evolution-skills>summary{cursor:pointer;font-size:13px;font-weight:750;color:var(--fp-text);
+ display:flex;align-items:center;gap:9px;list-style:none}
+.fp-evolution-skills>summary::-webkit-details-marker{display:none}
+.fp-evolution-skills>summary::before{content:"▸";color:var(--fp-gold)}
+.fp-evolution-skills[open]>summary::before{content:"▾"}
+.fp-evolution-skills>p{margin:10px 0;color:var(--fp-muted)}
+.fp-evolution-skills .fp-owned-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fp-quick-skill{background:var(--fp-raised);border:1px solid var(--fp-stroke);border-radius:9px;min-width:0;padding:8px}
+.fp-quick-skill summary{display:flex;gap:8px;align-items:center;list-style:none;cursor:pointer;font-size:11px}
+.fp-quick-skill summary::-webkit-details-marker{display:none}
+.fp-quick-skill summary::after{content:"▸";color:var(--fp-gold);margin-left:auto}
+.fp-quick-skill[open] summary::after{content:"▾"}
+.fp-quick-skill summary .fp-codex-icon{width:23px;height:23px;flex:none}
+.fp-quick-skill p{margin:8px 0;line-height:1.55;font-size:11px;color:var(--fp-muted)}
+.fp-quick-skill button{font-size:10px;min-height:28px}
+
+#composer-content .fp-magic-composer{padding:10px 11px;margin:9px 0;gap:8px}
+#composer-content .fp-magic-config{display:grid;grid-template-columns:1fr;gap:9px}
+#composer-content .fp-magic-config label{font-size:11px}
+#composer-content .fp-magic-config select{min-height:38px;font-size:12px}
+#composer-content .fp-magic-config .fp-magic-check{display:flex;flex-direction:row;align-items:flex-start}
+#composer-content .fp-magic-note{font-size:10px;line-height:1.55}
+@media(max-width:640px){
+ .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:1fr;gap:12px}
+ .fp-primary-column>#play-talents .fp-magic-action .fp-owned-elements{flex:1 1 auto}
+ .fp-evolution-skills .fp-owned-list{grid-template-columns:1fr}
+}
+
+
+/* Ícones elementais: manter a mesma iconografia de Perícias nos atalhos e no rolador. */
+.fp-primary-column>#play-talents .fp-magic-element{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.fp-primary-column>#play-talents .fp-magic-element .fp-element-icon,
+#composer-content .fp-magic-heading .fp-element-icon{
+ display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 20px;width:20px;height:20px;min-width:20px;min-height:20px;
+}
+.fp-primary-column>#play-talents .fp-magic-element .fp-element-icon .fp-codex-icon,
+#composer-content .fp-magic-heading .fp-element-icon .fp-codex-icon{
+ display:block;width:20px;height:20px;min-width:20px;min-height:20px;object-fit:contain;
+}
+.fp-primary-column>#play-talents .fp-magic-element .fp-element-label{
+ display:inline-block;line-height:1.15;white-space:nowrap;
+}
+#composer-content .fp-magic-composer .fp-magic-heading{
+ display:flex;align-items:center;gap:8px;
+}
+
+
+/* Codex Genético: pictogramas brancos dentro dos nós coloridos (verde, azul e roxo).
+   Aplica-se somente ao <image> do nó; não altera SVGs usados em outros locais.
+   Nós bloqueados conservam o aspecto atenuado já definido acima. */
+.fp-gene-skill:is(.is-owned,.is-available,.is-potential) .fp-gene-skill-pictogram{
+ filter:brightness(0) invert(1);
+ opacity:1;
+}
+
+
+.fp-round-budget,.fp-companion-panel{display:grid;gap:8px;margin:10px 0;padding:12px;border-radius:10px}
+.fp-companion-panel[hidden]{display:none!important}
+.fp-companion-panel label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;line-height:1.5}
+.fp-companion-panel label input:not([type=checkbox]),.fp-companion-panel select{max-width:240px;min-height:32px}
+.fp-round-budget button{width:max-content;max-width:100%}
+@media(max-width:640px){.fp-companion-panel label{align-items:flex-start;flex-direction:column}}
+
+/* Carga projetada na compra: informa sem bloquear escolhas de equipamento. */
+.fp-purchase-load{display:grid;gap:4px;min-width:180px;padding:10px 12px;margin:8px 0;border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-raised);line-height:1.45}
+.fp-purchase-load strong{font-size:12px;color:var(--fp-text)}
+.fp-purchase-load small{font-size:11px;color:var(--fp-muted)}
+.fp-purchase-load span{font-size:11px;color:var(--fp-muted)}
+.fp-purchase-load-heavy{border-color:var(--fp-gold)}
+.fp-purchase-load-heavy span,.fp-shop-weight-risk.is-heavy{color:var(--fp-gold)}
+.fp-purchase-load-over{border-color:#c76754;background:var(--fp-raised)}
+.fp-purchase-load-over span,.fp-shop-weight-risk.is-over{color:#e28f7c;font-weight:700}
+.fp-shop-weight-risk{display:block;margin-top:3px}
+.fp-trade-load-preview{margin:4px 0 9px}
+.fp-trade-load-preview>.fp-purchase-load{margin-top:0}
+.fp-shop-compact .fp-purchase-load{flex-basis:100%;margin:0}
+@media(max-width:740px){.fp-shop-compact .fp-shop-expand{padding-left:12px}.fp-shop-compact .fp-purchase-load{width:100%}}
+
+/* O cabeçalho da Ficha utiliza a mesma navegação das páginas do portal. */
+.fp-body .fp-site-header .site-nav a{color:var(--muted)}
+.fp-body .fp-site-header .site-nav a.active,.fp-body .fp-site-header .site-nav a:hover{color:var(--ink)}
+.fp-body .fp-site-header .theme-toggle{font:700 .77rem Inter,"Segoe UI",sans-serif;white-space:nowrap}
+.fp-body .fp-site-header .fp-sound-toggle{font-size:11px;padding:8px 10px;margin-left:5px;white-space:nowrap}
+.fp-body .fp-site-header .site-nav.open{background:var(--surface)}
+.fp-npc-embed-toolbar[hidden]{display:none!important}
+.fp-npc-embed-toolbar{position:static;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:14px;
+ padding:12px 16px;margin:0 0 8px;border:1px solid var(--fp-stroke);border-radius:0 0 13px 13px;background:var(--fp-surface);
+ box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.fp-npc-embed-toolbar>div:first-child{display:grid;gap:4px;min-width:0}
+.fp-npc-embed-toolbar strong{font-size:13px;color:var(--fp-gold)}
+.fp-npc-embed-toolbar small{font-size:11px;color:var(--fp-muted)}
+.fp-npc-embed-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:end}
+.fp-npc-embed-actions button{white-space:nowrap}
+.fp-body.fp-npc-embedded .fp-site-header,.fp-body.fp-npc-embedded .fp-page-label,
+.fp-body.fp-npc-embedded .fp-player-sheets{display:none!important}
+.fp-body.fp-npc-embedded .fp-shell{max-width:none;padding:0 clamp(8px,2vw,22px) 35px}
+.fp-body.fp-npc-embedded .fp-wizard{margin:0}
+@media(max-width:650px){
+ .fp-npc-embed-toolbar{position:static;padding:10px;flex-direction:column;align-items:stretch}
+ .fp-npc-embed-actions{width:100%;justify-content:stretch}
+ .fp-npc-embed-actions button{flex:1;min-width:125px}
+ .fp-body.fp-npc-embedded .fp-wizard-intro{padding:10px 12px}
+}
+
+.fp-npc-embed-bottom[hidden]{display:none!important}
+.fp-npc-embed-bottom{display:none}
+.fp-body.fp-npc-embedded .fp-npc-embed-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:15px;margin:12px 0;border:1px solid var(--fp-gold);background:var(--fp-raised);border-radius:12px}
+.fp-npc-embed-bottom span{font-size:12px;color:var(--fp-text)}
+@media(max-width:650px){.fp-body.fp-npc-embedded .fp-npc-embed-bottom{flex-direction:column;align-items:stretch}
+ .fp-npc-embed-bottom button{width:100%}}
+
+/* Inventário compacto: ícones e tooltip flutuante, sem expandir os espaços. */
+.fp-hand-panel{border:1px solid var(--fp-stroke);border-radius:8px;padding:6px 8px;margin:0 0 10px;background:var(--fp-surface)}
+.fp-hand-row{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;border-radius:6px}.fp-hand-row+.fp-hand-row{margin-top:3px}
+.fp-hand-label{display:flex;align-items:center;gap:5px;min-width:132px;white-space:nowrap}.fp-hand-label strong{font-size:11px;color:var(--fp-gold)}.fp-hand-label small{font-size:10px;color:var(--fp-muted)}
+.fp-hand-grid,.fp-quick-grid{display:flex;align-items:center;gap:4px}
+.fp-hand-slot{display:grid;place-items:center;box-sizing:border-box;width:30px;height:30px;padding:3px;flex:none;border:1px solid var(--fp-stroke);border-radius:5px;background:var(--fp-deep);color:var(--fp-text)}
+.fp-hand-slot.is-occupied{cursor:grab}.fp-hand-slot.is-occupied:active{cursor:grabbing}.fp-hand-slot.is-occupied:hover,.fp-hand-slot.is-occupied:focus-visible{border-color:var(--fp-gold);background:var(--fp-raised);outline-offset:2px}
+.fp-hand-slot img,.fp-hand-slot svg{width:21px;height:21px;object-fit:contain;pointer-events:none}.fp-hand-slot.is-free{border-style:dashed;background:transparent}.fp-hand-slot.is-linked{border-style:double;opacity:.8}
+.fp-hand-note{font-size:10px;color:var(--fp-muted);margin:4px 0 0;line-height:1.3;border-radius:4px}.fp-hand-drop-label{display:none}
+.fp-inventory-dragging .fp-hand-instruction{display:none}.fp-inventory-dragging .fp-hand-drop-label{display:inline}.fp-inventory-dragging .fp-hand-note{padding:5px;border:1px dashed var(--fp-stroke)}
+.fp-inventory-drop-ready{outline:1px dashed var(--fp-gold);outline-offset:2px}.fp-inventory-drop-over{background:var(--fp-raised);outline:2px solid var(--fp-gold)}
+.fp-item-summary[data-inventory-drag]{cursor:grab}.fp-item-summary[data-inventory-drag]:active{cursor:grabbing}
+.fp-hand-tooltip{position:fixed;z-index:10001;box-sizing:border-box;width:min(320px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:12px;border:1px solid var(--fp-gold);border-radius:9px;background:var(--fp-raised);color:var(--fp-text);box-shadow:0 10px 28px #0008;font-size:12px;line-height:1.45;text-align:left;pointer-events:none}.fp-hand-tooltip[hidden]{display:none}.fp-hand-tooltip.is-pinned{pointer-events:auto}
+.fp-hand-tooltip-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.fp-hand-tooltip-heading strong{font-size:15px;color:var(--fp-gold)}.fp-hand-tooltip-heading button{width:32px;height:32px;border:1px solid var(--fp-stroke);border-radius:5px;background:var(--fp-deep);color:var(--fp-text);cursor:pointer;font-size:20px}
+.fp-hand-tooltip p{margin:5px 0}.fp-hand-tooltip small{color:var(--fp-muted)}.fp-hand-actions{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.fp-hand-actions button{min-height:36px;padding:5px 8px;font-size:11px;white-space:normal}
+@media(pointer:coarse){.fp-hand-slot{width:42px;height:42px}.fp-hand-slot img,.fp-hand-slot svg{width:23px;height:23px}.fp-hand-slot.is-occupied,.fp-item-summary[data-inventory-drag]{cursor:pointer}.fp-hand-actions button{min-height:44px}}
+@media(max-width:360px){.fp-hand-label{min-width:92px;flex-direction:column;align-items:flex-start;gap:0}.fp-hand-row{gap:5px}}
+
+
+/* 02/12/2026 — Inspector do Codex: confinado ao mapa, inclusive na evolução da ficha.
+   Cabeçalho e link fixos no painel; somente o conteúdo interno rola. */
+.fp-gene-canvas-shell .fp-gene-float-detail,
+.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,
+#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{
+ position:absolute;inset:10px 10px 10px auto;z-index:6;
+ box-sizing:border-box;width:min(390px,calc(100% - 20px));min-width:0;
+ height:auto;max-height:calc(100% - 20px);min-height:0;
+ display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:12px;
+ background:var(--fp-surface);overscroll-behavior:contain;touch-action:pan-y;
+}
+.fp-gene-float-detail .fp-gene-float-top{flex:0 0 auto;min-width:0}
+.fp-gene-float-detail .fp-gene-float-top button{flex:0 0 36px;width:36px;height:36px}
+.fp-gene-float-detail .fp-gene-inspector-body{
+ flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;touch-action:pan-y;padding:2px 5px 4px 1px;
+ overflow-wrap:anywhere;
+}
+.fp-gene-float-detail .fp-gene-inspector-body p{max-height:none;overflow:visible}
+.fp-gene-float-detail .fp-gene-inspector-footer{
+ flex:0 0 auto;min-width:0;border-top:1px solid var(--fp-stroke);padding-top:8px;
+ background:var(--fp-surface);
+}
+.fp-gene-float-detail .fp-gene-inspector-footer .fp-gene-verbete{
+ min-height:44px;margin:0;white-space:normal;text-align:center;position:relative;
+}
+@media(max-width:620px){
+ .fp-gene-canvas-shell .fp-gene-float-detail,
+ .fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,
+ #genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{
+  inset:8px;width:auto;max-height:calc(100% - 16px);padding:10px;
+ }
+}
+
+
+/* Codex Genético: largura útil somente na criação/evolução do mapa. */
+@media(min-width:981px){
+ .fp-shell:has(#builder-root:not([hidden]) #gene-builder-map),
+ .fp-shell:has(#full-sheet:not([hidden]) #genetic-view:not([hidden])){
+  max-width:none;width:100%;box-sizing:border-box;padding-inline:clamp(12px,1.3vw,28px);
+ }
+ #builder-root:has(#gene-builder-map) .fp-wizard-content{padding-inline:clamp(12px,1.4vw,28px)}
+ #genetic-view:not([hidden]){padding-inline:clamp(12px,1.4vw,28px)}
+ #gene-builder-map,#genetic-view .fp-gene-canvas{height:clamp(520px,78dvh,1100px);min-height:520px}
+}
+.fp-gene-stage{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fp-gene-nav-float [data-gene-fullscreen] svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded){
+ display:flex;flex-direction:column;gap:8px;position:fixed;inset:0;z-index:10050;
+ width:100%;height:100dvh;max-width:none;max-height:none;min-width:0;min-height:0;
+ box-sizing:border-box;padding:8px;background:var(--fp-surface);color:var(--fp-text);overflow:hidden;
+}
+html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-layout{
+ flex:1 1 0;display:flex;flex-direction:column;min-height:0;max-height:none;margin:0;
+}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-canvas-shell{flex:1 1 0;min-height:0;height:100%}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-canvas,
+#genetic-view [data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-canvas,
+.fp-gene-canvas#gene-builder-map:is(:fullscreen,.fp-gene-expanded){
+ height:100%!important;min-height:0!important;max-height:none!important;width:100%;border-radius:8px;
+}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard{gap:5px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard>div{padding:5px;gap:1px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard strong{font-size:20px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-dashboard span{display:none}
+#genetic-view [data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) :is(#gene-sheet-budget,#gene-sheet-actions){margin:0}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-bottom-actions{display:flex;gap:8px;margin:0;justify-content:center}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-bottom-actions button{width:auto;flex:0 1 auto;min-width:0;padding:8px 12px;min-height:40px}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .fp-gene-bottom-actions small{display:none}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) #book-gene-detail{flex:0 1 auto;max-height:26dvh;overflow:auto}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .cf-enemy-skill-genetic{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .cf-enemy-skill-genetic>.cf-note{display:none}
+[data-gene-fullscreen-host]:is(:fullscreen,.fp-gene-expanded) .cf-enemy-skill-genetic .fp-gene-canvas{flex:1 1 0}
+@media(max-width:620px){
+ .fp-gene-nav-float [data-gene-fullscreen]{width:42px;height:42px}
+ .fp-gene-nav-float{gap:4px}
+}
+
+/* Em tela cheia, o inspector de conflito não pode tomar toda a altura móvel. */
+[data-gene-fullscreen-host].cf-enemy-skill-layout.is-genetic:is(:fullscreen,.fp-gene-expanded) .cf-gene-inspector{
+ top:16px;right:16px;max-height:calc(100dvh - 32px);overflow:auto;
+}
+@media(max-width:1150px){
+ [data-gene-fullscreen-host].cf-enemy-skill-layout.is-genetic:is(:fullscreen,.fp-gene-expanded) .cf-gene-inspector{
+  position:static;flex:0 1 auto;width:100%;max-height:30dvh;margin:0;box-sizing:border-box;
+ }
+}
+
+/* Controles do mapa no topo: navegação à esquerda, ramo e busca à direita. */
+.fp-gene-controls-left{position:absolute;top:12px;left:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:7px;max-width:calc(100% - 310px);touch-action:manipulation}
+.fp-gene-controls-left .fp-gene-nav-float,.fp-gene-controls-left .fp-gene-future-float,.fp-gene-controls-left .fp-gene-gesture-hint{position:static;inset:auto;max-width:none}
+.fp-gene-controls-left .fp-gene-gesture-hint{flex-basis:100%;width:max-content;max-width:100%;box-sizing:border-box}
+.fp-gene-family-jump{width:270px;max-width:calc(100% - 24px);box-sizing:border-box;gap:4px}
+.fp-gene-family-jump input{width:100%;min-width:0;min-height:38px;box-sizing:border-box;border:1px solid var(--fp-stroke);border-radius:7px;padding:7px 9px;background:var(--fp-raised);color:var(--fp-text);font:inherit;font-size:13px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.fp-gene-search-results{display:flex;flex-direction:column;max-height:min(240px,32dvh);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;gap:3px}
+.fp-gene-search-results[hidden]{display:none}
+.fp-gene-search-results button{min-height:38px;text-align:left;padding:7px;border:1px solid var(--fp-stroke);border-radius:6px;background:var(--fp-surface);color:var(--fp-text);font-size:12px;touch-action:manipulation;overflow-wrap:anywhere}
+.fp-gene-search-results button:hover,.fp-gene-search-results button:focus-visible{border-color:var(--fp-gold)}
+.fp-gene-search-results small{color:var(--fp-muted);padding:4px;font-size:10px}
+@media(max-width:760px){
+ .fp-gene-controls-left{left:8px;right:8px;top:8px;max-width:none;gap:5px;justify-content:space-between}
+ .fp-gene-controls-left .fp-gene-nav-float{padding:4px;gap:3px}
+ .fp-gene-controls-left .fp-gene-nav-float button{width:36px;height:40px}
+ .fp-gene-controls-left .fp-gene-nav-float span{min-width:32px}
+ .fp-gene-controls-left .fp-gene-future-float{padding:6px 8px;min-height:40px;font-size:11px}
+ .fp-gene-controls-left .fp-gene-gesture-hint{display:none}
+ .fp-gene-family-jump{top:64px;right:8px;width:calc(100% - 16px);max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;padding:5px}
+ .fp-gene-family-jump label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .fp-gene-family-jump select,.fp-gene-family-jump input{min-height:40px;font-size:12px}
+ .fp-gene-search-results{grid-column:1/-1}
+}
+@media(max-width:360px){.fp-gene-controls-left .fp-gene-nav-float button{width:31px}.fp-gene-controls-left .fp-gene-nav-float span{min-width:26px}.fp-gene-controls-left .fp-gene-future-float{font-size:10px;padding:6px}}
+
+/* Criação avançada e consulta durante o jogo. */
+.fp-roll-extras{margin:12px 0;padding:10px;border:1px solid currentColor;border-radius:8px;}
+.fp-roll-extras>summary,.fp-play-skills>summary{cursor:pointer;font-weight:650;}
+.fp-roll-extras[open]>.fp-form-grid{margin-top:12px;}
+.fp-play-skills{margin:12px 0;}
+.fp-play-skills .fp-owned-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;}
+.fp-play-skills .fp-quick-skill{min-width:0;overflow-wrap:anywhere;}
+.fp-quick-skill a{display:inline-block;margin:4px 8px 4px 0;}
+
+/* Escolha de criação antes de iniciar ou substituir uma ficha. */
+.fp-creation-dialog{box-sizing:border-box;width:min(660px,calc(100% - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:24px;background:var(--fp-surface);color:var(--fp-text);border:1px solid var(--fp-gold);border-radius:16px;box-shadow:0 24px 80px #0008;overflow:auto}
+.fp-creation-dialog::backdrop{background:rgba(0,0,0,.65)}
+.fp-creation-dialog h2{font-family:Georgia,serif;font-size:clamp(23px,4vw,32px);font-weight:500;margin:8px 0}
+.fp-creation-dialog p{font-size:13px;line-height:1.5}
+.fp-creation-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.fp-creation-choice{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:18px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:12px}
+.fp-creation-choice:hover,.fp-creation-choice:focus-visible{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-creation-choice strong{font-family:Georgia,serif;font-size:21px;color:var(--fp-gold);font-weight:500}
+.fp-creation-choice span{font-size:13px;line-height:1.5}
+.fp-creation-choice small{font-size:11px;color:var(--fp-muted);margin-top:auto;line-height:1.5}
+#creation-mode-cancel{margin-top:16px}
+.fp-wiz-mode-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin-bottom:22px;border:1px solid var(--fp-stroke);border-left:3px solid var(--fp-gold);border-radius:10px;background:var(--fp-raised)}
+.fp-wiz-mode-top b{color:var(--fp-gold)}
+.fp-wiz-mode-top p{font-size:12px;margin-top:4px}
+.fp-wiz-mode-top .fp-wiz-view-switch{margin:0}
+@media(max-width:560px){.fp-creation-dialog{padding:16px}.fp-creation-options{grid-template-columns:1fr;gap:8px;margin:12px 0}.fp-creation-choice{padding:12px;gap:5px}.fp-wiz-mode-top{align-items:flex-start}.fp-wiz-mode-top .fp-wiz-view-switch{flex-wrap:wrap}}
+
+/* 03/12/2026 — atalhos de combate e livro de Perícias compacto. */
+.fp-playing .fp-primary-column>#play-talents{padding:12px}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid>div:last-child{grid-column:auto}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid h4{font-size:11px}
+.fp-playing .fp-workspace>.fp-side-column{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.fp-playing .fp-side-column>.fp-composer{min-width:0}
+.fp-spellbook{padding:10px;min-width:0}
+.fp-spellbook>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;list-style:none;color:var(--fp-gold);font-weight:750}
+.fp-spellbook>summary::after{content:"▸";margin-left:2px}
+.fp-spellbook[open]>summary::after{content:"▾"}
+.fp-spellbook summary::-webkit-details-marker{display:none}
+.fp-spellbook-scroll{display:flex;flex-direction:column;gap:9px;max-height:min(64dvh,550px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-top:10px}
+.fp-spellbook-group>summary{cursor:pointer;color:var(--fp-muted);font-size:11px;font-weight:700;padding:4px 1px;display:flex;justify-content:space-between;gap:4px}
+.fp-spellbook-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;margin:5px 0}
+.fp-spellbook-row>.fp-quick-skill{flex:1 1 100%;padding:7px;background:var(--fp-deep)}
+.fp-spellbook-row .fp-quick-skill summary{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.fp-spellbook-row .fp-quick-skill summary .fp-codex-icon{width:20px;height:20px}
+.fp-spellbook-row .fp-quick-skill button,.fp-spellbook-row .fp-quick-skill a{margin:3px 0;max-width:100%;overflow-wrap:anywhere}
+.fp-spellbook-prepare{flex:1;border:1px solid var(--fp-gold);border-radius:7px;background:var(--fp-raised);color:var(--fp-gold);padding:5px;font-size:11px!important}
+.fp-round-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.fp-round-controls small{color:var(--fp-muted)}
+#evolution-skills h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+#evolution-skills .fp-owned-list,#gene-list:has(.fp-owned-skill-row){display:grid;grid-template-columns:1fr;gap:5px}
+.fp-owned-skill-row{width:100%;display:flex;align-items:center;gap:10px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:8px;padding:8px 12px;text-align:left;min-width:0}
+.fp-owned-skill-row .fp-codex-icon{width:24px;height:24px;flex:none}
+.fp-owned-skill-row strong{font-size:12px;flex:1;min-width:0;overflow-wrap:anywhere}
+.fp-owned-skill-row small{font-size:10px;color:var(--fp-muted)}
+.fp-owned-skill-row:hover{border-color:var(--fp-gold)}
+.fp-evolve-genetic{margin:10px 0}
+.fp-respec-box>summary{cursor:pointer;font-weight:650;font-size:12px}
+.fp-respec-box[open]>summary{margin-bottom:10px}
+.fp-respec-list{grid-template-columns:1fr}
+.fp-gene-view-options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fp-gene-view-options button[aria-pressed="true"]{border-color:var(--fp-gold);color:var(--fp-gold)}
+#gene-list:not([hidden]){max-height:60dvh;overflow:auto;scrollbar-width:thin;margin:0 0 12px}
+@media(min-width:1160px){
+ .fp-playing .fp-shell{max-width:1800px;padding-inline:clamp(12px,2vw,34px)}
+ .fp-playing .fp-workspace{grid-template-columns:minmax(0,1fr) clamp(315px,29vw,405px);column-gap:12px}
+ .fp-playing .fp-workspace>.fp-side-column{grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
+ .fp-playing .fp-source-grid{gap:5px}
+ .fp-playing .fp-source-panel{padding:9px 6px}
+}
+@media(max-width:1159px){.fp-spellbook-scroll{max-height:260px}}
+@media(max-width:600px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fp-owned-skill-row{padding:7px;gap:5px}.fp-owned-skill-row small{font-size:9px}}
+
+.fp-spellbook-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.fp-spellbook-row>.fp-quick-skill{min-width:0}
+.fp-spellbook-row:not(:has(.fp-spellbook-prepare))>.fp-quick-skill,.fp-spellbook-row:has(.fp-quick-skill[open])>.fp-quick-skill{grid-column:1/-1}
+.fp-spellbook-prepare{width:29px;min-height:34px;padding:3px;font-size:17px!important}
+.fp-spellbook-row:has(.fp-quick-skill[open])>.fp-spellbook-prepare{grid-column:2}
+
+/* Ajuste autoral: equipamentos e elementos juntos; grimório ocupa a antiga coluna dos elementos. */
+.fp-playing #play-talents .fp-play-talent-grid{align-items:start}
+.fp-playing #play-talents .fp-gear-elements{display:flex;flex-direction:column;min-width:0;gap:8px}
+.fp-playing #play-talents .fp-gear-elements h4{margin:0;color:var(--fp-gold);font-weight:750}
+.fp-playing #play-talents .fp-gear-elements .fp-magic-action{border-top:1px solid var(--fp-stroke);padding-top:8px}
+.fp-playing #play-talents .fp-spellbook{border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-deep);padding:8px}
+.fp-playing #play-talents .fp-spellbook-scroll{max-height:260px}
+@media(max-width:380px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:1fr}}
+
+/* Preparação à direita dos atalhos, com resumo dos campos já definidos. */
+.fp-playing .fp-workspace>.fp-primary-column{min-width:0}
+.fp-playing .fp-primary-column>#play-talents{margin-top:0}
+.fp-playing .fp-side-column>.fp-composer{margin-top:0}
+.fp-prepared-gear{font-size:12px;margin:8px 0 3px!important}
+.fp-adjust-gear{margin:4px 0 9px;font-size:11px;color:var(--fp-muted)}
+.fp-adjust-gear>summary{cursor:pointer;color:var(--fp-gold)}
+.fp-adjust-gear[open]>.fp-form-grid{margin-top:8px}
+@media(min-width:981px){
+ .fp-playing .fp-workspace{align-items:start}
+ .fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fp-playing .fp-side-column{align-self:start}
+}
+
+/* Seleção de técnicas no próprio grimório; sem resumo duplicado no rolador. */
+.fp-spellbook-toggle-row{grid-template-columns:minmax(0,1fr) auto}
+.fp-spellbook-toggle-row>.fp-quick-info:not([open]){grid-column:2;grid-row:1;padding:0;background:transparent;border:0}
+.fp-spellbook-toggle-row>.fp-quick-info:not([open])>summary{min-width:26px;min-height:32px;display:flex;justify-content:center;color:var(--fp-muted);font-size:15px}
+.fp-spellbook-toggle-row>.fp-quick-info>summary::after{display:none}
+.fp-spellbook-toggle-row>.fp-quick-info[open]{grid-column:1/-1}
+.fp-spellbook-toggle-row>.fp-spellbook-pick{grid-column:1;grid-row:1}
+.fp-spellbook-toggle-row:has(.fp-quick-info[open])>.fp-spellbook-pick{grid-column:1/-1}
+.fp-spellbook-pick{display:flex;align-items:center;gap:6px;width:100%;min-width:0;min-height:34px;padding:6px 7px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep);color:var(--fp-text);text-align:left;cursor:pointer}
+.fp-spellbook-pick>.fp-codex-icon{width:20px;height:20px;flex:none}
+.fp-spellbook-pick>strong{flex:1;min-width:0;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.fp-spellbook-pick:hover,.fp-spellbook-pick:focus-visible,.fp-spellbook-pick.is-prepared{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-spellbook-pick.is-prepared{box-shadow:inset 2px 0 var(--fp-gold)}
+.fp-spellbook-pick:disabled{opacity:.55;cursor:not-allowed}
+.fp-quick-selected-mark{display:inline-flex;align-items:center;gap:2px;color:var(--fp-gold);flex:none;font-size:10px}
+.fp-quick-selected-mark[hidden]{display:none!important}
+.fp-quick-selected-mark img{width:17px;height:17px;object-fit:contain}
+.fp-quick-check{font-size:15px;font-weight:750}
+.fp-asura-pick{margin-top:6px}
+.fp-quick-skill-tooltip{position:fixed;z-index:10002;width:min(300px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:hidden;box-sizing:border-box;padding:11px 13px;border:1px solid var(--fp-gold);border-radius:8px;background:var(--fp-raised);color:var(--fp-text);box-shadow:0 8px 25px #0007;pointer-events:none;font-size:11px;line-height:1.5}
+.fp-quick-skill-tooltip[hidden]{display:none!important}
+.fp-quick-skill-tooltip strong{display:block;color:var(--fp-gold);font-size:13px;margin-bottom:4px}
+.fp-quick-skill-tooltip p{margin:0}
+.fp-quick-skill-tooltip small{display:block;margin-top:6px;color:var(--fp-muted)}
+
+/* Armas, escudos e elementos seguem a seleção do grimório. */
+.fp-playing #play-talents .fp-gear-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;align-items:center;min-width:0}
+.fp-playing #play-talents .fp-gear-row>.fp-action-weapon,.fp-playing #play-talents .fp-gear-row>.fp-magic-element{min-width:0;display:flex;align-items:center;gap:5px;text-align:left}
+.fp-playing #play-talents .fp-gear-row>.is-prepared{border-color:var(--fp-gold);background:var(--fp-raised);box-shadow:inset 2px 0 var(--fp-gold)}
+.fp-gear-mark{display:inline-flex;align-items:center;gap:2px;color:var(--fp-gold);font-size:11px;font-weight:750;flex:none}
+.fp-gear-mark[hidden]{display:none!important}
+.fp-gear-mark img{width:17px;height:17px;object-fit:contain}
+.fp-gear-info{padding:3px;border:0;background:transparent;color:var(--fp-muted);font-size:15px!important;cursor:pointer;min-width:24px;min-height:30px}
+.fp-gear-info:hover,.fp-gear-info:focus-visible{color:var(--fp-gold)}
+.fp-playing #play-talents .fp-gear-row .fp-element-label,.fp-playing #play-talents .fp-gear-row .fp-owned-heading{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* Controles de preparação sempre visíveis, com o custo no ícone original. */
+.fp-roll-extras.fp-roll-extras-visible{margin:12px 0;padding:10px;border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-raised)}
+.fp-roll-extras-heading{display:flex;align-items:center;gap:7px;color:var(--fp-gold);font-size:12px;margin-bottom:9px}
+.fp-roll-extras-heading .fp-codex-icon{width:21px;height:21px;flex:none}
+.fp-roll-extras-visible .fp-form-grid{gap:6px}
+.fp-roll-extras-visible .fp-checkline{align-items:center;min-height:36px;padding:7px 8px;cursor:pointer}
+.fp-roll-extras-visible .fp-checkline strong,.fp-roll-field-heading strong{color:var(--fp-text);font-size:11px;font-weight:700}
+.fp-roll-extras-visible .fp-checkline span small{display:block;color:var(--fp-muted);font-size:10px;line-height:1.35;margin-top:2px}
+.fp-roll-extras-visible .fp-checkline:has(input:checked){border-color:var(--fp-gold)}
+.fp-courage-choice>span:nth-child(2){flex:1;min-width:0}
+.fp-roll-cost{display:inline-flex;align-items:center;justify-content:center;gap:3px;flex:none;color:var(--fp-gold);font-size:11px;font-weight:700}
+.fp-roll-cost .fp-codex-icon{width:17px;height:17px}
+.fp-roll-field-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fp-courage-elevate{padding:6px 8px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep)}
+.fp-courage-elevate:has(select:valid:not(:has(option:first-child:checked))){border-color:var(--fp-gold)}
+.fp-vital-tooltip-actions .fp-counter:disabled{opacity:.35;cursor:not-allowed}
+
+/* Elevação temporária diretamente na pilha de prévia. */
+.fp-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;color:var(--fp-gold);font-size:12px}
+.fp-preview-hint{font-size:10px;color:var(--fp-muted);margin:4px 0 0}
+.fp-pill-row.fp-preview-dice{gap:5px;margin:7px 0}
+.fp-preview-dice .fp-preview-elevate{cursor:pointer;min-height:35px;text-align:left;line-height:1.2;font-family:inherit}
+.fp-preview-dice .fp-preview-elevate:hover,.fp-preview-dice .fp-preview-elevate:focus-visible,.fp-preview-dice .fp-preview-elevate.is-elevated{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-preview-dice .fp-preview-elevate.is-elevated{box-shadow:inset 0 -2px var(--fp-gold)}
+.fp-preview-dice .fp-preview-up{font-weight:800;color:var(--fp-gold);font-size:12px}
+.fp-preview-dice .fp-preview-cost{display:inline-flex;align-items:center;gap:2px;color:var(--fp-gold);font-size:10px}
+.fp-preview-cost img{width:16px;height:16px}
+.fp-preview-selected{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--fp-gold);margin:5px 0}
+.fp-preview-selected button{border:1px solid var(--fp-stroke);background:var(--fp-deep);color:var(--fp-gold);border-radius:5px;min-width:25px;min-height:25px;font-size:16px;cursor:pointer}
+
+/* Metadados de aquisição antes dos efeitos; um só fluxo de rolagem no inspetor. */
+.fp-gene-float-detail .fp-gene-skill-meta,.fp-gene-detail .fp-gene-skill-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;padding:11px;margin:10px 0 14px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep)}
+.fp-gene-skill-meta>div{min-width:0}.fp-gene-skill-meta .fp-gene-meta-wide{grid-column:1/-1}.fp-gene-skill-meta dt{margin:0 0 3px}.fp-gene-skill-meta dd{overflow-wrap:anywhere;line-height:1.5}.fp-gene-table-wrap{overflow-x:auto;margin:8px 0 12px}.fp-gene-guide-table{width:100%;border-collapse:collapse;font-size:11px;color:var(--fp-text);text-align:left}.fp-gene-guide-table :is(th,td){padding:7px 5px;border-bottom:1px solid var(--fp-stroke)}.fp-gene-guide-table th{color:var(--fp-gold);font-weight:700}.fp-gene-player-benefits a,.fp-gene-player-note a{color:var(--fp-gold)}

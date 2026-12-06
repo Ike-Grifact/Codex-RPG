@@ -17,14 +17,14 @@ const empty=()=>({level:1,creationBudget:15,xp:0,courage:10,attributes:{},knowle
 const byId=id=>SKILLS.find(row=>row.id===id);
 const fields={a:'attributes',k:'knowledges',p:'practices'};
 test('arma cravada conta na carga transportada sem duplicar o peso por filtros visuais',()=>{
- const actor={system:empty(),items:[{type:'equipment',system:{kind:'shield',weight:.5,quantity:1,embeddedWeapon:'pesado'}}]};
- assert.equal(carriedWeight(actor),1.5);
- actor.items[0].system.embeddedWeapon='';assert.equal(carriedWeight(actor),.5);
+ const actor={system:empty(),items:[{type:'equipment',system:{kind:'shield',weight:.5,category:'medio',quantity:1,embeddedWeapon:'pesado'}}]};
+ assert.equal(carriedWeight(actor),5);
+ actor.items[0].system.embeddedWeapon='';assert.equal(carriedWeight(actor),2);
 });
 
-test('106 Perícias do site coincidem com catálogo e 109 definições nativas, incluindo nomes, custo, texto, requisitos, estados e efeitos',()=>{
- assert.equal(site.skills.length,106);assert.equal(SKILLS.length,109);
- const definitions=skillDefinitions();assert.equal(new Set(definitions.map(row=>row._id)).size,109);
+test('114 Perícias do site coincidem com catálogo e 118 definições nativas, incluindo nomes, custo, texto, requisitos, estados e efeitos',()=>{
+ assert.equal(site.skills.length,114);assert.equal(SKILLS.length,118);
+ const definitions=skillDefinitions();assert.equal(new Set(definitions.map(row=>row._id)).size,118);
  for(const [id,name,detail,cost] of site.skills){
   const row=byId(id),native=definitions.find(item=>item.system.canonicalId===id);
   assert.deepEqual([row.name,row.detail,row.cost],[name,detail,cost],id);
@@ -36,7 +36,7 @@ test('106 Perícias do site coincidem com catálogo e 109 definições nativas, 
   else assert.deepEqual(native.system.effects,site.bard.effects);
   if(site.requirements[id])assert.deepEqual(requirements[id],site.requirements[id],id);
  }
- assert.equal(equipmentDefinitions().length,90);
+ assert.equal(equipmentDefinitions().length,100);
  assert.equal(catalogId('skill','improviso'),definitions.find(item=>item.system.canonicalId==='improviso')._id);
 });
 test('o Bardo tem quatro nós e os 17 efeitos consultáveis não são compras ou fontes',()=>{
@@ -86,7 +86,7 @@ test('importação arquiva técnicas internas sem promover a Maestria ou perder 
 });
 
 test('cada alternativa de compra satisfaz o validador e retirar cada requisito obrigatório bloqueia sua alternativa',()=>{
- for(const row of SKILLS.filter(row=>!row.legacy&&row.cost!=null&&row.id!=='maestria-armas-fogo')){
+ for(const row of SKILLS.filter(row=>!row.legacy&&row.cost!=null&&!row.blockedReason&&!row.origin)){
   for(const branch of requirements[row.id].length?requirements[row.id]:[[]]){
    const system={...empty(),xp:1000,race:row.origin??'humano'};
    for(const value of branch){const [kind,key,grade]=value.split(':');if(kind==='s')system.skills.push(key);else system[fields[kind]][key]=Number(grade);}
@@ -102,7 +102,7 @@ test('cada alternativa de compra satisfaz o validador e retirar cada requisito o
  }
 });
 test('validação clássica inteira do site coincide com compra Foundry em 128 fichas humanas por Perícia comprável',()=>{
- const context=vm.createContext({ADVANCED_SOURCE_DEFS:site.advanced,SOURCE_PROPS:{attr:'attributes',know:'knowledges',practice:'practices'},racialGrants,ownsSkill:(id,s)=>hasSkill(s,id),WEAPON_MASTERY_TYPES:site.masteries,APPROVED_WEAPON_MASTERY_PURCHASE:site.approvedMasteries});
+ const context=vm.createContext({ADVANCED_SOURCE_DEFS:site.advanced,SOURCE_PROPS:{attr:'attributes',know:'knowledges',practice:'practices'},racialGrants,ownsSkill:(id,s)=>hasSkill(s,id),WEAPON_MASTERY_TYPES:site.masteries,MELEE_MASTERY_IDS:site.meleeMasteries,WEIGHT_SKILL_IDS:site.weightSkills,APPROVED_WEAPON_MASTERY_PURCHASE:site.approvedMasteries});
  const check=vm.runInContext(site.requirementFunction+';skillReq',context);
  let seed=109;const next=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
  for(let i=0;i<128;i++){
@@ -142,7 +142,7 @@ test('elevação v0.90 aplica a tabela de um Grau temporário da fonte. Passivos
  const pool=buildPool(s,selection,{step:true,stepDieId:'practice.apresentacao.0'});
  assert(pool.ok);assert.equal(pool.pool.length,5);assert.deepEqual(pool.pool.filter(d=>d.elevated).map(d=>d.sides),[10,10]);
  const other={...empty(),skills:['improviso','mestre','furtividade']};
- assert.equal(passiveAnticipar(other,{base:{group:'practice',key:'armas_conjuracao'},second:{group:'attribute',key:'forca'}}),2);
+ assert.equal(passiveAnticipar(other,{base:{group:'practice',key:'armas_conjuracao'},second:{group:'attribute',key:'forca'}}),0);
  assert.equal(passiveAnticipar(other,{base:{group:'practice',key:'furtividade'},second:{group:'attribute',key:'destreza'}}),1);
  for(const row of ADVANCED_SOURCES)assert.equal(byId(row.id).cost,1);
  assert.deepEqual([1,5,10,20].map(maxCourage),[10,11,12,13]);

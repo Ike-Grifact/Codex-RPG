@@ -1,4 +1,5 @@
 import {catalogArmorMigration} from "./equipment-migration.mjs";
+import {tradeSeal} from "./equipment-workflow.mjs";
 import {ATTRIBUTES, KNOWLEDGES, PRACTICES, SKILLS, lifeMax, maxPP,maxCourage, monsterCap} from "./rules.mjs";
 import {G1_CATALOG} from "./catalog.mjs";
 import {bardEffectItem,internalBardEffect,splitBardSkills} from "./bard.mjs";
@@ -61,6 +62,7 @@ export function actorData(type, raw = {}, quick = false) {
     attributes: grades(ATTRIBUTES, raw.attributes),
     knowledges: animal || monster ? {} : grades(KNOWLEDGES, raw.knowledges),
     practices: animal || monster ? {} : grades(PRACTICES, raw.practices),
+    ...(monster?{monsterD20:Object.fromEntries(ATTRIBUTES.map(([key])=>[key,integer(raw.monsterD20?.[key],0,3)]))}:{}),
     skills,
     courage: type==="character"?integer(raw.courage ?? 10, 0, maxCourage(integer(raw.level,1,20))):0,
     pavorLocal: integer(raw.pavorLocal, 0, monsterCap(raw.threatGrade)),
@@ -74,8 +76,12 @@ export function actorData(type, raw = {}, quick = false) {
     const recorded=Array.isArray(raw.racialInitialAttributes)?raw.racialInitialAttributes.filter(key=>RACES[race].favored.includes(key)):[];
     system=withRacialOrigin({...system,race,runeElements:Array.isArray(raw.runeElements)?raw.runeElements.slice(0,2).map(value=>text(value,20)):[],racialInitialAttributes:recorded},{...raw,race});
   }
+  if(monster)for(const [key] of ATTRIBUTES)system.monsterD20[key]=Math.min(system.monsterD20[key],Math.max(0,system.attributes[key]-3));
   const historicalElement=legacyPureElementUpdate({...system,pureElement:raw.pureElement});
-  if(historicalElement["system.notes"]!==undefined)system.notes=historicalElement["system.notes"];
+  if(historicalElement["system.notes"]!==undefined){
+    system.notes=historicalElement["system.notes"];
+    system.pureElement="";
+  }
   system.pp = integer(raw.pp, 0, maxPP(system.level));
   const companion=raw.smallCompanion??raw.companion;
   if(companion)system.companion={name:text(companion.name,70),species:companion.species==="serpente"?"serpente":"outro",present:companion.present===true};
@@ -98,6 +104,7 @@ export function equipmentData(kind, name, catalogIndex = "") {
 
 function webItem(raw) {
   const catalog=G1_CATALOG.find(row=>row.name===raw.catalogId);
+  const ammoMix=raw.ammoMix&&typeof raw.ammoMix==="object"?Object.values(raw.ammoMix).reduce((n,qty)=>n+integer(qty,0,1000),0):null;
   const kind = catalog?.kind ?? (raw.firearm && raw.type === "arma" ? "firearm"
     : Object.hasOwn(webItemTypes, raw.type) ? webItemTypes[raw.type] : "misc");
   const max = integer(raw.max, 0, 999);
@@ -113,7 +120,9 @@ function webItem(raw) {
     flags:{'codex-rpg-foundry':{webOriginal:structuredClone(raw)}},
     system: {
       catalogId:text(raw.catalogId),packSize:integer(raw.packSize,0,100000),storageCapacity:integer(raw.storageCapacity,0,100000),
-      ammo:{value:integer(raw.ammoRemaining,0,100000),max:integer(Math.max(raw.packSize||0,raw.ammoRemaining||0),0,100000),reload:0,cartucho:''},
+      ammo:{value:integer(ammoMix??raw.ammoRemaining,0,100000),max:integer(Math.max(raw.packSize||0,ammoMix??raw.ammoRemaining??0),0,100000),reload:0,cartucho:''},
+      load:Number.isFinite(raw.load)?number(raw.load,0,100):catalog?.load??null,hands:integer(raw.hands??catalog?.hands??0,0,2),
+      position:raw.position==="quick"?"quick":"",ammoRole:catalog?.ammoRole??"",ammoFamily:catalog?.ammoFamily??"",ammoLotWeight:catalog?.ammoLotWeight??null,
       associatedEquipment:text(raw.associatedEquipment),embeddedWeapon:text(raw.embeddedWeapon),
       kind, grade: integer(raw.grade, 1, 7), quantity: integer(raw.qty, 1, 99),
       weight: (Object.hasOwn(weights, raw.weight) ? weights[raw.weight] : weights.leve) * (properties.includes("Muito Leve") ? .5 : 1),
@@ -139,10 +148,12 @@ function encounterItem(raw) {
 }
 
 function tradeItems(raw) {
-  return Object.entries(resources).flatMap(([key, name]) => {
-    const quantity = integer(raw?.[key], 0, 100000);
+  const items=Object.entries(resources).flatMap(([key, name]) => {
+    const quantity = integer((raw?.resources??raw)?.[key], 0, 100000);
     return quantity ? [{name, type: "equipment", system: {kind: "resource", weight: .0125, quantity, priceVT: 1}}] : [];
   });
+  if(Number.isSafeInteger(raw?.seal)&&raw.seal>=0)items.push(tradeSeal(raw.seal));
+  return items;
 }
 
 function validEntries(entries, maximum) {
@@ -179,5 +190,5 @@ export function importSiteData(payload, characterType = "character") {
   const codexFlags={...actor.flags?.["codex-rpg-foundry"],imported:true,sourceTrade:structuredClone(raw.trade??{})};
   if(historicalItems.length)codexFlags.bardLegacy={...codexFlags.bardLegacy,items:structuredClone(historicalItems)};
   return [{...actor,flags:{"codex-rpg-foundry":codexFlags},
-    items:[...items.filter(item=>!bardEffectItem(item)).map(webItem),...tradeItems(raw.trade?.resources)]}];
+    items:[...items.filter(item=>!bardEffectItem(item)).map(webItem),...tradeItems(raw.trade)]}];
 }

@@ -1,4 +1,4 @@
-import {FACES} from "./rules.mjs";
+import {FACES,CRITICAL_FACES} from "./rules.mjs";
 import {runeTextureFile} from "./dice-icons.mjs";
 
 const system="codex-rpg-foundry";
@@ -19,7 +19,7 @@ export function faceLabels(sides){
 export function faceImageLabels(sides){
  const faces=FACES[sides];
  if(!faces)return [];
- return faces.map((symbols,index)=>`systems/codex-rpg-foundry/assets/dice/runes/${runeTextureFile(symbols,index===faces.length-1)}`);
+ return faces.map((symbols,index)=>`systems/codex-rpg-foundry/assets/dice/runes/${runeTextureFile(symbols,index+1===CRITICAL_FACES[sides])}`);
 }
 
 export function registerCodexDice(dice3d){

@@ -16,7 +16,7 @@ const item=(name,overrides={})=>{
 };
 
 test("a revisão v0.90 migra os dois históricos, preserva dano e distingue escudos, G2 e peças próprias",()=>{
- const old=[["Roupas Simples",3,2],["Armadura Leve",7,5,10],["Armadura Média",12,8,15],["Armadura Pesada",17,12,20]];
+ const old=[["Roupas Simples",3,2],["Armadura Leve",7,4,10],["Armadura Média",12,8,15],["Armadura Pesada",17,12,20]];
  for(const [name,previous,max,older] of old){
   for(const prior of [previous,older].filter(Boolean)){
    const standard=item(name,{integrity:{max:prior,value:prior-1}});
@@ -30,20 +30,15 @@ test("a revisão v0.90 migra os dois históricos, preserva dano e distingue escu
  assert.equal(catalogArmorMigration(item("Escudo Pesado",{integrity:{max:20,value:19}})),undefined);
 });
 
-test("G2 gasta uma carga para 1 turno, G4 usa 2d12, dois elementos e 1A",()=>{
- const caster={system,items:new Map(["fogo","agua"].map(id=>[id,{id,system:{kind:"focus",element:id,grade:3,focusCharges:3}}]))};
- const g2={element:"fogo",focusId:"fogo",magicGrade:2,magicGradeConfirmed:true};
- assert.equal(spellPlan(caster,g2).turns,2);
- assert.equal(spellPlan(caster,{...g2,magicCharges:1}).turns,1);
- assert.throws(()=>spellPlan(caster,{...g2,magicCharges:2}),/cargas/);
- const g4={...g2,magicGrade:4,magicSecondElement:"agua",magicSecondFocusId:"agua",magicCharges:3};
- assert.deepEqual([spellPlan(caster,g4).turns,spellPlan(caster,g4).courage],[3,2]);
- assert.throws(()=>spellPlan(caster,{...g4,magicSecondElement:"fogo"}),/distintos/);
- assert.throws(()=>spellPlan(caster,{...g4,magicSecondFocusId:""}),/cargas/);
- const plan=buildPool(system,selection,{mode:"conjuracao",actionType:"spell",magicGrade:4,equipmentDie:6});
- assert.deepEqual(plan.pool.filter(die=>die.group==="magic").map(die=>die.sides),[12,12]);
- assert.equal(plan.pool.some(die=>die.group==="equipment"),false);
- assert.equal(resolveRoll([{id:"d",sides:4,face:1}],["d"],{magicMixA:1}).ok,false);
+test("o nível da magia usa a pilha inteira de Inteligência elevada sem adicionar dados mágicos legados",()=>{
+ const caster={system:{...system,attributes:{inteligencia:2}},items:new Map()};
+ const magic=spellPlan(caster,{magicComponents:[{element:"fogo",level:3}],magicMana:1,magicEnvironment:true});
+ assert.deepEqual([magic.turns,magic.raisedIntelligence],[1,4]);
+ const plan=buildPool(caster.system,{...selection,second:{group:"attribute",key:"inteligencia"}},
+  {mode:"conjuracao",actionType:"spell",magicIntelligence:magic.raisedIntelligence,equipmentDie:6});
+ assert.equal(plan.ok,true);
+ assert.deepEqual(plan.pool.filter(die=>die.group==="attribute").map(die=>die.sides),[6,6,10]);
+ assert.equal(plan.pool.some(die=>["equipment","magic"].includes(die.group)),false);
 });
 
 test("Fulminante eleva um dado de arma e dobra d12 sem acumular com Perfurante",()=>{
@@ -61,7 +56,9 @@ test("DE e recursos seguem o tipo de Actor e respeitam o gasto persistido da rod
  const armor=item("Roupas Simples",{equipped:true});
  const actor={type:"character",system:{...system,skills:[...system.skills,"maestria-escudos"]},items:[shield,armor],
   getFlag:()=>({key:"c:2",amount:4})};
- assert.equal(defenseDE(actor),5);
+ assert.equal(defenseDE(actor),3);
+ actor.system.attributes={...system.attributes,destreza:2,vigor:2};actor.system.knowledges={protecao:1};
+ assert.equal(defenseDE(actor),4);
  const round={id:"c",round:2,started:true};
  assert.equal(spendActionResource(actor,1,round)["flags.codex-rpg-foundry.courageSpent"].amount,5);
  assert.throws(()=>spendActionResource(actor,2,round),/rodada/);

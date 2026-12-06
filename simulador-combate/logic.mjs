@@ -19,7 +19,7 @@ export function lineOfSight(a,b,terrain){
  }
  return {clear:true,cover,reason:cover?"Cobertura entre os combatentes: modificador decidido pelo Narrador.":"Linha de visão desobstruída."};
 }
-export const movementAllowance=u=>Math.max(0,8+Number(u.attributes?.agilidade||0)+Math.floor(Number(u.practices?.atletismo||0)/3));
+export const movementAllowance=u=>Math.max(0,8+((u.kind==="monstro"||u.kind==="criatura")?Number(u.attributes?.agilidade||0)+Math.floor(Number(u.practices?.atletismo||0)/3):Math.floor((Number(u.attributes?.agilidade||0)+Number(u.attributes?.destreza||0))/2)));
 export function shortestPath(a,b,terrain,tokens=[]){
  if(!a||!b||!inBounds(a.x,a.y)||!inBounds(b.x,b.y))return null;
  const occupied=new Set(tokens.filter(t=>t.id!==a.id).map(t=>cellKey(t.x,t.y)));
@@ -50,15 +50,16 @@ export function plannedMove(unit,to,terrain,tokens){
 export function dodgeBonus(armor){
  if(!armor||!armor.equipped)return 0;
  const typ=String(armor.weight||armor.category||"").toLowerCase().replace(/[- ]/g,"_");
- return typ==="muito_leve"?2:typ==="leve"?1:0;
+ return 0;
 }
 export function armorPenalty(armor){
  if(!armor||!armor.equipped)return 0;
  const typ=String(armor.weight||armor.category||"").toLowerCase().replace(/[- ]/g,"_");
- return typ==="alto"||typ==="pesado"?1:typ==="extremo"||typ==="muito_pesado"?2:0;
+ return ({leve:1,medio:2,alto:3,pesado:3,extremo:4,muito_pesado:4})[typ]||0;
 }
 export function defenseWithStance(natural,armor,stance="normal"){
- return Math.max(0,Number(natural||0)-armorPenalty(armor)+(stance==="esquiva"?dodgeBonus(armor):0));
+ // Armaduras afetam todas as defesas; esquiva não repete o bônus.
+ return Math.min(12,Math.max(0,Math.min(11,Math.max(2,Number(natural||0)))-armorPenalty(armor)+dodgeBonus(armor)));
 }
 export function equippedArmor(source){
  const items=source?.items||[];

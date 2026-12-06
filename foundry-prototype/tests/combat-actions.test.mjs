@@ -43,15 +43,15 @@ function armor(target){
  return item;
 }
 
-test("deslocamento segue Agilidade e grupos completos de três em Atletismo",()=>{
- assert.equal(standardMovement({attributes:{agilidade:2},practices:{atletismo:3}}),11);
- assert.equal(standardMovement({attributes:{agilidade:1},practices:{atletismo:2}}),9);
- assert.deepEqual(movementBudget({attributes:{agilidade:2}},40,"ft"),{max:10,used:12.192,band:"antecipar"});
+test("deslocamento humanoide usa a média de Agilidade e Destreza",()=>{
+ assert.equal(standardMovement({attributes:{agilidade:2},practices:{atletismo:3}}),9);
+ assert.equal(standardMovement({attributes:{agilidade:1},practices:{atletismo:2}}),8);
+ assert.deepEqual(movementBudget({attributes:{agilidade:2}},40,"ft"),{max:9,used:12.192,band:"antecipar"});
  assert.equal(movementBudget({},100,"polegadas de mapa"),null);
 });
 
 test("a régua aplica as três faixas ao total do turno, incluindo mapas sem unidade",()=>{
- const system={attributes:{agilidade:4},practices:{atletismo:3}};
+ const system={attributes:{agilidade:4,destreza:6},practices:{atletismo:3}};
  assert.deepEqual([0,13,14,26,27].map(total=>movementBudget(system,total,"").band),
   ["exito","exito","antecipar","antecipar","pavor"]);
  assert.equal(movementBudget(system,13/.3048,"ft").band,"exito");
@@ -63,7 +63,7 @@ test("o desarmado exige Disciplina na pilha, dispensa Perícia de arma e permite
  const draft=prepareCombatAction(pc,"attack");
  assert.equal(draft.base.key,"armas_conjuracao");
  assert.equal(buildPool(pc.system,draft,{mode:"armas",actionType:"attack"}).ok,true);
- assert.equal(buildPool(pc.system,draft,{mode:"armas",actionType:"attack",equipmentDie:6}).ok,false);
+ assert.equal(buildPool(pc.system,draft,{mode:"armas",actionType:"attack",equipmentDie:6}).ok,true);
  assert.equal(changeRollSource(pc.system,draft,"base","practice:atletismo",true),null);
  assert.equal(changeRollSource(pc.system,draft,"second","attribute:agilidade",true).second.key,"agilidade");
  const enemy=actor("creature","enemy",{});
@@ -152,55 +152,48 @@ test("retomar o chat após falha não repete dano, Pavor ou cobrança; dados des
  assert.equal([...messages.values()][0].source.flags[ns].adjudication.targetTokenUuid,targetUuid);
 });
 
-test("conjurador com elemento adquirido rola sem consulta de aprovação do Narrador",async()=>{
+test("conjuração de elemento requer Domínio Mágico e roda sem aprovação extra",async()=>{
  const caster=actor("character","caster",{skills:["fogo"],attributes:{inteligencia:1},practices:{armas_conjuracao:1}});
+ assert.throws(()=>prepareCombatAction(caster,"spell"),/Domínio Mágico/);
+ caster.system.skills.push("criar-item-foco-magia");
  const selection=prepareCombatAction(caster,"spell");
  const game={scenes:new Map(),combats:[]};
  globalThis.foundry={utils:{randomID:()=>rollId}};
  globalThis.Roll=class {constructor(formula){this.dice=formula.split(" + ").map(()=>({results:[{result:1}]}));}async evaluate(){return this;}toJSON(){return {};}}
  try{
   const deps={game,confirm:async()=>assert.fail("Não deve pedir aprovação")};
-  const response=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",element:"fogo"}},deps);
+  const response=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",magicComponents:[{element:"fogo",level:1}]}},deps);
   assert.equal(response.started,true);
   assert.equal(caster.getFlag(ns,"pendingRoll").options.element,"fogo");
   await caster.unsetFlag(ns,"pendingRoll");
   const focus={id:"f",system:{kind:"focus",equipped:true,grade:1,category:"leve",die:6,element:"Fogo"}};
   caster.items.set(focus.id,focus);
-  assert.throws(()=>prepareCombatAction(caster,"spell",{},focus.id),/habilitação/);
-  caster.system.skills.push("criar-item-foco-magia");
-  const focused=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",equipmentId:"f"}},deps);
+  const focused=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",focusId:"f",magicComponents:[{element:"fogo",level:1}]}},deps);
   assert.equal(focused.started,true);
   const roll=caster.getFlag(ns,"pendingRoll");
   assert.equal(roll.options.element,"fogo");
-  assert.deepEqual(roll.dice.filter(d=>d.group==="magic").map(d=>d.sides),[6]);
+  assert.deepEqual(roll.dice.filter(d=>d.group==="magic").map(d=>d.sides),[]);
   assert.equal(roll.dice.filter(d=>d.group==="equipment").length,0);
  }finally{delete globalThis.Roll;delete globalThis.foundry;}
 });
 
-test("conjuração reserva cargas e Coragem, valida o alcance curva e só debita ao finalizar",()=>{
- const caster=actor("character","caster",{level:10,skills:["vento","criar-item-foco-magia"]});
- const source={_id:"f",system:{kind:"focus",equipped:true,element:"Ar",grade:3,focusCharges:2,die:6}};
- const focus={id:"f",system:source.system,toObject:()=>structuredClone(source)};
+test("conjuração nivela Inteligência pela soma, usa Mana distinta de Coragem e rejeita foco incompatível",()=>{
+ const caster=actor("character","caster",{level:10,attributes:{inteligencia:1},skills:["vento","fogo","mestre","criar-item-foco-magia"]});
+ const focus={id:"f",system:{kind:"focus",category:"leve",element:"Ar",focusCharges:2}};
  caster.items.set(focus.id,focus);
- const input={focusId:"f",element:"vento",magicGrade:3,magicAmplify:true,magicCharges:2,magicGradeConfirmed:true,magicPathMeters:16};
- assert.throws(()=>spellPlan(caster,{...input,magicPathMeters:16.1}),/trajetória/);
- assert.equal(spellPlan(caster,{...input,magicCharges:1}).turns,2);
- assert.throws(()=>spellPlan(caster,{...input,element:"fogo"}),/elemento/);
+ const input={focusId:"f",magicComponents:[{element:"vento",level:2},{element:"fogo",level:2}],magicMana:1,magicFocusMana:2};
  const magic=spellPlan(caster,input);
- assert.deepEqual([magic.courage,magic.turns,magic.charges],[2,1,2]);
- const pending={version:6,dice:[{id:"a",group:"attribute",key:"inteligencia",sides:6,face:1}],
-  selected:["a"],options:{actionType:"spell",mode:"conjuracao",equipmentId:"f",element:"vento",de:2,magic}};
- const final=resolvePendingRoll(caster,pending,{combats:new Map()});
- assert.equal(final.result.success,false);
- assert.equal(final.changes["system.courage"],8);
- assert.equal(final.changes.items[0].system.focusCharges,0);
- assert.equal(focus.system.focusCharges,2);
+ assert.deepEqual([magic.level,magic.raisedIntelligence,magic.turns,magic.courage],[4,4,1,0]);
+ assert.throws(()=>spellPlan(caster,{...input,magicFocusMana:3}),/Mana Elemental/);
+ assert.throws(()=>spellPlan(caster,{...input,magicMana:2}),/Mana Primordial/);
+ assert.throws(()=>spellPlan(caster,{...input,magicComponents:[{element:"fogo",level:3}]}),/foco/);
+ assert.equal(spellPlan(caster,{...input,magicComponents:[{element:"vento",level:6},{element:"fogo",level:2}]}).manualDice,true);
 });
 
 test("Escudo Rúnico registra uso diário e converte P apenas na barreira, sem usar armadura física",()=>{
  const caster=actor("character","rune",{race:"runa_espinhos",runeElements:["terra"]});
  armor(caster);
- const magic=spellPlan(caster,{element:"terra",runeShield:true});
+ const magic={element:"terra",grade:1,shield:true,turns:1,charges:0,courage:0};
  assert.equal(magic.courage,0);
  assert.deepEqual(runeBarrier(2,3),{e:3,p:1,de:4,integrity:4});
  const pending={version:6,dice:[{id:"a",group:"attribute",key:"forca",sides:10,face:9}],
@@ -211,14 +204,15 @@ test("Escudo Rúnico registra uso diário e converte P apenas na barreira, sem u
  assert.match(final.content,/0,5 de dano por E/);
  assert.equal(final.impact,null);
  caster.system.runeShieldFreeUsed=true;
- assert.equal(spellPlan(caster,{element:"terra",runeShield:true}).courage,1);
+ assert.throws(()=>spellPlan(caster,{magicComponents:[{element:"terra",level:1}]}),/habilitado/);
  const impact=planAttackImpact(caster,{mode:"armas",damage:2,pavor:0});
  assert.equal(impact.receipt.integrity,0);
  assert.equal(impact.receipt.life,1);
 });
 
 test("Esferas respeitam teto e rodada; Asura substitui um dado e absorção consome toda a reserva",()=>{
- const caster=actor("character","psi",{skills:["invocar-esfera-espiritual","absorver-esferas","criar-item-foco-magia"],
+ const caster=actor("character","psi",{skills:["invocar-esfera-espiritual","absorver-esferas","criar-item-foco-magia","disciplina-avancada"],
+  practices:{armas_conjuracao:3},
   attributes:{destreza:4,inteligencia:3,vigor:3},spiritualSpheres:{count:4,createdThisRound:4}});
  const s=caster.system;
  assert.equal(spherePlan(s,"create","battle:1",false)["system.courage"],9);

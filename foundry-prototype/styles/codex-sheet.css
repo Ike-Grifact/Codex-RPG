@@ -1069,3 +1069,5 @@
 .codex-owned-skill-list summary img{width:1.6rem;height:1.6rem;object-fit:contain}
 .codex-owned-skill-list summary small{margin-inline-start:auto}
 .codex-sheet [data-vt-grant],.codex-sheet [data-pure-choice]{margin-block:.8rem}
+
+.codex-mana{display:flex;align-items:center;gap:.45rem}.codex-mana img{width:1.5rem;height:1.5rem;border:0}

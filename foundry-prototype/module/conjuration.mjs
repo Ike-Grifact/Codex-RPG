@@ -6,7 +6,8 @@ export const ELEMENTS = [
 ];
 
 export function availableElements(system){
- return ELEMENTS.filter(([id])=>hasSkill(system,id==="psiquico"?"criar-item-foco-magia":id));
+ const magic=hasSkill(system,"criar-item-foco-magia");
+ return ELEMENTS.filter(([id])=>id==="psiquico"?magic||hasSkill(system,"dominio-psiquico"):magic&&hasSkill(system,id));
 }
 
 export function focusElement(item){
@@ -21,43 +22,53 @@ export function focusCharges(item){
 
 export function compatibleFoci(actor,element){
  if(!hasSkill(actor.system,"criar-item-foco-magia"))return [];
- return [...actor.items.values()].filter(item=>item.system.kind==="focus"&&focusElement(item)===element);
+  return [...actor.items.values()].filter(item=>item.system.kind==="focus"&&!item.system.broken&&
+  (focusElement(item)===element||(element==="sangue"&&focusElement(item)==="psiquico"&&/pedra da alma/i.test(item.name))));
 }
 
-export function magicTiming(grade,charges){
- return grade===4?6-charges:grade-charges;
+export function primordialMana(system){
+ const canChannel=["criar-item-foco-magia","dominio-psiquico"].some(skill=>hasSkill(system,skill));
+ const max=canChannel?1+Number(system.race==="lucker_puro")+Number((system.attributes?.inteligencia??0)>=6):0;
+ return {max,available:Math.max(0,max-(system.manaSpent??0))};
 }
-
+export function focusMana(item){
+ const max=({"muito-leve":1,leve:2,medio:4,pesado:6})[item?.system.category]??0;
+ return {max,available:Math.min(max,item?.system.focusCharges??max)};
+}
 export function spellPlan(actor,input){
- const {system}=actor;
- const focusId=input.focusId??input.equipmentId??"";
+ const {system}=actor, available=availableElements(system);
+ if(!Array.isArray(input.magicComponents)||input.magicComponents.length>4)throw Error("Composição mágica inválida.");
+ const components=input.magicComponents.filter(row=>row?.element);
+ const maxComponents=hasSkill(system,"magus")?4:hasSkill(system,"mestre")?2:1;
+ if(!components.length||components.length>maxComponents)throw Error("Escolha os elementos autorizados pela ficha.");
+ if(new Set(components.map(row=>row.element)).size!==components.length)throw Error("Use elementos distintos na composição.");
+ for(const {element,level} of components){
+  if(!available.some(([id])=>id===element)||!Number.isInteger(level)||level<1||level>6)
+   throw Error("Cada elemento precisa estar habilitado, com nível de 1 a 6.");
+ }
+ const level=components.reduce((sum,row)=>sum+row.level,0);
+ const elevation=level-1;
+ const raisedIntelligence=(system.attributes?.inteligencia??0)+elevation;
+ const manualDice=raisedIntelligence>6;
+ const mana=input.magicMana??0,focusSpend=input.magicFocusMana??0;
+ if(!Number.isInteger(mana)||mana<0||mana>primordialMana(system).available)
+  throw Error("Confira a Mana Primordial disponível.");
+ const focusId=input.focusId??"";
  const focus=actor.items.get(focusId);
- const element=input.element||(!Object.hasOwn(input,"focusId")&&focus?focusElement(focus):"");
- const grade=input.magicGrade??1,charges=input.magicCharges??0,amplify=input.magicAmplify===true;
- const shield=input.runeShield===true;
- if(![1,2,3,4].includes(grade))throw Error("Escolha um Grau de G1 a G4.");
- if(!availableElements(system).some(([id])=>id===element))throw Error("Escolha um elemento ou um foco habilitado.");
- if(focusId&&!compatibleFoci(actor,element).some(item=>item.id===focusId))throw Error("O foco deve corresponder ao elemento.");
- const secondElement=grade===4?input.magicSecondElement:"";
- const secondFocusId=grade===4?(input.magicSecondFocusId??""):"";
- const secondFocus=actor.items.get(secondFocusId);
- if(grade===4&&(!secondElement||element===secondElement||!availableElements(system).some(([id])=>id===secondElement)))
-  throw Error("G4 exige duas magias G3 habilitadas de elementos distintos.");
- if(secondFocusId&&!compatibleFoci(actor,secondElement).some(item=>item.id===secondFocusId))
-  throw Error("O segundo foco deve corresponder ao segundo elemento.");
- const maxCharges={1:0,2:1,3:2,4:3}[grade];
- if(!Number.isInteger(charges)||charges<0||charges>maxCharges||
-    charges>0&&(!focus||charges>focusCharges(focus)||grade===4&&(!secondFocus||charges>focusCharges(secondFocus))))
-  throw Error("Confira as cargas dos focos compatíveis para acelerar a magia.");
- if(amplify&&!focus)throw Error("A amplificação exige um foco compatível.");
- if(shield&&(!isRuna(system)||element==="psiquico"||grade!==1))throw Error("O Escudo Rúnico usa um elemento habilitado no teste básico.");
- const turns=magicTiming(grade,charges);
- if(grade>1&&input.magicGradeConfirmed!==true)throw Error("Confirme o acesso ao efeito e ao Grau da magia.");
- const pathMeters=input.magicPathMeters??0;
- if(!Number.isFinite(pathMeters)||pathMeters<0||pathMeters>0&&(element!=="vento"||pathMeters>[4,8,16,16][grade-1]))
-  throw Error("Confira a distância total da trajetória de Ar para este Grau.");
- const courage=(grade===4?2:Number(grade===3))+Number(amplify)+Number(shield&&system.runeShieldFreeUsed===true);
- return {element,secondElement,focusId,secondFocusId,grade,charges,amplify,turns,courage,shield,pathMeters};
+ if(focusId&&!components.some(({element})=>compatibleFoci(actor,element).includes(focus)))
+  throw Error("Escolha um foco compatível com os elementos da conjuração.");
+ if(!Number.isInteger(focusSpend)||focusSpend<0||focusSpend>(focus?focusMana(focus).available:0))
+  throw Error("Confira a Mana Elemental disponível no foco.");
+ const environment=input.magicEnvironment===true?1:0;
+ const turns=level-mana-focusSpend-environment;
+ if(turns<0)throw Error("A aceleração ultrapassa o tempo natural da magia.");
+ return {level,elevation,raisedIntelligence,manualDice,turns,mana,focusId,focusSpend,environment,
+  element:components[0].element,components,courage:Number(components.length>2),modern:true};
+}
+export function castingProgress(cast,combat){
+ if(!cast.modern)return cast.turns;
+ if(!combat?.started||!cast.combatId||combat.turns.length!==cast.turnCount)return cast.progress??0;
+ return Math.max(cast.progress??0,(combat.round-cast.round)*cast.turnCount+combat.turn-cast.turn);
 }
 
 export function runeBarrier(e,p){

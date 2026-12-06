@@ -1,0 +1,11 @@
+/* Indicadores editoriais reutilizáveis: texto permanece legível sem ícones. */
+.editorial-label{display:inline;vertical-align:baseline;white-space:nowrap}
+.editorial-label>span{display:inline;line-height:inherit}
+img.editorial-icon{display:inline-block;width:1.1em;height:1.1em;max-width:1.1em;object-fit:contain;vertical-align:-.18em;margin:0 .25em 0 0;border:0;box-shadow:none}
+html[data-theme="light"] img.editorial-icon-neutral{filter:brightness(.63)}
+@media print{img.editorial-icon-neutral{filter:brightness(.63)}}
+
+/* Constelações mágicas: o número textual distingue nível novo de Grau legado. */
+.magic-level{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;vertical-align:middle;font-weight:650}.magic-level img{width:36px;height:36px;object-fit:contain;flex:none;max-width:36px;box-shadow:none;border:0;margin:0}.magic-level span{font-size:.92em}.magic-steps{padding-left:1.5em;line-height:1.6}.magic-steps li{margin:.45em 0}.magic-legacy{margin:1em 0;padding:.8em 1em;border:1px solid var(--codex-edge,var(--line));border-radius:8px}.magic-legacy>summary{cursor:pointer;font-weight:650}.magic-note{font-size:.92em;line-height:1.55}.magic-article-nav{display:flex;flex-wrap:wrap;gap:.5em 1em;margin:1em 0}.magic-formula{display:flex;flex-wrap:wrap;align-items:center;gap:.35em .6em;margin:.6em 0}.magic-formula>span{display:inline-flex;align-items:center;gap:.25em}.magic-formula img{width:28px;height:28px;object-fit:contain}.magic-formula .magic-level img{width:36px;height:36px}@media(max-width:560px){.magic-level img{width:30px;height:30px}.magic-formula{gap:.3em .5em}}
+
+.mana-label{display:inline-flex;align-items:center;gap:.22em;vertical-align:baseline;white-space:nowrap}.mana-label img.mana-icon{display:inline-block;flex:none;width:1.2em;height:1.2em;max-width:1.2em;object-fit:contain;margin:0;border:0;box-shadow:none;vertical-align:middle}

@@ -12,8 +12,12 @@ on:
       - '.github/tests/conflito-humanoides-e2e.cjs'
       - '.github/tests/conflito-playtest-historico-e2e.cjs'
       - '.github/tests/conflito-dna-respec-e2e.cjs'
+      - '.github/tests/conflito-gene-armor-e2e.cjs'
+      - '.github/tests/conflito-pacotes-pericias-e2e.cjs'
       - '.github/tests/ameaças-tipos-pericias-verbetes-e2e.cjs'
       - 'prototipo-ficha/**'
+      - 'foundry-prototype/**'
+      - '.github/tests/ativacoes-domar.test.cjs'
       - 'index.html'
       - 'narrador.html'
   workflow_dispatch:
@@ -38,7 +42,12 @@ jobs:
           node --check criar-conflito/roll-engine.mjs
           node --check prototipo-ficha/app.js
       - name: Testes matematicos
-        run: node --test criar-conflito/rules.test.mjs criar-conflito/roll-engine.test.mjs simulador-combate/logic.test.mjs
+        run: node --test criar-conflito/rules.test.mjs criar-conflito/catalogo-pericias.test.mjs criar-conflito/pacotes-pericias.test.mjs criar-conflito/humanoide-dna-sync.test.mjs criar-conflito/roll-engine.test.mjs simulador-combate/logic.test.mjs criar-conflito/armor-integrity.test.mjs simulador-combate/comparador-logic.test.mjs
+      - name: Testar ativação de Perícias, Domar Média e Foundry
+        run: |
+          node --check foundry-prototype/module/sheet.mjs
+          node --check foundry-prototype/module/equipment-logic.mjs
+          node --test foundry-prototype/tests/activation-cost.test.mjs foundry-prototype/tests/armor-defense.test.mjs .github/tests/ativacoes-domar.test.cjs
       - name: Instalar Chromium de teste
         run: |
           npm install --no-save playwright@1.58.2
@@ -62,6 +71,10 @@ jobs:
         run: node .github/tests/conflito-playtest-historico-e2e.cjs
       - name: NPC pelo DNA, perícias no rolador e restituição de XP
         run: node .github/tests/conflito-dna-respec-e2e.cjs
+      - name: Codex genetico do inimigo, detalhe de Pericias e Integridade
+        run: node .github/tests/conflito-gene-armor-e2e.cjs
+      - name: Comprar Pericias com requisitos e retirar efeitos internos do mapa
+        run: node .github/tests/conflito-pacotes-pericias-e2e.cjs
       - name: Três tipos de ameaça, XP e leitura de verbetes no Codex Genético
         run: node .github/tests/ameaças-tipos-pericias-verbetes-e2e.cjs
       - name: Simulador tático com mapa, dados e escudo no desktop e celular
