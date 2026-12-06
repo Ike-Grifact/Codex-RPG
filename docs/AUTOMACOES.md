@@ -519,3 +519,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 06/12/2026 — Psique modular: atualização editorial no verbete Domínio Mágico, Livro do Jogador HTML/Markdown e painel de Perícias do Codex Genético, preservando ID e requisitos. NÃO IMPLEMENTADO: motor de composição por pulsos, deslocamento, múltiplos alvos, Mana e sustentação; sem alterações no Foundry. Validação estática por leitura dos conteúdos, renderização e testes funcionais pendentes.
+
+
+06/12/2026 — Conjuração modular: atualização editorial no Livro HTML/Markdown, verbetes e catálogos de Perícias; IDs, requisitos e preços preservados. NÃO IMPLEMENTADO: motor de composição, Mana, preparação, repetição e resolução de efeitos. Sem Foundry. Renderização e testes funcionais pendentes.
