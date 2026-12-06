@@ -366,3 +366,6 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 06/12/2026 — Psique modular
 Definidos Pulso Psíquico Nv. 1, Mentalismo Nv. 2, Ilusão Nv. 3, progressão de peso e 1 m por Pulso. Pendente: massas acima de Muito Pesado, distribuição e custos por alvo na composição, sustentação simultânea, DE/duração mental, significado dos componentes de Psique nas fórmulas proibidas e consolidação da nova regra geral de Mana/preparação. Não restabelecer o deslocamento antigo nem inferir alterações nos demais elementos.
+
+
+06/12/2026 — Conjuração modular: tabelas autorizadas; em revisão dano/DE por alvo, repetição e acúmulo, área, sustentação, Mana-base/aceleração, focos mistos, tetos de nível e fórmulas proibidas. Conferir referências legadas de características, equipamentos, escudos, invocações e exemplos. Não aplicar valores não homologados.

@@ -305,55 +305,55 @@ const SKILLS=[
  [
   "mestre",
   "Elementalista",
-  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
+  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
   "fogo",
   "Perícia em Elemento Fogo",
-  "1 XP · Disciplina 1 + Inteligência 1. G1: disparo de Fogo, iluminação e conduzir chamas existentes, sem dano direto extra à Vida. G2 QUEIMAR: em acerto, E válidos + 1 dano por Pavor não anulado à Integridade da armadura, substituindo a parcela padrão de Pavor, área 4×4 em cone/linha/círculo, sem dano direto adicional à Vida. G1/G2 com Perícia e Grau habilitados: ativação-base gratuita, inclusive sem foco se a fonte elemental estiver disponível no ambiente; não há adicional de Coragem em G2. G3: 1 Coragem para elevar o efeito. Na G4 conjunta: 1 Coragem pela elevação de Fogo a G3, respeitando o custo separado do outro elemento e 1 Antecipar da mistura. G3 DERRETER: mesmo dano de Queimar à armadura + exatamente 1 Vida direta fixa (não dobrada por crítico); área 8×8, conjurar ao final do turno dos aliados. Graus superiores e procedimento contra imunidade/barreiras exigem confirmação do Narrador.",
+  "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Queimar: alvo único; Nv. 2 Incendiar: 3 × 3 m; Nv. 3 Incinerar: dano ampliado à Integridade, 3 × 3 m; Nv. 4 Derreter: propriedade destrutiva superior, 3 × 3 m. Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
   "agua",
   "Perícia em Elemento Água",
-  "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+  "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 dano convencional; Nv. 2 Congelar ou Descongelar; Nv. 3 Cortar ou Derrubar; Nv. 4 Perfurar. Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
   "vento",
   "Perícia em Elemento Ar",
-  "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: até 4 m para empurrar, puxar, elevar ou autoempurrar; linha, círculo, cone, X. G2: até 8 m para esses deslocamentos; sufocar com dano à Vida ou armadura, empurrar + derrubar com dano. G3: até 12 m para esses deslocamentos; conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada. Elevação por ataque segue a altura efetiva do resultado válido e as regras de queda; trajetórias curvas somam seus trechos dentro do limite do Grau. Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.",
+  "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Disparo de Vácuo: empurrar ou puxar 4 m; Nv. 2 Elevação: corpo Médio até 4 m; Nv. 3 duas rajadas ou controle direcional; Nv. 4 Tornado: movimento circular e vácuo, empurrar ou puxar 8 m. Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
   "terra",
   "Perícia em Elemento Terra",
-  "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+  "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Prender ou Derrubar; Nv. 2 Cravar, Deslocar ou Ruptura; Nv. 3 Sentido Sísmico (18 × 18 m). Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
   "sagrado",
   "Perícia em Elemento Sagrado",
-  "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base gratuita em G1/G2 quando habilitada. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.",
+  "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
   2
  ],
  [
   "veneno",
   "Perícia em Elemento Veneno",
-  "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, aplica gratuitamente 1 acúmulo G1/G2 habilitado por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.",
+  "2 XP; Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Nv. 1 Manipular Veneno; Nv. 2 Modificar Veneno. Conserve Envenenamento-base quando aplicável. Resolução específica em revisão; consulte o verbete.",
   2
  ],
  [
   "sangue",
   "Perícia em Elemento Sangue",
-  "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
+  "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
   2
  ],
  [
   "trevas",
   "Perícia em Elemento Trevas",
-  "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
+  "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
   3
  ],
  [
@@ -1431,15 +1431,15 @@ const CARD_EFFECTS={
  "escudo-arcano": "Barreira de 1 rodada, com DE e Integridade simbólicas dos Êxitos e Pavor mantidos; cobertura conforme sua forma.",
  "conjuracao-equilibrada": "Especialização de alcance de efeitos mágicos; distância e procedimento pendentes.",
  "improviso": "+1A e elemento disponível na cena sem efeito especial.",
- "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
- "fogo": "G2 Queimar: E + P à Integridade; G3 Derreter: E + P à Integridade e 1 Vida direta fixa.",
- "agua": "Água leve, congelamento e manipulação.",
- "vento": "Ar leve, movimento e deslocamento.",
- "terra": "Terra leve, terreno e percepção sísmica.",
- "sagrado": "Êxitos excedentes recuperam Coragem; P anula recuperação.",
- "veneno": "Magia de Veneno: 1 acúmulo em alvo com Sangramento; limiares por Vida atual",
- "sangue": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
- "trevas": "Até dois alvos; +2P válidos para DE, dano e risco; dividir ou concentrar Pavor.",
+ "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
+ "fogo": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Queimar: alvo único; Nv. 2 Incendiar: 3 × 3 m; Nv. 3 Incinerar: dano ampliado à Integridade, 3 × 3 m; Nv. 4 Derreter: propriedade destrutiva superior, 3 × 3 m. Resolução específica em revisão; consulte o verbete.",
+ "agua": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 dano convencional; Nv. 2 Congelar ou Descongelar; Nv. 3 Cortar ou Derrubar; Nv. 4 Perfurar. Resolução específica em revisão; consulte o verbete.",
+ "vento": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Disparo de Vácuo: empurrar ou puxar 4 m; Nv. 2 Elevação: corpo Médio até 4 m; Nv. 3 duas rajadas ou controle direcional; Nv. 4 Tornado: movimento circular e vácuo, empurrar ou puxar 8 m. Resolução específica em revisão; consulte o verbete.",
+ "terra": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Prender ou Derrubar; Nv. 2 Cravar, Deslocar ou Ruptura; Nv. 3 Sentido Sísmico (18 × 18 m). Resolução específica em revisão; consulte o verbete.",
+ "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
+ "veneno": "2 XP; Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Nv. 1 Manipular Veneno; Nv. 2 Modificar Veneno. Conserve Envenenamento-base quando aplicável. Resolução específica em revisão; consulte o verbete.",
+ "sangue": "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
+ "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
  "criar-veneno": "Produz venenos; 1 dose por arma e 1 acúmulo por efeito ativado",
  "criar-antidoto": "Fabrica Antídoto; cada dose não diluída remove 1 acúmulo de Envenenamento",
  "transfusao": "Transfere 1 Vida ou aplica Antídoto à distância.",
@@ -1520,11 +1520,11 @@ const CARD_BRIEFS={
  "escudo-arcano": "Barreira de 1 rodada, com DE e Integridade simbólicas dos Êxitos e Pavor mantidos; cobertura conforme sua forma.",
  "conjuracao-equilibrada": "Conjuração Refinada substituirá a mudança de peso por alcance ampliado de magias; números e custos ainda não reescritos pelo autor.",
  "improviso": "Adiciona +1 Antecipar e um elemento presente na cena. O elemento ajuda no impacto e afinidades, mas não ativa sua propriedade especial.",
- "mestre": "Mescla dois elementos em uma conjuração; aplica as propriedades de ambos se as duas Perícias tiverem sido adquiridas. +1A acumula com Improviso.",
- "sagrado": "Recupera Coragem por Êxitos excedentes depois da DE. Pavor cancela recuperação sem voltar a virar dano. Em área, aliados recuperam igualmente.",
- "trevas": "Uma rolagem contra até dois alvos; +2P antes da DE, válidos para dano e transferência. Repartir Pavor igualmente ou concentrar em um alvo; nunca duplicar.",
- "sangue": "Rework v0.74: Sangue puro atinge armadura normalmente. Após pagar 1 Vida própria OU 3 marcas inimigas, uma magia de Sangue que acerte pode aplicar TODO o dano calculado diretamente à Vida, sem desgaste simultâneo de armadura. Exclusivo desta build, sem bônus gratuito. Compete com manter ou elevar dado, no limite de uma vez por turno.",
- "veneno": "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, gasta 1 Coragem para aplicar 1 acúmulo por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamen…",
+ "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
+ "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
+ "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
+ "sangue": "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
+ "veneno": "2 XP; Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Nv. 1 Manipular Veneno; Nv. 2 Modificar Veneno. Conserve Envenenamento-base quando aplicável. Resolução específica em revisão; consulte o verbete.",
  "criar-antidoto": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos f…",
  "criar-veneno": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se…",
  "transfusao": "Perícia separada, utilizável em combate: transfere exatamente 1 Vida do Hemomante ao aliado ou leva Antídoto à distância consumindo doses.",
@@ -1696,7 +1696,7 @@ const PLAYER_SKILL_COPY={
  "impacto-psiquico":{"type":"Ativa","intro":"Canalize energia psíquica em golpes marciais.","benefits":["Impacto. Realize golpes psíquicos capazes de aplicar efeitos de armas habilitados. Não concede dado nem dano adicional automaticamente."],"synergies":[["disparo-esferas-espirituais","Disparo de Esferas Espirituais","Combine os efeitos de Impacto com o disparo físico. Pague 1 Coragem de Impacto e consuma todas as esferas conforme o disparo."]],"note":"Efeitos de armas elegíveis, composição da rolagem e interação com proteções em revisão.","related":[["artista-marcial","Artista Marcial"]]},
  "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["Habilita conjuração e domínio de Psique: Pulso Psíquico, Mentalismo e Ilusão.","Mana Primordial: 1 Mana de base; 2 Manas para Lucker Puro. Inteligência base G6 acrescenta 1 à capacidade (máximos 2/3).","Recupere 1 Mana consumida por turno próprio. Mana sustentada não recarrega enquanto ocupada.","Psique causa contusão psíquica; objetos materiais arremessados causam dano físico. Mentalismo e Ilusão exigem Especialização em Disciplina."],"related":[["escudo-arcano","Escudo Arcano"],["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"],["pericia-em-elemento-sangue","Sangue"]],"table":{"headers":["Nível","Manifestação de Psique"],"rows":[["Nv. 1","Pulso Psíquico — peso Leve; +1 m por pulso. Intensidade acumulável: 2 Médio, 3 Pesado, 4 Muito Pesado."],["Nv. 2","Mentalismo — investigar informações, Perícias e conhecimentos."],["Nv. 3","Ilusão — alterar percepções."]]},"note":"Pulsos concentrados somam intensidade; 3 pulsos manipulam um objeto Pesado e deslocam até 3 m. Controle dura um turno; sustentação ocupa ação e Mana. Múltiplos alvos, custo e sustentação simultânea em revisão; preservar DEs acumuladas e distribuição anterior de dano até fechar o procedimento."},
  "recuperacao-elemental":{"type":"Ativa","intro":"Restaure Mana consumida dos focos.","benefits":["1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual."],"related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
- "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis das manifestações: preparação natural igual ao total; elevação temporária de Inteligência igual ao total menos 1.","Aplique aceleração por Mana, abundância, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
+ "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis das manifestações: preparação natural igual ao total menos 1 turno (mínimo zero); elevação temporária de Inteligência igual ao total. Manifestações do mesmo elemento podem ser repetidas; tetos em revisão.","Aplique aceleração por Mana, abundância, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
  "escudo-arcano":{"type":"Ativa","intro":"Conjure uma barreira mágica pessoal ou proteja uma área.","benefits":["Proteção. Por 1 Coragem, crie escudo pessoal, parede de 3 m ou círculo de 3×3 m por 1 rodada. Cada Coragem adicional amplia a proteção conforme sua forma.","Resistência. Role Disciplina + Atributo pertinente; Êxitos e Pavor válidos mantidos definem DE e Integridade simbólica. Resolva o desgaste pelas equivalências da barreira.","Cobertura. Escudo pessoal e circular protegem em todas as direções; parede protege conforme a geometria. O excedente segue para armadura e Vida.","Afinidade. A barreira preserva as imunidades elementais, exceções e combinações com Improviso e Maestria descritas no verbete."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Ruptura pertence a Terra G4; a antiga anulação de Ruptura física não é mais uma regra vigente."},
  "armas-fogo":{intro:"Você domina armas de fogo leves e médias.",type:"Passiva + impacto ativo",benefits:["Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica."],note:"Armas pesadas exigem a especialização correspondente. Na variante manual, consulte os perfis de equipamentos, a recarga e o Temor fixo no Livro do Jogador."},
  "armas-fogo-pesadas":{intro:"Você domina armas de fogo pesadas.",type:"Passiva",benefits:["Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem."]},

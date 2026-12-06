@@ -2153,7 +2153,7 @@ Exemplos documentados de Perícias (não necessariamente disponíveis no nível 
 | Conjuração Elemental (elemento básico) | 1 cada | Elemento adicional |
 | **Perícia em Elemento Sagrado** | **2** | Disciplina 2 + Inteligência 2; G2 recuperar Coragem, G3 Bênção, G4 anulação de Temor. |
 | **Perícia em Elemento Trevas** | **3** | Habilitação especial; Disciplina 2 + Inteligência 2. |
-| Perícia em Elemento Sangue / Veneno | 2 cada | Habilitação especial, sujeita a requisitos e graus; Sangue gratuito aos Luckers de Sangue. |
+| Perícia em Elemento Sangue / Veneno | 2 cada | Habilitação especial, sujeita a requisitos e graus; Sangue custa 2 XP também aos Luckers de Sangue. |
 | Montar Animal | 2 | Requer Influência 2; concede **Vantagem** nos testes com montaria (**não +1A**) |
 | **Perícia em Montaria** | **PENDENTE** | Requer **Influência 1 + Destreza 2**; concede **+1A (Antecipar)** nos testes com montaria (**não Vantagem**); custo XP não definido, aquisição bloqueada |
 | **Provocação Planejada** | **1** | Influência 2; elimina +1A do inimigo contra o provocador e concede +1A ao provocador contra o alvo provocado. Duração: uma rodada. |
@@ -2212,7 +2212,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Cada elemento possui manifestações com níveis próprios; em Psique, some os níveis dos Pulsos repetidos; duas manifestações de elementos diferentes podem compor uma magia de até nível 12, com as habilitações pertinentes. Com Magus, combine até quatro elementos distintos dominados por 1 Coragem na declaração. Nível final = soma dos níveis; elevação temporária de Inteligência = nível final menos 1; preparação natural = nível final. Cada Mana investida na declaração reduz um turno, sem reduzir a elevação; Elemento Primordial Natural (abundância ambiental) reduz no máximo mais um turno por conjuração. Mana de sustentação e de potência não é usada novamente na aceleração. A declaração não conta como espera; turnos efetivamente resolvidos do conflito avançam a preparação, inclusive ações aliadas e inimigas. A magia é disparada ao fim da espera, respeitando intervenções válidas; não concede outra ação gratuita. Role na declaração e mantenha o resultado. Temor residual pode abrir interferência. Ataque válido que iguale ou supere a força da magia (E + piso(T/2)) interrompe a preparação antes da conclusão, independentemente de dano à Vida; recursos já gastos perdidos. Conjurações extraordinárias com múltiplos d20 precisam de uma oportunidade válida de resposta da oposição; sem ataque gratuito.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições de um mesmo elemento. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base. Cada Mana investida em aceleração reduz um turno; abundância ambiental reduz no máximo mais um, até zero. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2366,7 +2366,7 @@ Mentalismo (Nv. 2) e Ilusão (Nv. 3) exigem Especialização em Disciplina. Comb
 
 Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
-A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue equivalem a 1 Mana Primordial para os efeitos de Psique. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. A recarga ritual da Pedra da Alma (Fixar Alma) é proibida pelo Tratado. Sua fórmula é conhecida, juntamente com Banimento e Ressurreição. A exceção hospitalar de Ressurreição não autoriza Fixar Alma.
+A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em combinação com Sangue, 3 marcas de Sangue podem ser convertidas em 1 Mana Primordial para conjuração; a conversão inversa não é possível. A conversão não aumenta a capacidade permanente da reserva e não recarrega a Pedra da Alma. A recarga ritual da Pedra da Alma (Fixar Alma) é proibida pelo Tratado. Sua fórmula é conhecida, juntamente com Banimento e Ressurreição. A exceção hospitalar de Ressurreição não autoriza Fixar Alma.
 
 Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e uma manifestação ofensiva Leve sem efeitos custa, no exemplo autoral, 2 Manas Primordiais e 1 Coragem. O escudo imediato não eleva Inteligência e o dano Leve sem elevação segue o cálculo convencional. Se a ofensiva incluir propriedade superior e recorrer a focos, sua elevação de Inteligência também beneficia a proteção na mesma rolagem, mas a preparação da ação conjunta aumenta. Um Escudo de Fogo Nv. 1 oferece resistência a Fogo, não imunidade a dano físico. Se acompanhado de uma magia Nv. 4 com Derreter, preserve o tempo e os custos dessa manifestação; o conjunto só resolve depois da preparação. A distribuição exata das duas Manas entre potência, aceleração e sustentação, e a fórmula final do Escudo Arcano, ficam para a revisão dessa Perícia.
 
@@ -2387,73 +2387,80 @@ Ressurreição — Psique Nv. 4 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (N
 
 **Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
-| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
-| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
-| G5 | Mistura de propriedades por Maestria. |
 
-Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Ar G2/G3/G4 amortece 4/8/12 m, mesmo em falha, acumulando com redução defensiva convencional quando pertinente. Sufocar por Ar causa dano convencional, primeiro à Integridade. Em ambiente sem ar ou submerso, Vigor + Atletismo; saldo positivo E−T indica duração do fôlego; depois, dano direto à Vida a critério do Narrador.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Disparo de Vácuo | Empurrar ou puxar até 4 m. |
+| 2 | Elevação | Levantar um corpo Médio até 4 m. |
+| 3 | Rajada Direcionada | Duas rajadas ou uma com controle preciso de direção, como em L. |
+| 4 | Tornado | Manifestação circular e vácuo; empurrar ou puxar até 8 m, sem levantar automaticamente. |
+
+Tornado (4) + Elevação (2) + Disparo de Vácuo (1) = Nv. 7: dano da manifestação, elevação, deslocamento e eventual dano de queda. Não duplique automaticamente dano da rolagem. Trajetórias somam o percurso real e não atravessam paredes. Quedas progridem 8 m por turno. Amortecimento reduz altura efetiva de impacto, e sufocamento mágico causa dano convencional. Em ambiente sem ar ou submerso, Vigor + Atletismo; o saldo positivo E−T determina o fôlego, com consequências ambientais a critério do Narrador.
+
+Em revisão: autoempurrão, amortecimento por intensidade, recuperação de fôlego, área do Tornado, distinção entre duas rajadas e dois Disparos, DE/dano por alvo.
 
 ### Água — contenção e precisão
 
 **Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
-| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
-| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
-| G5 | Mistura por Maestria. |
 
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de Integridade e libertação simultânea dos controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Manifestação | Dano convencional. |
+| 2 | Congelar ou Descongelar | Congelar para conter ou remover congelamento. |
+| 3 | Cortar ou Derrubar | Aplicar a propriedade escolhida. |
+| 4 | Perfurar | Aplicar perfuração. |
+
+Congelar não causa dano por si só. Congelamento segue Integridade dos controles e libertação simultânea; Descongelar exige teste contra DE do alvo e não remove Sangrando. Aliados podem usar Água ou Fogo habilitados. Extração de água do ar, limpeza, umedecimento e manipulação permanecem aplicações narrativas pertinentes.
+
+Em revisão: alcance, intensidade, interação de Cortar e Perfurar com características de combate; não conceder perfuração automática de armadura ou Vida.
 
 ### Terra — terreno e proteção
 
 **Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
-| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
-| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
-| G5 | Mistura por Maestria. |
 
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de Integridade e libertação simultânea dos controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Prender ou Derrubar | Restringir pelo terreno ou derrubar. |
+| 2 | Cravar, Deslocar ou Ruptura | Cravar, deslocar ou ampliar dano à Integridade. |
+| 3 | Sentido Sísmico | Perceber vibrações do terreno. |
+
+Ruptura: E+T substitui o cálculo convencional de dano à Integridade no acerto, sem ignorar armadura. Enraizar e imobilizar seguem Integridade dos controles e libertação simultânea. Sair de buracos segue a recuperação de movimento de Caído. Sentido Sísmico conserva 18 × 18 m, sem ampliar automaticamente; procura furtivos convencionais por vibrações sem rerrolagem, não garante detectar ocultação em outro elemento. Plataformas, barreiras, buracos e espinhos são aplicações materiais pertinentes.
+
+Em revisão: distância de Deslocar, escala de Desvantagem, área, estruturas, Cravar mágico e detecção. Sensores Sísmicos futuros não compráveis.
 
 ### Fogo — desgaste e destruição
 
 **Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Disparo convencional, conduzir e iluminar chamas. |
-| G3 | Queimar: E+T à Integridade, área 4×4. |
-| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
-| G5 | Mistura por Maestria, como Ácido. |
 
-**Interação com proteções:** Contra proteção resistente a Fogo, Derreter resolve como Queimar e Queimar como dano convencional de Fogo, sem escalonar duas vezes na mesma proteção. Anti-Fogo suprime ambos os efeitos especiais; imunidade anula a propriedade pertinente. A regra vale na camada efetivamente protegida (armadura/escudo ou personagem), não concede resistência pessoal pelo equipamento. Redução numérica de dano, interações de camadas e as propriedades de outros elementos ainda exigem revisão; preserve a regra de transição de dano até homologação.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Queimar | Alvo único; manifestação ofensiva convencional. |
+| 2 | Incendiar | Área de 3 × 3 m. |
+| 3 | Incinerar | Área de 3 × 3 m; dano ampliado à Integridade. |
+| 4 | Derreter | Área de 3 × 3 m; propriedade destrutiva superior. |
 
-Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
+Incinerar assume como referência o antigo dano E+T à Integridade, sem duplicar a contribuição do Temor. Derreter conserva como referência +1 Vida direta fixa, não multiplicada por crítico. Equivalência numérica e hierarquia de resistência entre novos nomes em revisão. Resistência, Anti-Fogo e imunidade valem na camada protegida. Fogo exige fonte válida. Iluminação, condução de chamas e descongelamento continuam aplicações pertinentes.
 
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Domínio Mágico). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
+Cauterização: Medicina + Disciplina + Destreza, com habilitações de combinação e conjuração de Fogo, permite estancar Sangrando mediante sucesso, sem causar dano à Vida ou Integridade nem recuperar Vida. DE e parâmetros específicos em revisão.
+
+Em revisão: DE e dano em área, efeitos exatos de Incinerar/Derreter, resistência, expansão de área.
 
 ### Veneno — acúmulo e combinação
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Custo vigente não alterado.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação sem efeito especial. |
-| G2–G4 | Mesmo efeito de Envenenar; elevação de Inteligência segue regra geral, sem propriedades novas por Grau. |
-| G5 | Combinações por Maestria, por exemplo Ácido. |
 
-No acerto contra alvo Sangrando, aplica um acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Ácido (Fogo+Veneno) permite transmitir um acúmulo pela queimadura de Queimar no acerto habilitado, sem duplicar dano.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Manipular Veneno | Manipular substância venenosa disponível. |
+| 2 | Modificar Veneno | Alterar propriedades do veneno; parâmetros em revisão. |
+
+Envenenamento-base quando aplicável: acerto contra Sangrando aplica 1 acúmulo por 2 turnos próprios do alvo, sem renovar anteriores. Dois terços da Vida atual em acúmulos: Ferido; alcançar Vida atual: Incapacitado; alvo envenenado com exatamente 2 Vida ou 12 acúmulos ativos: Inconsciente. Sem dano direto automático; imunidades biológicas pertinentes. Entorpecentes debilitam Conhecimentos conforme o tipo; recuperação por antídoto adequado. Ácido (Fogo + Veneno), neutralização por Sagrado e Aflição combinada com Veneno permanecem referências de combinação.
+
+Em revisão: o que Modificar altera (concentração, duração, tipo, forma de aplicação), custo e acúmulos; não concede criação sem fonte nem substitui Alquimia.
 
 ### Sagrado — fortalecimento e purificação
 
@@ -2461,49 +2468,53 @@ Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz a
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza neutra sagrada. |
-| G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo, por 1 rodada. |
-| G4 | Dano normal e possibilidade de anular Temor. |
 
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 rodada. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Conversão Sagrada | Converter 1 Temor em 1 Êxito. |
+| 2 | Recuperar Coragem | Auxiliar recuperação de Coragem. |
+| 3 | Bênção | Elevar Atributos. |
 
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 rodada. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Recuperar Coragem conserva custo específico de 1 Coragem do conjurador até revisão de retorno e limites. Bênção: superar a DE de outro aliado e elevar um Atributo em E−T Graus quando positivo, por 1 rodada. Dano convencional continua possível. Sagrado + Veneno pode reduzir acúmulos ou atenuar temporariamente doenças por Bênção; não substitui Medicina. Proteções contra Sangue reduzem também Trauma associado à Vida efetivamente perdida.
+
+Em revisão: ordem e repetição da conversão, purificação, recuperação de Coragem, duração e combinações.
 
 ### Trevas — enfraquecimento e Temor
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
 
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza sombria. |
-| G2 | Amplificação Sinistra: +1T antes da DE. |
-| G3 | Divisão das Sombras: +2T e ataque múltiplo. |
-| G4 | Aflição: reduzir um Atributo inimigo em E−T Graus se positivo, por 1 rodada. |
 
-Pode optar por dano normal. Divisão das Sombras usa uma rolagem contra a DE individual de até dois alvos. Cada alvo cuja DE for alcançada recebe o mesmo dano integral calculado antes de suas próprias proteções. Não dividir dano nem somar DEs. +2T é fixo, não escala com nível e substitui +1T de G2. Não duplicar automaticamente o Temor transferido; alocação em revisão. Aflição dura 1 rodada. Sagrado e Trevas não se misturam; extensão da proibição pendente.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Ocultação | Ocultar ou aplicar sombra. |
+| 2 | Amplificação Sinistra | +1T antes da DE. |
+| 3 | Divisão das Sombras | +2T e dois alvos. |
+| 4 | Aflição | Reduzir Atributos. |
 
-Trevas + Veneno: a Aflição permanece restrita a Atributos; o componente Veneno pode afetar Conhecimentos, mas não Práticas. A combinação não amplia livremente as categorias de Aptidão nem concede dois efeitos automaticamente. A Aflição dura 1 rodada. A resolução específica da combinação e a aplicação temporária do componente Veneno ainda precisam de detalhamento. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
+Divisão das Sombras: uma rolagem contra a DE individual de até dois alvos; cada atingido recebe dano integral antes das próprias proteções; não dividir dano nem somar DEs. +2T substitui +1T da técnica anterior. Não duplicar Temor transferido. Aflição reduz um Atributo inimigo em E−T Graus quando positivo, por 1 rodada. Dano convencional continua possível. Trevas + Veneno: Aflição restrita a Atributos; Veneno pode afetar Conhecimentos, não Práticas. Sagrado e Trevas não se misturam conforme restrição vigente; extensão em revisão.
 
-### Sangue — sacrifício e amplificação
+Em revisão: repetição da Amplificação, distribuição de Temor, condições e contramedidas de Ocultação.
+
+### Sangue — energia vital e controle orgânico
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
 
-| Grau | Técnica | Aplicação |
-|---|---|---|
-| G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
-| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
-| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
-| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
 
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
+| Nível | Manifestação | Aplicação |
+|---:|---|---|
+| 1 | Catalisador Sanguíneo | Elevar outra magia ou atrasar em 1 turno a conjuração de alvo Sangrando ao superar sua DE base. |
+| 2 | Coagulação | Interromper Sangrando, sem recuperar Vida ou tratar Trauma. |
+| 3 | Hemomancia | Dano direto reduzido à Vida de alvo Sangrando; não afeta Integridade nem gera marcas. |
+| 3 | Colapso Sanguíneo | Acrescentar Trauma à perda efetiva de Vida da manifestação associada. |
+| 4 | Marionete | Controlar fisicamente criatura Sangrando, usando sua ficha para executar uma ação física. |
 
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa Perícia marcial como requisito adicional. Medicina trata esses traumas. Todas as Práticas são reduzidas em 1 Grau por ponto de Vida efetivamente perdido pelo ataque, em Golpe Traumático, Disparo Tático e Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados.
+Aquisição: 2 XP inclusive para Luckers de Sangue; apenas Transfusão Sanguinária é racial e gratuita. Uma marca por Vida inimiga perdida por dano convencional, nunca por Integridade, mero Sangramento, sacrifício próprio ou Hemomancia. Três marcas podem ser convertidas em uma Mana Primordial, nunca inversamente; não ampliam capacidade permanente nem recarregam Pedra da Alma.
 
- Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Hemomancia: 5 de dano retiram 1 Vida; 9 retiram 2 Vida. A escala superior e custos próprios estão em revisão. Escudo Arcano de Sangue ativo e aplicável neutraliza o redirecionamento, retornando à resolução defensiva normal. Colapso reduz todas as Práticas em 1 Grau por Vida efetivamente perdida, mínimo G0 (1d6); após tratamento de Medicina, cada Vida recuperada restaura um Grau perdido em todas as Práticas até o Grau adquirido.
+
+Marionete + Marionete = Nv. 8; Marionete + Hemomancia + Colapso = Nv. 10. Usa Aptidões e equipamentos da ficha controlada. Pedra da Alma é foco de Sangue e Psique sem recarga natural; Fixar Alma é proibida pelo Tratado, conforme Livro do Jogador.
+
+Em revisão: natureza da elevação do Catalisador, escala superior e custo de Hemomancia, DE, recursos do alvo, múltiplos alvos e sustentação de Marionete. Seir e antigas elevações próprias deixam de integrar as manifestações.
 
 ### Peso e natureza da manifestação
 
@@ -3042,101 +3053,27 @@ Substitui a antiga **Conjuração Equilibrada** sem perder a compra salva. Seu n
 
 ### Perícia em Elemento Ar [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Puxar, empurrar, elevar e autoempurrar até 4 m; amortecer 4 m de queda, mesmo em falha. |
-| G3 | Deslocamentos até 8 m; sufocar, empurrar e derrubar com dano pertinente. |
-| G4 | Deslocamentos até 12 m; tornados e rajadas em área, múltiplos alvos. |
-| G5 | Mistura de propriedades por Maestria. |
-
-Moldar linha, círculo, cone, X, L ou curva dentro dos limites; somar percurso real, não atravessar paredes. Elevação por ataque segue resultado válido e limite do efeito. Queda progride 8 m por turno. Ar reduz altura de impacto, não pontos de dano diretamente; em queda de 12 m, G2 reduz para 8 m mesmo em falha. Ar G2/G3/G4 amortece 4/8/12 m, mesmo em falha, acumulando com redução defensiva convencional quando pertinente. Sufocar por Ar causa dano convencional, primeiro à Integridade. Em ambiente sem ar ou submerso, Vigor + Atletismo; saldo positivo E−T indica duração do fôlego; depois, dano direto à Vida a critério do Narrador.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-ar.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Água [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Congelar e imobilizar: instantâneo, sem custo-base de Coragem e sem dano próprio do congelamento. Descongelar, extrair água do ar, mover, molhar e limpar. |
-| G3 | Empurrar; aplicar a regra de deslocamento pertinente. |
-| G4 | Ruptura: E+T à Integridade no acerto, sem ignorar a armadura. |
-| G5 | Mistura por Maestria. |
-
-Descongelar exige teste contra a DE do alvo e não remove Sangrando por si só. Dano convencional é possível desde G1; Congelar não produz dano por si só. Empurrar e Ruptura são habilitados nos Graus indicados, não efeitos automáticos de todo ataque. Congelamento segue a regra geral de Integridade e libertação simultânea dos controles; aliados podem utilizar Água ou Fogo habilitados para descongelar. O alcance específico permanece em revisão.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-agua.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Terra [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Empurrar e Ruptura (E+T à Integridade no acerto); Desvantagem, derrubar, pequenas pedras, plataformas e Sentido Sísmico, conforme seus gatilhos. |
-| G3 | Enraizar, emaranhar os pés, prender/imobilizar, espinhos e Cravar. |
-| G4 | Controle em área: empurrar e derrubar em linha, cone ou círculo a partir do alvo. |
-| G5 | Mistura por Maestria. |
-
-Sentido Sísmico máximo 18 × 18 m, sem ampliar por Grau. Enraizar e Imobilizar seguem a regra geral de Integridade e libertação simultânea dos controles; sair de buracos criados por Terra segue a regra de movimento de Caído. Cravar segue a lógica física de penalidade cumulativa −1E em Levantar Escudo por espinho, retirada em ação própria; categoria de peso do espinho ainda pendente. Ruptura E+T à Integridade no acerto, sem ignorar armadura. Área avançada histórica 5×5, unidades e detecção a detalhar. Sensores Sísmicos futuros, não compráveis.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-terra.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Fogo [DEFINIDO / detalhamento PENDENTE]
 
-**Requisitos vigentes:** Disciplina 1 + Inteligência 1. **Compra:** 1 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Manifestação elemental; dano convencional no acerto. |
-| G2 | Disparo convencional, conduzir e iluminar chamas. |
-| G3 | Queimar: E+T à Integridade, área 4×4. |
-| G4 | Derreter: E+T à Integridade e +1 Vida direta fixa, área 8×8. |
-| G5 | Mistura por Maestria, como Ácido. |
-
-**Interação com proteções:** Contra proteção resistente a Fogo, Derreter resolve como Queimar e Queimar como dano convencional de Fogo, sem escalonar duas vezes na mesma proteção. Anti-Fogo suprime ambos os efeitos especiais; imunidade anula a propriedade pertinente. A regra vale na camada efetivamente protegida (armadura/escudo ou personagem), não concede resistência pessoal pelo equipamento. Redução numérica de dano, interações de camadas e as propriedades de outros elementos ainda exigem revisão; preserve a regra de transição de dano até homologação.
-
-Fogo exige fonte válida. Queimar substitui a contribuição convencional de Temor no dano à Integridade, não duplica. Derreter não multiplica o ponto fixo de Vida no crítico. Exemplo 3E+2T: Queimar 5 Integridade; Derreter 5 Integridade e 1 Vida direta, antes de proteções pertinentes. Queimar pode desfazer Congelamento e remover Sangrando conforme regra anterior; combinação com Sagrado sujeita à restrição de mistura em revisão.
-
-Cauterização com Fogo: uma aplicação terapêutica precisa de Queimar permite estancar Sangrando sem causar dano à Vida ou à Integridade. A rolagem combina Medicina + Disciplina + Destreza, com as habilitações vigentes de combinação avançada e conjuração de Fogo (incluindo Domínio Mágico). Não é ataque ofensivo, não recupera Vida automaticamente e não concede nova Perícia. O tratamento deve ser bem-sucedido para remover Sangrando; o procedimento específico de DE, modificadores, Grau e custo não foi redefinido por esta decisão. Preservar as regras do tratamento convencional e da conjuração nos respectivos escopos.
-
+Disciplina 1 + Inteligência 1; 1 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-fogo.html) e na seção Conjuração e elementos.
 
 ### Perícia em Elemento Sagrado [DEFINIDO / procedimentos PENDENTES]
 
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
-
-| Grau | Aplicações |
-|---|---|
-| G1 | Dano convencional de natureza neutra sagrada. |
-| G2 | Recuperar Coragem, suporte e purificação. |
-| G3 | Bênção: superar DE de outro aliado e elevar um Atributo em E−T Graus se positivo, por 1 rodada. |
-| G4 | Dano normal e possibilidade de anular Temor. |
-
-Pode optar por causar dano normal. Recuperar Coragem em G2 exige ativação de 1 Coragem do conjurador; o cálculo do retorno e limites por beneficiário ainda estão em revisão. Bênção dura 1 rodada. Anulação de Temor, restrição de mistura e detalhes de suporte continuam pendentes.
-
-Sagrado + Veneno: preserva a possibilidade de neutralizar venenos, reduzindo acúmulos, e de atenuar temporariamente doenças por Bênção, limitada a Atributos. A intervenção não substitui tratamento médico; a Bênção dura 1 rodada. A neutralização de veneno é distinta da elevação de Aptidões. Não altera a regra-base, requisitos ou custos de conjuração; a resolução específica da mistura ainda está em definição.
-
+Disciplina 2 + Inteligência 2; 2 XP. Consulte as manifestações e procedimentos atualizados no [verbete individual](../pericias/pericia-em-elemento-sagrado.html) e na seção Conjuração e elementos.
 
 ### Hemomancia e Transfusão Sanguinária
 
-**Requisitos vigentes:** Disciplina 2 + Inteligência 2. Custo vigente não alterado.
-
-| Grau | Técnica | Aplicação |
-|---|---|---|
-| G1 | Manifestação | Dano convencional. |
-| G2 | Hemomancia | Ataque de dano direto à Vida contra alvo Sangrando ou que já perdeu Vida, convertido pela escala comum; poderá debilitar Práticas por trauma. Consome marcas. |
-| G3 | Elevação Sanguínea | 3 marcas: +1 Grau temporário de Atributo próprio OU pagar uma Perícia de custo 1 Coragem. |
-| G4 | Seir | 6 marcas OU 2 Vida própria: +2 Graus temporários de um Atributo próprio. |
-| G5 | Maestria com Sangue | Combinação habilitada; via extraordinária de amplificação para d20 em revisão. |
-
-Uma marca por Vida realmente perdida de inimigo por dano convencional; não gera marca por dano à Integridade, mero Sangramento ou sacrifício próprio. Hemomancia direta consome marcas e não as realimenta automaticamente; custo exato e eventual alternativa em Vida pendentes.
-
-Hemomancia G2 é um ataque. No acerto contra alvo Sangrando ou que já perdeu Vida, redireciona o dano calculado à Vida, sem descontar Integridade nem duplicar dano. Converta pela escala comum: 1–4 de dano = 1 Vida; 5–8 = 2 Vida; a partir de 9, cada bloco completo de 9 causa 3 Vida, desconsiderando o restante. Dano zero não retira Vida. O Escudo Arcano de Sangue ativo e aplicável continua neutralizando o redirecionamento, retornando à resolução defensiva normal. Quando a Hemomancia G2 causar dano efetivo à Vida, poderá aplicar o mesmo efeito de debilitação de Práticas previsto em Golpe Traumático, sem exigir a aquisição dessa Perícia marcial como requisito adicional. Medicina trata esses traumas. Todas as Práticas são reduzidas em 1 Grau por ponto de Vida efetivamente perdido pelo ataque, em Golpe Traumático, Disparo Tático e Hemomancia G2, após a conversão de dano. Não usar o dano bruto nem a perda de Integridade como base. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados.
-
- Elevações próprias duram uma ação e podem acumular com outras elevações autorizadas. Pedra da Alma é foco de Sangue e Psique e não recarrega naturalmente. Seir substitui o nome provisório Hiperventilação Sanguínea. Nenhuma nova Perícia comprável é criada.
+Disciplina 2 + Inteligência 2; 2 XP inclusive para Luckers de Sangue. Consulte o [verbete de Sangue](../pericias/pericia-em-elemento-sangue.html) e a seção Conjuração e elementos para as novas propriedades.
 
 **Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
