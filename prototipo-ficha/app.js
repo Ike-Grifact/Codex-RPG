@@ -2110,6 +2110,27 @@ const STARTING_VT=25,LEGACY_STARTING_VT=20; // ECO-03: Selo de Troca único, 0,5
 // SRD v0.43: dois patamares sem preços oficiais. Sangue está vinculado à Pedra da Alma.
 const STONE_CATALOG=[["Fogo","common"],["Água","common"],["Ar","common"],["Terra","common"],["Psíquico","common"],
  ["Veneno","rare"],["Sagrado","rare"],["Trevas","rare"]];
+// FOC-07: Psique, Veneno e Trevas não têm pedras elementais independentes.
+// Preserve STONE_CATALOG para a leitura de compras antigas, mas não ofereça novos registros incompatíveis.
+const STONE_FOR_SALE=STONE_CATALOG.filter(([el])=>["Fogo","Água","Ar","Terra","Sagrado"].includes(el));
+function focusReferencePrice(item,element){
+ const units=item.category==="pesado"?3:item.category==="medio"?2:1;
+ // Referência histórica v0.188, não tabela comercial homologada.
+ return (element==="Sagrado"?30:10)*units;
+}
+function quoteFocusPurchase(item){
+ const options=STONE_FOR_SALE.map(([name])=>name);
+ const input=prompt("Elemento do foco pronto:\n"+options.map((name,i)=>(i+1)+". "+name).join("\n")+"\nPsique/Sangue, Veneno e Trevas possuem outras fontes; não estão disponíveis neste modelo.","1");
+ if(input===null)return null;
+ const element=options[Number(input)-1];
+ if(!input.trim()||!Number.isInteger(Number(input))||!element){toast("Escolha um elemento válido.");return null;}
+ const reference=focusReferencePrice(item,element);
+ const raw=prompt("Preço total do foco pronto em VT, confirmado pela mesa. Referência experimental: "+reference+" VT. O valor não é uma tabela oficial nem soma automaticamente materiais.",""+reference);
+ if(raw===null)return null;
+ const price=Number(raw);
+ if(!raw.trim()||!Number.isSafeInteger(price)||price<1||price>10000){toast("Informe um preço inteiro de 1 a 10.000 VT.");return null;}
+ return {...item,element:magicElementId(element),priceVT:price,focusPurchaseLabel:item.name+" de "+element};
+}
 const ACTIVE_PROPERTIES=new Set(["Envenenar","Contundente","Cortante","Perfurante","Cravar","Enganchar","Elemental","Explosivo","Muito Leve"]);
 const SOUND_KEY="codex-roll-sound-v1";
 let soundEnabled=true,audioContext=null,tradeDraft=null,tradeOwner=null;
@@ -4551,10 +4572,11 @@ function wizardEquipment(){
   const group=equipmentGroupName(equipmentFamily(it))+" · "+equipmentWeightName(equipmentWeight(it));
   const groupTitle=group===previousGroup?"":'<h5 class="fp-shop-group-title">'+esc(group)+'</h5>';
   previousGroup=group;
-  const purchasable=it.kind!=="focus"&&it.category!=="pendente"&&it.status!=="PENDENTE"&&it.priceVT!=null&&Number(it.priceVT)>0;
+  const focusPurchase=it.kind==="focus"&&it.category!=="pendente"&&it.status!=="PENDENTE";
+  const purchasable=!focusPurchase&&it.category!=="pendente"&&it.status!=="PENDENTE"&&it.priceVT!=null&&Number(it.priceVT)>0;
   const price=catalogPurchasePrice(it);
   const preview=purchasable?purchaseLoadPreview(it,price):null;
-  const priceText=purchasable?price+" VT"+(it.kitContainer?" · kit":""):it.kind==="focus"?(it.priceFormula?it.priceFormula+" VT · foco":"Fabricação por Artesão"):
+  const priceText=purchasable?price+" VT"+(it.kitContainer?" · kit":""):focusPurchase?"VT a confirmar · foco":
    it.priceVT!=null?it.priceVT+" VT · ficha pendente":"Preço pendente";
   return groupTitle+'<details class="fp-wiz-shop-item fp-shop-compact"><summary class="fp-shop-summary">'+
    codexItemIcon(it)+'<strong>'+esc(it.name)+'</strong><small>'+esc(equipmentDetails(it))+(preview?' <span class="fp-shop-weight-risk'+(preview.status==="normal"?"":' is-'+preview.status)+'">· Após compra '+pad(preview.percent)+'% ('+preview.balance+')</span>':'')+'</small>'+
@@ -4563,7 +4585,7 @@ function wizardEquipment(){
    (preview?purchaseLoadMarkup(preview):'')+
    (purchasable?'<button type="button" data-action="wizard-buy-item" data-item="'+esc(it.name)+'"'+
     (remaining>=price&&!changed?'':' disabled')+'>'+(changed?'Confirme recursos':remaining<price?'Sem VT':'Comprar · '+price+' VT')+'</button>'+(["weapon","firearm","shield"].includes(it.kind)?'<button type="button" class="fp-secondary" data-action="wizard-buy-equip" data-item="'+esc(it.name)+'"'+(remaining>=price&&!changed?'':' disabled')+'>Comprar e empunhar</button>':''):
-    '<span class="fp-wiz-muted">Não disponível para compra automática</span>')+
+    (focusPurchase?'<p>Selecione o elemento e confirme o preço total de playtest com a mesa. Não concede Perícias.</p><button type="button" data-action="wizard-buy-item" data-item="'+esc(it.name)+'"'+(remaining>0&&!changed?'':' disabled')+'>Comprar foco · definir VT</button>':'<span class="fp-wiz-muted">Não disponível para compra automática</span>'))+
    '</div></details>';
  }).join("");
  const owned=state.items.length?state.items.map(it=>'<div class="fp-wiz-owned-item"><span><strong>'+esc(it.name)+'</strong><small>G'+it.grade+' · '+esc(it.type)+' · '+(it.equipped?'Equipado':'No inventário')+'</small></span><button type="button" data-action="equip" data-id="'+esc(it.id)+'">'+(it.equipped?'Guardar':'Equipar')+'</button></div>').join(""):'<p>Nenhum equipamento comprado. Você pode continuar sem comprar itens.</p>';
@@ -5957,7 +5979,7 @@ function renderInventory(){
    ' · <b>Alcance efetivo:</b> '+effectiveWeaponRange(it)+' m'+(effectiveWeaponRange(it)>it.range?' (base '+it.range+' m + Olhos de Águia)':'')+'</div>':'')+
   (weaponMasteryId(it)&&ownsSkill(weaponMasteryId(it))?'<div class="fp-item-hint"><strong>Especialização por família de arma:</strong> '+(weaponMasteryCanActivate(it)?'Arma habilitada: acerto comum = 1 característica grátis; crítico = até 2 diferentes grátis, podendo gastar 1 Coragem para uma terceira. Apenas características existentes na arma.':'Ativação gratuita indisponível: falta Perícia de Armas/manejo apropriada para este equipamento ou peso não definido.')+' Não concede Perícias de Armas, nem ativa efeitos automaticamente.</div>':"")+ 
   (it.properties?.length?'<div class="fp-item-hint"><b>Características:</b> '+it.properties.map(esc).join(", ")+'</div>':'')+
-  (it.catalogId&&it.type!=="foco"?'<div class="fp-item-hint"><b>Preço de referência:</b> '+it.priceVT+' VT (playtest)</div>':'')+
+  (it.catalogId&&(it.type!=="foco"||it.priceVT>0)?'<div class="fp-item-hint"><b>'+(it.type==="foco"?"Preço registrado:":"Preço de referência:")+'</b> '+it.priceVT+' VT (playtest)</div>':'')+
   (it.type==="foco"?'<div class="fp-item-hint fp-focus-charge-editor"><strong>Foco elemental</strong> · <label>Elemento <select data-item-field="element" data-id="'+esc(it.id)+'">'+
    [["psiquico","Psíquico"],["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],["sagrado","Sagrado"],["sangue","Sangue"],["trevas","Trevas"],["veneno","Veneno"]]
    .map(([id,name])=>'<option value="'+id+'"'+(magicElementId(it.element||"psiquico")===id?" selected":"")+'>'+name+'</option>').join("")+
@@ -5997,7 +6019,7 @@ function renderTrade(){
  const listOptions=(options,value)=>options.map(([id,label])=>'<option value="'+id+'"'+(id===value?' selected':'')+'>'+esc(label)+'</option>').join("");
  $("trade-shop-type").innerHTML=listOptions(EQUIPMENT_FAMILIES,tradeShopType);
  $("trade-shop-weight").innerHTML=listOptions(EQUIPMENT_WEIGHT_OPTIONS,tradeShopWeight);
- const catalog=CATALOG.filter(x=>!x.legacy&&x.kind!=="focus"&&x.category!=="pendente"&&x.status!=="PENDENTE"&&Number(x.priceVT)>0)
+ const catalog=CATALOG.filter(x=>!x.legacy&&x.category!=="pendente"&&x.status!=="PENDENTE"&&(x.kind==="focus"||Number(x.priceVT)>0))
   .filter(x=>equipmentMatches(x,tradeShopType,tradeShopWeight))
   .sort((a,b)=>EQUIPMENT_FAMILIES.findIndex(x=>x[0]===equipmentFamily(a))-
     EQUIPMENT_FAMILIES.findIndex(x=>x[0]===equipmentFamily(b))||a.name.localeCompare(b.name,"pt-BR"));
@@ -6008,7 +6030,7 @@ function renderTrade(){
   const family=equipmentFamily(x);
   const group=family!==prevFamily?'</optgroup><optgroup label="'+esc(equipmentGroupName(family))+'">':'';
   prevFamily=family;
-  return group+'<option value="'+esc(x.name)+'">'+esc(x.name)+' · '+catalogPurchasePrice(x)+' VT'+(x.kitContainer?' (kit)':'')+' · '+esc(equipmentDetails(x))+'</option>';
+  return group+'<option value="'+esc(x.name)+'">'+esc(x.name)+' · '+(x.kind==="focus"?"VT a confirmar":catalogPurchasePrice(x)+" VT")+(x.kitContainer?' (kit)':'')+' · '+esc(equipmentDetails(x))+'</option>';
  }).join("").replace(/^<\/optgroup>/,"")+(catalog.length?'</optgroup>':'');
  $("shop-preferred").innerHTML=RESOURCES.map(([key,name])=>'<option value="'+key+'">'+esc(name)+'</option>').join("");
  if(catalog.some(x=>x.name===currentShop))$("shop-items").value=currentShop;
@@ -6020,22 +6042,22 @@ function renderStoneShop(){
  const select=$("stone-element");if(!select)return;
  const previous=select.value,common=state.trade.stonePrices.common,rare=common===null?null:3*common;
  state.trade.stonePrices.rare=rare;
- select.innerHTML='<option value="">Escolha uma pedra</option>'+STONE_CATALOG.map(([element,kind])=>
+ select.innerHTML='<option value="">Escolha uma pedra</option>'+STONE_FOR_SALE.map(([element,kind])=>
   '<option value="'+esc(element)+'">'+esc(element)+' · '+(state.trade.stonePrices[kind]??"VT pendente")+(state.trade.stonePrices[kind]==null?"":" VT")+(kind==="rare"?" · rara":"")+'</option>').join("");
- if(STONE_CATALOG.some(row=>row[0]===previous))select.value=previous;
+ if(STONE_FOR_SALE.some(row=>row[0]===previous))select.value=previous;
  const cp=$("stone-price-common"),rp=$("stone-price-rare");
  if(cp&&document.activeElement!==cp)cp.value=common??"";
  if(rp&&document.activeElement!==rp)rp.value=rare??"";
- const row=STONE_CATALOG.find(x=>x[0]===select.value),valid=Number.isInteger(common)&&common>0&&
+ const row=STONE_FOR_SALE.find(x=>x[0]===select.value),valid=Number.isInteger(common)&&common>0&&
   Number.isInteger(rare)&&rare===3*common,price=row?state.trade.stonePrices[row[1]]:null;
  $("stone-buy").disabled=!row||!valid||!Number.isInteger(price)||price>walletValue();
- $("stone-buy").title=valid?"Compra com VT restante.":"Defina o preço comum em VT; Veneno, Sagrado e Trevas custam automaticamente 3× este valor.";
+ $("stone-buy").title=valid?"Compra com VT restante.":"Defina o preço comum em VT; A faixa especial de Sagrado usa 3× este valor para playtest.";
  $("stone-owned").textContent=(state.trade.stones.length?
   "Pedras compradas nesta ficha: "+state.trade.stones.map(x=>x.element+" ("+x.price+" VT)").join(", ")+". ":"")+
   (valid?"Valores definidos pela mesa, não oficiais.":"Preços oficiais PENDENTES. Sangue/Pedra da Alma não comprável no nível 1.");
 }
 function buyElementalStone(element=$("stone-element")?.value,preferred=$("shop-preferred")?.value){
- const row=STONE_CATALOG.find(x=>x[0]===element);if(!row){toast("Escolha uma pedra disponível.");return;}
+ const row=STONE_FOR_SALE.find(x=>x[0]===element);if(!row){toast("Escolha uma pedra disponível.");return;}
  const common=state.trade.stonePrices.common,rare=state.trade.stonePrices.rare;
  if(!Number.isInteger(common)||!Number.isInteger(rare)||common<1||rare!==3*common){
   toast("Defina o preço comum de playtest em VT; pedras especiais custam exatamente 3×.");return;
@@ -6053,16 +6075,18 @@ function renderPurchaseLoadPreview(){
  const preview=$("trade-purchase-load");if(!preview)return;
  const item=CATALOG.find(x=>x.name===$("shop-items")?.value);
  const equipButton=document.querySelector('[data-action="trade-buy-equip"]');if(equipButton)equipButton.disabled=!item||!["weapon","firearm","shield"].includes(item.kind);
- if(!item||item.kind==="focus"||item.category==="pendente"||item.status==="PENDENTE"||!(Number(item.priceVT)>0)){
+ if(item?.kind==="focus"){preview.innerHTML='<small>Foco pronto: escolha o elemento e confirme o preço de playtest ao comprar. A carga e o saldo serão conferidos antes da confirmação final.</small>';return;}
+ if(!item||item.category==="pendente"||item.status==="PENDENTE"||!(Number(item.priceVT)>0)){
   preview.innerHTML='<small>Escolha um equipamento para visualizar a carga após a compra.</small>';return;
  }
  preview.innerHTML=purchaseLoadMarkup(purchaseLoadPreview(item,catalogPurchasePrice(item)));
 }
 function buyCatalogItem(catalogName=$("shop-items")?.value,preferred=$("shop-preferred")?.value,equipAfter=false){
- const item=CATALOG.find(x=>x.name===catalogName);
- if(!item||item.kind==="focus"||item.legacy)return;
+ let item=CATALOG.find(x=>x.name===catalogName);
+ if(!item||item.legacy)return;
  if(equipAfter&&!["weapon","firearm","shield"].includes(item.kind)){toast("Comprar e empunhar é exclusivo de armas e escudos.");return;}
  if(item.category==="pendente"||item.status==="PENDENTE"){toast("Equipamento com campos de combate pendentes; compra indisponível.");return;}
+ if(item.kind==="focus"){item=quoteFocusPurchase(item);if(!item)return;}
  if(item.priceVT==null||!Number.isFinite(Number(item.priceVT))||Number(item.priceVT)<=0){toast("Preço pendente: este item não está disponível para compra.");return;}
  const rows=catalogPurchaseRows(item);if(!rows.length){toast("Kit incompleto no catálogo.");return;}
  const price=catalogPurchasePrice(item);
@@ -6070,19 +6094,20 @@ function buyCatalogItem(catalogName=$("shop-items")?.value,preferred=$("shop-pre
  const ammo=rows.find(x=>x.ammoRole==="supply"),mix=ammo?chooseAmmoMix(ammo.ammoFamily):null;
  if(ammo&&!mix)return;
  const purchaseItems=item.kitContainer?[normalizedCatalogItem(item),normalizedCatalogItem({...rows[1],position:"quick",ammoMix:mix})]:[normalizedCatalogItem(ammo?{...item,ammoMix:mix}:item)];
+ if(item.focusPurchaseLabel)purchaseItems[0].name=item.focusPurchaseLabel;
  if(item.kitContainer&&(quickSlots([...state.items,...purchaseItems])>3||bodyLoad([...state.items,...purchaseItems])>bodyCapacity()+1e-9)){purchaseItems[1].position="bag";toast("Sem espaço corporal: recipiente guardado na mochila.");}
  const preview=purchaseLoadPreview(item,price);
   const risk=preview.status==="over"?"\nATENÇÃO: após esta compra ficará em SOBRECARGA: −2E e metade do deslocamento.":
    "";
-  if(!confirm("Comprar "+item.name+(item.kitContainer?" + "+item.kitContainer+" + 20 projéteis":"")+(mix?" ("+Object.entries(mix).map(([k,v])=>v+" "+k).join(", ")+")":"")+" por "+price+" VT ?"+
+  if(!confirm("Comprar "+(item.focusPurchaseLabel||item.name)+(item.focusPurchaseLabel?" (preço de playtest confirmado pela mesa)":"")+(item.kitContainer?" + "+item.kitContainer+" + 20 projéteis":"")+(mix?" ("+Object.entries(mix).map(([k,v])=>v+" "+k).join(", ")+")":"")+" por "+price+" VT ?"+
    "\nCarga após compra: "+pad(preview.after)+" / "+preview.max+" Cargas ("+pad(preview.percent)+"%) · "+preview.balance+
    "\nInclui a Carga do item; o Selo de Troca mantém sua Carga fixa."+risk+"\nDeseja confirmar?"))return;
  if(state.items.length+purchaseItems.length>150||state.trade.purchases.length>=150){toast("Limite de inventário ou compras atingido.");return;}
  Object.assign(state.trade,debitTrade(price,preferred));
- state.trade.purchases.push({name:item.name+(item.kitContainer?" (kit)":""),price});
+ state.trade.purchases.push({name:(item.focusPurchaseLabel||item.name)+(item.kitContainer?" (kit)":""),price});
  state.items.push(...purchaseItems);
  const bought=purchaseItems[0],didEquip=equipAfter&&handItem(bought)&&setItemPosition(bought,"hands");
- render();save();toast(item.name+" adquirido por "+price+" VT."+(didEquip?" Equipado nas mãos.":equipAfter?" Guardado; não foi possível empunhar agora.":ammo&&!item.kitContainer?" Transfira a reposição para um recipiente compatível no inventário.":" Equipe no inventário."));
+ render();save();toast((item.focusPurchaseLabel||item.name)+" adquirido por "+price+" VT."+(didEquip?" Equipado nas mãos.":equipAfter?" Guardado; não foi possível empunhar agora.":ammo&&!item.kitContainer?" Transfira a reposição para um recipiente compatível no inventário.":" Equipe no inventário."));
 }
 function addTestFocus(){
  if(!ownsSkill("criar-item-foco-magia")||

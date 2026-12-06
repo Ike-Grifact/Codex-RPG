@@ -522,3 +522,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 06/12/2026 — Conjuração modular: atualização editorial no Livro HTML/Markdown, verbetes e catálogos de Perícias; IDs, requisitos e preços preservados. NÃO IMPLEMENTADO: motor de composição, Mana, preparação, repetição e resolução de efeitos. Sem Foundry. Renderização e testes funcionais pendentes.
+
+
+06/12/2026 — Compra de focos: IMPLEMENTADO fluxo de compra na criação e mercado para os cinco modelos G1, por preço total de playtest explicitamente confirmado pela mesa, sem homologar classificação 10/30 VT ou preço de materiais. Escolha de Fogo, Água, Ar, Terra ou Sagrado; registra preço, elemento, modelo e débito de VT, usa prévia de Carga e confirmação existentes. Psique, Veneno e Trevas não são oferecidos como pedras independentes; compras legadas preservadas. Testes isolados com dependências simuladas: compra válida, saldo insuficiente, cancelamento, preço zero/fracionário, elemento inválido; sintaxe JS conferida. NÃO VALIDADO: navegador, persistência integrada e publicação. Pacote Conjurador continua bloqueado até confirmação de sua composição/preço. Sem mudança de Mana, fabricação, Foundry ou regras de aquisição de Perícias.

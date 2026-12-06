@@ -369,3 +369,6 @@ Definidos Pulso Psíquico Nv. 1, Mentalismo Nv. 2, Ilusão Nv. 3, progressão de
 
 
 06/12/2026 — Conjuração modular: tabelas autorizadas; em revisão dano/DE por alvo, repetição e acúmulo, área, sustentação, Mana-base/aceleração, focos mistos, tetos de nível e fórmulas proibidas. Conferir referências legadas de características, equipamentos, escudos, invocações e exemplos. Não aplicar valores não homologados.
+
+
+06/12/2026 — FOC-07/comércio: compra avulsa de focos liberada por preço de mesa (EXPERIMENTAL), sem definir a tabela comercial oficial. Permanecem pendentes preço por elemento/peso/modelo, relação com pedra e suporte, pacote Conjurador e aquisição das fontes especiais. Preservar registros históricos; não criar pedras independentes de Psique, Veneno e Trevas.
