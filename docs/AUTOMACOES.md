@@ -516,3 +516,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 04/12/2026 — Magus: compra de 1 XP liberada no catálogo local e compartilhado, requisitos e planejamento de compra conjunta sincronizados, ativação 1 Coragem em metadados e verbetes. IMPLEMENTADO: aquisição e descrição. NÃO VALIDADO: compra no navegador e regressão geral. NÃO IMPLEMENTADO: motor de composição/Mana e ativação automática da técnica. Foundry intacto. Próxima etapa Sangue.
+
+
+06/12/2026 — Psique modular: atualização editorial no verbete Domínio Mágico, Livro do Jogador HTML/Markdown e painel de Perícias do Codex Genético, preservando ID e requisitos. NÃO IMPLEMENTADO: motor de composição por pulsos, deslocamento, múltiplos alvos, Mana e sustentação; sem alterações no Foundry. Validação estática por leitura dos conteúdos, renderização e testes funcionais pendentes.
