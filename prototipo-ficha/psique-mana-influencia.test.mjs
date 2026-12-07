@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const source=readFileSync(new URL("./app.js",import.meta.url),"utf8");
+const extract=name=>{
+ const start=source.indexOf("function "+name+"("),end=source.indexOf("\nfunction ",start+1);
+ assert.ok(start>=0&&end>start,name);
+ return source.slice(start,end);
+};
+const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","mentalPsychicComposition","psychicInfluencePair","modularMagic"];
+const functions=names.map(extract).join("\n");
+function harness(race="lucker_puro"){
+ return new Function("race",`
+ const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+ let state={race,skills:["criar-item-foco-magia"],attributes:{inteligencia:1},primordialMana:null,items:[]};
+ const magicKnownElements=()=>[["psiquico","Psique"],["fogo","Fogo"]];
+ const magicElementLimit=()=>2;
+ const MAGIC_MANIFESTATIONS={psiquico:[[1,"Pulso Psíquico"],[2,"Mentalismo"],[2,"Ilusão"]],fogo:[[1,"Queimar"]]};
+ const focusMatches=()=>false;
+ let draft={mode:"conjuracao",base:{group:"practice",key:"armas_conjuracao"},magicComponents:[{element:"psiquico",level:2,name:"Mentalismo"}],magicFocusUse:{},magicPredominance:{},magicPrimordial:0};
+ ${functions}
+ return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,psychicInfluencePair,modularMagic};
+ `)(race);
+}
+test("Mana racial, G6 e aumento de capacidade sem recarga indevida",()=>{
+ const h=harness();
+ assert.equal(h.manaAvailable(),2);
+ h.state.attributes.inteligencia=3;
+ assert.equal(h.manaMaximum(),2);
+ h.setPrimordialMana(1);
+ h.state.attributes.inteligencia=6;
+ assert.equal(h.manaMaximum(),3);
+ assert.equal(h.manaAvailable(),2);
+ h.syncPrimordialMana();
+ assert.equal(h.manaAvailable(),2);
+ const n=harness("humano");
+ assert.equal(n.manaMaximum(),1);
+ n.state.attributes.inteligencia=6;
+ assert.equal(n.manaMaximum(),2);
+});
+test("Mentalismo e Ilusão sem Especialização; redução racial não gasta Mana",()=>{
+ for(const name of ["Mentalismo","Ilusão"]){
+  for(const race of ["humano","lucker_puro"]){
+   const h=harness(race);
+   h.draft.magicComponents[0].name=name;
+   const result=h.modularMagic();
+   assert.deepEqual(result.errors,[]);
+   assert.equal(result.spent,1);
+   assert.equal(result.turns,race==="lucker_puro"?0:1);
+  }
+ }
+});
+test("Exceção restrita ao par Inteligência e Influência e às manifestações mentais",()=>{
+ const h=harness("humano"),int={group:"attr",key:"inteligencia"},inf={group:"attr",key:"influencia"},str={group:"attr",key:"forca"};
+ assert.equal(h.psychicInfluencePair(int,inf),true);
+ assert.equal(h.psychicInfluencePair(inf,int),true);
+ assert.equal(h.psychicInfluencePair(int,str),false);
+ h.draft.mode="armas";
+ assert.equal(h.psychicInfluencePair(int,inf),false);
+ h.draft.mode="conjuracao";
+ h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"}];
+ assert.equal(h.psychicInfluencePair(int,inf),false);
+});
+test("Redução racial não aplicada automaticamente em composições mistas",()=>{
+ const h=harness();
+ h.draft.magicComponents.push({element:"fogo",level:1,name:"Queimar"});
+ assert.equal(h.modularMagic().racialReduction,0);
+});
+test("Aquisição de Domínio Mágico concede a capacidade inicial após saldo zero",()=>{
+ const h=harness();
+ h.state.skills=[];
+ h.setPrimordialMana(0);
+ assert.equal(h.manaAvailable(),0);
+ h.state.skills.push("criar-item-foco-magia");
+ assert.equal(h.manaAvailable(),2);
+});
