@@ -1128,7 +1128,7 @@ Como Aprendiz, você começa sua jornada com **um Selo de Troca de 25 VT (0,5 Ca
 | <img src="../assets/icons/codex/necessidade-comida.svg" width="20" height="20" alt=""> Equipamentos de viagem e suprimentos | Tendas, sacos de dormir, tochas, cordas, cantis e alimentos |
 | <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Cosméticos e adornos | Vestimentas e acessórios de aparência |
 | <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
-| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens obscuros de Trevas |
 
 ### <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Exemplos de equipamentos iniciais
 
@@ -1210,14 +1210,14 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 | Focos especiais | Elementos e fontes |
 |---|---|
 | Pedra da Alma | Sangue e Psique; sem recarga natural |
-| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
-| Itens amaldiçoados | Trevas: 20 VT |
+| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos · 3 VT |
+| Itens Obscuros | Trevas: 20 VT |
 
-Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
+Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
 
-#### Elemento Primordial Natural
+#### Predominância Elemental — Elemento Primordial
 
-Abundância reduz 1 turno por conjuração, cumulativo com Mana; não concede Mana ou sustentação.
+A Predominância Elemental indica que o Elemento Primordial está presente de forma favorável no ambiente. Serve como foco do elemento correspondente, disponibiliza cargas elementais e concede Vantagem (+1A) ao conjurá-lo. O Narrador confirma a predominância e as cargas disponíveis; não é uma redução fixa de preparação nem acrescenta Mana Primordial à reserva pessoal.
 
 #### Capacidade por peso
 
@@ -1233,9 +1233,9 @@ Ruptura Elemental: um foco Estável efetivamente utilizado passa a Instável em 
 
 No Mercador, adquira a Pedra Elemental avulsa; o suporte é uma escolha independente. A ficha permite registrar a associação, sem automatizar fabricação ou somar Mana adicional.
 
-Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens amaldiçoados de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens Obscuros de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
-**Em revisão:** classificação de preços remanescente, preço definitivo, Carga e capacidade de Mana das pedras e procedimento de união ao suporte, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
+**Em revisão:** classificação de preços remanescente, preço definitivo, Carga e capacidade de Mana das pedras e procedimento de união ao suporte, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens obscuros.
 
 ### Kits de armas de longo alcance (24/11/2026)
 
@@ -1332,11 +1332,11 @@ Os Pacotes de Aprendiz são sugestões opcionais para a criação. Dos 25 VT ini
 
 #### Conjunto básico — 5 VT
 
-Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 10 m e um saco de dormir. O preço do conjunto não altera os preços avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de material para tochas e a decomposição ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
+Todo pacote inclui uma pederneira com material para produzir tochas (1 VT avulso), uma corda de 10 m (2 VT avulsos) e um saco de dormir (3 VT avulsos). O material para tochas acompanha a pederneira sem cobrança adicional. O conjunto custa 5 VT, em vez dos 6 VT avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de tochas produzidas e a decomposição do conjunto ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
 
 #### Variações de profissão — proposta para playtest
 
-Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador permite escolher uma Pedra Elemental Leve avulsa: Ar, Água, Terra ou Fogo por 10 VT de referência; Sagrado por 30 VT. Os preços são experimentais e a mesa pode definir o valor comum; o suporte é adquirido separadamente. O conjunto completo custa 20 ou 40 VT, respectivamente. O saldo inicial de 25 VT permite o conjunto comum. A compra não concede Perícias. Preços avulsos e estimativas de playtest permanecem como referência.
+Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador permite escolher uma fonte elemental avulsa: Pedra Elemental de Ar, Água, Terra ou Fogo (10 VT de referência), Sagrado (30 VT de referência), componentes orgânicos de Veneno (3 VT) ou Item Obscuro de Trevas (20 VT). O conjunto completo, com armadura e básico, custa respectivamente 20, 40, 13 ou 30 VT. Com os 25 VT iniciais, Sagrado e Trevas excedem o orçamento nas condições indicadas. A mesa pode ajustar o preço experimental das pedras comuns; Veneno e Trevas têm preços fixados. Não há compra de Pedra da Alma no nível 1. O suporte, se desejado, é adquirido separadamente. A compra não concede Perícias. Preços avulsos e estimativas de playtest permanecem como referência.
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
 |---|---|---:|---:|---:|---:|---|
@@ -2214,7 +2214,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Some os níveis de todas as manifestações escolhidas, inclusive repetições de um mesmo elemento. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base. Cada Mana investida em aceleração reduz um turno; abundância ambiental reduz no máximo mais um, até zero. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições de um mesmo elemento. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2252,16 +2252,13 @@ A tabela apresenta a correspondência de intensidades como referência de interp
 | G3 + G3 | 4 turnos |
 | G4 + G4 | 6 turnos |
 
-Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em até um turno. Essa redução acumula com as cargas físicas: para cada turno reduzido pelos focos, gaste uma carga compatível de cada um dos dois elementos.
+A regra antiga de aceleração ambiental fixa foi substituída pela Predominância Elemental. Para esta referência de transição, não aplique redução automática pelo ambiente; utilize o procedimento atual de composição e Mana.
 
 **Exemplo — Tornado flamejante.** Eldric combina um tornado de Ar G4 com Derreter de Fogo G4. Ele produz um tornado flamejante capaz de derreter armaduras, respeitando as regras de ambos os efeitos. O tempo natural deste exemplo é de seis turnos. A combinação não duplica automaticamente o dano nem amplia o alcance ou a área além das propriedades habilitadas.
 
 | Preparação do tornado | Tempo total |
 | --- | --- |
 | Sem aceleração | 6 turnos |
-| Abundância elemental | 5 turnos |
-| Abundância e 1 carga de cada elemento | 4 turnos |
-| Abundância e 2 cargas de cada elemento | 3 turnos |
 
 > Em revisão: a correspondência exata entre intensidades diferentes, o custo-base em Coragem e o menor tempo possível após a aceleração. A soma dos tempos para obter 3 ou 5 turnos em misturas desiguais é uma proposta, não uma regra vigente. Os tempos do exemplo não estabelecem um piso.
 
@@ -2466,7 +2463,7 @@ Em revisão: o que Modificar altera (concentração, duração, tipo, forma de a
 
 ### Sagrado — fortalecimento e purificação
 
-Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a redução depende da abundância efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
+Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a Predominância Elemental depende da presença efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
 
@@ -3700,7 +3697,7 @@ Use este resumo para recordar procedimentos durante a partida. As regras complet
 
 **Durabilidade.** Armas e escudos físicos G1: Leves 2, Médios 3, Pesados 4; Resistente +2 ao máximo. Desgaste comum de armas não é automático; o procedimento exato ainda está em revisão.
 
-**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas e abundância podem acelerar conforme as regras; custo-base e piso de G5 em revisão.
+**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas físicas e cargas do Elemento Primordial podem acelerar conforme as regras atuais; custo-base e piso de G5 em revisão.
 
 **Descanso.** Curto: 1 hora, sem recuperação natural de Vida ou Coragem. Longo: 8 horas, com pelo menos 6 horas de sono. Consulte tratamento, alimentação, água e reparos.
 
@@ -3741,3 +3738,26 @@ As Guerras de Sangue opuseram Luckers de Sangue a Luckers Puros, Humanos e Runa 
 
 #### Fixar Alma — terceira magia proibida revelada
 Fixar Alma — Psique + Sangue + Trevas + Sagrado, conjurados simultaneamente com Magus. Recarga uma Mana da Pedra da Alma ao extrair e fixar a alma de uma criatura viva orgânica Pequena; a criatura morre. É possível utilizar a própria energia anímica e o próprio Sangue, sofrendo 4 pontos de dano em si mesmo. Interpretação para playtest: esse custo repõe uma carga, é dano bruto (4 de dano, não 4 Vida), não gera marcas automaticamente. Níveis dos quatro componentes, teste, preparação e proteções aplicáveis ao custo próprio ainda em revisão. Fixar Alma é proibida pelo Tratado, sem exceção hospitalar; conhecer a fórmula não torna a prática legal.
+
+### Conteúdo dos kits de ferramentas
+
+Os kits são comprados como um conjunto. Preço e Carga permanecem os do catálogo, sem cobrança separada dos componentes. Os exemplos abaixo são propostas de playtest, não novos equipamentos avulsos; quantidades e efeitos não foram definidos por esta revisão.
+
+| Kit | Componentes registrados | Exemplos de ferramentas (propostos) |
+|---|---|---|
+| Kit de Alquimia | Vidraria; Utensílios simples de preparo | Frascos de preparo; Pipeta; Almofariz e pilão; Funil |
+| Kit de Couraria | Utensílios de costura e manutenção de couro | Agulhas de couro; Linha resistente; Sovela; Polidor de bordas |
+| Kit de Escrita | Papel ou pergaminho; Penas; Tinta; Acessórios de registro | — |
+| Kit de Medicina | Bandagens; Compressas; Linha; Agulha; Ervas medicinais | — |
+| Kit de Engenharia | Instrumentos portáteis de medição, marcação e pequenos ajustes | Régua; Esquadro; Compasso; Chave de ajuste |
+| Kit de Ferraria | Ferramentas leves de inspeção e manutenção | Limas; Escova metálica; Alicate; Pedra de afiar |
+| Kit de Carpintaria | Ferramentas leves de medição, traçado e acabamento | Régua; Esquadro; Lápis de marcação; Lixa |
+| Kit de Costura | Linha; Agulhas; Pequenos tecidos; Acessórios de costura | Dedal; Tesoura pequena |
+| Kit de Herbalismo | Recipientes; Tesouras pequenas; Utensílios de coleta | Potes de coleta; Pinça |
+| Kit de Cartografia | Papel para mapas; Pena; Régua; Instrumentos leves de marcação | Compasso de desenho |
+| Kit de Escalada | Utensílios leves de fixação e proteção | Cunhas; Mosquetões; Cordins |
+| Kit de Arrombamento | Ferramentas portáteis de fechadura | Gazuas; Tensores |
+| Kit de Caça | Linhas; Iscas; Apetrechos pequenos | — |
+| Kit de Acampamento | Acendedor; Cordéis; Utensílios leves | — |
+| Kit de Cozinha | Utensílios leves de preparo; Panela pequena; Talheres | — |
+| Kit de Explorador | Corda de 10 m; Pederneira com material para tochas; Lampião; Óleo para Lampião; Papel ou pergaminho; Tinta e pena | — |

@@ -2320,7 +2320,7 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-playing #play-talents .fp-magic-element.is-element-active{outline:2px solid var(--fp-gold);outline-offset:1px;background:var(--fp-raised)}
 #play-talents .fp-magic-zoned{margin:0;padding:9px;gap:9px;min-width:0}
 .fp-magic-zone-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
-.fp-magic-zone-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;align-items:start}
+.fp-magic-zone-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
 .fp-magic-zone-columns>section{min-width:0;display:grid;gap:5px}
 .fp-playing #play-talents .fp-magic-zone-columns h4{display:flex;align-items:center;gap:4px;margin:0 0 2px;font-size:11px}
 .fp-magic-zone-columns h4 img{height:19px;width:19px;flex:none}
@@ -2351,3 +2351,15 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-element-memory-choice img{width:20px;height:20px}.fp-element-memory-choice span{display:grid;min-width:0;gap:2px}.fp-element-memory-choice small{font-size:9px;color:var(--fp-muted);overflow-wrap:anywhere}
 .fp-playing #play-talents .fp-magic-element.is-element-unavailable{opacity:.6;cursor:not-allowed}
 .fp-element-status{display:block;color:var(--fp-muted);font-size:9px;font-weight:500;line-height:1.25}
+
+/* Compositor: um único bloco por manifestação, com contador e controles. */
+.fp-magic-counter{display:flex;align-items:center;gap:4px;white-space:nowrap}.fp-magic-counter output{min-width:2.2em;text-align:center;font-weight:700;color:var(--fp-gold);font-variant-numeric:tabular-nums}.fp-magic-predominance{display:grid;gap:5px;min-width:0}.fp-magic-predominance input[type=number]{width:100%;min-width:0}
+
+/* Conteúdo real dos pacotes: legível em ambos os temas, sem colunas rígidas no celular. */
+.fp-pack-contents{flex:1 0 100%;min-width:0;display:grid;gap:8px}.fp-pack-contents h5{margin:0;color:var(--fp-gold);font-size:13px}.fp-pack-basic{padding:10px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-raised)}.fp-pack-basic-title,.fp-pack-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.fp-pack-basic-title span,.fp-pack-items>li>span,.fp-pack-total>strong:last-child{color:var(--fp-gold);font-variant-numeric:tabular-nums;white-space:nowrap}.fp-pack-basic ul{margin:6px 0;padding-left:20px;line-height:1.6;font-size:12px}.fp-pack-basic small,.fp-pack-items small{display:block;color:var(--fp-muted);font-size:11px;line-height:1.5}.fp-pack-items{list-style:none;margin:0;padding:0}.fp-pack-items>li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--fp-stroke);font-size:12px}.fp-pack-items>li>div{min-width:0}.fp-pack-total{font-size:12px;padding:8px 0}.fp-pack-contents>.fp-muted{min-width:0!important}
+
+/* Estado e preços avulsos dos pacotes. */
+.fp-pack-status{display:block;font-size:10px;font-weight:600;color:var(--fp-muted);line-height:1.4}.fp-pack-basic .fp-pack-items{padding-left:0;list-style:none}.fp-pack-items>li>span{white-space:normal;text-align:right;flex:0 1 40%}
+
+/* Listas internas dos kits de ferramentas, sem nova linha de compra. */
+.fp-kit-components-block{margin:8px 0;min-width:0;font-size:12px}.fp-kit-components{margin:5px 0 8px;padding-left:18px;line-height:1.5;list-style:disc}.fp-kit-components-block>small{display:block;color:var(--fp-muted);line-height:1.5}.fp-pack-items .fp-kit-components>li{padding:0;border:0;display:list-item}
