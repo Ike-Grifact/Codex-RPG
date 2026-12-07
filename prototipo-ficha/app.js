@@ -395,13 +395,13 @@ const SKILLS=[
  [
   "golpe-fulminante",
   "Golpe Fulminante",
-  "Ativa: 1 Coragem antes de rolar. Eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma habilitada, se houver; com Pugilismo funciona desarmado. Máximo 9 dados. No acerto, cada Temor mantido não anulado causa 1 dano e mantém a transferência. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por turno.",
+  "Ativa: 1 Coragem antes de rolar. Eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma habilitada, se houver; com Pugilismo funciona desarmado. Máximo 9 dados. No acerto, cada Temor mantido não anulado causa 1 dano e mantém a transferência. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por rolagem.",
   1
  ],
  [
   "espalhar-golpe",
   "Golpe Colossal",
-  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
+  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por rolagem.",
   1
  ],
  [
@@ -455,7 +455,7 @@ const SKILLS=[
  [
   "disparo-fulminante",
   "Disparo Fulminante",
-  "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.",
+  "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por rolagem.",
   1
  ],
  [
@@ -1446,7 +1446,7 @@ const CARD_EFFECTS={
  "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, concedida por 0 XP; condições de uso permanecem.",
  "armas-longo-alcance": "Ignora Desvantagens naturais de peso passivamente; ativa a característica do projétil declarado por 1 Coragem.",
  "golpe-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
- "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
+ "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por rolagem.",
  "maestria-arremesso-armas": "Ative características da arma arremessada no acerto; Cravar não cumulativo em proteção física; permite arremessar objetos e corpos manejáveis.",
  "disparo-elemental": "Concentra a magia em alvo único, preserva os demais efeitos e aumenta seu alcance em 8 m. Combina com Disparo Fulminante e Violento em armas de longo alcance habilitadas, exceto armas de fogo.",
  "disparo-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
@@ -1535,10 +1535,10 @@ const CARD_BRIEFS={
  "terra": "Manipula terreno, dificulta movimentação e ajuda a detectar ameaças pelo sentido sísmico.",
  "armas-longo-alcance": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
  "golpe-fulminante": "1 Coragem antes de rolar; Disciplina +1 Grau temporário, com ou sem arma (Pugilismo); cada Temor válido causa 1 dano no acerto.",
- "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
+ "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por rolagem.",
  "maestria-arremesso-armas": "Ative características da arma arremessada no acerto; Cravar não cumulativo em proteção física; permite arremessar objetos e corpos manejáveis.",
  "disparo-elemental": "Por 1 Coragem antes de rolar, focalize uma magia em um projétil ou ponto reduzido. A magia afeta um único alvo, mesmo em Graus superiores: perde os efeitos em área e preserva os demais efeitos. Seu alcance mágico aumenta em 8 m. Com uma arma de longo alcance habilitada, exceto arma de fogo, pode combinar Disparo Fulminante e Disparo Violento, pagando suas ativações separadamente e respeitando as condições de cada técnica. Não funciona com projéteis de armas de fogo. A falha não devolve a Coragem.",
- "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.…",
+ "disparo-fulminante": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por rolagem.…",
  "disparo-multiplo": "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
  "disparo-violento": "Perícia ativa. Antes de rolar, gaste 1 Coragem; ao acertar, derrube o adversário e empurre-o 4 m. Use com arcos longos, bestas de duas mãos (incluindo bestas pesadas), fundas ou armas médias e pesadas arremessadas com a Perícia em Arremesso. Não se aplica a zarabatanas. A falha não devolve a Coragem; o crítico não dispensa a ativação.",
  "disparo-tatico": "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau todas as Práticas do adversário para cada ponto de Vida perdido. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados. Não concede dano adicional nem ignora proteções.",
@@ -1673,7 +1673,7 @@ const CARD_ACTIVATIONS={
 // Ampliar após revisão autoral de cada Perícia, sem gerar benefícios automaticamente.
 const PLAYER_SKILL_COPY={
 "disparo-fulminante":{"intro":"Concentre sua técnica em um disparo devastador.","benefits":["Elevação. Por 1 Coragem antes de rolar, eleve Disciplina em 1 Grau temporário, até G6; some os dados da arma habilitada e respeite 9 dados rolados.","Dano. No acerto, cada Temor mantido e não anulado causa 1 dano, mantendo suas consequências e transferência."],"note":"Use com arco, besta ou arma arremessada habilitada; não se aplica a armas de fogo.","synergies":[["disparo-multiplo","Disparo Múltiplo","Pague o custo próprio de cada técnica. Nos alvos adicionais atingidos, também aplique metade do dano de Temor, arredondada para baixo."]]},
-"disparo-multiplo":{"intro":"Distribua disparos entre adversários próximos ao alvo principal.","benefits":["Por cada Coragem investida antes de rolar, receba +1E e declare até dois alvos adicionais a até 3 m do principal.","Acerto. Some as DEs dos alvos declarados, contando cada formação coordenada uma vez. Se o resultado válido não alcançar toda a soma, acerte progressivamente os alvos cuja DE acumulada for atingida; sem acerto no principal, nenhum adicional é atingido.","Dano. Principal recebe dano integral; adicionais recebem metade do dano de Êxitos, arredondada para baixo.","Munição. Consuma 3 na primeira Coragem e mais 2 por Coragem adicional antes de rolar, mesmo na falha ou com menos alvos declarados."],"note":"Raio fixo de 3 m; respeite o teto de 5 Coragens por turno. Armas de fogo não usam esta técnica.","synergies":[["disparo-fulminante","Disparo Fulminante","Com seu custo próprio, permite também metade do dano de Temor nos alvos adicionais, arredondada para baixo."]]},
+"disparo-multiplo":{"intro":"Distribua disparos entre adversários próximos ao alvo principal.","benefits":["Por cada Coragem investida antes de rolar, receba +1E e declare até dois alvos adicionais a até 3 m do principal.","Acerto. Some as DEs dos alvos declarados, contando cada formação coordenada uma vez. Se o resultado válido não alcançar toda a soma, acerte progressivamente os alvos cuja DE acumulada for atingida; sem acerto no principal, nenhum adicional é atingido.","Dano. Principal recebe dano integral; adicionais recebem metade do dano de Êxitos, arredondada para baixo.","Munição. Consuma 3 na primeira Coragem e mais 2 por Coragem adicional antes de rolar, mesmo na falha ou com menos alvos declarados."],"note":"Raio fixo de 3 m; respeite o teto de 5 Coragens por rolagem. Armas de fogo não usam esta técnica.","synergies":[["disparo-fulminante","Disparo Fulminante","Com seu custo próprio, permite também metade do dano de Temor nos alvos adicionais, arredondada para baixo."]]},
 "maestria-escudos":{"intro":"Você utiliza escudos físicos com maior eficiência.","benefits":["Defesa. Com escudo físico equipado, receba +1 DE defensiva, respeitando o teto final de 9. O benefício não se multiplica com vários escudos.","Integridade. O escudo físico equipado recebe +1 Integridade material; o ponto perdido não volta por guardar e reequipar."],"note":"Não aumenta a Integridade da armadura ou a proteção simbólica de Levantar Escudo, nem concede ação extra.","mechanics":[["escudos-e-armaduras","Escudos e armaduras"]]},
 "escudo-refletor":{"intro":"Reverta parte do dano recebido contra o atacante.","benefits":["Com escudo físico equipado, reflita a parcela de dano efetivamente causada pelo Temor do golpe recebido. Você ainda sofre o dano original.","Temor sem dano e dano de Êxitos não são refletidos. O atacante resolve suas próprias proteções normalmente."],"note":"Quando proteções interceptarem parte do dano, o Narrador confirma a parcela efetivamente causada pelo Temor."},
 "escudo-bumerangue":{"intro":"Arremesse seu escudo e faça-o retornar no acerto.","benefits":["Por 1 Coragem, ataque a até 8 m com Disciplina + Atributo(s) pertinente(s), conforme habilitações e limites. Resolva o dano físico normal.","Acerto. O escudo retorna no mesmo turno, sem um segundo ataque.","Falha. O escudo cai segundo o procedimento de Arremesso e deixa de estar equipado até ser recuperado."],"note":"Cravar não se aplica. Características reais da peça exigem as habilitações e os custos próprios.","mechanics":[["caracteristicas-de-combate","Características de combate"]]},
@@ -1708,8 +1708,8 @@ const PLAYER_SKILL_COPY={
  "olhos-de-aguia":{type:"Passiva — sem custo de ativação",intro:"Sua percepção e precisão permitem atingir alvos mais distantes.",benefits:["Aumente em 8 metros o alcance efetivo das armas à distância e armas de fogo habilitadas. Aplique as penalidades por distância somente além do novo alcance."],note:"Não se aplica a magias nem a arremessos fora dessas categorias."},
  "armas-longo-alcance":{type:"Ativa + benefício passivo","intro":"Você domina o disparo de projéteis e sabe explorar suas características contra as defesas do oponente.","benefits":["Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício.","Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem."],"note":"Projétil Perfurante: dano convencional, sem Ruptura. Cortante em revisão. Flecha de Cravar é exclusiva do Arco Longo: declare 1 Coragem antes de rolar; no acerto, aloje na proteção física atingida (escudo −2E em Levantar Escudo; armadura −1A). Um Cravar por alvo, compartilhado com lanças; sem dano ou Carga adicional. Resolução manual em playtest: Especialização em Arcos pode tornar Cravar gratuito como primeira característica; com Disparo Múltiplo, apenas o principal recebe Cravar. Funda usa projéteis convencionais próprios. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.","mechanics":[["vantagens-e-desvantagens","Vantagens e Desvantagens"],["caracteristicas-de-combate","Características de Armas, Golpes e Magias"],["declaracao-de-ataque","Declaração de ataque e Coragem"],["inventario-e-acesso-rapido","Inventário e acesso rápido"]]},
  "dominio-psiquico":{type:"Passiva",intro:"Seu domínio natural da Psique acelera a conjuração.",benefits:["Reduza em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata)."],note:"Não concede Foco ou outras Perícias, nem reduz Coragem ou cargas."},
- "espalhar-golpe":{type:"Ativa",intro:"Você executa um golpe de grande amplitude, capaz de atingir diversos adversários ao seu redor.",benefits:["Potência colossal. Cada Coragem investida nesta Perícia concede +1E na rolagem de ataque.","Espalhar golpe. Além do alvo principal, escolha até dois alvos adicionais em um raio de 3 metros centrado em você. Compare E+P válidos com a soma da DE do principal e de todos os adicionais, contando cada formação coordenada uma única vez. Se não alcançar a soma completa, atinja progressivamente os adicionais cuja DE acumulada com a do principal seja alcançada por E+P válidos; se a DE do principal não for alcançada, nenhum alvo adicional é atingido.","Dano em área. O alvo principal recebe o dano integral. Os alvos adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo. O Pavor válido contribui para superar a DE total. Com Golpe Fulminante ativo, os adicionais recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor não causa dano nos adicionais.","Ampliação. Antes de rolar, você pode gastar mais 1 Coragem para incluir até dois outros alvos dentro da mesma área, respeitando o teto de 5 Coragens por turno. Cada Coragem adicional também concede +1E. O raio permanece fixo."],mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
- "golpe-fulminante":{type:"Ativa",intro:"Você concentra sua força em um golpe corpo a corpo, transformando o Temor em poder ofensivo.",benefits:["Elevação de Disciplina. Antes de rolar, eleve Disciplina em 1 Grau temporário, até G6. Some os dados normais da arma habilitada, se houver. Com Pugilismo, use também desarmado. Respeite 9 dados rolados.","Dano de Pavor. No acerto, cada Pavor mantido e não anulado causa 1 dano em vez da contribuição normal de metade. Esse Pavor continua sendo transferido aos inimigos conforme a regra de transferência.","Combinação de técnicas. Declare e pague esta Perícia junto às demais ativações e recursos antes de rolar. O custo da tentativa permanece na falha; o crítico não dispensa a ativação, mas mantém a recuperação normal de Coragem. Respeite o teto de 5 Coragens por turno."],note:"Para usar: ataque corpo a corpo com arma habilitada ou desarmado com Pugilismo. Arremesso utiliza Disparo Fulminante.",mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
+ "espalhar-golpe":{type:"Ativa",intro:"Você executa um golpe de grande amplitude, capaz de atingir diversos adversários ao seu redor.",benefits:["Potência colossal. Cada Coragem investida nesta Perícia concede +1E na rolagem de ataque.","Espalhar golpe. Além do alvo principal, escolha até dois alvos adicionais em um raio de 3 metros centrado em você. Compare E+P válidos com a soma da DE do principal e de todos os adicionais, contando cada formação coordenada uma única vez. Se não alcançar a soma completa, atinja progressivamente os adicionais cuja DE acumulada com a do principal seja alcançada por E+P válidos; se a DE do principal não for alcançada, nenhum alvo adicional é atingido.","Dano em área. O alvo principal recebe o dano integral. Os alvos adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo. O Pavor válido contribui para superar a DE total. Com Golpe Fulminante ativo, os adicionais recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor não causa dano nos adicionais.","Ampliação. Antes de rolar, você pode gastar mais 1 Coragem para incluir até dois outros alvos dentro da mesma área, respeitando o teto de 5 Coragens por rolagem. Cada Coragem adicional também concede +1E. O raio permanece fixo."],mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
+ "golpe-fulminante":{type:"Ativa",intro:"Você concentra sua força em um golpe corpo a corpo, transformando o Temor em poder ofensivo.",benefits:["Elevação de Disciplina. Antes de rolar, eleve Disciplina em 1 Grau temporário, até G6. Some os dados normais da arma habilitada, se houver. Com Pugilismo, use também desarmado. Respeite 9 dados rolados.","Dano de Pavor. No acerto, cada Pavor mantido e não anulado causa 1 dano em vez da contribuição normal de metade. Esse Pavor continua sendo transferido aos inimigos conforme a regra de transferência.","Combinação de técnicas. Declare e pague esta Perícia junto às demais ativações e recursos antes de rolar. O custo da tentativa permanece na falha; o crítico não dispensa a ativação, mas mantém a recuperação normal de Coragem. Respeite o teto de 5 Coragens por rolagem."],note:"Para usar: ataque corpo a corpo com arma habilitada ou desarmado com Pugilismo. Arremesso utiliza Disparo Fulminante.",mechanics:[["declaracao-de-ataque","Declaração de ataque e Coragem"]]},
  "saque-rapido":{type:"Passiva",intro:"Você desenvolveu a habilidade de sacar e trocar suas armas durante o combate sem perder o ritmo de seus golpes.",benefits:["Troca de arma. Ao sacar ou trocar para uma arma de acesso rápido durante um ataque, gaste 1 Antecipar obtido na própria rolagem para atacar sem a penalidade do saque. Sem esse símbolo, aplica-se a Desvantagem Absoluta normal do saque (−1 Êxito).","Arma guardada. Sacar uma arma de dentro do inventário para atacar causa Desvantagem Absoluta (−1 Êxito), mesmo com esta Perícia. Sem Saque Rápido, esse ataque é um Desvantagem Extrema (−2 Êxitos).","Acesso rápido. Distribua armas pelo corpo sem ocupar as mãos, respeitando a capacidade de carga. Os itens continuam contando no peso do personagem."],mechanics:[["inventario-e-acesso-rapido","Inventário e armas de acesso rápido"]]},
  "artista-marcial":{
   type:"Ativa + benefício passivo",
@@ -2177,7 +2177,7 @@ const STARTER_PACKS=[
  {id:"guerreiro-pesado",name:"Guerreiro pesado",items:["Marreta","Armadura Média"],price:22,icon:"arma-montante"},
  {id:"guardiao",name:"Guardião",items:["Espada Longa","Armadura Leve","Escudo Médio"],price:20,icon:"armadura-escudo"},
  {id:"arqueiro",name:"Arqueiro",items:["Arco Curto","Armadura Leve"],price:24,icon:"arma-arco"},
- {id:"conjurador",name:"Conjurador",items:["Foco inicial Leve","Armadura Leve"],price:20,icon:"magia-foco",blocked:true},
+ {id:"conjurador",name:"Conjurador",items:["Foco de Magia Leve G1","Armadura Leve"],price:20,icon:"magia-foco"},
  {id:"ferreiro",name:"Ferreiro",items:["Kit de Ferraria","Armadura Média","Bastão Leve"],price:22,icon:"categoria-artesao"},
  {id:"alquimista",name:"Alquimista",items:["Kit de Alquimia","Armadura Leve","Punhal","Frasco Vazio"],price:20,icon:"categoria-alquimia"},
  {id:"ladrao",name:"Ladrão",items:["Kit de Arrombamento","Armadura Leve","Kunai","Bolsa de Cintura"],price:20,icon:"categoria-furtividade"},
@@ -2185,15 +2185,15 @@ const STARTER_PACKS=[
  {id:"bardo",name:"Bardo",items:["Instrumento Musical Médio (à escolha)","Armadura Leve"],price:20,icon:"categoria-apresentacao"},
  {id:"explorador",name:"Explorador",items:["Kit de Cartografia","Lança","Armadura Leve"],price:20,icon:"categoria-coleta"}
 ];
-function starterPackPlan(id,s=state){
+function starterPackPlan(id,s=state,element="Fogo"){
  const pack=id==="basic"?{id,name:BASIC_PACK.name,items:[],price:5}:STARTER_PACKS.find(p=>p.id===id);
- if(!pack||pack.blocked||s.trade.starterPackage||(id==="basic"&&s.trade.starterBasic))return null;
- const basic=!s.trade.starterBasic,entries=pack.items.map(name=>CATALOG.find(row=>row.name===name));
- if(entries.some(row=>!row||row.legacy||row.status==="PENDENTE"||row.category==="pendente"||row.kind==="focus"||!(row.priceVT>0)))return null;
+ if(!pack||s.trade.starterPackage||(id==="basic"&&s.trade.starterBasic))return null;
+ const basic=!s.trade.starterBasic;
+ const entries=pack.items.map(name=>{const row=CATALOG.find(x=>x.name===name);if(id==="conjurador"&&row?.kind==="focus"&&STONE_FOR_SALE.some(([el])=>el===element))return {...row,element:magicElementId(element),priceVT:focusReferencePrice(row,element),focusPurchaseLabel:row.name+" de "+element};return row;});
+ if(entries.some(row=>!row||row.legacy||row.status==="PENDENTE"||row.category==="pendente"||!(row.priceVT>0)))return null;
  const rows=entries.flatMap(catalogPurchaseRows);
  if(entries.some(row=>!catalogPurchaseRows(row).length))return null;
  const price=rows.reduce((n,row)=>n+row.priceVT,0)+(basic?5:0);
- if(price!==pack.price-(basic?0:5))return null;
  return {pack,basic,entries,rows,price,added:rows.reduce((n,row)=>n+Number(row.load||0),0)+(basic?3:0)};
 }
 function starterPackMarkup(){
@@ -2205,13 +2205,14 @@ function starterPackMarkup(){
   const names=p.id==="arqueiro"?"Arco Curto, Aljava Pequena, 20 flechas, Armadura Leve":p.items.join(", ");
   const after=plan?loadUsed()+plan.added-releasedTradeLoad(plan.price):0;
   return '<details class="fp-wiz-shop-item fp-shop-compact"><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(plan?plan.price:p.price)+' VT</b></summary><div class="fp-shop-expand">'+
-   (p.blocked?'<p>Compra indisponível: foco pronto de 10 VT ainda em definição.</p>':plan?'<p>Inclui '+(plan.basic?"o conjunto básico":"somente os itens de profissão (básico já adquirido)")+'. Saldo após compra: '+(walletValue()-plan.price)+' VT. Carga estimada: '+pad(after)+' / '+capacity()+' Cargas'+(after>=capacity()?' · Sobrecarga':'')+'. Distribuição entre corpo e mochila deve ser conferida.</p>':'<p>Pacote já escolhido, básico adquirido ou composição indisponível.</p>')+
+   (plan?'<p>Inclui '+(plan.basic?"o conjunto básico":"somente os itens de profissão (básico já adquirido)")+'. Saldo após compra: '+(walletValue()-plan.price)+' VT. '+(p.id==="conjurador"?"Foco comum 10 VT; Sagrado 30 VT. Escolha na compra (referência de playtest). ":"")+'Carga estimada: '+pad(after)+' / '+capacity()+' Cargas'+(after>=capacity()?' · Sobrecarga':'')+'. Distribuição entre corpo e mochila deve ser conferida.</p>':'<p>Pacote já escolhido, básico adquirido ou composição indisponível.</p>')+
    '<button type="button" data-action="wizard-buy-starter-pack" data-pack="'+esc(p.id)+'"'+(available?'':' disabled')+'>Comprar pacote</button></div></details>';
  }).join("")+'</section>';
 }
 function buyStarterPack(id){
  if(NPC_MODE||state.creationLocked||viewMode!=="builder"||wizardStep!==2)return;
- const plan=starterPackPlan(id);if(!plan||walletValue()<plan.price){toast("Pacote indisponível ou saldo insuficiente.");return;}
+ let plan=starterPackPlan(id);if(!plan||walletValue()<plan.price){toast("Pacote indisponível ou saldo insuficiente.");return;}
+ if(id==="conjurador"){const choices=STONE_FOR_SALE.map(([el])=>el),raw=prompt("Escolha o elemento do foco (preço de playtest):\n"+choices.map((el,i)=>(i+1)+". "+el+" — "+(el==="Sagrado"?30:10)+" VT").join("\n"),"1");if(raw===null)return;const element=choices[Number(raw)-1];if(!element){toast("Elemento inválido.");return;}plan=starterPackPlan(id,state,element);if(!plan||walletValue()<plan.price){toast("Saldo insuficiente para este elemento.");return;}}
  if(state.trade.purchases.length>=150){toast("Limite de compras atingido.");return;}
  const items=[];
  if(plan.basic){const item=normalizedCatalogItem(BASIC_PACK);item.catalogId=BASIC_PACK_ID;items.push(item);}
@@ -2219,15 +2220,15 @@ function buyStarterPack(id){
   if(row.kitContainer){
    const [weapon,container,ammo]=catalogPurchaseRows(row),mix=chooseAmmoMix(ammo.ammoFamily);if(!mix)return;
    items.push(normalizedCatalogItem(weapon),normalizedCatalogItem({...container,ammoMix:mix}));
-  }else items.push(normalizedCatalogItem(row));
+  }else {const item=normalizedCatalogItem(row);if(row.focusPurchaseLabel)item.name=row.focusPurchaseLabel;items.push(item);}
  }
  if(state.items.length+items.length>150){toast("Inventário cheio.");return;}
  const after=loadUsed()+items.reduce((n,it)=>n+itemLoad(it),0)-releasedTradeLoad(plan.price);
- if(!confirm("Comprar "+plan.pack.name+" por "+plan.price+" VT?\nSaldo: "+(walletValue()-plan.price)+" VT. Carga: "+pad(after)+"/"+capacity()+"."+(after>=capacity()?"\nATENÇÃO: sobrecarga.":"")+"\nItens entram no inventário; confira a distribuição e equipe manualmente. A composição é proposta de playtest."))return;
+ if(!confirm("Comprar "+plan.pack.name+" por "+plan.price+" VT?\nSaldo: "+(walletValue()-plan.price)+" VT. Carga: "+pad(after)+"/"+capacity()+"."+(after>=capacity()?"\nATENÇÃO: sobrecarga.":"")+"\n"+(id==="conjurador"?plan.entries.find(x=>x.kind==="focus")?.focusPurchaseLabel+"\n":"")+"Itens entram no inventário; confira a distribuição e equipe manualmente. A composição é proposta de playtest."))return;
  Object.assign(state.trade,debitTrade(plan.price,wizardTradePreferred));
  if(plan.basic)state.trade.starterBasic=true;
  if(id!=="basic")state.trade.starterPackage=id;
- state.trade.purchases.push({name:"Pacote: "+plan.pack.name,price:plan.price});
+ state.trade.purchases.push({name:"Pacote: "+plan.pack.name+(id==="conjurador"?" · "+plan.entries.find(x=>x.kind==="focus")?.focusPurchaseLabel:""),price:plan.price});
  state.items.push(...items);render();save();toast("Pacote adquirido; confira equipamentos e Carga.");
 }
 function weaponTrained(item){
@@ -2289,7 +2290,7 @@ const getId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID
 function defaultState(){return{
  schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
- xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,xp:0,
+ xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
  items:[],trade:tradeDefault(),elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
@@ -2343,7 +2344,7 @@ const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,si
   extraKeep:false,step:false,stepSourceId:"",fulminante:"",attackThrown:false,domarActivate:false,combatBonus:false,weightEnabled:false,attackWeight:"leve",targetWeight:"medio",
   shieldRaise:false,contextOK:false,equipmentId:"",equipmentManual:false,shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
   shieldThrowId:"",shieldThrowMeters:8,maosLeves:false,stealthAttack:false,potionResearch:false,asura:false,asuraDieId:"",sphereShot:false,strengthBlessing:0,
-  magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
+  magicComponents:[],magicFocusUse:{},magicPrimordial:0,magicAbundance:false,magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
 // Múltiplas fichas de jogadores compartilham a lógica da ficha, nunca suas compras ou saldos.
 // O SAVE_KEY antigo não é apagado: é cópia de segurança da ficha anterior à migração.
 function playerSheetKey(id){return PLAYER_SHEET_PREFIX+id;}
@@ -2621,7 +2622,7 @@ function normalize(v){
  })):[];
  s.life=clamp(Math.floor(v.life),0,maxLife(s));
   s.courage=clamp(Math.floor(v.courage??10),0,maxCourage(s));
-  s.courageRoundSpent=clamp(Math.floor(v.courageRoundSpent??0),0,5);
+  s.courageRoundSpent=0;s.primordialMana=v.primordialMana==null?null:clamp(Math.floor(Number(v.primordialMana)||0),0,manaMaximum(s));
  s.spiritualSpheres={
   count:clamp(Math.floor(v.spiritualSpheres?.count||0),0,5),
   // Migra fichas antigas: true equivalia a uma criação na rodada.
@@ -2798,7 +2799,7 @@ function normalizeItem(it={}){
   priceVT:clamp(Math.floor(it.priceVT||0),0,10000),
   properties:Array.isArray(it.properties)?it.properties.filter(x=>typeof x==="string").slice(0,6):[],
   firearm:!!it.firearm,element:String(it.element||"").slice(0,40),
-  focusCharges:type==="foco"?clamp(Math.floor(it.focusCharges??grade),0,grade):0,
+  focusCharges:type==="foco"?clamp(Math.floor(it.focusCharges??focusCapacity(it)),0,focusCapacity(it)):0,
   durability:clamp(Math.floor(it.durability||0),0,999),durabilityMax:clamp(Math.floor(it.durabilityMax||0),0,999),
   packSize:clamp(Math.floor(it.packSize||0),0,99),ammoRemaining:clamp(Math.floor(it.ammoRemaining??it.packSize??0),0,99),
   ammoRole:["container","supply"].includes(it.ammoRole)?it.ammoRole:"",ammoFamily:String(it.ammoFamily||"").slice(0,40),ammoTypes:it.ammoRole?ammoTypesFor(it.ammoFamily):[],ammoLotWeight:[.0125,.125].includes(Number(it.ammoLotWeight))?Number(it.ammoLotWeight):0,ammoMix:it.ammoRole?normalizeAmmoMix(it.ammoMix,it.ammoFamily):null,
@@ -3421,8 +3422,8 @@ function magicElementId(value){
  return ({ar:"vento",vento:"vento",psique:"psiquico",psiquico:"psiquico",agua:"agua",fogo:"fogo",terra:"terra",sagrado:"sagrado",sangue:"sangue",trevas:"trevas",veneno:"veneno"})[raw]||"";
 }
 function magicKnownElements(){
- return [...(ownsSkill("criar-item-foco-magia")?[["psiquico","Psíquico"]]:[]),
-  ...ELEMENT_SKILLS.filter(([id])=>ownsSkill(id))];
+ if(!ownsSkill("criar-item-foco-magia")||skillReq("criar-item-foco-magia"))return [];
+ return [["psiquico","Psique"],...ELEMENT_SKILLS.filter(([id])=>ownsSkill(id)&&!skillReq(id))];
 }
 function magicCompatibleFoci(element){
  return state.items.filter(item=>item.type==="foco"&&
@@ -3446,55 +3447,77 @@ function magicPreparationTurns(grade,charges,hasFocus=false,hasSecondFocus=false
  return Math.max(1,base-Number(s.race==="lucker_puro"&&element==="psiquico"&&grade!==4));
 }
 function magicCourageCost(plan=draft){
- return (plan.magicGrade===4?2:plan.magicGrade===3?1:0)+(plan.magicAmplify?1:0);
+ return Array.isArray(plan.magicComponents)?modularMagic(plan).courage:(plan.magicGrade===4?2:plan.magicGrade===3?1:0)+(plan.magicAmplify?1:0);
+}
+const MAGIC_MANIFESTATIONS={
+ psiquico:[[1,"Pulso Psíquico"],[2,"Mentalismo"],[3,"Ilusão"]],
+ vento:[[1,"Disparo de Vácuo"],[2,"Elevação"],[3,"Rajada Direcionada"],[4,"Tornado"]],
+ fogo:[[1,"Queimar"],[2,"Incendiar"],[3,"Incinerar"],[4,"Derreter"]],
+ agua:[[1,"Dano convencional"],[2,"Congelar"],[2,"Descongelar"],[3,"Cortar"],[3,"Derrubar"],[4,"Perfurar"]],
+ terra:[[1,"Prender"],[1,"Derrubar"],[2,"Cravar"],[2,"Deslocar"],[2,"Ruptura"],[3,"Sentido Sísmico"]],
+ veneno:[[1,"Manipular"],[2,"Modificar"]],
+ sagrado:[[1,"Converter Temor"],[2,"Recuperar Coragem"],[3,"Bênção"]],
+ trevas:[[1,"Ocultação"],[2,"Amplificação Sinistra"],[3,"Divisão das Sombras"],[4,"Aflição"]],
+ sangue:[[1,"Catalisador"],[2,"Coagulação"],[3,"Hemomancia"],[3,"Colapso Sanguíneo"],[4,"Marionete"]]
+};
+function focusCapacity(item){return item.category==="pesado"||item.weight==="alto"?3:item.category==="medio"||item.weight==="medio"?2:1;}
+function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(s.race==="lucker_puro"?2:1)+Math.floor(Math.min(6,Number(s.attributes?.inteligencia)||0)/3):0;}
+function manaAvailable(s=state){return Math.min(manaMaximum(s),s.primordialMana==null?manaMaximum(s):Math.max(0,Number(s.primordialMana)||0));}
+function magicElementLimit(){return ownsSkill("magus")&&!skillReq("magus")?4:ownsSkill("mestre")&&!skillReq("mestre")?2:1;}
+function modularMagic(plan=draft){
+ const components=plan.magicComponents||[],elements=[...new Set(components.map(c=>c.element))],known=magicKnownElements(),errors=[];
+ const level=components.reduce((n,c)=>n+Number(c.level||0),0);
+ if(!components.length)errors.push("Adicione pelo menos uma manifestação.");
+ if(elements.length>magicElementLimit())errors.push("Elementalista habilita dois elementos; Magus até quatro.");
+ for(const c of components){if(!known.some(([id])=>id===c.element)||!MAGIC_MANIFESTATIONS[c.element]?.some(([lv,name])=>lv===c.level&&name===c.name))errors.push("Manifestação não habilitada.");
+ if(c.element==="psiquico"&&c.level>=2&&(!ownsSkill("disciplina-avancada")||skillReq("disciplina-avancada")))errors.push("Mentalismo e Ilusão exigem Especialização em Disciplina e Aptidão pertinente.");}
+ const focusRows=[];
+ for(const [id,n] of Object.entries(plan.magicFocusUse||{})){
+  const item=state.items.find(it=>it.id===id&&it.type==="foco");
+  if(!item||!elements.includes(magicElementId(item.element))||!Number.isSafeInteger(n)||n<0||n>Number(item.focusCharges??0)){errors.push("Foco ou Mana Elemental inválidos.");continue;}
+  focusRows.push({id,name:item.name,element:magicElementId(item.element),amount:n});
+ }
+ const uncovered=elements.filter(el=>!focusRows.some(f=>f.element===el));
+ const base=uncovered.length?1:0,primordial=Math.max(0,Math.floor(Number(plan.magicPrimordial)||0)),spent=base+primordial;
+ const natural=Math.max(0,level-1),environment=Number(!!plan.magicAbundance&&natural>0),focusSpent=focusRows.reduce((n,x)=>n+x.amount,0),turns=Math.max(0,natural-environment-primordial-focusSpent);
+ if(spent>manaAvailable())errors.push("Mana Primordial insuficiente.");
+ if(primordial+focusSpent>Math.max(0,natural-environment))errors.push("Aceleração excede a preparação natural.");
+ const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
+ return {components:components.map(c=>({...c})),elements,level,natural,turns,environment,base,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
 function alignMagicDraft(){
+ if(draft.mode!=="conjuracao")return;
  const known=magicKnownElements();
  if(!known.some(([id])=>id===draft.magicElement))draft.magicElement=known[0]?.[0]||"";
- draft.magicGrade=[1,2,3,4].includes(Number(draft.magicGrade))?Number(draft.magicGrade):1;
- if(draft.magicGrade!==4){
-  draft.magicSecondElement="";draft.magicSecondFocusId="";
- }else if(!known.some(([id])=>id===draft.magicSecondElement&&id!==draft.magicElement)){
-  draft.magicSecondElement="";draft.magicSecondFocusId="";
- }
- const focus=magicSelectedFocus(),second=magicSelectedSecondFocus();
- if(!focus){draft.magicFocusId="";draft.magicAmplify=false;}
- if(!second)draft.magicSecondFocusId="";
- const cap=draft.magicGrade===4?(focus&&second?Math.min(3,focus.focusCharges??0,second.focusCharges??0):0):
-  draft.magicGrade===3?(focus?Math.min(2,focus.focusCharges??0):0):
-  draft.magicGrade===2?(focus?Math.min(1,focus.focusCharges??0):0):0;
- draft.magicCharges=Math.min(cap,Math.max(0,Math.floor(Number(draft.magicCharges)||0)));
- if(draft.magicGrade===1)draft.magicGradeConfirmed=false;
- if(draft.mode==="conjuracao"&&draft.magicElement)draft.equipmentId="";
+ draft.magicGrade=(draft.magicComponents||[]).reduce((n,c)=>n+c.level,0);
+ const elements=new Set((draft.magicComponents||[]).map(c=>c.element));
+ draft.magicFocusUse=Object.fromEntries(Object.entries(draft.magicFocusUse||{}).filter(([id])=>state.items.some(it=>it.id===id&&it.type==="foco"&&elements.has(magicElementId(it.element)))));
+ draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicFocusId="";draft.magicCharges=0;draft.magicAmplify=false;draft.trevas=false;draft.equipmentId="";
 }
-
 function prepareMagic(element=""){
- if(state.pending){toast("Finalize a rolagem pendente antes de preparar uma conjuração.");return;}
- if(editMode){toast("Encerre a edição da ficha antes de conjurar.");return;}
+ if(state.pending||editMode){toast("Finalize a rolagem ou edição antes de conjurar.");return;}
  const known=magicKnownElements(),chosen=element||draft.magicElement||known[0]?.[0];
- if(!known.some(([id])=>id===chosen)){toast("Adquira uma Perícia elemental ou Domínio Mágico para conjurar Psíquico.");return;}
- const previous=draft,grade=previous.magicGrade,focusId=previous.magicFocusId,secondFocusId=previous.magicSecondFocusId,secondElement=previous.magicSecondElement;
- const charges=previous.magicCharges,amplify=previous.magicAmplify,confirmed=previous.magicGradeConfirmed,timeConfirmed=previous.magicTimeConfirmed;
- const de=Number.isInteger(previous.de)?previous.de:1;
- draft=freshDraft();draft.mode="conjuracao";draft.de=de;
- draft.base={group:"practice",key:"armas_conjuracao"};
- // Inteligência é preenchida só se foi realmente treinada; outras combinações continuam possíveis.
- const attr=(state.attributes.inteligencia||0)>0?"inteligencia":
-  A.find(([id])=>(state.attributes[id]||0)>0)?.[0]||"";
- if(attr)draft.attribute={group:"attr",key:attr};
- draft.magicElement=chosen;draft.magicSecondElement=secondElement;draft.magicGrade=grade;
- const compatible=magicCompatibleFoci(chosen);
- draft.magicFocusId=focusId||(previous.mode!=="conjuracao"&&compatible.length===1?compatible[0].id:"");
- draft.magicSecondFocusId=secondFocusId;
- draft.magicCharges=charges;draft.magicAmplify=amplify;draft.magicGradeConfirmed=confirmed;
- draft.magicTimeConfirmed=chosen===previous.magicElement&&!!timeConfirmed;
- alignMagicDraft();sheetPage="play";render();
+ if(!known.some(([id])=>id===chosen)){toast("Conjuração exige Domínio Mágico e elemento habilitado.");return;}
+ if(draft.mode!=="conjuracao"||!usingDiscipline()){
+  const de=draft.de;draft=freshDraft();draft.mode="conjuracao";draft.de=de;draft.base={group:"practice",key:"armas_conjuracao"};
+  if((state.attributes.inteligencia||0)>0)draft.attribute={group:"attr",key:"inteligencia"};
+ }
+ draft.magicElement=chosen;alignMagicDraft();sheetPage="play";render();
  $("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
- toast("Conjuração de "+(known.find(([id])=>id===chosen)?.[1]||chosen)+" preparada; defina os gastos e confirme a rolagem.");
+}
+function addMagicComponent(element,index){
+ if(state.pending||editMode||draft.mode!=="conjuracao")return;
+ const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row||!magicKnownElements().some(([id])=>id===element))return;
+ if(new Set([...draft.magicComponents.map(c=>c.element),element]).size>magicElementLimit()){toast("Adquira Elementalista ou Magus para combinar mais elementos.");return;}
+ if(element==="psiquico"&&row[0]>=2&&(!ownsSkill("disciplina-avancada")||skillReq("disciplina-avancada"))){toast("Exige Especialização em Disciplina.");return;}
+ const existing=draft.magicComponents.some(c=>c.element===element);
+ draft.magicComponents.push({element,level:row[0],name:row[1]});
+ if(!existing){const f=magicCompatibleFoci(element);if(f.length===1)draft.magicFocusUse[f[0].id]=0;}
+ alignMagicDraft();renderComposer();
 }
 function gearSelected(kind,id){
  if(state.pending||editMode||!usingDiscipline())return false;
- if(kind==="element")return draft.mode==="conjuracao"&&draft.magicElement===id;
+ if(kind==="element")return draft.mode==="conjuracao"&&(draft.magicElement===id||draft.magicComponents?.some(c=>c.element===id));
  if(kind==="shield")return draft.mode==="armas"&&(draft.shieldThrowId===id||draft.shieldRaise&&state.items.find(it=>it.type==="escudo"&&it.equipped)?.id===id);
  return draft.mode==="armas"&&!draft.shieldRaise&&!draft.shieldThrowId&&draft.equipmentId===id;
 }
@@ -3521,6 +3544,7 @@ function syncGearSelections(){
 }
 function toggleGear(kind,id){
  if(state.pending||editMode)return;
+ if(kind==="element"){prepareMagic(id);return;}
  if(gearSecondarySelected(kind,id)){
   draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicCharges=0;draft.magicTimeConfirmed=false;
   alignMagicDraft();renderComposer();return;
@@ -3553,48 +3577,29 @@ function renderMagicActions(){
  root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhuma magia habilitada</span>';
  elementsRoot.innerHTML=elements.map(([id,name])=>{
   const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Configure Grau, foco e cargas na preparação.":"Conjuração elemental: consulte o verbete.");
-  const cost="Coragem conforme Grau e amplificação.";
+  const cost="Mana e preparação conforme manifestações; Magus: 1 Coragem.";
   return '<div class="fp-gear-row"><button type="button" class="fp-magic-element" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+'</div>';
  }).join("");
  syncGearSelections();
 }
 function magicComposerFields(){
  if(draft.mode!=="conjuracao"||!draft.magicElement)return "";
- const chosen=draft.magicElement,grade=[1,2,3,4].includes(Number(draft.magicGrade))?Number(draft.magicGrade):1;
- const foci=magicCompatibleFoci(chosen),focus=magicSelectedFocus(),secondFocus=magicSelectedSecondFocus(),
-  charges=grade===4?Math.min(3,focus?.focusCharges??0,secondFocus?.focusCharges??0):grade===3?Math.min(2,focus?.focusCharges??0):grade===2?Math.min(1,focus?.focusCharges??0):0;
- const options=(choices,current)=>choices.map(([value,caption])=>'<option value="'+esc(value)+'"'+(String(value)===String(current)?" selected":"")+'>'+esc(caption)+'</option>').join("");
- const chosenName=magicKnownElements().find(([id])=>id===chosen)?.[1]||chosen;
- const time=magicPreparationTurns(grade,draft.magicCharges,!!focus,!!secondFocus,chosen);
- const tacticalHint=chosen==="vento"?
- "Ar: correntes em L/X ou trajetórias curvas usam a soma dos trechos dentro da metragem do Grau (G1 4 m, G2 8 m, G3 12 m); sem alcance extra por curva, atravessar paredes ou efeito automático. DE e demais requisitos normais.":
- chosen==="fogo"&&ownsSkill("veneno")?
- (ownsSkill("mestre")?
- "Ácido: Fogo + Veneno, em acerto com Queimar aplica 1 acúmulo de Veneno por 2 rodadas (sem Sangramento), somente na mistura com Elementalista e habilitações válidas. Misturar custa 1A e a elevação G3 segue a regra comum (+1 Coragem por elemento G3). Sem dano duplicado; registro manual.":
- "Ácido: Fogo + Veneno exige Elementalista para ativar juntos Queimar e Veneno. Extração Elemental só adapta o tipo de dano, sem transmitir Veneno. A mistura normal custa 1A e respeita Graus; registro manual."):
- "";
- const focusOptions=[["","Sem foco"],...foci.map(item=>[item.id,item.name+" · "+(item.focusCharges??item.grade)+"/"+item.grade+" cargas · sem dado adicional"])];
- return '<div class="fp-magic-composer">'+(NPC_MODE?'<strong class="fp-magic-heading"><span class="fp-element-icon">'+codexSkillIcon(chosen)+'</span><span>Conjurar '+esc(chosenName)+'</span></strong>':"")+
-  '<div class="fp-magic-config">'+
-  '<label>Grau da magia<select data-magic-field="magicGrade">'+options([[1,"G1 · +1d6 · imediato"],[2,"G2 · +1d10 · 2 turnos / 1 carga = 1 turno"],[3,"G3 · +1d12 · até 2 cargas"],[4,"G4 · +2d12 · dois elementos G3 · mínimo 3 turnos"]],grade)+'</select></label>'+
-  '<label>Foco elemental principal<select data-magic-field="magicFocusId">'+options(focusOptions,focus?.id||"")+'</select></label>'+
-  (grade===4?'<label>Segundo elemento G3<select data-magic-field="magicSecondElement">'+options(
-    [["","Escolha outro elemento habilitado"],...magicKnownElements().filter(([id])=>id!==chosen)],draft.magicSecondElement)+'</select></label>'+
-   '<label>Foco do segundo elemento<select data-magic-field="magicSecondFocusId">'+options(
-    [["","Sem foco"],...magicCompatibleFoci(draft.magicSecondElement).map(item=>[item.id,item.name+" · "+(item.focusCharges??item.grade)+" carga(s)"])],
-    secondFocus?.id||"")+'</select></label>':"")+
-  (grade>=2&&focus&&grade!==4?'<label>Cargas para acelerar<select data-magic-field="magicCharges">'+
-   options(Array.from({length:charges+1},(_,n)=>[n,n+" carga(s) · "+magicPreparationTurns(grade,n,true,false,chosen)+" turno(s)"]),Math.min(charges,draft.magicCharges||0))+'</select></label>':"")+
-  (grade===4&&focus&&secondFocus?'<label>Pares de cargas (um de cada foco)<select data-magic-field="magicCharges">'+
-   options(Array.from({length:charges+1},(_,n)=>[n,n+" par(es) de cargas · "+(6-n)+" turno(s)"]),Math.min(charges,draft.magicCharges||0))+'</select></label>':"")+
-
-  (grade===4?'<p class="fp-magic-note">G4 plena exige dois elementos G3 diferentes, 1A + 2 Coragens e 6 turnos, reduzidos até 3 com pares de cargas: uma de cada foco. Use somente Graus e efeitos habilitados.</p>':"")+
-  '<p class="fp-magic-note">Role AGORA, ao declarar. Se houver espera, os dados ficam visíveis enquanto o inimigo pode reagir ao Pavor.</p>'+
-  '<label class="fp-magic-check"><input type="checkbox" data-magic-field="magicAmplify"'+(draft.magicAmplify&&focus?" checked":"")+(focus?"":" disabled")+
-  '> Amplificar (+1 Coragem, dentro do limite permitido)</label></div>'+
-  (tacticalHint?'<p class="fp-magic-note">'+esc(tacticalHint)+'</p>':'')+
-  '<small class="fp-magic-note">Dados mágicos: '+(grade===4?'+2d12':'+1d'+({1:6,2:10,3:12}[grade]))+' (pelo Grau, nunca pelo foco) · Preparação: '+time+' turno(s) · Magia: '+magicCourageCost()+
-  ' Coragem · '+draft.magicCharges+' carga(s). Intervenções do inimigo conforme Narrador.</small></div>';
+ const m=modularMagic(),chosen=draft.magicElement,known=magicKnownElements(),name=el=>known.find(([id])=>id===el)?.[1]||el;
+ const buttons=known.map(([id,label])=>'<button type="button" class="fp-secondary" data-action="magic-element" data-id="'+esc(id)+'" aria-pressed="'+(chosen===id)+'">'+esc(label)+'</button>').join(" ");
+ const manifestations=(MAGIC_MANIFESTATIONS[chosen]||[]).map(([lv,title],i)=>'<div class="fp-gear-row"><span><b>Nv. '+lv+'</b> · '+esc(title)+'</span><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'">＋</button></div>').join("");
+ const selected=m.components.map((c,i)=>'<div class="fp-gear-row"><span>'+esc(name(c.element))+' · Nv. '+c.level+' · '+esc(c.name)+'</span><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+i+'" aria-label="Remover '+esc(c.name)+'">−</button></div>').join("");
+ const foci=m.elements.flatMap(el=>magicCompatibleFoci(el)).map(it=>{
+ const n=draft.magicFocusUse[it.id]??-1,cap=Number(it.focusCharges??0);
+ return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' Mana para acelerar')+'</option>').join("")+'</select></label>';
+ }).join("");
+ return '<div class="fp-magic-composer"><strong>Compor conjuração</strong><p class="fp-magic-note">Escolha um elemento e adicione as manifestações desejadas. Repetições são permitidas. Limite de elementos distintos: '+magicElementLimit()+'.</p><div>'+buttons+'</div><h4>'+esc(name(chosen))+'</h4>'+manifestations+'<h4>Manifestações escolhidas</h4>'+(selected||'<p>Nenhuma manifestação adicionada.</p>')+'<div class="fp-magic-config">'+foci+
+ '<label>Mana Primordial para acelerar<input type="number" min="0" max="'+Math.max(0,manaAvailable()-m.base)+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>'+
+ '<label class="fp-magic-check"><input type="checkbox" data-magic-field="modularAbundance"'+(draft.magicAbundance?' checked':'')+'> Abundância elemental (−1 turno)</label></div>'+
+ '<p><strong>Nv. '+m.level+' · Inteligência +'+m.level+' Grau(s) (G'+Math.min(6,(state.attributes.inteligencia||0)+m.level)+' efetivo, teto comum G6) · '+m.natural+' → '+m.turns+' turno(s)</strong></p><p>Mana Primordial: '+m.spent+'/'+manaAvailable()+' (base '+m.base+') · Mana Elemental: '+m.focusSpent+' · Coragem: '+m.courage+'</p>'+
+ '<button type="button" class="fp-secondary" data-action="magic-recover-mana">Recuperar 1 Mana Primordial · turno próprio</button>'+
+ '<p class="fp-magic-note">Focos mistos em revisão: para esta prévia, falta de foco em qualquer componente exige 1 Mana Primordial base, separada da aceleração. Efeitos especiais, sustentação e acúmulos em revisão são resolvidos pelo Narrador. Role na declaração; avance a preparação pelos turnos resolvidos.</p>'+
+ (m.components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level)).length>1?'<p class="fp-alert">Acúmulo de Amplificação Sinistra/Divisão das Sombras em revisão: resolva o Temor adicional manualmente.</p>':'')+
+ m.errors.map(e=>'<p class="fp-alert">'+esc(e)+'</p>').join("")+'</div>';
 }
 
 let inventoryPane="bag";
@@ -4293,7 +4298,7 @@ function openSheetPage(page,focusSkill=""){
  $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
 }
 function prepareElementSkill(id){
- // Compatibilidade com atalhos legados: Perícia elemental não exige compra da Perícia de Foco.
+ // Domínio Mágico habilita a conjuração; Perícia elemental habilita o elemento.
  if(!magicKnownElements().some(([key])=>key===id))return;
  prepareMagic(id);
 }
@@ -4718,7 +4723,7 @@ function renderSmallCompanion(){
   "Comprar Domar Criatura Pequena não cria automaticamente um companheiro nem concede +1 Vida. Registre-o após a domesticação.";
 }
 function renderVitals(){
- const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Rodada: "+(state.courageRoundSpent||0)+"/5 gastos";
+ const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Limite: 5 Coragens por rolagem";
  const lifeMaxValue=maxLife();state.life=clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
  $("life-text").textContent=state.life+" / "+lifeMaxValue;
  $("courage-text").textContent=state.courage+" / "+maxCourage();
@@ -4808,7 +4813,7 @@ function showVitalTooltip(button,pinned=false){
   controls='<div class="fp-vital-tooltip-actions"><strong>'+esc(value)+'</strong>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="-1" aria-label="'+minusLabel+'"'+(armor&&armor.hp<=0?' disabled':'')+'>−</button>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="1" aria-label="'+plusLabel+'"'+(armor&&armor.hp>=armor.max?' disabled':'')+'>+</button></div>';
-  if(kind==="courage")controls+='<div class="fp-round-controls"><small>Rodada: '+(state.courageRoundSpent||0)+'/5 Coragens gastas</small><button type="button" class="fp-secondary" data-action="advance-round"'+(state.pending||editMode?' disabled':'')+'>Nova rodada</button></div>';
+  if(kind==="courage")controls+='<div class="fp-round-controls"><small>Limite: 5 Coragens por rolagem</small><button type="button" class="fp-secondary" data-action="advance-round"'+(state.pending||editMode?' disabled':'')+'>Nova rodada</button></div>';
  }
  tip.innerHTML='<div class="fp-vital-tooltip-heading"><strong id="fp-vital-tooltip-title">'+esc(info[0])+'</strong>'+
   '<button type="button" class="fp-vital-tooltip-close" data-vital-close aria-label="Fechar explicação">×</button></div>'+
@@ -4876,7 +4881,7 @@ const ELEMENTAL_SKILL_IDS=["fogo","agua","vento","terra","sagrado","veneno","san
 function canUseShared(){
  if(!usingDiscipline())return true;
  // Disciplina permite rolagem marcial sem Perícia habilitadora; a conjuração requer sua habilitação.
- return draft.mode==="armas"||(draft.mode==="conjuracao"&&(ownsSkill("criar-item-foco-magia")||ELEMENTAL_SKILL_IDS.some(ownsSkill)));
+ return draft.mode==="armas"||(draft.mode==="conjuracao"&&magicKnownElements().length>0);
 }
 function selectSource(group,k){
  if(editMode){toast("Edição ativa: use + ou − para ajustar graus.");return;}
@@ -4937,25 +4942,11 @@ function buildPool(){
   if(!mayThird())errors.push("Falta Perícia pertinente para a terceira fonte.");
   // A pertinência do complemento é combinada verbalmente com o Narrador; sem checkbox obrigatório.
  }
- if(!canUseShared())errors.push("Conjuração exige Perícia elemental habilitada ou Domínio Mágico para Psíquico.");
+ if(!canUseShared())errors.push("Conjuração exige Domínio Mágico e elemento habilitado.");
+ if(draft.mode==="conjuracao"&&!draft.magicElement)errors.push("Selecione um elemento e adicione manifestações.");
  if(draft.mode==="conjuracao"&&draft.magicElement){
-  const known=magicKnownElements().some(([id])=>id===draft.magicElement);
-  const focus=magicSelectedFocus();
-  if(!known)errors.push("Elemento não habilitado para esta conjuração.");
-
-  // SRD v0.89: rolar ao declarar; confirmar preparação APÓS o resultado.
-  if(draft.magicFocusId&&!focus)errors.push("Foco deve estar no inventário e corresponder ao elemento.");
-  if(draft.magicGrade===4&&!magicKnownElements().some(([id])=>id===draft.magicSecondElement&&id!==draft.magicElement))
-   errors.push("G4 exige dois elementos G3 diferentes e habilitados.");
-  const secondFocus=magicSelectedSecondFocus();
-  const chargeLimit=draft.magicGrade===4?3:draft.magicGrade===3?2:draft.magicGrade===2?1:0;
-  if(draft.magicCharges>chargeLimit||draft.magicCharges<0||
-     (draft.magicCharges>0&&(!focus||draft.magicCharges>(focus.focusCharges??0)||
-      (draft.magicGrade===4&&(!secondFocus||draft.magicCharges>(secondFocus.focusCharges??0))))))
-   errors.push("Cargas insuficientes: G2 usa 1 carga; G3 até 2; G4 usa pares de cargas dos dois focos.");
-  if(draft.magicAmplify&&!focus)errors.push("Amplificação com foco exige um foco compatível.");
-  if(draft.equipmentId&&draft.equipmentId!==(focus?.id||""))
-   errors.push("O foco selecionado deve corresponder ao elemento da magia; ele não adiciona dado.");
+  const m=modularMagic();errors.push(...m.errors);
+  if(![draft.base,draft.attribute,draft.third].some(x=>x?.group==="attr"&&x.key==="inteligencia"))errors.push("Conjuração modular exige Inteligência na pilha para sua elevação.");
  }
  const sources=[draft.base,draft.attribute,...(draft.third?[draft.third]:[])];
  const selectedStep=draft.step?draft.stepSourceId:"";
@@ -4966,16 +4957,11 @@ function buildPool(){
  for(const s of sources){
   const grade=state[SOURCE_PROPS[s.group]][s.key]||0;
   const raised=!!draft.step&&key(s)===selectedStep&&grade<6;
-  spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0).forEach((sides,index)=>pool.push({
+  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key==="inteligencia")?dataDice("attr",Math.min(6,grade+Number(raised)+modularMagic().level)):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
    id:key(s)+":"+index,group:s.group,key:s.key,sides,baseSides:sides,temporaryStep:raised
   }));
  }
- if(draft.mode==="conjuracao"&&draft.magicElement){
-  const magicDice={1:[6],2:[10],3:[12],4:[12,12]}[Number(draft.magicGrade)]||[];
-  if(!magicDice.length)errors.push("Grau mágico inválido.");
-  magicDice.forEach((sides,i)=>pool.push({id:"magia:grau:"+draft.magicGrade+":"+i,
-    group:"magic",key:"Magia G"+draft.magicGrade+" · dado "+(i+1),sides,baseSides:sides}));
- }
+
  if(usingDiscipline()&&draft.equipmentId){
   const item=state.items.find(x=>x.id===draft.equipmentId);
   const dice=combatItem(item,draft.mode);
@@ -5033,7 +5019,7 @@ function buildPool(){
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   (draft.mode==="conjuracao"&&draft.magicElement?lifeStage().coragem:0);
  if(totalPreparationCost>5)errors.push("Máximo de 5 Coragens por rolagem, incluindo Grau, amplificação e condição.");
- if(totalPreparationCost+Number(state.courageRoundSpent||0)>5)errors.push("Máximo de 5 Coragens por rodada. Use Nova rodada nos controles de Coragem.");
+ 
  if(totalPreparationCost>state.courage)errors.push("Coragem insuficiente para a magia e os custos de preparação.");
  if(draft.de<0||draft.de>30)errors.push("DE deve ficar entre 0 e 30.");
  if(draft.cravarRemovalShieldId){
@@ -5122,7 +5108,7 @@ function renderComposer(){
   '<p>Uma rolagem de retirada não é ataque, não causa dano e só remove a condição ao vencer a DE.</p></div>':"";
  const isShared=draft.base.group==="practice"&&draft.base.key==="armas_conjuracao";
  const usage=isShared?(draft.mode==="conjuracao"?"Disciplina · Conjuração":"Disciplina · Armas"):label(draft.base.group,draft.base.key);
- const canTrevas=isShared&&draft.mode==="conjuracao"&&ownsSkill("trevas");
+ const canTrevas=false; // Manifestações de Trevas agora são componentes declarados.
  const select=(field,values,selected)=>'<select data-option="'+field+'">'+values.map(([id,name])=>'<option value="'+id+'"'+(selected===id?" selected":"")+'>'+esc(name)+'</option>').join("")+'</select>';
  const modes=[["armas","Disciplina — Armas"],["conjuracao","Disciplina — Conjuração"]];
  const weight=[["leve","Leve"],["medio","Média"],["pesado","Pesada / Muito Pesada"]];
@@ -5206,16 +5192,18 @@ function roll(){
  const shot=prepareShot();if(!shot.ok){toast(shot.error);return;}
  const precoPrevisto=Number(shot.cost||0)+health.coragem+retentionCourage(draft)+Number(draft.step||0)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   (draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0);
- if(precoPrevisto>5||precoPrevisto+Number(state.courageRoundSpent||0)>5){toast("Limite de 5 Coragens por rodada (e por rolagem) excedido.");return;}
+ if(precoPrevisto>5){toast("Limite de 5 Coragens por rolagem excedido.");return;}
  if(precoPrevisto>state.courage){toast("Coragem insuficiente: "+health.label+" e a preparação exigem "+precoPrevisto+" Coragem.");return;}
  if(editMode){toast("Conclua a edição antes de rolar.");return;}
  if(state.pending){toast("Uma rolagem anterior aguarda finalização.");return;}
  const data=buildPool();
  if(data.errors.length){toast(data.errors[0]);renderComposer();return;}
  // Técnicas Fulminantes e retenção adicional física são pagas antes de gerar as faces.
- const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):0;
+ const modular=draft.mode==="conjuracao"&&draft.magicElement?modularMagic():null;
+ const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?.courage||0;
  state.items=shot.items;
- state.courage-=prepaidCourage;state.courageRoundSpent=Number(state.courageRoundSpent||0)+prepaidCourage;
+ state.courage-=prepaidCourage;
+ if(modular){state.primordialMana=manaAvailable()-modular.spent;for(const f of modular.focusRows){const it=state.items.find(x=>x.id===f.id);it.focusCharges-=f.amount;}}
  state.pending={prepaidCourage,shot:shot.shot,shotEffect:shot.effect||"",shotCost:shot.cost||0,multipleShotCost:shot.multiple||0,created:new Date().toISOString(),cravarRemovalShieldId:draft.cravarRemovalShieldId||"",
   shieldThrowId:draft.shieldThrowId||"",
   base:{...draft.base},attribute:{...draft.attribute},
@@ -5224,7 +5212,8 @@ function roll(){
     weightEnabled:draft.weightEnabled,attackWeight:draft.attackWeight,targetWeight:draft.targetWeight,
     shieldRaise:!!draft.shieldRaise,trevas:!!draft.trevas,
     shieldThrowMeters:draft.shieldThrowId?draft.shieldThrowMeters:0,
-    magicElement:draft.mode==="conjuracao"?draft.magicElement:"",
+    magicModular:modular,magicRemainingTurns:modular?.turns||0,
+    magicElement:modular?.elements[0]||(draft.mode==="conjuracao"?draft.magicElement:""),
     magicGrade:draft.mode==="conjuracao"&&draft.magicElement?draft.magicGrade:0,
     magicFocusId:draft.mode==="conjuracao"?draft.magicFocusId:"",
     magicSecondElement:draft.mode==="conjuracao"&&draft.magicGrade===4?draft.magicSecondElement:"",
@@ -5232,7 +5221,7 @@ function roll(){
     magicCharges:draft.mode==="conjuracao"?draft.magicCharges:0,
     magicAmplify:draft.mode==="conjuracao"&&!!draft.magicAmplify,
     magicGradeConfirmed:!!draft.magicGradeConfirmed,
-    magicTimeConfirmed:draft.mode!=="conjuracao"||!draft.magicElement||magicPreparationTurns(draft.magicGrade,draft.magicCharges,!!magicSelectedFocus(),!!magicSelectedSecondFocus(),draft.magicElement)===1},
+    magicTimeConfirmed:modular?modular.turns===0:draft.mode!=="conjuracao"||!draft.magicElement||magicPreparationTurns(draft.magicGrade,draft.magicCharges,!!magicSelectedFocus(),!!magicSelectedSecondFocus(),draft.magicElement)===1},
   dice:data.pool.map(d=>({...d,face:randomFace(d.sides)})),selected:[],cancelP:0,pairs:0,pass:0,characteristic:"",secondCharacteristic:"",payment:"courage",
   cravarTargetShield:"",
   fireMode:"",fireGradeConfirmed:false};
@@ -5303,7 +5292,7 @@ function score(){
  const pBonus=properties.includes("Barulhenta")?1:0;
  // Perfurante de arma de fogo é passivo se a arma possui a propriedade.
  const passivePiercing=!!(item?.equipped&&item.firearm&&properties.includes("Perfurante"));
- const pAvailable=Math.max(0,raw[2]+pBonus+(p.opts.trevas?2:0)-criticalConverted+health.p);
+ const pAvailable=Math.max(0,raw[2]+pBonus+(p.opts.magicModular?.shadowBonus??(p.opts.trevas?2:0))-criticalConverted+health.p);
  const situation=SITUATIONS[p.opts.situation]||SITUATIONS.normal;
  const rangedFamily=projectileFamily(item);
  const rangedWeights={"arco-curto":{leve:-1,medio:1,pesado:0},"arco-longo":{leve:-1,medio:0,pesado:1},"besta-1m":{leve:0,medio:0,pesado:0},"besta-2m":{leve:-1,medio:0,pesado:1}};
@@ -5338,7 +5327,7 @@ function score(){
   (critTier&&properties.includes("Longa")?1:0)+(critTier&&properties.includes("Silenciosa")?1:0)+health.a);
  const cancel=clamp(Math.floor(p.cancelP),0,999),pairs=clamp(Math.floor(p.pairs),0,999),pass=clamp(Math.floor(p.pass),0,1);
  if(cancel>pAvailable)errs.push("Não há tantos Pavor restantes para anular.");
- const magicMixA=p.opts.magicElement&&Number(p.opts.magicGrade)===4?1:0;
+ const magicMixA=!p.opts.magicModular&&p.opts.magicElement&&Number(p.opts.magicGrade)===4?1:0;
  if(cancel+2*pairs+pass+magicMixA>aPool)errs.push("Antecipar insuficiente: G4 plena exige 1A de mistura além dos demais gastos.");
  // A penalidade de Saúde incide no total de Êxitos, inclusive após converter Antecipar.
  // v0.79: −1E por arma cravada somente em Levantar Escudo. A ficha isolada registra uma arma por escudo.
@@ -5354,7 +5343,8 @@ function score(){
  const shieldThrowOutcome=p.shieldThrowId?shieldBoomerangResult(success,P,raw[0],
   Math.max(0,raw[2]-criticalConverted-cancel),pairs):null;
  let courageCost=retentionCourage(p.opts)+Number(p.opts.step)+Number(!!p.opts.fulminante)+Number(!!p.opts.domarActivate)+health.coragem+Number(!!p.shieldThrowId)+Number(!!p.opts.asura);
- if(p.mode==="conjuracao"&&p.opts.magicElement){
+ if(p.opts.magicModular){courageCost+=p.opts.magicModular.courage;if(!p.opts.magicTimeConfirmed)errs.push("Preparação ainda não concluída.");}
+ else if(p.mode==="conjuracao"&&p.opts.magicElement){
   const element=p.opts.magicElement,grade=Number(p.opts.magicGrade)||1;
   if(!magicKnownElements().some(([id])=>id===element))errs.push("Elemento da conjuração já não está habilitado.");
 
@@ -5448,7 +5438,7 @@ function score(){
  if(fireValid&&success&&fireMode==="derreter"&&p.opts.magicGrade!==3)courageCost+=1;
  if(courageCost>5)errs.push("Máximo de 5 Coragens por rolagem, incluindo efeitos ativados.");
  const prepaidCourage=Math.min(courageCost,Math.max(0,Number(p.prepaidCourage)||0)),remainingCourageCost=courageCost-prepaidCourage;
- if(remainingCourageCost+Number(state.courageRoundSpent||0)>5)errs.push("Máximo de 5 Coragens por rodada, somando todas as ativações.");
+ 
  if(remainingCourageCost>state.courage)errs.push("Coragem insuficiente para a rolagem e ativações.");
  const critRecovery=critTier>=3?2:critTier>=2?1:0;
  // O d20 de Asura mantido compõe E/P tanto na DE quanto no dano básico; nunca rolar dano extra.
@@ -5491,8 +5481,8 @@ function renderPending(){
  '<div class="fp-alert"><strong>Golpe espiritual:</strong> Força elevada, todas as esferas consumidas na finalização, +1 dado mantido automaticamente sem custo de Coragem; sem d20 automático.</div>':"";
  const magicWait=p.opts.magicElement&&!p.opts.magicTimeConfirmed?
    '<div class="fp-alert"><strong>Conjuração em preparação.</strong> Os dados já foram rolados e os símbolos são conhecidos. Pavor mantido oferece ao inimigo oportunidade de revidar, fugir ou tentar interromper, conforme o Narrador; não é cancelamento automático.</div>'+
-   '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">Preparação concluída</button>':"";
- const magicSummary=p.opts.magicElement?
+   '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">'+(p.opts.magicModular?'Avançar 1 turno resolvido · '+p.opts.magicRemainingTurns+' restante(s)':'Preparação concluída')+'</button>':"";
+ const magicSummary=p.opts.magicModular?'<div class="fp-alert"><strong>Conjuração modular · Nv. '+p.opts.magicModular.level+'</strong><p>'+p.opts.magicModular.components.map(c=>esc(c.element+' · '+c.name+' Nv. '+c.level)).join(' + ')+'</p><p>Preparação restante: '+p.opts.magicRemainingTurns+' turno(s). Mana Primordial consumida: '+p.opts.magicModular.spent+' · Mana Elemental consumida: '+p.opts.magicModular.focusSpent+'. Efeitos específicos em revisão: resolução manual.</p></div>':p.opts.magicElement?
   '<div class="fp-alert"><strong>Conjuração: '+esc(magicKnownElements().find(([id])=>id===p.opts.magicElement)?.[1]||p.opts.magicElement)+' G'+p.opts.magicGrade+
   '</strong> '+(p.opts.magicSecondElement?" + "+esc(magicKnownElements().find(([id])=>id===p.opts.magicSecondElement)?.[1]||p.opts.magicSecondElement):"")+
   ' · '+magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement)+' turno(s) · '+(p.opts.magicCharges||0)+
@@ -5529,14 +5519,14 @@ function renderPending(){
  const trevasPayment=p.opts.trevas&&!specials.length?(s.freeElementEffect?
   '<p class="fp-caption">Trevas: efeito habilitado gratuito.</p>':
   '<p class="fp-caption">Trevas: ativação paga no acerto custa 1 Coragem.</p>'):'';
- const hemoControl=s.mayHemomancyDirectLife?
+ const hemoControl=!p.opts.magicModular&&s.mayHemomancyDirectLife?
   '<div class="fp-alert"><strong>Amplificação de Sangue já paga</strong> · disponível para uma rolagem de magia de Sangue neste turno. '+
   '<button type="button" class="fp-secondary" data-action="hemo-link-roll" aria-pressed="'+(!!p.hemomancyDirectLife)+'">'+
   (p.hemomancyDirectLife?'✓ Vinculada: magia de Sangue amplificada':'Vincular esta rolagem à magia de Sangue amplificada')+'</button>'+
   (p.hemomancyDirectLife?'<button type="button" class="fp-secondary" data-action="hemo-target-shield" aria-pressed="'+(!!p.targetBloodArcaneShield)+'">'+
    (p.targetBloodArcaneShield?'✓ Escudo Arcano de Sangue ativo no alvo':'Alvo tem Escudo Arcano de Sangue ativo?')+'</button>':"")+
   '<p class="fp-caption">Escudos físicos e arcanos de outros elementos não anulam o dano direto à Vida. Somente Escudo Arcano de Sangue ativo e aplicável neutraliza essa propriedade. Sem foco, confirme que a magia é de Sangue com o Narrador. Após finalizar, não pode vincular outra rolagem neste turno.</p></div>':"";
- const fireChoices=p.mode==="conjuracao"&&p.base?.group==="practice"&&p.base.key==="armas_conjuracao"&&ownsSkill("fogo");
+ const fireChoices=!p.opts.magicModular&&p.mode==="conjuracao"&&p.base?.group==="practice"&&p.base.key==="armas_conjuracao"&&ownsSkill("fogo");
  const fireControl=fireChoices?
   '<div class="fp-alert"><strong>Fogo G2/G3 — Queimar ou Derreter (v0.76)</strong>'+
   '<label class="fp-form-field">Efeito declarado<select data-pending="fireMode">'+
@@ -5596,7 +5586,7 @@ function finalize(){
  if(!p||s.errors.length){toast(s?.errors?.[0]||"Rolagem inválida.");return;}
  consumeStrikeSpheres(state,p.opts);
  state.courage=clamp(state.courage-s.remainingCourageCost,0,maxCourage());
- state.courageRoundSpent=clamp((state.courageRoundSpent||0)+s.remainingCourageCost,0,5);
+ 
  const oldCourage=state.courage;
  if(s.critRecovery)state.courage=clamp(state.courage+s.critRecovery,0,maxCourage());
  const gainedCourage=state.courage-oldCourage;
@@ -5607,7 +5597,7 @@ function finalize(){
  if(Number(p.opts.magicGrade)===4&&secondUsedFocus&&p.opts.magicCharges)
   secondUsedFocus.focusCharges=Math.max(0,(secondUsedFocus.focusCharges??secondUsedFocus.grade)-p.opts.magicCharges);
  const baseName=p.base.group==="practice"&&p.base.key==="armas_conjuracao"?"Disciplina ("+(p.mode==="conjuracao"?"Conjuração":"Armas")+")":label(p.base.group,p.base.key);
- const name=(p.opts.asura?"Punho Supremo de Asura · ":p.opts.sphereShot?"Disparo de Esferas Espirituais · ":p.opts.maosLeves?"Mãos Leves · ":p.shieldThrowId?"Escudo Bumerangue · ":p.cravarRemovalShieldId?"Retirar Cravar · ":"")+baseName+" + "+label(p.attribute.group,p.attribute.key)+(p.third?" + "+label(p.third.group,p.third.key):"");
+ const name=(p.opts.magicModular?"Nv. "+p.opts.magicModular.level+" · "+p.opts.magicModular.components.map(c=>c.name).join(" + ")+" · ":p.opts.asura?"Punho Supremo de Asura · ":p.opts.sphereShot?"Disparo de Esferas Espirituais · ":p.opts.maosLeves?"Mãos Leves · ":p.shieldThrowId?"Escudo Bumerangue · ":p.cravarRemovalShieldId?"Retirar Cravar · ":"")+baseName+" + "+label(p.attribute.group,p.attribute.key)+(p.third?" + "+label(p.third.group,p.third.key):"");
  const removalShield=p.cravarRemovalShieldId?state.items.find(it=>it.id===p.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
  const removalSuccess=!!(removalShield&&s.success);
  const thrownShield=p.shieldThrowId?state.items.find(it=>it.id===p.shieldThrowId&&it.type==="escudo"):null;
@@ -5622,10 +5612,10 @@ function finalize(){
   shieldThrowReturned:!!s.shieldThrowOutcome?.returned,shieldThrowFallCase:s.shieldThrowOutcome?.grounded?s.shieldThrowOutcome.where:"",shieldThrowFallMeters:s.shieldThrowOutcome?.distance??null,
   asura:!!p.opts.asura,asuraSpheresSpent:(p.opts.asura||p.opts.sphereShot)?p.opts.spiritualSpheres:0,sphereShot:!!p.opts.sphereShot,asuraCourageSpent:p.opts.asura?1:0,asuraD20Face:p.opts.asura?(p.dice.find(d=>d.asuraSpecial&&d.sides===20)?.face??null):null,asuraNeutral:!!p.opts.asura,E:s.E,A:s.remainingA,P:s.P,critTier:s.critTier,critConverted:s.criticalConverted,item:state.items.find(x=>x.id===p.opts.equipmentId)?.name||"",active:s.active,
   courageRecovered:gainedCourage,magicElement:p.opts.magicElement||"",magicGrade:p.opts.magicGrade||0,
-  magicFocusName:usedFocus?.name||"",magicChargesSpent:p.opts.magicCharges||0,magicAmplify:!!p.opts.magicAmplify,
+  magicFocusName:p.opts.magicModular?.focusRows.map(x=>x.name).join(" + ")||usedFocus?.name||"",magicChargesSpent:p.opts.magicModular?.focusSpent??(p.opts.magicCharges||0),magicAmplify:!!p.opts.magicAmplify,
   magicSecondElement:p.opts.magicSecondElement||"",magicSecondFocusName:secondUsedFocus?.name||"",
-  magicSecondChargesSpent:Number(p.opts.magicGrade)===4?(p.opts.magicCharges||0):0,magicG4MixASpent:Number(p.opts.magicGrade)===4?1:0,
-  magicPreparationTurns:p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,
+  magicSecondChargesSpent:Number(p.opts.magicGrade)===4?(p.opts.magicCharges||0):0,magicG4MixASpent:!p.opts.magicModular&&Number(p.opts.magicGrade)===4?1:0,
+  magicModular:p.opts.magicModular||null,magicPreparationTurns:p.opts.magicModular?p.opts.magicModular.turns:p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,
   cravarApplied:s.cravarApplied,cravarTargetShield:s.cravarTargetShield,shieldCravarPenalty:s.shieldCravarPenalty,damage:s.damage,armorDamage:s.armorDamage,fireMode:s.fireMode,fireArmorDamage:s.fireArmorDamage,fireDirectLifeDamage:s.fireDirectLifeDamage,directLifeDamage:s.directLifeDamage,bloodArcaneShieldNeutralized:s.bloodArcaneShieldNeutralized,health:s.health.id,trevas:!!p.opts.trevas,
    manejoPerfeitoActive:!!s.manejoPerfeitoActive,golpeCertoTriggered:!!s.manejoPerfeitoGolpeCerto,
   faces:s.dice.map(d=>({id:d.id,sides:d.sides,face:d.face}))});
@@ -5671,8 +5661,8 @@ function adjustResource(resource,delta){
  if(resource==="integrity"){adjustItemIntegrity(equippedArmor(),delta);return;}
  if(!["life","courage"].includes(resource))return;
  if(resource==="courage"&&delta<0&&state.courage>0){
-  if((state.courageRoundSpent||0)>=5){toast("Já gastou 5 Coragens nesta rodada.");return;}
-  state.courageRoundSpent=(state.courageRoundSpent||0)+1;
+
+  
  }
  const max=resource==="life"?maxLife():maxCourage();
  state[resource]=clamp(state[resource]+delta,0,max);renderVitals();save();
@@ -5983,8 +5973,8 @@ function renderInventory(){
   (it.type==="foco"?'<div class="fp-item-hint fp-focus-charge-editor"><strong>Foco elemental</strong> · <label>Elemento <select data-item-field="element" data-id="'+esc(it.id)+'">'+
    [["psiquico","Psíquico"],["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],["sagrado","Sagrado"],["sangue","Sangue"],["trevas","Trevas"],["veneno","Veneno"]]
    .map(([id,name])=>'<option value="'+id+'"'+(magicElementId(it.element||"psiquico")===id?" selected":"")+'>'+name+'</option>').join("")+
-   '</select></label> · <label>Cargas atuais <input type="number" data-item-field="focusCharges" data-id="'+esc(it.id)+'" min="0" max="'+it.grade+'" value="'+(it.focusCharges??it.grade)+'"></label>'+
-   ' / '+it.grade+' <button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'"'+((it.focusCharges??it.grade)>=it.grade?" disabled":"")+'>Encerrar rodada: +1 carga</button>'+
+   '</select></label> · <label>Cargas atuais <input type="number" data-item-field="focusCharges" data-id="'+esc(it.id)+'" min="0" max="'+focusCapacity(it)+'" value="'+(it.focusCharges??focusCapacity(it))+'"></label>'+
+   ' / '+focusCapacity(it)+' <button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'"'+((it.focusCharges??focusCapacity(it))>=focusCapacity(it)?" disabled":"")+'>Encerrar rodada: +1 carga</button>'+
    '<small>Recarga gradual manual no fim de cada rodada; Pedra da Alma não recarrega naturalmente.</small></div>':"")+
   (it.ammoRole?'<div class="fp-item-hint"><b>Projéteis: '+ammoCount(it.ammoMix)+' / 20</b> · consumo por disparo (ajuste manual disponível) '+ammoTypesFor(it.ammoFamily).map(k=>'<label>'+esc(k)+' <input type="number" data-item-field="ammoMix" data-ammo-type="'+esc(k)+'" data-id="'+esc(it.id)+'" min="0" max="'+(it.ammoMix?.[k]||0)+'" value="'+(it.ammoMix?.[k]||0)+'" style="width:60px"></label>').join(" ")+(it.ammoRole==="supply"?' <button type="button" class="fp-secondary" data-action="ammo-refill" data-id="'+esc(it.id)+'">Transferir para recipiente</button>':"")+'</div>':"")+
   (!it.ammoRole&&it.packSize>0?'<div class="fp-item-hint"><label><b>Munição restante no lote:</b> <input type="number" data-item-field="ammoRemaining" data-id="'+esc(it.id)+'" min="0" max="'+it.packSize+'" value="'+it.ammoRemaining+'" style="width:62px"> / '+it.packSize+' · controle manual</label></div>':'')+
@@ -6318,16 +6308,19 @@ function onClick(event){
  case "prepare-element":prepareElementSkill(id);break;
  case "magic-prepare":prepareMagic();break;
  case "magic-element":toggleGear("element",id);break;
+ case "magic-add":addMagicComponent(id,Number(button.dataset.index));break;
+ case "magic-remove":if(!state.pending&&!editMode){draft.magicComponents.splice(Number(button.dataset.index),1);alignMagicDraft();renderComposer();}break;
+ case "magic-recover-mana":if(!state.pending&&!editMode&&confirm("Confirmar um turno próprio e recuperar 1 Mana Primordial consumida? Não recupera Mana sustentada.")){state.primordialMana=Math.min(manaMaximum(),manaAvailable()+1);save();renderComposer();}break;
  case "focus-round":{
   // Registro manual de encerramento de rodada: sem supor que "Novo turno" encerrou a rodada.
   if(state.pending){toast("Finalize a ação antes de atualizar cargas do foco.");break;}
   const item=state.items.find(it=>it.id===id&&it.type==="foco");if(!item)return;
-  if(magicElementId(item.element||"psiquico")==="sangue"&&item.name.toLowerCase().includes("alma")){
+  if(item.name.toLowerCase().includes("pedra da alma")){
    toast("Pedra da Alma não recarrega naturalmente: exige Perícia Fixar Alma.");break;
   }
-  item.focusCharges=Math.min(item.grade,(item.focusCharges??item.grade)+1);
+  item.focusCharges=Math.min(focusCapacity(item),(item.focusCharges??focusCapacity(item))+1);
   renderInventory();renderOwnedPanel();save();
-  toast(item.name+": "+item.focusCharges+"/"+item.grade+" cargas disponíveis.");
+  toast(item.name+": "+item.focusCharges+"/"+focusCapacity(item)+" cargas disponíveis.");
   break;
  }
  case "repertoire-roll":if(button.dataset.gearKind)toggleGear("weapon",id);else quickRollItem(id);break;
@@ -6339,28 +6332,28 @@ function onClick(event){
  case "maos-leves-prepare":prepareMaosLeves();break;
  case "armadilha-prepare":prepareArmadilha();break;
  case "corpo-fechado-use":{
-  if((state.courageRoundSpent||0)>=5){toast("Teto de 5 Coragens gastas nesta rodada.");break;}
+
   if(!ownsSkill("corpo-fechado")||skillReq("corpo-fechado")||state.pending||editMode||state.courage<1){toast("Corpo Fechado indisponível: confira a compra, Coragem e rolagem.");break;}
   if(!confirm("Gastar 1 Coragem para proteger a Vitalidade contra dano e efeitos de golpes com armas FÍSICAS por 1 rodada? O Narrador encerra o efeito ao término da rodada."))break;
   state.courage-=1;
-  state.courageRoundSpent=clamp((state.courageRoundSpent||0)+1,0,5);logSkillAction("Corpo Fechado","Ativado por 1 rodada; efeitos físicos na Vitalidade resolvidos manualmente.");render();save();toast("Corpo Fechado: −1 Coragem; proteção por 1 rodada.");break;
+  logSkillAction("Corpo Fechado","Ativado por 1 rodada; efeitos físicos na Vitalidade resolvidos manualmente.");render();save();toast("Corpo Fechado: −1 Coragem; proteção por 1 rodada.");break;
  }
  case "impacto-psiquico-use":{
-  if((state.courageRoundSpent||0)>=5){toast("Teto de 5 Coragens gastas nesta rodada.");break;}
+
   if(!ownsSkill("impacto-psiquico")||skillReq("impacto-psiquico")||state.pending||editMode||state.courage<1){toast("Impacto Psíquico indisponível.");break;}
   if(!confirm("Gastar 1 Coragem para declarar Impacto Psíquico? O golpe e os efeitos de arma são resolvidos pelo Narrador."))break;
   state.courage-=1;
-  state.courageRoundSpent=clamp((state.courageRoundSpent||0)+1,0,5);logSkillAction("Impacto Psíquico","Golpe psíquico declarado; efeitos de armas pendentes de resolução.");render();save();toast("Impacto Psíquico: −1 Coragem; registre e resolva o golpe.");break;
+  logSkillAction("Impacto Psíquico","Golpe psíquico declarado; efeitos de armas pendentes de resolução.");render();save();toast("Impacto Psíquico: −1 Coragem; registre e resolva o golpe.");break;
  }
  case "sphere-create":{
-  if((state.courageRoundSpent||0)>=5){toast("Limite de 5 Coragens na rodada. Use Nova rodada nos controles de Coragem.");break;}
+
   if(!ownsSkill("invocar-esfera-espiritual")||skillReq("invocar-esfera-espiritual")||state.pending||editMode){toast("Invocar Esfera Espiritual indisponível.");break;}
   if(state.spiritualSpheres.createdThisRound>=5){toast("Limite de 5 esferas criadas nesta rodada; use Nova rodada nos controles de Coragem antes de repetir.");break;}
   if(sphereCount()>=5){toast("Teto de 5 Esferas Espirituais armazenadas atingido.");break;}
   if(state.courage<1){toast("Invocar Esfera Espiritual exige 1 Coragem.");break;}
   if(!confirm("Converter 1 Coragem em 1 Esfera Espiritual? Limite de 5 criações por rodada e de 5 esferas armazenadas."))break;
   state.courage-=1;state.spiritualSpheres.count=sphereCount()+1;state.spiritualSpheres.createdThisRound=Number(state.spiritualSpheres.createdThisRound||0)+1;
-  state.courageRoundSpent=clamp((state.courageRoundSpent||0)+1,0,5);
+  
   logSkillAction("Invocar Esfera Espiritual","−1 Coragem; +1 esfera; "+state.spiritualSpheres.createdThisRound+"/5 criadas na rodada.");
   render();save();toast("1 esfera criada; "+state.spiritualSpheres.createdThisRound+"/5 nesta rodada.");break;
  }
@@ -6395,7 +6388,7 @@ function onClick(event){
   render();save();toast(label+": −1 esfera.");break;
  }
  case "cancelar-magia-use":{
-  if((state.courageRoundSpent||0)>=5){toast("Teto de 5 Coragens gastas nesta rodada.");break;}
+
   if(!ownsSkill("cancelar-magia")||skillReq("cancelar-magia")){toast("Cancelar Magia exige Foco, Extração Elemental e Inteligência, Agilidade, Destreza 4.");break;}
   if(state.pending||editMode){toast("Finalize a rolagem ou edição antes de declarar Cancelar Magia.");break;}
   if(state.courage<1){toast("Coragem insuficiente para tentar Cancelar Magia.");break;}
@@ -6416,7 +6409,7 @@ function onClick(event){
   if(!confirm("Confirmar: você percebe a conjuração de "+elementName+" a até 8 m, e o conjurador adversário MANTEVE ao menos um símbolo de Pavor? Sem isso, não é possível cancelar."))break;
   if(!confirm("Gastar 1 Coragem para TENTAR cancelar "+elementName+"? É preciso igualar ou superar a DE "+enemyDe+" (resultado ≥ "+enemyDe+"); empate cancela, sem sucesso automático."))break;
   state.courage-=1;
-  state.courageRoundSpent=clamp((state.courageRoundSpent||0)+1,0,5);
+  
   state.history.unshift({date:new Date().toISOString(),name:"Cancelar Magia · "+elementName,
    outcome:"Tentativa declarada · DE adversária "+enemyDe+" · exige resultado ≥ "+enemyDe+"; empate cancela; Narrador resolve",
    de:enemyDe,reached:0,E:0,A:0,P:0,faces:[],damage:0});
@@ -6425,7 +6418,7 @@ function onClick(event){
   toast("Cancelar Magia: −1 Coragem. Faça o teste pertinente e alcance DE ≥ "+enemyDe+" (empate cancela); o Narrador confirma o resultado.");break;
  }
  case "sentido-elemental-use":{
-  if((state.courageRoundSpent||0)>=5){toast("Teto de 5 Coragens gastas nesta rodada.");break;}
+
   if(!ownsSkill("sentido-elemental")||skillReq("sentido-elemental")){toast("Sentido Elemental exige Inteligência 3 e Extração Elemental.");break;}
   if(state.pending){toast("Finalize a rolagem pendente antes de analisar um alvo.");break;}
   if(state.courage<1){toast("Coragem insuficiente para usar Sentido Elemental.");break;}
@@ -6435,7 +6428,7 @@ function onClick(event){
   if(!target){toast("Informe o alvo da análise.");break;}
   if(!confirm("Gastar 1 Coragem para analisar "+target+"? O Narrador informa a afinidade elemental."))break;
   state.courage-=1;
-  state.courageRoundSpent=clamp((state.courageRoundSpent||0)+1,0,5);
+  
   state.history.unshift({date:new Date().toISOString(),name:"Sentido Elemental · "+target,outcome:"Alvo analisado — afinidade informada pelo Narrador",de:0,reached:0,E:0,A:0,P:0,faces:[],damage:0});
   state.history=state.history.slice(0,20);
   render();save();toast("Sentido Elemental: −1 Coragem. Solicite ao Narrador a afinidade elemental de "+target+".");break;
@@ -6590,8 +6583,8 @@ function onClick(event){
  }
  case "magic-preparation-complete":{
    const p=state.pending;if(!p?.opts?.magicElement)return;
-   p.opts.magicTimeConfirmed=true;save();renderComposer();
-   toast("Tempo confirmado. Resolva as oportunidades de Pavor antes de finalizar.");break;
+   if(p.opts.magicModular){p.opts.magicRemainingTurns=Math.max(0,p.opts.magicRemainingTurns-1);p.opts.magicTimeConfirmed=p.opts.magicRemainingTurns===0;}else p.opts.magicTimeConfirmed=true;save();renderComposer();
+   toast(p.opts.magicModular&&!p.opts.magicTimeConfirmed?"Turno registrado. Preparação ainda em curso.":"Preparação concluída. Resolva as oportunidades de Pavor antes de finalizar.");break;
   }
   case "finalize":finalize();break;
  case "discard":
@@ -6685,7 +6678,10 @@ function onChange(event){
  if(el.dataset.magicField!==undefined){
   if(state.pending){toast("Finalize a rolagem antes de alterar a magia.");renderOwnedPanel();return;}
   const field=el.dataset.magicField;
-  if(field==="magicGrade"){draft.magicGrade=Number(el.value);draft.magicGradeConfirmed=false;draft.magicTimeConfirmed=false;draft.magicCharges=0;}
+  if(field==="modularFocus"){const n=Number(el.value);if(n<0)delete draft.magicFocusUse[el.dataset.id];else draft.magicFocusUse[el.dataset.id]=n;}
+  else if(field==="modularPrimordial")draft.magicPrimordial=Math.max(0,Math.floor(Number(el.value)||0));
+  else if(field==="modularAbundance")draft.magicAbundance=!!el.checked;
+  else if(field==="magicGrade"){draft.magicGrade=Number(el.value);draft.magicGradeConfirmed=false;draft.magicTimeConfirmed=false;draft.magicCharges=0;}
   else if(field==="magicFocusId"){draft.magicFocusId=String(el.value);draft.magicCharges=0;draft.magicTimeConfirmed=false;}
   else if(field==="magicSecondElement"){draft.magicSecondElement=String(el.value);draft.magicSecondFocusId="";draft.magicCharges=0;draft.magicTimeConfirmed=false;}
   else if(field==="magicSecondFocusId"){draft.magicSecondFocusId=String(el.value);draft.magicCharges=0;draft.magicTimeConfirmed=false;}
@@ -6762,6 +6758,7 @@ function onChange(event){
   if(k==="stepSourceId")draft.step=!!draft.stepSourceId;
   if(k==="equipmentId"||k==="mode"){draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;draft.equipmentManual=k==="equipmentId";}
   if(k==="mode"){draft.third=null;draft.contextOK=false;draft.equipmentId="";draft.fulminante="";draft.attackThrown=false;draft.trevas=false;draft.shieldRaise=false;draft.asura=false;draft.sphereShot=false;draft.asuraDieId="";}
+  if(k==="mode"&&draft.mode==="conjuracao"){if(magicKnownElements().length){prepareMagic();return;}draft.mode="armas";toast("Conjuração exige Domínio Mágico.");}
   if(k==="asura"||k==="sphereShot"){if(draft[k]){draft.extraKeep=false;draft[k==="asura"?"sphereShot":"asura"]=false;}}
   if(k==="equipmentId"&&draft.mode==="conjuracao"&&draft.magicElement){draft.magicFocusId=draft.equipmentId;alignMagicDraft();}
   if(k==="de"&&draft.cravarRemovalShieldId)draft.cravarRemovalDEConfirmed=false;
@@ -6800,8 +6797,8 @@ function onChange(event){
   else if(k==="qty"){const n=it.ammoRole||it.packSize>0?1:clamp(Math.floor(el.value),1,99);if(itemPosition(it)==="quick"&&quickSlots()-it.qty+n>3){toast("Acesso rápido: máximo de 3 espaços.");renderInventory();return;}if(handItem(it)&&it.equipped&&n!==1){toast("Arma ou escudo nas mãos deve ter quantidade 1.");renderInventory();return;}it.qty=n;}
   else if(k==="ammoMix"&&it.ammoRole){const type=el.dataset.ammoType;if(ammoTypesFor(it.ammoFamily).includes(type))it.ammoMix[type]=clamp(Math.floor(el.value),0,it.ammoMix[type]||0);}
   else if(k==="ammoRemaining"&&it.packSize>0&&!it.ammoRole){it.ammoRemaining=clamp(Math.floor(el.value),0,it.packSize);}
-  else if(k==="grade"){it.grade=clamp(Math.floor(el.value),1,4);if(it.type==="foco")it.focusCharges=clamp(it.focusCharges??it.grade,0,it.grade);}
-  else if(k==="focusCharges"&&it.type==="foco")it.focusCharges=clamp(Math.floor(Number(el.value)),0,it.grade);
+  else if(k==="grade"){it.grade=clamp(Math.floor(el.value),1,4);if(it.type==="foco")it.focusCharges=clamp(it.focusCharges??focusCapacity(it),0,focusCapacity(it));}
+  else if(k==="focusCharges"&&it.type==="foco")it.focusCharges=clamp(Math.floor(Number(el.value)),0,focusCapacity(it));
   else if(k==="element"&&it.type==="foco"){
    const n=magicElementId(el.value);
    if(n)it.element=n;
