@@ -1213,7 +1213,7 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 | Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos · 3 VT |
 | Itens Obscuros | Trevas: 20 VT |
 
-Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
+Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco físico, consumindo 1 Mana Primordial base.
 
 #### Predominância Elemental — Elemento Primordial
 
@@ -1376,7 +1376,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 **Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 opcional (2), Domínio Mágico (1). **Total: 15 XP.**
 
-**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico.
+**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico, com 1 Mana Primordial base.
 
 **Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
 
@@ -2214,7 +2214,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Some os níveis de todas as manifestações escolhidas, inclusive repetições de um mesmo elemento. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, que sempre exige 1 Mana Primordial base. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2340,28 +2340,21 @@ Habilitação: Domínio Mágico. Psique permite manipular matéria, investigar a
 
 | Nível | Manifestação | Aplicação |
 |---|---|---|
-| 1 | Pulso Psíquico | Atrair, repelir, levitar, arremessar e manipular matéria. Começa no peso Leve; admite intensidade acumulável. |
+| 1 | Pulso Psíquico | Atrair, repelir, levitar, arremessar e manipular matéria. Peso Leve; ampliação da intensidade em revisão. |
 | 2 | Mentalismo | Investigar informações, Perícias e conhecimentos de outra criatura. |
-| 3 | Ilusão | Alterar a percepção de outra criatura. |
+| 2 | Ilusão | Alterar a percepção de outra criatura. |
 
 #### Pulso Psíquico — intensidade e deslocamento
 
-Cada Pulso Psíquico acrescenta um nível à conjuração. Quando concentrados no mesmo alvo, os pulsos elevam a categoria de peso manipulável e acrescentam 1 m de deslocamento por pulso. Dois pulsos podem manipular dois objetos Leves ou um Médio; três podem concentrar-se em um objeto Pesado. O peso natural não classificado fica a critério do Narrador. Deslocamento não é alcance de conjuração, Carga nem dano fixo.
+Um Pulso Psíquico é Nv. 1, manipula peso Leve e desloca até 1 m. A ampliação antiga por pulsos acumulados está em revisão; não aplique automaticamente.
 
-| Intensidade | Peso | Deslocamento máximo |
-|---|---|---|
-| 1 | Leve | 1 m |
-| 2 | Médio | 2 m |
-| 3 | Pesado | 3 m |
-| 4 | Muito Pesado | 4 m |
+Declare o alvo e a aplicação do Pulso. Enquanto a resolução de múltiplos alvos estiver em revisão, preserve a comparação de E + T válidos às DEs acumuladas, priorizando o principal; o dano integral vai ao principal e os adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor. Mana não concede +1E.
 
-Declare os alvos e a intensidade de cada Pulso. Enquanto a resolução de múltiplos alvos estiver em revisão, preserve a comparação de E + T válidos às DEs acumuladas, priorizando o principal; o dano integral vai ao principal e os adicionais atingidos recebem metade do dano dos Êxitos, arredondada para baixo, sem dano de Temor. Mana não concede +1E.
-
-A classificação de peso acima de Muito Pesado, a distribuição de deslocamento e dano entre múltiplos alvos, seus custos de Mana e a sustentação de efeitos simultâneos estão em revisão. Não duplique a inclusão de um alvo pela repetição do Pulso e pela antiga regra de Mana adicional.
+A classificação de peso acima de Muito Pesado, a distribuição de deslocamento e dano entre múltiplos alvos, seus custos de Mana e a sustentação de efeitos simultâneos estão em revisão. A ampliação para alvos adicionais permanece em revisão.
 
 O dano psíquico básico é de contusão, de natureza psíquica; um objeto material arremessado por telecinese causa dano físico. Contusão não concede automaticamente manobras de Contundente.
 
-Mentalismo (Nv. 2) e Ilusão (Nv. 3) exigem Especialização em Disciplina. Combine Disciplina + Inteligência + uma Aptidão pertinente: Destreza para investigar Perícias, Conhecimento para projetos, receitas e conjurações conhecidas pelo alvo, ou Apresentação para ilusões. Não concede domínio automático, memórias inexistentes ou controle absoluto. DE, acesso, duração e efeitos específicos estão em revisão.
+Mentalismo (Nv. 2) e Ilusão (Nv. 2) exigem Especialização em Disciplina. Combine Disciplina + Inteligência + uma Aptidão pertinente: Destreza para investigar Perícias, Conhecimento para projetos, receitas e conjurações conhecidas pelo alvo, ou Apresentação para ilusões. Não concede domínio automático, memórias inexistentes ou controle absoluto. DE, acesso, duração e efeitos específicos estão em revisão.
 
 Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
@@ -2369,7 +2362,7 @@ A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em com
 
 Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e uma manifestação ofensiva Leve sem efeitos custa, no exemplo autoral, 2 Manas Primordiais e 1 Coragem. O escudo imediato não eleva Inteligência e o dano Leve sem elevação segue o cálculo convencional. Se a ofensiva incluir propriedade superior e recorrer a focos, sua elevação de Inteligência também beneficia a proteção na mesma rolagem, mas a preparação da ação conjunta aumenta. Um Escudo de Fogo Nv. 1 oferece resistência a Fogo, não imunidade a dano físico. Se acompanhado de uma magia Nv. 4 com Derreter, preserve o tempo e os custos dessa manifestação; o conjunto só resolve depois da preparação. A distribuição exata das duas Manas entre potência, aceleração e sustentação, e a fórmula final do Escudo Arcano, ficam para a revisão dessa Perícia.
 
-Psique pode ser conjurada sem foco, respeitando o procedimento geral de conjuração; a Pedra da Alma permite aceleração pelas cargas pertinentes.
+A própria mente é a fonte de Psique: consuma 1 Mana Primordial por conjuração que a inclua, mesmo com Pedra da Alma. Não há Predominância Elemental ambiental de Psique. A Pedra da Alma continua compatível para aceleração. Cada manifestação de Psique pode ser escolhida uma única vez na mesma composição.
 
 #### Magias secretas reveladas
 
