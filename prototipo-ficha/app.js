@@ -2113,24 +2113,6 @@ const STONE_CATALOG=[["Fogo","common"],["Água","common"],["Ar","common"],["Terr
 // FOC-07: Psique, Veneno e Trevas não têm pedras elementais independentes.
 // Preserve STONE_CATALOG para a leitura de compras antigas, mas não ofereça novos registros incompatíveis.
 const STONE_FOR_SALE=STONE_CATALOG.filter(([el])=>["Fogo","Água","Ar","Terra","Sagrado"].includes(el));
-function focusReferencePrice(item,element){
- const units=item.category==="pesado"?3:item.category==="medio"?2:1;
- // Referência histórica v0.188, não tabela comercial homologada.
- return (element==="Sagrado"?30:10)*units;
-}
-function quoteFocusPurchase(item){
- const options=STONE_FOR_SALE.map(([name])=>name);
- const input=prompt("Elemento do foco pronto:\n"+options.map((name,i)=>(i+1)+". "+name).join("\n")+"\nPsique/Sangue, Veneno e Trevas possuem outras fontes; não estão disponíveis neste modelo.","1");
- if(input===null)return null;
- const element=options[Number(input)-1];
- if(!input.trim()||!Number.isInteger(Number(input))||!element){toast("Escolha um elemento válido.");return null;}
- const reference=focusReferencePrice(item,element);
- const raw=prompt("Preço total do foco pronto em VT, confirmado pela mesa. Referência experimental: "+reference+" VT. O valor não é uma tabela oficial nem soma automaticamente materiais.",""+reference);
- if(raw===null)return null;
- const price=Number(raw);
- if(!raw.trim()||!Number.isSafeInteger(price)||price<1||price>10000){toast("Informe um preço inteiro de 1 a 10.000 VT.");return null;}
- return {...item,element:magicElementId(element),priceVT:price,focusPurchaseLabel:item.name+" de "+element};
-}
 const ACTIVE_PROPERTIES=new Set(["Envenenar","Contundente","Cortante","Perfurante","Cravar","Enganchar","Elemental","Explosivo","Muito Leve"]);
 const SOUND_KEY="codex-roll-sound-v1";
 let soundEnabled=true,audioContext=null,tradeDraft=null,tradeOwner=null;
@@ -4553,7 +4535,7 @@ function martialReviewMarkup(){
  return title+'<p>Registros incompletos não estão disponíveis para compra automática. <a href="../livro.html#catalogo-marcial-revisao" target="_blank" rel="noopener">Consulte o Livro do Jogador</a>.</p>'+review.models.map(it=>'<p><strong>'+esc(it.name)+'</strong> · G'+it.grade+' · '+esc(it.missing)+'</p>').join("")+'</details>';
 }
 // Interface comercial compartilhada pela criação e pela ficha. Classificação apenas visual.
-const merchantDefaults=()=>({section:"armas",family:"all",weight:"all",selected:"",query:"",affordable:false,packElement:"Fogo",openPack:false,ammo:{}});
+const merchantDefaults=()=>({section:"pacotes",family:"all",weight:"all",selected:"",query:"",affordable:false,packElement:"Fogo",openPack:false,ammo:{}});
 let merchantView=merchantDefaults();
 const MERCHANT_SECTIONS=[
  ["pacotes","Pacotes de Aprendiz","status-inventario"],["armas","Arsenal","arma-espada"],["armaduras","Armaduras","armadura-leve"],["escudos","Escudos","armadura-escudo"],["municao","Munições e acessórios","arma-arco"],["arcana","Pedras Elementais","magia-foco"],["sobrevivencia","Sobrevivência","status-inventario"],["oficios","Ofícios e ferramentas","categoria-artesao"],["instrumentos","Instrumentos","categoria-apresentacao"]
@@ -4591,7 +4573,7 @@ function merchantStoneRow(element,s=state){
 function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s))];}
 function merchantEntry(name){return merchantRows().find(x=>x.name===name)||null;}
 function merchantAvailable(it){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&catalogPurchaseRows(it).length>0;}
-function merchantResourceDraftChanged(){return !hasTradeSeal()&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
+function merchantResourceDraftChanged(){return !hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
 function merchantAmmoRow(it){return it?catalogPurchaseRows(it).find(x=>x.ammoRole==="supply"):null;}
 function merchantAmmoMix(it){
  const row=merchantAmmoRow(it);if(!row)return null;
@@ -4601,13 +4583,13 @@ function merchantAmmoMix(it){
 function merchantMarkup(isWizard=false){
  const v=merchantView,balance=walletValue(),purchased=state.trade.purchases.reduce((n,x)=>n+Number(x.price||0),0);
  const sections=MERCHANT_SECTIONS.filter(([id])=>id!=="pacotes"||isWizard&&!NPC_MODE&&!state.creationLocked);
- if(!sections.some(([id])=>id===v.section))v.section="armas";
+ if(!sections.some(([id])=>id===v.section)){v.section="armas";v.family="all";v.selected="";v.ammo={};}
  const header='<div class="fp-merchant-header"><div><span class="fp-kicker">MERCADOR</span><h3>Equipamentos e patrimônio</h3><small>Grau 1 · aquisição direta</small></div><div class="fp-merchant-balance"><span>Disponível</span><strong>'+balance+' VT</strong><small>'+purchased+' VT gastos · '+pad(loadUsed())+'/'+capacity()+' Cargas</small></div></div>';
  const tabs='<nav class="fp-merchant-categories" aria-label="Categorias do mercador">'+sections.map(([id,label,icon])=>'<button type="button" data-action="merchant-section" data-id="'+id+'" aria-pressed="'+(v.section===id)+'">'+codexIcon(icon)+'<span>'+esc(label)+'</span></button>').join("")+'</nav>';
  if(v.section==="pacotes")return '<section class="fp-merchant">'+header+tabs+starterPackMarkup()+'</section>';
  const groups=MERCHANT_GROUPS[v.section]||[],loc=it=>merchantLocation(it);
  const families=groups.length?'<nav class="fp-merchant-families" aria-label="Famílias">'+[["all","Todas"],...groups].map(([id,label])=>'<button type="button" class="fp-secondary" data-action="merchant-family" data-id="'+id+'" aria-pressed="'+(v.family===id)+'">'+esc(label)+'</button>').join("")+'</nav>':"";
- const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family)&&(v.weight==="all"||equipmentWeight(it)===v.weight)&&(!v.query||merchantText(it.name).includes(merchantText(v.query)))&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
+ const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(v.weight==="all"||equipmentWeight(it)===v.weight)&&(!v.query||merchantText(it.name).includes(merchantText(v.query)))&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
  .sort((a,b)=>{const g=groups.findIndex(([id])=>id===loc(a)?.[1])-groups.findIndex(([id])=>id===loc(b)?.[1]);return g||Number(b.kind==="container")-Number(a.kind==="container")||EQUIPMENT_WEIGHT_OPTIONS.findIndex(([id])=>id===equipmentWeight(a))-EQUIPMENT_WEIGHT_OPTIONS.findIndex(([id])=>id===equipmentWeight(b))||a.name.localeCompare(b.name,"pt-BR");});
  const filters='<div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
  const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: itens amaldiçoados (20 VT). Fontes especiais sem compra automática nesta loja.</small></div>':"";
@@ -4615,7 +4597,7 @@ function merchantMarkup(isWizard=false){
  if(selected?.name!==v.selected){v.selected=selected?.name||"";v.ammo={};}
  let lastGroup="";
  const list=rows.map(it=>{
-  const family=groups.find(([id])=>id===loc(it)?.[1])?.[1]||"",group=family!==lastGroup&&family?'<h5>'+esc(family)+'</h5>':"";lastGroup=family;
+  const family=groups.find(([id])=>id===(v.family!=="all"?v.family:loc(it)?.[1]))?.[1]||"",group=family!==lastGroup&&family?'<h5>'+esc(family)+'</h5>':"";lastGroup=family;
   const can=merchantAvailable(it),price=catalogPurchasePrice(it);
   return group+'<button type="button" class="fp-merchant-item'+(!can||price>balance?' is-unavailable':'')+'" data-action="merchant-item" data-id="'+esc(it.name)+'" aria-pressed="'+(it===selected)+'">'+(codexItemIcon(it)||codexIcon(it.kind==="kit"?"categoria-artesao":it.kind==="instrument"?"categoria-apresentacao":"status-inventario"))+'<span><strong>'+esc(it.name)+'</strong><small>'+esc(it.kitContainer?"Kit completo · "+equipmentWeightName(equipmentWeight(it)):it.kind==="container"?"Recipiente · "+equipmentDetails(it):it.kind==="ammunition"?"Reposição · "+equipmentDetails(it):equipmentDetails(it))+'</small></span><b>'+(can?price+" VT":"Em revisão")+'</b></button>';
  }).join("");
@@ -6097,8 +6079,8 @@ function renderStoneShop(){
  $("stone-buy").disabled=!row||!valid||!Number.isInteger(price)||price>walletValue();
  $("stone-buy").title=valid?"Compra com VT restante.":"Defina o preço comum em VT; A faixa especial de Sagrado usa 3× este valor para playtest.";
  $("stone-owned").textContent=(state.trade.stones.length?
-  "Pedras compradas nesta ficha: "+state.trade.stones.map(x=>x.element+" ("+x.price+" VT)").join(", ")+". ":"")+
-  (valid?"Valores definidos pela mesa, não oficiais.":"Preços oficiais PENDENTES. Sangue/Pedra da Alma não comprável no nível 1.");
+  "Registros antigos de pedras (não convertidos automaticamente em itens): "+state.trade.stones.map(x=>x.element+" ("+x.price+" VT)").join(", ")+". ":"")+
+  (valid?"Valores definidos pela mesa, não oficiais.":"Preços oficiais pendentes. Novas pedras aparecem diretamente no inventário; Pedra da Alma não está à venda no nível 1.");
 }
 function buyElementalStone(element=$("stone-element")?.value,preferred=wizardTradePreferred){
  const row=merchantStoneRow(element);if(!row){toast("Escolha uma pedra disponível.");return;}
@@ -6723,7 +6705,7 @@ function onChange(event){
   else if(k==="stonePrice"){const n=Number(el.value);if(Number.isSafeInteger(n)&&n>=1&&n<=3333){state.trade.stonePrices.common=n;state.trade.stonePrices.rare=3*n;save();}else toast("Informe o preço comum de 1 a 3333 VT.");}
   refreshMerchant();return;
  }
- if(el.dataset.merchantAmmo){const it=merchantEntry(merchantView.selected),ammo=merchantAmmoRow(it);if(ammo){const mix=merchantAmmoMix(it),t=el.dataset.merchantAmmo;if(ammoTypesFor(ammo.ammoFamily).includes(t)){const remaining=20-Object.entries(mix).filter(([k])=>k!==t).reduce((n,[,v])=>n+v,0);mix[t]=clamp(Math.floor(Number(el.value)||0),0,remaining);merchantView.ammo=mix;}}refreshMerchant();return;}
+ if(el.dataset.merchantAmmo){const it=merchantEntry(merchantView.selected),ammo=merchantAmmoRow(it);if(ammo){const mix=merchantAmmoMix(it),t=el.dataset.merchantAmmo,types=ammoTypesFor(ammo.ammoFamily);if(types.includes(t)){const fixed=clamp(Math.floor(Number(el.value)||0),0,20);mix[t]=fixed;let remaining=20-fixed;for(const k of types.filter(k=>k!==t)){mix[k]=Math.min(remaining,mix[k]||0);remaining-=mix[k];}const other=types.find(k=>k!==t);if(other)mix[other]+=remaining;else mix[t]=20;merchantView.ammo=mix;}}refreshMerchant();return;}
  if(["small-companion-present","small-companion-name","small-companion-species"].includes(el.id)){
   if(!state.skills.includes("domar-criatura-pequena")){toast("Adquira Domar Criatura Pequena e realize a domesticação antes de registrar o animal.");renderSmallCompanion();return;}
   const oldMax=maxLife();
