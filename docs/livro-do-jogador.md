@@ -1231,9 +1231,11 @@ Ruptura Elemental: um foco Estável efetivamente utilizado passa a Instável em 
 
 #### Comércio e fontes
 
+No Mercador, adquira a Pedra Elemental avulsa; o suporte é uma escolha independente. A ficha permite registrar a associação, sem automatizar fabricação ou somar Mana adicional.
+
 Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens amaldiçoados de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
-**Em revisão:** classificação de preços remanescente, relação entre suporte e foco pronto, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
+**Em revisão:** classificação de preços remanescente, preço definitivo, Carga e capacidade de Mana das pedras e procedimento de união ao suporte, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
 
 ### Kits de armas de longo alcance (24/11/2026)
 
@@ -1334,7 +1336,7 @@ Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 
 
 #### Variações de profissão — proposta para playtest
 
-Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador permite escolher o foco pronto Leve na compra de playtest: Ar, Água, Terra ou Fogo por 10 VT; Sagrado por 30 VT. O conjunto completo custa 20 ou 40 VT, respectivamente. O saldo inicial de 25 VT permite o conjunto comum. A compra não concede Perícias. Preços avulsos e estimativas de playtest permanecem como referência.
+Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o saldo dos 25 VT e a Carga estimada (incluindo o conjunto básico proposto de 3 Cargas e o selo de 0,5 Carga). Um Aprendiz com Força e Vigor 0 possui 8 Cargas (5 no corpo e 3 na mochila); atingir o limite já causa sobrecarga. A Aptidão mínima indica a capacidade total necessária: com Força 1 ou Vigor 2, você tem 9 Cargas. Distribua os itens entre corpo e mochila, respeitando mãos e saque rápido. O pacote Conjurador permite escolher uma Pedra Elemental Leve avulsa: Ar, Água, Terra ou Fogo por 10 VT de referência; Sagrado por 30 VT. Os preços são experimentais e a mesa pode definir o valor comum; o suporte é adquirido separadamente. O conjunto completo custa 20 ou 40 VT, respectivamente. O saldo inicial de 25 VT permite o conjunto comum. A compra não concede Perícias. Preços avulsos e estimativas de playtest permanecem como referência.
 
 | Pacote | Equipamentos além do básico (VT avulsos) | Subtotal avulso | VT restantes | Total com básico | Carga total proposta / 8 | Aptidão mínima (capacidade total) |
 |---|---|---:|---:|---:|---:|---|
@@ -1342,7 +1344,7 @@ Todos os pacotes incluem o conjunto básico. A tabela apresenta o custo total, o
 | <img src="../assets/icons/codex/arma-montante.svg" width="20" height="20" alt=""> Guerreiro pesado | Marreta (7), Armadura Média (10) | 17 | 3 | 22 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/armadura-escudo.svg" width="20" height="20" alt=""> Guardião | Espada Longa (5), Armadura Leve (5), Escudo Médio (5) | 15 | 5 | 20 VT | 8,5 / 8 | **Força 1 ou Vigor 2** (capacidade 9) |
 | <img src="../assets/icons/codex/arma-arco.svg" width="20" height="20" alt=""> Arqueiro | Arco Curto (4), Aljava Pequena (5), 20 flechas compatíveis (5), Armadura Leve (5) | 19 | 1 | 24 VT | 7 / 8 | Nenhuma |
-| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Foco de Magia Leve G1 comum (10, referência de playtest), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Conjurador | Pedra Elemental Leve comum (10, referência de playtest), Armadura Leve (5) | 15 | 5 | 20 VT | 5,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-artesao.svg" width="20" height="20" alt=""> Ferreiro | Kit de Ferraria (5), Armadura Média (10), Bastão Leve (2) | 17 | 3 | 22 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-alquimia.svg" width="20" height="20" alt=""> Alquimista | Kit de Alquimia (7), Armadura Leve (5), Punhal (2), Frasco Vazio (1) | 15 | 5 | 20 VT | 7,5 / 8 | Nenhuma |
 | <img src="../assets/icons/codex/categoria-furtividade.svg" width="20" height="20" alt=""> Ladrão | Kit de Arrombamento (5), Armadura Leve (5), Kunai (4), Bolsa de Cintura (1) | 15 | 5 | 20 VT | 7 / 8 | Nenhuma |
