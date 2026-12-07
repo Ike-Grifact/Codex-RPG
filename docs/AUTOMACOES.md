@@ -565,3 +565,6 @@ IMPLEMENTADO na ficha: fonte de Trevas por 20 VT e sete modelos adicionais de ar
 
 ## 07/12/2026 — Iconografia vetorial do Mercador e do Livro
 **IMPLEMENTADO — solicitação autoral:** 43 SVGs vetoriais individuais (64×64, ouro #C6AB77, transparência), inspirados nas referências visuais aprovadas. O Mercador e a ficha distinguem os oito modelos de armas de fogo, fontes elementais físicas, transportes/patrimônio/serviços e kits de ferramentas. O Livro usa os mesmos recursos nos cartões e tabelas correspondentes. Nenhuma alteração de preços, regras, IDs de itens, permissões, Foundry ou simulador. Veículo genérico recebe silhueta ilustrativa, não definição de tecnologia ou novo equipamento. Validação isolada de sintaxe e associação; navegador ainda não validado.
+
+## 07/12/2026 — Refinamento de Veneno e Pedra da Alma
+**IMPLEMENTADO — revisão visual solicitada pelo autor:** fonte-veneno.svg redesenhado como gota orgânica envolvida por folha e ramo espinhoso; fonte-alma.svg como cristal facetado com símbolo de Psique e gota de Sangue. Preservados nomes, referências, escala e paleta. Sem mudanças de regras. Renderização isolada conferida em 24, 34 e 144 px; validação no navegador do site pendente.
