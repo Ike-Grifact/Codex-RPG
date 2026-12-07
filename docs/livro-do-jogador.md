@@ -2267,7 +2267,7 @@ Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em at
 
 Focos aceleram a preparação com suas cargas, não fornecem dados próprios. Magias mentais de Psique exigem Disciplina Avançada e a combinação Disciplina + Inteligência + Influência.
 
-A conjuração combina normalmente Disciplina + Inteligência. Domínio Mágico é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada, memorização ou slots. A descrição não concede efeitos, alcance ou habilitações adicionais.
+A conjuração combina normalmente Disciplina + Inteligência. Domínio Mágico é obrigatória para conjuração comum de qualquer elemento. A Perícia elemental pode ser adquirida independentemente e representa domínio do elemento para aplicações pertinentes, como Artesão e forja, sem habilitar por si a conjuração. Magias são descritas na hora, sem lista fechada ou slots de feitiços; a memorização se refere aos elementos disponíveis, não a magias individuais. A descrição não concede efeitos, alcance ou habilitações adicionais.
 
 Regras de referência: SRD v0.185–0.194; prevalecem v0.193–0.194 nos pontos substituídos. As regras novas substituem os dados mágicos adicionais, os antigos Graus elementais e os tempos anteriores. As automações da ficha e do simulador ainda utilizam regras anteriores; resolva manualmente os novos procedimentos. Onde há pendência, não invente valores ou benefícios.
 
@@ -2331,9 +2331,9 @@ Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Extraç
 
 <a id="capacidade-elemental"></a>
 
-### Capacidade elemental — em estudo
+### Memorização e capacidade elemental
 
-Inteligência 1 representa o domínio da própria Psique, o elemento base, sem habilitar sua conjuração. A proposta em estudo limita a quantidade de outros elementos habilitados que podem ficar disponíveis entre descansos longos, até quatro adicionais no Grau 6. Ao concluir um descanso longo, o personagem poderá trocar sua seleção dentre os elementos que aprendeu. A progressão intermediária ainda aguarda confirmação. Os requisitos vigentes de conjuração permanecem aplicáveis.
+Inteligência 1 representa o domínio da própria Psique, o elemento base, sem habilitar sua conjuração. As Perícias elementais aprendidas permanecem adquiridas, mas a disponibilidade para conjuração depende dos elementos memorizados. Ao concluir um descanso longo válido, você pode trocar a seleção dentre os elementos aprendidos e habilitados, sem gastar XP nem perder Perícias. Psique é o elemento base e não ocupa a seleção adicional. A capacidade por Grau de Inteligência permanece em revisão (a proposta considera até quatro elementos adicionais no Grau 6); enquanto não consolidada, combine a capacidade com o Narrador. Elementalista e Magus regulam quantos elementos distintos podem ser combinados em uma mesma conjuração, não a quantidade memorizada. Os requisitos vigentes permanecem aplicáveis.
 
 
 

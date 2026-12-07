@@ -376,3 +376,5 @@ Definidos Pulso Psíquico Nv. 1, Mentalismo Nv. 2, Ilusão Nv. 3, progressão de
 07/12/2026 — Compra de pacote Conjurador habilitada em branch por referência de playtest (comum 10 VT, Sagrado 30 VT), sem homologar tabela comercial definitiva. Validação de compra e ficha no navegador pendente. Conjuração modular no rolador da ficha: focos mistos e Mana-base/aceleração seguem interpretação operacional explícita; sustentação, interrupção automática, acúmulos, efeitos específicos e comparador modular pendentes. Teto de Coragem por rolagem definido, não reabrir.
 
 07/12/2026 — Comércio: aprovada organização do Mercador e aquisição separada de pedras. Pendentes preço oficial e escala de pedras, Carga/Mana definitivas, união/fabricação, migração voluntária de registros de pedras legados, revenda e fontes especiais. Não reabrir a aquisição independente.
+
+07/12/2026 — Memorização: troca de elementos aprendidos após descanso longo DEFINIDA. Escala de capacidade por Inteligência (referência proposta de quatro adicionais no G6) continua EM REVISÃO. Não inventar limites; confirmar seleção com Narrador. Não confundir com limite de elementos por conjuração.

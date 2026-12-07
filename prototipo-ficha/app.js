@@ -2274,7 +2274,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2558,6 +2558,8 @@ function normalize(v){
  const removed=[...RETIRED_PROTOTYPES].filter(id=>rawSkills.includes(id));
  // v0.102: o ID anterior de Maças e Clavas é convertido em Martelos; o XP redundante é liberado pelo total de compras.
  s.skills=[...new Set(rawSkills.filter(x=>!RETIRED_PROTOTYPES.has(x)&&SKILLS.some(y=>y[0]===x&&Number.isInteger(y[3]))&&!(x==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")&&!(x==="dominio-psiquico"&&s.race!=="lucker_puro")))];
+ // null = ficha legada ou seleção inicial ainda não confirmada; [] = nenhum elemento adicional memorizado.
+ s.memorizedElements=Array.isArray(v.memorizedElements)?[...new Set(v.memorizedElements.filter(id=>ELEMENT_SKILLS.some(([key])=>key===id)&&ownsSkill(id,s)))]:null;
  if(s.race!=="lucker_sangue"&&rawSkills.includes("transfusao-sanguinaria")&&!s.notes.includes("Restrição racial de Transfusão Sanguinária:")){
   s.notes=(s.notes+"\nRestrição racial de Transfusão Sanguinária: compra histórica inválida nesta origem; Perícia retirada da ficha, XP investido liberado para redistribuição.").trim().slice(0,5000);
  }
@@ -3404,9 +3406,40 @@ function magicElementId(value){
  const raw=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
  return ({ar:"vento",vento:"vento",psique:"psiquico",psiquico:"psiquico",agua:"agua",fogo:"fogo",terra:"terra",sagrado:"sagrado",sangue:"sangue",trevas:"trevas",veneno:"veneno"})[raw]||"";
 }
-function magicKnownElements(){
- if(!ownsSkill("criar-item-foco-magia")||skillReq("criar-item-foco-magia"))return [];
- return [["psiquico","Psique"],...ELEMENT_SKILLS.filter(([id])=>ownsSkill(id)&&!skillReq(id))];
+function learnedElementSkills(s=state){
+ return ELEMENT_SKILLS.filter(([id])=>ownsSkill(id,s));
+}
+function eligibleElementSkills(s=state){
+ return learnedElementSkills(s).filter(([id])=>!skillReq(id,s));
+}
+function memorizedElementSkills(s=state){
+ const learned=eligibleElementSkills(s);
+ return s.memorizedElements===null||s.memorizedElements===undefined?learned:learned.filter(([id])=>s.memorizedElements.includes(id));
+}
+function magicKnownElements(s=state){
+ if(!ownsSkill("criar-item-foco-magia",s)||skillReq("criar-item-foco-magia",s))return [];
+ return [["psiquico","Psique"],...memorizedElementSkills(s)];
+}
+function elementalMemoryMarkup(){
+ const learned=learnedElementSkills(),eligible=eligibleElementSkills(),memorized=memorizedElementSkills(),ready=magicKnownElements();
+ if(!learned.length)return "";
+ const selected=new Set(memorized.map(([id])=>id)),legacy=state.memorizedElements==null;
+ const rows=learned.map(([id,name])=>{
+  const qualified=eligible.some(([key])=>key===id);
+  return '<label class="fp-element-memory-choice">'+codexSkillIcon(id)+'<span><b>'+esc(name)+'</b><small>'+esc(qualified?(selected.has(id)?"Memorizado":"Aprendido · não memorizado"):"Requisitos não atendidos")+'</small></span><input type="checkbox" data-memory-element value="'+esc(id)+'"'+(selected.has(id)?' checked':'')+(!qualified||state.pending||editMode?' disabled':'')+'></label>';
+ }).join("");
+ return '<summary><span>Memorização elemental</span><small>'+memorized.length+'/'+eligible.length+' habilitados memorizados</small></summary><div class="fp-element-memory-body"><p>Selecione dentre os elementos aprendidos e confirme somente após concluir um descanso longo válido. Psique é o elemento base e não ocupa a seleção adicional. A troca não altera as Perícias adquiridas, os requisitos nem o XP.</p>'+
+ (legacy?'<p class="fp-caption">Seleção inicial ainda não registrada: os elementos habilitados existentes permanecem disponíveis até a primeira confirmação.</p>':'')+
+ '<div class="fp-element-memory-list">'+rows+'</div><p class="fp-caption"><strong>Em revisão:</strong> capacidade de memorização por Inteligência (referência em estudo: até quatro adicionais no G6). Respeite a capacidade acordada com o Narrador. Não confundir com Elementalista/Magus, que limitam os elementos na mesma conjuração.</p>'+
+ '<button type="button" class="fp-secondary" data-action="elemental-long-rest"'+(state.pending||editMode?' disabled':'')+'>Confirmar seleção após descanso longo</button><small>Este registro não recupera Vida, Coragem ou Mana automaticamente.</small></div>';
+}
+function applyElementalMemory(ids){
+ if(state.pending||editMode)return false;
+ const eligible=eligibleElementSkills(),chosen=[...new Set(ids)];
+ if(chosen.some(id=>!eligible.some(([key])=>key===id)))return false;
+ state.memorizedElements=chosen;
+ if(draft.mode==="conjuracao"){const de=draft.de;draft=freshDraft();draft.de=de;}
+ return true;
 }
 function magicCompatibleFoci(element){
  return state.items.filter(item=>item.type==="foco"&&
@@ -3523,7 +3556,7 @@ function syncGearSelections(){
   if(kind==="element"){const active=!state.pending&&!editMode&&draft.mode==="conjuracao"&&usingDiscipline()&&draft.magicElement===id;button.classList.toggle("is-element-active",active);button.setAttribute("aria-expanded",String(active));button.setAttribute("aria-controls","magic-composition-zone");}
   button.setAttribute("aria-pressed",String(selected));
   const marker=button.querySelector(".fp-gear-mark");if(marker)marker.outerHTML=gearMarker(kind,id);
-  button.disabled=!!state.pending||editMode;
+  button.disabled=!!state.pending||editMode||(kind==="element"&&!magicKnownElements().some(([key])=>key===id));
  }
 }
 function toggleGear(kind,id){
@@ -3555,15 +3588,20 @@ function gearInfoButton(name,effect,cost=""){
  return '<button type="button" class="fp-gear-info" data-action="gear-info" aria-label="Consultar '+esc(name)+'"'+gearInfoAttrs(name,effect,cost)+'>ⓘ</button>';
 }
 function renderMagicActions(){
- const root=$("magic-actions"),elementsRoot=$("owned-elements");
+ const root=$("magic-actions"),elementsRoot=$("owned-elements"),memory=$("element-memory-zone");
  if(!root||!elementsRoot)return;
- const elements=magicKnownElements();
- root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhuma magia habilitada</span>';
+ const available=magicKnownElements(),learned=learnedElementSkills(),elements=[...(available.some(([id])=>id==="psiquico")?[["psiquico","Psique"]]:[]),...learned];
+ const enabled=new Set(available.map(([id])=>id)),memorized=new Set(memorizedElementSkills().map(([id])=>id));
+ root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhum elemento aprendido ou habilitado</span>';
  elementsRoot.innerHTML=elements.map(([id,name])=>{
-  const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Selecione as manifestações e Mana na área Equipamentos e Elementos.":"Conjuração elemental: consulte o verbete.");
-  const cost="Mana e preparação conforme manifestações; Magus: 1 Coragem.";
-  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+'</div>';
+  const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Selecione manifestações e Mana na área Equipamentos e Elementos.":"Conjuração elemental: consulte o verbete.");
+  const ready=enabled.has(id),status=ready?"":!memorized.has(id)&&id!=="psiquico"&&!skillReq(id)?"Não memorizado":skillReq(id)?"Requisitos não atendidos":"Exige Domínio Mágico";
+  const cost="Mana e preparação conforme manifestações; Magus: 1 Coragem."+(status?" "+status+".":"");
+  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element'+(ready?"":" is-element-unavailable")+'" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+(ready?"":" disabled")+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+(status?'<small class="fp-element-status">'+esc(status)+'</small>':'')+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+'</div>';
  }).join("");
+ if(memory){
+  const opened=memory.open,markup=elementalMemoryMarkup();memory.hidden=!markup;memory.innerHTML=markup;memory.open=!!markup&&opened;
+ }
  syncGearSelections();renderMagicZone();
 }
 function renderMagicZone(){
@@ -3769,7 +3807,8 @@ function prepareEquippedShield(id){
 function renderOwnedPanel(){
  const learned=SKILLS.filter(([id])=>ownsSkill(id)&&!HIDDEN_CATALOG_SKILLS.has(id));
  const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(learned.length);
- const playCount=$("play-skills-count");if(playCount)playCount.textContent=String(learned.length);
+ const playable=learned.filter(([id])=>!ELEMENT_SKILLS.some(([key])=>key===id));
+ const playCount=$("play-skills-count");if(playCount)playCount.textContent=String(playable.length);
  const owned=$("owned-skills");if(owned)owned.innerHTML=ownedSkillRows(learned);
  const root=$("play-skills");
  if(root){
@@ -3791,10 +3830,10 @@ function renderOwnedPanel(){
    return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'">'+button+details+'</div>';
   };
   const groups=[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
-  root.innerHTML=learned.length?groups.map(([kind,title])=>{
-   const rows=learned.filter(([id])=>quickSkillType(id)===kind);
+  root.innerHTML=playable.length?groups.map(([kind,title])=>{
+   const rows=playable.filter(([id])=>quickSkillType(id)===kind);
    return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
-  }).join(""):'<span class="fp-owned-empty">Nenhuma Perícia adquirida.</span>';
+  }).join(""):'<span class="fp-owned-empty">Nenhuma outra Perícia adquirida. Elementos são consultados na zona própria.</span>';
   for(const el of root.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill||el.dataset.skillGroup))el.open=true;
   const first=root.querySelector(".fp-spellbook-group");
   if(first&&!root.dataset.initialized){first.open=true;root.dataset.initialized="1";}
@@ -6344,6 +6383,14 @@ function onClick(event){
  }
  case "prepare-element":prepareElementSkill(id);break;
  case "magic-prepare":prepareMagic();break;
+ case "elemental-long-rest":{
+  if(state.pending||editMode)return;
+  const root=$("element-memory-zone");if(!root)return;
+  const ids=[...root.querySelectorAll("input[data-memory-element]:checked:not(:disabled)")].map(el=>el.value);
+  if(!confirm("Confirmar descanso longo válido e a seleção de "+ids.length+" elemento(s) adicional(is), conforme a capacidade acordada com o Narrador? Não altera XP, Perícias ou outros recursos."))return;
+  if(!applyElementalMemory(ids)){toast("Seleção inválida: confira os elementos aprendidos e seus requisitos.");return;}
+  root.open=false;save();render();toast("Memorização elemental registrada após descanso longo.");break;
+ }
  case "magic-element":toggleGear("element",id);break;
  case "magic-add":addMagicComponent(id,Number(button.dataset.index));break;
  case "magic-remove":if(!state.pending&&!editMode){draft.magicComponents.splice(Number(button.dataset.index),1);alignMagicDraft();renderComposer();}break;
