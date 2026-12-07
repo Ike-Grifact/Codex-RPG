@@ -3486,7 +3486,7 @@ function prepareMagic(element=""){
   if((state.attributes.inteligencia||0)>0)draft.attribute={group:"attr",key:"inteligencia"};
  }
  draft.magicElement=chosen;alignMagicDraft();sheetPage="play";render();
- $("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
+ // Permanece na zona de Equipamentos e Elementos.
 }
 function addMagicComponent(element,index){
  if(state.pending||editMode||draft.mode!=="conjuracao")return;
@@ -3509,9 +3509,9 @@ function gearSecondarySelected(kind,id){
 }
 function gearMarker(kind,id){
  const selected=gearSelected(kind,id),secondary=gearSecondarySelected(kind,id);
- const cost=kind==="element"&&selected?magicCourageCost():0;
+ const count=kind==="element"&&selected?(draft.magicComponents||[]).filter(c=>c.element===id).length:0;
  return '<span class="fp-gear-mark" aria-hidden="true"'+(selected||secondary?"":" hidden")+'>'+
-  (cost?'<img src="../assets/icons/codex/status-coragem.svg" alt="" width="17" height="17"><b>'+cost+'</b>':secondary?'<span>2º</span>':'<span>✓</span>')+'</span>';
+  (kind==="element"?(count?'<b>'+count+'×</b>':'<span>▾</span>'):secondary?'<span>2º</span>':'<span>✓</span>')+'</span>';
 }
 function syncGearSelections(){
  const root=$("play-talents");if(!root)return;
@@ -3520,6 +3520,7 @@ function syncGearSelections(){
   const selected=gearSelected(kind,id)||gearSecondarySelected(kind,id);
   button.classList.toggle("is-prepared",selected);
   button.classList.toggle("selected",selected);
+  if(kind==="element"){const active=!state.pending&&!editMode&&draft.mode==="conjuracao"&&usingDiscipline()&&draft.magicElement===id;button.classList.toggle("is-element-active",active);button.setAttribute("aria-expanded",String(active));button.setAttribute("aria-controls","magic-composition-zone");}
   button.setAttribute("aria-pressed",String(selected));
   const marker=button.querySelector(".fp-gear-mark");if(marker)marker.outerHTML=gearMarker(kind,id);
   button.disabled=!!state.pending||editMode;
@@ -3559,26 +3560,37 @@ function renderMagicActions(){
  const elements=magicKnownElements();
  root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhuma magia habilitada</span>';
  elementsRoot.innerHTML=elements.map(([id,name])=>{
-  const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Configure Grau, foco e cargas na preparação.":"Conjuração elemental: consulte o verbete.");
+  const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Selecione as manifestações e Mana na área Equipamentos e Elementos.":"Conjuração elemental: consulte o verbete.");
   const cost="Mana e preparação conforme manifestações; Magus: 1 Coragem.";
   return '<div class="fp-gear-row"><button type="button" class="fp-magic-element" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+'</div>';
  }).join("");
- syncGearSelections();
+ syncGearSelections();renderMagicZone();
+}
+function renderMagicZone(){
+ const root=$("magic-composition-zone");if(!root)return;
+ const active=!state.pending&&!editMode&&usingDiscipline()&&draft.mode==="conjuracao"&&!!draft.magicElement;
+ root.hidden=!active;
+ root.innerHTML=active?magicComposerFields():"";
 }
 function magicComposerFields(){
- if(draft.mode!=="conjuracao"||!draft.magicElement)return "";
+ if(state.pending||editMode||!usingDiscipline()||draft.mode!=="conjuracao"||!draft.magicElement)return "";
  const m=modularMagic(),chosen=draft.magicElement,known=magicKnownElements(),name=el=>known.find(([id])=>id===el)?.[1]||el;
- const buttons=known.map(([id,label])=>'<button type="button" class="fp-secondary" data-action="magic-element" data-id="'+esc(id)+'" aria-pressed="'+(chosen===id)+'">'+esc(label)+'</button>').join(" ");
- const manifestations=(MAGIC_MANIFESTATIONS[chosen]||[]).map(([lv,title],i)=>'<div class="fp-gear-row"><span><b>Nv. '+lv+'</b> · '+esc(title)+'</span><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'">＋</button></div>').join("");
- const selected=m.components.map((c,i)=>'<div class="fp-gear-row"><span>'+esc(name(c.element))+' · Nv. '+c.level+' · '+esc(c.name)+'</span><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+i+'" aria-label="Remover '+esc(c.name)+'">−</button></div>').join("");
+ const limit=magicElementLimit(),canAddElement=m.elements.includes(chosen)||m.elements.length<limit;
+ const manifestations=(MAGIC_MANIFESTATIONS[chosen]||[]).map(([lv,title],i)=>{
+  const locked=!canAddElement||(chosen==="psiquico"&&lv>=2&&(!ownsSkill("disciplina-avancada")||skillReq("disciplina-avancada")));
+  const count=m.components.filter(c=>c.element===chosen&&c.level===lv&&c.name===title).length;
+  return '<div class="fp-magic-manifestation"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+(count?'<small>'+count+'× selecionada(s)</small>':'')+'</span><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(!canAddElement?"Limite de elementos distintos atingido":"Exige Especialização em Disciplina")+'"':'')+'>＋</button></div>';
+ }).join("");
+ const selected=m.components.map((c,i)=>'<div class="fp-magic-manifestation fp-magic-chosen"><span class="fp-magic-level">Nv. '+c.level+'</span><span class="fp-magic-manifestation-name"><small>'+esc(name(c.element))+'</small>'+esc(c.name)+'</span><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+i+'" aria-label="Remover '+esc(c.name)+'">−</button></div>').join("");
  const foci=m.elements.flatMap(el=>magicCompatibleFoci(el)).map(it=>{
  const n=draft.magicFocusUse[it.id]??-1,cap=Number(it.focusCharges??0);
  return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' Mana para acelerar')+'</option>').join("")+'</select></label>';
  }).join("");
- return '<div class="fp-magic-composer"><strong>Compor conjuração</strong><p class="fp-magic-note">Escolha um elemento e adicione as manifestações desejadas. Repetições são permitidas. Limite de elementos distintos: '+magicElementLimit()+'.</p><div>'+buttons+'</div><h4>'+esc(name(chosen))+'</h4>'+manifestations+'<h4>Manifestações escolhidas</h4>'+(selected||'<p>Nenhuma manifestação adicionada.</p>')+'<div class="fp-magic-config">'+foci+
+ return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>Composição elemental</strong><small>'+m.elements.length+'/'+limit+' elementos · repetições permitidas</small></div>'+
+ '<div class="fp-magic-zone-columns"><section><h4>'+codexSkillIcon(chosen)+esc(name(chosen))+'</h4>'+(canAddElement?'':'<p class="fp-magic-note">Limite de elementos atingido. Retire uma família da composição ou habilite Elementalista/Magus.</p>')+manifestations+'</section><section><h4>Manifestações escolhidas</h4>'+(selected||'<p>Nenhuma manifestação adicionada.</p>')+'</section></div><div class="fp-magic-zone-heading"><strong>Mana e preparação</strong></div><div class="fp-magic-config">'+foci+
  '<label>Mana Primordial para acelerar<input type="number" min="0" max="'+Math.max(0,manaAvailable()-m.base)+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>'+
  '<label class="fp-magic-check"><input type="checkbox" data-magic-field="modularAbundance"'+(draft.magicAbundance?' checked':'')+'> Abundância elemental (−1 turno)</label></div>'+
- '<p><strong>Nv. '+m.level+' · Inteligência +'+m.level+' Grau(s) (G'+Math.min(6,(state.attributes.inteligencia||0)+m.level)+' efetivo, teto comum G6) · '+m.natural+' → '+m.turns+' turno(s)</strong></p><p>Mana Primordial: '+m.spent+'/'+manaAvailable()+' (base '+m.base+') · Mana Elemental: '+m.focusSpent+' · Coragem: '+m.courage+'</p>'+
+ '<div class="fp-magic-zone-stats"><div><small>Nível final</small><strong>Nv. '+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G · G'+Math.min(6,(state.attributes.inteligencia||0)+m.level)+'</strong></div><div><small>Preparação</small><strong>'+m.natural+' → '+m.turns+' turno(s)</strong></div></div><p>Mana Primordial: '+m.spent+'/'+manaAvailable()+' (base '+m.base+') · Mana Elemental: '+m.focusSpent+' · Coragem: '+m.courage+'</p>'+
  '<button type="button" class="fp-secondary" data-action="magic-recover-mana">Recuperar 1 Mana Primordial · turno próprio</button>'+
  '<p class="fp-magic-note">Focos mistos em revisão: para esta prévia, falta de foco em qualquer componente exige 1 Mana Primordial base, separada da aceleração. Efeitos especiais, sustentação e acúmulos em revisão são resolvidos pelo Narrador. Role na declaração; avance a preparação pelos turnos resolvidos.</p>'+
  (m.components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level)).length>1?'<p class="fp-alert">Acúmulo de Amplificação Sinistra/Divisão das Sombras em revisão: resolva o Temor adicional manualmente.</p>':'')+
@@ -3790,7 +3802,7 @@ function renderOwnedPanel(){
   root.scrollTop=scroll;
  }
  renderMagicActions();
- // A área de armas mostra apenas armamento equipado; focos ficam no preparador de magia.
+ // Armamento e composição elemental compartilham a zona; focos são selecionados na composição.
  const weapons=state.items.filter(it=>it.equipped&&["arma","escudo"].includes(it.type));
  $("equipped-shortcuts").innerHTML=weapons.length?weapons.map(it=>{
   const shield=it.type==="escudo",kind=shield?"shield":"weapon",dice=shield?[]:combatItem(it,"armas");
@@ -5107,7 +5119,7 @@ function previewDiceMarkup(pool){
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
  if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
- syncQuickSkillSelections();syncGearSelections();
+ syncQuickSkillSelections();syncGearSelections();renderMagicZone();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
@@ -5124,7 +5136,6 @@ function renderComposer(){
  '<div class="fp-step-box third"><small>03 · COMPLEMENTO</small><strong>'+(draft.third?esc(label(draft.third.group,draft.third.key)):"Opcional")+'</strong></div></div>';
  if(!draft.attribute){
   box.innerHTML=step+'<p class="fp-prepare-description">Escolha um Atributo na coluna à esquerda para completar a ação.</p>'+
-   magicComposerFields()+
    '<div class="fp-composer-actions"><button type="button" class="fp-secondary" data-action="clear">Limpar seleção</button></div>';return;
  }
  if(usingDiscipline()&&!draft.maosLeves&&!draft.shieldThrowId&&!draft.shieldRaise&&!draft.equipmentManual&&!draft.equipmentId&&!(draft.mode==="conjuracao"&&draft.magicElement)){
@@ -5148,7 +5159,7 @@ function renderComposer(){
  const selectedItem=state.items.find(x=>x.id===draft.equipmentId);
  const throwingShield=!!draft.shieldThrowId;
  const spellSelection=draft.mode==="conjuracao"&&!!draft.magicElement;
- const gearOptions=throwingShield?"":spellSelection?magicComposerFields():
+ const gearOptions=throwingShield||spellSelection?"":
   usingDiscipline()?'<label class="fp-form-field full">Arma (dado reduzido sem a Perícia correspondente)'+
    select("equipmentId",[["","Sem dado adicional"],...state.items.filter(x=>x.equipped&&x.type==="arma")
      .map(x=>[x.id,x.name+(x.range?" · "+effectiveWeaponRange(x)+" m":"")+(combatItem(x,draft.mode).length?" · "+combatItem(x,draft.mode).map(n=>"d"+n).join("+"):" · Perícia não habilitada")])],draft.equipmentId)+
@@ -6717,7 +6728,7 @@ function onChange(event){
   renderVitals();renderSmallCompanion();save();return;
  }
  if(el.dataset.magicField!==undefined){
-  if(state.pending){toast("Finalize a rolagem antes de alterar a magia.");renderOwnedPanel();return;}
+  if(state.pending||editMode){toast("Finalize a rolagem ou edição antes de alterar a magia.");renderOwnedPanel();return;}
   const field=el.dataset.magicField;
   if(field==="modularFocus"){const n=Number(el.value);if(n<0)delete draft.magicFocusUse[el.dataset.id];else draft.magicFocusUse[el.dataset.id]=n;}
   else if(field==="modularPrimordial")draft.magicPrimordial=Math.max(0,Math.floor(Number(el.value)||0));
@@ -6733,7 +6744,7 @@ function onChange(event){
   else return;
   alignMagicDraft();
   if(draft.mode!=="conjuracao"||!draft.base)prepareMagic();
-  else{renderOwnedPanel();renderComposer();}
+  else{renderComposer();}
   return;
  }
  if(el.dataset.inventoryType!==undefined||el.dataset.inventoryWeight!==undefined){
