@@ -1215,9 +1215,9 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 
 Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
 
-#### Elemento Primordial Natural
+#### Predominância Elemental — Elemento Primordial
 
-Abundância reduz 1 turno por conjuração, cumulativo com Mana; não concede Mana ou sustentação.
+A Predominância Elemental indica que o Elemento Primordial está presente de forma favorável no ambiente. Serve como foco do elemento correspondente, disponibiliza cargas elementais e concede Vantagem (+1A) ao conjurá-lo. O Narrador confirma a predominância e as cargas disponíveis; não é uma redução fixa de preparação nem acrescenta Mana Primordial à reserva pessoal.
 
 #### Capacidade por peso
 
@@ -2214,7 +2214,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Some os níveis de todas as manifestações escolhidas, inclusive repetições de um mesmo elemento. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base. Cada Mana investida em aceleração reduz um turno; abundância ambiental reduz no máximo mais um, até zero. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições de um mesmo elemento. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); a elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2252,16 +2252,13 @@ A tabela apresenta a correspondência de intensidades como referência de interp
 | G3 + G3 | 4 turnos |
 | G4 + G4 | 6 turnos |
 
-Para acelerar a conjuração, a abundância elemental pode reduzir o tempo em até um turno. Essa redução acumula com as cargas físicas: para cada turno reduzido pelos focos, gaste uma carga compatível de cada um dos dois elementos.
+A regra antiga de aceleração ambiental fixa foi substituída pela Predominância Elemental. Para esta referência de transição, não aplique redução automática pelo ambiente; utilize o procedimento atual de composição e Mana.
 
 **Exemplo — Tornado flamejante.** Eldric combina um tornado de Ar G4 com Derreter de Fogo G4. Ele produz um tornado flamejante capaz de derreter armaduras, respeitando as regras de ambos os efeitos. O tempo natural deste exemplo é de seis turnos. A combinação não duplica automaticamente o dano nem amplia o alcance ou a área além das propriedades habilitadas.
 
 | Preparação do tornado | Tempo total |
 | --- | --- |
 | Sem aceleração | 6 turnos |
-| Abundância elemental | 5 turnos |
-| Abundância e 1 carga de cada elemento | 4 turnos |
-| Abundância e 2 cargas de cada elemento | 3 turnos |
 
 > Em revisão: a correspondência exata entre intensidades diferentes, o custo-base em Coragem e o menor tempo possível após a aceleração. A soma dos tempos para obter 3 ou 5 turnos em misturas desiguais é uma proposta, não uma regra vigente. Os tempos do exemplo não estabelecem um piso.
 
@@ -2466,7 +2463,7 @@ Em revisão: o que Modificar altera (concentração, duração, tipo, forma de a
 
 ### Sagrado — fortalecimento e purificação
 
-Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a redução depende da abundância efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
+Sagrado corresponde à luz solar, à revelação e à ausência de sombra; luz abundante durante o dia ou em locais bem iluminados favorece sua conjuração. Trevas corresponde à ausência de luz, à sombra total e ao oculto; noites sem luar ou com a lua encoberta e cavernas ou outros lugares de sombra abundante favorecem sua conjuração. Manhã e fim da tarde favorecem o equilíbrio entre luz e sombra; a Predominância Elemental depende da presença efetiva do elemento na cena. Nenhum possui alinhamento moral intrínseco. Trevas está associada ao Temor e frequentemente é utilizada para fins malignos.
 
 **Requisitos vigentes:** Disciplina 2 + Inteligência 2. **Compra:** 2 XP.
 
@@ -3700,7 +3697,7 @@ Use este resumo para recordar procedimentos durante a partida. As regras complet
 
 **Durabilidade.** Armas e escudos físicos G1: Leves 2, Médios 3, Pesados 4; Resistente +2 ao máximo. Desgaste comum de armas não é automático; o procedimento exato ainda está em revisão.
 
-**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas e abundância podem acelerar conforme as regras; custo-base e piso de G5 em revisão.
+**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas físicas e cargas do Elemento Primordial podem acelerar conforme as regras atuais; custo-base e piso de G5 em revisão.
 
 **Descanso.** Curto: 1 hora, sem recuperação natural de Vida ou Coragem. Longo: 8 horas, com pelo menos 6 horas de sono. Consulte tratamento, alimentação, água e reparos.
 
