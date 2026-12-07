@@ -1332,7 +1332,7 @@ Os Pacotes de Aprendiz são sugestões opcionais para a criação. Dos 25 VT ini
 
 #### Conjunto básico — 5 VT
 
-Todo pacote inclui uma pederneira, materiais para produzir tochas, uma corda de 10 m e um saco de dormir. O preço do conjunto não altera os preços avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de material para tochas e a decomposição ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
+Todo pacote inclui uma pederneira com material para produzir tochas (1 VT avulso), uma corda de 10 m (2 VT avulsos) e um saco de dormir (3 VT avulsos). O material para tochas acompanha a pederneira sem cobrança adicional. O conjunto custa 5 VT, em vez dos 6 VT avulsos. A Carga compacta de 3 é uma proposta para o playtest; a quantidade de tochas produzidas e a decomposição do conjunto ainda não foram definidas. A mochila de 3 Cargas já faz parte da capacidade inicial da ficha; não é adicionada outra mochila pelo pacote.
 
 #### Variações de profissão — proposta para playtest
 

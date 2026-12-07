@@ -2158,8 +2158,8 @@ function debitTrade(price,preferred,s=state){
 }
 function releasedTradeLoad(price,s=state){return Math.max(0,Math.min(physicalWallet(s),Number(price)-(hasTradeSeal(s)?s.trade.seal:0)))/10;}
 const BASIC_PACK_ID="conjunto-basico-aprendiz";
-const BASIC_PACK_CONTENTS=[{name:"Pederneira",catalog:"Pederneira"},{name:"Material para tochas",description:"Quantidade não definida; não equivale a um número fixo de tochas prontas."},{name:"Corda de 10 m",catalog:"Corda"},{name:"Saco de Dormir",catalog:"Saco de Dormir"}];
-const BASIC_PACK={name:"Conjunto básico de viagem",kind:"adventurer",category:"pesado",grade:1,priceVT:5,properties:[],description:"PROPOSTO: conjunto compacto de 3 Cargas, com pederneira, materiais para tochas (quantidade não definida), corda de 10 m e saco de dormir. Não inclui outra mochila."};
+const BASIC_PACK_CONTENTS=[{name:"Pederneira e material para tochas",catalog:"Pederneira"},{name:"Corda de 10 m",catalog:"Corda"},{name:"Saco de Dormir",catalog:"Saco de Dormir"}];
+const BASIC_PACK={name:"Conjunto básico de viagem",kind:"adventurer",category:"pesado",grade:1,priceVT:5,properties:[],description:"PROPOSTO: conjunto compacto de 3 Cargas, com pederneira com material para tochas, corda de 10 m e saco de dormir. Não inclui outra mochila."};
 const STARTER_PACKS=[
  {id:"guerreiro",name:"Guerreiro",items:["Espada Longa","Armadura Média","Punhal"],price:22,icon:"arma-espada"},
  {id:"guerreiro-pesado",name:"Guerreiro pesado",items:["Marreta","Armadura Média"],price:22,icon:"arma-montante"},
@@ -2198,20 +2198,20 @@ function starterPackContentsMarkup(plan){
  const basicRows=BASIC_PACK_CONTENTS.map(x=>{const row=CATALOG.find(c=>c.name===x.catalog&&!c.legacy);return {...row,...x};});
  const known=basicRows.reduce((n,row)=>n+Number(row.priceVT||0),0);
  return '<div class="fp-pack-contents"><h5>Conteúdo do pacote</h5>'+
- (plan.basic?'<div class="fp-pack-basic"><div class="fp-pack-basic-title"><strong>Conjunto básico de viagem</strong><span>5 VT · 3 Cargas</span></div><ul class="fp-pack-items">'+basicRows.map(line).join("")+'</ul><small>Subtotal avulso conhecido: '+known+' VT, sem o material para tochas. O conjunto possui preço próprio de 5 VT e Carga compacta de 3 (playtest); os valores avulsos não são somados à compra. Não inclui outra mochila.</small></div>':'<p class="fp-muted">Conjunto básico já adquirido; não será cobrado novamente.</p>')+
+ (plan.basic?'<div class="fp-pack-basic"><div class="fp-pack-basic-title"><strong>Conjunto básico de viagem</strong><span>5 VT · 3 Cargas</span></div><ul class="fp-pack-items">'+basicRows.map(line).join("")+'</ul><small>Total avulso: '+known+' VT (material para tochas incluído na pederneira). O conjunto possui preço próprio de 5 VT e Carga compacta de 3 (playtest); os valores avulsos não são somados à compra. Não inclui outra mochila.</small></div>':'<p class="fp-muted">Conjunto básico já adquirido; não será cobrado novamente.</p>')+
  (plan.rows.length?'<ul class="fp-pack-items">'+plan.rows.map(line).join("")+'</ul>':'')+
  '<div class="fp-pack-total"><strong>Total da composição exibida</strong><strong>'+plan.price+' VT · '+pad(plan.added)+' Cargas</strong></div></div>';
 }
 function starterPackMarkup(){
  if(NPC_MODE||state.creationLocked)return "";
  const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].map(p=>({p,quote:starterPackQuote(p.id,state,merchantView.packElement)})).sort((a,b)=>(a.quote?.price??Infinity)-(b.quote?.price??Infinity)||a.p.name.localeCompare(b.p.name,"pt-BR"));
- return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira, material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
+ return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira com material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
  plans.map(({p,quote})=>{
   const plan=starterPackPlan(p.id,state,merchantView.packElement),available=!!plan&&walletValue()>=plan.price&&!merchantResourceDraftChanged()&&!state.pending;
   const acquired=p.id==="basic"?state.trade.starterBasic:state.trade.starterPackage===p.id;
   const receipt=acquired?state.trade.purchases.find(x=>x.name==="Pacote: "+p.name||x.name.startsWith("Pacote: "+p.name+" · ")):null;
   const status=acquired?(p.id==="basic"&&!receipt?"Já incluído":"Adquirido"):state.trade.starterPackage?"Outro pacote escolhido":!quote?"Indisponível":"";
-  const names=p.id==="basic"?"Pederneira, material para tochas, corda, saco de dormir":quote?.entries.map(x=>x.kitContainer?x.name+" + "+x.kitContainer+" + 20 projéteis":x.name).join(", ")||p.items.join(", ");
+  const names=p.id==="basic"?"Pederneira com material para tochas, corda, saco de dormir":quote?.entries.map(x=>x.kitContainer?x.name+" + "+x.kitContainer+" + 20 projéteis":x.name).join(", ")||p.items.join(", ");
   const after=plan?loadUsed()+plan.added-releasedTradeLoad(plan.price):0;
   const sourceNote=p.id==="conjurador"?"Fonte avulsa, sem suporte; preços comuns e Carga/Mana experimentais. ":"";
   return '<details class="fp-wiz-shop-item fp-shop-compact"'+(p.id==="conjurador"&&merchantView.openPack?' open':'')+'><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+(status?' <span class="fp-pack-status">'+esc(status)+'</span>':'')+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(quote?quote.price+' VT':'—')+'</b></summary><div class="fp-shop-expand">'+
