@@ -1694,7 +1694,7 @@ const PLAYER_SKILL_COPY={
  "passo-etereo":{"type":"Ativa","intro":"Projete-se rapidamente em uma direção por meio de sua energia espiritual.","benefits":["Projeção etérea. Consuma 1 esfera para deslocar-se até 8 m em linha reta, em qualquer direção, ignorando a esquiva de DE.","Ao consumir a esfera, perde 1 Grau temporário de elevação espiritual de Força."],"note":"Obstáculos sólidos, reações e economia de ação em revisão.","related":[["invocar-esfera-espiritual","Invocar Esfera Espiritual"]]},
  "disparo-esferas-espirituais":{"type":"Ativa","intro":"Projete sua energia espiritual contra um alvo distante.","benefits":["Disparo. Realize um golpe físico de longo alcance utilizando a Força elevada, como no Punho Supremo de Asura.","Consumo. Consuma todas as esferas ao resolver a rolagem, mesmo na falha; a elevação espiritual termina.","Retenção. Mantenha automaticamente +1 dado, até 4, sem pagar Coragem para essa retenção. O benefício é único por disparo, não por esfera."],"synergies":[["artista-marcial","Artista Marcial","Manobras habilitadas, com seus próprios custos, condições e limites."],["impacto-psiquico","Impacto Psíquico","+1 Coragem para combinar efeitos de arma habilitados; sem dado ou dano adicional automático."]],"note":"Alcance numérico e resolução das manobras à distância e efeitos psíquicos em revisão.","related":[["invocar-esfera-espiritual","Invocar Esfera Espiritual"]]},
  "impacto-psiquico":{"type":"Ativa","intro":"Canalize energia psíquica em golpes marciais.","benefits":["Impacto. Realize golpes psíquicos capazes de aplicar efeitos de armas habilitados. Não concede dado nem dano adicional automaticamente."],"synergies":[["disparo-esferas-espirituais","Disparo de Esferas Espirituais","Combine os efeitos de Impacto com o disparo físico. Pague 1 Coragem de Impacto e consuma todas as esferas conforme o disparo."]],"note":"Efeitos de armas elegíveis, composição da rolagem e interação com proteções em revisão.","related":[["artista-marcial","Artista Marcial"]]},
- "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["Habilita conjuração e domínio de Psique: Pulso Psíquico Nv. 1, Mentalismo e Ilusão Nv. 2. Psique exige 1 Mana Primordial base, sem Predominância ambiental e sem repetir a mesma manifestação.","Mana Primordial: 1 Mana de base; 2 Manas para Lucker Puro. Inteligência base G6 acrescenta 1 à capacidade (máximos 2/3).","Recupere 1 Mana consumida por turno próprio. Mana sustentada não recarrega enquanto ocupada.","Psique causa contusão psíquica; objetos materiais arremessados causam dano físico. Mentalismo e Ilusão não exigem Especialização em Disciplina; Influência pode complementar Disciplina + Inteligência sem essa Perícia."],"related":[["escudo-arcano","Escudo Arcano"],["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"],["pericia-em-elemento-sangue","Sangue"]],"table":{"headers":["Nível","Manifestação de Psique"],"rows":[["Nv. 1","Pulso Psíquico — peso Leve; +1 m por pulso. Intensidade acumulável: 2 Médio, 3 Pesado, 4 Muito Pesado."],["Nv. 2","Mentalismo — investigar informações, Perícias e conhecimentos."],["Nv. 2","Ilusão — alterar percepções."]]},"note":"Pulsos concentrados somam intensidade; 3 pulsos manipulam um objeto Pesado e deslocam até 3 m. Controle dura um turno; sustentação ocupa ação e Mana. Múltiplos alvos, custo e sustentação simultânea em revisão; preservar DEs acumuladas e distribuição anterior de dano até fechar o procedimento."},
+ "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["Habilita conjuração e domínio de Psique: Pulso Psíquico Nv. 1, Mentalismo e Ilusão Nv. 2. Psique exige Mana Primordial igual ao nível de cada manifestação (Pulso 1; Mentalismo e Ilusão 2), sem Predominância ambiental e sem repetir a mesma manifestação.","Mana Primordial: 1 Mana de base; 2 Manas para Lucker Puro. Inteligência base G6 acrescenta 1 à capacidade (máximos 2/3).","Recupere 1 Mana consumida por turno próprio. Mana sustentada não recarrega enquanto ocupada.","Psique causa contusão psíquica; objetos materiais arremessados causam dano físico. Mentalismo e Ilusão não exigem Especialização em Disciplina; Influência pode complementar Disciplina + Inteligência sem essa Perícia."],"related":[["escudo-arcano","Escudo Arcano"],["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"],["pericia-em-elemento-sangue","Sangue"]],"table":{"headers":["Nível","Manifestação de Psique"],"rows":[["Nv. 1","Pulso Psíquico — peso Leve; +1 m por pulso. Intensidade acumulável: 2 Médio, 3 Pesado, 4 Muito Pesado."],["Nv. 2","Mentalismo — investigar informações, Perícias e conhecimentos."],["Nv. 2","Ilusão — alterar percepções."]]},"note":"Pulsos concentrados somam intensidade; 3 pulsos manipulam um objeto Pesado e deslocam até 3 m. Controle dura um turno; sustentação ocupa ação e Mana. Múltiplos alvos, custo e sustentação simultânea em revisão; preservar DEs acumuladas e distribuição anterior de dano até fechar o procedimento."},
  "recuperacao-elemental":{"type":"Ativa","intro":"Restaure Mana consumida dos focos.","benefits":["1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual."],"related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
  "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis das manifestações: preparação natural igual ao total menos 1 turno (mínimo zero); elevação temporária de Inteligência igual ao total. Manifestações do mesmo elemento podem ser repetidas; tetos em revisão.","Aplique aceleração por Mana, predominância elemental, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
  "escudo-arcano":{"type":"Ativa","intro":"Conjure uma barreira mágica pessoal ou proteja uma área.","benefits":["Proteção. Por 1 Coragem, crie escudo pessoal, parede de 3 m ou círculo de 3×3 m por 1 rodada. Cada Coragem adicional amplia a proteção conforme sua forma.","Resistência. Role Disciplina + Atributo pertinente; Êxitos e Pavor válidos mantidos definem DE e Integridade simbólica. Resolva o desgaste pelas equivalências da barreira.","Cobertura. Escudo pessoal e circular protegem em todas as direções; parede protege conforme a geometria. O excedente segue para armadura e Vida.","Afinidade. A barreira preserva as imunidades elementais, exceções e combinações com Improviso e Maestria descritas no verbete."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Ruptura pertence a Terra G4; a antiga anulação de Ruptura física não é mais uma regra vigente."},
@@ -3570,15 +3570,19 @@ function modularMagic(plan=draft){
   predominanceRows.push({element,amount});
  }
  const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!predominanceRows.some(f=>f.element===el));
- const base=uncovered.length?1:0,primordial=Math.max(0,Math.floor(Number(plan.magicPrimordial)||0)),spent=base+primordial;
+ // Psique paga o nível de cada manifestação em Mana Primordial, independentemente da preparação.
+ const psychicBase=components.filter(c=>c.element==="psiquico").reduce((n,c)=>n+Number(c.level||0),0);
+ // Misturas: conservar provisoriamente o custo único anterior para elementos sem foco,
+ // sem duplicar esse custo quando Psique já exige Mana Primordial.
+ const base=Math.max(psychicBase,uncovered.length?1:0),primordial=Math.max(0,Math.floor(Number(plan.magicPrimordial)||0)),spent=base+primordial;
  const natural=Math.max(0,level-1),environment=predominanceRows.reduce((n,x)=>n+x.amount,0),focusSpent=focusRows.reduce((n,x)=>n+x.amount,0);
  const racialReduction=Number(ownsSkill("dominio-psiquico")&&elements.length===1&&elements[0]==="psiquico"&&natural>0);
  const accelerationLimit=Math.max(0,natural-racialReduction),turns=Math.max(0,accelerationLimit-primordial-focusSpent-environment);
  const predominanceBonus=Number(predominanceRows.length>0);
- if(spent>manaAvailable())errors.push("Mana Primordial insuficiente.");
+ if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Recupere 1 por turno próprio ou reduza a composição.");
  if(primordial+focusSpent+environment>accelerationLimit)errors.push("Aceleração excede a preparação restante após a redução racial.");
  const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
- return {components:components.map(c=>({...c})),elements,level,natural,turns,racialReduction,accelerationLimit,environment,predominanceRows,predominanceBonus,base,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
+ return {components:components.map(c=>({...c})),elements,level,natural,turns,racialReduction,accelerationLimit,environment,predominanceRows,predominanceBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
 function alignMagicDraft(){
  if(draft.mode!=="conjuracao")return;
@@ -3589,6 +3593,10 @@ function alignMagicDraft(){
  draft.magicFocusUse=Object.fromEntries(Object.entries(draft.magicFocusUse||{}).filter(([id])=>state.items.some(it=>it.id===id&&it.type==="foco"&&[...elements].some(el=>focusMatches(it,el)))));
  draft.magicPredominance=Object.fromEntries(Object.entries(draft.magicPredominance||{}).filter(([el])=>el!=="psiquico"&&elements.has(el)));
  draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicFocusId="";draft.magicCharges=0;draft.magicAmplify=false;draft.trevas=false;draft.equipmentId="";
+ if(draft.third&&!mayThird())draft.third=null;
+ // Ao retirar uma manifestação, não deixar aceleração primordial residual impedir a nova magia.
+ const m=modularMagic();
+ draft.magicPrimordial=Math.max(0,Math.min(Number(draft.magicPrimordial)||0,manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment));
 }
 function prepareMagic(element=""){
  if(state.pending||editMode){toast("Finalize a rolagem ou edição antes de conjurar.");return;}
@@ -3609,7 +3617,7 @@ function addMagicComponent(element,index){
  const existing=draft.magicComponents.some(c=>c.element===element);
  draft.magicComponents.push({element,level:row[0],name:row[1]});
  if(!existing){const f=magicCompatibleFoci(element);if(f.length===1)draft.magicFocusUse[f[0].id]=0;}
- alignMagicDraft();renderComposer();
+ alignMagicDraft();renderSources();renderComposer();
 }
 function gearSelected(kind,id){
  if(state.pending||editMode||!usingDiscipline())return false;
@@ -3684,11 +3692,17 @@ function renderMagicActions(){
  }
  syncGearSelections();renderMagicZone();
 }
+function manaRecoveryMarkup(){
+ if(!manaMaximum())return "";
+ const current=manaAvailable(),max=manaMaximum();
+ return '<div class="fp-magic-composer"><div class="fp-magic-zone-heading"><strong>Mana Primordial · '+current+'/'+max+'</strong><small>+1 por turno próprio</small></div><button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(state.pending||editMode||current>=max?' disabled':'')+'>Recuperar 1 Mana Primordial · turno próprio</button></div>';
+}
 function renderMagicZone(){
  const root=$("magic-composition-zone");if(!root)return;
  const active=!state.pending&&!editMode&&usingDiscipline()&&draft.mode==="conjuracao"&&!!draft.magicElement;
- root.hidden=!active;
- root.innerHTML=active?magicComposerFields():"";
+ const recovery=manaRecoveryMarkup();
+ root.hidden=!active&&!recovery;
+ root.innerHTML=active?magicComposerFields():recovery;
 }
 function magicComposerFields(){
  if(state.pending||editMode||!usingDiscipline()||draft.mode!=="conjuracao"||!draft.magicElement)return "";
@@ -3698,7 +3712,7 @@ function magicComposerFields(){
   const count=m.components.filter(c=>c.element===chosen&&c.level===lv&&c.name===title).length;
   const locked=!canAddElement||(chosen==="psiquico"&&count>0);
   const removeIndex=m.components.findIndex(c=>c.element===chosen&&c.level===lv&&c.name===title);
-  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+'</span><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(!canAddElement?"Limite de elementos distintos atingido":"Manifestação já escolhida")+'"':'')+'>＋</button></div></div>';
+  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+(chosen==="psiquico"?' · '+lv+' Mana Primordial':'')+'</span><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(!canAddElement?"Limite de elementos distintos atingido":"Manifestação já escolhida")+'"':'')+'>＋</button></div></div>';
  }).join("");
  const predominance=m.elements.filter(el=>el!=="psiquico").map(el=>{
   const active=Object.hasOwn(draft.magicPredominance||{},el),amount=draft.magicPredominance?.[el]??0;
@@ -3709,12 +3723,12 @@ function magicComposerFields(){
  return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' Mana para acelerar')+'</option>').join("")+'</select></label>';
  }).join("");
  return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>Composição elemental</strong><small>'+m.elements.length+'/'+limit+' elementos · Psique sem repetição</small></div>'+
- '<div class="fp-magic-zone-columns"><section><h4>'+codexSkillIcon(chosen)+esc(name(chosen))+'</h4>'+(canAddElement?'':'<p class="fp-magic-note">Limite de elementos atingido. Retire uma família da composição ou habilite Elementalista/Magus.</p>')+(chosen==='psiquico'?'<p class="fp-magic-note">A própria mente é a fonte. Psique exige 1 Mana Primordial base, mesmo com Pedra da Alma. Cada manifestação pode ser selecionada uma vez; não há Predominância ambiental.</p>':'')+manifestations+'</section></div><div class="fp-magic-zone-heading"><strong>Mana e preparação</strong></div><div class="fp-magic-config">'+foci+
+ '<div class="fp-magic-zone-columns"><section><h4>'+codexSkillIcon(chosen)+esc(name(chosen))+'</h4>'+(canAddElement?'':'<p class="fp-magic-note">Limite de elementos atingido. Retire uma família da composição ou habilite Elementalista/Magus.</p>')+(chosen==='psiquico'?'<p class="fp-magic-note">A própria mente é a fonte. Pulso custa 1 Mana Primordial; Mentalismo e Ilusão custam 2 cada, mesmo com Pedra da Alma. Cada manifestação pode ser selecionada uma vez; não há Predominância ambiental.</p>':'')+manifestations+'</section></div><div class="fp-magic-zone-heading"><strong>Mana e preparação</strong></div><div class="fp-magic-config">'+foci+
  '<label>Mana Primordial para acelerar<input type="number" min="0" max="'+Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment))+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>'+
  '</div>'+ (predominance?'<div class="fp-magic-zone-heading"><strong>Predominância elemental</strong><small>Fonte: Elemento Primordial</small></div><p class="fp-magic-note">Confirme com o Narrador a fonte predominante e a quantidade de Mana ambiental disponível. Funciona como foco compatível e concede Vantagem (+1A); não reduz turno por si só. Zero Mana significa usar apenas como foco.</p><div class="fp-magic-config">'+predominance+'</div>':'')+
- '<div class="fp-magic-zone-stats"><div><small>Nível final</small><strong>Nv. '+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G · G'+Math.min(6,(state.attributes.inteligencia||0)+m.level)+'</strong></div><div><small>Preparação</small><strong>'+m.natural+' → '+m.turns+' turno(s)</strong></div></div>'+(m.racialReduction?'<p class="fp-magic-note">Domínio Psíquico: −1 turno de preparação, sem consumir Mana.</p>':'')+(mentalPsychicComposition()?'<p class="fp-magic-note">Mentalismo e Ilusão permitem Disciplina + Inteligência + Influência sem Especialização em Disciplina. Outras terceiras fontes exigem a Perícia.</p>':'')+'<p>Mana Primordial disponível: '+manaAvailable()+'/'+manaMaximum()+' · Consumo previsto: '+m.spent+' (base '+m.base+') · Mana Elemental: '+m.focusSpent+' · Mana ambiental: '+m.environment+' · Coragem: '+m.courage+(m.predominanceBonus?' · Vantagem (+1A)':'')+'</p>'+
- '<button type="button" class="fp-secondary" data-action="magic-recover-mana">Recuperar 1 Mana Primordial · turno próprio</button>'+
- '<p class="fp-magic-note">Focos mistos em revisão: Psique ou falta de foco físico/ambiental compatível em qualquer elemento exige 1 Mana Primordial base por composição, separada da aceleração. A Pedra da Alma pode acelerar Psique, mas não elimina seu custo-base. Efeitos especiais, sustentação e acúmulos em revisão são resolvidos pelo Narrador. Role na declaração; avance a preparação pelos turnos resolvidos.</p>'+
+ '<div class="fp-magic-zone-stats"><div><small>Nível final</small><strong>Nv. '+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G · G'+Math.min(6,(state.attributes.inteligencia||0)+m.level)+'</strong></div><div><small>Preparação</small><strong>'+m.natural+' → '+m.turns+' turno(s)</strong></div></div>'+(m.racialReduction?'<p class="fp-magic-note">Domínio Psíquico: −1 turno de preparação, sem consumir Mana.</p>':'')+(mentalPsychicComposition()?'<p class="fp-magic-note">Mentalismo e Ilusão permitem Disciplina + Inteligência + Influência sem Especialização em Disciplina. Outras terceiras fontes exigem a Perícia.</p><button type="button" class="fp-secondary" data-action="magic-influence">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'Acrescentar Influência')+'</button>':'')+'<p>Mana Primordial disponível: '+manaAvailable()+'/'+manaMaximum()+' · Consumo previsto: '+m.spent+' (base '+m.base+') · Mana Elemental: '+m.focusSpent+' · Mana ambiental: '+m.environment+' · Coragem: '+m.courage+(m.predominanceBonus?' · Vantagem (+1A)':'')+'</p>'+
+ '<button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(manaAvailable()>=manaMaximum()?' disabled':'')+'>Recuperar 1 Mana Primordial · turno próprio</button>'+
+ '<p class="fp-magic-note">Psique consome Mana Primordial igual à soma dos níveis psíquicos, separada da aceleração. Para outros elementos sem foco, permanece o custo-base de 1 Mana Primordial; em misturas com Psique aplica-se provisoriamente o maior custo-base, sem somar novamente. A Pedra da Alma pode acelerar Psique, mas não elimina seu custo-base. Efeitos especiais, sustentação e acúmulos em revisão são resolvidos pelo Narrador. Role na declaração; avance a preparação pelos turnos resolvidos.</p>'+
  (m.components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level)).length>1?'<p class="fp-alert">Acúmulo de Amplificação Sinistra/Divisão das Sombras em revisão: resolva o Temor adicional manualmente.</p>':'')+
  m.errors.map(e=>'<p class="fp-alert">'+esc(e)+'</p>').join("")+'</div>';
 }
@@ -6536,8 +6550,15 @@ function onClick(event){
  }
  case "magic-element":toggleGear("element",id);break;
  case "magic-add":addMagicComponent(id,Number(button.dataset.index));break;
- case "magic-remove":if(!state.pending&&!editMode){const i=Number(button.dataset.index);if(Number.isSafeInteger(i)&&i>=0&&i<draft.magicComponents.length){draft.magicComponents.splice(i,1);alignMagicDraft();renderComposer();}}break;
- case "magic-recover-mana":if(!state.pending&&!editMode&&confirm("Confirmar um turno próprio e recuperar 1 Mana Primordial consumida? Não recupera Mana sustentada.")){setPrimordialMana(manaAvailable()+1);save();renderComposer();}break;
+ case "magic-influence":{
+  if(state.pending||editMode||!usingDiscipline()||!mentalPsychicComposition())break;
+  const included=[draft.attribute,draft.third].some(x=>x?.group==="attr"&&x.key==="influencia");
+  draft.attribute={group:"attr",key:"inteligencia"};
+  draft.third=included?null:{group:"attr",key:"influencia"};
+  draft.contextOK=false;renderSources();renderComposer();break;
+ }
+ case "magic-remove":if(!state.pending&&!editMode){const i=Number(button.dataset.index);if(Number.isSafeInteger(i)&&i>=0&&i<draft.magicComponents.length){draft.magicComponents.splice(i,1);alignMagicDraft();renderSources();renderComposer();}}break;
+ case "magic-recover-mana":if(!state.pending&&!editMode&&manaAvailable()<manaMaximum()&&confirm("Confirmar um turno próprio e recuperar 1 Mana Primordial consumida? Não recupera Mana sustentada.")){setPrimordialMana(manaAvailable()+1);save();renderComposer();toast("1 Mana Primordial recuperada. Reserva: "+manaAvailable()+"/"+manaMaximum()+".");}break;
  case "focus-round":{
   // Registro manual de encerramento de rodada: sem supor que "Novo turno" encerrou a rodada.
   if(state.pending){toast("Finalize a ação antes de atualizar cargas do foco.");break;}
@@ -6821,7 +6842,7 @@ function onClick(event){
   case "finalize":finalize();break;
  case "discard":
   if(!state.pending)return;
-  if(confirm("Descartar a rolagem já revelada? Apenas por decisão do Narrador; os dados não serão reaproveitados e a Coragem já paga não será devolvida. Golpes espirituais já rolados também consomem todas as esferas.")){
+  if(confirm("Descartar a rolagem já revelada? Apenas por decisão do Narrador; os dados não serão reaproveitados e a Coragem e Mana já pagas não serão devolvidas. Golpes espirituais já rolados também consomem todas as esferas.")){
    consumeStrikeSpheres(state,state.pending.opts);
    state.pending=null;save();render();toast("Rolagem descartada por confirmação.");
   }break;

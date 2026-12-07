@@ -574,3 +574,6 @@ IMPLEMENTADO na ficha: fonte de Trevas por 20 VT e sete modelos adicionais de ar
 
 ## 07/12/2026 — Correção do compositor de Psique
 IMPLEMENTADO em branch: desbloqueio de Mentalismo/Ilusão, exceção de Influência no seletor e validador, redução racial modular, capacidade G6 e exibição saldo/capacidade/consumo, migração conservadora de Mana. Validação isolada de sintaxe e funções; navegador, CI e publicação não confirmados. Foundry/comparador não modificados.
+
+## 07/12/2026 — Custo de Psique e novo teste jogável
+IMPLEMENTADO na mesma branch de prévia: custo por nível, mensagem de saldo insuficiente, custo em cada manifestação, botão explícito de Influência, recuperação de Mana fora da composição após finalização, limpeza de complemento e aceleração inválidos ao remover manifestações. Validação isolada de sintaxe e regressões; não implica validação visual ou aplicação automática dos efeitos mentais. Deploy de revisão: https://codex-rpg-psique-preview-ike.onrender.com/prototipo-ficha/ .

@@ -1213,7 +1213,7 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 | Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos · 3 VT |
 | Itens Obscuros | Trevas: 20 VT |
 
-Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco físico, consumindo 1 Mana Primordial base.
+Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco físico, consumindo Mana Primordial igual ao nível de suas manifestações.
 
 #### Predominância Elemental — Elemento Primordial
 
@@ -1376,7 +1376,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 **Aptidões e Perícias (XP):** Agilidade 1 (1), Destreza 2 (3), Inteligência 2 (3), Vigor 1 (1), Disciplina 2 (4), Artesão 1 opcional (2), Domínio Mágico (1). **Total: 15 XP.**
 
-**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico, com 1 Mana Primordial base.
+**Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico: Pulso custa 1 Mana Primordial; Mentalismo e Ilusão custam 2 cada.
 
 **Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
 
@@ -2214,7 +2214,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); Luckers Puros reduzem mais um turno em conjurações exclusivamente de Psique pelo Domínio Psíquico, sem consumir Mana. Em composições mistas essa redução permanece em revisão. A elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, que sempre exige 1 Mana Primordial base. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); Luckers Puros reduzem mais um turno em conjurações exclusivamente de Psique pelo Domínio Psíquico, sem consumir Mana. Em composições mistas essa redução permanece em revisão. A elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, cujo custo em Mana Primordial é igual à soma dos níveis de suas manifestações, mesmo com Pedra da Alma. A redução racial de preparação não reduz esse custo. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2362,7 +2362,7 @@ A Pedra da Alma é foco de Psique e Sangue e não possui recarga natural. Em com
 
 Exemplo de Ambidestria: conjurar simultaneamente Escudo Arcano psíquico Nv. 2 e uma manifestação ofensiva Leve sem efeitos custa, no exemplo autoral, 2 Manas Primordiais e 1 Coragem. O escudo imediato não eleva Inteligência e o dano Leve sem elevação segue o cálculo convencional. Se a ofensiva incluir propriedade superior e recorrer a focos, sua elevação de Inteligência também beneficia a proteção na mesma rolagem, mas a preparação da ação conjunta aumenta. Um Escudo de Fogo Nv. 1 oferece resistência a Fogo, não imunidade a dano físico. Se acompanhado de uma magia Nv. 4 com Derreter, preserve o tempo e os custos dessa manifestação; o conjunto só resolve depois da preparação. A distribuição exata das duas Manas entre potência, aceleração e sustentação, e a fórmula final do Escudo Arcano, ficam para a revisão dessa Perícia.
 
-A própria mente é a fonte de Psique: consuma 1 Mana Primordial por conjuração que a inclua, mesmo com Pedra da Alma. Não há Predominância Elemental ambiental de Psique. A Pedra da Alma continua compatível para aceleração. Cada manifestação de Psique pode ser escolhida uma única vez na mesma composição.
+A própria mente é a fonte de Psique: consuma 1 Mana Primordial para Pulso Psíquico e 2 para Mentalismo ou Ilusão, mesmo com Pedra da Alma. Some os custos das manifestações de Psique combinadas. Esse custo não é reduzido pelo Domínio Psíquico racial. Não há Predominância Elemental ambiental de Psique. A Pedra da Alma continua compatível para aceleração. Cada manifestação de Psique pode ser escolhida uma única vez na mesma composição.
 
 #### Magias secretas reveladas
 
@@ -3006,7 +3006,7 @@ A Perícia Provocação Planejada exige Influência 2 e custa 1 XP. Durante a pr
 
 **Compra:** 1 XP. **Requisitos:** Disciplina 1 + Inteligência 1. **Ativação:** sem custo.
 
-Domínio Mágico habilita conjuração e Psique, sem fabricar focos. Concede 1 Mana Primordial; Luckers Puros começam com 2. Some 1 a cada três Graus de Inteligência base (máximos 3/4). Elevações temporárias e Maestria não aumentam a reserva. Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Mana ocupada por sustentação não recarrega e torna-se consumida ao encerrar o efeito. Mana Elemental pertence ao item compatível; foco comum recupera 1 por rodada; Pedra da Alma mantém exceção anterior enquanto revisada. Ambiente fornece elemento, não Mana. Foco compatível disponibiliza elemento ausente. Fabricação independente no ramo Artesão, requisitos e custo em revisão.
+Domínio Mágico habilita conjuração e Psique, sem fabricar focos. Concede 1 Mana Primordial; Luckers Puros começam com 2. Acrescente 1 apenas ao atingir Inteligência base G6 (máximos 2/3). Elevações temporárias e Maestria não aumentam a reserva. Mana Primordial pode assumir qualquer elemento dominado; recupera 1 Mana consumida por turno próprio. Mana ocupada por sustentação não recarrega e torna-se consumida ao encerrar o efeito. Mana Elemental pertence ao item compatível; foco comum recupera 1 por rodada; Pedra da Alma mantém exceção anterior enquanto revisada. Ambiente fornece elemento, não Mana. Foco compatível disponibiliza elemento ausente. Fabricação independente no ramo Artesão, requisitos e custo em revisão.
 
 Aplicações de Psique abaixo em revisão.
 

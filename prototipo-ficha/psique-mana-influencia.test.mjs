@@ -44,8 +44,8 @@ test("Mentalismo e Ilusão sem Especialização; redução racial não gasta Man
    const h=harness(race);
    h.draft.magicComponents[0].name=name;
    const result=h.modularMagic();
-   assert.deepEqual(result.errors,[]);
-   assert.equal(result.spent,1);
+   assert.equal(result.errors.length,race==="lucker_puro"?0:1);
+   assert.equal(result.spent,2);
    assert.equal(result.turns,race==="lucker_puro"?0:1);
   }
  }
@@ -73,4 +73,22 @@ test("Aquisição de Domínio Mágico concede a capacidade inicial após saldo z
  assert.equal(h.manaAvailable(),0);
  h.state.skills.push("criar-item-foco-magia");
  assert.equal(h.manaAvailable(),2);
+});
+
+test("Psique custa o nível, não o tempo de preparação; débito e recuperação",()=>{
+ const h=harness();
+ const m=h.modularMagic();
+ assert.equal(m.base,2);
+ assert.equal(m.turns,0);
+ h.setPrimordialMana(h.manaAvailable()-m.spent);
+ assert.equal(h.manaAvailable(),0);
+ assert.match(h.modularMagic().errors[0],/Mana Primordial insuficiente/);
+ h.setPrimordialMana(h.manaAvailable()+1);
+ h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"}];
+ assert.equal(h.modularMagic().spent,1);
+ assert.deepEqual(h.modularMagic().errors,[]);
+ h.setPrimordialMana(h.manaAvailable()+1);
+ h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"},{element:"psiquico",level:2,name:"Ilusão"}];
+ assert.equal(h.modularMagic().base,3);
+ assert.match(h.modularMagic().errors[0],/Mana Primordial insuficiente/);
 });
