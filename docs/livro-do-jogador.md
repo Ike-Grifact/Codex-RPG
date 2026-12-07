@@ -1213,7 +1213,7 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 | Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
 | Itens amaldiçoados | Trevas: 20 VT |
 
-Não existem pedras elementais independentes de Psique, Veneno ou Trevas. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
+Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Amaldiçoado, também conhecido como Pedra Elemental de Trevas, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
 
 #### Predominância Elemental — Elemento Primordial
 

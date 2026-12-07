@@ -381,3 +381,6 @@ Definidos Pulso Psíquico Nv. 1, Mentalismo Nv. 2, Ilusão Nv. 3, progressão de
 
 ## 07/12/2026 — Predominância Elemental
 DEFINIDO: fonte Elemento Primordial, função de foco/cargas e Vantagem, sem redução automática de um turno. PENDENTE: escala/quantidade de cargas disponíveis por ambiente, eventual esgotamento e recuperação, sustentação e acúmulos nas misturas. Ficha recebe quantidade de Mana ambiental confirmada manualmente pelo Narrador, sem debitar inventário. Não confundir com Mana Primordial pessoal.
+
+## 07/12/2026 — Mercador: fontes e perfis experimentais
+Item Amaldiçoado: preço definido (20 VT), escala de Carga e Mana por peso ainda em revisão. Sete armas cadastradas conforme perfis experimentais; homologação de parâmetros, G5, lotes/recipientes, motor de disparos e comparador pendentes. Não apresentar compra como validação do combate.

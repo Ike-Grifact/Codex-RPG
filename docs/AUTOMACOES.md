@@ -536,3 +536,6 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 ## 07/12/2026 — Predominância Elemental e contador
 IMPLEMENTADO na ficha: contador por manifestação com remoção individual, seleção ambiental por elemento da composição, cobertura de foco, Mana ambiental declarada separadamente, Vantagem (+1A) por rolagem e remoção de seleção ambiental quando não há mais manifestação daquele elemento. Redutor fixo removido. Sem reserva ambiental persistente; quantidade e consumo na cena sob controle do Narrador. Comparador de conflitos, demais efeitos, Foundry e validação integral no navegador permanecem fora deste ajuste.
+
+## 07/12/2026 — Mercador: Item Amaldiçoado e armas de fogo
+IMPLEMENTADO na ficha: fonte de Trevas por 20 VT e sete modelos adicionais de arma de fogo derivados dos perfis experimentais; compra condicionada ao Grau da progressão já usada no rolador, G5 em consulta. Foco de Trevas é compatível com conjuração. Novos modelos conservam preço, dado, alcance, peso, mãos, Grau e Durabilidade dos perfis. Resolução automática bloqueada na ficha para os sete modelos; Revólver legado preservado. NÃO IMPLEMENTADO: reserva de munições, recarga, Temor fixo, travamento, Descarga e sincronização do comparador; navegador não validado.
