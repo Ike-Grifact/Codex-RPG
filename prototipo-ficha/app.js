@@ -2059,6 +2059,7 @@ function equipmentMatches(item,family,weight){
 function equipmentDetails(item){
  const kind=item.kind||item.type;
  if(item.externalPurchase)return item.rate?item.rate+" VT/km":"Sem Carga corporal";
+ if(item.category==="pendente")return "Parâmetros em revisão";
  const weight=equipmentWeightName(equipmentWeight(item));
  const p=item.properties||[];
  const info=[weight];
@@ -4620,7 +4621,7 @@ function merchantLocation(it){
  if(k==="focus")return null;
  if(k==="armor")return ["armaduras","all"];
  if(k==="shield")return ["escudos","all"];
- if(k==="ammunition"||k==="container")return ["municao",it.ammoFamily||"fogo"];
+ if(k==="ammunition"||k==="container"||k==="accessory")return ["municao",it.ammoFamily||"fogo"];
  if(k==="instrument")return ["instrumentos","all"];
  if(k==="weapon"||k==="firearm"){
   const f=k==="firearm"?"fogo":/chicote/.test(n)?"chicotes":/arco/.test(n)?"arcos":/besta/.test(n)?"bestas":/zarabatana|funda/.test(n)?"distancia":/shuriken/.test(n)?"arremesso":equipmentFamily(it);
@@ -4675,7 +4676,8 @@ function merchantExternalRows(){
  ...[["Cavalo",100],["Moradia simples",30000],["Animal exótico raro",30000],["Montaria voadora",30000],["Veículo",60000]].map(([name,price])=>row(name,price,"patrimonio","all","Registro patrimonial; sem Carga corporal ou concessão automática de ficha."))
  ];
 }
-function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"&&it.name!=="Bandoleira"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s)),merchantStoneRow("Trevas",s),...merchantSoulRows(),...merchantFirearmRows(),...merchantManualAmmoRows(),...merchantFundaRows(),...merchantExternalRows()];}
+function merchantConsultationRows(){return [{name:"Componentes orgânicos de Veneno",kind:"focus",elementalStone:true,element:"veneno",category:"pendente",grade:1,priceVT:null,status:"PENDENTE",description:"Ervas, bolsas de peçonha e insetos servem de fonte; preço, quantidade e Carga não definidos."},...["Baioneta","Mira","Silenciador"].map((name,i)=>({name,kind:"accessory",ammoFamily:"fogo",category:"pendente",grade:1,priceVT:[3,5,5][i],status:"PENDENTE",description:"Acessório de playtest manual. Preço candidato recuperado; Carga e automação ainda não definidas. Consulte o Livro do Jogador."}))];}
+function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"&&it.name!=="Bandoleira"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s)),merchantStoneRow("Trevas",s),...merchantSoulRows(),...merchantFirearmRows(),...merchantManualAmmoRows(),...merchantFundaRows(),...merchantExternalRows(),...merchantConsultationRows()];}
 function merchantEntry(name){return merchantRows().find(x=>x.name===name)||null;}
 function merchantAvailable(it,s=state){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&(!it.manualFirearm||it.grade<=merchantGradeLimit(s))&&(!it.soulStone||s.level>1)&&catalogPurchaseRows(it).length>0;}
 function merchantResourceDraftChanged(){return !hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
@@ -4716,7 +4718,7 @@ function merchantMarkup(isWizard=false){
   const disabled=!can||price>balance||merchantResourceDraftChanged()||!!(ammo&&ammoCount(mix)!==20)||!!state.pending;
   detail='<div class="fp-merchant-title">'+(codexItemIcon(selected)||codexIcon("status-inventario"))+'<div><h4>'+esc(selected.name)+'</h4><small>'+esc(equipmentDetails(selected))+'</small></div></div><p>'+esc(selected.description||"Consulte os requisitos de uso no verbete pertinente; aquisição não concede Perícia.")+'</p>'+kit+ammoFields+(preview?purchaseLoadMarkup(preview):"")+
   '<div class="fp-merchant-price"><span>Preço total</span><strong>'+(can||selected.manualFirearm||selected.soulStone?price+" VT":"Em revisão")+'</strong></div>'+(can?'<p>Saldo após compra: <b>'+(balance-price)+' VT</b></p>':selected.soulStone?'<p>Indisponível na criação de nível 1.</p>':selected.manualFirearm?'<p>'+(selected.grade===5?'G5: somente consulta; acesso não definido.':'Compra disponível a partir do Marco de Grau '+selected.grade+'.')+'</p>':'<p>Campos pendentes; compra indisponível.</p>')+
-  '<button type="button" class="fp-primary-btn" data-action="merchant-buy" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>'+(!can&&(selected.manualFirearm||selected.soulStone)?'Indisponível neste nível/Grau':price>balance?'VT insuficiente':merchantResourceDraftChanged()?'Confirme recursos':'Adquirir')+'</button>'+
+  '<button type="button" class="fp-primary-btn" data-action="merchant-buy" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>'+(!can&&(selected.manualFirearm||selected.soulStone)?'Indisponível neste nível/Grau':!can?'Em revisão':price>balance?'VT insuficiente':merchantResourceDraftChanged()?'Confirme recursos':'Adquirir')+'</button>'+
   (["weapon","firearm","shield"].includes(selected.kind)?'<button type="button" class="fp-secondary" data-action="merchant-equip" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>Adquirir e empunhar</button>':"");
  }
  const externalHistory=state.trade.purchases.filter(p=>/^(Serviço|Patrimônio): /.test(p.name)).map(p=>'<li>'+esc(p.name)+' · '+p.price+' VT</li>').join("");
@@ -5185,6 +5187,7 @@ function prepareShot(){
  const plan=planShot(state.items,weapon,id,type,multiple?1+2*multiple:1);
  if(!plan.ok)return plan;
  if(draft.shotActivate&&(!ownsSkill("armas-longo-alcance")||skillReq("armas-longo-alcance")))return {ok:false,error:"Ativar característica do projétil exige Armas de Longo Alcance."};
+ if(draft.shotActivate&&type==="Convencional")return {ok:false,error:"Projétil convencional da Funda não possui característica ativa."};
  if(draft.shotActivate&&type==="Perfurante")return {ok:false,error:"Perfurante causa dano convencional, sem característica ativa de Ruptura."};
  if(draft.shotActivate&&type==="Cravar"&&multiple)return {ok:false,error:"Cravar com Disparo Múltiplo: no playtest, somente o alvo principal pode receber Cravar. Resolva a combinação manualmente."};
  return {...plan,multiple,cost:Number(!!draft.shotActivate)+multiple,effect:draft.shotActivate?(projectileFamily(weapon)==="zarabatana"?"Envenenar":type):""};
@@ -5264,7 +5267,7 @@ function renderComposer(){
  const shots=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?shotChoices(state.items,selectedItem):[];
  const shotFields=projectileFamily(selectedItem)&&draft.mode==="armas"&&!draft.shieldRaise&&!throwingShield?'<label class="fp-form-field full">Projétil (consome '+(draft.multipleShotCost?1+2*Number(draft.multipleShotCost):1)+' ao rolar) '+select("shotChoice",[["","Selecione a munição"],...shots.map(x=>[x.id+"|"+x.type,x.label])],draft.shotChoice)+'</label>'+
  (ownsSkill("disparo-multiplo")&&!skillReq("disparo-multiplo")?'<label class="fp-form-field full">Disparo Múltiplo · Coragem (0 = não ativar) <input type="number" min="0" max="5" data-option="multipleShotCost" value="'+Number(draft.multipleShotCost||0)+'"></label><p class="fp-caption">+1E por Coragem, consumo de 3 + 2 por Coragem adicional; DE acumulada e alvos adicionais no comparador.</p>':"")+
- (ownsSkill("armas-longo-alcance")&&!skillReq("armas-longo-alcance")?'<label class="fp-checkline full"><input type="checkbox" data-option="shotActivate"'+(draft.shotActivate?' checked':'')+'> Ativar característica do projétil por 1 Coragem (Zarabatana: somente com dardo preparado)</label>':""):'';
+ (projectileFamily(selectedItem)!=="funda"&&ownsSkill("armas-longo-alcance")&&!skillReq("armas-longo-alcance")?'<label class="fp-checkline full"><input type="checkbox" data-option="shotActivate"'+(draft.shotActivate?' checked':'')+'> Ativar característica do projétil por 1 Coragem (Zarabatana: somente com dardo preparado)</label>':""):'';
  const carriedShield=state.items.find(it=>it.type==="escudo"&&it.equipped);
  const shieldRaiseChoice=isShared&&draft.mode==="armas"&&carriedShield&&!throwingShield&&!draft.maosLeves?
   '<label class="fp-checkline full"><input type="checkbox" data-option="shieldRaise"'+
