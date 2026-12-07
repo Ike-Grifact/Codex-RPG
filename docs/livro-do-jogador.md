@@ -2345,7 +2345,7 @@ Some os níveis de cada componente, inclusive manifestações repetidas. Element
 | Elemento | Nv. 1 | Nv. 2 | Nv. 3 | Nv. 4 |
 |---|---|---|---|---|
 | [Psique](../pericias/criar-item-de-foco-e-magia.html#psique) | **Pulso Psíquico:** manipula peso Leve e desloca 1 m. Cada pulso concentrado aumenta a categoria de peso e acrescenta 1 m. | **Mentalismo:** investiga informações, Perícias e conhecimentos. | **Ilusão:** altera a percepção. | — |
-| [Ar](../pericias/pericia-em-elemento-ar.html) | **Disparo de Vácuo:** empurra ou puxa até 4 m. | **Elevação:** levanta corpo Médio até 4 m. | **Rajada Direcionada:** duas rajadas ou uma com controle preciso da trajetória. | **Tornado:** movimento circular e vácuo; empurra ou puxa até 8 m, sem levantar automaticamente. |
+| [Ar](../pericias/pericia-em-elemento-ar.html) | **Disparo de Vácuo:** empurra ou puxa até 4 m. | **Elevação:** levanta corpo Médio a 4 m + 1 m por Êxito excedente ao Temor, se positivo. | **Rajada Direcionada:** duas rajadas ou uma com controle preciso da trajetória. | **Tornado:** movimento circular e vácuo; empurra ou puxa até 8 m, sem levantar automaticamente. |
 | [Fogo](../pericias/pericia-em-elemento-fogo.html) | **Queimar:** alvo único, dano convencional. | **Incendiar:** área 3 × 3 m. | **Incinerar:** dano ampliado à Integridade, área 3 × 3 m.* | **Derreter:** propriedade destrutiva superior, área 3 × 3 m.* |
 | [Água](../pericias/pericia-em-elemento-agua.html) | Dano convencional. | **Congelar ou Descongelar:** contém ou remove o congelamento; congelar não causa dano próprio. | **Cortar ou Derrubar:** aplica a propriedade escolhida.* | **Perfurar:** aplica perfuração.* |
 | [Terra](../pericias/pericia-em-elemento-terra.html) | **Prender ou Derrubar:** restringe pelo terreno ou derruba. | **Cravar, Deslocar ou Ruptura:** Ruptura aplica E + T à Integridade, sem ignorar a armadura. | **Sentido Sísmico:** percebe vibrações em até 18 × 18 m. | — |
@@ -2414,7 +2414,7 @@ Ressurreição — Psique Nv. 4 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (N
 | Nível | Manifestação | Aplicação |
 |---:|---|---|
 | 1 | Disparo de Vácuo | Empurrar ou puxar até 4 m. |
-| 2 | Elevação | Levantar um corpo Médio até 4 m. |
+| 2 | Elevação | Levantar um corpo Médio a uma altura base de 4 m, acrescentando 1 m por Êxito excedente ao Temor (E − T, se positivo), após superar a DE. |
 | 3 | Rajada Direcionada | Duas rajadas ou uma com controle preciso de direção, como em L. |
 | 4 | Tornado | Manifestação circular e vácuo; empurrar ou puxar até 8 m, sem levantar automaticamente. |
 

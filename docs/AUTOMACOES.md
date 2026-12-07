@@ -528,3 +528,5 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 06/12/2026 — Referência rápida das manifestações: tabela editorial no Livro do Jogador HTML e Markdown, nove elementos, links para os verbetes e parâmetros específicos em revisão. Nenhuma regra, custo ou automação alterada. Conferência estática de conteúdo e âncoras; validação visual pendente.
+
+07/12/2026 — Ar Nv. 2: altura de Elevação = 4 m + máx(0, E − T) m após superar a DE. IMPLEMENTADO editorialmente na revisão do Livro HTML/Markdown, verbete e descrição do catálogo do criador. NÃO IMPLEMENTADO/VALIDADO: cálculo automático de altura e aplicação integrada de queda; renderização e publicação pendentes. Sem alteração de outras manifestações.
