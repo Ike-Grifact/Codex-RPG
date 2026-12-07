@@ -577,3 +577,6 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 07/12/2026 — Ordem comercial e Item Obscuro
 **DEFINIDO — decisão autoral:** a fonte elemental de Trevas passa a chamar-se Item Obscuro, substituindo Item Amaldiçoado/Pedra Elemental de Trevas como nome de exibição. Preservar preço de 20 VT, elemento, habilitações, Carga/Mana experimental e registros históricos; nomes antigos aceitos na busca e no carregamento de fichas sem mudança de IDs. Mercador ordenado do maior ao menor preço total em VT em cada categoria e família selecionada, inclusive pacotes, viagens (distância informada), pedras e patrimônio; empate alfabético e ausência de preço ao final. Famílias mantidas como filtros e identificadas nos cartões da vista Todas. Nenhuma alteração de regras, preços, Foundry ou comparador. Validação isolada de ordenação e nomenclatura; navegador não validado.
+
+## 07/12/2026 — Correção da ordenação comercial
+**DEFINIDO — correção explícita do autor:** a ordem do Mercador é crescente, do menor ao maior preço em VT, substituindo a ordem decrescente registrada anteriormente. Aplica-se a todas as categorias, famílias, pacotes pelo preço total e transporte pelo valor calculado. Empates alfabéticos e itens sem preço ao final. Item Obscuro mantém nome e preço. Sem alteração de regras ou valores.

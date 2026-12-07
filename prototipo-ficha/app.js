@@ -2185,7 +2185,7 @@ function starterPackPlan(id,s=state,element="Fogo"){
 }
 function starterPackMarkup(){
  if(NPC_MODE||state.creationLocked)return "";
- const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].sort((a,b)=>(starterPackPlan(b.id,state,merchantView.packElement)?.price??b.price)-(starterPackPlan(a.id,state,merchantView.packElement)?.price??a.price)||a.name.localeCompare(b.name,"pt-BR"));
+ const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].sort((a,b)=>(starterPackPlan(a.id,state,merchantView.packElement)?.price??a.price)-(starterPackPlan(b.id,state,merchantView.packElement)?.price??b.price)||a.name.localeCompare(b.name,"pt-BR"));
  return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira, material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
  plans.map(p=>{
   const plan=starterPackPlan(p.id,state,merchantView.packElement),available=!!plan&&walletValue()>=plan.price&&!merchantResourceDraftChanged()&&!state.pending;
@@ -4688,8 +4688,8 @@ function merchantAmmoMix(it){
  return normalizeAmmoMix(Object.keys(m).length?m:{[types[0]]:types.length>1?10:20,...(types.length>1?{[types[1]]:10}:{})},row.ammoFamily);
 }
 function merchantSortPrice(a,b){
- const cost=it=>it.priceVT==null?-1:catalogPurchasePrice(it);
- return cost(b)-cost(a)||a.name.localeCompare(b.name,"pt-BR");
+ const missing=it=>it.priceVT==null;
+ return Number(missing(a))-Number(missing(b))||(missing(a)&&missing(b)?0:catalogPurchasePrice(a)-catalogPurchasePrice(b))||a.name.localeCompare(b.name,"pt-BR");
 }
 function merchantSearchMatches(it,query){
  const aliases=it.name==="Item Obscuro"?" Trevas Pedra Elemental Item Amaldiçoado":"";
@@ -4706,7 +4706,7 @@ function merchantMarkup(isWizard=false){
  const families=groups.length?'<nav class="fp-merchant-families" aria-label="Famílias">'+[["all","Todas"],...groups].map(([id,label])=>'<button type="button" class="fp-secondary" data-action="merchant-family" data-id="'+id+'" aria-pressed="'+(v.family===id)+'">'+esc(label)+'</button>').join("")+'</nav>':"";
  const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(it.externalPurchase||v.weight==="all"||equipmentWeight(it)===v.weight)&&merchantSearchMatches(it,v.query)&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
  .sort(merchantSortPrice);
- const filters='<p class="fp-muted">Ordem: maior para menor preço em VT · itens sem preço ao final.</p><div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
+ const filters='<p class="fp-muted">Ordem: menor para maior preço em VT · itens sem preço ao final.</p><div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
  const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Obscuro (20 VT fixos). Pedras da Alma: Leve, Média e Pesada; indisponíveis no nível 1. Componentes orgânicos de Veneno ainda sem preço definido.</small></div>':"";
  const firearmsNote=v.section==="armas"&&(v.family==="all"||v.family==="fogo")?'<div class="fp-merchant-note"><strong>Armas de fogo · playtest</strong><p>Os novos modelos usam os perfis experimentais do Livro. Compra respeita o Grau disponível; G5 permanece em consulta. Disparo, munições, recarga e efeitos destes modelos exigem resolução manual.</p><a href="../livro.html#perfis-marciais-playtest">Consultar regras de playtest</a></div>':"";
  const externalNote=v.section==="servicos"?'<div class="fp-merchant-note"><strong>Serviços e viagens</strong><p>Registre pagamentos sem acrescentar Carga. Para transporte, informe a distância.</p><label>Distância (km) <input type="number" min="1" max="10000" data-merchant-field="distance" value="'+v.distance+'"></label></div>':v.section==="patrimonio"?'<div class="fp-merchant-note">Aquisições patrimoniais são registradas no histórico de compras, sem Carga corporal ou criação automática de ficha.</div>':"";
