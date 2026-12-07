@@ -2192,9 +2192,14 @@ function starterPackPlan(id,s=state,element="Fogo"){
  if(s.trade.starterPackage||(id==="basic"&&s.trade.starterBasic))return null;
  return starterPackQuote(id,s,element);
 }
+function professionKitContentsMarkup(row){
+ if(row.kind!=="kit"||!row.kitContents?.length)return "";
+ const list=items=>'<ul class="fp-kit-components">'+items.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>';
+ return '<div class="fp-kit-components-block"><strong>Conteúdo do kit</strong>'+list(row.kitContents)+(row.kitExamples?.length?'<small>Exemplos de ferramentas (proposta de playtest):</small>'+list(row.kitExamples):"")+'<small>Preço e Carga do kit completo; não são compras separadas. Quantidades não especificadas.</small></div>';
+}
 function starterPackContentsMarkup(plan){
  if(!plan)return '<p class="fp-muted">Composição indisponível no catálogo.</p>';
- const line=row=>'<li><div><strong>'+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+'</div><span>'+(row.priceVT==null?'Sem preço avulso definido':row.priceVT+' VT avulso')+'</span></li>';
+ const line=row=>'<li><div><strong>'+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+professionKitContentsMarkup(row)+'</div><span>'+(row.priceVT==null?'Sem preço avulso definido':row.priceVT+' VT avulso')+'</span></li>';
  const basicRows=BASIC_PACK_CONTENTS.map(x=>{const row=CATALOG.find(c=>c.name===x.catalog&&!c.legacy);return {...row,...x};});
  const known=basicRows.reduce((n,row)=>n+Number(row.priceVT||0),0);
  return '<div class="fp-pack-contents"><h5>Conteúdo do pacote</h5>'+
@@ -4749,7 +4754,7 @@ function merchantMarkup(isWizard=false){
   const kit=selected.kitContainer?'<ul class="fp-merchant-kit">'+catalogPurchaseRows(selected).map(row=>'<li><span>'+esc(row.name)+'</span><b>'+row.priceVT+' VT</b></li>').join("")+'</ul>':"";
   const ammoFields=ammo?'<fieldset class="fp-merchant-ammo"><legend>Composição do lote (20 projéteis)</legend>'+ammoTypesFor(ammo.ammoFamily).map(t=>'<label>'+esc(t)+' <input type="number" min="0" max="20" data-merchant-ammo="'+esc(t)+'" value="'+(mix[t]||0)+'"></label>').join("")+'<small>'+ammoCount(mix)+'/20 escolhidos</small></fieldset>':"";
   const disabled=!can||price>balance||merchantResourceDraftChanged()||!!(ammo&&ammoCount(mix)!==20)||!!state.pending;
-  detail='<div class="fp-merchant-title">'+(codexItemIcon(selected)||codexIcon("status-inventario"))+'<div><h4>'+esc(selected.name)+'</h4><small>'+esc(equipmentDetails(selected))+'</small></div></div><p>'+esc(selected.description||"Consulte os requisitos de uso no verbete pertinente; aquisição não concede Perícia.")+'</p>'+kit+ammoFields+(preview?purchaseLoadMarkup(preview):"")+
+  detail='<div class="fp-merchant-title">'+(codexItemIcon(selected)||codexIcon("status-inventario"))+'<div><h4>'+esc(selected.name)+'</h4><small>'+esc(equipmentDetails(selected))+'</small></div></div><p>'+esc(selected.description||"Consulte os requisitos de uso no verbete pertinente; aquisição não concede Perícia.")+'</p>'+kit+professionKitContentsMarkup(selected)+ammoFields+(preview?purchaseLoadMarkup(preview):"")+
   '<div class="fp-merchant-price"><span>Preço total</span><strong>'+(can||selected.manualFirearm||selected.soulStone?price+" VT":"Em revisão")+'</strong></div>'+(can?'<p>Saldo após compra: <b>'+(balance-price)+' VT</b></p>':selected.soulStone?'<p>Indisponível na criação de nível 1.</p>':selected.manualFirearm?'<p>'+(selected.grade===5?'G5: somente consulta; acesso não definido.':'Compra disponível a partir do Marco de Grau '+selected.grade+'.')+'</p>':'<p>Campos pendentes; compra indisponível.</p>')+
   '<button type="button" class="fp-primary-btn" data-action="merchant-buy" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>'+(!can&&(selected.manualFirearm||selected.soulStone)?'Indisponível neste nível/Grau':!can?'Em revisão':price>balance?'VT insuficiente':merchantResourceDraftChanged()?'Confirme recursos':'Adquirir')+'</button>'+
   (["weapon","firearm","shield"].includes(selected.kind)?'<button type="button" class="fp-secondary" data-action="merchant-equip" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>Adquirir e empunhar</button>':"");

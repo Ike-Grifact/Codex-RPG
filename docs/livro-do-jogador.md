@@ -3738,3 +3738,26 @@ As Guerras de Sangue opuseram Luckers de Sangue a Luckers Puros, Humanos e Runa 
 
 #### Fixar Alma — terceira magia proibida revelada
 Fixar Alma — Psique + Sangue + Trevas + Sagrado, conjurados simultaneamente com Magus. Recarga uma Mana da Pedra da Alma ao extrair e fixar a alma de uma criatura viva orgânica Pequena; a criatura morre. É possível utilizar a própria energia anímica e o próprio Sangue, sofrendo 4 pontos de dano em si mesmo. Interpretação para playtest: esse custo repõe uma carga, é dano bruto (4 de dano, não 4 Vida), não gera marcas automaticamente. Níveis dos quatro componentes, teste, preparação e proteções aplicáveis ao custo próprio ainda em revisão. Fixar Alma é proibida pelo Tratado, sem exceção hospitalar; conhecer a fórmula não torna a prática legal.
+
+### Conteúdo dos kits de ferramentas
+
+Os kits são comprados como um conjunto. Preço e Carga permanecem os do catálogo, sem cobrança separada dos componentes. Os exemplos abaixo são propostas de playtest, não novos equipamentos avulsos; quantidades e efeitos não foram definidos por esta revisão.
+
+| Kit | Componentes registrados | Exemplos de ferramentas (propostos) |
+|---|---|---|
+| Kit de Alquimia | Vidraria; Utensílios simples de preparo | Frascos de preparo; Pipeta; Almofariz e pilão; Funil |
+| Kit de Couraria | Utensílios de costura e manutenção de couro | Agulhas de couro; Linha resistente; Sovela; Polidor de bordas |
+| Kit de Escrita | Papel ou pergaminho; Penas; Tinta; Acessórios de registro | — |
+| Kit de Medicina | Bandagens; Compressas; Linha; Agulha; Ervas medicinais | — |
+| Kit de Engenharia | Instrumentos portáteis de medição, marcação e pequenos ajustes | Régua; Esquadro; Compasso; Chave de ajuste |
+| Kit de Ferraria | Ferramentas leves de inspeção e manutenção | Limas; Escova metálica; Alicate; Pedra de afiar |
+| Kit de Carpintaria | Ferramentas leves de medição, traçado e acabamento | Régua; Esquadro; Lápis de marcação; Lixa |
+| Kit de Costura | Linha; Agulhas; Pequenos tecidos; Acessórios de costura | Dedal; Tesoura pequena |
+| Kit de Herbalismo | Recipientes; Tesouras pequenas; Utensílios de coleta | Potes de coleta; Pinça |
+| Kit de Cartografia | Papel para mapas; Pena; Régua; Instrumentos leves de marcação | Compasso de desenho |
+| Kit de Escalada | Utensílios leves de fixação e proteção | Cunhas; Mosquetões; Cordins |
+| Kit de Arrombamento | Ferramentas portáteis de fechadura | Gazuas; Tensores |
+| Kit de Caça | Linhas; Iscas; Apetrechos pequenos | — |
+| Kit de Acampamento | Acendedor; Cordéis; Utensílios leves | — |
+| Kit de Cozinha | Utensílios leves de preparo; Panela pequena; Talheres | — |
+| Kit de Explorador | Corda de 10 m; Pederneira com material para tochas; Lampião; Óleo para Lampião; Papel ou pergaminho; Tinta e pena | — |
