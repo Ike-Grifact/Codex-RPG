@@ -2158,6 +2158,7 @@ function debitTrade(price,preferred,s=state){
 }
 function releasedTradeLoad(price,s=state){return Math.max(0,Math.min(physicalWallet(s),Number(price)-(hasTradeSeal(s)?s.trade.seal:0)))/10;}
 const BASIC_PACK_ID="conjunto-basico-aprendiz";
+const BASIC_PACK_CONTENTS=["Pederneira","Material para tochas (quantidade não definida)","Corda de 10 m","Saco de dormir"];
 const BASIC_PACK={name:"Conjunto básico de viagem",kind:"adventurer",category:"pesado",grade:1,priceVT:5,properties:[],description:"PROPOSTO: conjunto compacto de 3 Cargas, com pederneira, materiais para tochas (quantidade não definida), corda de 10 m e saco de dormir. Não inclui outra mochila."};
 const STARTER_PACKS=[
  {id:"guerreiro",name:"Guerreiro",items:["Espada Longa","Armadura Média","Punhal"],price:22,icon:"arma-espada"},
@@ -2183,15 +2184,24 @@ function starterPackPlan(id,s=state,element="Fogo"){
  const price=rows.reduce((n,row)=>n+row.priceVT,0)+(basic?5:0);
  return {pack,basic,entries,rows,price,added:rows.reduce((n,row)=>n+Number(row.load||0),0)+(basic?3:0)};
 }
+function starterPackContentsMarkup(plan){
+ if(!plan)return '<p class="fp-muted">Composição indisponível no catálogo.</p>';
+ const line=row=>'<li><div><strong>'+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+'</div><span>'+row.priceVT+' VT</span></li>';
+ return '<div class="fp-pack-contents"><h5>Conteúdo do pacote</h5>'+
+ (plan.basic?'<div class="fp-pack-basic"><div class="fp-pack-basic-title"><strong>Conjunto básico de viagem</strong><span>5 VT · 3 Cargas</span></div><ul>'+BASIC_PACK_CONTENTS.map(name=>'<li>'+esc(name)+'</li>').join("")+'</ul><small>Conjunto compacto; não inclui outra mochila.</small></div>':'<p class="fp-muted">Conjunto básico já adquirido; não será cobrado novamente.</p>')+
+ (plan.rows.length?'<ul class="fp-pack-items">'+plan.rows.map(line).join("")+'</ul>':'')+
+ '<div class="fp-pack-total"><strong>Total do pacote</strong><strong>'+plan.price+' VT · '+pad(plan.added)+' Cargas</strong></div></div>';
+}
 function starterPackMarkup(){
  if(NPC_MODE||state.creationLocked)return "";
  const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].sort((a,b)=>(starterPackPlan(a.id,state,merchantView.packElement)?.price??a.price)-(starterPackPlan(b.id,state,merchantView.packElement)?.price??b.price)||a.name.localeCompare(b.name,"pt-BR"));
  return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira, material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
  plans.map(p=>{
   const plan=starterPackPlan(p.id,state,merchantView.packElement),available=!!plan&&walletValue()>=plan.price&&!merchantResourceDraftChanged()&&!state.pending;
-  const names=p.id==="arqueiro"?"Arco Curto, Aljava Pequena, 20 flechas, Armadura Leve":p.items.join(", ");
+  const preview=plan||starterPackPlan(p.id,{...state,trade:{...state.trade,starterPackage:"",starterBasic:p.id==="basic"?false:state.trade.starterBasic}},merchantView.packElement);
+  const names=p.id==="basic"?"Pederneira, material para tochas, corda, saco de dormir":preview?.entries.map(x=>x.kitContainer?x.name+" + "+x.kitContainer+" + 20 projéteis":x.name).join(", ")||p.items.join(", ");
   const after=plan?loadUsed()+plan.added-releasedTradeLoad(plan.price):0;
-  return '<details class="fp-wiz-shop-item fp-shop-compact"'+(p.id==="conjurador"&&merchantView.openPack?' open':'')+'><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(plan?plan.price:p.price)+' VT</b></summary><div class="fp-shop-expand">'+
+  return '<details class="fp-wiz-shop-item fp-shop-compact"'+(p.id==="conjurador"&&merchantView.openPack?' open':'')+'><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(plan?plan.price:p.price)+' VT</b></summary><div class="fp-shop-expand">'+starterPackContentsMarkup(preview)+
    (plan?'<p>Inclui '+(plan.basic?"o conjunto básico":"somente os itens de profissão (básico já adquirido)")+'. Saldo após compra: '+(walletValue()-plan.price)+' VT. '+(p.id==="conjurador"?"Pedra avulsa, sem suporte; preço experimental da mesa. ":"")+'Carga estimada: '+pad(after)+' / '+capacity()+' Cargas'+(after>=capacity()?' · Sobrecarga':'')+'. Distribuição entre corpo e mochila deve ser conferida.</p>':'<p>Pacote já escolhido, básico adquirido ou composição indisponível.</p>')+
    (p.id==="conjurador"?'<label>Elemento da pedra <select data-merchant-field="packElement">'+STONE_FOR_SALE.map(([el])=>'<option value="'+esc(el)+'"'+(merchantView.packElement===el?' selected':'')+'>'+esc(el)+' · '+merchantStoneRow(el).priceVT+' VT</option>').join("")+'</select></label>':"")+
    '<button type="button" data-action="wizard-buy-starter-pack" data-pack="'+esc(p.id)+'"'+(available?'':' disabled')+'>Adquirir pacote</button></div></details>';
@@ -4611,7 +4621,7 @@ const MERCHANT_GROUPS={
  armas:[["espadas","Espadas"],["adagas","Adagas e facas"],["martelos","Martelos e maças"],["machados","Machados"],["hastes","Lanças e hastes"],["cajados","Cajados e bastões"],["arcos","Arcos"],["bestas","Bestas"],["fogo","Armas de fogo"],["arremesso","Arremesso"],["punhos","Luvas e punhos"],["chicotes","Chicotes"],["distancia","Outras de longo alcance"],["outros","Outras armas"]],
  municao:[["arco-curto","Arco Curto"],["arco-longo","Arco Longo"],["besta-1m","Bestas de uma mão"],["besta-2m","Bestas de duas mãos e Pesada"],["zarabatana","Zarabatana"],["fogo","Armas de fogo"],["funda","Fundas"]],
  servicos:[["contratacao","Contratação e hospedagem"],["viagem","Transporte"],["aluguel","Aluguel"]],
- sobrevivencia:[["transporte","Transporte e armazenamento"],["luz","Iluminação e fogo"],["acampamento","Acampamento e descanso"],["alimentacao","Alimentação e água"],["exploracao","Exploração e travessia"],["escrita","Escrita e registros"]]
+ sobrevivencia:[["descanso","Descanso"],["alimentacao","Alimentação"],["exploracao","Exploração"]]
 };
 const merchantText=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function merchantLocation(it){
@@ -4628,7 +4638,7 @@ function merchantLocation(it){
   return ["armas",f==="armas-outros"?"outros":f];
  }
  if(k==="kit"||k==="adventurer"){
-  const g=/mochila|bolsa|frasco/.test(n)?"transporte":/tocha|lampiao|pederneira/.test(n)?"luz":/saco de dormir|tenda|cobertor|acampamento/.test(n)?"acampamento":/cantil|racao|cozinha/.test(n)?"alimentacao":/corda|gancho|escalada|explorador|caca|cartografia/.test(n)?"exploracao":/papel|pergaminho|tinta|escrita/.test(n)?"escrita":"";
+  const g=/saco de dormir|tenda|cobertor|acampamento/.test(n)?"descanso":/cantil|racao|cozinha/.test(n)?"alimentacao":/mochila|bolsa|frasco|tocha|lampiao|pederneira|corda|gancho|escalada|explorador|caca|cartografia|papel|pergaminho|tinta|escrita/.test(n)?"exploracao":"";
   return g?["sobrevivencia",g]:["oficios","all"];
  }
  return ["oficios","all"];
@@ -4676,7 +4686,7 @@ function merchantExternalRows(){
  ...[["Cavalo",100],["Moradia simples",30000],["Animal exótico raro",30000],["Montaria voadora",30000],["Veículo",60000]].map(([name,price])=>row(name,price,"patrimonio","all","Registro patrimonial; sem Carga corporal ou concessão automática de ficha."))
  ];
 }
-function merchantConsultationRows(){return [{name:"Componentes orgânicos de Veneno",kind:"focus",elementalStone:true,element:"veneno",category:"pendente",grade:1,priceVT:null,status:"PENDENTE",description:"Ervas, bolsas de peçonha e insetos servem de fonte; preço, quantidade e Carga não definidos."},...["Baioneta","Mira","Silenciador"].map((name,i)=>({name,kind:"accessory",ammoFamily:"fogo",category:"pendente",grade:1,priceVT:[3,5,5][i],status:"PENDENTE",description:"Acessório de playtest manual. Preço candidato recuperado; Carga e automação ainda não definidas. Consulte o Livro do Jogador."}))];}
+function merchantConsultationRows(){return [{name:"Componentes orgânicos de Veneno",kind:"focus",elementalStone:true,element:"veneno",category:"leve",grade:1,load:1,priceVT:3,properties:[],status:"EXPERIMENTAL",description:"Fonte orgânica de Veneno: ervas, bolsas de peçonha ou insetos. Preço definido: 3 VT. Referência de playtest: 1 Carga e 1 Mana Elemental; quantidade física e capacidade definitiva em revisão. Não concede Perícia."},...["Baioneta","Mira","Silenciador"].map((name,i)=>({name,kind:"accessory",ammoFamily:"fogo",category:"pendente",grade:1,priceVT:[3,5,5][i],status:"PENDENTE",description:"Acessório de playtest manual. Preço candidato recuperado; Carga e automação ainda não definidas. Consulte o Livro do Jogador."}))];}
 function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"&&it.name!=="Bandoleira"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s)),merchantStoneRow("Trevas",s),...merchantSoulRows(),...merchantFirearmRows(),...merchantManualAmmoRows(),...merchantFundaRows(),...merchantExternalRows(),...merchantConsultationRows()];}
 function merchantEntry(name){const canonical=["Pedra Elemental de Trevas (Item Amaldiçoado)","Pedra Elemental de Trevas","Item Amaldiçoado"].includes(name)?"Item Obscuro":name;return merchantRows().find(x=>x.name===canonical)||null;}
 function merchantAvailable(it,s=state){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&(!it.manualFirearm||it.grade<=merchantGradeLimit(s))&&(!it.soulStone||s.level>1)&&catalogPurchaseRows(it).length>0;}
@@ -4707,7 +4717,7 @@ function merchantMarkup(isWizard=false){
  const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(it.externalPurchase||v.weight==="all"||equipmentWeight(it)===v.weight)&&merchantSearchMatches(it,v.query)&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
  .sort(merchantSortPrice);
  const filters='<p class="fp-muted">Ordem: menor para maior preço em VT · itens sem preço ao final.</p><div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
- const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Obscuro (20 VT fixos). Pedras da Alma: Leve, Média e Pesada; indisponíveis no nível 1. Componentes orgânicos de Veneno ainda sem preço definido.</small></div>':"";
+ const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preços comuns e 1 Carga/1 Mana são referências de playtest; fontes com preço fixado seguem seus valores próprios.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Obscuro (20 VT fixos). Pedras da Alma: Leve, Média e Pesada; indisponíveis no nível 1. Componentes orgânicos de Veneno: 3 VT fixos.</small></div>':"";
  const firearmsNote=v.section==="armas"&&(v.family==="all"||v.family==="fogo")?'<div class="fp-merchant-note"><strong>Armas de fogo · playtest</strong><p>Os novos modelos usam os perfis experimentais do Livro. Compra respeita o Grau disponível; G5 permanece em consulta. Disparo, munições, recarga e efeitos destes modelos exigem resolução manual.</p><a href="../livro.html#perfis-marciais-playtest">Consultar regras de playtest</a></div>':"";
  const externalNote=v.section==="servicos"?'<div class="fp-merchant-note"><strong>Serviços e viagens</strong><p>Registre pagamentos sem acrescentar Carga. Para transporte, informe a distância.</p><label>Distância (km) <input type="number" min="1" max="10000" data-merchant-field="distance" value="'+v.distance+'"></label></div>':v.section==="patrimonio"?'<div class="fp-merchant-note">Aquisições patrimoniais são registradas no histórico de compras, sem Carga corporal ou criação automática de ficha.</div>':"";
  const selected=rows.find(x=>x.name===v.selected)||rows[0]||null;

@@ -1210,7 +1210,7 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 | Focos especiais | Elementos e fontes |
 |---|---|
 | Pedra da Alma | Sangue e Psique; sem recarga natural |
-| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
+| Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos · 3 VT |
 | Itens Obscuros | Trevas: 20 VT |
 
 Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
