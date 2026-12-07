@@ -1912,12 +1912,22 @@ function codexItemIconId(item){
   if(/media|medio/.test(name)||item.weight==="medio")return "armadura-media";
   return "armadura-leve";
  }
- if(type==="focus"||type==="foco")return "magia-foco";
+ if(type==="focus"||type==="foco"){
+  if(item.soulStone||/pedra da alma/.test(name))return "fonte-alma";
+  const el=magicElementId(item.element)||(/item obscuro|amaldicoado|trevas/.test(name)?"trevas":/veneno/.test(name)?"veneno":"");
+  return ({vento:"fonte-ar",agua:"fonte-agua",fogo:"fonte-fogo",terra:"fonte-terra",sagrado:"fonte-sagrado",veneno:"fonte-veneno",trevas:"fonte-trevas"})[el]||"magia-foco";
+ }
+ const exact={"carruagem comum":"viagem-carruagem-comum","carruagem confortavel":"viagem-carruagem-confortavel","carruagem voadora":"viagem-carruagem-voadora","veiculo voador":"viagem-veiculo-voador","veiculo":"patrimonio-veiculo","cavalo":"patrimonio-cavalo","aluguel de cavalo":"patrimonio-cavalo","montaria voadora":"patrimonio-montaria-voadora","animal exotico raro":"patrimonio-animal-raro","moradia simples":"patrimonio-moradia","pernoite em estalagem":"servico-estalagem","diaria de servico especializado":"servico-contratacao","contratacao por um ano":"servico-contratacao"};
+ if(exact[name]&&(item.externalPurchase||type==="asset"||type==="service"))return exact[name];
+ const kits=["kit-ferraria","kit-alquimia","kit-medicina","kit-arrombamento","kit-cartografia","kit-couraria","kit-carpintaria","kit-engenharia","kit-costura","kit-herbalismo","kit-escrita","kit-escalada","kit-caca","kit-acampamento","kit-cozinha","kit-explorador"];
+ const kitId=name.replace(/^kit de /,"kit-");
+ if(kits.includes(kitId))return kitId;
  if(type==="weapon"||type==="firearm"||type==="arma"){
   if(/punho|luva|soqueira|manopla/.test(name))return "arma-punhos";
   if(/arco/.test(name))return "arma-arco";
   if(/besta|balestra/.test(name))return "arma-besta";
-  if(/revolver|pistola|mosquete|rifle|metralhadora|escopeta/.test(name))return "arma-pistola";
+  const firearmIcon=[[/lanca.granadas/,"equip-lanca-granadas"],[/bacamarte/,"equip-bacamarte"],[/revolver/,"equip-revolver"],[/pistola/,"equip-pistola"],[/mosquete/,"equip-mosquete"],[/fuzil|rifle/,"equip-fuzil"],[/metralhadora/,"equip-metralhadora"],[/escopeta|doze/,"equip-escopeta"]].find(([pattern])=>pattern.test(name));
+  if(firearmIcon)return firearmIcon[1];
   if(/lanca|azagaia|naginata|cajado|bastao/.test(name))return "arma-lanca";
   if(/machado|machadinha/.test(name))return "arma-machado";
   if(/montante/.test(name))return "arma-montante";
@@ -2199,7 +2209,7 @@ function professionKitContentsMarkup(row){
 }
 function starterPackContentsMarkup(plan){
  if(!plan)return '<p class="fp-muted">Composição indisponível no catálogo.</p>';
- const line=row=>'<li><div><strong>'+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+professionKitContentsMarkup(row)+'</div><span>'+(row.priceVT==null?'Sem preço avulso definido':row.priceVT+' VT avulso')+'</span></li>';
+ const line=row=>'<li><div><strong>'+codexItemIcon(row)+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+professionKitContentsMarkup(row)+'</div><span>'+(row.priceVT==null?'Sem preço avulso definido':row.priceVT+' VT avulso')+'</span></li>';
  const basicRows=BASIC_PACK_CONTENTS.map(x=>{const row=CATALOG.find(c=>c.name===x.catalog&&!c.legacy);return {...row,...x};});
  const known=basicRows.reduce((n,row)=>n+Number(row.priceVT||0),0);
  return '<div class="fp-pack-contents"><h5>Conteúdo do pacote</h5>'+
