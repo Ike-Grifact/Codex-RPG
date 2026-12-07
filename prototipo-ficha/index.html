@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261204-marcial-consulta-final">
+  <link rel="stylesheet" href="./styles.css?v=20261207-mercador">
   <script src="./catalog.js?v=20261206-compra-focos" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261207-conjuracao-modular" defer></script>
+  <script src="./app.js?v=20261207-mercador" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -464,8 +464,8 @@
         <div class="fp-inventory-pane" data-inventory-pane="shop" hidden>
 <details class="fp-inventory-store" id="inventory-shop-details">
           <summary><span>Mercado e compras</span><small>Comprar equipamento, pedras elementais ou simular fabricação</small></summary>
-          <div class="fp-inventory-store-content">
-            <div class="fp-trade-shop">
+          <div class="fp-inventory-store-content"><label>Mercadoria preferencial após o selo <select id="merchant-preferred" data-wizard-trade-preferred></select></label><div id="merchant-market"></div>
+            <div hidden aria-hidden="true"><div class="fp-trade-shop">
             <h4>Comprar equipamento G1</h4>
             <div class="fp-equip-filters fp-trade-filters">
               <label>Tipo <select id="trade-shop-type" data-trade-shop-type aria-label="Filtrar compras por tipo"></select></label>
@@ -478,7 +478,7 @@
               <button type="button" class="fp-primary-btn" data-action="trade-buy">Comprar por VT</button><button type="button" class="fp-secondary" data-action="trade-buy-equip">Comprar e empunhar</button>
             </div>
             <div id="trade-purchase-load" class="fp-trade-load-preview" aria-live="polite"><small>Escolha um equipamento para visualizar a carga após a compra.</small></div>
-            <small>Preços e alcances sugeridos para playtest. Para comprar um foco pronto, selecione o modelo, confirme o elemento e o preço total com a mesa. A compra usa o saldo real e registra o item no inventário.</small>
+            <small>Controle legado oculto, mantido para compatibilidade; a aquisição ocorre no Mercador.</small>
           </div>
           <div class="fp-trade-shop" id="stone-shop" aria-label="Pedras elementais">
             <h4>Pedras Elementais — compra por VT restante</h4>
@@ -489,13 +489,13 @@
               <label>Preço especial: 3× comum (automático) <input type="number" id="stone-price-rare" min="1" max="9999" placeholder="3× preço comum" readonly aria-label="Preço especial calculado automaticamente"></label>
               <button type="button" class="fp-primary-btn" data-action="stone-buy" id="stone-buy">Comprar pedra com VT</button>
             </div>
-            <small>Preços preenchidos pela mesa são <strong>EXPERIMENTAIS, não oficiais</strong>. A compra usa o saldo e a preferência de pagamento do comércio. A pedra adquirida fica registrada em compras, sem efeito mágico ou carga física automáticos até haver regra.</small>
+            <small>Preços preenchidos pela mesa são <strong>EXPERIMENTAIS, não oficiais</strong>. A compra usa o saldo e a preferência de pagamento do comércio. Novas pedras são registradas no inventário; registros anteriores são preservados.</small>
             
-          </div>
-            <div class="fp-inventory-store-focus"><div class="fp-trade-shop-grid">
+          </div></div>
+            <details class="fp-inventory-store-focus"><summary>Simulação de fabricação (legado)</summary><div class="fp-trade-shop-grid">
           <label>Modelo de foco G1 (simulação; fabricação com Artesão) <select id="focus-test-model"><option value="Foco de Magia Leve G1">Foco de Magia Leve G1</option></select></label>
           <button type="button" class="fp-secondary fp-small-btn" data-action="focus-test">+ Simular foco escolhido</button>
-        </div></div>
+        </div></details>
           </div>
         </details>
         </div>

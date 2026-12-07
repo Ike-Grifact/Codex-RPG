@@ -2291,3 +2291,25 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 /* Metadados de aquisição antes dos efeitos; um só fluxo de rolagem no inspetor. */
 .fp-gene-float-detail .fp-gene-skill-meta,.fp-gene-detail .fp-gene-skill-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;padding:11px;margin:10px 0 14px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep)}
 .fp-gene-skill-meta>div{min-width:0}.fp-gene-skill-meta .fp-gene-meta-wide{grid-column:1/-1}.fp-gene-skill-meta dt{margin:0 0 3px}.fp-gene-skill-meta dd{overflow-wrap:anywhere;line-height:1.5}.fp-gene-table-wrap{overflow-x:auto;margin:8px 0 12px}.fp-gene-guide-table{width:100%;border-collapse:collapse;font-size:11px;color:var(--fp-text);text-align:left}.fp-gene-guide-table :is(th,td){padding:7px 5px;border-bottom:1px solid var(--fp-stroke)}.fp-gene-guide-table th{color:var(--fp-gold);font-weight:700}.fp-gene-player-benefits a,.fp-gene-player-note a{color:var(--fp-gold)}
+
+/* Mercador do Codex — uma interface, aquisição direta, famílias internas. */
+.fp-merchant{border:1px solid var(--fp-stroke);border-radius:12px;padding:14px;background:var(--fp-deep);color:var(--fp-text);display:grid;gap:13px;min-width:0}
+.fp-merchant-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--fp-stroke);padding-bottom:10px}
+.fp-merchant-header h3,.fp-merchant-title h4{margin:3px 0;color:var(--fp-gold)}
+.fp-merchant-balance{display:grid;text-align:right;gap:2px;color:var(--fp-muted)}.fp-merchant-balance strong,.fp-merchant-price strong{color:var(--fp-gold);font-size:1.35rem}
+.fp-merchant-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.fp-merchant-categories button{display:grid;justify-items:center;align-content:center;min-height:70px;gap:4px;padding:7px;border:1px solid var(--fp-stroke);background:var(--fp-raised);color:var(--fp-text);border-radius:7px;cursor:pointer;font:inherit;font-size:12px;overflow-wrap:anywhere}
+.fp-merchant-categories button img{width:30px;height:30px;object-fit:contain}
+.fp-merchant button[aria-pressed="true"]{border-color:var(--fp-gold);box-shadow:inset 0 0 0 1px var(--fp-gold)}
+.fp-merchant-families{display:flex;flex-wrap:wrap;gap:6px}.fp-merchant-families button{font-size:12px}
+.fp-merchant-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.fp-merchant-filters label{display:grid;gap:4px;flex:1 1 120px;font-size:12px;color:var(--fp-muted)}.fp-merchant-filters .fp-merchant-check{display:flex;align-items:center;flex:0 1 auto}
+.fp-merchant input,.fp-merchant select{max-width:100%;min-width:0}.fp-merchant-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.fp-merchant-list{min-width:0;max-height:530px;overflow:auto;display:grid;gap:5px;align-content:start}.fp-merchant-list h5{color:var(--fp-gold);margin:8px 0 2px;font-size:12px}
+.fp-merchant-item{display:flex;align-items:center;text-align:left;gap:8px;padding:9px;background:var(--fp-raised);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:7px;cursor:pointer;min-width:0;width:100%}
+.fp-merchant-item img,.fp-merchant-title img{width:34px;height:34px;object-fit:contain;flex:none}.fp-merchant-item span{display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}.fp-merchant-item small{font-size:11px;color:var(--fp-muted)}.fp-merchant-item b{white-space:nowrap;color:var(--fp-gold);font-size:12px}.fp-merchant-item.is-unavailable{opacity:.65}
+.fp-merchant-detail,.fp-merchant-note{background:var(--fp-raised);border:1px solid var(--fp-stroke);padding:12px;border-radius:8px;display:grid;gap:9px;min-width:0}.fp-merchant-detail p,.fp-merchant-note p{margin:0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.fp-merchant-title{display:flex;align-items:center;gap:9px}.fp-merchant-title img{width:42px;height:42px}.fp-merchant-price{display:flex;justify-content:space-between;align-items:center}
+.fp-merchant-kit,.fp-merchant-owned ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}.fp-merchant-kit li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--fp-stroke);font-size:12px;padding:5px 0}
+.fp-merchant-ammo{border:1px solid var(--fp-stroke);border-radius:6px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;min-width:0}.fp-merchant-ammo label{display:grid;gap:3px;font-size:11px}.fp-merchant-ammo input,.fp-merchant-note input{max-width:88px}.fp-merchant-ammo small{flex-basis:100%}
+.fp-merchant-owned{border-top:1px solid var(--fp-stroke);padding-top:8px}.fp-merchant-owned li{font-size:12px;color:var(--fp-muted);padding:4px}.fp-merchant-owned summary{cursor:pointer;color:var(--fp-gold)}
+@media(max-width:700px){.fp-merchant{padding:9px}.fp-merchant-layout{grid-template-columns:minmax(0,1fr)}.fp-merchant-list{max-height:330px}.fp-merchant-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.fp-merchant-item small{font-size:10px}.fp-merchant-item{padding:7px}}
