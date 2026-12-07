@@ -2058,6 +2058,7 @@ function equipmentMatches(item,family,weight){
 }
 function equipmentDetails(item){
  const kind=item.kind||item.type;
+ if(item.externalPurchase)return item.rate?item.rate+" VT/km":"Sem Carga corporal";
  const weight=equipmentWeightName(equipmentWeight(item));
  const p=item.properties||[];
  const info=[weight];
@@ -2069,6 +2070,8 @@ function equipmentDetails(item){
  }else if(kind==="shield"||kind==="escudo")info.push("Integridade "+(kind==="escudo"?shieldIntegrityDisplay(item).max:(item.integrity?.max??item.max??0))+(kind==="escudo"&&shieldMasteryActive(item)?" (+1 Maestria)":""));
  if(item.range>0)info.push("Alcance "+item.range+" m");
  if(item.kitContainer)info.push("Kit: "+item.kitContainer+" + 20 projéteis");
+ if(item.manualAmmoLoad)info.push(item.packSize+" unidades · controle manual");
+ if(kind==="container"&&!item.ammoRole&&item.storageCapacity)info.push("Capacidade "+item.storageCapacity+" · controle manual");
  if(item.ammoRole==="container")info.push((item.ammoMix?ammoCount(item.ammoMix)+"/":"")+"20 projéteis");
  if(item.ammoRole==="supply"&&item.ammoMix)info.push(ammoCount(item.ammoMix)+" projéteis");
  if(p.length)info.push(p.join(" · "));
@@ -2256,7 +2259,7 @@ function effectiveWeaponRange(item,skills=allOwnedSkills()){
  const weight=entry.category==="muito-leve"?"muito_leve":entry.category==="muito-pesado"?"extremo":entry.category==="pesado"?"alto":entry.category==="medio"?"medio":"leve";
  return normalizeItem({name:entry.name,type,weight,category:entry.category,grade:entry.grade,qty:1,
   max:entry.integrity?.max||0,hp:entry.integrity?.value||0,equipped:false,
-  ammoRole:entry.ammoRole,ammoFamily:entry.ammoFamily,ammoTypes:entry.ammoTypes,ammoLotWeight:entry.ammoLotWeight,ammoMix:entry.ammoMix,position:entry.position,hands:entry.hands,
+  manualAmmoLoad:entry.manualAmmoLoad,ammoRole:entry.ammoRole,ammoFamily:entry.ammoFamily,ammoTypes:entry.ammoTypes,ammoLotWeight:entry.ammoLotWeight,ammoMix:entry.ammoMix,position:entry.position,hands:entry.hands,
   die:entry.die||0,range:entry.range||0,priceVT:entry.priceVT||0,properties:entry.properties||[],
   element:entry.element||"",elementalStone:!!entry.elementalStone,firearm:entry.kind==="firearm",catalogId:entry.name,
   durability:entry.durability?.value||0,durabilityMax:entry.durability?.max||0,
@@ -2653,7 +2656,7 @@ function normalize(v){
    .filter(x=>x&&STONE_CATALOG.some(row=>row[0]===x.element))
    .map(x=>({element:x.element,price:clamp(Math.floor(x.price||0),0,10000)})):[];
   s.trade.purchases=Array.isArray(rawTrade.purchases)?rawTrade.purchases.slice(0,150).filter(x=>x&&typeof x.name==="string")
-   .map(x=>({name:x.name.slice(0,90),price:clamp(Math.floor(x.price||0),0,99999)})):[];
+   .map(x=>({name:x.name.slice(0,90),price:clamp(Math.floor(x.price||0),0,600000)})):[];
  }
  s.elementalCrystal={element:String(v.elementalCrystal?.element||"").slice(0,30),
   quantity:clamp(Math.floor(v.elementalCrystal?.quantity??(ownsSkill("criar-item-foco-magia",s)?1:0)),0,1)};
@@ -2682,7 +2685,7 @@ function normalize(v){
 function projectileFamily(weapon){
  if(!weapon)return "";
  const n=String(weapon.name||"").toLowerCase();
- return /^arco curto/.test(n)?"arco-curto":/^arco longo/.test(n)?"arco-longo":/^besta de uma mão/.test(n)?"besta-1m":/^besta de duas mãos|^besta pesada/.test(n)?"besta-2m":/^zarabatana/.test(n)?"zarabatana":"";
+ return /^arco curto/.test(n)?"arco-curto":/^arco longo/.test(n)?"arco-longo":/^besta de uma mão/.test(n)?"besta-1m":/^besta de duas mãos|^besta pesada/.test(n)?"besta-2m":/^zarabatana/.test(n)?"zarabatana":/^funda$/.test(n)?"funda":"";
 }
 function shotChoices(items,weapon){
  const family=projectileFamily(weapon);
@@ -2698,7 +2701,7 @@ function planShot(items,weapon,id,type,count=1){
  const next=items.map(x=>x.id===id?{...x,ammoMix:{...x.ammoMix,[type]:Number(x.ammoMix[type])-count}}:x);
  return {ok:true,items:next,shot:{id,type,count,remaining:choice.n-count}};
 }
-function ammoTypesFor(family){return family==="zarabatana"?["Dardo"]:family==="arco-longo"?["Cortante","Perfurante","Cravar"]:["Cortante","Perfurante"];}
+function ammoTypesFor(family){return family==="funda"?["Convencional"]:family==="zarabatana"?["Dardo"]:family==="arco-longo"?["Cortante","Perfurante","Cravar"]:["Cortante","Perfurante"];}
 function ammoCount(mix={}){return Object.values(mix||{}).reduce((n,x)=>n+Math.max(0,Math.floor(Number(x)||0)),0);}
 function normalizeAmmoMix(mix,family){
  const result={};let room=20;
@@ -2711,6 +2714,7 @@ function moveAmmoMix(source,dest,types){
  return {from,to,moved:ammoCount(source)-ammoCount(from)};
 }
 function chooseAmmoMix(family){
+ if(family==="funda")return {Convencional:20};
  if(family==="zarabatana")return {Dardo:20};
  const answer=prompt(family==="arco-longo"?"Lote de 20 flechas. Quantas Cortantes? Depois escolha Cravar e Perfurante (0 a 20).":"Lote de 20 projéteis. Quantos Cortantes? O restante será Perfurante (0 a 20).","10");
  if(answer===null)return null;
@@ -2721,7 +2725,7 @@ function chooseAmmoMix(family){
 }
 function catalogPurchaseRows(entry){
  if(!entry.kitContainer)return [entry];
- const container=CATALOG.find(x=>x.name===entry.kitContainer),ammo=CATALOG.find(x=>x.name===entry.kitAmmo);
+ const container=CATALOG.find(x=>x.name===entry.kitContainer)||merchantFundaRows().find(x=>x.name===entry.kitContainer),ammo=CATALOG.find(x=>x.name===entry.kitAmmo)||merchantFundaRows().find(x=>x.name===entry.kitAmmo);
  return container&&ammo?[entry,container,ammo]:[];
 }
 function catalogPurchasePrice(entry){return catalogPurchaseRows(entry).reduce((n,x)=>n+Number(x.priceVT||0),0);}
@@ -2781,13 +2785,13 @@ function normalizeItem(it={}){
   g4ElementalMode:it.g4ElementalMode==="immunity"?"immunity":"resistances",
   catalogId:String(it.catalogId||"").slice(0,90),category:type==="armadura"&&["muito-leve","muito_leve"].includes(it.category)?"leve":String(it.category||"").slice(0,20),
   die:[6,10,12].includes(Number(it.die))?Number(it.die):0,range:clamp(Math.floor(it.range||0),0,1000),
-  priceVT:clamp(Math.floor(it.priceVT||0),0,10000),
+  priceVT:clamp(Math.floor(it.priceVT||0),0,100000),
   properties:Array.isArray(it.properties)?it.properties.filter(x=>typeof x==="string").slice(0,6):[],
   firearm:!!it.firearm,element:String(it.element||"").slice(0,40),
   elementalStone:type==="foco"&&!!it.elementalStone,focusSupportId:type==="foco"&&it.elementalStone?String(it.focusSupportId||"").slice(0,80):"",
   focusCharges:type==="foco"?clamp(Math.floor(it.focusCharges??focusCapacity(it)),0,focusCapacity(it)):0,
   durability:clamp(Math.floor(it.durability||0),0,999),durabilityMax:clamp(Math.floor(it.durabilityMax||0),0,999),
-  packSize:clamp(Math.floor(it.packSize||0),0,99),ammoRemaining:clamp(Math.floor(it.ammoRemaining??it.packSize??0),0,99),
+  manualAmmoLoad:it.manualAmmoLoad===.5?.5:0,packSize:clamp(Math.floor(it.packSize||0),0,99),ammoRemaining:clamp(Math.floor(it.ammoRemaining??it.packSize??0),0,clamp(Math.floor(it.packSize||0),0,99)),
   ammoRole:["container","supply"].includes(it.ammoRole)?it.ammoRole:"",ammoFamily:String(it.ammoFamily||"").slice(0,40),ammoTypes:it.ammoRole?ammoTypesFor(it.ammoFamily):[],ammoLotWeight:[.0125,.125].includes(Number(it.ammoLotWeight))?Number(it.ammoLotWeight):0,ammoMix:it.ammoRole?normalizeAmmoMix(it.ammoMix,it.ammoFamily):null,
   storageCapacity:it.ammoRole==="container"?20:clamp(Math.floor(it.storageCapacity||0),0,99),description:String(it.description||"").slice(0,330)}; // Lotes/consumo manuais.
 }
@@ -3162,7 +3166,7 @@ function validBodyChange(it,pos){const items=state.items.map(x=>x===it?{...x,pos
 function itemLoad(it){
  if(it.type==="escudo"&&it.shieldGrounded)return 0;
  if(it.catalogId===BASIC_PACK_ID)return 3*it.qty; // Escudo caído não ocupa a carga do personagem.
- const regular=it.ammoRole==="supply"?ammoLotLoad(it)*ammoCount(it.ammoMix)/20:WEIGHTS[it.weight][1]*it.qty*((it.properties||[]).includes("Muito Leve")?0.5:1)+(it.ammoRole==="container"?ammoLotLoad(it)*ammoCount(it.ammoMix)/20:0);
+ const regular=it.manualAmmoLoad&&it.packSize?it.manualAmmoLoad*clamp(it.ammoRemaining,0,it.packSize)/it.packSize*it.qty:it.ammoRole==="supply"?ammoLotLoad(it)*ammoCount(it.ammoMix)/20:WEIGHTS[it.weight][1]*it.qty*((it.properties||[]).includes("Muito Leve")?0.5:1)+(it.ammoRole==="container"?ammoLotLoad(it)*ammoCount(it.ammoMix)/20:0);
  // A arma presa soma peso real categórico enquanto o escudo permanecer carregado
  // (mesmo se abaixado). O item é retirado do inventário ao abandonar o escudo.
  const embedded=it.type==="escudo"&&it.embeddedWeapon?
@@ -3175,7 +3179,7 @@ function loadStatus(p){return p>=100?"Sobrecarga":"Dentro da capacidade";}
 function balance(){if(NPC_MODE)return "Pendente";if(state.race==="runa_espinhos")return "Pesado";const armor=equippedArmor();return armor?({muito_leve:"Leve (legado)",leve:"Leve",medio:"Médio",alto:"Pesado",extremo:"Muito Pesado"}[armor.weight]||"Pendente"):"Sem armadura";}
 // A prévia subtrai o peso dos recursos de troca realmente gastos na compra.
 function purchaseLoadPreview(entry,price){
- const current=loadUsed(),added=catalogPurchaseRows(entry).reduce((n,row)=>n+itemLoad(normalizedCatalogItem(row.ammoRole==="supply"?{...row,ammoMix:{[ammoTypesFor(row.ammoFamily)[0]]:20}}:row)),0);
+ const current=loadUsed(),added=entry.externalPurchase?0:catalogPurchaseRows(entry).reduce((n,row)=>n+itemLoad(normalizedCatalogItem(row.ammoRole==="supply"?{...row,ammoMix:{[ammoTypesFor(row.ammoFamily)[0]]:20}}:row)),0);
  const paid=Math.min(Math.max(0,Number(price)||0),walletValue());
  const released=releasedTradeLoad(paid);
  const after=Math.max(0,current+added-released),max=capacity(),percent=100*after/max;
@@ -3442,10 +3446,9 @@ function applyElementalMemory(ids){
  if(draft.mode==="conjuracao"){const de=draft.de;draft=freshDraft();draft.de=de;}
  return true;
 }
-function magicCompatibleFoci(element){
- return state.items.filter(item=>item.type==="foco"&&
-  magicElementId(item.element||"psiquico")===element);
-}
+function isSoulStone(item){return item?.type==="foco"&&/pedra da alma/i.test(item.catalogId||item.name||"");}
+function focusMatches(item,element){return item?.type==="foco"&&(isSoulStone(item)?["sangue","psiquico"].includes(element):magicElementId(item.element||"psiquico")===element);}
+function magicCompatibleFoci(element){return state.items.filter(item=>focusMatches(item,element));}
 function magicSelectedFocus(plan=draft){
  return magicCompatibleFoci(plan.magicElement).find(item=>item.id===plan.magicFocusId)||null;
 }
@@ -3491,15 +3494,15 @@ function modularMagic(plan=draft){
  const focusRows=[];
  for(const [id,n] of Object.entries(plan.magicFocusUse||{})){
   const item=state.items.find(it=>it.id===id&&it.type==="foco");
-  if(!item||!elements.includes(magicElementId(item.element))||!Number.isSafeInteger(n)||n<0||n>Number(item.focusCharges??0)){errors.push("Foco ou Mana Elemental inválidos.");continue;}
-  focusRows.push({id,name:item.name,element:magicElementId(item.element),amount:n});
+  if(!item||!elements.some(el=>focusMatches(item,el))||!Number.isSafeInteger(n)||n<0||n>Number(item.focusCharges??0)){errors.push("Foco ou Mana Elemental inválidos.");continue;}
+  focusRows.push({id,name:item.name,element:magicElementId(item.element),compatible:elements.filter(el=>focusMatches(item,el)),amount:n});
  }
  const predominanceRows=[];
  for(const [element,amount] of Object.entries(plan.magicPredominance||{})){
   if(!elements.includes(element)||!Number.isSafeInteger(amount)||amount<0){errors.push("Predominância ou Mana ambiental inválida.");continue;}
   predominanceRows.push({element,amount});
  }
- const uncovered=elements.filter(el=>!focusRows.some(f=>f.element===el)&&!predominanceRows.some(f=>f.element===el));
+ const uncovered=elements.filter(el=>!focusRows.some(f=>f.compatible.includes(el))&&!predominanceRows.some(f=>f.element===el));
  const base=uncovered.length?1:0,primordial=Math.max(0,Math.floor(Number(plan.magicPrimordial)||0)),spent=base+primordial;
  const natural=Math.max(0,level-1),environment=predominanceRows.reduce((n,x)=>n+x.amount,0),focusSpent=focusRows.reduce((n,x)=>n+x.amount,0),turns=Math.max(0,natural-primordial-focusSpent-environment);
  const predominanceBonus=Number(predominanceRows.length>0);
@@ -3514,7 +3517,7 @@ function alignMagicDraft(){
  if(!known.some(([id])=>id===draft.magicElement))draft.magicElement=known[0]?.[0]||"";
  draft.magicGrade=(draft.magicComponents||[]).reduce((n,c)=>n+c.level,0);
  const elements=new Set((draft.magicComponents||[]).map(c=>c.element));
- draft.magicFocusUse=Object.fromEntries(Object.entries(draft.magicFocusUse||{}).filter(([id])=>state.items.some(it=>it.id===id&&it.type==="foco"&&elements.has(magicElementId(it.element)))));
+ draft.magicFocusUse=Object.fromEntries(Object.entries(draft.magicFocusUse||{}).filter(([id])=>state.items.some(it=>it.id===id&&it.type==="foco"&&[...elements].some(el=>focusMatches(it,el)))));
  draft.magicPredominance=Object.fromEntries(Object.entries(draft.magicPredominance||{}).filter(([el])=>elements.has(el)));
  draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicFocusId="";draft.magicCharges=0;draft.magicAmplify=false;draft.trevas=false;draft.equipmentId="";
 }
@@ -3632,7 +3635,7 @@ function magicComposerFields(){
   const active=Object.hasOwn(draft.magicPredominance||{},el),amount=draft.magicPredominance?.[el]??0;
   return '<div class="fp-magic-predominance"><label class="fp-magic-check"><input type="checkbox" data-magic-field="modularPredominance" data-id="'+esc(el)+'"'+(active?' checked':'')+'> '+esc(name(el))+' · Elemento Primordial</label>'+(active?'<label>Mana ambiental para acelerar<input type="number" min="0" max="'+m.natural+'" value="'+amount+'" data-magic-field="modularEnvironmentalMana" data-id="'+esc(el)+'"></label>':'')+'</div>';
  }).join("");
- const foci=m.elements.flatMap(el=>magicCompatibleFoci(el)).map(it=>{
+ const foci=[...new Map(m.elements.flatMap(el=>magicCompatibleFoci(el)).map(it=>[it.id,it])).values()].map(it=>{
  const n=draft.magicFocusUse[it.id]??-1,cap=Number(it.focusCharges??0);
  return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' Mana para acelerar')+'</option>').join("")+'</select></label>';
  }).join("");
@@ -4598,19 +4601,21 @@ function martialReviewMarkup(){
  return title+'<p>Registros incompletos não estão disponíveis para compra automática. <a href="../livro.html#catalogo-marcial-revisao" target="_blank" rel="noopener">Consulte o Livro do Jogador</a>.</p>'+review.models.map(it=>'<p><strong>'+esc(it.name)+'</strong> · G'+it.grade+' · '+esc(it.missing)+'</p>').join("")+'</details>';
 }
 // Interface comercial compartilhada pela criação e pela ficha. Classificação apenas visual.
-const merchantDefaults=()=>({section:"pacotes",family:"all",weight:"all",selected:"",query:"",affordable:false,packElement:"Fogo",openPack:false,ammo:{}});
+const merchantDefaults=()=>({section:"pacotes",family:"all",weight:"all",selected:"",query:"",affordable:false,packElement:"Fogo",openPack:false,ammo:{},distance:1});
 let merchantView=merchantDefaults();
 const MERCHANT_SECTIONS=[
- ["pacotes","Pacotes de Aprendiz","status-inventario"],["armas","Arsenal","arma-espada"],["armaduras","Armaduras","armadura-leve"],["escudos","Escudos","armadura-escudo"],["municao","Munições e acessórios","arma-arco"],["arcana","Pedras Elementais","magia-foco"],["sobrevivencia","Sobrevivência","status-inventario"],["oficios","Ofícios e ferramentas","categoria-artesao"],["instrumentos","Instrumentos","categoria-apresentacao"]
+ ["pacotes","Pacotes de Aprendiz","status-inventario"],["armas","Arsenal","arma-espada"],["armaduras","Armaduras","armadura-leve"],["escudos","Escudos","armadura-escudo"],["municao","Munições e acessórios","arma-arco"],["arcana","Pedras Elementais","magia-foco"],["sobrevivencia","Sobrevivência","status-inventario"],["oficios","Ofícios e ferramentas","categoria-artesao"],["instrumentos","Instrumentos","categoria-apresentacao"],["servicos","Serviços e viagens","categoria-influencia"],["patrimonio","Patrimônio e montarias","categoria-cavalaria"]
 ];
 const MERCHANT_GROUPS={
  armas:[["espadas","Espadas"],["adagas","Adagas e facas"],["martelos","Martelos e maças"],["machados","Machados"],["hastes","Lanças e hastes"],["cajados","Cajados e bastões"],["arcos","Arcos"],["bestas","Bestas"],["fogo","Armas de fogo"],["arremesso","Arremesso"],["punhos","Luvas e punhos"],["chicotes","Chicotes"],["distancia","Outras de longo alcance"],["outros","Outras armas"]],
- municao:[["arco-curto","Arco Curto"],["arco-longo","Arco Longo"],["besta-1m","Bestas de uma mão"],["besta-2m","Bestas de duas mãos e Pesada"],["zarabatana","Zarabatana"],["fogo","Armas de fogo"]],
+ municao:[["arco-curto","Arco Curto"],["arco-longo","Arco Longo"],["besta-1m","Bestas de uma mão"],["besta-2m","Bestas de duas mãos e Pesada"],["zarabatana","Zarabatana"],["fogo","Armas de fogo"],["funda","Fundas"]],
+ servicos:[["contratacao","Contratação e hospedagem"],["viagem","Transporte"],["aluguel","Aluguel"]],
  sobrevivencia:[["transporte","Transporte e armazenamento"],["luz","Iluminação e fogo"],["acampamento","Acampamento e descanso"],["alimentacao","Alimentação e água"],["exploracao","Exploração e travessia"],["escrita","Escrita e registros"]]
 };
 const merchantText=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function merchantLocation(it){
  const n=merchantText(it.name),k=it.kind;
+ if(it.externalPurchase)return [it.externalPurchase==="patrimonio"?"patrimonio":"servicos",it.serviceGroup||"all"];
  if(it.elementalStone)return ["arcana","all"];
  if(k==="focus")return null;
  if(k==="armor")return ["armaduras","all"];
@@ -4643,9 +4648,36 @@ function merchantFirearmRows(){
  });
 }
 function merchantGradeLimit(s=state){return s.level>=20?4:s.level>=10?3:s.level>=5?2:1;}
-function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s)),merchantStoneRow("Trevas",s),...merchantFirearmRows()];}
+function merchantSoulRows(){
+ return [["Leve","leve",1,10000],["Média","medio",2,20000],["Pesada","pesado",3,30000]].map(([label,category,load,priceVT])=>({name:"Pedra da Alma "+label,kind:"focus",elementalStone:true,element:"sangue",soulStone:true,category,grade:1,load,priceVT,properties:[],status:"EXPERIMENTAL",description:"Fonte compartilhada de Sangue e Psique; não recarrega naturalmente. Preço conforme SRD v0.188; capacidade 1/2/3 de referência de playtest. Indisponível no nível 1."}));
+}
+function merchantManualAmmoRows(){
+ const play=window.CODEX_MARTIAL_PLAYTEST;if(!play)return [];
+ const ammo=play.ammo.map(m=>({name:(m.n==="Granada convencional"?"Granada convencional":"Munição "+m.n)+" ("+m.lot+" un.)",kind:"ammunition",category:"muito-leve",grade:1,priceVT:m.vt,load:m.load,packSize:m.lot,manualAmmoLoad:m.load,status:"EXPERIMENTAL",description:"Playtest manual. Compatível com: "+play.models.filter(w=>w.ammo.includes(m.n)).map(w=>w.n).join(", ")+". "+m.effect}));
+ const containers=play.containers.filter(m=>m.n!=="Bolsa de projéteis de Funda").map(m=>({name:m.n,kind:"container",category:"leve",grade:1,priceVT:m.vt,load:m.load,storageCapacity:m.capacity,status:"EXPERIMENTAL",description:"Controle manual. "+m.note}));
+ return [...ammo,...containers];
+}
+function merchantFundaRows(){
+ const m=window.CODEX_MARTIAL_PLAYTEST?.sling;if(!m)return [];
+ return [{name:m.n,kind:"weapon",category:"leve",grade:m.g,die:m.d,hands:m.h,range:m.r,priceVT:m.vt,load:m.load,properties:["À Distância"],kitContainer:"Bolsa de projéteis de Funda",kitAmmo:"Projéteis de Funda (20 unidades)",status:"EXPERIMENTAL",description:"Funda de playtest; projéteis convencionais próprios. Kit inicial inclui bolsa e lote."},
+ {name:"Bolsa de projéteis de Funda",kind:"container",category:"leve",grade:1,priceVT:window.CODEX_MARTIAL_PLAYTEST.containers.find(x=>x.n==="Bolsa de projéteis de Funda").vt,load:1,ammoRole:"container",ammoFamily:"funda",ammoLotWeight:.0125,storageCapacity:20,status:"EXPERIMENTAL",description:"Somente projéteis de Funda."},
+ {name:"Projéteis de Funda (20 unidades)",kind:"ammunition",category:"muito-leve",grade:1,priceVT:m.ammoVT,load:m.ammoLoad,ammoRole:"supply",ammoFamily:"funda",ammoLotWeight:.0125,packSize:m.ammoLot,status:"EXPERIMENTAL",description:"Lote de projéteis convencionais exclusivos da Funda."}];
+}
+function merchantExternalRows(){
+ const distance=Math.max(1,Math.min(10000,Math.floor(Number(merchantView.distance)||1)));
+ const row=(name,priceVT,externalPurchase,serviceGroup,description,rate)=>({name,kind:externalPurchase==="patrimonio"?"asset":"service",externalPurchase,serviceGroup,priceVT,rate,load:0,category:"leve",grade:1,status:"DEFINIDO",description});
+ return [
+ row("Pernoite em estalagem",5,"servico","contratacao","Um lugar para dormir; não inclui alimentação nem recuperação automática."),
+ row("Diária de serviço especializado",300,"servico","contratacao","Contratação por diária; disponibilidade conforme a mesa."),
+ row("Contratação por um ano",10000,"servico","contratacao","Registro da contratação; não cria ficha de empregado."),
+ row("Aluguel de cavalo",50,"servico","aluguel","Se o cavalo morrer, pagar mais 50 VT. Inadimplência: recompensa de 50 VT pela captura; resolução manual."),
+ ...[["Carruagem comum",1],["Carruagem confortável",2],["Carruagem voadora",100],["Veículo voador",1000]].map(([name,rate])=>row(name,rate*distance,"servico","viagem",rate+" VT/km. Viagem resolvida pelo Narrador.",rate)),
+ ...[["Cavalo",100],["Moradia simples",30000],["Animal exótico raro",30000],["Montaria voadora",30000],["Veículo",60000]].map(([name,price])=>row(name,price,"patrimonio","all","Registro patrimonial; sem Carga corporal ou concessão automática de ficha."))
+ ];
+}
+function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"&&it.name!=="Bandoleira"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s)),merchantStoneRow("Trevas",s),...merchantSoulRows(),...merchantFirearmRows(),...merchantManualAmmoRows(),...merchantFundaRows(),...merchantExternalRows()];}
 function merchantEntry(name){return merchantRows().find(x=>x.name===name)||null;}
-function merchantAvailable(it,s=state){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&(!it.manualFirearm||it.grade<=merchantGradeLimit(s))&&catalogPurchaseRows(it).length>0;}
+function merchantAvailable(it,s=state){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&(!it.manualFirearm||it.grade<=merchantGradeLimit(s))&&(!it.soulStone||s.level>1)&&catalogPurchaseRows(it).length>0;}
 function merchantResourceDraftChanged(){return !hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
 function merchantAmmoRow(it){return it?catalogPurchaseRows(it).find(x=>x.ammoRole==="supply"):null;}
 function merchantAmmoMix(it){
@@ -4662,18 +4694,19 @@ function merchantMarkup(isWizard=false){
  if(v.section==="pacotes")return '<section class="fp-merchant">'+header+tabs+starterPackMarkup()+'</section>';
  const groups=MERCHANT_GROUPS[v.section]||[],loc=it=>merchantLocation(it);
  const families=groups.length?'<nav class="fp-merchant-families" aria-label="Famílias">'+[["all","Todas"],...groups].map(([id,label])=>'<button type="button" class="fp-secondary" data-action="merchant-family" data-id="'+id+'" aria-pressed="'+(v.family===id)+'">'+esc(label)+'</button>').join("")+'</nav>':"";
- const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(v.weight==="all"||equipmentWeight(it)===v.weight)&&(!v.query||merchantText(it.name).includes(merchantText(v.query)))&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
+ const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(it.externalPurchase||v.weight==="all"||equipmentWeight(it)===v.weight)&&(!v.query||merchantText(it.name).includes(merchantText(v.query)))&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
  .sort((a,b)=>{const g=groups.findIndex(([id])=>id===loc(a)?.[1])-groups.findIndex(([id])=>id===loc(b)?.[1]);return g||Number(b.kind==="container")-Number(a.kind==="container")||EQUIPMENT_WEIGHT_OPTIONS.findIndex(([id])=>id===equipmentWeight(a))-EQUIPMENT_WEIGHT_OPTIONS.findIndex(([id])=>id===equipmentWeight(b))||a.name.localeCompare(b.name,"pt-BR");});
  const filters='<div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
- const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Amaldiçoado (20 VT fixos). Pedra da Alma e componentes orgânicos ainda sem compra automática.</small></div>':"";
+ const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Amaldiçoado (20 VT fixos). Pedras da Alma: Leve, Média e Pesada; indisponíveis no nível 1. Componentes orgânicos de Veneno ainda sem preço definido.</small></div>':"";
  const firearmsNote=v.section==="armas"&&(v.family==="all"||v.family==="fogo")?'<div class="fp-merchant-note"><strong>Armas de fogo · playtest</strong><p>Os novos modelos usam os perfis experimentais do Livro. Compra respeita o Grau disponível; G5 permanece em consulta. Disparo, munições, recarga e efeitos destes modelos exigem resolução manual.</p><a href="../livro.html#perfis-marciais-playtest">Consultar regras de playtest</a></div>':"";
+ const externalNote=v.section==="servicos"?'<div class="fp-merchant-note"><strong>Serviços e viagens</strong><p>Registre pagamentos sem acrescentar Carga. Para transporte, informe a distância.</p><label>Distância (km) <input type="number" min="1" max="10000" data-merchant-field="distance" value="'+v.distance+'"></label></div>':v.section==="patrimonio"?'<div class="fp-merchant-note">Aquisições patrimoniais são registradas no histórico de compras, sem Carga corporal ou criação automática de ficha.</div>':"";
  const selected=rows.find(x=>x.name===v.selected)||rows[0]||null;
  if(selected?.name!==v.selected){v.selected=selected?.name||"";v.ammo={};}
  let lastGroup="";
  const list=rows.map(it=>{
   const family=groups.find(([id])=>id===(v.family!=="all"?v.family:loc(it)?.[1]))?.[1]||"",group=family!==lastGroup&&family?'<h5>'+esc(family)+'</h5>':"";lastGroup=family;
   const can=merchantAvailable(it),price=catalogPurchasePrice(it);
-  return group+'<button type="button" class="fp-merchant-item'+(!can||price>balance?' is-unavailable':'')+'" data-action="merchant-item" data-id="'+esc(it.name)+'" aria-pressed="'+(it===selected)+'">'+(codexItemIcon(it)||codexIcon(it.kind==="kit"?"categoria-artesao":it.kind==="instrument"?"categoria-apresentacao":"status-inventario"))+'<span><strong>'+esc(it.name)+'</strong><small>'+esc(it.kitContainer?"Kit completo · "+equipmentWeightName(equipmentWeight(it)):it.kind==="container"?"Recipiente · "+equipmentDetails(it):it.kind==="ammunition"?"Reposição · "+equipmentDetails(it):it.manualFirearm?"G"+it.grade+" · Playtest manual · "+equipmentDetails(it):equipmentDetails(it))+'</small></span><b>'+(can?price+" VT":it.manualFirearm?"G"+it.grade+" · "+price+" VT":"Em revisão")+'</b></button>';
+  return group+'<button type="button" class="fp-merchant-item'+(!can||price>balance?' is-unavailable':'')+'" data-action="merchant-item" data-id="'+esc(it.name)+'" aria-pressed="'+(it===selected)+'">'+(codexItemIcon(it)||codexIcon(it.kind==="kit"?"categoria-artesao":it.kind==="instrument"?"categoria-apresentacao":"status-inventario"))+'<span><strong>'+esc(it.name)+'</strong><small>'+esc(it.kitContainer?"Kit completo · "+equipmentWeightName(equipmentWeight(it)):it.kind==="container"?"Recipiente · "+equipmentDetails(it):it.kind==="ammunition"?"Reposição · "+equipmentDetails(it):it.manualFirearm?"G"+it.grade+" · Playtest manual · "+equipmentDetails(it):equipmentDetails(it))+'</small></span><b>'+(can?price+" VT":it.soulStone?price+" VT · nível 1 bloqueado":it.manualFirearm?"G"+it.grade+" · "+price+" VT":"Em revisão")+'</b></button>';
  }).join("");
  let detail='<p class="fp-muted">Selecione um equipamento.</p>';
  if(selected){
@@ -4682,12 +4715,13 @@ function merchantMarkup(isWizard=false){
   const ammoFields=ammo?'<fieldset class="fp-merchant-ammo"><legend>Composição do lote (20 projéteis)</legend>'+ammoTypesFor(ammo.ammoFamily).map(t=>'<label>'+esc(t)+' <input type="number" min="0" max="20" data-merchant-ammo="'+esc(t)+'" value="'+(mix[t]||0)+'"></label>').join("")+'<small>'+ammoCount(mix)+'/20 escolhidos</small></fieldset>':"";
   const disabled=!can||price>balance||merchantResourceDraftChanged()||!!(ammo&&ammoCount(mix)!==20)||!!state.pending;
   detail='<div class="fp-merchant-title">'+(codexItemIcon(selected)||codexIcon("status-inventario"))+'<div><h4>'+esc(selected.name)+'</h4><small>'+esc(equipmentDetails(selected))+'</small></div></div><p>'+esc(selected.description||"Consulte os requisitos de uso no verbete pertinente; aquisição não concede Perícia.")+'</p>'+kit+ammoFields+(preview?purchaseLoadMarkup(preview):"")+
-  '<div class="fp-merchant-price"><span>Preço total</span><strong>'+(can||selected.manualFirearm?price+" VT":"Em revisão")+'</strong></div>'+(can?'<p>Saldo após compra: <b>'+(balance-price)+' VT</b></p>':selected.manualFirearm?'<p>'+(selected.grade===5?'G5: somente consulta; acesso não definido.':'Compra disponível a partir do Marco de Grau '+selected.grade+'.')+'</p>':'<p>Campos pendentes; compra indisponível.</p>')+
-  '<button type="button" class="fp-primary-btn" data-action="merchant-buy" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>'+(!can&&selected.manualFirearm?'Indisponível neste Grau':price>balance?'VT insuficiente':merchantResourceDraftChanged()?'Confirme recursos':'Adquirir')+'</button>'+
+  '<div class="fp-merchant-price"><span>Preço total</span><strong>'+(can||selected.manualFirearm||selected.soulStone?price+" VT":"Em revisão")+'</strong></div>'+(can?'<p>Saldo após compra: <b>'+(balance-price)+' VT</b></p>':selected.soulStone?'<p>Indisponível na criação de nível 1.</p>':selected.manualFirearm?'<p>'+(selected.grade===5?'G5: somente consulta; acesso não definido.':'Compra disponível a partir do Marco de Grau '+selected.grade+'.')+'</p>':'<p>Campos pendentes; compra indisponível.</p>')+
+  '<button type="button" class="fp-primary-btn" data-action="merchant-buy" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>'+(!can&&(selected.manualFirearm||selected.soulStone)?'Indisponível neste nível/Grau':price>balance?'VT insuficiente':merchantResourceDraftChanged()?'Confirme recursos':'Adquirir')+'</button>'+
   (["weapon","firearm","shield"].includes(selected.kind)?'<button type="button" class="fp-secondary" data-action="merchant-equip" data-id="'+esc(selected.name)+'"'+(disabled?' disabled':'')+'>Adquirir e empunhar</button>':"");
  }
+ const externalHistory=state.trade.purchases.filter(p=>/^(Serviço|Patrimônio): /.test(p.name)).map(p=>'<li>'+esc(p.name)+' · '+p.price+' VT</li>').join("");
  const owned=state.items.length?state.items.map(it=>'<li>'+esc(it.name)+' · '+pad(itemLoad(it))+' Carga'+(it.equipped?' · Equipado':'')+'</li>').join(""):'<li>Nenhum item adquirido.</li>';
- return '<section class="fp-merchant">'+header+tabs+families+filters+arcane+firearmsNote+'<div class="fp-merchant-layout"><div class="fp-merchant-list" aria-label="Itens disponíveis">'+(list||'<p class="fp-muted">Nenhum item com estes filtros.</p>')+'</div><div class="fp-merchant-detail">'+detail+'</div></div><details class="fp-merchant-owned"><summary>Seus equipamentos · '+state.items.length+' registros</summary><ul>'+owned+'</ul></details><small>Os preços propostos permanecem sujeitos à mesa. Comprar não concede requisitos de uso.</small></section>';
+ return '<section class="fp-merchant">'+header+tabs+families+filters+arcane+firearmsNote+externalNote+'<div class="fp-merchant-layout"><div class="fp-merchant-list" aria-label="Itens disponíveis">'+(list||'<p class="fp-muted">Nenhum item com estes filtros.</p>')+'</div><div class="fp-merchant-detail">'+detail+'</div></div><details class="fp-merchant-owned"><summary>Seus equipamentos · '+state.items.length+' registros</summary><ul>'+owned+'</ul></details>'+(externalHistory?'<details class="fp-merchant-owned"><summary>Serviços e patrimônio registrados</summary><ul>'+externalHistory+'</ul></details>':'')+'<small>Os preços propostos permanecem sujeitos à mesa. Comprar não concede requisitos de uso.</small></section>';
 }
 function refreshMerchant(){
  if(viewMode==="builder"&&wizardStep===2){renderWizard();return;}
@@ -6077,11 +6111,11 @@ function renderInventory(){
   (weaponMasteryId(it)&&ownsSkill(weaponMasteryId(it))?'<div class="fp-item-hint"><strong>Especialização por família de arma:</strong> '+(weaponMasteryCanActivate(it)?'Arma habilitada: acerto comum = 1 característica grátis; crítico = até 2 diferentes grátis, podendo gastar 1 Coragem para uma terceira. Apenas características existentes na arma.':'Ativação gratuita indisponível: falta Perícia de Armas/manejo apropriada para este equipamento ou peso não definido.')+' Não concede Perícias de Armas, nem ativa efeitos automaticamente.</div>':"")+ 
   (it.properties?.length?'<div class="fp-item-hint"><b>Características:</b> '+it.properties.map(esc).join(", ")+'</div>':'')+
   (it.catalogId&&(it.type!=="foco"||it.priceVT>0)?'<div class="fp-item-hint"><b>'+(it.type==="foco"?"Preço registrado:":"Preço de referência:")+'</b> '+it.priceVT+' VT (playtest)</div>':'')+
-  (it.type==="foco"?'<div class="fp-item-hint fp-focus-charge-editor"><strong>'+(it.elementalStone?"Pedra Elemental":"Foco elemental")+'</strong> · <label>Elemento <select data-item-field="element" data-id="'+esc(it.id)+'"'+(it.elementalStone?' disabled':'')+'>'+
+  (it.type==="foco"?'<div class="fp-item-hint fp-focus-charge-editor"><strong>'+(isSoulStone(it)?"Pedra da Alma · Sangue/Psique":it.elementalStone?"Pedra Elemental":"Foco elemental")+'</strong> · <label>Elemento <select data-item-field="element" data-id="'+esc(it.id)+'"'+(it.elementalStone?' disabled':'')+'>'+
    [["psiquico","Psíquico"],["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],["sagrado","Sagrado"],["sangue","Sangue"],["trevas","Trevas"],["veneno","Veneno"]]
    .map(([id,name])=>'<option value="'+id+'"'+(magicElementId(it.element||"psiquico")===id?" selected":"")+'>'+name+'</option>').join("")+
    '</select></label> · <label>Cargas atuais <input type="number" data-item-field="focusCharges" data-id="'+esc(it.id)+'" min="0" max="'+focusCapacity(it)+'" value="'+(it.focusCharges??focusCapacity(it))+'"></label>'+
-   ' / '+focusCapacity(it)+' <button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'"'+((it.focusCharges??focusCapacity(it))>=focusCapacity(it)?" disabled":"")+'>Encerrar rodada: +1 carga</button>'+
+   ' / '+focusCapacity(it)+' <button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'"'+(isSoulStone(it)||(it.focusCharges??focusCapacity(it))>=focusCapacity(it)?" disabled":"")+'>Encerrar rodada: +1 carga</button>'+
    '<small>Recarga gradual manual no fim de cada rodada; Pedra da Alma não recarrega naturalmente.</small>'+
    (it.elementalStone?'<label>Suporte (registro opcional) <select data-item-field="focusSupportId" data-id="'+esc(it.id)+'"><option value="">Pedra avulsa</option>'+state.items.filter(x=>x.id!==it.id&&!x.elementalStone&&x.type!=="foco"&&!x.ammoRole).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===it.focusSupportId?' selected':'')+'>'+esc(x.name)+'</option>').join("")+'</select></label><small>Associação narrativa: a pedra mantém sua Carga e Mana próprias; não concede bônus nem fabrica um item.</small>':"")+'</div>':"")+
   (it.ammoRole?'<div class="fp-item-hint"><b>Projéteis: '+ammoCount(it.ammoMix)+' / 20</b> · consumo por disparo (ajuste manual disponível) '+ammoTypesFor(it.ammoFamily).map(k=>'<label>'+esc(k)+' <input type="number" data-item-field="ammoMix" data-ammo-type="'+esc(k)+'" data-id="'+esc(it.id)+'" min="0" max="'+(it.ammoMix?.[k]||0)+'" value="'+(it.ammoMix?.[k]||0)+'" style="width:60px"></label>').join(" ")+(it.ammoRole==="supply"?' <button type="button" class="fp-secondary" data-action="ammo-refill" data-id="'+esc(it.id)+'">Transferir para recipiente</button>':"")+'</div>':"")+
@@ -6175,12 +6209,18 @@ function buyCatalogItem(catalogName=$("shop-items")?.value,preferred=$("shop-pre
  let item=merchantEntry(catalogName);
  if(!item||item.legacy)return;
  if(equipAfter&&!["weapon","firearm","shield"].includes(item.kind)){toast("Comprar e empunhar é exclusivo de armas e escudos.");return;}
- if(!merchantAvailable(item)){toast(item.manualFirearm?"Grau indisponível para aquisição; G5 permanece em consulta.":"Equipamento com campos pendentes; compra indisponível.");return;}
+ if(!merchantAvailable(item)){toast(item.soulStone?"Pedra da Alma indisponível no nível 1.":item.manualFirearm?"Grau indisponível para aquisição; G5 permanece em consulta.":"Equipamento com campos pendentes; compra indisponível.");return;}
  if(item.kind==="focus"&&!item.elementalStone){toast("Compre a Pedra Elemental separadamente.");return;}
  if(item.priceVT==null||!Number.isFinite(Number(item.priceVT))||Number(item.priceVT)<=0){toast("Preço pendente: este item não está disponível para compra.");return;}
  const rows=catalogPurchaseRows(item);if(!rows.length){toast("Kit incompleto no catálogo.");return;}
  const price=catalogPurchasePrice(item);
  if(price> walletValue()){toast("Recursos insuficientes: este item custa "+price+" VT.");return;}
+ if(item.externalPurchase){
+  if(state.trade.purchases.length>=150){toast("Limite de registros atingido.");return;}
+  const label=(item.externalPurchase==="patrimonio"?"Patrimônio: ":"Serviço: ")+item.name+(item.rate?" · "+Math.floor(price/item.rate)+" km":"");
+  if(!confirm(label+" por "+price+" VT? Registro financeiro sem criar item no inventário."))return;
+  Object.assign(state.trade,debitTrade(price,preferred));state.trade.purchases.push({name:label,price});render();save();toast("Registrado: "+label);return;
+ }
  const ammo=rows.find(x=>x.ammoRole==="supply"),mix=ammo?(declaredMix?normalizeAmmoMix(declaredMix,ammo.ammoFamily):chooseAmmoMix(ammo.ammoFamily)):null;
  if(ammo&&(!mix||ammoCount(mix)!==20)){toast("Escolha exatamente 20 projéteis.");return;}
  const purchaseItems=item.kitContainer?[normalizedCatalogItem(item),normalizedCatalogItem({...rows[1],position:"quick",ammoMix:mix})]:[normalizedCatalogItem(ammo?{...item,ammoMix:mix}:item)];
@@ -6423,8 +6463,8 @@ function onClick(event){
   // Registro manual de encerramento de rodada: sem supor que "Novo turno" encerrou a rodada.
   if(state.pending){toast("Finalize a ação antes de atualizar cargas do foco.");break;}
   const item=state.items.find(it=>it.id===id&&it.type==="foco");if(!item)return;
-  if(item.name.toLowerCase().includes("pedra da alma")){
-   toast("Pedra da Alma não recarrega naturalmente: exige Perícia Fixar Alma.");break;
+  if(isSoulStone(item)){
+   toast("Pedra da Alma não recarrega naturalmente: exige o ritual Fixar Alma.");break;
   }
   item.focusCharges=Math.min(focusCapacity(item),(item.focusCharges??focusCapacity(item))+1);
   renderInventory();renderOwnedPanel();save();
@@ -6783,6 +6823,7 @@ function onChange(event){
   if(k==="query"){merchantView.query=String(el.value).slice(0,90);merchantView.selected="";merchantView.ammo={};}
   else if(k==="weight"&&EQUIPMENT_WEIGHT_OPTIONS.some(([id])=>id===el.value)){merchantView.weight=el.value;merchantView.selected="";merchantView.ammo={};}
   else if(k==="affordable")merchantView.affordable=!!el.checked;
+  else if(k==="distance")merchantView.distance=clamp(Math.floor(Number(el.value)||1),1,10000);
   else if(k==="packElement"&&STONE_FOR_SALE.some(([id])=>id===el.value)){merchantView.packElement=el.value;merchantView.openPack=true;}
   else if(k==="stonePrice"){const n=Number(el.value);if(Number.isSafeInteger(n)&&n>=1&&n<=3333){state.trade.stonePrices.common=n;state.trade.stonePrices.rare=3*n;save();}else toast("Informe o preço comum de 1 a 3333 VT.");}
   refreshMerchant();return;
