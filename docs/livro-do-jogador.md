@@ -2335,6 +2335,29 @@ Inteligência 1 representa o domínio da própria Psique, o elemento base, sem h
 
 
 
+
+<a id="referencia-rapida-magias"></a>
+
+### Referência rápida de manifestações
+
+Some os níveis de cada componente, inclusive manifestações repetidas. Elementalista habilita dois elementos distintos; Magus, até quatro. Os efeitos permanecem individuais: o nível final não aumenta automaticamente a área, a distância ou a intensidade de cada componente.
+
+| Elemento | Nv. 1 | Nv. 2 | Nv. 3 | Nv. 4 |
+|---|---|---|---|---|
+| [Psique](../pericias/criar-item-de-foco-e-magia.html#psique) | **Pulso Psíquico:** manipula peso Leve e desloca 1 m. Cada pulso concentrado aumenta a categoria de peso e acrescenta 1 m. | **Mentalismo:** investiga informações, Perícias e conhecimentos. | **Ilusão:** altera a percepção. | — |
+| [Ar](../pericias/pericia-em-elemento-ar.html) | **Disparo de Vácuo:** empurra ou puxa até 4 m. | **Elevação:** levanta corpo Médio a 4 m + 1 m por Êxito excedente ao Temor, se positivo. | **Rajada Direcionada:** duas rajadas ou uma com controle preciso da trajetória. | **Tornado:** movimento circular e vácuo; empurra ou puxa até 8 m, sem levantar automaticamente. |
+| [Fogo](../pericias/pericia-em-elemento-fogo.html) | **Queimar:** alvo único, dano convencional. | **Incendiar:** área 3 × 3 m. | **Incinerar:** dano ampliado à Integridade, área 3 × 3 m.* | **Derreter:** propriedade destrutiva superior, área 3 × 3 m.* |
+| [Água](../pericias/pericia-em-elemento-agua.html) | Dano convencional. | **Congelar ou Descongelar:** contém ou remove o congelamento; congelar não causa dano próprio. | **Cortar ou Derrubar:** aplica a propriedade escolhida.* | **Perfurar:** aplica perfuração.* |
+| [Terra](../pericias/pericia-em-elemento-terra.html) | **Prender ou Derrubar:** restringe pelo terreno ou derruba. | **Cravar, Deslocar ou Ruptura:** Ruptura aplica E + T à Integridade, sem ignorar a armadura. | **Sentido Sísmico:** percebe vibrações em até 18 × 18 m. | — |
+| [Veneno](../pericias/pericia-em-elemento-veneno.html) | **Manipular Veneno:** manipula substância venenosa disponível. | **Modificar Veneno:** altera suas propriedades.* | — | — |
+| [Sagrado](../pericias/pericia-em-elemento-sagrado.html) | **Conversão Sagrada:** converte 1T em 1E. | **Recuperar Coragem:** auxilia a recuperação; custo específico de 1 Coragem do conjurador.* | **Bênção:** supera a DE de outro aliado e eleva um Atributo em E − T Graus, se positivo, por 1 rodada. | — |
+| [Trevas](../pericias/pericia-em-elemento-trevas.html) | **Ocultação:** oculta ou aplica sombra.* | **Amplificação Sinistra:** +1T antes da DE. | **Divisão das Sombras:** +2T e dois alvos, DE individual; não duplica Temor transferido. | **Aflição:** reduz um Atributo em E − T Graus, se positivo, por 1 rodada. |
+| [Sangue](../pericias/pericia-em-elemento-sangue.html) | **Catalisador:** eleva outra magia* ou atrasa 1 turno a conjuração de alvo Sangrando, superando a DE base. | **Coagulação:** interrompe Sangrando, sem curar Vida ou Trauma. | **Hemomancia:** alvo Sangrando; 5 dano = 1 Vida, 9 = 2 Vida; sem Integridade ou marcas. **Colapso:** componente separado, causa Trauma por Vida efetivamente perdida. | **Marionete:** usa a ficha de criatura Sangrando para uma ação física.* |
+
+* Parâmetros específicos ainda em revisão. Consulte os verbetes para requisitos, custos, condições e exceções. Mentalismo e Ilusão exigem Especialização em Disciplina e a Aptidão pertinente. A distribuição de dano e DE, repetição, sustentação e tetos de composição ainda estão em revisão.
+
+Preparação: nível final − 1 turno (mínimo zero); elevação temporária de Inteligência igual ao nível final, respeitando os limites de dados. Sem foco compatível: 1 Mana Primordial. Cada Mana de aceleração reduz um turno; abundância ambiental reduz no máximo mais um.
+
 ### Psique — manipulação, mente e percepção
 
 Habilitação: Domínio Mágico. Psique permite manipular matéria, investigar a mente e alterar percepções. Controle dura um turno; manter ocupa ação e Mana integralmente. A Mana comprometida com Escudo Arcano não pode ser reutilizada.
@@ -2391,7 +2414,7 @@ Ressurreição — Psique Nv. 4 + Sangue Nv. 6 + Sagrado Nv. 6 + Trevas Nv. 1 (N
 | Nível | Manifestação | Aplicação |
 |---:|---|---|
 | 1 | Disparo de Vácuo | Empurrar ou puxar até 4 m. |
-| 2 | Elevação | Levantar um corpo Médio até 4 m. |
+| 2 | Elevação | Levantar um corpo Médio a uma altura base de 4 m, acrescentando 1 m por Êxito excedente ao Temor (E − T, se positivo), após superar a DE. |
 | 3 | Rajada Direcionada | Duas rajadas ou uma com controle preciso de direção, como em L. |
 | 4 | Tornado | Manifestação circular e vácuo; empurrar ou puxar até 8 m, sem levantar automaticamente. |
 

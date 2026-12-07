@@ -525,3 +525,8 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 06/12/2026 — Compra de focos: IMPLEMENTADO fluxo de compra na criação e mercado para os cinco modelos G1, por preço total de playtest explicitamente confirmado pela mesa, sem homologar classificação 10/30 VT ou preço de materiais. Escolha de Fogo, Água, Ar, Terra ou Sagrado; registra preço, elemento, modelo e débito de VT, usa prévia de Carga e confirmação existentes. Psique, Veneno e Trevas não são oferecidos como pedras independentes; compras legadas preservadas. Testes isolados com dependências simuladas: compra válida, saldo insuficiente, cancelamento, preço zero/fracionário, elemento inválido; sintaxe JS conferida. NÃO VALIDADO: navegador, persistência integrada e publicação. Pacote Conjurador continua bloqueado até confirmação de sua composição/preço. Sem mudança de Mana, fabricação, Foundry ou regras de aquisição de Perícias.
+
+
+06/12/2026 — Referência rápida das manifestações: tabela editorial no Livro do Jogador HTML e Markdown, nove elementos, links para os verbetes e parâmetros específicos em revisão. Nenhuma regra, custo ou automação alterada. Conferência estática de conteúdo e âncoras; validação visual pendente.
+
+07/12/2026 — Ar Nv. 2: altura de Elevação = 4 m + máx(0, E − T) m após superar a DE. IMPLEMENTADO editorialmente na revisão do Livro HTML/Markdown, verbete e descrição do catálogo do criador. NÃO IMPLEMENTADO/VALIDADO: cálculo automático de altura e aplicação integrada de queda; renderização e publicação pendentes. Sem alteração de outras manifestações.
