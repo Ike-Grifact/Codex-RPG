@@ -2115,7 +2115,7 @@ const STARTING_VT=25,LEGACY_STARTING_VT=20; // ECO-03: Selo de Troca único, 0,5
 // SRD v0.43: dois patamares sem preços oficiais. Sangue está vinculado à Pedra da Alma.
 const STONE_CATALOG=[["Fogo","common"],["Água","common"],["Ar","common"],["Terra","common"],["Psíquico","common"],
  ["Veneno","rare"],["Sagrado","rare"],["Trevas","rare"]];
-// FOC-07: Psique e Veneno não têm pedras próprias; Trevas é o Item Amaldiçoado (20 VT), cadastrado separadamente no Mercador.
+// FOC-07: Psique e Veneno não têm pedras próprias; Trevas é o Item Obscuro (20 VT), cadastrado separadamente no Mercador.
 // Preserve STONE_CATALOG para a leitura de compras antigas, mas não ofereça novos registros incompatíveis.
 const STONE_FOR_SALE=STONE_CATALOG.filter(([el])=>["Fogo","Água","Ar","Terra","Sagrado"].includes(el));
 const ACTIVE_PROPERTIES=new Set(["Envenenar","Contundente","Cortante","Perfurante","Cravar","Enganchar","Elemental","Explosivo","Muito Leve"]);
@@ -2185,7 +2185,7 @@ function starterPackPlan(id,s=state,element="Fogo"){
 }
 function starterPackMarkup(){
  if(NPC_MODE||state.creationLocked)return "";
- const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS];
+ const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].sort((a,b)=>(starterPackPlan(b.id,state,merchantView.packElement)?.price??b.price)-(starterPackPlan(a.id,state,merchantView.packElement)?.price??a.price)||a.name.localeCompare(b.name,"pt-BR"));
  return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira, material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
  plans.map(p=>{
   const plan=starterPackPlan(p.id,state,merchantView.packElement),available=!!plan&&walletValue()>=plan.price&&!merchantResourceDraftChanged()&&!state.pending;
@@ -2774,7 +2774,7 @@ function normalizeItem(it={}){
  // v0.77: armadura pesada não é escudo pesado; Cravar fica preso ao escudo físico.
  const embed=type==="escudo"&&["medio","pesado"].includes(it.embeddedWeapon)&&
   (!["alto","extremo"].includes(weight)||it.embeddedWeapon==="pesado")?it.embeddedWeapon:"";
- return {id:String(it.id||getId()).slice(0,80),name:String(it.name||"Item sem nome").slice(0,90),
+ return {id:String(it.id||getId()).slice(0,80),name:String(it.elementalStone&&it.element==="trevas"&&["Pedra Elemental de Trevas (Item Amaldiçoado)","Pedra Elemental de Trevas","Item Amaldiçoado"].includes(it.name)?"Item Obscuro":it.name||"Item sem nome").slice(0,90),
   type,weight,grade,qty,hands:itemHands({...it,type}),position:it.equipped&&["arma","escudo"].includes(type)?"hands":it.position==="quick"&&(type==="arma"||it.ammoRole==="container")?"quick":"bag",max,hp:clamp(Math.floor(it.hp??max),0,max),equipped:!!it.equipped&&!it.shieldGrounded,
   shieldGrounded:type==="escudo"&&!!it.shieldGrounded,
   shieldFallCase:type==="escudo"&&["caminho","perto-alvo"].includes(it.shieldFallCase)?it.shieldFallCase:"",
@@ -4634,7 +4634,7 @@ function merchantLocation(it){
  return ["oficios","all"];
 }
 function merchantStoneRow(element,s=state){
- if(element==="Trevas")return {name:"Pedra Elemental de Trevas (Item Amaldiçoado)",kind:"focus",elementalStone:true,element:"trevas",category:"leve",grade:1,load:1,priceVT:20,properties:[],status:"EXPERIMENTAL",description:"Item Amaldiçoado, também conhecido como Pedra Elemental de Trevas. Fonte compatível de Trevas por 20 VT. Referência de playtest: 1 Carga e 1 Mana Elemental; escala por peso em revisão. Não concede Perícia."};
+ if(element==="Trevas")return {name:"Item Obscuro",kind:"focus",elementalStone:true,element:"trevas",category:"leve",grade:1,load:1,priceVT:20,properties:[],status:"EXPERIMENTAL",description:"Item Obscuro, a fonte elemental de Trevas (anteriormente chamada Item Amaldiçoado). Fonte compatível de Trevas por 20 VT. Referência de playtest: 1 Carga e 1 Mana Elemental; escala por peso em revisão. Não concede Perícia."};
  const row=STONE_FOR_SALE.find(x=>x[0]===element);if(!row)return null;
  // Referências de playtest herdadas do pacote; não homologam preço/carga/capacidade definitiva da pedra.
  const base=s.trade.stonePrices.common??10,price=row[1]==="rare"?3*base:base;
@@ -4678,7 +4678,7 @@ function merchantExternalRows(){
 }
 function merchantConsultationRows(){return [{name:"Componentes orgânicos de Veneno",kind:"focus",elementalStone:true,element:"veneno",category:"pendente",grade:1,priceVT:null,status:"PENDENTE",description:"Ervas, bolsas de peçonha e insetos servem de fonte; preço, quantidade e Carga não definidos."},...["Baioneta","Mira","Silenciador"].map((name,i)=>({name,kind:"accessory",ammoFamily:"fogo",category:"pendente",grade:1,priceVT:[3,5,5][i],status:"PENDENTE",description:"Acessório de playtest manual. Preço candidato recuperado; Carga e automação ainda não definidas. Consulte o Livro do Jogador."}))];}
 function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"&&it.name!=="Bandoleira"),...STONE_FOR_SALE.map(([el])=>merchantStoneRow(el,s)),merchantStoneRow("Trevas",s),...merchantSoulRows(),...merchantFirearmRows(),...merchantManualAmmoRows(),...merchantFundaRows(),...merchantExternalRows(),...merchantConsultationRows()];}
-function merchantEntry(name){return merchantRows().find(x=>x.name===name)||null;}
+function merchantEntry(name){const canonical=["Pedra Elemental de Trevas (Item Amaldiçoado)","Pedra Elemental de Trevas","Item Amaldiçoado"].includes(name)?"Item Obscuro":name;return merchantRows().find(x=>x.name===canonical)||null;}
 function merchantAvailable(it,s=state){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&(!it.manualFirearm||it.grade<=merchantGradeLimit(s))&&(!it.soulStone||s.level>1)&&catalogPurchaseRows(it).length>0;}
 function merchantResourceDraftChanged(){return !hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
 function merchantAmmoRow(it){return it?catalogPurchaseRows(it).find(x=>x.ammoRole==="supply"):null;}
@@ -4686,6 +4686,14 @@ function merchantAmmoMix(it){
  const row=merchantAmmoRow(it);if(!row)return null;
  const types=ammoTypesFor(row.ammoFamily),m=merchantView.ammo;
  return normalizeAmmoMix(Object.keys(m).length?m:{[types[0]]:types.length>1?10:20,...(types.length>1?{[types[1]]:10}:{})},row.ammoFamily);
+}
+function merchantSortPrice(a,b){
+ const cost=it=>it.priceVT==null?-1:catalogPurchasePrice(it);
+ return cost(b)-cost(a)||a.name.localeCompare(b.name,"pt-BR");
+}
+function merchantSearchMatches(it,query){
+ const aliases=it.name==="Item Obscuro"?" Trevas Pedra Elemental Item Amaldiçoado":"";
+ return !query||merchantText(it.name+aliases).includes(merchantText(query));
 }
 function merchantMarkup(isWizard=false){
  const v=merchantView,balance=walletValue(),purchased=state.trade.purchases.reduce((n,x)=>n+Number(x.price||0),0);
@@ -4696,19 +4704,18 @@ function merchantMarkup(isWizard=false){
  if(v.section==="pacotes")return '<section class="fp-merchant">'+header+tabs+starterPackMarkup()+'</section>';
  const groups=MERCHANT_GROUPS[v.section]||[],loc=it=>merchantLocation(it);
  const families=groups.length?'<nav class="fp-merchant-families" aria-label="Famílias">'+[["all","Todas"],...groups].map(([id,label])=>'<button type="button" class="fp-secondary" data-action="merchant-family" data-id="'+id+'" aria-pressed="'+(v.family===id)+'">'+esc(label)+'</button>').join("")+'</nav>':"";
- const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(it.externalPurchase||v.weight==="all"||equipmentWeight(it)===v.weight)&&(!v.query||merchantText(it.name).includes(merchantText(v.query)))&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
- .sort((a,b)=>{const g=groups.findIndex(([id])=>id===loc(a)?.[1])-groups.findIndex(([id])=>id===loc(b)?.[1]);return g||Number(b.kind==="container")-Number(a.kind==="container")||EQUIPMENT_WEIGHT_OPTIONS.findIndex(([id])=>id===equipmentWeight(a))-EQUIPMENT_WEIGHT_OPTIONS.findIndex(([id])=>id===equipmentWeight(b))||a.name.localeCompare(b.name,"pt-BR");});
- const filters='<div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
- const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Amaldiçoado (20 VT fixos). Pedras da Alma: Leve, Média e Pesada; indisponíveis no nível 1. Componentes orgânicos de Veneno ainda sem preço definido.</small></div>':"";
+ const rows=merchantRows().filter(it=>loc(it)?.[0]===v.section&&(v.family==="all"||loc(it)?.[1]===v.family||(v.section==="armas"&&v.family==="arremesso"&&/kunai|shuriken|lanca de arremesso/.test(merchantText(it.name))))&&(it.externalPurchase||v.weight==="all"||equipmentWeight(it)===v.weight)&&merchantSearchMatches(it,v.query)&&(!v.affordable||merchantAvailable(it)&&catalogPurchasePrice(it)<=balance))
+ .sort(merchantSortPrice);
+ const filters='<p class="fp-muted">Ordem: maior para menor preço em VT · itens sem preço ao final.</p><div class="fp-merchant-filters"><label>Buscar <input type="search" data-merchant-field="query" value="'+esc(v.query)+'" placeholder="Nome do equipamento"></label><label>Peso <select data-merchant-field="weight">'+EQUIPMENT_WEIGHT_OPTIONS.map(([id,n])=>'<option value="'+id+'"'+(v.weight===id?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></label><label class="fp-merchant-check"><input type="checkbox" data-merchant-field="affordable"'+(v.affordable?' checked':'')+'> Só acessíveis</label></div>';
+ const arcane=v.section==="arcana"?'<div class="fp-merchant-note"><strong>Pedras avulsas</strong><p>Escolha a pedra; não é necessário comprar suporte. Preço e 1 Carga/1 Mana são referências de playtest, não tabela oficial.</p><label>VT comum (mesa) <input type="number" min="1" max="3333" data-merchant-field="stonePrice" value="'+(state.trade.stonePrices.common??10)+'"></label><small>Sagrado: 3× o comum. Psique e Sangue: Pedra da Alma; Veneno: componentes orgânicos; Trevas: Item Obscuro (20 VT fixos). Pedras da Alma: Leve, Média e Pesada; indisponíveis no nível 1. Componentes orgânicos de Veneno ainda sem preço definido.</small></div>':"";
  const firearmsNote=v.section==="armas"&&(v.family==="all"||v.family==="fogo")?'<div class="fp-merchant-note"><strong>Armas de fogo · playtest</strong><p>Os novos modelos usam os perfis experimentais do Livro. Compra respeita o Grau disponível; G5 permanece em consulta. Disparo, munições, recarga e efeitos destes modelos exigem resolução manual.</p><a href="../livro.html#perfis-marciais-playtest">Consultar regras de playtest</a></div>':"";
  const externalNote=v.section==="servicos"?'<div class="fp-merchant-note"><strong>Serviços e viagens</strong><p>Registre pagamentos sem acrescentar Carga. Para transporte, informe a distância.</p><label>Distância (km) <input type="number" min="1" max="10000" data-merchant-field="distance" value="'+v.distance+'"></label></div>':v.section==="patrimonio"?'<div class="fp-merchant-note">Aquisições patrimoniais são registradas no histórico de compras, sem Carga corporal ou criação automática de ficha.</div>':"";
  const selected=rows.find(x=>x.name===v.selected)||rows[0]||null;
  if(selected?.name!==v.selected){v.selected=selected?.name||"";v.ammo={};}
- let lastGroup="";
  const list=rows.map(it=>{
-  const family=groups.find(([id])=>id===(v.family!=="all"?v.family:loc(it)?.[1]))?.[1]||"",group=family!==lastGroup&&family?'<h5>'+esc(family)+'</h5>':"";lastGroup=family;
+  const family=groups.find(([id])=>id===loc(it)?.[1])?.[1]||"";
   const can=merchantAvailable(it),price=catalogPurchasePrice(it);
-  return group+'<button type="button" class="fp-merchant-item'+(!can||price>balance?' is-unavailable':'')+'" data-action="merchant-item" data-id="'+esc(it.name)+'" aria-pressed="'+(it===selected)+'">'+(codexItemIcon(it)||codexIcon(it.kind==="kit"?"categoria-artesao":it.kind==="instrument"?"categoria-apresentacao":"status-inventario"))+'<span><strong>'+esc(it.name)+'</strong><small>'+esc(it.kitContainer?"Kit completo · "+equipmentWeightName(equipmentWeight(it)):it.kind==="container"?"Recipiente · "+equipmentDetails(it):it.kind==="ammunition"?"Reposição · "+equipmentDetails(it):it.manualFirearm?"G"+it.grade+" · Playtest manual · "+equipmentDetails(it):equipmentDetails(it))+'</small></span><b>'+(can?price+" VT":it.soulStone?price+" VT · nível 1 bloqueado":it.manualFirearm?"G"+it.grade+" · "+price+" VT":"Em revisão")+'</b></button>';
+  return '<button type="button" class="fp-merchant-item'+(!can||price>balance?' is-unavailable':'')+'" data-action="merchant-item" data-id="'+esc(it.name)+'" aria-pressed="'+(it===selected)+'">'+(codexItemIcon(it)||codexIcon(it.kind==="kit"?"categoria-artesao":it.kind==="instrument"?"categoria-apresentacao":"status-inventario"))+'<span><strong>'+esc(it.name)+'</strong><small>'+esc((v.family==="all"&&family?family+" · ":"")+(it.kitContainer?"Kit completo · "+equipmentWeightName(equipmentWeight(it)):it.kind==="container"?"Recipiente · "+equipmentDetails(it):it.kind==="ammunition"?"Reposição · "+equipmentDetails(it):it.manualFirearm?"G"+it.grade+" · Playtest manual · "+equipmentDetails(it):equipmentDetails(it)))+'</small></span><b>'+(can?price+" VT":it.soulStone?price+" VT · nível 1 bloqueado":it.manualFirearm?"G"+it.grade+" · "+price+" VT":"Em revisão")+'</b></button>';
  }).join("");
  let detail='<p class="fp-muted">Selecione um equipamento.</p>';
  if(selected){

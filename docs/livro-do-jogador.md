@@ -1128,7 +1128,7 @@ Como Aprendiz, você começa sua jornada com **um Selo de Troca de 25 VT (0,5 Ca
 | <img src="../assets/icons/codex/necessidade-comida.svg" width="20" height="20" alt=""> Equipamentos de viagem e suprimentos | Tendas, sacos de dormir, tochas, cordas, cantis e alimentos |
 | <img src="../assets/icons/codex/categoria-apresentacao.svg" width="20" height="20" alt=""> Cosméticos e adornos | Vestimentas e acessórios de aparência |
 | <img src="../assets/icons/codex/categoria-coleta.svg" width="20" height="20" alt=""> Materiais e componentes | Ervas, tecidos, peles, carne, minérios e madeira |
-| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens amaldiçoados de Trevas |
+| <img src="../assets/icons/codex/magia-foco.svg" width="20" height="20" alt=""> Focos e fontes mágicas | Pedras elementais, Pedra da Alma, componentes orgânicos de Veneno e itens obscuros de Trevas |
 
 ### <img src="../assets/icons/codex/arma-espada.svg" width="20" height="20" alt=""> Exemplos de equipamentos iniciais
 
@@ -1211,9 +1211,9 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 |---|---|
 | Pedra da Alma | Sangue e Psique; sem recarga natural |
 | Fontes orgânicas | Veneno: ervas, bolsas de peçonha e insetos |
-| Itens amaldiçoados | Trevas: 20 VT |
+| Itens Obscuros | Trevas: 20 VT |
 
-Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Amaldiçoado, também conhecido como Pedra Elemental de Trevas, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
+Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco, respeitando seu tempo natural.
 
 #### Predominância Elemental — Elemento Primordial
 
@@ -1233,9 +1233,9 @@ Ruptura Elemental: um foco Estável efetivamente utilizado passa a Instável em 
 
 No Mercador, adquira a Pedra Elemental avulsa; o suporte é uma escolha independente. A ficha permite registrar a associação, sem automatizar fabricação ou somar Mana adicional.
 
-Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens amaldiçoados de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
+Permanecem as referências anteriores de foco inicial Leve **10 VT**, outros elementos **30 VT** e Pedra da Alma de Sangue Leve **10.000 VT** (Pesada 30.000 VT), naquilo que não foi substituído. Itens Obscuros de Trevas custam 20 VT. A Pedra da Alma continua indisponível para compra na criação de nível 1.
 
-**Em revisão:** classificação de preços remanescente, preço definitivo, Carga e capacidade de Mana das pedras e procedimento de união ao suporte, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens amaldiçoados.
+**Em revisão:** classificação de preços remanescente, preço definitivo, Carga e capacidade de Mana das pedras e procedimento de união ao suporte, eventual aplicação comercial da Pedra da Alma relacionada à Psique e escala por peso dos itens obscuros.
 
 ### Kits de armas de longo alcance (24/11/2026)
 
