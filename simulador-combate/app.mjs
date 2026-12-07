@@ -1,6 +1,6 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261202-tecnicas-independentes";
+ from "./comparador-logic.mjs?v=20261207-coragem-rolagem";
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-tecnicas-independentes";
 import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-tecnicas-independentes";
 import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-tecnicas-independentes";
@@ -345,7 +345,7 @@ function renderCombatControls(){
  if(!rows.some(r=>r.id===previous)){$("skill-courage").value="0";$("skill-approved").checked=false;}
  $("round-budget").textContent=a.side==="inimigos"?
   "Sem Coragem: gastos deste inimigo usam Pavor local, até "+capP+"P.":
-  "Rodada "+state.round+" · Coragem gasta "+Number(a.courageRoundSpent||0)+"/5 · restante "+Math.max(0,5-Number(a.courageRoundSpent||0));
+  "Rodada "+state.round+" · Limite de 5 Coragens por rolagem · saldo "+a.courage;
  renderAdditionalSkills(rows);
  updateSkillInfo();renderMartial();
 }
@@ -354,7 +354,7 @@ function updateSkillInfo(){
  const cost=$("skill-courage").value;
  $("skill-info").textContent=skill?
   skill.name+": "+skill.detail+" | Custo em "+(actor()?.side==="inimigos"?"Pavor":"Coragem")+": "+(["golpe-fulminante","disparo-fulminante","domar-criatura-pequena"].includes(skill.id)?1:cost)+
-  ". Declare e pague a Coragem antes da rolagem; na falha, o gasto permanece. É possível combinar várias Perícias diferentes, até o limite de 5 por rodada.":
+  ". Declare e pague a Coragem antes da rolagem; na falha, o gasto permanece. É possível combinar várias Perícias diferentes, até o limite de 5 por rolagem.":
   "Declare os gastos antes de rolar. A Coragem é debitada ao rolar e permanece gasta mesmo na falha.";
 }
 
@@ -531,7 +531,7 @@ function preview(opts=options(),selectedIds=pending?.kept){
  const stepCost=!hostile&&!!pending.boosted?1:0;
  const courageCost=hostile?0:pending.prepaidCourage??((pre.courageCost||0)+healthCost+stepCost+totalSkillCost+weaponPlan.cost);
  const pavorCost=(pre.cost||0)+(hostile?(human?healthCost:0)+totalSkillCost+weaponPlan.cost:0);
- if(!hostile&&pending.prepaidCourage===undefined&&(courageCost+Number(a.courageRoundSpent||0)>5||courageCost>a.courage))return {ok:false,error:"Coragem insuficiente ou teto de 5 excedido."};
+ if(!hostile&&pending.prepaidCourage===undefined&&(courageCost>5||courageCost>a.courage))return {ok:false,error:"Coragem insuficiente ou teto de 5 excedido."};
  if(pavorCost>a.pavorLocal)return {ok:false,error:"Pavor local insuficiente: requer "+pavorCost+"P, possui "+a.pavorLocal+"P."};
  const g1=pending.spellGrade===1&&pending.mode==="conjuracao";
  const poisonOnly=isPoisonOnlyWeapon(weapon);
@@ -591,8 +591,8 @@ function renderDeclarationBudget(){
  const duplicated=effects.length?[weaponActivationSkill(a,w,{thrown}).required,weaponMasteryFor(w,{thrown})]:[];
  const skills=declared.skills.filter(x=>!duplicated.includes(x.id));
  const entries=[...skills.map(x=>[x.name,x.cost]),["Características da arma",wp.cost],["Técnica marcial",martial.cost],["Dado adicional",Number($("extra-keep").checked)],["Elevação de fonte",Number(!!$("step-source").value)],["Condição de Saúde",health.coragem||0]].filter(x=>x[1]>0);
- const total=entries.reduce((n,x)=>n+x[1],0),spent=Number(a.courageRoundSpent||0),plan=planCourageDeclaration(a,{activations:entries.map(x=>({cost:x[1]}))});
- el.textContent=(entries.length?entries.map(x=>x[0]+": "+x[1]).join(" · ")+" — ":"")+"Total a pagar: "+total+" · turno "+(spent+total)+"/5 · saldo "+a.courage+(plan.ok?"":" · "+plan.error);
+ const total=entries.reduce((n,x)=>n+x[1],0),plan=planCourageDeclaration(a,{activations:entries.map(x=>({cost:x[1]}))});
+ el.textContent=(entries.length?entries.map(x=>x[0]+": "+x[1]).join(" · ")+" — ":"")+"Total a pagar: "+total+" · rolagem "+total+"/5 · saldo "+a.courage+(plan.ok?"":" · "+plan.error);
 }
 function lockDeclaration(){
  const ids=["actor","target","base-source","attribute-source","extra-source","step-source","monster-keep","discipline-mode","weapon-source","draw-stow","attack-thrown","spell-grade","situation","difficulty","context-approved","extra-keep","colossal-targets","colossal-area-de","pugilism-on","punch-weight","martial-manoeuvre","active-skill","skill-courage","skill-approved","target-bleeding","roll","add-ally","add-enemy","next-round","demo","json-import"];
@@ -781,7 +781,7 @@ function roll(){
  }
  if(shot.shot){a.items=shot.items;draw.items=shot.items;log("munição",a.name+" disparou "+Number(shot.shot.count||1)+" × "+shot.shot.type+"; restante no recipiente: "+shot.shot.remaining+".",{actor:a.id,shot:shot.shot,shotEffect});}
  persist();renderResources();renderRoster();
- $("round-budget").textContent=hostile?"Pavor local restante: "+a.pavorLocal:"Turno · Coragem gasta "+a.courageRoundSpent+"/5 · restante "+Math.max(0,5-a.courageRoundSpent);
+ $("round-budget").textContent=hostile?"Pavor local restante: "+a.pavorLocal:"Rolagem · Coragem gasta "+(a.courageLastRollSpent||0)+"/5 · saldo "+a.courage;
  const rolled=rollCreatureFaces(pool.pool);
  pending={actor:a.id,target:t.id,rolled,kept:rolled.slice(0,Math.min(2,rolled.length)).map(x=>x.id),
   mode,damageType:$("attack-damage-type").value,baseGroup:group,baseKey:key,spellGrade:grade,weapon:w?.name||"",
@@ -826,7 +826,7 @@ function confirmRoll(){
  if(pending.draw?.mode&&pending.draw.mode!=="none"){a.items=pending.draw.items;log("saque",a.name+" sacou "+pending.weapon+" — "+(r.drawSpent?"1A gasto":r.drawPenalty+"E")+".");}
  if(pending.prepaidCourage===undefined)a.courage=Math.max(0,a.courage-pre.courageCost);
  a.pavorLocal=Math.max(0,a.pavorLocal-pre.pavorCost);
- if(a.side==="jogadores"&&pending.prepaidCourage===undefined)a.courageRoundSpent=Math.min(5,(a.courageRoundSpent||0)+pre.courageCost);
+ if(a.side==="jogadores"&&pending.prepaidCourage===undefined)a.courageLastRollSpent=pre.courageCost;
  for(const skill of pre.activations)log("Perícia",a.name+" ativou "+skill.name+
   " (−"+skill.cost+(a.side==="inimigos"?" Pavor local":" Coragem")+").");
  $("skill-approved").checked=false;

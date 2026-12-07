@@ -372,3 +372,5 @@ Definidos Pulso Psíquico Nv. 1, Mentalismo Nv. 2, Ilusão Nv. 3, progressão de
 
 
 06/12/2026 — FOC-07/comércio: compra avulsa de focos liberada por preço de mesa (EXPERIMENTAL), sem definir a tabela comercial oficial. Permanecem pendentes preço por elemento/peso/modelo, relação com pedra e suporte, pacote Conjurador e aquisição das fontes especiais. Preservar registros históricos; não criar pedras independentes de Psique, Veneno e Trevas.
+
+07/12/2026 — Compra de pacote Conjurador habilitada em branch por referência de playtest (comum 10 VT, Sagrado 30 VT), sem homologar tabela comercial definitiva. Validação de compra e ficha no navegador pendente. Conjuração modular no rolador da ficha: focos mistos e Mana-base/aceleração seguem interpretação operacional explícita; sustentação, interrupção automática, acúmulos, efeitos específicos e comparador modular pendentes. Teto de Coragem por rolagem definido, não reabrir.

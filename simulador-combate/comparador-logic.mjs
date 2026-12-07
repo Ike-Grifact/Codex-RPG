@@ -386,10 +386,10 @@ export function colossalOutcomes(result,targets=[],primaryDE=0,areaDE=null,fulmi
 export function planCourageDeclaration(c,{activations=[],weaponCost=0,martialCost=0,extraKeep=false,step=false,healthCost=0}={}){
  const costs=[...activations.map(x=>x.cost),weaponCost,martialCost,Number(extraKeep),Number(step),healthCost];
  if(costs.some(x=>!Number.isInteger(x)||x<0))return {ok:false,error:"Custos declarados inválidos."};
- const total=costs.reduce((a,b)=>a+b,0),spent=Number(c.courageRoundSpent||0);
- if(total+spent>5)return {ok:false,error:"Teto de 5 Coragens no turno: "+spent+" já gastas, "+total+" declaradas."};
+ const total=costs.reduce((a,b)=>a+b,0);
+ if(total>5)return {ok:false,error:"Teto de 5 Coragens por rolagem: "+total+" declaradas."};
  if(total>Number(c.courage||0))return {ok:false,error:"Coragem insuficiente: "+total+" declaradas."};
- return {ok:true,total,actor:{...c,courage:Number(c.courage||0)-total,courageRoundSpent:spent+total}};
+ return {ok:true,total,actor:{...c,courage:Number(c.courage||0)-total,courageRoundSpent:0,courageLastRollSpent:total}};
 }
 /** v0.216: a proteção altera somente dano físico, não a DE ou a transferência de Temor. */
 export function hasVeryHeavyArmor(target){
