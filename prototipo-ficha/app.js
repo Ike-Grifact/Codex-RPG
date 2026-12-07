@@ -2158,7 +2158,7 @@ function debitTrade(price,preferred,s=state){
 }
 function releasedTradeLoad(price,s=state){return Math.max(0,Math.min(physicalWallet(s),Number(price)-(hasTradeSeal(s)?s.trade.seal:0)))/10;}
 const BASIC_PACK_ID="conjunto-basico-aprendiz";
-const BASIC_PACK_CONTENTS=["Pederneira","Material para tochas (quantidade não definida)","Corda de 10 m","Saco de dormir"];
+const BASIC_PACK_CONTENTS=[{name:"Pederneira",catalog:"Pederneira"},{name:"Material para tochas",description:"Quantidade não definida; não equivale a um número fixo de tochas prontas."},{name:"Corda de 10 m",catalog:"Corda"},{name:"Saco de Dormir",catalog:"Saco de Dormir"}];
 const BASIC_PACK={name:"Conjunto básico de viagem",kind:"adventurer",category:"pesado",grade:1,priceVT:5,properties:[],description:"PROPOSTO: conjunto compacto de 3 Cargas, com pederneira, materiais para tochas (quantidade não definida), corda de 10 m e saco de dormir. Não inclui outra mochila."};
 const STARTER_PACKS=[
  {id:"guerreiro",name:"Guerreiro",items:["Espada Longa","Armadura Média","Punhal"],price:22,icon:"arma-espada"},
@@ -2173,38 +2173,54 @@ const STARTER_PACKS=[
  {id:"bardo",name:"Bardo",items:["Instrumento Musical Médio (à escolha)","Armadura Leve"],price:20,icon:"categoria-apresentacao"},
  {id:"explorador",name:"Explorador",items:["Kit de Cartografia","Lança","Armadura Leve"],price:20,icon:"categoria-coleta"}
 ];
-function starterPackPlan(id,s=state,element="Fogo"){
+const STARTER_SOURCE_ELEMENTS=[...STONE_FOR_SALE.map(([el])=>el),"Veneno","Trevas"];
+function starterSourceRow(element,s=state){
+ return element==="Veneno"?merchantConsultationRows().find(x=>x.element==="veneno"):merchantStoneRow(element,s);
+}
+function starterPackQuote(id,s=state,element="Fogo"){
  const pack=id==="basic"?{id,name:BASIC_PACK.name,items:[],price:5}:STARTER_PACKS.find(p=>p.id===id);
- if(!pack||s.trade.starterPackage||(id==="basic"&&s.trade.starterBasic))return null;
- const basic=!s.trade.starterBasic;
- const entries=pack.items.map(name=>name==="Pedra Elemental Leve"?merchantStoneRow(element,s):CATALOG.find(x=>x.name===name));
+ if(!pack)return null;
+ const basic=id==="basic"||!s.trade.starterBasic;
+ const entries=pack.items.map(name=>name==="Pedra Elemental Leve"?starterSourceRow(element,s):CATALOG.find(x=>x.name===name));
  if(entries.some(row=>!row||row.legacy||row.status==="PENDENTE"||row.category==="pendente"||!(row.priceVT>0)))return null;
  const rows=entries.flatMap(catalogPurchaseRows);
  if(entries.some(row=>!catalogPurchaseRows(row).length))return null;
- const price=rows.reduce((n,row)=>n+row.priceVT,0)+(basic?5:0);
+ const price=rows.reduce((n,row)=>n+row.priceVT,0)+(basic?BASIC_PACK.priceVT:0);
  return {pack,basic,entries,rows,price,added:rows.reduce((n,row)=>n+Number(row.load||0),0)+(basic?3:0)};
+}
+function starterPackPlan(id,s=state,element="Fogo"){
+ if(s.trade.starterPackage||(id==="basic"&&s.trade.starterBasic))return null;
+ return starterPackQuote(id,s,element);
 }
 function starterPackContentsMarkup(plan){
  if(!plan)return '<p class="fp-muted">Composição indisponível no catálogo.</p>';
- const line=row=>'<li><div><strong>'+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+'</div><span>'+row.priceVT+' VT</span></li>';
+ const line=row=>'<li><div><strong>'+esc(row.name)+'</strong>'+(row.description?'<small>'+esc(row.description)+'</small>':'')+'</div><span>'+(row.priceVT==null?'Sem preço avulso definido':row.priceVT+' VT avulso')+'</span></li>';
+ const basicRows=BASIC_PACK_CONTENTS.map(x=>{const row=CATALOG.find(c=>c.name===x.catalog&&!c.legacy);return {...row,...x};});
+ const known=basicRows.reduce((n,row)=>n+Number(row.priceVT||0),0);
  return '<div class="fp-pack-contents"><h5>Conteúdo do pacote</h5>'+
- (plan.basic?'<div class="fp-pack-basic"><div class="fp-pack-basic-title"><strong>Conjunto básico de viagem</strong><span>5 VT · 3 Cargas</span></div><ul>'+BASIC_PACK_CONTENTS.map(name=>'<li>'+esc(name)+'</li>').join("")+'</ul><small>Conjunto compacto; não inclui outra mochila.</small></div>':'<p class="fp-muted">Conjunto básico já adquirido; não será cobrado novamente.</p>')+
+ (plan.basic?'<div class="fp-pack-basic"><div class="fp-pack-basic-title"><strong>Conjunto básico de viagem</strong><span>5 VT · 3 Cargas</span></div><ul class="fp-pack-items">'+basicRows.map(line).join("")+'</ul><small>Subtotal avulso conhecido: '+known+' VT, sem o material para tochas. O conjunto possui preço próprio de 5 VT e Carga compacta de 3 (playtest); os valores avulsos não são somados à compra. Não inclui outra mochila.</small></div>':'<p class="fp-muted">Conjunto básico já adquirido; não será cobrado novamente.</p>')+
  (plan.rows.length?'<ul class="fp-pack-items">'+plan.rows.map(line).join("")+'</ul>':'')+
- '<div class="fp-pack-total"><strong>Total do pacote</strong><strong>'+plan.price+' VT · '+pad(plan.added)+' Cargas</strong></div></div>';
+ '<div class="fp-pack-total"><strong>Total da composição exibida</strong><strong>'+plan.price+' VT · '+pad(plan.added)+' Cargas</strong></div></div>';
 }
 function starterPackMarkup(){
  if(NPC_MODE||state.creationLocked)return "";
- const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].sort((a,b)=>(starterPackPlan(a.id,state,merchantView.packElement)?.price??a.price)-(starterPackPlan(b.id,state,merchantView.packElement)?.price??b.price)||a.name.localeCompare(b.name,"pt-BR"));
+ const plans=[{id:"basic",name:BASIC_PACK.name,price:5,items:[],icon:"status-inventario"},...STARTER_PACKS].map(p=>({p,quote:starterPackQuote(p.id,state,merchantView.packElement)})).sort((a,b)=>(a.quote?.price??Infinity)-(b.quote?.price??Infinity)||a.p.name.localeCompare(b.p.name,"pt-BR"));
  return '<section class="fp-wiz-vt-section"><h4>Pacotes de Aprendiz</h4><p>Opcionais · propostas de playtest. Não concedem XP, Perícias ou classes. O conjunto básico compacto de 3 Cargas inclui pederneira, material para tochas, corda de 10 m e saco de dormir, sem outra mochila.</p>'+
- plans.map(p=>{
+ plans.map(({p,quote})=>{
   const plan=starterPackPlan(p.id,state,merchantView.packElement),available=!!plan&&walletValue()>=plan.price&&!merchantResourceDraftChanged()&&!state.pending;
-  const preview=plan||starterPackPlan(p.id,{...state,trade:{...state.trade,starterPackage:"",starterBasic:p.id==="basic"?false:state.trade.starterBasic}},merchantView.packElement);
-  const names=p.id==="basic"?"Pederneira, material para tochas, corda, saco de dormir":preview?.entries.map(x=>x.kitContainer?x.name+" + "+x.kitContainer+" + 20 projéteis":x.name).join(", ")||p.items.join(", ");
+  const acquired=p.id==="basic"?state.trade.starterBasic:state.trade.starterPackage===p.id;
+  const receipt=acquired?state.trade.purchases.find(x=>x.name==="Pacote: "+p.name||x.name.startsWith("Pacote: "+p.name+" · ")):null;
+  const status=acquired?(p.id==="basic"&&!receipt?"Já incluído":"Adquirido"):state.trade.starterPackage?"Outro pacote escolhido":!quote?"Indisponível":"";
+  const names=p.id==="basic"?"Pederneira, material para tochas, corda, saco de dormir":quote?.entries.map(x=>x.kitContainer?x.name+" + "+x.kitContainer+" + 20 projéteis":x.name).join(", ")||p.items.join(", ");
   const after=plan?loadUsed()+plan.added-releasedTradeLoad(plan.price):0;
-  return '<details class="fp-wiz-shop-item fp-shop-compact"'+(p.id==="conjurador"&&merchantView.openPack?' open':'')+'><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(plan?plan.price:p.price)+' VT</b></summary><div class="fp-shop-expand">'+starterPackContentsMarkup(preview)+
-   (plan?'<p>Inclui '+(plan.basic?"o conjunto básico":"somente os itens de profissão (básico já adquirido)")+'. Saldo após compra: '+(walletValue()-plan.price)+' VT. '+(p.id==="conjurador"?"Pedra avulsa, sem suporte; preço experimental da mesa. ":"")+'Carga estimada: '+pad(after)+' / '+capacity()+' Cargas'+(after>=capacity()?' · Sobrecarga':'')+'. Distribuição entre corpo e mochila deve ser conferida.</p>':'<p>Pacote já escolhido, básico adquirido ou composição indisponível.</p>')+
-   (p.id==="conjurador"?'<label>Elemento da pedra <select data-merchant-field="packElement">'+STONE_FOR_SALE.map(([el])=>'<option value="'+esc(el)+'"'+(merchantView.packElement===el?' selected':'')+'>'+esc(el)+' · '+merchantStoneRow(el).priceVT+' VT</option>').join("")+'</select></label>':"")+
-   '<button type="button" data-action="wizard-buy-starter-pack" data-pack="'+esc(p.id)+'"'+(available?'':' disabled')+'>Adquirir pacote</button></div></details>';
+  const sourceNote=p.id==="conjurador"?"Fonte avulsa, sem suporte; preços comuns e Carga/Mana experimentais. ":"";
+  return '<details class="fp-wiz-shop-item fp-shop-compact"'+(p.id==="conjurador"&&merchantView.openPack?' open':'')+'><summary class="fp-shop-summary"><img width="24" height="24" src="../assets/icons/codex/'+esc(p.icon)+'.svg" alt=""><strong>'+esc(p.name)+(status?' <span class="fp-pack-status">'+esc(status)+'</span>':'')+'</strong><small>'+esc(names||"Conjunto básico de viagem")+'</small><b>'+(quote?quote.price+' VT':'—')+'</b></summary><div class="fp-shop-expand">'+
+   (!plan&&quote?'<p class="fp-muted">Composição de referência pelos valores atuais; não representa uma nova cobrança nem o histórico da compra.</p>':'')+
+   (receipt?'<p class="fp-muted">Compra registrada: '+esc(receipt.name)+' · '+receipt.price+' VT.</p>':'')+
+   starterPackContentsMarkup(quote)+
+   (plan?'<p>Inclui '+(plan.basic?"o conjunto básico":"somente os itens de profissão (básico já adquirido)")+'. '+(walletValue()>=plan.price?'Saldo após compra: '+(walletValue()-plan.price)+' VT. ':'Saldo insuficiente: faltam '+(plan.price-walletValue())+' VT. ')+sourceNote+'Carga estimada: '+pad(after)+' / '+capacity()+' Cargas'+(after>=capacity()?' · Sobrecarga':'')+'. Distribuição entre corpo e mochila deve ser conferida.</p>':'<p>'+esc(status||"Pacote indisponível")+'.</p>')+
+   (p.id==="conjurador"?'<label>Fonte elemental <select data-merchant-field="packElement">'+STARTER_SOURCE_ELEMENTS.map(el=>'<option value="'+esc(el)+'"'+(merchantView.packElement===el?' selected':'')+'>'+esc(el)+' · '+starterSourceRow(el).priceVT+' VT</option>').join("")+'</select></label>':"")+
+   '<button type="button" data-action="wizard-buy-starter-pack" data-pack="'+esc(p.id)+'"'+(available?'':' disabled')+'>'+esc(acquired?"Já adquirido":"Adquirir pacote")+'</button></div></details>';
  }).join("")+'</section>';
 }
 function buyStarterPack(id){
@@ -6844,7 +6860,7 @@ function onChange(event){
   else if(k==="weight"&&EQUIPMENT_WEIGHT_OPTIONS.some(([id])=>id===el.value)){merchantView.weight=el.value;merchantView.selected="";merchantView.ammo={};}
   else if(k==="affordable")merchantView.affordable=!!el.checked;
   else if(k==="distance")merchantView.distance=clamp(Math.floor(Number(el.value)||1),1,10000);
-  else if(k==="packElement"&&STONE_FOR_SALE.some(([id])=>id===el.value)){merchantView.packElement=el.value;merchantView.openPack=true;}
+  else if(k==="packElement"&&STARTER_SOURCE_ELEMENTS.includes(el.value)){merchantView.packElement=el.value;merchantView.openPack=true;}
   else if(k==="stonePrice"){const n=Number(el.value);if(Number.isSafeInteger(n)&&n>=1&&n<=3333){state.trade.stonePrices.common=n;state.trade.stonePrices.rare=3*n;save();}else toast("Informe o preço comum de 1 a 3333 VT.");}
   refreshMerchant();return;
  }
