@@ -3771,6 +3771,8 @@ function syncInventoryPane(){
 function chooseInventoryPane(next){
  if(!["bag","wallet","shop"].includes(next))return;
  inventoryPane=next;syncInventoryPane();
+ const market=document.querySelector(".fp-rpg-utilities [data-open-market]");
+ if(market){const active=sheetPage==="inventory"&&next==="shop";market.classList.toggle("active",active);market.setAttribute("aria-current",active?"page":"false");}
 }
 // Move os componentes reais; comentários preservam suas posições no modo edição.
 const rpgLayoutHomes=new Map();
@@ -3783,7 +3785,7 @@ function restoreRpgComponents(){
  for(const [node,home] of rpgLayoutHomes){if(home.parentNode){home.after(node);home.remove();}}
  rpgLayoutHomes.clear();
 }
-function updateRpgLayout(active,spell){
+function updateRpgLayout(active,spell,isPlay){
  const layout=$("rpg-sheet-layout");if(!layout)return;
  if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells");return;}
  const moves=[
@@ -3794,10 +3796,11 @@ function updateRpgLayout(active,spell){
   [$("sheet-navigation"),"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
   [$("magic-composition-zone"),"rpg-magic-slot"],[$("mana-resource-zone"),"rpg-mana-slot"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
-  [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"]
+  [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
+  [$("equipamentos"),"rpg-page-slot"],[$("genetic-view"),"rpg-page-slot"],[$("progressao"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"]
  ];
  for(const [node,slot] of moves)moveRpgComponent(node,$(slot));
- layout.hidden=false;document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
+ layout.hidden=false;layout.classList.toggle("fp-rpg-secondary",!isPlay);$("rpg-page-slot").hidden=isPlay;document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
  $("rpg-conditions").value=state.conditionsText||"";
  $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],state.concept].filter(Boolean).join(" · ");
  $("rpg-no-mana").hidden=!!manaMaximum();
@@ -3809,7 +3812,8 @@ function applySheetPage(){
  const chosen=sheetPage;
  const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play"||chosen==="spells";
  const isLore=chosen==="lore",isNotes=chosen==="notes";
- updateRpgLayout(show&&isPlay&&!NPC_MODE,chosen==="spells");
+ const sessionShell=show&&!NPC_MODE&&!(isEvolve&&editMode);
+ updateRpgLayout(sessionShell,chosen==="spells",isPlay);
  $("rpg-lore-panel").hidden=!show||!isLore;
  $("rpg-lore-text").value=state.lore||"";
  document.querySelector(".fp-notes-panel").hidden=show&&!isNotes&&!NPC_MODE;
@@ -3823,8 +3827,8 @@ function applySheetPage(){
  $("progressao").hidden=!show||!isEvolve;
  $("pericias").hidden=true; // O catálogo fica na página Codex Genético, não na tela de XP.
  $("equipamentos").hidden=!show||!isInv;
- document.querySelector(".fp-workspace").hidden=!show||!(isPlay||isEvolve&&editMode);
- document.querySelector(".fp-lower").hidden=!show||!isInv;
+ document.querySelector(".fp-workspace").hidden=!show||!(sessionShell||isPlay||isEvolve&&editMode);
+ document.querySelector(".fp-lower").hidden=!show||!isInv||sessionShell;
  document.body.classList.toggle("fp-evolution-mode",show&&isEvolve);
  document.body.classList.toggle("fp-editing-sources",show&&isEvolve&&editMode);
  for(const b of nav.querySelectorAll("button[data-sheet-page]")){
@@ -3832,6 +3836,10 @@ function applySheetPage(){
   b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
  }
  syncInventoryPane();
+ for(const b of document.querySelectorAll(".fp-rpg-utilities button[data-sheet-page]")){
+  const active=b.hasAttribute("data-open-market")?isInv&&inventoryPane==="shop":b.dataset.sheetPage===chosen;
+  b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
+ }
  $("page-subtitle").textContent=isGene?"Explore os caminhos presentes e futuros do seu Codex Genético.":isInv?
  "Seus equipamentos, materiais e Valor de Troca num espaço próprio.":isEvolve?
  "XP, fontes e Perícias para construir sua próxima especialização.":"Uma ficha de jogo limpa: recursos, rolagens e somente as habilidades que você adquiriu.";
@@ -3988,15 +3996,18 @@ function renderOwnedPanel(){
    return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'" data-skill-context="'+(RPG_MAGIC_ACTIVE.has(id)?"magic":"general")+'">'+button+details+'</div>';
   };
   const rpg=viewMode==="sheet"&&!NPC_MODE;
-  const groups=rpg?[["ativa","Perícias ativas e técnicas"]]:[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
+  const groups=rpg?[["ativa","Técnicas disponíveis"]]:[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
   if(passive)passive.innerHTML=rpg?(playable.filter(([id])=>quickSkillType(id)!=="ativa").map(markup).join("")||'<p class="fp-muted">Nenhuma Perícia passiva adquirida.</p>'):"";
   if(passive)for(const el of passive.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill))el.open=true;
   root.innerHTML=playable.length?groups.map(([kind,title])=>{
-   const rows=playable.filter(([id])=>quickSkillType(id)===kind);
+   const rows=playable.filter(([id])=>quickSkillType(id)===kind&&(!rpg||((sheetPage==="spells")===RPG_MAGIC_ACTIVE.has(id))));
    return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
   }).join(""):'<span class="fp-owned-empty">Nenhuma outra Perícia adquirida. Elementos são consultados na zona própria.</span>';
   for(const el of root.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill||el.dataset.skillGroup))el.open=true;
   const first=root.querySelector(".fp-spellbook-group");
+  const empty=$("rpg-no-active-skills");if(empty)empty.hidden=!rpg||!!first;
+  if(rpg&&playCount)playCount.textContent=String(root.querySelectorAll(".fp-spellbook-row").length);
+  if(rpg&&!first)root.innerHTML="";
   if(first&&!root.dataset.initialized){first.open=true;root.dataset.initialized="1";}
   if(!first)delete root.dataset.initialized;
   root.scrollTop=scroll;
@@ -4484,13 +4495,14 @@ function renderGenetic(){
    $("gene-list-toggle")?.setAttribute("aria-pressed",String(geneListOpen&&!geneListOwned));
  }
 }
-function openSheetPage(page,focusSkill=""){
+function openSheetPage(page,focusSkill="",openMarket=false){
  if(!["play","spells","evolution","genetic","inventory","lore","notes"].includes(page)||viewMode!=="sheet")return;
  sheetPage=page;
- if(page==="inventory")inventoryPane="bag";
+ if(page==="inventory")inventoryPane=openMarket?"shop":"bag";
  if(focusSkill){geneSelected=focusSkill;geneInspectorOpen=true;geneListOpen=false;}
  if(page!=="evolution"&&editMode)editMode=false;
  render();
+ if(page==="genetic")renderGenetic();
  $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
 }
 function prepareElementSkill(id){
@@ -5030,6 +5042,8 @@ function renderVitals(){
  const integrity=$("armor-integrity-text"),integrityCaption=$("armor-integrity-caption");
  if(integrity)integrity.textContent=protection?(protection.max>0?protection.hp+" / "+protection.max:"0 / 0"):"—";
  if(integrityCaption)integrityCaption.textContent=protection?protection.name:"Sem armadura";
+ for(const b of document.querySelectorAll(".fp-vitals button[data-resource=integrity]"))b.disabled=!protection||(Number(b.dataset.delta)<0?protection.hp<=0:protection.hp>=protection.max);
+ for(const b of document.querySelectorAll(".fp-vitals button[data-resource=life],.fp-vitals button[data-resource=courage]")){const resource=b.dataset.resource,max=resource==="life"?lifeMaxValue:maxCourage();b.disabled=Number(b.dataset.delta)<0?state[resource]<=0:state[resource]>=max;}
  $("de-caption").textContent="Base "+deNatural()+(protection?" · armadura "+(armorDodgeBonus()-armorDePenalty()>=0?"+":"")+(armorDodgeBonus()-armorDePenalty()):"")+(masteredShield()?" · Maestria em Escudos +1 DE":"");
  $("load-text").textContent=pad(loadUsed())+" / "+capacity();
  const loadCaption=$("balance-caption"),blocks=$("load-blocks");
@@ -5413,7 +5427,7 @@ function renderComposer(){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
   const chosen=draft.attribute?'<p><strong>'+esc(label(draft.attribute.group,draft.attribute.key))+'</strong> já está selecionado. Agora escolha uma Prática ou Conhecimento para definir a Base.</p>':
    '<p>Clique nos dados de um Atributo e de uma Prática ou Conhecimento. A ordem é livre.</p>';
-  box.innerHTML='<div class="fp-empty"><h4>Selecione as Aptidões</h4>'+chosen+'</div>'+
+  box.innerHTML='<div class="fp-empty fp-roll-idle"><h4>Selecione as Aptidões</h4>'+chosen+'</div>'+
    (state.history.length?'<p class="fp-caption">Última ação: '+esc(state.history[0].name)+' · '+esc(state.history[0].outcome)+'</p>':"");
   return;
  }
@@ -7252,7 +7266,7 @@ function bind(){
  window.addEventListener("scroll",event=>{if(!event.target.closest?.("#fp-vital-tooltip"))closeVitalTooltip();},true);
  document.addEventListener("click",event=>{
   const page=event.target.closest("button[data-sheet-page]");
-  if(page){openSheetPage(page.dataset.sheetPage,page.dataset.geneSelect||"");return;}
+  if(page){openSheetPage(page.dataset.sheetPage,page.dataset.geneSelect||"",page.hasAttribute("data-open-market"));return;}
  });
  $("gene-filter")?.addEventListener("change",event=>{geneFilter=event.target.value;renderGenetic();});
  document.addEventListener("change",event=>{
