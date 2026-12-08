@@ -671,3 +671,7 @@ IMPLEMENTADO NA BRANCH: seletor de adição lista efeitos disponíveis ainda nã
 
 ## 08/12/2026 — Ícones clicáveis na pilha do jogador
 IMPLEMENTADO NA BRANCH: grupos com fonte elegível e melhoria real recebem indicação discreta; clique seleciona a melhor fonte daquele tipo, preserva a escolha enquanto válida, permite cancelamento após mudança de tipo e impede elevação cumulativa. Agrupamento, cores, custo, retenção e histórico preservados; não há botão separado. Testes isolados e sintaxe; inspeção visual pendente. Não altera NPC, Foundry ou lógica de magia.
+
+
+## 08/12/2026 — Ícone de retenção
+IMPLEMENTADO NA BRANCH: botão compacto Manter +1 usa ícone rúnico neutro de dado junto do benefício e ícone de Coragem junto do custo 1; rótulo acessível explicita dado adicional. Sem mudanças no motor, NPC ou Foundry. Sintaxe/checagem de escopo; validação visual pendente.
