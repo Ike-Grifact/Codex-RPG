@@ -3799,6 +3799,7 @@ function updateRpgLayout(active,spell,isPlay,management){
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
   [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
+  [document.querySelector(".fp-fields-identity"),"rpg-lore-identity-slot"],[$("race-benefit-panel"),"rpg-lore-identity-slot"],
   [$("genetic-view"),"rpg-management-slot"],[$("progressao"),"rpg-gene-evolution-slot"],[$("edit-sheet"),"rpg-gene-review-slot"]
  ];
  for(const [node,slot] of moves)moveRpgComponent(node,$(slot));
