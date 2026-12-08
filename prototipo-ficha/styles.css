@@ -3247,3 +3247,23 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-status-details{margin-top:5px;font-size:11px;color:var(--fp-muted)}
 .fp-rpg-status-details summary{cursor:pointer;padding:3px 0}
 .fp-rpg-status-details[open] .fp-rpg-effects-grid{margin-top:4px}
+
+/* Estado temporário: dados efetivos sem alterar Graus adquiridos. */
+.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1.6fr 1fr;align-items:start}
+.fp-temp-effects{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
+.fp-temp-effect{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border:1px solid transparent;border-radius:6px}
+.fp-temp-effect .fp-effect-toggle{font-size:11px;min-height:29px;padding:4px 7px}
+.fp-temp-effect.is-active{border-color:var(--fp-p);background:var(--fp-deep);padding:2px}
+.fp-temp-effect[data-effect-kind="blessing"].is-active{border-color:var(--fp-e)}
+.fp-temp-effect.is-active .fp-effect-toggle{color:var(--fp-p)}
+.fp-temp-effect[data-effect-kind="blessing"].is-active .fp-effect-toggle{color:var(--fp-e)}
+.fp-effect-value{display:flex;align-items:center;gap:3px;color:var(--fp-muted);font-size:10px;padding-right:3px}
+.fp-rpg-layout .fp-rpg-status .fp-effect-value input{width:49px;min-height:27px;padding:2px 3px;font-size:12px;box-sizing:border-box}
+.fp-rpg-layout .fp-source-grade.is-buffed{color:var(--fp-e)}
+.fp-rpg-layout .fp-source-grade.is-debuffed{color:var(--fp-p)}
+.fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot:has(#source-roll-controls:empty){display:none}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-heading{flex-wrap:wrap;align-items:center}
+.fp-rpg-layout #rpg-roll-panel .fp-compact-courage-controls{display:flex;flex:1;justify-content:flex-end;width:auto;gap:5px}
+.fp-compact-courage-controls .fp-roll-tool{font-size:11px;min-height:29px;padding:4px 7px;white-space:nowrap}
+.fp-auto-elevation-note{flex:0 0 100%;text-align:right;font-size:10px;color:var(--fp-gold)}
+@media(max-width:600px){.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr}}
