@@ -655,3 +655,7 @@ IMPLEMENTADO NA BRANCH, validação de navegador pendente: prévia individual po
 
 ## 08/12/2026 — Pilha compacta no rolador do jogador
 IMPLEMENTADO: reutiliza compactDiceCounts/compactSourceDice sobre a pilha efetiva calculada por buildPool. Um ícone e quantidade por tipo, com cores originais e nome do tipo acessível; sem nomes de Aptidões ou equipamentos na prévia. Elevação continua nas Aptidões. Dados sorteados, retenção individual, origem, faces rúnicas, histórico e fluxo NPC permanecem intactos. Validação isolada da contagem e sintaxe; E2E e inspeção visual pendentes.
+
+
+## 08/12/2026 — Retenção ampliada e estado pessoal
+IMPLEMENTADO NA BRANCH: painel ganha largura até 880 px durante rolagem pendente, volta à largura original após finalização/descarte e preserva minimização. Grade de dados responsiva e resumo de símbolos em quatro colunas quando houver espaço; histórico não sobrepõe a retenção. Reutiliza contador original de Mana sob o título de Conjurações; memorização nas passivas. Seletor pessoal persistente por personagem com escala existente; condição ação/alvo independente; Bênção/Aflição/Trauma/debuffs em detalhes, preservando os registros anteriores. Estado pessoal é registro manual, não novo modificador automático. Verificação sintática/estática; inspeção visual e testes E2E pendentes.
