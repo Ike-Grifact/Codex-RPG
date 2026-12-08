@@ -2320,7 +2320,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",sessionAdjustments:{defense:0,movement:0},pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2569,6 +2569,7 @@ function normalize(v){
  if(!v||typeof v!=="object")return s;
  s.lore=typeof v.lore==="string"?v.lore.slice(0,5000):"";
  s.conditionsText=typeof v.conditionsText==="string"?v.conditionsText.slice(0,240):"";
+ s.sessionAdjustments=normalizeSessionAdjustments(v.sessionAdjustments);
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -5030,6 +5031,34 @@ function renderSmallCompanion(){
   "+1 Vida máxima registrado. Auxílio ativo: 1 Coragem por turno; a serpente aplica Envenenado se o alvo estiver em Sangramento, sem dano automático não definido.":
   "Comprar Domar Criatura Pequena não cria automaticamente um companheiro nem concede +1 Vida. Registre-o após a domesticação.";
 }
+// Ajustes manuais da sessão: somente apresentação; não alteram fórmulas nem resolução do comparador.
+function normalizeSessionAdjustments(value){
+ const integer=n=>Number.isFinite(n)&&Number.isSafeInteger(n*2)?n:0;
+ return {defense:integer(value?.defense),movement:integer(value?.movement)};
+}
+function sessionVitalValue(kind,base,adjustments){
+ const delta=normalizeSessionAdjustments(adjustments)[kind]||0;
+ return kind==="defense"?Math.min(9,Math.max(0,base+delta)):Math.max(0,base+delta);
+}
+function showSessionAdjustment(kind,base,id,unit=""){
+ const adjustments=NPC_MODE?null:state.sessionAdjustments;
+ const adjusted=sessionVitalValue(kind,base,adjustments),delta=adjusted-base;
+ $(id).textContent=adjusted+unit;
+ const caption=$(id+"-adjust");
+ if(caption){caption.hidden=NPC_MODE||!delta;caption.textContent=delta?"Base "+base+unit+" · ajuste "+(delta>0?"+":"")+delta+unit:"";caption.title="Ajuste manual da sessão; não altera a fórmula nem o comparador.";}
+ for(const b of document.querySelectorAll('[data-session-adjust="'+kind+'"]')){
+  b.disabled=NPC_MODE||sessionVitalValue(kind,base,{[kind]:delta+Number(b.dataset.delta)})===adjusted;
+ }
+}
+function adjustSessionVital(kind,delta){
+ if(NPC_MODE||!["defense","movement"].includes(kind)||![-1,1].includes(delta))return;
+ const base=kind==="defense"?deDefense():movement();
+ const current=sessionVitalValue(kind,base,state.sessionAdjustments);
+ const next=sessionVitalValue(kind,base,{[kind]:current-base+delta});
+ state.sessionAdjustments={...normalizeSessionAdjustments(state.sessionAdjustments),[kind]:next-base};
+ // Movimento pode ter meia unidade após sobrecarga; preserve a precisão.
+ renderVitals();save();
+}
 function renderVitals(){
  const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Limite: 5 Coragens por rolagem";
  const lifeMaxValue=maxLife();state.life=clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
@@ -5037,7 +5066,7 @@ function renderVitals(){
  $("courage-text").textContent=state.courage+" / "+maxCourage();
  const defense=defensePresentation();
  $("de-label").textContent=defense.label;
- $("de-text").textContent=defense.value;$("balance-text").textContent=balance();
+ showSessionAdjustment("defense",defense.value,"de-text");$("balance-text").textContent=balance();
  const protection=equippedArmor();
  const integrity=$("armor-integrity-text"),integrityCaption=$("armor-integrity-caption");
  if(integrity)integrity.textContent=protection?(protection.max>0?protection.hp+" / "+protection.max:"0 / 0"):"—";
@@ -5049,7 +5078,7 @@ function renderVitals(){
  const loadCaption=$("balance-caption"),blocks=$("load-blocks");
  if(loadCaption)loadCaption.textContent=NPC_MODE?"Cálculo pendente":(state.race==="runa_espinhos"?"Peso natural":equippedArmor()?"Armadura equipada":"Peso sem armadura pendente");
  if(blocks){blocks.hidden=NPC_MODE;blocks.innerHTML=NPC_MODE?"":loadBlocksMarkup();blocks.setAttribute("aria-label","Carga física: "+pad(loadPercent())+"% ocupados, "+loadStatus(loadPercent()));}
- $("move-text").textContent=movement()+" m";
+ showSessionAdjustment("movement",movement(),"move-text"," m");
  $("move-caption").textContent=!NPC_MODE&&loadPercent()>=100?"Sobrecarga · metade do deslocamento":"Por deslocamento";
  const health=lifeStage(),names=["Saudável","Ferido","Incapacitado","Inconsciente"];
  const bands=health.bands;
@@ -5124,6 +5153,10 @@ function showVitalTooltip(button,pinned=false){
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="-1" aria-label="'+minusLabel+'"'+(armor&&armor.hp<=0?' disabled':'')+'>−</button>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="1" aria-label="'+plusLabel+'"'+(armor&&armor.hp>=armor.max?' disabled':'')+'>+</button></div>';
   if(kind==="courage")controls+='<div class="fp-round-controls"><small>Limite: 5 Coragens por rolagem</small><button type="button" class="fp-secondary" data-action="advance-round"'+(state.pending||editMode?' disabled':'')+'>Nova rodada</button></div>';
+ }
+ if(!NPC_MODE&&["defense","movement"].includes(kind)){
+  const base=kind==="defense"?deDefense():movement(),value=sessionVitalValue(kind,base,state.sessionAdjustments);
+  controls+='<div class="fp-vital-tooltip-actions"><strong>'+esc(value+(kind==="movement"?" m":""))+'</strong><button type="button" class="fp-counter" data-session-adjust="'+kind+'" data-delta="-1" aria-label="Diminuir ajuste manual">−</button><button type="button" class="fp-counter" data-session-adjust="'+kind+'" data-delta="1" aria-label="Aumentar ajuste manual">+</button><button type="button" class="fp-secondary" data-session-reset="'+kind+'">Zerar ajuste</button></div><small>Valor de sessão manual; não altera a fórmula, os efeitos automáticos ou o comparador.</small>';
  }
  tip.innerHTML='<div class="fp-vital-tooltip-heading"><strong id="fp-vital-tooltip-title">'+esc(info[0])+'</strong>'+
   '<button type="button" class="fp-vital-tooltip-close" data-vital-close aria-label="Fechar explicação">×</button></div>'+
@@ -7289,6 +7322,13 @@ function bind(){
   }
  });
  document.addEventListener("click",event=>{
+  const manual=event.target.closest("button[data-session-adjust],button[data-session-reset]");
+  if(manual){
+   if(manual.dataset.sessionReset&&!NPC_MODE){state.sessionAdjustments={...normalizeSessionAdjustments(state.sessionAdjustments),[manual.dataset.sessionReset]:0};renderVitals();save();}
+   else adjustSessionVital(manual.dataset.sessionAdjust,Number(manual.dataset.delta));
+   if(manual.closest("#fp-vital-tooltip")&&vitalTooltipTrigger)showVitalTooltip(vitalTooltipTrigger,true);
+   return;
+  }
   const b=event.target.closest("button[data-resource]");
   if(b){
    adjustResource(b.dataset.resource,Number(b.dataset.delta));
