@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261208-pilha-compacta-1">
+  <link rel="stylesheet" href="./styles.css?v=20261208-retencao-ampla-1">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261208-pilha-compacta-1" defer></script>
+  <script src="./app.js?v=20261208-retencao-ampla-1" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -185,12 +185,12 @@
           <section class="fp-panel fp-rpg-market-panel" id="rpg-market-panel" hidden><div class="fp-panel-heading"><div><h3>Mercado</h3><small>Compras e serviços</small></div></div><div id="rpg-market-slot"></div></section>
         </div>
         <div class="fp-rpg-aptitude-lane">
-          <aside class="fp-rpg-knowledge" id="rpg-knowledge-lane"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-passives" id="rpg-passive-card"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div><div id="rpg-mana-domain" hidden><h4>Domínio Mágico · Mana Primordial</h4><div id="rpg-mana-slot"></div><span id="rpg-no-mana" hidden></span></div><div id="rpg-memory-slot"></div></section></aside>
+          <aside class="fp-rpg-knowledge" id="rpg-knowledge-lane"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-passives" id="rpg-passive-card"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div><div id="rpg-memory-slot"></div></section></aside>
           <aside class="fp-rpg-practice"><div id="rpg-practice-slot"></div><div id="rpg-legend-slot"></div><div id="rpg-companion-slot"></div></aside>
           <section class="fp-panel fp-rpg-magic-dock" id="rpg-magic-dock" aria-label="Composição elemental"><h3>Composição elemental</h3><div id="rpg-magic-dock-slot"></div></section>
         </div>
         <div class="fp-rpg-main-area">
-          <section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Condições e desvantagens</h3><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual; não aplica modificadores automaticamente"><input data-rpg-status="disadvantages" maxlength="240" placeholder="Desvantagens" aria-label="Desvantagens vigentes"></div><div><h3>Efeitos temporários</h3><div class="fp-rpg-effects-grid"><label>Bênção<input data-rpg-status="blessing" maxlength="240" placeholder="—"></label><label>Aflição<input data-rpg-status="affliction" maxlength="240" placeholder="—"></label><label>Trauma<input data-rpg-status="trauma" maxlength="240" placeholder="—"></label><label>Outros debuffs<input data-rpg-status="debuffs" maxlength="240" placeholder="—"></label></div></div></section>
+          <section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Condições e desvantagens</h3><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual; não aplica modificadores automaticamente"><input data-rpg-status="disadvantages" maxlength="240" placeholder="Desvantagens" aria-label="Desvantagens vigentes"></div><div><h3>Efeitos temporários</h3><label class="fp-rpg-personal-status-label" for="rpg-personal-status">Estado do personagem</label><select id="rpg-personal-status" aria-label="Estado pessoal do personagem" title="Registro do estado pessoal; a situação da ação deve ser avaliada separadamente"></select><details class="fp-rpg-status-details"><summary>Bênção, Aflição, Trauma e outros efeitos</summary><div class="fp-rpg-effects-grid"><label>Bênção<input data-rpg-status="blessing" maxlength="240" placeholder="—"></label><label>Aflição<input data-rpg-status="affliction" maxlength="240" placeholder="—"></label><label>Trauma<input data-rpg-status="trauma" maxlength="240" placeholder="—"></label><label>Outros debuffs<input data-rpg-status="debuffs" maxlength="240" placeholder="—"></label></div></details></div></section>
           <div class="fp-rpg-session-nav"><div id="rpg-tabs-slot"></div></div>
           <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div><div id="rpg-pericias-slot"></div></div>
           <div id="rpg-page-slot" class="fp-rpg-page-slot" hidden></div>
@@ -202,7 +202,7 @@
               <div class="fp-gear-elements">
                 <h4>Equipamentos e elementos</h4>
                 <div class="fp-weapons-action"><div id="equipped-shortcuts" class="fp-owned-list" aria-label="Equipamentos equipados"></div></div>
-                <div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
+                <div id="rpg-mana-domain" hidden><h4>Mana Primordial</h4><div id="rpg-mana-slot"></div><span id="rpg-no-mana" hidden></span></div><div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
                 <div id="rpg-element-composition-slot"></div><section id="rpg-focus-resources" class="fp-rpg-focus-resources" hidden></section><div id="rpg-contextual-roll" class="fp-rpg-contextual-roll" hidden></div>
                 <div id="mana-resource-zone" class="fp-mana-resource-zone" hidden></div>
                 <details id="element-memory-zone" class="fp-element-memory-zone" hidden></details>
