@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261208-retencao-ampla-1">
+  <link rel="stylesheet" href="./styles.css?v=20261208-buffs-coragem-1">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261208-retencao-ampla-1" defer></script>
+  <script src="./app.js?v=20261208-buffs-coragem-1" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -190,7 +190,7 @@
           <section class="fp-panel fp-rpg-magic-dock" id="rpg-magic-dock" aria-label="Composição elemental"><h3>Composição elemental</h3><div id="rpg-magic-dock-slot"></div></section>
         </div>
         <div class="fp-rpg-main-area">
-          <section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Condições e desvantagens</h3><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual; não aplica modificadores automaticamente"><input data-rpg-status="disadvantages" maxlength="240" placeholder="Desvantagens" aria-label="Desvantagens vigentes"></div><div><h3>Efeitos temporários</h3><label class="fp-rpg-personal-status-label" for="rpg-personal-status">Estado do personagem</label><select id="rpg-personal-status" aria-label="Estado pessoal do personagem" title="Registro do estado pessoal; a situação da ação deve ser avaliada separadamente"></select><details class="fp-rpg-status-details"><summary>Bênção, Aflição, Trauma e outros efeitos</summary><div class="fp-rpg-effects-grid"><label>Bênção<input data-rpg-status="blessing" maxlength="240" placeholder="—"></label><label>Aflição<input data-rpg-status="affliction" maxlength="240" placeholder="—"></label><label>Trauma<input data-rpg-status="trauma" maxlength="240" placeholder="—"></label><label>Outros debuffs<input data-rpg-status="debuffs" maxlength="240" placeholder="—"></label></div></details></div></section>
+          <section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Buffs e Debuffs</h3><div id="rpg-temp-effects" class="fp-temp-effects" aria-label="Efeitos temporários do personagem"></div></div><div><h3>Condições</h3><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual"><details class="fp-rpg-status-details"><summary>Outras condições e anotações</summary><label class="fp-rpg-personal-status-label" for="rpg-personal-status">Estado pessoal (registro manual)</label><select id="rpg-personal-status" aria-label="Estado pessoal do personagem"></select><input data-rpg-status="disadvantages" maxlength="240" placeholder="Desvantagens" aria-label="Desvantagens vigentes"><div class="fp-rpg-effects-grid"><label>Bênção<input data-rpg-status="blessing" maxlength="240" placeholder="—"></label><label>Aflição<input data-rpg-status="affliction" maxlength="240" placeholder="—"></label><label>Trauma<input data-rpg-status="trauma" maxlength="240" placeholder="—"></label><label>Outros debuffs<input data-rpg-status="debuffs" maxlength="240" placeholder="—"></label></div></details></div></section>
           <div class="fp-rpg-session-nav"><div id="rpg-tabs-slot"></div></div>
           <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div><div id="rpg-pericias-slot"></div></div>
           <div id="rpg-page-slot" class="fp-rpg-page-slot" hidden></div>
