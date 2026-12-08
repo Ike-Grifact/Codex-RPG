@@ -186,7 +186,7 @@ const { chromium } = require('playwright');
       if(await originField.count()!==1||await originField.inputValue()!=='humano'||
          await page.locator('#full-sheet #char-origin').count())
         throw new Error('A ficha final duplicou a Origem/Raça ou ainda possui Origem narrativa');
-      await page.locator('#sheet-navigation button[data-sheet-page="genetic"]').click();
+      await page.locator('.fp-rpg-utilities button[data-sheet-page="genetic"]').click();
       await page.waitForSelector('#genetic-view:not([hidden])');
       if (!await page.locator('#gene-sheet-budget .fp-gene-dashboard').count()||
           !await page.locator('#gene-sheet-actions [data-action="gene-confirm"]').count())
