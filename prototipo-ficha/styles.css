@@ -3250,15 +3250,21 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 
 /* Estado temporário: dados efetivos sem alterar Graus adquiridos. */
 .fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1.6fr 1fr;align-items:start}
-.fp-temp-effects{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
-.fp-temp-effect{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border:1px solid transparent;border-radius:6px}
-.fp-temp-effect .fp-effect-toggle{font-size:11px;min-height:29px;padding:4px 7px}
-.fp-temp-effect.is-active{border-color:var(--fp-p);background:var(--fp-deep);padding:2px}
-.fp-temp-effect[data-effect-kind="blessing"].is-active{border-color:var(--fp-e)}
-.fp-temp-effect.is-active .fp-effect-toggle{color:var(--fp-p)}
-.fp-temp-effect[data-effect-kind="blessing"].is-active .fp-effect-toggle{color:var(--fp-e)}
-.fp-effect-value{display:flex;align-items:center;gap:3px;color:var(--fp-muted);font-size:10px;padding-right:3px}
-.fp-rpg-layout .fp-rpg-status .fp-effect-value input{width:49px;min-height:27px;padding:2px 3px;font-size:12px;box-sizing:border-box}
+.fp-temp-effects{display:grid;gap:6px;min-width:0}
+.fp-rpg-layout #rpg-effect-select{box-sizing:border-box;width:100%;min-height:32px;padding:5px 7px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:inherit;font-size:13px}
+.fp-active-effects{display:grid;gap:4px}
+.fp-temp-effect.is-active{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-inline-start:2px solid var(--fp-p);border-radius:5px;min-width:0}
+.fp-temp-effect[data-effect-kind="blessing"].is-active{border-inline-start-color:var(--fp-e)}
+.fp-effect-info{display:grid;gap:2px;flex:1;min-width:0}
+.fp-effect-info strong{font-size:12px;color:var(--fp-p);overflow-wrap:anywhere}
+.fp-temp-effect[data-effect-kind="blessing"] .fp-effect-info strong{color:var(--fp-e)}
+.fp-effect-info small,.fp-effect-count small,.fp-effects-empty{font-size:10px;color:var(--fp-muted)}
+.fp-effects-empty{margin:1px 0}
+.fp-effect-stepper{display:flex;gap:4px;align-items:center;flex:none}
+.fp-effect-stepper button{width:28px;min-height:30px;padding:0;font-size:16px;line-height:1}
+.fp-effect-count{display:grid;justify-items:center;min-width:29px;color:var(--fp-text);line-height:1.1;font-variant-numeric:tabular-nums}
+.fp-effect-count b{font-size:14px}
+@media(max-width:600px){.fp-effect-stepper button{width:36px;min-height:36px}}
 .fp-rpg-layout .fp-source-grade.is-buffed{color:var(--fp-e)}
 .fp-rpg-layout .fp-source-grade.is-debuffed{color:var(--fp-p)}
 .fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot:has(#source-roll-controls:empty){display:none}
