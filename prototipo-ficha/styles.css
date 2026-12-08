@@ -3298,3 +3298,6 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-roll-resource-summary>span{display:flex;align-items:center;gap:5px;flex-wrap:wrap;border:1px solid var(--fp-stroke);border-radius:6px;padding:5px 7px;background:var(--fp-deep);font-size:12px;color:var(--fp-gold)}
 .fp-roll-resource-summary>span>small{font-size:10px;color:var(--fp-muted)}
 .fp-roll-resource-summary .fp-codex-icon{width:17px;height:17px;flex:none}
+
+.fp-magic-summary>.fp-magic-resource-step:first-child{margin-top:0;padding-top:0;border-top:0}
+.fp-magic-summary>.fp-magic-zone-stats{margin-top:8px;padding-top:6px;border-top:1px solid var(--fp-stroke)}
