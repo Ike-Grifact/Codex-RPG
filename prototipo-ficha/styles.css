@@ -2844,3 +2844,17 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
  .fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{font-size:9px}
 }
+
+/* Ajustes manuais não aparecem na criação/NPC e conservam indicação explícita no HUD. */
+.fp-manual-vital [data-session-adjust],.fp-session-adjust-caption{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-session-adjust-caption:not([hidden]){display:block;font-size:10px;color:var(--fp-gold);line-height:1.2;text-align:center;overflow-wrap:normal}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-session-adjust-caption[hidden]{display:none!important}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{max-width:100%;white-space:normal}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital:has(.fp-session-adjust-caption:not([hidden])){border-color:var(--fp-gold)}
+.fp-vital-tooltip-actions [data-session-reset]{font-size:11px;min-height:32px}
+@media(max-width:375px){
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-main{grid-template-columns:22px minmax(0,1fr) 22px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital-main .fp-counter{width:22px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:14px}
+ .fp-rpg-layout .fp-rpg-utilities button{font-size:11px;padding:5px 6px}
+}
