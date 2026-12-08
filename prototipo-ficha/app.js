@@ -3794,7 +3794,7 @@ function updateRpgLayout(active,spell,isPlay,management){
   [$("practice-list").closest(".fp-source-panel"),"rpg-practice-slot"],
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
   [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
-  [$("sheet-navigation"),"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
+  [$("sheet-navigation"),management?"rpg-management-tabs-slot":"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
   [$("magic-composition-zone"),"rpg-element-composition-slot"],[$("mana-resource-zone"),"rpg-mana-slot"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
