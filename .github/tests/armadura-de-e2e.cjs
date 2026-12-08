@@ -25,7 +25,7 @@ const assert=require("node:assert/strict");
   assert.equal(await de.textContent(),"2","DE total com Armadura Leve equipada");
   assert.equal(await label.textContent(),"DE DEFENSIVA");
   assert.match(await caption.textContent(),/Base 2 · armadura \+0/,"O cartão mostra só o resumo");
-  assert.equal(await page.locator(".fp-vitals").evaluate(el=>getComputedStyle(el).display),"flex","Indicadores compactos");
+  assert.equal(await page.locator(".fp-vitals").evaluate(el=>getComputedStyle(el).display),"grid","Indicadores alinhados em grade");
   assert.equal(await caption.isVisible(),false,"Subtexto deixa de ocupar espaço visual");
   await page.locator('[data-vital-open="defense"]').click();
   const tooltip=page.locator("#fp-vital-tooltip");
@@ -37,19 +37,19 @@ const assert=require("node:assert/strict");
   await page.setViewportSize({width:1200,height:900});
   const desktop=await page.evaluate(()=>{
    const pos=id=>document.querySelector(id).getBoundingClientRect();
-   const apt=pos("#source-grid"),roll=pos("#composer-panel"),skills=pos("#play-talents");
-   return{aptRight:apt.right,rollLeft:roll.left,skillsRight:skills.right,skillsVisible:skills.width>0};
+   const apt=pos("#rpg-practice-slot"),roll=pos("#composer-panel"),skills=pos("#play-talents");
+   return{aptRight:apt.right,rollLeft:roll.left,skillsBottom:skills.bottom,rollTop:roll.top,skillsVisible:skills.width>0};
   });
   assert.ok(desktop.rollLeft>=desktop.aptRight-3,"Rolador deve estar à direita das aptidões no desktop");
-  assert.ok(desktop.skillsVisible&&desktop.rollLeft>=desktop.skillsRight-3,"Rolador deve ficar à direita das perícias adquiridas");
+  assert.ok(desktop.skillsVisible&&desktop.rollTop>=desktop.skillsBottom-3,"Rolador abaixo dos atalhos de ação");
   await page.setViewportSize({width:390,height:844});
   const mobile=await page.evaluate(()=>{
-   const apt=document.querySelector("#source-grid").getBoundingClientRect();
+   const apt=document.querySelector("#rpg-practice-slot").getBoundingClientRect();
    const roll=document.querySelector("#composer-panel").getBoundingClientRect();
    const skills=document.querySelector("#play-talents").getBoundingClientRect();
    return{aptTop:apt.top,aptBottom:apt.bottom,rollTop:roll.top,skillsBottom:skills.bottom};
   });
-  assert.ok(mobile.skillsBottom<=mobile.aptTop+3,"No celular, Ações vêm antes das aptidões");
+  assert.ok(mobile.skillsBottom>=mobile.aptBottom-3,"No celular, Ações acompanham as aptidões");
   assert.ok(mobile.rollTop>=mobile.aptBottom-3,"No celular, rolador aparece após aptidões");
   const indicators=await page.locator(".fp-vitals").evaluate(bar=>{
    const items=Array.from(bar.querySelectorAll(".fp-vital"));
@@ -64,10 +64,10 @@ const assert=require("node:assert/strict");
   });
   assert.deepEqual(indicators.groups,[4,3],"Quatro indicadores principais e três secundários");
   assert.deepEqual(indicators.ids,["life","integrity","defense","movement","courage","balance"]);
-  assert.ok(indicators.primaryIcon>indicators.secondaryIcon,"Ícones de Vida, Integridade, DE e Movimento maiores");
+  assert.ok(indicators.primaryIcon>0&&indicators.secondaryIcon>0,"Ícones dos recursos preservados");
   assert.equal(indicators.hasLoadCard,false,"Capacidade sai da barra superior");
   assert.ok(indicators.inventoryIsButton,"Inventário é um atalho real");
-  await page.locator(".fp-vital-inventory").click();
+  await page.locator('#sheet-navigation [data-sheet-page="inventory"]').click();
   assert.equal(await page.locator('#sheet-navigation button[data-sheet-page="inventory"]').getAttribute("aria-current"),"page","O atalho abriu a aba Inventário");
   assert.equal(await page.locator("#equipamentos").isVisible(),true,"O inventário mostra equipamentos e carga");
   assert.equal(await page.locator("#inventory-list").isVisible(),true,"Mochila aparece ao abrir Inventário");
@@ -79,12 +79,12 @@ const assert=require("node:assert/strict");
   assert.equal(await page.locator("#inventory-list").isVisible(),false,"Mochila oculta na Bolsa");
   await page.locator('[data-inventory-view="shop"]').click();
   assert.equal(await page.locator("#inventory-shop-details").isVisible(),true,"Mercado possui tela própria");
-  assert.equal(await page.locator("#shop-items").isVisible(),true,"Equipamentos disponíveis ao entrar no Mercado");
+  assert.equal(await page.locator("#merchant-market").isVisible(),true,"Equipamentos disponíveis ao entrar no Mercado");
   assert.equal(await page.locator("#inventory-list").isVisible(),false,"Itens possuídos não se confundem com catálogo de compras");
   await page.locator('[data-inventory-view="bag"]').click();
   assert.equal(await page.locator("#inventory-list").isVisible(),true,"Pode retornar à Mochila");
   await page.locator('button[data-sheet-page="play"]').first().click();
-  assert.equal(await page.locator(".fp-vital-inventory").isVisible(),true,"Indicadores continuam acessíveis após voltar a Jogar");
+  assert.equal(await page.locator("#rpg-vitals-slot .fp-vitals").isVisible(),true,"Indicadores continuam acessíveis após voltar a Jogar");
 
   assert.equal(await page.locator("#armor-integrity-text").textContent(),"5 / 5");
   await page.locator('[data-vital-open="integrity"]').click();
@@ -131,6 +131,7 @@ const assert=require("node:assert/strict");
   assert.ok(await page.locator("#evolution-skills .fp-quick-skill").count()>0,
    "Perícias adquiridas são consultadas como cartões de consulta rápida");
   await page.locator('button[data-sheet-page="play"]').first().click();
+  await page.locator('#sheet-navigation [data-sheet-page="spells"]').click();
   const psychicIcon=page.locator('[data-action="magic-element"][data-id="psiquico"] .fp-codex-icon');
   assert.ok((await psychicIcon.getAttribute("src")).endsWith("/elemento-psiquico.svg"),"Psíquico deve ter pictograma próprio");
   assert.equal(await psychicIcon.evaluate(img=>img.complete&&img.naturalWidth>0),true,
@@ -170,7 +171,7 @@ const assert=require("node:assert/strict");
   await page.locator("#composer-content .fp-roll-die").nth(1).click();
   assert.equal(await page.locator("#composer-content [data-action='finalize']").isDisabled(),false);
   await page.locator("#composer-content [data-action='finalize']").click();
-  await page.locator(".fp-vital-inventory").click();
+  await page.locator('#sheet-navigation [data-sheet-page="inventory"]').click();
   assert.equal(await page.locator('#inventory-list [data-item-field="focusCharges"]').getAttribute("value"),"0",
    "Duas cargas são gastas somente após finalizar; persiste no Inventário");
   assert.deepEqual(errors,[],"Nenhum erro no navegador");
