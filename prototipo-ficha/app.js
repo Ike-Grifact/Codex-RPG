@@ -2332,13 +2332,27 @@ function poisonHealthStage(life,count){
  if(count>=Math.ceil(2*life/3))return 1;
  return 0;
 }
+function availableTempEffects(s=state){
+ return TEMP_EFFECTS.filter(([k])=>!activeEffect(k,s)&&!(s.race==="runa_espinhos"&&(k==="poison"||k==="numb")));
+}
+function canEditTempEffects(){return !state.pending&&!editMode&&!NPC_MODE;}
+function changeTempEffect(k,delta){
+ if(!canEditTempEffects()||!TEMP_EFFECTS.some(([id])=>id===k)||state.race==="runa_espinhos"&&["poison","numb"].includes(k))return false;
+ const next=Math.max(0,activeEffect(k)+delta);if(!Number.isSafeInteger(next))return false;
+ state.tempEffects??=normalizeTempEffects();state.tempEffects[k]=next;
+ renderVitals();renderComposer();save();return true;
+}
 function renderTempEffects(){
  const root=$("rpg-temp-effects");if(!root)return;
- const locked=!!state.pending||editMode;
- root.innerHTML=TEMP_EFFECTS.map(([k,name,hint])=>{
- const n=activeEffect(k),immune=state.race==="runa_espinhos"&&(k==="poison"||k==="numb");
- return '<div class="fp-temp-effect'+(n?' is-active':'')+'" data-effect-kind="'+k+'"><button type="button" class="fp-secondary fp-effect-toggle" data-action="temp-effect-toggle" data-id="'+k+'" aria-pressed="'+!!n+'" title="'+esc(immune?"Imunidade a envenenamento":hint)+'"'+(locked||immune?' disabled':'')+'>'+esc(name)+'</button>'+(n?'<label class="fp-effect-value">'+(k==="poison"?"Acúmulos":"Grau")+'<input type="number" min="0" step="1" inputmode="numeric" data-temp-effect="'+k+'" value="'+n+'" aria-label="'+esc((k==="poison"?"Acúmulos de ":"Grau de ")+name)+'"'+(locked?' disabled':'')+'></label>':"")+'</div>';
+ const locked=!canEditTempEffects(),available=availableTempEffects();
+ const active=TEMP_EFFECTS.filter(([k])=>activeEffect(k)>0);
+ const options=available.map(([k,name])=>'<option value="'+k+'">'+esc(name)+'</option>').join("");
+ const selector='<select id="rpg-effect-select" class="fp-effect-select" aria-label="Adicionar Buff ou Debuff"'+(locked||!available.length?' disabled':'')+'><option value="">'+(available.length?'Adicionar efeito…':'Todos os efeitos disponíveis aplicados')+'</option>'+options+'</select>';
+ const rows=active.map(([k,name,hint])=>{
+  const n=activeEffect(k),unit=k==="poison"?"Acúm.":"Grau",disabled=locked?' disabled':'';
+  return '<div class="fp-temp-effect is-active" data-effect-kind="'+k+'"><div class="fp-effect-info"><strong>'+esc(name)+'</strong><small>'+esc(hint)+'</small></div><div class="fp-effect-stepper" role="group" aria-label="'+esc("Intensidade de "+name)+'"><button type="button" class="fp-secondary" data-action="temp-effect-step" data-id="'+k+'" data-delta="-1" aria-label="'+esc("Reduzir "+name+" em 1")+'" title="'+(n===1?"Remover efeito":"Reduzir em 1")+'"'+disabled+'>−</button><span class="fp-effect-count" aria-label="'+esc(unit+" "+n)+'"><small>'+unit+'</small><b>'+n+'</b></span><button type="button" class="fp-secondary" data-action="temp-effect-step" data-id="'+k+'" data-delta="1" aria-label="'+esc("Aumentar "+name+" em 1")+'" title="Aumentar em 1"'+disabled+'>+</button></div></div>';
  }).join("");
+ root.innerHTML=selector+(rows?'<div class="fp-active-effects">'+rows+'</div>':'<p class="fp-effects-empty">Nenhum efeito ativo.</p>');
 }
 function defaultState(){return{
  schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
@@ -7061,10 +7075,9 @@ function onClick(event){
   if(field==="shieldRaise")draft.equipmentManual=true;
   renderSources();renderComposer();break;
  }
- case "temp-effect-toggle":{
-  if(state.pending||editMode||NPC_MODE||!TEMP_EFFECTS.some(([k])=>k===id)||state.race==="runa_espinhos"&&["poison","numb"].includes(id))break;
-  state.tempEffects??=normalizeTempEffects();state.tempEffects[id]=activeEffect(id)?0:1;renderVitals();renderTempEffects();renderComposer();save();
-  if(state.tempEffects[id])document.querySelector(`[data-temp-effect="${id}"]`)?.focus();break;
+ case "temp-effect-step":{
+  const amount=Number(delta);if(![-1,1].includes(amount)||!activeEffect(id))break;
+  if(changeTempEffect(id,amount)){const nextButton=document.querySelector('#rpg-temp-effects [data-action="temp-effect-step"][data-id="'+id+'"][data-delta="'+amount+'"]');(nextButton||$("rpg-effect-select"))?.focus({preventScroll:true});}break;
  }
  case "auto-elevate":{
   if(state.pending||editMode)break;
@@ -7198,7 +7211,7 @@ function onClick(event){
 }
 function onChange(event){
  const el=event.target;
- if(el.dataset.tempEffect){const k=el.dataset.tempEffect;if(state.pending||editMode||NPC_MODE||!TEMP_EFFECTS.some(([id])=>id===k))return;state.tempEffects??=normalizeTempEffects();state.tempEffects[k]=effectGrade(el.value);renderVitals();renderTempEffects();renderComposer();save();return;}
+ if(el.id==="rpg-effect-select"){const k=el.value;if(k&&availableTempEffects().some(([id])=>id===k)&&changeTempEffect(k,1))$("rpg-effect-select")?.focus({preventScroll:true});return;}
  if(el.id==="rpg-personal-status"){if(!Object.hasOwn(SITUATIONS,el.value))return;state.personalSituation=el.value;el.dataset.situation=el.value;save();renderComposer();return;}
  if(el.dataset.rpgStatus&&["disadvantages","blessing","affliction","trauma","debuffs"].includes(el.dataset.rpgStatus)){state.statusNotes??={};state.statusNotes[el.dataset.rpgStatus]=String(el.value).slice(0,240);save();return;}
  if(el.id==="rpg-conditions"||el.id==="rpg-lore-text"){
