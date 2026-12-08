@@ -3786,6 +3786,13 @@ function restoreRpgComponents(){
  for(const [node,home] of rpgLayoutHomes){if(home.parentNode){home.after(node);home.remove();}}
  rpgLayoutHomes.clear();
 }
+function rpgMagicDockTarget(){
+ return window.matchMedia("(min-width: 1100px)").matches?"rpg-magic-dock-slot":"rpg-element-composition-slot";
+}
+function syncRpgMagicDock(){
+ if(!document.body.classList.contains("fp-rpg-layout"))return;
+ moveRpgComponent($("magic-composition-zone"),$(rpgMagicDockTarget()));
+}
 function updateRpgLayout(active,spell,isPlay,management){
  const layout=$("rpg-sheet-layout");if(!layout)return;
  if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells");$("rpg-identity-utilities").hidden=true;$("rpg-gene-evolution").hidden=true;return;}
@@ -3795,7 +3802,7 @@ function updateRpgLayout(active,spell,isPlay,management){
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
   [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
   [$("sheet-navigation"),management?"rpg-management-tabs-slot":"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
-  [$("magic-composition-zone"),"rpg-element-composition-slot"],[$("mana-resource-zone"),"rpg-mana-slot"],
+  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
   [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
@@ -7277,6 +7284,7 @@ function bind(){
  });
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeVitalTooltip();});
  window.addEventListener("resize",closeVitalTooltip);
+ window.matchMedia("(min-width: 1100px)").addEventListener("change",syncRpgMagicDock);
  window.addEventListener("scroll",event=>{if(!event.target.closest?.("#fp-vital-tooltip"))closeVitalTooltip();},true);
  document.addEventListener("click",event=>{
   const page=event.target.closest("button[data-sheet-page]");
