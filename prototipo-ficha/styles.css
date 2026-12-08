@@ -2541,3 +2541,70 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-playing .fp-source-pick{padding:6px 8px}
  .fp-playing .fp-compact-die svg{width:19px;height:19px}
 }
+
+/* 08/12 — bancada de jogo em três áreas. As fontes não voltam a se esticar. */
+.fp-playing .fp-workspace{max-width:1180px;margin-inline:auto;gap:12px;align-items:start}
+.fp-playing .fp-workspace>.fp-primary-column{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:start;min-width:0}
+.fp-playing .fp-primary-column>#play-talents{grid-column:auto;grid-row:auto;align-self:start;margin:0;padding:8px}
+.fp-playing .fp-primary-column>.fp-source-workbench{grid-column:auto;grid-row:auto;justify-self:stretch;max-width:432px;min-width:0;margin:0}
+.fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1/-1;grid-row:auto;margin:0;min-width:0}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+.fp-playing #play-talents .fp-gear-elements{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.fp-playing #play-talents .fp-gear-elements h4{font-size:11px;line-height:1.4}
+.fp-playing #play-talents .fp-weapons-action,.fp-playing #play-talents .fp-magic-action{width:100%;min-width:0}
+.fp-playing #play-talents .fp-magic-action .fp-owned-elements{display:flex;flex-direction:column;align-items:stretch;gap:4px;max-height:210px}
+.fp-playing #play-talents .fp-magic-action .fp-gear-row{width:100%}
+.fp-playing #play-talents .fp-magic-action .fp-magic-element{width:100%}
+.fp-playing #play-talents .fp-spellbook-scroll{display:flex;flex-direction:column;gap:4px;max-height:300px}
+.fp-playing #play-talents .fp-spellbook-group>summary{font-size:10px}
+.fp-playing .fp-mana-resource-zone[hidden]{display:none!important}
+.fp-playing .fp-mana-bar{border:1px solid var(--fp-stroke);border-radius:6px;padding:4px 6px;font-size:11px;gap:5px;flex-wrap:nowrap}
+.fp-playing .fp-mana-bar button{min-height:24px;min-width:28px;padding:2px 6px}
+.fp-playing .fp-mana-bar .fp-codex-icon{width:16px;height:16px}
+.fp-playing #magic-composition-zone .fp-magic-zoned{margin:0;padding:7px;gap:5px}
+.fp-playing #magic-composition-zone .fp-magic-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:5px;min-width:0}
+.fp-playing #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.fp-playing #magic-composition-zone .fp-magic-manifestations{grid-template-columns:minmax(0,1fr)}
+.fp-playing .fp-workspace>.fp-side-column{min-width:0;grid-row:auto;grid-column:auto}
+.fp-playing #composer-panel{position:relative;padding:11px}
+.fp-playing #composer-panel>.fp-panel-heading{padding-right:24px;margin-bottom:6px}
+.fp-playing #composer-panel .fp-composer-help{position:absolute;top:14px;right:12px;z-index:3}
+.fp-playing #composer-panel .fp-composer-help summary{list-style:none;font-size:16px;text-align:right}
+.fp-playing #composer-panel .fp-composer-help summary::-webkit-details-marker{display:none}
+.fp-playing #composer-panel .fp-composer-help[open] p{position:absolute;right:0;top:20px;width:min(220px,70vw);padding:9px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:7px;box-shadow:0 6px 16px #0005}
+.fp-playing .fp-prepare-title{font-size:19px;margin:8px 0}
+.fp-playing #composer-content .fp-form-grid{gap:6px}
+.fp-playing #composer-content .fp-form-field{gap:3px;font-size:10px}
+.fp-playing #composer-content .fp-form-field input,.fp-playing #composer-content .fp-form-field select{min-height:31px;padding:5px 6px}
+.fp-playing #composer-content .fp-roll-extras-visible{margin:7px 0;padding:6px 8px;font-size:11px;background:var(--fp-deep)}
+.fp-playing #composer-content .fp-roll-extras-visible summary{color:var(--fp-gold);font-size:11px}
+.fp-playing #composer-content .fp-roll-extras[open]>.fp-form-grid{margin-top:6px}
+.fp-playing #composer-content .fp-roll-extras-visible .fp-checkline{min-height:28px;padding:4px 5px}
+@media(min-width:1050px){
+ .fp-playing .fp-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:12px}
+ .fp-playing .fp-workspace>.fp-primary-column{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,432px);gap:10px}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:2;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1/-1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{grid-column:2;grid-row:1;position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media(min-width:701px) and (max-width:1049px){
+ .fp-playing .fp-workspace{display:grid;grid-template-columns:minmax(0,1fr);max-width:820px}
+ .fp-playing .fp-workspace>.fp-primary-column{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,432px);gap:10px}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:2;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1/-1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible}
+ .fp-playing .fp-source-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .fp-playing .fp-workspace{display:flex;flex-direction:column;max-width:100%;gap:8px}
+ .fp-playing .fp-workspace>.fp-primary-column{display:grid;width:100%;grid-template-columns:minmax(0,1fr)}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:1;grid-row:3;margin-inline:auto}
+ .fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{width:100%;position:static;max-height:none;overflow:visible}
+ .fp-playing #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+ .fp-playing #play-talents .fp-magic-action .fp-owned-elements{flex-direction:row;flex-wrap:wrap}
+ .fp-playing #play-talents .fp-magic-action .fp-gear-row{width:auto;flex:1 1 100px}
+}

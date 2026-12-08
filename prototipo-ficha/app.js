@@ -3705,14 +3705,15 @@ function renderMagicActions(){
 function manaRecoveryMarkup(){
  if(!manaMaximum())return "";
  const current=manaAvailable(),max=manaMaximum();
- return '<div class="fp-mana-bar"><span class="fp-mana-inline">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> Mana Primordial</span><button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(state.pending||editMode||current>=max?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1 Mana · turno próprio</button></div>';
+ return '<div class="fp-mana-bar"><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> <span>Mana</span></span><button type="button" class="fp-secondary" data-action="magic-recover-mana" aria-label="Recuperar 1 Mana Primordial no turno próprio"'+(state.pending||editMode||current>=max?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1</button></div>';
 }
 function renderMagicZone(){
  const root=$("magic-composition-zone");if(!root)return;
  const active=!state.pending&&!editMode&&usingDiscipline()&&draft.mode==="conjuracao"&&!!draft.magicElement;
- const recovery=manaRecoveryMarkup();
- root.hidden=!active&&!recovery;
- root.innerHTML=active?magicComposerFields():recovery;
+ const recovery=manaRecoveryMarkup(),resource=$("mana-resource-zone");
+ if(resource){resource.hidden=!recovery;resource.innerHTML=recovery;}
+ root.hidden=!active;
+ root.innerHTML=active?magicComposerFields():"";
 }
 function magicComposerFields(){
  if(state.pending||editMode||!usingDiscipline()||draft.mode!=="conjuracao"||!draft.magicElement)return "";
@@ -3736,14 +3737,14 @@ function magicComposerFields(){
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
  const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+[draft.attribute,draft.third].some(x=>x?.key==="influencia")+'">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'+ Influência')+'</button>':"";
- return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <b>'+manaAvailable()+'/'+manaMaximum()+'</b></span></div>'+
+ return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
  '<div class="fp-magic-horizontal"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section><section class="fp-magic-summary" aria-label="Resumo e preparação">'+
  '<div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G</strong></div><div><small>Preparação</small><strong>'+m.turns+' turno(s)</strong></div><div><small>Consumo</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'</strong></div></div>'+
  (m.elements.length>1&&selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
  (m.racialReduction?'<small>Domínio Psíquico: −1 turno</small>':"")+
  ((foci||maxAccel>0||draft.magicPrimordial>0)?'<div class="fp-magic-config">'+foci+((maxAccel>0||draft.magicPrimordial>0)?'<label>Mana para acelerar<input type="number" min="0" max="'+maxAccel+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>':"")+'</div>':"")+
  (predominance?'<details class="fp-context-help"'+(m.predominanceRows.length?' open':'')+'><summary>Predominância elemental</summary><div class="fp-magic-config">'+predominance+'</div><small>O Narrador confirma cargas e disponibilidade.</small></details>':"")+
- '<div class="fp-magic-quick-actions">'+influence+'<button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(manaAvailable()>=manaMaximum()?' disabled':'')+'>'+codexIcon("status-mana")+' +1 · turno próprio</button></div>'+
+ (influence?'<div class="fp-magic-quick-actions">'+influence+'</div>':"")+
  ((m.focusSpent||m.environment||m.courage||m.predominanceBonus)?'<small>Elemental '+m.focusSpent+' · Ambiental '+m.environment+' · Coragem '+m.courage+(m.predominanceBonus?' · +1A':'')+'</small>':"")+
  '</section></div>'+
  (issues.length?'<p class="fp-alert invalid">'+issues.map(esc).join(" · ")+'</p>':"")+
@@ -5357,6 +5358,7 @@ function renderSourceRollControls(){
 }
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
+ const modifiersOpen=!!box.querySelector("details.fp-roll-extras[open]");
  if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
  syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();
  if(!state.pending&&viewMode==="sheet"&&!editMode)renderSources();
@@ -5438,11 +5440,11 @@ function renderComposer(){
  const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
  const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':viewMode==="sheet"?"":'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
 
- (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'><span><strong>Afinidade de peso</strong><small>Compare o ataque com a armadura ou porte do alvo, quando pertinente.</small></span></label>')+
+ (throwingShield?"":'<label class="fp-checkline full" title="Compare o ataque com a armadura ou porte do alvo, quando pertinente."><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'><span><strong>Afinidade de peso</strong></span></label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
  "";
  const throwDetails=throwingShield?'<div class="fp-alert"><strong>ESCUDO BUMERANGUE — '+esc(state.items.find(it=>it.id===draft.shieldThrowId)?.name||"Escudo")+'</strong><p>Lançamento: 1 Coragem; Disciplina + Atributo(s), até 8 m, sem dado adicional de escudo. No acerto, dano físico normal, características da peça conforme custos/gatilhos e retorno no mesmo turno. Na falha, queda conforme Arremesso de Armas.</p><label class="fp-form-field">Distância do alvo (m) <input type="number" data-option="shieldThrowMeters" min="1" max="8" value="'+draft.shieldThrowMeters+'"></label></div>':"";
- const gearMode=isShared&&!draft.maosLeves?'<label class="fp-form-field full">Uso da Prática compartilhada '+select("mode",modes,draft.mode)+'</label>':"";
+ const gearMode=isShared&&!draft.maosLeves?'<label class="fp-form-field full">Modalidade '+select("mode",modes,draft.mode)+'</label>':"";
  const gearPrepared=isShared&&!draft.maosLeves&&(draft.equipmentId||draft.shieldRaise||throwingShield||spellSelection);
  const contextualGear=NPC_MODE?gearMode+gearOptions:(gearPrepared?"":gearMode)+(spellSelection?gearOptions:"");
  const options=quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
@@ -5450,7 +5452,7 @@ function renderComposer(){
  '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
  '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
- removalHint+'</div><section class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Coragem e modificadores"><div class="fp-roll-extras-heading">'+codexIcon("status-coragem")+'<strong>Coragem e modificadores</strong></div><div class="fp-form-grid">'+checks+'</div></section>';
+ removalHint+'</div>'+(checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
  const poolHTML=viewMode==="sheet"?(extraDice.length?'<p class="fp-extra-dice" title="'+esc(extraDice.map(d=>d.key).join(", "))+'">Dados adicionais · '+compactSourceDice(extraDice.map(d=>d.sides))+'</p>':""):'<div class="fp-preview-heading"><strong>Prévia dos dados</strong>'+(viewMode==="sheet"?"":'<span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span>')+'</div>'+
