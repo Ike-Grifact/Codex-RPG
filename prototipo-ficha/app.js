@@ -5520,8 +5520,8 @@ function togglePreviewElevation(id){
  renderSources();renderComposer();
 }
 function previewDiceMarkup(pool){
- // Na ficha jogável, a pilha é apenas uma contagem visual. A retenção continua individual.
- if(viewMode==="sheet"&&!NPC_MODE)return compactSourceDice(pool.map(d=>d.sides));
+ // Na ficha jogável, os grupos clicáveis elevam uma fonte; a retenção continua individual.
+ if(viewMode==="sheet"&&!NPC_MODE)return compactElevationDice(pool);
  const selectedId=draft.step?draft.stepSourceId:"";
  const seen=new Set();
  return pool.map(d=>{
@@ -5538,33 +5538,49 @@ function previewDiceMarkup(pool){
 // Compara a pilha inteira, priorizando dados superiores (d20, d12, d10, d6, d4).
 function poolQuality(pool){return [20,12,10,6,4].map(n=>pool.filter(d=>d.sides===n).length);}
 function comparePoolQuality(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;}
-function bestElevation(){
- if(!draft.base||!draft.attribute||state.pending||editMode||state.courage<1)return null;
+function elevationCandidates(){
+ if(!draft.base||!draft.attribute||state.pending||editMode||state.courage<1)return [];
  const previous={step:draft.step,stepSourceId:draft.stepSourceId};
  try{
   draft.step=false;draft.stepSourceId="";
   const baseline=buildPool(),quality=poolQuality(baseline.pool);
-  if(baseline.errors.some(e=>e.includes("Coragem insuficiente")||e.includes("Máximo de 5 Coragens")))return null;
-  let best=null;
+  if(baseline.errors.some(e=>e.includes("Coragem insuficiente")||e.includes("Máximo de 5 Coragens")))return [];
+  const candidates=[];
   for(const source of [draft.base,draft.attribute,draft.third].filter(Boolean)){
    const id=key(source);if(!previewElevationSource(id))continue;
+   const types=[...new Set(baseline.pool.filter(d=>d.group===source.group&&d.key===source.key).map(d=>d.sides))];
+   if(!types.length)continue;
    draft.step=true;draft.stepSourceId=id;
    const candidate=buildPool();
    if(candidate.pool.length>9||candidate.pool.filter(d=>d.sides===20).length>1||candidate.errors.some(e=>!baseline.errors.includes(e)))continue;
    const q=poolQuality(candidate.pool);
    if(comparePoolQuality(q,quality)<=0)continue;
-   if(!best||comparePoolQuality(q,best.quality)>0)best={id,source,quality:q};
+   candidates.push({id,source,quality:q,types});
   }
-  return best;
+  return candidates.sort((a,b)=>comparePoolQuality(b.quality,a.quality));
  }finally{Object.assign(draft,previous);}
+}
+function compactElevationChoice(sides,pool,candidates){
+ const selected=draft.step?candidates.find(c=>c.id===draft.stepSourceId):null;
+ if(selected&&pool.some(d=>d.sides===sides&&d.group===selected.source.group&&d.key===selected.source.key))return {candidate:selected,cancel:true};
+ const candidate=candidates.find(c=>c.types.includes(sides)&&pool.some(d=>d.sides===sides&&d.group===c.source.group&&d.key===c.source.key));
+ return candidate?{candidate,cancel:false}:null;
+}
+function compactElevationDice(pool){
+ const candidates=elevationCandidates(),selected=draft.step?candidates.find(c=>c.id===draft.stepSourceId):null;
+ return compactDiceCounts(pool.map(d=>d.sides)).map(({sides,count})=>{
+  const choice=compactElevationChoice(sides,pool,candidates),cls="fp-compact-die fp-die-d"+sides,contents='<b>'+count+'</b>'+dieIcon(sides);
+  if(!choice)return '<span class="'+cls+'" role="img" aria-label="'+count+' dado(s) d'+sides+'" title="'+count+'d'+sides+'">'+contents+'</span>';
+  const name=label(choice.candidate.source.group,choice.candidate.source.key);
+  const hint=choice.cancel?"Cancelar elevação de "+name:"Elevar "+name+" em 1 Grau por 1 Coragem";
+  return '<button type="button" class="'+cls+' fp-dice-elevation'+(choice.cancel?' is-elevated':'')+'" data-action="elevate-dice-group" data-id="'+sides+'" aria-pressed="'+choice.cancel+'" aria-label="'+esc(count+'d'+sides+' · '+hint)+'" title="'+esc(hint)+'">'+contents+'<small class="fp-dice-elevation-mark" aria-hidden="true">'+(choice.cancel?"✓":"↑")+'</small></button>';
+ }).join("")+(selected?'<small class="fp-dice-elevation-hint is-selected">'+esc(label(selected.source.group,selected.source.key))+' +1G · 1 Coragem</small>':candidates.length?'<small class="fp-dice-elevation-hint">Toque no dado para elevar +1G · 1 Coragem</small>':"");
 }
 function compactCourageControls(){
  const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
- const chosen=bestElevation(),elevated=!!draft.step&&!!chosen;
  const keepBlocked=spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1);
  const keep='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(keepBlocked?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
- const raise=chosen?'<button type="button" class="fp-secondary fp-roll-tool" data-action="auto-elevate" aria-pressed="'+elevated+'" title="'+esc((elevated?"Cancelar elevação de ":"Elevar automaticamente ")+label(chosen.source.group,chosen.source.key)+" por 1 Coragem")+'">'+codexIcon("status-coragem")+' <span>Elevar +1G</span><small>1</small></button>':"";
- return '<div class="fp-source-roll-controls fp-compact-courage-controls">'+keep+raise+'</div>'+(elevated?'<small class="fp-auto-elevation-note">'+esc(label(chosen.source.group,chosen.source.key))+' · +1 Grau nesta rolagem</small>':"");
+ return '<div class="fp-source-roll-controls fp-compact-courage-controls">'+keep+'</div>';
 }
 function renderSourceRollControls(){
  const root=$("source-roll-controls");if(!root)return;
@@ -5577,7 +5593,7 @@ function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status"),contextual=$("rpg-contextual-roll");
  if(contextual){contextual.hidden=true;contextual.innerHTML="";}
  const modifiersOpen=!!box.querySelector("details.fp-roll-extras[open]");
- if(!state.pending&&draft.step){if(!NPC_MODE&&viewMode==="sheet"){const best=bestElevation();draft.step=!!best;draft.stepSourceId=best?.id||"";}else if(!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}}
+ if(!state.pending&&draft.step){const valid=!NPC_MODE&&viewMode==="sheet"?elevationCandidates().some(c=>c.id===draft.stepSourceId):!!previewElevationSource(draft.stepSourceId);if(!valid){draft.step=false;draft.stepSourceId="";}}
  syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();syncRpgSessionTools();renderTempEffects();
  if(!state.pending&&viewMode==="sheet"&&!editMode)renderSources();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
@@ -7079,10 +7095,14 @@ function onClick(event){
   const amount=Number(delta);if(![-1,1].includes(amount)||!activeEffect(id))break;
   if(changeTempEffect(id,amount)){const nextButton=document.querySelector('#rpg-temp-effects [data-action="temp-effect-step"][data-id="'+id+'"][data-delta="'+amount+'"]');(nextButton||$("rpg-effect-select"))?.focus({preventScroll:true});}break;
  }
- case "auto-elevate":{
-  if(state.pending||editMode)break;
-  if(draft.step){draft.step=false;draft.stepSourceId="";}else{const best=bestElevation();if(!best)break;draft.step=true;draft.stepSourceId=best.id;}
-  renderComposer();break;
+ case "elevate-dice-group":{
+  if(state.pending||editMode||NPC_MODE||viewMode!=="sheet")break;
+  const sides=Number(id),pool=buildPool().pool,choice=compactElevationChoice(sides,pool,elevationCandidates());
+  if(!choice)break;
+  draft.step=!choice.cancel;draft.stepSourceId=choice.cancel?"":choice.candidate.id;
+  renderComposer();
+  if(event.detail===0)(document.querySelector('#composer-content [data-action="elevate-dice-group"][data-id="'+sides+'"]')||document.querySelector('#composer-content [data-action="elevate-dice-group"]'))?.focus({preventScroll:true});
+  break;
  }
  case "source-extra-keep":{
   if(state.pending||editMode||!draft.base||!draft.attribute||isSpiritualStrike(draft)||keepLimit(false)===keepLimit(true)||(!draft.extraKeep&&state.courage<1))break;
