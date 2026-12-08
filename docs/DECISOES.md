@@ -658,3 +658,6 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 08/12/2026 — Prévia integrada nas Aptidões (interface de jogo)
 **Solicitação autoral:** elevação temporária diretamente na Aptidão selecionada, dados agregados em NdX, abreviações de Atributos com nome completo acessível e dica, eliminar a prévia duplicada e compactar fontes, equipamento, elementos e Mana. **Interpretação:** conservar elevação de uma única fonte por 1 Coragem; exibir dados efetivos por fonte a partir de buildPool, sem modificar resolução, e mostrar separadamente apenas dados adicionais de equipamento/técnica não pertencentes a uma Aptidão. Preservar legenda, Graus permanentes, edição e dados individuais após rolar.
+
+## 08/12/2026 — Ícones de dados agrupados na ficha
+**Correção editorial solicitada pelo autor:** exibir a quantidade seguida de um único ícone original do dado para cada tipo; não exibir o texto d4/d6/d10/d12/d20 nas Aptidões, pois a legenda inferior já identifica os símbolos. Manter nome do dado no tooltip e rótulo acessível, preservar os dados individuais após a rolagem. Estreitar a bancada de jogo no desktop (máx. 1020 px), com coluna de Atributos proporcionalmente menor; manter adaptação móvel. Sem alteração de regras, salvamento ou evolução.

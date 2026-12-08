@@ -5098,7 +5098,7 @@ function compactDiceCounts(dice){
  return [...counts].sort((a,b)=>a[0]-b[0]).map(([sides,count])=>({sides,count}));
 }
 function compactSourceDice(dice){
- return compactDiceCounts(dice).map(({sides,count})=>'<span class="fp-compact-die fp-die-d'+sides+'">'+count+'d'+sides+'</span>').join(' ');
+ return compactDiceCounts(dice).map(({sides,count})=>'<span class="fp-compact-die fp-die-d'+sides+'" role="img" aria-label="'+count+' dado(s) d'+sides+'" title="'+count+'d'+sides+'"><b>'+count+'</b>'+dieIcon(sides)+'</span>').join('');
 }
 const SOURCE_ATTR_SHORT={forca:"FOR",agilidade:"AGI",destreza:"DES",inteligencia:"INT",influencia:"INF",vigor:"VIG"};
 function syncSourcePool(pool){
