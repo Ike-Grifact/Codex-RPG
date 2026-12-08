@@ -3348,6 +3348,18 @@ const CRITICAL_FACES=Object.freeze({4:4,6:6,10:7,12:12,20:20});
 function isCriticalFace(sides,face){return CRITICAL_FACES[sides]===face&&Number.isInteger(face);}
 function face(sides,number){return FACES[sides]?.[number-1]||[0,0,0];}
 function dataDice(g,grade){return [...(g==="attr"?DICE_ATTR:DICE_FORM)[grade||0]];}
+// Extensão extraordinária experimental: precedentes G7–G11, dois Graus por d20 adicional.
+function magicIntelligenceDice(grade,level,raised=false){
+ const g=Math.max(0,Math.floor(Number(grade)||0)+Math.floor(Number(level)||0)+Number(!!raised));
+ if(g<=6||NPC_MODE)return dataDice("attr",Math.min(6,g));
+ if(g<=9){const n=g-6;return [...Array(3-n).fill(10),...Array(n).fill(12)];}
+ const n=Math.min(3,Math.floor((g-9)/2));
+ return [...Array(3-n).fill(12),...Array(n).fill(20)];
+}
+function validD20Pool(pool,plan=draft){
+ const high=pool.filter(d=>d.sides===20);
+ return high.length<=1||(!NPC_MODE&&plan.mode==="conjuracao"&&!!plan.magicElement&&plan.magicComponents?.length>0&&high.length<=3&&high.every(d=>d.group==="attr"&&d.key==="inteligencia"));
+}
 function temporaryGradeDice(group,grade,raise=false){
  return dataDice(group,Math.min(6,Math.max(0,(Number(grade)||0)+(raise?1:0))));
 }
@@ -3581,8 +3593,9 @@ function manaAvailable(s=state){
  return s.primordialMana==null?max:clamp(Math.floor(Number(s.primordialMana)||0)+max-previous,0,max);
 }
 function syncPrimordialMana(s=state){
- if(s.primordialMana!=null)s.primordialMana=manaAvailable(s);
- s.primordialManaCapacity=manaMaximum(s);
+ const balance=manaAvailable(s),capacity=manaMaximum(s);
+ s.primordialMana=balance;
+ s.primordialManaCapacity=capacity;
 }
 function setPrimordialMana(amount,s=state){
  s.primordialManaCapacity=manaMaximum(s);
@@ -3607,27 +3620,34 @@ function modularMagic(plan=draft){
  if(new Set(psychicNames).size!==psychicNames.length)errors.push("Cada manifestação de Psique pode ser escolhida apenas uma vez.");
  const focusRows=[];
  for(const [id,n] of Object.entries(plan.magicFocusUse||{})){
+  if(n===-1)continue;
   const item=state.items.find(it=>it.id===id&&it.type==="foco");
-  if(!item||!elements.some(el=>focusMatches(item,el))||!Number.isSafeInteger(n)||n<0||n>Number(item.focusCharges??0)){errors.push("Foco ou Mana Elemental inválidos.");continue;}
-  focusRows.push({id,name:item.name,element:magicElementId(item.element),compatible:elements.filter(el=>focusMatches(item,el)),amount:n});
+  if(!item||!elements.some(el=>focusMatches(item,el)))continue;
+  if(!Number.isSafeInteger(n)||n<0||n>Number(item.focusCharges??0)){errors.push("Foco ou Mana Elemental inválidos.");continue;}
+  focusRows.push({id,name:item.name,element:magicElementId(item.element),compatible:elements.filter(el=>focusMatches(item,el)),available:n,amount:0});
  }
  const predominanceRows=[];
  for(const [element,amount] of Object.entries(plan.magicPredominance||{})){
-  if(element==="psiquico"||!elements.includes(element)||!Number.isSafeInteger(amount)||amount<0){errors.push("Predominância ou Mana ambiental inválida.");continue;}
-  predominanceRows.push({element,amount});
+  if(!elements.includes(element))continue;
+  if(element==="psiquico"||!Number.isSafeInteger(amount)||amount<0){errors.push("Predominância ou Mana ambiental inválida.");continue;}
+  predominanceRows.push({element,available:amount,amount:0});
  }
  const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!predominanceRows.some(f=>f.element===el));
- // Psique paga o nível de cada manifestação em Mana Primordial, independentemente da preparação.
  const psychicBase=components.filter(c=>c.element==="psiquico").reduce((n,c)=>n+Number(c.level||0),0);
- // Misturas: conservar provisoriamente o custo único anterior para elementos sem foco,
- // sem duplicar esse custo quando Psique já exige Mana Primordial.
- const base=Math.max(psychicBase,uncovered.length?1:0),primordial=Math.max(0,Math.floor(Number(plan.magicPrimordial)||0)),spent=base+primordial;
- const natural=Math.max(0,level-1),environment=predominanceRows.reduce((n,x)=>n+x.amount,0),focusSpent=focusRows.reduce((n,x)=>n+x.amount,0);
+ const base=Math.max(psychicBase,uncovered.length?1:0);
+ const natural=Math.max(0,level-1);
  const racialReduction=Number(ownsSkill("dominio-psiquico")&&elements.length===1&&elements[0]==="psiquico"&&natural>0);
- const accelerationLimit=Math.max(0,natural-racialReduction),turns=Math.max(0,accelerationLimit-primordial-focusSpent-environment);
+ const accelerationLimit=Math.max(0,natural-racialReduction);
+ let remaining=accelerationLimit;
+ for(const row of predominanceRows){row.amount=Math.min(row.available,remaining);remaining-=row.amount;}
+ const environment=predominanceRows.reduce((n,x)=>n+x.amount,0);
+ for(const row of focusRows){row.amount=Math.min(row.available,remaining);remaining-=row.amount;}
+ const focusSpent=focusRows.reduce((n,x)=>n+x.amount,0);
+ const requestedPrimordial=Math.max(0,Math.floor(Number(plan.magicPrimordial)||0));
+ const primordial=Math.min(requestedPrimordial,remaining,Math.max(0,manaAvailable()-base)),spent=base+primordial;
+ const turns=remaining-primordial;
  const predominanceBonus=Number(predominanceRows.length>0);
  if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Recupere 1 por turno próprio ou reduza a composição.");
- if(primordial+focusSpent+environment>accelerationLimit)errors.push("Aceleração excede a preparação restante após a redução racial.");
  const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
  return {components:components.map(c=>({...c})),elements,level,natural,turns,racialReduction,accelerationLimit,environment,predominanceRows,predominanceBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
@@ -3636,9 +3656,11 @@ function alignMagicDraft(){
  const known=magicKnownElements();
  if(!known.some(([id])=>id===draft.magicElement))draft.magicElement=known[0]?.[0]||"";
  draft.magicGrade=(draft.magicComponents||[]).reduce((n,c)=>n+c.level,0);
- const elements=new Set((draft.magicComponents||[]).map(c=>c.element));
+ const elements=new Set([draft.magicElement,...(draft.magicComponents||[]).map(c=>c.element)].filter(Boolean));
  draft.magicFocusUse=Object.fromEntries(Object.entries(draft.magicFocusUse||{}).filter(([id])=>state.items.some(it=>it.id===id&&it.type==="foco"&&[...elements].some(el=>focusMatches(it,el)))));
  draft.magicPredominance=Object.fromEntries(Object.entries(draft.magicPredominance||{}).filter(([el])=>el!=="psiquico"&&elements.has(el)));
+ const compatible=magicCompatibleFoci(draft.magicElement);
+ if(compatible.length===1&&!Object.hasOwn(draft.magicFocusUse,compatible[0].id))draft.magicFocusUse[compatible[0].id]=Number(compatible[0].focusCharges??0);
  draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicFocusId="";draft.magicCharges=0;draft.magicAmplify=false;draft.trevas=false;draft.equipmentId="";
  if(draft.third&&!mayThird())draft.third=null;
  // Ao retirar uma manifestação, não deixar aceleração primordial residual impedir a nova magia.
@@ -3671,9 +3693,7 @@ function addMagicComponent(element,index){
  if(state.pending||editMode||draft.mode!=="conjuracao")return;
  const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row||!magicKnownElements().some(([id])=>id===element))return;
  const issue=magicAdditionIssue(element,index);if(issue){toast(issue);return;}
- const existing=draft.magicComponents.some(c=>c.element===element);
  draft.magicComponents.push({element,level:row[0],name:row[1]});
- if(!existing){const f=magicCompatibleFoci(element);if(f.length===1)draft.magicFocusUse[f[0].id]=0;}
  alignMagicDraft();renderSources();renderComposer();
 }
 function gearSelected(kind,id){
@@ -3775,25 +3795,30 @@ function magicComposerFields(){
   const removeIndex=m.components.findIndex(c=>c.element===chosen&&c.level===lv&&c.name===title);
   return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+(chosen==="psiquico"?'<small class="fp-mana-inline">'+codexIcon("status-mana")+' '+lv+'</small>':"")+'</span><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(issue)+'"':'')+'>＋</button></div></div>';
  }).join("");
- const predominance=m.elements.filter(el=>el!=="psiquico").map(el=>{
+ const configElements=[...new Set([chosen,...m.elements])];
+ const predominance=configElements.filter(el=>el!=="psiquico").map(el=>{
   const active=Object.hasOwn(draft.magicPredominance||{},el),amount=draft.magicPredominance?.[el]??0;
-  return '<div class="fp-magic-predominance"><label class="fp-magic-check"><input type="checkbox" data-magic-field="modularPredominance" data-id="'+esc(el)+'"'+(active?' checked':'')+'> '+esc(name(el))+' · Elemento Primordial</label>'+(active?'<label>Mana ambiental para acelerar<input type="number" min="0" max="'+m.natural+'" value="'+amount+'" data-magic-field="modularEnvironmentalMana" data-id="'+esc(el)+'"></label>':'')+'</div>';
+  return '<div class="fp-magic-predominance"><label class="fp-magic-check"><input type="checkbox" data-magic-field="modularPredominance" data-id="'+esc(el)+'"'+(active?' checked':'')+'> '+esc(name(el))+' · Elemento Primordial</label>'+(active?'<label>Cargas ambientais disponíveis<input type="number" min="0" step="1" value="'+amount+'" data-magic-field="modularEnvironmentalMana" data-id="'+esc(el)+'"></label>':'')+'</div>';
  }).join("");
- const foci=[...new Map(m.elements.flatMap(el=>magicCompatibleFoci(el)).map(it=>[it.id,it])).values()].map(it=>{
+ const foci=[...new Map(configElements.flatMap(el=>magicCompatibleFoci(el)).map(it=>[it.id,it])).values()].map(it=>{
  const n=draft.magicFocusUse[it.id]??-1,cap=Number(it.focusCharges??0);
- return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' Mana para acelerar')+'</option>').join("")+'</select></label>';
+ return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' cargas disponíveis')+'</option>').join("")+'</select></label>';
  }).join("");
  const maxAccel=Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment));
+ const grade=effectiveGrade("attr","inteligencia"),raised=Number(draft.step&&draft.stepSourceId==="attr.inteligencia");
+ const actualGrade=Math.min(NPC_MODE?6:15,grade+m.level+raised),intPool=magicIntelligenceDice(grade,m.level,!!raised);
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
  const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+[draft.attribute,draft.third].some(x=>x?.key==="influencia")+'">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'+ Influência')+'</button>':"";
  return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
  '<div class="fp-magic-horizontal"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section><section class="fp-magic-summary" aria-label="Resumo e preparação">'+
- '<div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G</strong></div><div><small>Preparação</small><strong>'+m.turns+' turno(s)</strong></div><div><small>Consumo</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'</strong></div></div>'+
+ (predominance?'<div class="fp-magic-resource-step"><strong>1 · Predominância Elemental</strong><div class="fp-magic-config">'+predominance+'</div><small>O Narrador confirma as cargas disponíveis. Utilizadas: '+m.environment+'.</small></div>':"")+
+ '<div class="fp-magic-resource-step"><strong>2 · Itens de foco compatíveis</strong>'+(foci?'<div class="fp-magic-config">'+foci+'</div><small>Cargas utilizadas: '+m.focusSpent+'.</small>':'<small>Nenhum foco compatível disponível.</small>')+'</div>'+
+ '<div class="fp-magic-resource-step"><strong>3 · Mana Primordial</strong><small>'+manaAvailable()+'/'+manaMaximum()+' disponível · '+m.base+' obrigatória'+(m.uncovered.some(el=>el!=="psiquico")?' · conversão para elemento dominado':'')+'</small><label>Mana para acelerar<input type="number" min="0" max="'+maxAccel+'" value="'+m.primordial+'" data-magic-field="modularPrimordial"'+(maxAccel===0?' disabled':'')+'></label><small>Total consumido: '+m.spent+'</small></div>'+
+ '<div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'</strong></div><div><small>Inteligência</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.level+'G magia)</strong></div><div><small>Preparação</small><strong>'+m.turns+' turno(s)</strong></div><div><small>Consumo</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'</strong></div></div>'+
  (m.elements.length>1&&selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
  (m.racialReduction?'<small>Domínio Psíquico: −1 turno</small>':"")+
- ((foci||maxAccel>0||draft.magicPrimordial>0)?'<div class="fp-magic-config">'+foci+((maxAccel>0||draft.magicPrimordial>0)?'<label>Mana para acelerar<input type="number" min="0" max="'+maxAccel+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>':"")+'</div>':"")+
- (predominance?'<details class="fp-context-help"'+(m.predominanceRows.length?' open':'')+'><summary>Predominância elemental</summary><div class="fp-magic-config">'+predominance+'</div><small>O Narrador confirma cargas e disponibilidade.</small></details>':"")+
+ '<div class="fp-magic-int-preview"><small>Dados de Inteligência</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div>'+
  (influence?'<div class="fp-magic-quick-actions">'+influence+'</div>':"")+
  ((m.focusSpent||m.environment||m.courage||m.predominanceBonus)?'<small>Elemental '+m.focusSpent+' · Ambiental '+m.environment+' · Coragem '+m.courage+(m.predominanceBonus?' · +1A':'')+'</small>':"")+
  '</section></div>'+
@@ -5416,7 +5441,7 @@ function buildPool(){
  for(const s of sources){
   const grade=effectiveGrade(s.group,s.key);
   const raised=!!draft.step&&key(s)===selectedStep&&grade<6;
-  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key==="inteligencia")?dataDice("attr",Math.min(6,grade+Number(raised)+modularMagic().level)):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
+  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key==="inteligencia")?magicIntelligenceDice(grade,modularMagic().level,raised):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
    id:key(s)+":"+index,group:s.group,key:s.key,sides,baseSides:sides,temporaryStep:raised
   }));
  }
@@ -5473,7 +5498,7 @@ function buildPool(){
   if(force.length)force[force.length-1].asuraSpecial=true;
  }
  if(pool.length>9)errors.push("A pilha ultrapassa o limite de 9 dados rolados.");
-  if(pool.filter(d=>d.sides===20).length>1)errors.push("Máximo de um d20 por rolagem. Revise as fontes; nenhuma compra será removida.");
+  if(!validD20Pool(pool))errors.push("Máximo de um d20 comum; conjurações extraordinárias admitem até três d20, exclusivamente de Inteligência.");
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
@@ -5552,7 +5577,7 @@ function elevationCandidates(){
    if(!types.length)continue;
    draft.step=true;draft.stepSourceId=id;
    const candidate=buildPool();
-   if(candidate.pool.length>9||candidate.pool.filter(d=>d.sides===20).length>1||candidate.errors.some(e=>!baseline.errors.includes(e)))continue;
+   if(candidate.pool.length>9||!validD20Pool(candidate.pool)||candidate.errors.some(e=>!baseline.errors.includes(e)))continue;
    const q=poolQuality(candidate.pool);
    if(comparePoolQuality(q,quality)<=0)continue;
    candidates.push({id,source,quality:q,types});
@@ -5576,11 +5601,12 @@ function compactElevationDice(pool){
   return '<button type="button" class="'+cls+' fp-dice-elevation'+(choice.cancel?' is-elevated':'')+'" data-action="elevate-dice-group" data-id="'+sides+'" aria-pressed="'+choice.cancel+'" aria-label="'+esc(count+'d'+sides+' · '+hint)+'" title="'+esc(hint)+'">'+contents+'<small class="fp-dice-elevation-mark" aria-hidden="true">'+(choice.cancel?"✓":"↑")+'</small></button>';
  }).join("")+(selected?'<small class="fp-dice-elevation-hint is-selected">'+esc(label(selected.source.group,selected.source.key))+' +1G · 1 Coragem</small>':candidates.length?'<small class="fp-dice-elevation-hint">Toque no dado para elevar +1G · 1 Coragem</small>':"");
 }
-function compactCourageControls(){
+function compactCourageControls(pool){
+ const highest=Math.max(4,...pool.map(d=>d.sides));
  const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
  const keepBlocked=spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1);
  const keep='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(keepBlocked?' disabled':'')+' aria-label="Manter mais um dado por 1 Coragem" title="Manter um dado adicional por 1 Coragem">'+
-  '<span class="fp-keep-benefit">Manter +1 <span class="fp-keep-die">'+dieIcon(12)+'</span></span><span class="fp-keep-cost">'+codexIcon("status-coragem")+'<small>1</small></span></button>';
+  '<span class="fp-keep-benefit">Manter +1 <span class="fp-keep-die">'+dieIcon(highest)+'</span></span><span class="fp-keep-cost">'+codexIcon("status-coragem")+'<small>1</small></span></button>';
  return '<div class="fp-source-roll-controls fp-compact-courage-controls">'+keep+'</div>';
 }
 function renderSourceRollControls(){
@@ -5694,10 +5720,10 @@ function renderComposer(){
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
  const elevationGuide=viewMode==="sheet"&&!NPC_MODE?'<div class="fp-elevation-guide">'+(elevated?'<span><strong>'+esc(label(elevated.group,elevated.key))+' +1 Grau</strong> · 1 Coragem nesta rolagem</span><button type="button" class="fp-secondary" data-action="preview-elevate" data-id="'+esc(key(elevated))+'">Cancelar</button>':'<span><strong>Elevar +1G</strong> · selecione uma Aptidão da combinação e use ↑ +1G por 1 Coragem.</span>')+'</div>':"";
- const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong>'+(compactPlayer?compactCourageControls():"")+'</div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide);
+ const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong>'+(compactPlayer?compactCourageControls(pool):"")+'</div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide);
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
- options+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo: '+cost+' Coragem.</p>'+poolHTML+
+ options+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
  '<button class="fp-primary-btn" type="button" data-action="roll"'+(errors.length?" disabled":"")+'>Rolar dados →</button></div>';
@@ -5724,7 +5750,7 @@ function roll(){
  if(data.errors.length){toast(data.errors[0]);renderComposer();return;}
  // Técnicas Fulminantes e retenção adicional física são pagas antes de gerar as faces.
  const modular=draft.mode==="conjuracao"&&draft.magicElement?modularMagic():null;
- const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?.courage||0;
+ const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?precoPrevisto:0;
  state.items=shot.items;
  state.courage-=prepaidCourage;
  if(modular){setPrimordialMana(manaAvailable()-modular.spent);for(const f of modular.focusRows){const it=state.items.find(x=>x.id===f.id);it.focusCharges-=f.amount;}}
@@ -7264,10 +7290,10 @@ function onChange(event){
  if(el.dataset.magicField!==undefined){
   if(state.pending||editMode){toast("Finalize a rolagem ou edição antes de alterar a magia.");renderOwnedPanel();return;}
   const field=el.dataset.magicField;
-  if(field==="modularFocus"){const n=Number(el.value);if(n<0)delete draft.magicFocusUse[el.dataset.id];else draft.magicFocusUse[el.dataset.id]=n;}
+  if(field==="modularFocus"){const n=Number(el.value);draft.magicFocusUse[el.dataset.id]=n;}
   else if(field==="modularPrimordial")draft.magicPrimordial=Math.max(0,Math.floor(Number(el.value)||0));
   else if(field==="modularPredominance"){
-   const id=el.dataset.id;if(id!=="psiquico"&&draft.magicComponents.some(c=>c.element===id)){if(el.checked)draft.magicPredominance[id]=0;else delete draft.magicPredominance[id];}
+   const id=el.dataset.id;if(id!=="psiquico"&&(draft.magicElement===id||draft.magicComponents.some(c=>c.element===id))){if(el.checked)draft.magicPredominance[id]=0;else delete draft.magicPredominance[id];}
   }
   else if(field==="modularEnvironmentalMana"){
    const id=el.dataset.id;if(id!=="psiquico"&&Object.hasOwn(draft.magicPredominance,id))draft.magicPredominance[id]=Math.max(0,Math.floor(Number(el.value)||0));

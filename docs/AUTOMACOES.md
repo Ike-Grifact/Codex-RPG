@@ -675,3 +675,7 @@ IMPLEMENTADO NA BRANCH: grupos com fonte elegível e melhoria real recebem indic
 
 ## 08/12/2026 — Ícone de retenção
 IMPLEMENTADO NA BRANCH: botão compacto Manter +1 usa ícone rúnico neutro de dado junto do benefício e ícone de Coragem junto do custo 1; rótulo acessível explicita dado adicional. Sem mudanças no motor, NPC ou Foundry. Sintaxe/checagem de escopo; validação visual pendente.
+
+
+## 08/12/2026 — Correção de pilha e recursos da conjuração
+IMPLEMENTADO NA BRANCH: maior dado no botão de retenção, indicador de gasto de Coragem/5 e saldo de Mana, remoção do teto G6 na Inteligência mágica do jogador, exceção de até três d20 exclusivamente dessa fonte, progressão extraordinária provisória documentada. Predominância visível ao selecionar elemento e ordem ambiental→foco→Primordial entre cargas declaradas; custo obrigatório separado. Saldo explícito persistido inclusive zero; causa do relato de recarga não reproduzida no navegador. Coragem de preparação modular debitada na declaração sem novo débito na finalização. Validação isolada/sintaxe; E2E pendente. Comparador, Foundry, sustentação e efeitos específicos não revisados.

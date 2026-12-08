@@ -426,3 +426,7 @@ Continuam em revisão efeitos, DE/duração mental, sustentação, custos mistos
 
 ## 08/12/2026 — Segunda etapa: lógica de magia
 **PENDENTE — relatado pelo autor:** lógica de magia da ficha ainda incorreta; correção expressamente adiada para uma segunda etapa. Recuperar decisões e identificar divergências concretas ao retomar; não interpretar fechamento do redesign como validação matemática da conjuração. Nenhuma alteração na magia nesta revisão visual.
+
+
+## 08/12/2026 — Conjuração: etapa de correções
+PARCIALMENTE IMPLEMENTADO: pilha extraordinária, prioridade de fontes, saldo e indicador de Coragem na ficha; validar no navegador consumo e persistência entre sorteio, finalização e troca de ficha. **EXPERIMENTAL:** extensão da tabela temporária de Inteligência G12–G15, confirmar com autor; não confundir com Graus compráveis. **PENDENTE:** sustentação, interrupção, efeitos combinados, custo-base misto e comparador.
