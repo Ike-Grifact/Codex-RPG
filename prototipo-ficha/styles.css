@@ -2412,3 +2412,72 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid>.fp-magic-composition-zone:last-child{grid-column:1/-1}
 .fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
 @media(max-width:600px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Aptidões de jogo: uma linha por fonte, dados agregados, elevação na própria fonte. */
+.fp-playing .fp-source-grid{gap:5px}
+.fp-playing .fp-source-panel{padding:5px}
+.fp-playing .fp-source-panel .fp-panel-heading{padding:3px 1px 5px;margin:0 0 4px;gap:5px}
+.fp-playing .fp-source-panel .fp-panel-heading small,.fp-playing .fp-source-panel .fp-count{display:none}
+.fp-playing .fp-source-panel .fp-panel-heading h3{font-size:14px}
+.fp-playing .fp-source-panel .fp-panel-icon{width:24px;height:24px;font-size:12px}
+.fp-playing .fp-source-panel .fp-sources{gap:4px}
+.fp-playing .fp-source-item{min-height:36px;border-radius:6px}
+.fp-playing .fp-source-pick{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;min-width:0}
+.fp-playing .fp-src-title{font-size:11px;min-width:0;overflow-wrap:anywhere}
+.fp-playing .fp-compact-dice{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap;min-width:0}
+.fp-compact-die{font-size:11px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fp-compact-die.fp-die-d4{color:#b59ae7}.fp-compact-die.fp-die-d6{color:var(--fp-a)}.fp-compact-die.fp-die-d10{color:var(--fp-e)}.fp-compact-die.fp-die-d12{color:var(--fp-text)}.fp-compact-die.fp-die-d20{color:var(--fp-gold)}
+.fp-playing .fp-source-grade{padding:0 5px;font-size:10px}
+.fp-source-elevate{min-width:28px;border:0;border-left:1px solid var(--fp-stroke);background:var(--fp-raised);color:var(--fp-gold);font-size:14px;font-weight:750;cursor:pointer;padding:0 4px}
+.fp-source-elevate.is-elevated{background:var(--fp-gold);color:var(--fp-deep)}
+.fp-source-elevate:focus-visible{outline:2px solid var(--fp-gold);outline-offset:-2px}
+.fp-source-elevate:disabled{opacity:.4;cursor:not-allowed}
+.fp-playing .fp-section-intro{align-items:center;margin-bottom:7px;gap:8px}
+.fp-playing .fp-section-intro h2{font-size:22px;margin-top:2px}
+.fp-playing .fp-bottom-note{padding:6px 8px;gap:4px}
+.fp-playing .fp-bottom-note .fp-dice-legend{gap:4px}
+.fp-playing .fp-bottom-note .fp-dice-legend>*{padding:3px 5px;min-height:24px}
+.fp-extra-dice{font-size:11px;color:var(--fp-muted);margin:4px 0}
+/* Atalhos compactos e composição sem cartões gigantes. */
+.fp-playing .fp-primary-column>#play-talents{padding:7px}
+.fp-playing #play-talents .fp-play-talent-grid{gap:6px}
+.fp-playing #play-talents .fp-gear-elements{gap:4px}
+.fp-playing #play-talents .fp-gear-elements .fp-magic-action{padding-top:4px;border-top:0}
+.fp-playing #play-talents .fp-spellbook{padding:5px 7px}
+.fp-playing #play-talents .fp-spellbook-scroll{margin-top:3px;gap:3px;max-height:160px}
+.fp-playing #play-talents .fp-spellbook-row{margin:2px 0}
+.fp-playing #play-talents .fp-element-memory-zone{padding:4px 6px}
+.fp-playing #play-talents .fp-action-inventory{padding:4px 7px;min-height:26px}
+.fp-playing #play-talents .fp-magic-element{min-height:29px;padding:3px 6px}
+#play-talents .fp-magic-zoned{padding:5px 7px;gap:4px}
+.fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:7px}
+.fp-magic-manifestations,.fp-magic-summary{gap:4px}
+.fp-magic-manifestation{padding:2px 4px;gap:4px}
+.fp-magic-manifestation-name{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+.fp-magic-manifestation-name .fp-mana-inline{white-space:nowrap}
+.fp-magic-manifestation button{min-height:25px;min-width:25px;padding:2px 4px}
+.fp-magic-counter{gap:2px}.fp-magic-counter output{min-width:1.7em}
+.fp-magic-summary .fp-magic-zone-stats{display:flex;flex-wrap:wrap;gap:3px 9px}
+.fp-magic-zone-stats>div{display:flex;align-items:baseline;gap:4px;border:0;background:none;padding:2px 0}
+.fp-magic-zone-stats strong{font-size:11px;white-space:nowrap}
+.fp-magic-zone-stats small{font-size:10px}
+.fp-magic-quick-actions button{min-height:25px;padding:3px 6px}
+.fp-magic-zone-heading .fp-mana-inline .fp-codex-icon,.fp-magic-manifestation-name .fp-mana-inline .fp-codex-icon{width:14px;height:14px}
+@media(min-width:1050px){
+ .fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ .fp-playing #play-talents .fp-gear-elements{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px}
+ .fp-playing #play-talents .fp-gear-elements h4,.fp-playing #play-talents .fp-gear-elements .fp-element-memory-zone{grid-column:1/-1}
+ .fp-playing #play-talents .fp-gear-elements .fp-magic-action{padding:0}
+ .fp-playing #play-talents .fp-spellbook-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));align-items:start}
+ .fp-magic-manifestations{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+}
+@media(max-width:600px){
+ .fp-playing .fp-source-grid{grid-template-columns:minmax(0,1fr)}
+ .fp-playing .fp-source-item{min-height:42px}
+ .fp-source-elevate{min-width:40px}
+ .fp-playing .fp-source-pick{padding:8px}
+ .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+ .fp-magic-manifestation button{min-height:32px;min-width:32px}
+ .fp-playing .fp-section-intro{flex-direction:row;flex-wrap:wrap}
+ .fp-playing .fp-source-roll-controls{width:auto}
+}

@@ -3736,12 +3736,12 @@ function magicComposerFields(){
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
  const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+[draft.attribute,draft.third].some(x=>x?.key==="influencia")+'">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'+ Influência')+'</button>':"";
- return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small><span class="fp-mana-inline">'+codexIcon("status-mana")+' <b>'+manaAvailable()+'/'+manaMaximum()+'</b></span></div>'+
+ return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <b>'+manaAvailable()+'/'+manaMaximum()+'</b></span></div>'+
  '<div class="fp-magic-horizontal"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section><section class="fp-magic-summary" aria-label="Resumo e preparação">'+
  '<div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G</strong></div><div><small>Preparação</small><strong>'+m.turns+' turno(s)</strong></div><div><small>Consumo</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'</strong></div></div>'+
- (selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
+ (m.elements.length>1&&selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
  (m.racialReduction?'<small>Domínio Psíquico: −1 turno</small>':"")+
- '<div class="fp-magic-config">'+foci+((maxAccel>0||draft.magicPrimordial>0)?'<label>Mana para acelerar<input type="number" min="0" max="'+maxAccel+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>':"")+'</div>'+
+ ((foci||maxAccel>0||draft.magicPrimordial>0)?'<div class="fp-magic-config">'+foci+((maxAccel>0||draft.magicPrimordial>0)?'<label>Mana para acelerar<input type="number" min="0" max="'+maxAccel+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>':"")+'</div>':"")+
  (predominance?'<details class="fp-context-help"'+(m.predominanceRows.length?' open':'')+'><summary>Predominância elemental</summary><div class="fp-magic-config">'+predominance+'</div><small>O Narrador confirma cargas e disponibilidade.</small></details>':"")+
  '<div class="fp-magic-quick-actions">'+influence+'<button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(manaAvailable()>=manaMaximum()?' disabled':'')+'>'+codexIcon("status-mana")+' +1 · turno próprio</button></div>'+
  ((m.focusSpent||m.environment||m.courage||m.predominanceBonus)?'<small>Elemental '+m.focusSpent+' · Ambiental '+m.environment+' · Coragem '+m.courage+(m.predominanceBonus?' · +1A':'')+'</small>':"")+
@@ -3967,7 +3967,7 @@ function renderOwnedPanel(){
   return '<div class="fp-gear-row">'+(ready?
    '<button type="button" class="fp-action-weapon" data-action="'+(shield?"quick-shield-prepare":"repertoire-roll")+'" data-gear-kind="'+kind+'" data-id="'+esc(it.id)+'" aria-pressed="false"'+gearInfoAttrs(it.name,effect)+'>'+markup+gearMarker(kind,it.id)+'</button>':
    '<div class="fp-action-weapon is-unavailable"'+gearInfoAttrs(it.name,effect)+'>'+markup+'</div>')+gearInfoButton(it.name,effect)+'</div>';
- }).join(""):'<button type="button" class="fp-action-inventory" data-sheet-page="inventory">Equipar arma ou foco no Inventário</button>';
+ }).join(""):'<button type="button" class="fp-action-inventory" data-sheet-page="inventory" title="Equipar arma ou foco no Inventário">+ Equipar</button>';
  syncGearSelections();
 }
 // SRD v0.71 — protótipo manual. Não converte dano automaticamente em sangue ou cura.
@@ -5093,6 +5093,24 @@ function scheduleVitalTooltipClose(){
   if(!tip?.matches(":hover")&&!vitalTooltipTrigger?.matches(":hover"))closeVitalTooltip();
  },180);
 }
+function compactDiceCounts(dice){
+ const counts=new Map();for(const n of dice)counts.set(n,(counts.get(n)||0)+1);
+ return [...counts].sort((a,b)=>a[0]-b[0]).map(([sides,count])=>({sides,count}));
+}
+function compactSourceDice(dice){
+ return compactDiceCounts(dice).map(({sides,count})=>'<span class="fp-compact-die fp-die-d'+sides+'">'+count+'d'+sides+'</span>').join(' ');
+}
+const SOURCE_ATTR_SHORT={forca:"FOR",agilidade:"AGI",destreza:"DES",inteligencia:"INT",influencia:"INF",vigor:"VIG"};
+function syncSourcePool(pool){
+ const root=$("source-grid");if(!root||viewMode!=="sheet"||editMode||state.pending)return;
+ for(const source of [draft.base,draft.attribute,draft.third].filter(Boolean)){
+  const row=[...root.querySelectorAll("[data-source-dice]")].find(el=>el.dataset.sourceDice===key(source));
+  if(!row)continue;
+  const dice=pool.filter(d=>d.group===source.group&&d.key===source.key).map(d=>d.sides);
+  if(dice.length)row.innerHTML=compactSourceDice(dice);
+  row.classList.toggle("is-effective",dice.length>0);
+ }
+}
 function renderSources(){
  for(const group of ["attr","practice","know"]){
   const html=GROUPS[group].map(([id,name])=>{
@@ -5103,14 +5121,20 @@ function renderSources(){
    const isBase=same(source,draft.base),isAttr=same(source,draft.attribute),isThird=same(source,draft.third);
    const flag=isBase?"BASE":isAttr?(draft.maosLeves?"FURTIVIDADE":"ATRIBUTO"):isThird?"COMPLEMENTO":"";
    const title=label(group,id),dice=dataDice(group,g);
+   const compact=viewMode==="sheet"&&!editMode,selected=!!flag,elevated=selected&&draft.step&&draft.stepSourceId===key(source);
+   const canElevate=compact&&selected&&!!draft.base&&!!draft.attribute&&!state.pending&&!!previewElevationSource(key(source));
+   const short=compact&&group==="attr"?(SOURCE_ATTR_SHORT[id]||title):title;
+   const elevateTitle=(elevated?"Cancelar elevação de ":"Elevar ")+title+" em 1 Grau nesta rolagem · 1 Coragem";
+   const gradeMarkup='<span class="fp-source-grade" title="Grau permanente '+g+'" aria-label="Grau permanente '+g+'">G'+g+'</span>';
+   const directElevation=canElevate?'<button class="fp-source-elevate'+(elevated?' is-elevated':'')+'" type="button" data-action="preview-elevate" data-id="'+esc(key(source))+'" aria-pressed="'+!!elevated+'" aria-label="'+esc(elevateTitle)+'" title="'+esc(elevateTitle)+'"'+(!elevated&&state.courage<1?' disabled':'')+'>'+ (elevated?'↑1':'↑')+'</button>':"";
    const band=editMode?racialXpBand(group,id):"normal";
    return '<div class="fp-source-item '+(isBase?"fp-is-base":isAttr?"fp-is-attr":isThird?"fp-is-third":"")+(band==="normal"?"":" is-xp-"+band)+'">'+
-    '<button type="button" class="fp-source-pick" data-action="source" data-group="'+group+'" data-key="'+id+'" aria-pressed="'+!!flag+'" title="'+(editMode?"Modo edição: use + ou −":"Selecionar fonte")+'" '+(state.pending||editMode?"disabled":"")+'>'+
-    '<span class="fp-src-title"><span>'+esc(title)+'</span>'+(flag?'<span class="fp-flag">'+flag+'</span>':"")+'</span>'+
+    '<button type="button" class="fp-source-pick" data-action="source" data-group="'+group+'" data-key="'+id+'" aria-pressed="'+!!flag+'" aria-label="'+esc(title+(flag?" · "+flag:""))+'" title="'+esc(editMode?title+" · modo edição":title+(flag?" · "+flag:" · selecionar"))+'" '+(state.pending||editMode?"disabled":"")+'>'+
+    '<span class="fp-src-title"><span>'+esc(short)+'</span>'+(flag&&!compact?'<span class="fp-flag">'+flag+'</span>':"")+'</span>'+
     (editMode?racialXpMarker(group,id):"")+
-    '<span class="fp-dice-list">'+dice.map(n=>'<span class="fp-die-badge fp-die-d'+n+'">'+dieIcon(n)+'<span>d'+n+'</span></span>').join("")+'</span></button>'+
+    '<span class="fp-dice-list'+(compact?' fp-compact-dice':'')+'" data-source-dice="'+esc(key(source))+'">'+(compact?compactSourceDice(dice):dice.map(n=>'<span class="fp-die-badge fp-die-d'+n+'">'+dieIcon(n)+'<span>d'+n+'</span></span>').join(""))+'</span></button>'+
     (canEdit?'<div class="fp-grade-controls"><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="1" aria-label="Aumentar grau de '+esc(title)+'" '+(!canRaise||state.pending?"disabled":"")+'>+</button>'+
-    '<b>'+g+'</b><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="-1" aria-label="Reduzir grau de '+esc(title)+'" '+(!canReduce?"disabled":"")+'>−</button><small class="fp-xp-step-cost">'+(g<6?'+'+nextCost+' XP':'MAX')+'</small></div>':'<span class="fp-source-grade" aria-label="Grau '+g+'">G'+g+'</span>')+'</div>';
+    '<b>'+g+'</b><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="-1" aria-label="Reduzir grau de '+esc(title)+'" '+(!canReduce?"disabled":"")+'>−</button><small class="fp-xp-step-cost">'+(g<6?'+'+nextCost+' XP':'MAX')+'</small></div>':gradeMarkup+directElevation)+'</div>';
   }).join("");
   $({know:"knowledge-list",attr:"attribute-list",practice:"practice-list"}[group]).innerHTML=html;
  }
@@ -5306,6 +5330,7 @@ function previewElevationSource(id){
 function togglePreviewElevation(id){
  if(state.pending||editMode||!previewElevationSource(id))return;
  const selected=draft.step&&draft.stepSourceId===id;
+ if(!selected&&state.courage<1){toast("Elevar uma Aptidão exige 1 Coragem.");return;}
  draft.step=!selected;draft.stepSourceId=selected?"":id;
  renderSources();renderComposer();
 }
@@ -5327,16 +5352,14 @@ function renderSourceRollControls(){
  const root=$("source-roll-controls");if(!root)return;
  if(editMode){root.innerHTML="";return;}
  const locked=!!state.pending||!draft.base||!draft.attribute;
- const selected=draft.step?draft.stepSourceId:"";
- const choices=[draft.base,draft.attribute,draft.third].filter(x=>x&&previewElevationSource(key(x)));
  const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
- root.innerHTML='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(locked||spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1)?' disabled':'')+'>'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>'+
- '<label class="fp-source-elevation">'+codexIcon("status-coragem")+'<select data-option="stepSourceId" aria-label="Elevar Aptidão em 1 Grau por 1 Coragem"'+(locked||!choices.length||(!selected&&state.courage<1)?' disabled':'')+'><option value="">Elevar Aptidão · 1</option>'+choices.map(x=>'<option value="'+esc(key(x))+'"'+(selected===key(x)?' selected':'')+'>'+esc(label(x.group,x.key))+' +1 Grau</option>').join("")+'</select></label>';
+ root.innerHTML='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(locked||spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1)?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
 }
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
  if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
  syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();
+ if(!state.pending&&viewMode==="sheet"&&!editMode)renderSources();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
@@ -5360,6 +5383,7 @@ function renderComposer(){
  }
  syncGearSelections();
  const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
+ syncSourcePool(pool);
  const removalShield=draft.cravarRemovalShieldId?
   state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
  const removalHint=draft.cravarRemovalShieldId?
@@ -5428,12 +5452,13 @@ function renderComposer(){
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div><section class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Coragem e modificadores"><div class="fp-roll-extras-heading">'+codexIcon("status-coragem")+'<strong>Coragem e modificadores</strong></div><div class="fp-form-grid">'+checks+'</div></section>';
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
- const poolHTML='<div class="fp-preview-heading"><strong>Prévia dos dados</strong>'+(viewMode==="sheet"?"":'<span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span>')+'</div>'+
+ const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
+ const poolHTML=viewMode==="sheet"?(extraDice.length?'<p class="fp-extra-dice" title="'+esc(extraDice.map(d=>d.key).join(", "))+'">Dados adicionais · '+compactSourceDice(extraDice.map(d=>d.sides))+'</p>':""):'<div class="fp-preview-heading"><strong>Prévia dos dados</strong>'+(viewMode==="sheet"?"":'<span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span>')+'</div>'+
  (viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+
  '<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+
  (elevated&&viewMode!=="sheet"?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
- options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo previsto: '+cost+' Coragem.</p>'+poolHTML+
+ options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo: '+cost+' Coragem.</p>'+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
  '<button class="fp-primary-btn" type="button" data-action="roll"'+(errors.length?" disabled":"")+'>Rolar dados →</button></div>';
@@ -6828,7 +6853,7 @@ function onClick(event){
  }
  case "preview-elevate":{
   togglePreviewElevation(id);
-  if(event.detail===0)$("composer-content").querySelectorAll('[data-action="preview-elevate"]').forEach((el,i,all)=>{if(el.dataset.id===id&&all.find(x=>x.dataset.id===id)===el)el.focus();});
+  if(event.detail===0)document.querySelectorAll('[data-action="preview-elevate"]').forEach((el,i,all)=>{if(el.dataset.id===id&&all.find(x=>x.dataset.id===id)===el)el.focus();});
   break;
  }
  case "clear":draft=freshDraft();renderSources();renderComposer();break;
