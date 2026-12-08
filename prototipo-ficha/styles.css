@@ -3029,3 +3029,48 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{margin-left:0}
  .fp-rpg-layout #rpg-vitals-slot .fp-vital{min-height:56px}
 }
+
+/* Sessão: gerenciador em uma faixa, identidade em duas linhas curtas. */
+.fp-rpg-layout .fp-player-sheets{display:grid;grid-template-columns:minmax(0,1fr) auto;position:relative;align-items:center;gap:4px 8px;padding:4px 8px;margin:0 0 6px;border-radius:9px}
+.fp-rpg-layout .fp-player-sheets-picker{grid-template-columns:auto minmax(0,1fr);gap:6px;min-width:0;align-items:center}
+.fp-rpg-layout .fp-player-sheets-picker label{white-space:nowrap;line-height:1.1}
+.fp-rpg-layout .fp-player-sheets-picker select{height:32px;min-height:32px;box-sizing:border-box;padding:3px 7px;font-size:12px}
+.fp-rpg-layout .fp-player-sheets-picker #player-sheets-count,.fp-rpg-layout .fp-player-sheets-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+.fp-rpg-layout .fp-player-sheets-actions{width:auto;gap:4px;flex-wrap:nowrap}
+.fp-rpg-layout .fp-player-sheets-actions button{flex:none;min-height:32px;padding:4px 8px;white-space:nowrap;font-size:11px}
+.fp-rpg-layout .fp-identity{padding:4px 8px;gap:8px;margin:0 0 6px;border-radius:9px;min-height:0}
+.fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:54px;flex-basis:54px}
+.fp-rpg-layout .fp-portrait{height:54px;border-radius:7px}
+.fp-rpg-layout .fp-portrait:not(.fp-has-portrait) img{padding:5px}
+.fp-rpg-layout .fp-portrait-overlay{font-size:8px;padding:3px}
+.fp-rpg-layout .fp-identity-top{display:none}
+.fp-rpg-layout .fp-identity-main{min-width:0;display:grid;gap:2px}
+.fp-rpg-layout .fp-name-row{grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:6px;margin:0}
+.fp-rpg-layout .fp-name-row .fp-field{display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap;line-height:1.1;margin:0}
+.fp-rpg-layout .fp-name-row .fp-field>span{flex:none}
+.fp-rpg-layout .fp-name-row input{flex:1;min-width:0;min-height:28px;height:30px;box-sizing:border-box;font-size:16px;padding:3px 6px}
+.fp-rpg-layout .fp-name-row .fp-level-field input{font-size:13px}
+.fp-rpg-layout .fp-rpg-identity-bottom{margin:0;gap:4px;flex-wrap:nowrap;min-width:0}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-identity-caption{flex:1 1 auto;min-width:0;line-height:1.2;overflow-wrap:anywhere;font-size:11px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{flex:none;margin-left:auto;gap:4px;flex-wrap:nowrap}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{min-height:28px;padding:3px 6px}
+@media(max-width:850px){
+ .fp-rpg-layout .fp-player-sheets{grid-template-columns:minmax(0,1fr)}
+ .fp-rpg-layout .fp-player-sheets-actions{flex-wrap:wrap}
+ .fp-rpg-layout .fp-player-sheets-actions button{flex:1 1 auto;min-height:34px}
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-player-sheets-picker{grid-template-columns:auto minmax(0,1fr)}
+ .fp-rpg-layout .fp-player-sheets-picker select{height:38px}
+ .fp-rpg-layout .fp-player-sheets-actions button{flex:1 1 calc(50% - 4px);min-height:38px}
+ .fp-rpg-layout .fp-identity{align-items:flex-start;padding:6px;gap:6px}
+ .fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:46px;flex-basis:46px}
+ .fp-rpg-layout .fp-portrait{height:46px}
+ .fp-rpg-layout .fp-name-row{grid-template-columns:minmax(0,1fr) 65px;gap:4px}
+ .fp-rpg-layout .fp-name-row .fp-field{flex-direction:column;align-items:stretch;gap:2px;white-space:normal}
+ .fp-rpg-layout .fp-name-row input{height:34px}
+ .fp-rpg-layout .fp-rpg-identity-bottom{flex-wrap:wrap}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-identity-caption{flex-basis:100%}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{margin-left:0;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{min-height:36px;flex:1 1 auto}
+}
