@@ -40,8 +40,8 @@ const assert=require("node:assert/strict");
    const apt=pos("#rpg-practice-slot"),roll=pos("#composer-panel"),skills=pos("#play-talents");
    return{aptRight:apt.right,rollLeft:roll.left,skillsBottom:skills.bottom,rollTop:roll.top,skillsVisible:skills.width>0};
   });
-  assert.ok(desktop.rollLeft>=desktop.aptRight-3,"Rolador deve estar à direita das aptidões no desktop");
-  assert.ok(desktop.skillsVisible&&desktop.rollTop>=desktop.skillsBottom-3,"Rolador abaixo dos atalhos de ação");
+  assert.equal(await page.locator("#rpg-roll-panel").evaluate(el=>getComputedStyle(el).position),"fixed","Rolador flutuante");
+  assert.ok(desktop.skillsVisible,"Atalhos permanecem visíveis");
   await page.setViewportSize({width:390,height:844});
   const mobile=await page.evaluate(()=>{
    const apt=document.querySelector("#rpg-practice-slot").getBoundingClientRect();
@@ -50,7 +50,7 @@ const assert=require("node:assert/strict");
    return{aptTop:apt.top,aptBottom:apt.bottom,rollTop:roll.top,skillsBottom:skills.bottom};
   });
   assert.ok(mobile.skillsBottom>=mobile.aptBottom-3,"No celular, Ações acompanham as aptidões");
-  assert.ok(mobile.rollTop>=mobile.aptBottom-3,"No celular, rolador aparece após aptidões");
+  assert.equal(await page.locator("#rpg-roll-toggle").isVisible(),true,"Rolador acessível no celular");
   const indicators=await page.locator(".fp-vitals").evaluate(bar=>{
    const items=Array.from(bar.querySelectorAll(".fp-vital"));
    return{
@@ -160,6 +160,7 @@ const assert=require("node:assert/strict");
   assert.equal(await page.locator("#composer-content [data-action='roll']").isDisabled(),false,
    "G3 confirmado pode rolar; mensagens: "+magicValidation.join(" | "));
   assert.match(await page.locator("#composer-content").textContent(),/1 turno\(s\)/);
+  if(!(await page.locator("#rpg-roll-panel").isVisible()))await page.locator("#rpg-roll-toggle").click();
   await page.locator("#composer-content [data-action='roll']").click();
   assert.equal(await page.locator('#composer-content .fp-roll-die').count(),5,
    "Disciplina G2 + Inteligência G2 + dado mágico G3 d12 (foco não fornece dado)");
