@@ -3799,6 +3799,7 @@ function updateRpgLayout(active,spell){
  for(const [node,slot] of moves)moveRpgComponent(node,$(slot));
  layout.hidden=false;document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
  $("rpg-conditions").value=state.conditionsText||"";
+ $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],state.concept].filter(Boolean).join(" · ");
  $("rpg-no-mana").hidden=!!manaMaximum();
 }
 function applySheetPage(){
@@ -5233,7 +5234,7 @@ function selectSource(group,k){
  renderSources();renderComposer();
  if(draft.base&&draft.attribute&&!draft.third)toast("Combinação básica pronta. Revise a preparação antes de rolar.");
 }
-function modeDefault(){return "armas";}
+function modeDefault(){return !NPC_MODE&&sheetPage==="spells"&&magicKnownElements().length?"conjuracao":"armas";}
 function buildPool(){
  const errors=[],pool=[];
  if(!draft.base||!draft.attribute)return{errors:["Selecione Base e Atributo."],pool};
@@ -5504,7 +5505,8 @@ function renderComposer(){
  (viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+
  '<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+
  (elevated&&viewMode!=="sheet"?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
- box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
+ const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
+ box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
  options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo: '+cost+' Coragem.</p>'+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+

@@ -2733,3 +2733,15 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #equipped-shortcuts .fp-action-weapon{grid-template-columns:1fr}
  .fp-rpg-layout .fp-rpg-weapon-meta{grid-template-columns:repeat(3,auto) 1fr}
 }
+
+.fp-rpg-identity-caption{display:none}
+.fp-rpg-layout .fp-rpg-identity-caption{display:block;color:var(--fp-muted);font-size:13px;padding-top:4px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:4px;min-height:69px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{display:flex;justify-content:center;align-items:center;min-height:18px;height:auto;width:auto;flex:auto;font-size:10px;line-height:1.3;letter-spacing:.03em;color:var(--fp-gold);background-position:left center;background-size:16px 16px;padding-left:19px;overflow:visible;white-space:normal;text-align:center}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital small{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-life-vital #life-boxes{display:flex;width:100%;max-width:100px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-inventory{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-main{justify-content:center}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-open{position:absolute}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:19px;white-space:normal;text-align:center}
+.fp-rpg-layout .fp-rpg-action-area #rpg-roll-tools-slot .fp-roll-tool{font-size:13px;min-height:34px}
