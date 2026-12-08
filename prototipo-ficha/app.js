@@ -7340,6 +7340,7 @@ function bind(){
  document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeVitalTooltip();if(rpgSessionAvailable()&&event.target.closest?.("#rpg-session-tools")){if(rpgRollOpen)setRpgPanel("roll",false,true);else if(rpgHistoryOpen)setRpgPanel("history",false,true);}}});
  window.addEventListener("resize",closeVitalTooltip);
  window.matchMedia("(min-width: 1100px)").addEventListener("change",syncRpgMagicDock);
+ window.matchMedia("(max-width: 759px)").addEventListener("change",()=>{if(window.innerWidth<760&&rpgRollOpen&&rpgHistoryOpen){rpgHistoryOpen=false;syncRpgSessionTools();}});
  window.addEventListener("scroll",event=>{if(!event.target.closest?.("#fp-vital-tooltip"))closeVitalTooltip();},true);
  document.addEventListener("click",event=>{
   const page=event.target.closest("button[data-sheet-page]");
