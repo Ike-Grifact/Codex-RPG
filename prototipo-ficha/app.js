@@ -5316,7 +5316,7 @@ function previewDiceMarkup(pool){
   const id=key(d),source=previewElevationSource(id),selected=!!source&&selectedId===id;
   const first=!seen.has(id);seen.add(id);
   const title=label(d.group,d.key),die=dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(title)+'</span>';
-  if(!source||editMode||viewMode==="sheet")return '<span class="fp-pool-die fp-preview-static'+(selected?' is-elevated':'')+'" title="'+esc(title+(d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
+  if(!source||editMode||viewMode==="sheet")return '<span class="fp-pool-die fp-preview-static'+(selected?' is-elevated':'')+'" title="'+esc(title+(selected?" · fonte elevada nesta rolagem":viewMode==="sheet"?" · dado da pilha":d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
   const grade=state[SOURCE_PROPS[source.group]]?.[source.key]||0;
   const effect=selected?"Clique novamente para cancelar a elevação.": "Elevar "+title+" em 1 Grau por 1 Coragem. Todos os dados desta fonte são recalculados.";
   const marker=first?(selected?'<span class="fp-preview-cost">'+codexIcon("status-coragem")+'<b>1</b></span>':'<span class="fp-preview-up" aria-hidden="true">↑</span>'):"";

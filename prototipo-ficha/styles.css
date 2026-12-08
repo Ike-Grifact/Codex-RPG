@@ -2407,3 +2407,8 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-source-elevation{flex:1}
  .fp-magic-summary .fp-magic-zone-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Sobrescreve a regra legada de última coluna, inclusive em larguras intermediárias. */
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid>.fp-magic-composition-zone:last-child{grid-column:1/-1}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+@media(max-width:600px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr)}}
