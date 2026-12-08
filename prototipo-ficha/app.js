@@ -5178,7 +5178,7 @@ function vitalHelpDetails(kind){
  const used=Number(loadUsed().toFixed(2)),percent=Number(loadPercent().toFixed(1));
  const levelBonus=Number(state.level>=5)+Number(state.level>=10)+Number(state.level>=20);
  const entries={
- life:["Vida e estados","A Vida atual define a condição "+health.label+". Em zero, o personagem morre.",
+ life:["Vida e estados","Estado efetivo: "+health.label+(health.id!==health.actualId?" · penalidade de Veneno, sem perda de Vida":"")+". Em zero, o personagem morre.",
  "Máxima: 4 + Vigor ("+(a.vigor||0)+") + ⌊Força ("+(a.forca||0)+") / 2⌋"+(state.race==="runa_espinhos"?" + 2 racial":"")+" = "+maxLife()+". Faixas: "+health.bands.join(" / ")+".",
  "SRD Playtest Nível 1 v1.0 · Vida e estados."],
  courage:["Coragem","Reserva usada para preparar dados e ativar efeitos. Até 5 Coragens podem ser gastas numa única rolagem, exceto a amplificação da Explosão Rúnica, resolvida manualmente.",
@@ -5530,6 +5530,7 @@ function bestElevation(){
  try{
   draft.step=false;draft.stepSourceId="";
   const baseline=buildPool(),quality=poolQuality(baseline.pool);
+  if(baseline.errors.some(e=>e.includes("Coragem insuficiente")||e.includes("Máximo de 5 Coragens")))return null;
   let best=null;
   for(const source of [draft.base,draft.attribute,draft.third].filter(Boolean)){
    const id=key(source);if(!previewElevationSource(id))continue;
