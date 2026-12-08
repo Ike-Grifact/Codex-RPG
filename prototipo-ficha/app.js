@@ -3609,11 +3609,21 @@ function prepareMagic(element=""){
  draft.magicElement=chosen;alignMagicDraft();sheetPage="play";render();
  // Permanece na zona de Equipamentos e Elementos.
 }
+function magicAdditionIssue(element,index,plan=draft){
+ const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row)return "Manifestação inválida.";
+ const components=plan.magicComponents||[];
+ if(new Set([...components.map(c=>c.element),element]).size>magicElementLimit())return "Limite de elementos distintos atingido.";
+ if(element==="psiquico"){
+  if(components.some(c=>c.element===element&&c.name===row[1]))return "Manifestação já escolhida.";
+  const next=modularMagic({...plan,magicComponents:[...components,{element,level:row[0],name:row[1]}]});
+  if(next.base>manaAvailable())return "Mana Primordial insuficiente: "+next.base+" necessárias, "+manaAvailable()+" disponíveis.";
+ }
+ return "";
+}
 function addMagicComponent(element,index){
  if(state.pending||editMode||draft.mode!=="conjuracao")return;
  const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row||!magicKnownElements().some(([id])=>id===element))return;
- if(new Set([...draft.magicComponents.map(c=>c.element),element]).size>magicElementLimit()){toast("Adquira Elementalista ou Magus para combinar mais elementos.");return;}
- if(element==="psiquico"&&draft.magicComponents.some(c=>c.element===element&&c.name===row[1])){toast("Cada manifestação de Psique pode ser escolhida apenas uma vez.");return;}
+ const issue=magicAdditionIssue(element,index);if(issue){toast(issue);return;}
  const existing=draft.magicComponents.some(c=>c.element===element);
  draft.magicComponents.push({element,level:row[0],name:row[1]});
  if(!existing){const f=magicCompatibleFoci(element);if(f.length===1)draft.magicFocusUse[f[0].id]=0;}
@@ -3695,7 +3705,7 @@ function renderMagicActions(){
 function manaRecoveryMarkup(){
  if(!manaMaximum())return "";
  const current=manaAvailable(),max=manaMaximum();
- return '<div class="fp-magic-composer"><div class="fp-magic-zone-heading"><strong>Mana Primordial · '+current+'/'+max+'</strong><small>+1 por turno próprio</small></div><button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(state.pending||editMode||current>=max?' disabled':'')+'>Recuperar 1 Mana Primordial · turno próprio</button></div>';
+ return '<div class="fp-mana-bar"><span class="fp-mana-inline">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> Mana Primordial</span><button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(state.pending||editMode||current>=max?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1 Mana · turno próprio</button></div>';
 }
 function renderMagicZone(){
  const root=$("magic-composition-zone");if(!root)return;
@@ -3710,9 +3720,9 @@ function magicComposerFields(){
  const limit=magicElementLimit(),canAddElement=m.elements.includes(chosen)||m.elements.length<limit;
  const manifestations=(MAGIC_MANIFESTATIONS[chosen]||[]).map(([lv,title],i)=>{
   const count=m.components.filter(c=>c.element===chosen&&c.level===lv&&c.name===title).length;
-  const locked=!canAddElement||(chosen==="psiquico"&&count>0);
+  const issue=magicAdditionIssue(chosen,i),locked=!!issue;
   const removeIndex=m.components.findIndex(c=>c.element===chosen&&c.level===lv&&c.name===title);
-  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+(chosen==="psiquico"?' · '+lv+' Mana Primordial':'')+'</span><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(!canAddElement?"Limite de elementos distintos atingido":"Manifestação já escolhida")+'"':'')+'>＋</button></div></div>';
+  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+(chosen==="psiquico"?'<small class="fp-mana-inline">'+codexIcon("status-mana")+' '+lv+'</small>':"")+'</span><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(issue)+'"':'')+'>＋</button></div></div>';
  }).join("");
  const predominance=m.elements.filter(el=>el!=="psiquico").map(el=>{
   const active=Object.hasOwn(draft.magicPredominance||{},el),amount=draft.magicPredominance?.[el]??0;
@@ -3722,15 +3732,22 @@ function magicComposerFields(){
  const n=draft.magicFocusUse[it.id]??-1,cap=Number(it.focusCharges??0);
  return '<label>'+esc(it.name)+' · '+cap+'/'+focusCapacity(it)+' Mana<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco · sem aceleração':x+' Mana para acelerar')+'</option>').join("")+'</select></label>';
  }).join("");
- return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>Composição elemental</strong><small>'+m.elements.length+'/'+limit+' elementos · Psique sem repetição</small></div>'+
- '<div class="fp-magic-zone-columns"><section><h4>'+codexSkillIcon(chosen)+esc(name(chosen))+'</h4>'+(canAddElement?'':'<p class="fp-magic-note">Limite de elementos atingido. Retire uma família da composição ou habilite Elementalista/Magus.</p>')+(chosen==='psiquico'?'<p class="fp-magic-note">A própria mente é a fonte. Pulso custa 1 Mana Primordial; Mentalismo e Ilusão custam 2 cada, mesmo com Pedra da Alma. Cada manifestação pode ser selecionada uma vez; não há Predominância ambiental.</p>':'')+manifestations+'</section></div><div class="fp-magic-zone-heading"><strong>Mana e preparação</strong></div><div class="fp-magic-config">'+foci+
- '<label>Mana Primordial para acelerar<input type="number" min="0" max="'+Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment))+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>'+
- '</div>'+ (predominance?'<div class="fp-magic-zone-heading"><strong>Predominância elemental</strong><small>Fonte: Elemento Primordial</small></div><p class="fp-magic-note">Confirme com o Narrador a fonte predominante e a quantidade de Mana ambiental disponível. Funciona como foco compatível e concede Vantagem (+1A); não reduz turno por si só. Zero Mana significa usar apenas como foco.</p><div class="fp-magic-config">'+predominance+'</div>':'')+
- '<div class="fp-magic-zone-stats"><div><small>Nível final</small><strong>Nv. '+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G · G'+Math.min(6,(state.attributes.inteligencia||0)+m.level)+'</strong></div><div><small>Preparação</small><strong>'+m.natural+' → '+m.turns+' turno(s)</strong></div></div>'+(m.racialReduction?'<p class="fp-magic-note">Domínio Psíquico: −1 turno de preparação, sem consumir Mana.</p>':'')+(mentalPsychicComposition()?'<p class="fp-magic-note">Mentalismo e Ilusão permitem Disciplina + Inteligência + Influência sem Especialização em Disciplina. Outras terceiras fontes exigem a Perícia.</p><button type="button" class="fp-secondary" data-action="magic-influence">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'Acrescentar Influência')+'</button>':'')+'<p>Mana Primordial disponível: '+manaAvailable()+'/'+manaMaximum()+' · Consumo previsto: '+m.spent+' (base '+m.base+') · Mana Elemental: '+m.focusSpent+' · Mana ambiental: '+m.environment+' · Coragem: '+m.courage+(m.predominanceBonus?' · Vantagem (+1A)':'')+'</p>'+
- '<button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(manaAvailable()>=manaMaximum()?' disabled':'')+'>Recuperar 1 Mana Primordial · turno próprio</button>'+
- '<p class="fp-magic-note">Psique consome Mana Primordial igual à soma dos níveis psíquicos, separada da aceleração. Para outros elementos sem foco, permanece o custo-base de 1 Mana Primordial; em misturas com Psique aplica-se provisoriamente o maior custo-base, sem somar novamente. A Pedra da Alma pode acelerar Psique, mas não elimina seu custo-base. Efeitos especiais, sustentação e acúmulos em revisão são resolvidos pelo Narrador. Role na declaração; avance a preparação pelos turnos resolvidos.</p>'+
- (m.components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level)).length>1?'<p class="fp-alert">Acúmulo de Amplificação Sinistra/Divisão das Sombras em revisão: resolva o Temor adicional manualmente.</p>':'')+
- m.errors.map(e=>'<p class="fp-alert">'+esc(e)+'</p>').join("")+'</div>';
+ const maxAccel=Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment));
+ const selected=m.components.map(c=>esc(c.name)).join(" + ");
+ const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
+ const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+[draft.attribute,draft.third].some(x=>x?.key==="influencia")+'">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'+ Influência')+'</button>':"";
+ return '<div class="fp-magic-composer fp-magic-zoned"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small><span class="fp-mana-inline">'+codexIcon("status-mana")+' <b>'+manaAvailable()+'/'+manaMaximum()+'</b></span></div>'+
+ '<div class="fp-magic-horizontal"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section><section class="fp-magic-summary" aria-label="Resumo e preparação">'+
+ '<div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'</strong></div><div><small>Inteligência</small><strong>+'+m.level+' G</strong></div><div><small>Preparação</small><strong>'+m.turns+' turno(s)</strong></div><div><small>Consumo</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'</strong></div></div>'+
+ (selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
+ (m.racialReduction?'<small>Domínio Psíquico: −1 turno</small>':"")+
+ '<div class="fp-magic-config">'+foci+((maxAccel>0||draft.magicPrimordial>0)?'<label>Mana para acelerar<input type="number" min="0" max="'+maxAccel+'" value="'+draft.magicPrimordial+'" data-magic-field="modularPrimordial"></label>':"")+'</div>'+
+ (predominance?'<details class="fp-context-help"'+(m.predominanceRows.length?' open':'')+'><summary>Predominância elemental</summary><div class="fp-magic-config">'+predominance+'</div><small>O Narrador confirma cargas e disponibilidade.</small></details>':"")+
+ '<div class="fp-magic-quick-actions">'+influence+'<button type="button" class="fp-secondary" data-action="magic-recover-mana"'+(manaAvailable()>=manaMaximum()?' disabled':'')+'>'+codexIcon("status-mana")+' +1 · turno próprio</button></div>'+
+ ((m.focusSpent||m.environment||m.courage||m.predominanceBonus)?'<small>Elemental '+m.focusSpent+' · Ambiental '+m.environment+' · Coragem '+m.courage+(m.predominanceBonus?' · +1A':'')+'</small>':"")+
+ '</section></div>'+
+ (issues.length?'<p class="fp-alert invalid">'+issues.map(esc).join(" · ")+'</p>':"")+
+ '<details class="fp-context-help"><summary>Regras da composição</summary><p>Psique custa a soma dos níveis em Mana Primordial e não possui Predominância. Pedra da Alma pode acelerar, mas não substitui esse custo. A redução racial afeta apenas a preparação. Misturas, efeitos específicos e sustentação permanecem em revisão. <a href="../pericias/criar-item-de-foco-e-magia.html">Consultar Domínio Mágico</a>.</p></details></div>';
 }
 
 let inventoryPane="bag";
@@ -3769,7 +3786,7 @@ function applySheetPage(){
  document.body.classList.toggle("fp-evolution-mode",show&&isEvolve);
  document.body.classList.toggle("fp-editing-sources",show&&isEvolve&&editMode);
  for(const b of nav.querySelectorAll("button[data-sheet-page]")){
-  const active=b.dataset.sheetPage===chosen;
+  const active=b.dataset.sheetPage===chosen||isEvolve&&b.dataset.sheetPage==="genetic";
   b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
  }
  syncInventoryPane();
@@ -5081,7 +5098,7 @@ function renderSources(){
   const html=GROUPS[group].map(([id,name])=>{
    const g=state[SOURCE_PROPS[group]][id]||0,source={group,key:id};
    const nextCost=xpStepCost(group,id,1),canEdit=(viewMode==="builder"&&!state.creationLocked)||editMode;
-   const canRaise=(canEdit||state.creationLocked)&&!state.pending&&g<6&&canAfford(group,nextCost);
+   const canRaise=canEdit&&!state.pending&&g<6&&canAfford(group,nextCost);
    const canReduce=canEdit&&g>0&&!state.pending&&!(g===1&&isRacialGradeOne(group,id));
    const isBase=same(source,draft.base),isAttr=same(source,draft.attribute),isThird=same(source,draft.third);
    const flag=isBase?"BASE":isAttr?(draft.maosLeves?"FURTIVIDADE":"ATRIBUTO"):isThird?"COMPLEMENTO":"";
@@ -5092,8 +5109,8 @@ function renderSources(){
     '<span class="fp-src-title"><span>'+esc(title)+'</span>'+(flag?'<span class="fp-flag">'+flag+'</span>':"")+'</span>'+
     (editMode?racialXpMarker(group,id):"")+
     '<span class="fp-dice-list">'+dice.map(n=>'<span class="fp-die-badge fp-die-d'+n+'">'+dieIcon(n)+'<span>d'+n+'</span></span>').join("")+'</span></button>'+
-    '<div class="fp-grade-controls"><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="1" aria-label="Aumentar grau de '+esc(title)+'" '+(!canRaise||state.pending?"disabled":"")+'>+</button>'+
-    '<b>'+g+'</b><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="-1" aria-label="Reduzir grau de '+esc(title)+'" '+(!canReduce?"disabled":"")+'>−</button><small class="fp-xp-step-cost">'+(g<6?'+'+nextCost+' XP':'MAX')+'</small></div></div>';
+    (canEdit?'<div class="fp-grade-controls"><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="1" aria-label="Aumentar grau de '+esc(title)+'" '+(!canRaise||state.pending?"disabled":"")+'>+</button>'+
+    '<b>'+g+'</b><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="-1" aria-label="Reduzir grau de '+esc(title)+'" '+(!canReduce?"disabled":"")+'>−</button><small class="fp-xp-step-cost">'+(g<6?'+'+nextCost+' XP':'MAX')+'</small></div>':'<span class="fp-source-grade" aria-label="Grau '+g+'">G'+g+'</span>')+'</div>';
   }).join("");
   $({know:"knowledge-list",attr:"attribute-list",practice:"practice-list"}[group]).innerHTML=html;
  }
@@ -5299,24 +5316,33 @@ function previewDiceMarkup(pool){
   const id=key(d),source=previewElevationSource(id),selected=!!source&&selectedId===id;
   const first=!seen.has(id);seen.add(id);
   const title=label(d.group,d.key),die=dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(title)+'</span>';
-  if(!source||editMode)return '<span class="fp-pool-die fp-preview-static" title="'+esc(title+(d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
+  if(!source||editMode||viewMode==="sheet")return '<span class="fp-pool-die fp-preview-static'+(selected?' is-elevated':'')+'" title="'+esc(title+(d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
   const grade=state[SOURCE_PROPS[source.group]]?.[source.key]||0;
   const effect=selected?"Clique novamente para cancelar a elevação.": "Elevar "+title+" em 1 Grau por 1 Coragem. Todos os dados desta fonte são recalculados.";
   const marker=first?(selected?'<span class="fp-preview-cost">'+codexIcon("status-coragem")+'<b>1</b></span>':'<span class="fp-preview-up" aria-hidden="true">↑</span>'):"";
   return '<button type="button" class="fp-pool-die fp-preview-elevate'+(selected?' is-elevated':'')+'" data-action="preview-elevate" data-id="'+esc(id)+'" aria-pressed="'+selected+'" aria-label="'+esc((selected?"Cancelar elevação de ":"Elevar ")+title+" · d"+d.sides+" · 1 Coragem")+'" title="'+esc(effect)+'">'+die+marker+'</button>';
  }).join("");
 }
+function renderSourceRollControls(){
+ const root=$("source-roll-controls");if(!root)return;
+ if(editMode){root.innerHTML="";return;}
+ const locked=!!state.pending||!draft.base||!draft.attribute;
+ const selected=draft.step?draft.stepSourceId:"";
+ const choices=[draft.base,draft.attribute,draft.third].filter(x=>x&&previewElevationSource(key(x)));
+ const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
+ root.innerHTML='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(locked||spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1)?' disabled':'')+'>'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>'+
+ '<label class="fp-source-elevation">'+codexIcon("status-coragem")+'<select data-option="stepSourceId" aria-label="Elevar Aptidão em 1 Grau por 1 Coragem"'+(locked||!choices.length||(!selected&&state.courage<1)?' disabled':'')+'><option value="">Elevar Aptidão · 1</option>'+choices.map(x=>'<option value="'+esc(key(x))+'"'+(selected===key(x)?' selected':'')+'>'+esc(label(x.group,x.key))+' +1 Grau</option>').join("")+'</select></label>';
+}
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
  if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
- syncQuickSkillSelections();syncGearSelections();renderMagicZone();
+ syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
   const chosen=draft.attribute?'<p><strong>'+esc(label(draft.attribute.group,draft.attribute.key))+'</strong> já está selecionado. Agora escolha uma Prática ou Conhecimento para definir a Base.</p>':
    '<p>Selecione um Atributo à esquerda e uma Base em Práticas ou Conhecimentos. A ordem dos cliques é livre.</p>';
-  box.innerHTML='<div class="fp-empty"><div class="fp-empty-glyph">ᚨ</div><h4>Seu teste começa aqui.</h4>'+chosen+'</div>'+
-   '<div class="fp-alert">Experimente <strong>Disciplina + Força</strong>. Com uma Perícia Avançada do Conhecimento ou Prática predominante, acrescente uma terceira fonte pertinente. A composição numérica pode ser igual, mas o tipo de teste muda.</div>'+
+  box.innerHTML='<div class="fp-empty"><h4>Selecione as Aptidões</h4>'+chosen+'</div>'+
    (state.history.length?'<p class="fp-caption">Última ação: '+esc(state.history[0].name)+' · '+esc(state.history[0].outcome)+'</p>':"");
   return;
  }
@@ -5386,7 +5412,7 @@ function renderComposer(){
   ': 1 Coragem neste turno, +1A; serpente envenena alvo em Sangramento (estado manual)</label>':"";
  // Os atalhos selecionam pelos mesmos campos e eventos do compositor; não repetimos a interface de ativação.
  const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
- const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
+ const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':viewMode==="sheet"?"":'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
 
  (throwingShield?"":'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'><span><strong>Afinidade de peso</strong><small>Compare o ataque com a armadura ou porte do alvo, quando pertinente.</small></span></label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
@@ -5402,11 +5428,11 @@ function renderComposer(){
  (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div><section class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Coragem e modificadores"><div class="fp-roll-extras-heading">'+codexIcon("status-coragem")+'<strong>Coragem e modificadores</strong></div><div class="fp-form-grid">'+checks+'</div></section>';
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
- const poolHTML='<div class="fp-preview-heading"><strong>Prévia dos dados</strong><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></div>'+
- '<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>'+
+ const poolHTML='<div class="fp-preview-heading"><strong>Prévia dos dados</strong>'+(viewMode==="sheet"?"":'<span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span>')+'</div>'+
+ (viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+
  '<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+
- (elevated?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
- box.innerHTML=step+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
+ (elevated&&viewMode!=="sheet"?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
+ box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+
  options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo previsto: '+cost+' Coragem.</p>'+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
@@ -5864,6 +5890,7 @@ function finalize(){
   (s.critTier?"Crítico de "+s.critTier+" dados! · ":"")+s.outcome+" · DE "+s.reached+"/"+p.opts.de);
 }
 function updateGrade(group,id,delta){
+ if(viewMode==="sheet"&&!editMode){toast("Evolua as Aptidões no Codex Genético.");return;}
  if(state.pending){toast("Finalize a rolagem antes de modificar fontes.");return;}
  if(state.creationLocked&&!editMode&&delta<0){toast("Ative Editar ficha para reduzir graus. Avanços positivos podem usar XP livre.");return;}
  const p=SOURCE_PROPS[group];if(!p||!GROUPS[group].some(x=>x[0]===id)||![-1,1].includes(delta))return;
@@ -6794,6 +6821,10 @@ function onClick(event){
   if(field==="asura"||field==="sphereShot")draft.asuraDieId="";
   if(field==="shieldRaise")draft.equipmentManual=true;
   renderSources();renderComposer();break;
+ }
+ case "source-extra-keep":{
+  if(state.pending||editMode||!draft.base||!draft.attribute||isSpiritualStrike(draft)||keepLimit(false)===keepLimit(true)||(!draft.extraKeep&&state.courage<1))break;
+  draft.extraKeep=!draft.extraKeep;renderComposer();break;
  }
  case "preview-elevate":{
   togglePreviewElevation(id);

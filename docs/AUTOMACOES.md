@@ -577,3 +577,8 @@ IMPLEMENTADO em branch: desbloqueio de Mentalismo/Ilusão, exceção de Influên
 
 ## 07/12/2026 — Custo de Psique e novo teste jogável
 IMPLEMENTADO na mesma branch de prévia: custo por nível, mensagem de saldo insuficiente, custo em cada manifestação, botão explícito de Influência, recuperação de Mana fora da composição após finalização, limpeza de complemento e aceleração inválidos ao remover manifestações. Validação isolada de sintaxe e regressões; não implica validação visual ou aplicação automática dos efeitos mentais. Deploy de revisão: https://codex-rpg-psique-preview-ike.onrender.com/prototipo-ficha/ .
+
+## 07/12/2026 — Ficha de jogo compacta e separação de evolução
+**DEFINIDO — solicitação autoral (capturas e montagem):** composição horizontal de elementos em desktop, responsiva em celular; reduzir textos repetidos, usar a runa existente de Mana, mostrar custo e saldo, aproximar fontes e rolador, mover controles de retenção/elevação temporárias para as fontes, não vender Graus no modo Jogar. Inventário ao lado de Jogar; Evolução acessível dentro de Codex Genético. Preservar modo de edição explícito, mapa, IDs, fichas e procedimentos. **Interpretação operacional:** impedir adição de Psique acima da Mana disponível, não proibir combinações válidas com reserva suficiente; não alterar regras de outros elementos nem efeitos mentais pendentes.
+
+IMPLEMENTADO em branch: grid horizontal, resumo compacto, ícone status-mana, navegação e controles de jogo, bloqueio antecipado de Mana, versão de cache nova. Testes isolados de lógica e sintaxe; validação visual e E2E de navegador não realizadas. Prévia de revisão: https://codex-rpg-psique-preview-ike.onrender.com/prototipo-ficha/ .

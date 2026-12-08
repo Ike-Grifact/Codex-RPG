@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261207-kits-profissoes">
+  <link rel="stylesheet" href="./styles.css?v=20261207-painel-compacto-3">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261207-psique-n2" defer></script>
+  <script src="./app.js?v=20261207-painel-compacto-3" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -164,9 +164,8 @@
 
     <nav class="fp-sheet-navigation" id="sheet-navigation" aria-label="Páginas da ficha">
       <button type="button" data-sheet-page="play" aria-current="page">Jogar <small>Rolagens e habilidades</small></button>
-      <button type="button" data-sheet-page="evolution">Evolução <small>XP e investimentos</small></button>
-      <button type="button" data-sheet-page="genetic">Codex Genético <small>Mapa de perícias</small></button>
       <button type="button" data-sheet-page="inventory">Inventário <small>Equipamentos e VT</small></button>
+      <button type="button" data-sheet-page="genetic">Codex Genético <small>Mapa, Perícias e evolução</small></button>
     </nav>
     <div class="fp-workspace">
       <div class="fp-primary-column">
@@ -176,13 +175,13 @@
                 <h4>Equipamentos e elementos</h4>
                 <div class="fp-weapons-action"><div id="equipped-shortcuts" class="fp-owned-list" aria-label="Equipamentos equipados"></div></div>
                 <div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
-                <div id="magic-composition-zone" class="fp-magic-composition-zone" aria-label="Composição elemental, Mana e preparação" hidden></div>
                 <details id="element-memory-zone" class="fp-element-memory-zone" hidden></details>
               </div>
               <details class="fp-spellbook" id="play-skill-panel" open>
           <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
           <div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
         </details>
+                <div id="magic-composition-zone" class="fp-magic-composition-zone" aria-label="Composição elemental, Mana e preparação" hidden></div>
             </div>
             <details class="fp-actions-hemo" id="hemo-details" hidden><summary>Hemomancia · marcas e amplificação</summary>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
@@ -242,6 +241,7 @@
             </section>
             </details>
           </section>
+          <div class="fp-source-workbench">
             <section id="small-companion-panel" class="fp-companion-panel fp-wiz-reminder" aria-label="Companheiro domado Pequeno">
               <strong>Companheiro Pequeno · Domar Criatura Pequena</strong>
               <label><input id="small-companion-present" type="checkbox"> Possuo uma criatura Pequena domesticada presente (+1 Vida à ficha)</label>
@@ -251,7 +251,7 @@
             </section>
         <section class="fp-section-intro">
           <div><span class="fp-kicker">MONTAGEM DA AÇÃO</span><h2>Suas fontes de dados</h2></div>
-          <p>Escolha seu <strong>Atributo</strong> e a <strong>Base</strong> em Práticas ou Conhecimentos, em qualquer ordem. Um complemento exige Perícia pertinente.</p>
+          <div id="source-roll-controls" class="fp-source-roll-controls" aria-label="Coragem para preparar a rolagem"></div>
         </section>
         <div id="edit-sheet-help" class="fp-edit-help" role="status" hidden><strong>Modo edição ativo.</strong> Ajuste os Graus usando <strong>+</strong> e <strong>−</strong> ao lado de Atributos, Conhecimentos e Práticas. O XP é recalculado. Para preparar rolagens, clique em <strong>Concluir edição</strong>.</div>
         <div class="fp-source-grid" id="source-grid">
@@ -274,15 +274,16 @@
           <span class="fp-rune fp-rune-e">ᛋ Êxito</span>
           <span class="fp-rune fp-rune-a">ᚨ Antecipar</span>
           <span class="fp-rune fp-rune-p">ᚦ Pavor</span>
-          <p>A fonte <strong>Base</strong> determina o tipo de teste. <strong>Disciplina</strong> é a Prática compartilhada para armas ou conjuração: <em>Disciplina + Força</em> já permite a rolagem básica de armas. <strong>Perícias Avançadas de Conhecimentos e Práticas</strong> exigem Grau 2 na fonte correspondente e custam 1 XP. Permitem até três fontes (a especializada como predominante + duas fontes pertinentes). Especializações existentes podem manter requisitos adicionais, como Furtividade Avançada.</p>
+          <p><a href="../livro.html#rolagem">Regras de rolagem e combinação de Aptidões</a></p>
         </section>
+        </div>
       </div>
 
       <aside class="fp-side-column" aria-label="Preparação e resolução de rolagens">
         <section class="fp-panel fp-composer" id="composer-panel">
           <div class="fp-panel-heading"><span class="fp-panel-icon fp-icon-dice">ᚨ</span><div><h3>Preparar ação</h3><small id="composer-status">Escolha uma Base</small></div></div>
           <a class="fp-roll-jump" href="#source-grid">↑ Escolher aptidões</a>
-          <p class="fp-caption"><strong>Em revisão:</strong> Cravar e Ruptura ainda usam rotinas antigas no rolador. Resolva pela <a href="../mecanicas/caracteristicas-de-combate.html#cravar">regra atual de Cravar</a> e <a href="../pericias/pericia-em-elemento-terra.html">Terra G4</a>, manualmente.</p>
+          <details class="fp-context-help"><summary>Regras em revisão</summary><p class="fp-caption">Cravar e Ruptura ainda usam rotinas antigas. Consulte <a href="../mecanicas/caracteristicas-de-combate.html#cravar">Cravar</a> e <a href="../pericias/pericia-em-elemento-terra.html">Terra G4</a>.</p></details>
           <div id="composer-content"></div>
         </section>
       </aside>
@@ -309,7 +310,8 @@
           <option value="available">Disponíveis</option><option value="owned">Adquiridas</option>
         </select></label>
       </div>
-      <div class="fp-gene-view-options" role="group" aria-label="Visualização de Perícias">
+      <div class="fp-gene-view-options" role="group" aria-label="Visualização de Perícias e evolução">
+        <button type="button" class="fp-secondary" data-sheet-page="evolution">Evolução · XP e nível</button>
         <button type="button" class="fp-secondary" id="gene-owned-toggle" aria-pressed="false">Minhas Perícias</button>
         <button type="button" class="fp-secondary" id="gene-list-toggle" aria-pressed="false">Catálogo em lista</button>
       </div>
@@ -353,7 +355,7 @@
         <button id="lock-creation" type="button" class="fp-secondary">Concluir criação</button>
       </div>
       <div id="xp-feedback" class="fp-xp-feedback" role="status" aria-live="polite"></div>
-      <button type="button" class="fp-secondary fp-evolve-genetic" data-sheet-page="genetic">Distribuir XP no Codex Genético</button>
+      <button type="button" class="fp-secondary fp-evolve-genetic" data-sheet-page="genetic">← Voltar ao Codex Genético</button>
       <section class="fp-evolution-skills" id="evolution-skills" aria-label="Perícias adquiridas">
         <h4>Perícias adquiridas <span id="owned-skills-count" class="fp-tiny-tag">0</span></h4>
         <div id="owned-skills" class="fp-owned-list" aria-label="Perícias já adquiridas"></div>

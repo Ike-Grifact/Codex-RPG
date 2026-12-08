@@ -7,7 +7,7 @@ const extract=name=>{
  assert.ok(start>=0&&end>start,name);
  return source.slice(start,end);
 };
-const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","mentalPsychicComposition","psychicInfluencePair","modularMagic"];
+const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","mentalPsychicComposition","psychicInfluencePair","modularMagic","magicAdditionIssue"];
 const functions=names.map(extract).join("\n");
 function harness(race="lucker_puro"){
  return new Function("race",`
@@ -19,7 +19,7 @@ function harness(race="lucker_puro"){
  const focusMatches=()=>false;
  let draft={mode:"conjuracao",base:{group:"practice",key:"armas_conjuracao"},magicComponents:[{element:"psiquico",level:2,name:"Mentalismo"}],magicFocusUse:{},magicPredominance:{},magicPrimordial:0};
  ${functions}
- return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,psychicInfluencePair,modularMagic};
+ return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,psychicInfluencePair,modularMagic,magicAdditionIssue};
  `)(race);
 }
 test("Mana racial, G6 e aumento de capacidade sem recarga indevida",()=>{
@@ -91,4 +91,16 @@ test("Psique custa o nível, não o tempo de preparação; débito e recuperaç�
  h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"},{element:"psiquico",level:2,name:"Ilusão"}];
  assert.equal(h.modularMagic().base,3);
  assert.match(h.modularMagic().errors[0],/Mana Primordial insuficiente/);
+});
+
+test("Bloqueia segunda manifestação psíquica acima da reserva, antes de adicionar",()=>{
+ const h=harness();
+ assert.match(h.magicAdditionIssue("psiquico",2),/Mana Primordial insuficiente/);
+ assert.match(h.magicAdditionIssue("psiquico",0),/Mana Primordial insuficiente/);
+ assert.match(h.magicAdditionIssue("psiquico",1),/já escolhida/);
+ h.draft.magicComponents=[];
+ assert.equal(h.magicAdditionIssue("psiquico",2),"");
+ h.setPrimordialMana(1);
+ assert.match(h.magicAdditionIssue("psiquico",2),/Mana Primordial insuficiente/);
+ assert.equal(h.magicAdditionIssue("psiquico",0),"");
 });
