@@ -2308,7 +2308,7 @@ function effectiveWeaponRange(item,skills=allOwnedSkills()){
   packSize:entry.packSize||0,ammoRemaining:entry.packSize||0,storageCapacity:entry.storageCapacity||0,description:entry.description||""});
 }
 
-const SITUATIONS={normal:["Normal",0,0],vantagem:["Vantagem (+1A)",0,1],desvantagem:["Desvantagem (−1A)",0,-1],absoluta:["Vantagem absoluta (+1E)",1,0],desv_absoluta:["Desvantagem absoluta (−1E)",-1,0],sorte:["Desvantagem Extrema (−2E)",-2,0]};
+const SITUATIONS={normal:["Normal",0,0],vantagem:["Vantagem (+1A)",0,1],desvantagem:["Desvantagem (−1A)",0,-1],absoluta:["Vantagem absoluta (+1E)",1,0],extrema:["Vantagem Extrema (+2E)",2,0],desv_absoluta:["Desvantagem absoluta (−1E)",-1,0],sorte:["Desvantagem Extrema (−2E)",-2,0]};
 const $=id=>document.getElementById(id),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)||0));
 const key=x=>x?x.group+"."+x.key:"";
@@ -2320,7 +2320,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2570,6 +2570,7 @@ function normalize(v){
  if(!v||typeof v!=="object")return s;
  s.lore=typeof v.lore==="string"?v.lore.slice(0,5000):"";
  s.conditionsText=typeof v.conditionsText==="string"?v.conditionsText.slice(0,240):"";
+ s.statusNotes=Object.fromEntries(["disadvantages","blessing","affliction","trauma","debuffs"].map(k=>[k,typeof v.statusNotes?.[k]==="string"?v.statusNotes[k].slice(0,240):""]));
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -3716,6 +3717,8 @@ function renderMagicZone(){
  const recovery=manaRecoveryMarkup(),resource=$("mana-resource-zone");
  if(resource){resource.hidden=!recovery;resource.innerHTML=recovery;}
  const empty=$("rpg-no-mana");if(empty)empty.hidden=!!recovery;
+ const domain=$("rpg-mana-domain");if(domain)domain.hidden=!recovery;
+ const focusRoot=$("rpg-focus-resources");if(focusRoot){const foci=state.items.filter(it=>it.type==="foco");focusRoot.hidden=!foci.length;focusRoot.innerHTML=foci.length?'<h4>Itens de foco</h4>'+foci.map(it=>'<div class="fp-focus-resource"><span>'+esc(it.name)+'</span><span class="fp-mana-inline">'+codexIcon("status-mana")+' <strong>'+Number(it.focusCharges??focusCapacity(it))+'/'+focusCapacity(it)+'</strong></span><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" title="Registre a recuperação somente quando cumprir o intervalo da regra"'+(isSoulStone(it)||state.pending||editMode||(it.focusCharges??focusCapacity(it))>=focusCapacity(it)?' disabled':'')+'>+1</button></div>').join(""):"";}
  root.hidden=!active;
  root.innerHTML=active?magicComposerFields():"";
 }
@@ -3839,7 +3842,7 @@ function restoreRpgComponents(){
  rpgLayoutHomes.clear();
 }
 function rpgMagicDockTarget(){
- return window.matchMedia("(min-width: 1100px)").matches?"rpg-magic-dock-slot":"rpg-element-composition-slot";
+ return "rpg-element-composition-slot";
 }
 function syncRpgMagicDock(){
  if(!document.body.classList.contains("fp-rpg-layout"))return;
@@ -3847,14 +3850,14 @@ function syncRpgMagicDock(){
 }
 function updateRpgLayout(active,spell,isPlay,management){
  const layout=$("rpg-sheet-layout");if(!layout)return;
- if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells");$("rpg-identity-utilities").hidden=true;$("rpg-gene-evolution").hidden=true;return;}
+ if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells","fp-rpg-skills");$("rpg-identity-utilities").hidden=true;$("rpg-gene-evolution").hidden=true;return;}
  const moves=[
   [$("attribute-list").closest(".fp-source-panel"),"rpg-attribute-slot"],
   [$("practice-list").closest(".fp-source-panel"),"rpg-practice-slot"],
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
   [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
   [$("sheet-navigation"),management?"rpg-management-tabs-slot":"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
-  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],
+  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],[$("element-memory-zone"),"rpg-memory-slot"],[$("rpg-passive-card"),sheetPage==="skills"?"rpg-pericias-slot":"rpg-knowledge-lane"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
   [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
@@ -3866,6 +3869,8 @@ function updateRpgLayout(active,spell,isPlay,management){
  $("rpg-page-slot").hidden=isPlay||management;$("rpg-action-area").hidden=!isPlay;$("rpg-management-slot").hidden=!management;$("rpg-identity-utilities").hidden=false;$("rpg-gene-evolution").hidden=false;
  document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
  $("rpg-conditions").value=state.conditionsText||"";
+ for(const input of layout.querySelectorAll("[data-rpg-status]"))input.value=state.statusNotes?.[input.dataset.rpgStatus]||"";
+ document.body.classList.toggle("fp-rpg-skills",sheetPage==="skills");
  $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],state.concept].filter(Boolean).join(" · ");
  $("rpg-no-mana").hidden=!!manaMaximum();
 }
@@ -3874,7 +3879,7 @@ function applySheetPage(){
  const nav=$("sheet-navigation");if(!nav)return;
  nav.hidden=!show;
  const chosen=sheetPage;
- const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play"||chosen==="spells";
+ const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play"||chosen==="spells"||chosen==="skills";
  const isLore=chosen==="lore",isNotes=chosen==="notes";
  const sessionShell=show&&!NPC_MODE;
  const isMarket=chosen==="market",management=isGene||isEvolve||isMarket;
@@ -3884,7 +3889,7 @@ function applySheetPage(){
  document.querySelector(".fp-notes-panel").hidden=show&&!isNotes&&!NPC_MODE;
  document.body.classList.toggle("fp-rpg-lore",show&&isLore);
  document.body.classList.toggle("fp-rpg-character",show&&!NPC_MODE);
- for(const b of nav.querySelectorAll('[data-sheet-page="spells"],[data-sheet-page="lore"],[data-sheet-page="notes"]'))b.hidden=NPC_MODE;
+ for(const b of nav.querySelectorAll('[data-sheet-page="spells"],[data-sheet-page="skills"],[data-sheet-page="lore"],[data-sheet-page="notes"]'))b.hidden=NPC_MODE;
  $("play-talents").hidden=!show||!isPlay;
  $("play-skill-panel").hidden=!show||!isPlay;
  document.body.classList.toggle("fp-playing",show&&isPlay);
@@ -4066,7 +4071,7 @@ function renderOwnedPanel(){
   if(passive)passive.innerHTML=rpg?(playable.filter(([id])=>quickSkillType(id)!=="ativa").map(markup).join("")||'<p class="fp-muted">Nenhuma Perícia passiva adquirida.</p>'):"";
   if(passive)for(const el of passive.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill))el.open=true;
   root.innerHTML=playable.length?groups.map(([kind,title])=>{
-   const rows=playable.filter(([id])=>quickSkillType(id)===kind&&(!rpg||((sheetPage==="spells")===RPG_MAGIC_ACTIVE.has(id))));
+   const rows=playable.filter(([id])=>quickSkillType(id)===kind&&(!rpg||sheetPage==="skills"||((sheetPage==="spells")===RPG_MAGIC_ACTIVE.has(id))));
    return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
   }).join(""):'<span class="fp-owned-empty">Nenhuma outra Perícia adquirida. Elementos são consultados na zona própria.</span>';
   for(const el of root.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill||el.dataset.skillGroup))el.open=true;
@@ -4563,7 +4568,7 @@ function renderGenetic(){
 }
 function openSheetPage(page,focusSkill="",openMarket=false){
  if(openMarket)page=NPC_MODE?"inventory":"market";
- if(!["play","spells","evolution","genetic","inventory","lore","notes","market"].includes(page)||viewMode!=="sheet"||NPC_MODE&&page==="market")return;
+ if(!["play","spells","skills","evolution","genetic","inventory","lore","notes","market"].includes(page)||viewMode!=="sheet"||NPC_MODE&&page==="market")return;
  const openEvolution=!NPC_MODE&&page==="evolution";
  if(openEvolution)page="genetic";
  if(!NPC_MODE&&editMode&&page!=="genetic"&&genePendingCount()){toast("Confirme ou descarte os ajustes de evolução antes de sair da revisão de graus.");return;}
@@ -5473,11 +5478,11 @@ function previewDiceMarkup(pool){
   const id=key(d),source=previewElevationSource(id),selected=!!source&&selectedId===id;
   const first=!seen.has(id);seen.add(id);
   const title=label(d.group,d.key),die=dieIcon(d.sides)+' d'+d.sides+' <span>'+esc(title)+'</span>';
-  if(!source||editMode||viewMode==="sheet")return '<span class="fp-pool-die fp-preview-static'+(selected?' is-elevated':'')+'" title="'+esc(title+(selected?" · fonte elevada nesta rolagem":viewMode==="sheet"?" · dado da pilha":d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
+  if(!source||editMode||viewMode==="sheet")return '<span class="fp-pool-die fp-preview-static fp-die-d'+d.sides+(selected?' is-elevated':'')+'" title="'+esc(title+(selected?" · fonte elevada nesta rolagem":viewMode==="sheet"?" · dado da pilha":d.group==="equipment"||d.group==="magic"?" · dado de equipamento ou magia, sem elevação de fonte por este atalho":" · fonte no limite ou indisponível"))+'">'+die+'</span>';
   const grade=state[SOURCE_PROPS[source.group]]?.[source.key]||0;
   const effect=selected?"Clique novamente para cancelar a elevação.": "Elevar "+title+" em 1 Grau por 1 Coragem. Todos os dados desta fonte são recalculados.";
   const marker=first?(selected?'<span class="fp-preview-cost">'+codexIcon("status-coragem")+'<b>1</b></span>':'<span class="fp-preview-up" aria-hidden="true">↑</span>'):"";
-  return '<button type="button" class="fp-pool-die fp-preview-elevate'+(selected?' is-elevated':'')+'" data-action="preview-elevate" data-id="'+esc(id)+'" aria-pressed="'+selected+'" aria-label="'+esc((selected?"Cancelar elevação de ":"Elevar ")+title+" · d"+d.sides+" · 1 Coragem")+'" title="'+esc(effect)+'">'+die+marker+'</button>';
+  return '<button type="button" class="fp-pool-die fp-preview-elevate fp-die-d'+d.sides+(selected?' is-elevated':'')+'" data-action="preview-elevate" data-id="'+esc(id)+'" aria-pressed="'+selected+'" aria-label="'+esc((selected?"Cancelar elevação de ":"Elevar ")+title+" · d"+d.sides+" · 1 Coragem")+'" title="'+esc(effect)+'">'+die+marker+'</button>';
  }).join("");
 }
 function renderSourceRollControls(){
@@ -5488,7 +5493,8 @@ function renderSourceRollControls(){
  root.innerHTML='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(locked||spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1)?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
 }
 function renderComposer(){
- const box=$("composer-content"),stat=$("composer-status");
+ const box=$("composer-content"),stat=$("composer-status"),contextual=$("rpg-contextual-roll");
+ if(contextual){contextual.hidden=true;contextual.innerHTML="";}
  const modifiersOpen=!!box.querySelector("details.fp-roll-extras[open]");
  if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
  syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();syncRpgSessionTools();
@@ -5524,7 +5530,7 @@ function renderComposer(){
 
   '<p>Uma rolagem de retirada não é ataque, não causa dano e só remove a condição ao vencer a DE.</p></div>':"";
  const isShared=draft.base.group==="practice"&&draft.base.key==="armas_conjuracao";
- const usage=isShared?(draft.mode==="conjuracao"?"Disciplina · Conjuração":"Disciplina · Armas"):label(draft.base.group,draft.base.key);
+ const usage=isShared?(draft.mode==="conjuracao"?(magicKnownElements().find(([id])=>id===draft.magicElement)?.[1]||"Selecione um elemento"):(state.items.find(x=>x.id===(draft.shieldThrowId||draft.equipmentId))?.name||(draft.shieldRaise?"Levantar Escudo":"Disciplina"))):label(draft.base.group,draft.base.key);
  const canTrevas=false; // Manifestações de Trevas agora são componentes declarados.
  const select=(field,values,selected)=>'<select data-option="'+field+'">'+values.map(([id,name])=>'<option value="'+id+'"'+(selected===id?" selected":"")+'>'+esc(name)+'</option>').join("")+'</select>';
  const modes=[["armas","Disciplina — Armas"],["conjuracao","Disciplina — Conjuração"]];
@@ -5577,23 +5583,22 @@ function renderComposer(){
  const throwDetails=throwingShield?'<div class="fp-alert"><strong>ESCUDO BUMERANGUE — '+esc(state.items.find(it=>it.id===draft.shieldThrowId)?.name||"Escudo")+'</strong><p>Lançamento: 1 Coragem; Disciplina + Atributo(s), até 8 m, sem dado adicional de escudo. No acerto, dano físico normal, características da peça conforme custos/gatilhos e retorno no mesmo turno. Na falha, queda conforme Arremesso de Armas.</p><label class="fp-form-field">Distância do alvo (m) <input type="number" data-option="shieldThrowMeters" min="1" max="8" value="'+draft.shieldThrowMeters+'"></label></div>':"";
  const gearMode=isShared&&!draft.maosLeves?'<label class="fp-form-field full">Modalidade '+select("mode",modes,draft.mode)+'</label>':"";
  const gearPrepared=isShared&&!draft.maosLeves&&(draft.equipmentId||draft.shieldRaise||throwingShield||spellSelection);
- const contextualGear=NPC_MODE?gearMode+gearOptions:(gearPrepared?"":gearMode)+(spellSelection?gearOptions:"");
+ const compactPlayer=viewMode==="sheet"&&!NPC_MODE;
+ const contextualGear=compactPlayer?"":NPC_MODE?gearMode+gearOptions:(gearPrepared?"":gearMode)+(spellSelection?gearOptions:"");
  const options=quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
- '<div class="fp-form-grid">'+(draft.maosLeves?"":contextualGear+shotFields)+
- '<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>'+
- '<label class="fp-form-field">Condição da ação '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
- (draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
- removalHint+'</div>'+(checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
+ '<div class="fp-form-grid">'+(draft.maosLeves?"":contextualGear+(compactPlayer?"":shotFields))+
+ (!compactPlayer||draft.cravarRemovalShieldId?'<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>':"")+
+ '<label class="fp-form-field full">Vantagens e desvantagens '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>'+
+ (!compactPlayer&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
+ removalHint+'</div>'+(!compactPlayer&&checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
+ if(compactPlayer&&contextual){const attack=draft.mode==="armas"&&!!selectedItem;const weightFields=attack&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Proteção ou porte do alvo '+select("targetWeight",weight,draft.targetWeight)+'</label>':"";const affinity=attack?'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?' checked':'')+'> Afinidade de peso</label>':"";const content=shotFields+thrownControl+strengthBlessingControl+affinity+weightFields;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
  const elevationGuide=viewMode==="sheet"&&!NPC_MODE?'<div class="fp-elevation-guide">'+(elevated?'<span><strong>'+esc(label(elevated.group,elevated.key))+' +1 Grau</strong> · 1 Coragem nesta rolagem</span><button type="button" class="fp-secondary" data-action="preview-elevate" data-id="'+esc(key(elevated))+'">Cancelar</button>':'<span><strong>Elevar +1G</strong> · selecione uma Aptidão da combinação e use ↑ +1G por 1 Coragem.</span>')+'</div>':"";
- const poolHTML=viewMode==="sheet"?(extraDice.length?'<p class="fp-extra-dice" title="'+esc(extraDice.map(d=>d.key).join(", "))+'">Dados adicionais · '+compactSourceDice(extraDice.map(d=>d.sides))+'</p>':"")+elevationGuide:'<div class="fp-preview-heading"><strong>Prévia dos dados</strong>'+(viewMode==="sheet"?"":'<span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span>')+'</div>'+
- (viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+
- '<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+
- (elevated&&viewMode!=="sheet"?'<p class="fp-preview-selected" role="status">'+esc(label(elevated.group,elevated.key))+' · +1 Grau nesta rolagem <button type="button" data-action="preview-elevate" data-id="'+esc(key(elevated))+'" aria-label="Cancelar elevação">×</button></p>':"");
+ const poolHTML='<div class="fp-preview-heading"><strong>Prévia dos dados</strong></div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide);
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
- options+(ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo: '+cost+' Coragem.</p>'+poolHTML+
+ options+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo: '+cost+' Coragem.</p>'+poolHTML+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
  '<button class="fp-primary-btn" type="button" data-action="roll"'+(errors.length?" disabled":"")+'>Rolar dados →</button></div>';
@@ -5628,7 +5633,7 @@ function roll(){
   shieldThrowId:draft.shieldThrowId||"",
   base:{...draft.base},attribute:{...draft.attribute},
   third:draft.third?{...draft.third}:null,mode:draft.mode,
-  opts:{de:draft.de,fulminante:draft.fulminante,domarActivate:!!draft.domarActivate,maosLeves:!!draft.maosLeves,stealthAttack:!!draft.stealthAttack,potionResearch:!!draft.potionResearch,asura:!!draft.asura,sphereShot:!!draft.sphereShot,spiritualVersion:1,spiritualSpheres:sphereCount(),situation:draft.situation,extraKeep:draft.extraKeep,step:draft.step,stepSourceId:draft.step?draft.stepSourceId:"",healthId:health.id,combatBonus:false,equipmentId:draft.equipmentId,
+  opts:{de:draft.de,deDeferred:!NPC_MODE&&viewMode==="sheet"&&!draft.maosLeves&&!draft.cravarRemovalShieldId,fulminante:draft.fulminante,domarActivate:!!draft.domarActivate,maosLeves:!!draft.maosLeves,stealthAttack:!!draft.stealthAttack,potionResearch:!!draft.potionResearch,asura:!!draft.asura,sphereShot:!!draft.sphereShot,spiritualVersion:1,spiritualSpheres:sphereCount(),situation:draft.situation,extraKeep:draft.extraKeep,step:draft.step,stepSourceId:draft.step?draft.stepSourceId:"",healthId:health.id,combatBonus:false,equipmentId:draft.equipmentId,
     weightEnabled:draft.weightEnabled,attackWeight:draft.attackWeight,targetWeight:draft.targetWeight,
     shieldRaise:!!draft.shieldRaise,trevas:!!draft.trevas,
     shieldThrowMeters:draft.shieldThrowId?draft.shieldThrowMeters:0,
@@ -5739,7 +5744,7 @@ function score(){
    !(item.properties||[]).includes("À Distância")&&!/^(arco|besta|zarabatana)/i.test(String(item.name||""))&&
    !p.opts.maosLeves&&!p.shieldThrowId&&!p.opts.attackThrown&&w>0;
  const manejoPerfeitoGolpeCerto=manejoPerfeitoActive&&p.opts.situation==="absoluta";
- const eBase=Math.max(0,raw[0]+situation[1]+(manejoPerfeitoActive?1:0)+criticalConverted+(critTier>=3?1:0)+
+ const eBase=Math.max(0,raw[0]+situation[1]+(manejoPerfeitoActive&&p.opts.situation!=="extrema"?1:0)+criticalConverted+(critTier>=3?1:0)+
   (critTier&&properties.includes("Precisa")?1:0)+(p.opts.potionResearch?1:0));
  const stealthUsed=[p.base,p.third].some(x=>x?.group==="practice"&&x.key==="furtividade");
  const stealthBonus=stealthUsed&&ownsSkill("furtividade")?1:0;
@@ -5958,7 +5963,7 @@ function renderPending(){
    '<p class="fp-caption">Fogo G2 Queimar: 0 Coragem com Perícia e Grau habilitados, inclusive sem foco quando houver fonte elemental disponível. Fogo G3 Derreter: 1 Coragem. G4 plena (dois G3): 1 Coragem por elemento elevado + 1 Antecipar de mistura; a composição G4 ainda é manual.</p>'+
    '<p class="fp-caption">O dano de Derreter é à armadura + 1 Vida fixa, não o dano completo à Vida. Imunidades, área e excedente ficam sujeitos ao Narrador.</p>'
   :'')+'</div>':"";
- const controls=(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":p.shotEffect==="Cravar"?"Narrador: confirme proteção física e ausência de Cravar ativo; escudo −2E em Levantar Escudo ou armadura −1A; sem dano ou Carga adicional":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
+ const controls=(p.opts.deDeferred?'<label class="fp-form-field">DE para resolução (informada pelo Narrador)<input type="number" min="0" max="30" data-pending="resolveDE" placeholder="Informe a DE" value=""></label>':"")+(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":p.shotEffect==="Cravar"?"Narrador: confirme proteção física e ausência de Cravar ativo; escudo −2E em Levantar Escudo ou armadura −1A; sem dano ou Carga adicional":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
  selectNumber("cancelP","Anular Pavor (1A por 1P)",Math.min(s.pAvailable,s.aPool),p.cancelP)+
  selectNumber("pairs","Converter 2A em 1E",Math.floor(s.aPool/2),p.pairs)+
  selectNumber("pass","Passar ação ao aliado (1A)",1,p.pass)+'</div>'+effects+trevasPayment+hemoControl+fireControl;
@@ -5967,7 +5972,7 @@ function renderPending(){
   (s.critTier>=3?'+1E e +1A. ':'')+
   'Recuperação de até '+s.critRecovery+' Coragem (respeitando o teto). '+
   (s.critTier===4?'Dano básico dobrado; interação com proteções ainda pendente. ':'')+'</div>':'';
- const stats='<div class="fp-outcome"><h4>'+esc(s.outcome)+'</h4>'+criticalNote+'<div class="fp-outcome-stats">'+
+ const stats=p.opts.deDeferred?'<div class="fp-outcome"><h4>Resultado rúnico</h4><div class="fp-outcome-stats"><div class="fp-outcome-stat">DE alcançada<b>'+s.reached+'</b></div><div class="fp-outcome-stat">Êxito<b>'+s.E+'</b></div><div class="fp-outcome-stat">Antecipar<b>'+s.remainingA+'</b></div><div class="fp-outcome-stat">Temor<b>'+s.P+'</b></div></div></div>':'<div class="fp-outcome"><h4>'+esc(s.outcome)+'</h4>'+criticalNote+'<div class="fp-outcome-stats">'+
  '<div class="fp-outcome-stat">DE alcançada<b>'+s.reached+' / '+de+'</b></div>'+
  '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-e">Êxito ᛋ</span><b>'+s.E+'</b></div>'+
  '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-a">Antecipar ᚨ</span><b>'+s.remainingA+'</b></div>'+
@@ -5999,11 +6004,11 @@ function renderPending(){
  s.errors.filter(x=>x!=="Selecione os dados que deseja manter.").map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  (s.dice.length&&!s.errors.length?"":'<div class="fp-alert">A finalização só fica disponível após uma retenção válida.</div>')+
  '<div class="fp-composer-actions"><button class="fp-secondary" data-action="discard" type="button">Descartar teste...</button>'+
- '<button class="fp-primary-btn" data-action="finalize" type="button"'+(s.errors.length?" disabled":"")+'>Finalizar ação</button></div>';
+ '<button class="fp-primary-btn" data-action="finalize" type="button"'+(s.errors.length||p.opts.deDeferred?" disabled":"")+'>Finalizar ação</button></div>';
 }
 function finalize(){
  const p=state.pending,s=score();
- if(!p||s.errors.length){toast(s?.errors?.[0]||"Rolagem inválida.");return;}
+ if(!p||p.opts.deDeferred||s.errors.length){toast(p?.opts.deDeferred?"Informe a DE para resolver a ação.":s?.errors?.[0]||"Rolagem inválida.");return;}
  consumeStrikeSpheres(state,p.opts);
  state.courage=clamp(state.courage-s.remainingCourageCost,0,maxCourage());
  
@@ -7115,6 +7120,7 @@ function onClick(event){
 }
 function onChange(event){
  const el=event.target;
+ if(el.dataset.rpgStatus&&["disadvantages","blessing","affliction","trauma","debuffs"].includes(el.dataset.rpgStatus)){state.statusNotes??={};state.statusNotes[el.dataset.rpgStatus]=String(el.value).slice(0,240);save();return;}
  if(el.id==="rpg-conditions"||el.id==="rpg-lore-text"){
   if(el.id==="rpg-conditions")state.conditionsText=String(el.value).slice(0,240);
   else state.lore=String(el.value).slice(0,5000);
@@ -7237,6 +7243,7 @@ function onChange(event){
  }
  if(el.dataset.pending&&state.pending){
   const k=el.dataset.pending;
+  if(k==="resolveDE"){if(el.value==="")return;state.pending.opts.de=clamp(Math.floor(Number(el.value)),0,30);state.pending.opts.deDeferred=false;save();renderComposer();return;}
   if(["characteristic","secondCharacteristic","fireMode","cravarTargetShield"].includes(k)){
    state.pending[k]=String(el.value).slice(0,40);
    if(k==="fireMode")state.pending.fireGradeConfirmed=false;
