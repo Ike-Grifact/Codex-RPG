@@ -5100,7 +5100,7 @@ function compactDiceCounts(dice){
 function compactSourceDice(dice){
  return compactDiceCounts(dice).map(({sides,count})=>'<span class="fp-compact-die fp-die-d'+sides+'" role="img" aria-label="'+count+' dado(s) d'+sides+'" title="'+count+'d'+sides+'"><b>'+count+'</b>'+dieIcon(sides)+'</span>').join('');
 }
-const SOURCE_ATTR_SHORT={forca:"FOR",agilidade:"AGI",destreza:"DES",inteligencia:"INT",influencia:"INF",vigor:"VIG"};
+const SOURCE_SHORT={forca:"FOR",agilidade:"AGI",destreza:"DES",inteligencia:"INT",influencia:"INF",vigor:"VIG",armas_conjuracao:"DIS",atletismo:"ATL",furtividade:"FUR",artesao:"ART",apresentacao:"APR",coleta:"COL",protecao:"PRO",astronomia:"AST",medicina:"MED",alquimia:"ALQ",engenharia:"ENG",erudicao:"ERU"};
 function syncSourcePool(pool){
  const root=$("source-grid");if(!root||viewMode!=="sheet"||editMode||state.pending)return;
  for(const source of [draft.base,draft.attribute,draft.third].filter(Boolean)){
@@ -5123,7 +5123,7 @@ function renderSources(){
    const title=label(group,id),dice=dataDice(group,g);
    const compact=viewMode==="sheet"&&!editMode,selected=!!flag,elevated=selected&&draft.step&&draft.stepSourceId===key(source);
    const canElevate=compact&&selected&&!!draft.base&&!!draft.attribute&&!state.pending&&!!previewElevationSource(key(source));
-   const short=compact&&group==="attr"?(SOURCE_ATTR_SHORT[id]||title):title;
+   const short=compact?(SOURCE_SHORT[id]||title):title;
    const elevateTitle=(elevated?"Cancelar elevação de ":"Elevar ")+title+" em 1 Grau nesta rolagem · 1 Coragem";
    const gradeMarkup='<span class="fp-source-grade" title="Grau permanente '+g+'" aria-label="Grau permanente '+g+'">G'+g+'</span>';
    const directElevation=canElevate?'<button class="fp-source-elevate'+(elevated?' is-elevated':'')+'" type="button" data-action="preview-elevate" data-id="'+esc(key(source))+'" aria-pressed="'+!!elevated+'" aria-label="'+esc(elevateTitle)+'" title="'+esc(elevateTitle)+'"'+(!elevated&&state.courage<1?' disabled':'')+'>'+ (elevated?'↑1':'↑')+'</button>':"";

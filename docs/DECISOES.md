@@ -661,3 +661,6 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 08/12/2026 — Ícones de dados agrupados na ficha
 **Correção editorial solicitada pelo autor:** exibir a quantidade seguida de um único ícone original do dado para cada tipo; não exibir o texto d4/d6/d10/d12/d20 nas Aptidões, pois a legenda inferior já identifica os símbolos. Manter nome do dado no tooltip e rótulo acessível, preservar os dados individuais após a rolagem. Estreitar a bancada de jogo no desktop (máx. 1020 px), com coluna de Atributos proporcionalmente menor; manter adaptação móvel. Sem alteração de regras, salvamento ou evolução.
+
+## 08/12/2026 — Siglas nas 18 Aptidões e largura real
+**Correção solicitada:** não abreviar somente Atributos; usar siglas de três letras também nas seis Práticas e nos seis Conhecimentos durante Jogar. Nomes completos permanecem nos tooltips/rótulos acessíveis e na edição/evolução. Reduzir a área das fontes de aproximadamente 675 px para no máximo 432 px em desktop (três colunas ~141 px); bancada com rolador de até 760 px. Preservar os ícones agrupados, Graus, elevação e adaptação móvel. Siglas escolhidas editorialmente: DIS, ATL, FUR, ART, APR, COL, PRO, AST, MED, ALQ, ENG, ERU. Sem mudanças de regras.
