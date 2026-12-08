@@ -663,3 +663,7 @@ IMPLEMENTADO NA BRANCH: painel ganha largura até 880 px durante rolagem pendent
 
 ## 08/12/2026 — Efeitos temporários e seleção automática de elevação
 IMPLEMENTADO NA BRANCH: seletores simultâneos com Grau/acúmulos, persistência separada de Graus comprados, dados efetivos na ficha e buildPool (incluindo conjuração, Fulminante e Força espiritual), Saúde efetiva por Veneno sem alterar Vida, bloqueio durante retenção, imunidade Runa Espinhos. Mantém registros textuais legados. Elevação única automática na prévia do rolador, compara a pilha resultante inteira e não exibe opção sem melhoria válida. Retenção adicional ao lado da prévia. Duração, tratamento, remoção e aplicação por terceiros permanecem manuais; automação do comparador, NPC e Foundry fora do escopo. Testes isolados e sintaxe; E2E/visual pendentes.
+
+
+## 08/12/2026 — Seletor compacto de Buffs/Debuffs
+IMPLEMENTADO NA BRANCH: seletor de adição lista efeitos disponíveis ainda não aplicados; seleção inicia em 1, cada linha ativa tem ajuste unitário, redução a zero libera a opção. Mantém tempEffects existente, imunidades, efeitos simultâneos, bloqueio durante rolagem e cálculo de dados/Saúde sem alterações. Sem mudança na lógica de magia. Sintaxe e testes isolados; navegador pendente.
