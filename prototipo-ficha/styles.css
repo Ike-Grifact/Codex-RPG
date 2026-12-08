@@ -3193,3 +3193,5 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #rpg-history-panel{width:calc(100vw - 24px);top:auto}
  .fp-rpg-layout .fp-session-launch{min-height:46px;padding:6px 9px}
 }
+
+.fp-rpg-layout .fp-history-die.is-discarded{opacity:.65;border-style:dashed}.fp-rpg-layout .fp-history-die small{grid-column:1/-1;font-size:9px;text-align:center;color:var(--fp-muted)}
