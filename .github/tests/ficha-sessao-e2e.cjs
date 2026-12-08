@@ -86,6 +86,14 @@ const assert=require("node:assert/strict");
   assert.equal(await magic.evaluate(el=>!!el.closest("#play-talents")&&!el.closest(".fp-primary-column")),true,"compositor não pode ficar na coluna legada oculta");
   const mental=magic.locator('[data-action="magic-add"][data-id="psiquico"][data-index="1"]');
   assert.equal(await mental.isEnabled(),true,"Mentalismo Nv. 2 habilitado com 2 Mana");
+  await page.setViewportSize({width:1920,height:900});
+  const wide=await page.evaluate(()=>{
+   const rect=s=>document.querySelector(s).getBoundingClientRect();
+   const shell=rect(".fp-shell"),work=rect(".fp-workspace"),talents=rect("#rpg-talents-slot"),roll=rect(".fp-rpg-roll-lane"),main=rect(".fp-rpg-main-area"),header=rect(".fp-identity");
+   return {usable:work.width/shell.width,aligned:Math.abs(work.width-header.width)<2,beside:roll.left>=talents.right-1&&Math.abs(roll.top-talents.top)<2,inside:roll.right<=main.right+1,overflow:document.documentElement.scrollWidth>innerWidth+2};
+  });
+  assert.ok(wide.usable>.94&&wide.aligned&&wide.beside&&wide.inside&&!wide.overflow,"Área útil em desktop amplo: "+JSON.stringify(wide));
+  assert.equal(await magic.isVisible(),true,"Compositor permanece visível em layout lado a lado");
   await mental.click();
   assert.match(await magic.locator(".fp-magic-zone-stats").innerText(),/Inteligência\s*\+2 G/);
   assert.match(await magic.locator(".fp-magic-zone-stats").innerText(),/Consumo\s*2/);
@@ -96,6 +104,8 @@ const assert=require("node:assert/strict");
   assert.equal(await magic.isVisible(),true,"compositor retorna após trocar de aba");
   await go("play");assert.equal(await page.locator("#rpg-attribute-slot #attribute-list").isVisible(),true);
   await page.setViewportSize({width:390,height:844});
+  await go("spells");
+  assert.equal(await page.evaluate(()=>document.querySelector(".fp-rpg-roll-lane").getBoundingClientRect().top>=document.querySelector("#rpg-talents-slot").getBoundingClientRect().bottom-1),true,"Rolador abaixo das ações no celular");
   for(const id of ["play","inventory","spells","notes"]){await go(id);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"sem overflow horizontal: "+id);}
   assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético e largura móvel");
