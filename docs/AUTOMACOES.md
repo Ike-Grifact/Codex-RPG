@@ -667,3 +667,7 @@ IMPLEMENTADO NA BRANCH: seletores simultâneos com Grau/acúmulos, persistência
 
 ## 08/12/2026 — Seletor compacto de Buffs/Debuffs
 IMPLEMENTADO NA BRANCH: seletor de adição lista efeitos disponíveis ainda não aplicados; seleção inicia em 1, cada linha ativa tem ajuste unitário, redução a zero libera a opção. Mantém tempEffects existente, imunidades, efeitos simultâneos, bloqueio durante rolagem e cálculo de dados/Saúde sem alterações. Sem mudança na lógica de magia. Sintaxe e testes isolados; navegador pendente.
+
+
+## 08/12/2026 — Ícones clicáveis na pilha do jogador
+IMPLEMENTADO NA BRANCH: grupos com fonte elegível e melhoria real recebem indicação discreta; clique seleciona a melhor fonte daquele tipo, preserva a escolha enquanto válida, permite cancelamento após mudança de tipo e impede elevação cumulativa. Agrupamento, cores, custo, retenção e histórico preservados; não há botão separado. Testes isolados e sintaxe; inspeção visual pendente. Não altera NPC, Foundry ou lógica de magia.
