@@ -2315,12 +2315,37 @@ const key=x=>x?x.group+"."+x.key:"";
 const same=(a,b)=>!!a&&!!b&&key(a)===key(b);
 const pad=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:4});
 const getId=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.floor(Math.random()*1e6);
+const TEMP_EFFECTS=[["blessing","Bênção","Atributos +G"],["affliction","Aflição","Atributos −G"],["trauma","Trauma","Práticas −G"],["poison","Veneno","Penalidade de Saúde"],["numb","Entorpecido","Conhecimentos −G"]];
+function effectGrade(value){const n=Number(value);return Number.isSafeInteger(n)&&n>0?n:0;}
+function normalizeTempEffects(value){return Object.fromEntries(TEMP_EFFECTS.map(([k])=>[k,effectGrade(value?.[k])]));}
+function activeEffect(k,s=state){if(NPC_MODE)return 0;if(s.race==="runa_espinhos"&&(k==="poison"||k==="numb"))return 0;return effectGrade(s.tempEffects?.[k]);}
+function effectiveGrade(group,id,s=state){
+ const base=Number(s[SOURCE_PROPS[group]]?.[id]||0);
+ const delta=group==="attr"?activeEffect("blessing",s)-activeEffect("affliction",s):group==="practice"?-activeEffect("trauma",s):group==="know"?-activeEffect("numb",s):0;
+ return Math.min(6,Math.max(0,base+delta));
+}
+// Envenenamento não retira Vida; limiares da Vida atual, não da máxima.
+function poisonHealthStage(life,count){
+ if(life<=0||count<=0)return 0;
+ if(life===2||count>=12)return 3;
+ if(count>=life)return 2;
+ if(count>=Math.ceil(2*life/3))return 1;
+ return 0;
+}
+function renderTempEffects(){
+ const root=$("rpg-temp-effects");if(!root)return;
+ const locked=!!state.pending||editMode;
+ root.innerHTML=TEMP_EFFECTS.map(([k,name,hint])=>{
+ const n=activeEffect(k),immune=state.race==="runa_espinhos"&&(k==="poison"||k==="numb");
+ return '<div class="fp-temp-effect'+(n?' is-active':'')+'" data-effect-kind="'+k+'"><button type="button" class="fp-secondary fp-effect-toggle" data-action="temp-effect-toggle" data-id="'+k+'" aria-pressed="'+!!n+'" title="'+esc(immune?"Imunidade a envenenamento":hint)+'"'+(locked||immune?' disabled':'')+'>'+esc(name)+'</button>'+(n?'<label class="fp-effect-value">'+(k==="poison"?"Acúmulos":"Grau")+'<input type="number" min="0" step="1" inputmode="numeric" data-temp-effect="'+k+'" value="'+n+'" aria-label="'+esc((k==="poison"?"Acúmulos de ":"Grau de ")+name)+'"'+(locked?' disabled':'')+'></label>':"")+'</div>';
+ }).join("");
+}
 function defaultState(){return{
  schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},personalSituation:"normal",pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},personalSituation:"normal",tempEffects:normalizeTempEffects(),pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2572,6 +2597,7 @@ function normalize(v){
  s.conditionsText=typeof v.conditionsText==="string"?v.conditionsText.slice(0,240):"";
  s.statusNotes=Object.fromEntries(["disadvantages","blessing","affliction","trauma","debuffs"].map(k=>[k,typeof v.statusNotes?.[k]==="string"?v.statusNotes[k].slice(0,240):""]));
  s.personalSituation=Object.hasOwn(SITUATIONS,v.personalSituation)?v.personalSituation:"normal";
+ s.tempEffects=normalizeTempEffects(v.tempEffects);
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -2908,7 +2934,9 @@ function maxLife(s=state){return lifeBands(s).reduce((n,k)=>n+k,0);}
 function lifeStage(s=state){
  const bands=lifeBands(s),life=clamp(s.life,0,maxLife(s));
  const id=life===0?"morto":life<=bands[3]?"inconsciente":life<=bands[3]+bands[2]?"incapacitado":life<=bands[3]+bands[2]+bands[1]?"ferido":"saudavel";
- return {...LIFE_STATES[id],bands,life};
+ const stages=["saudavel","ferido","incapacitado","inconsciente","morto"],poison=activeEffect("poison",s);
+ const effective=stages[Math.max(stages.indexOf(id),poisonHealthStage(life,poison))];
+ return {...LIFE_STATES[effective],bands,life,actualId:id,poison};
 }
 function maxCourage(s=state){
  const level=Number(s.level)||1;
@@ -3871,6 +3899,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  $("rpg-page-slot").hidden=isPlay||management;$("rpg-action-area").hidden=!isPlay;$("rpg-management-slot").hidden=!management;$("rpg-identity-utilities").hidden=false;$("rpg-gene-evolution").hidden=false;
  document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
  $("rpg-conditions").value=state.conditionsText||"";
+ renderTempEffects();
  const personal=$("rpg-personal-status");if(personal){personal.innerHTML=["normal","extrema","absoluta","vantagem","desvantagem","desv_absoluta","sorte"].map(k=>'<option value="'+k+'">'+esc(SITUATIONS[k][0])+'</option>').join("");personal.value=state.personalSituation||"normal";personal.dataset.situation=personal.value;}
  for(const input of layout.querySelectorAll("[data-rpg-status]"))input.value=state.statusNotes?.[input.dataset.rpgStatus]||"";
  document.body.classList.toggle("fp-rpg-skills",sheetPage==="skills");
@@ -5139,7 +5168,7 @@ function renderVitals(){
    ((i===2&&health.id==="incapacitado")||(i===3&&health.id==="inconsciente")?" critical":"")+'"></span>';
  }).join("");
  const effects=(health.e?health.e+"E ":"")+(health.a?health.a+"A ":"")+(health.p?"+"+health.p+"P ":"");
- $("life-recovery").textContent=health.label+(effects.trim()?" · "+effects.trim():"");
+ $("life-recovery").textContent=health.label+(health.id!==health.actualId?" · Veneno":"")+(effects.trim()?" · "+effects.trim():"");
 }
 
 /* Ajuda contextual: leitura das fórmulas existentes, sem mudar regras. */
@@ -5254,17 +5283,19 @@ function renderSources(){
  for(const group of ["attr","practice","know"]){
   const html=GROUPS[group].map(([id,name])=>{
    const g=state[SOURCE_PROPS[group]][id]||0,source={group,key:id};
+    const effective=viewMode==="sheet"&&!editMode?effectiveGrade(group,id):g;
    const nextCost=xpStepCost(group,id,1),canEdit=(viewMode==="builder"&&!state.creationLocked)||editMode;
    const canRaise=canEdit&&!state.pending&&g<6&&canAfford(group,nextCost);
    const canReduce=canEdit&&g>0&&!state.pending&&!(g===1&&isRacialGradeOne(group,id));
    const isBase=same(source,draft.base),isAttr=same(source,draft.attribute),isThird=same(source,draft.third);
    const flag=isBase?"BASE":isAttr?(draft.maosLeves?"FURTIVIDADE":"ATRIBUTO"):isThird?"COMPLEMENTO":"";
-   const title=label(group,id),dice=dataDice(group,g);
+   const title=label(group,id),dice=dataDice(group,effective);
    const compact=viewMode==="sheet"&&!editMode,selected=!!flag,elevated=selected&&draft.step&&draft.stepSourceId===key(source);
-   const canElevate=compact&&selected&&!!draft.base&&!!draft.attribute&&!state.pending&&!!previewElevationSource(key(source));
+   const canElevate=NPC_MODE&&compact&&selected&&!!draft.base&&!!draft.attribute&&!state.pending&&!!previewElevationSource(key(source));
    const short=title;
    const elevateTitle=(elevated?"Cancelar elevação de ":"Elevar ")+title+" em 1 Grau nesta rolagem · 1 Coragem";
-   const gradeMarkup='<span class="fp-source-grade'+(elevated?' is-temporary':'')+'" title="Grau permanente '+g+(elevated?' · elevado temporariamente para '+(g+1):'')+'" aria-label="Grau permanente '+g+(elevated?', temporário '+(g+1):'')+'">G'+g+(elevated?' <span class="fp-temp-grade">→ G'+(g+1)+'</span>':'')+'</span>';
+   const shown=Math.min(6,effective+Number(!!elevated));
+    const gradeMarkup='<span class="fp-source-grade'+(shown!==g?' is-temporary':'')+(effective>g?' is-buffed':effective<g?' is-debuffed':'')+'" title="Grau adquirido '+g+' · Grau efetivo '+shown+'" aria-label="Grau adquirido '+g+' · Grau efetivo '+shown+'">G'+g+(shown!==g?' <span class="fp-temp-grade">→ G'+shown+'</span>':'')+'</span>';
    const directElevation=canElevate?'<button class="fp-source-elevate'+(elevated?' is-elevated':'')+'" type="button" data-action="preview-elevate" data-id="'+esc(key(source))+'" aria-pressed="'+!!elevated+'" aria-label="'+esc(elevateTitle)+'" title="'+esc(elevateTitle)+'"'+(!elevated&&state.courage<1?' disabled':'')+'>'+ (elevated?'<span aria-hidden="true">✓</span> +1G':'<span aria-hidden="true">↑</span> +1G')+'</button>':"";
    const band=editMode?racialXpBand(group,id):"normal";
    return '<div class="fp-source-item '+(isBase?"fp-is-base":isAttr?"fp-is-attr":isThird?"fp-is-third":"")+(compact?' fp-session-source':'')+(elevated?' fp-source-elevated':'')+(band==="normal"?"":" is-xp-"+band)+'">'+
@@ -5366,10 +5397,10 @@ function buildPool(){
  const selectedStep=draft.step?draft.stepSourceId:"";
  const elevatedSource=sources.find(source=>selectedStep&&key(source)===selectedStep);
  if(draft.step&&(!elevatedSource||!Object.hasOwn(SOURCE_PROPS,elevatedSource.group)||
-  (state[SOURCE_PROPS[elevatedSource.group]]?.[elevatedSource.key]||0)>=6))
+  effectiveGrade(elevatedSource.group,elevatedSource.key)>=6))
   errors.push("Selecione uma fonte usada na rolagem, abaixo do Grau 6, para elevar temporariamente 1 Grau.");
  for(const s of sources){
-  const grade=state[SOURCE_PROPS[s.group]][s.key]||0;
+  const grade=effectiveGrade(s.group,s.key);
   const raised=!!draft.step&&key(s)===selectedStep&&grade<6;
   ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key==="inteligencia")?dataDice("attr",Math.min(6,grade+Number(raised)+modularMagic().level)):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
    id:key(s)+":"+index,group:s.group,key:s.key,sides,baseSides:sides,temporaryStep:raised
@@ -5406,7 +5437,7 @@ function buildPool(){
   if(!ownsSkill(draft.fulminante)||!valid||skillReq(draft.fulminante))
    errors.push("Fulminante exige Disciplina e Perícia adquirida, arma compatível ou Pugilismo desarmado.");
   else{
-   const source=draft.base,grade=Number(state[SOURCE_PROPS[source.group]]?.[source.key]||0);
+   const source=draft.base,grade=effectiveGrade(source.group,source.key);
    const step=!!draft.step&&key(source)===selectedStep&&grade<6;
    const effective=Math.min(6,grade+Number(step)+1);
    const first=pool.findIndex(d=>d.group===source.group&&d.key===source.key);
@@ -5432,7 +5463,7 @@ function buildPool(){
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
-  (draft.mode==="conjuracao"&&draft.magicElement?lifeStage().coragem:0);
+  lifeStage().coragem;
  if(totalPreparationCost>5)errors.push("Máximo de 5 Coragens por rolagem, incluindo Grau, amplificação e condição.");
  
  if(totalPreparationCost>state.courage)errors.push("Coragem insuficiente para a magia e os custos de preparação.");
@@ -5465,7 +5496,7 @@ function prepareShot(){
 }
 // A prévia usa as fontes da própria ação; não eleva um dado isolado ou equipamento.
 function previewElevationSource(id){
- return [draft.base,draft.attribute,draft.third].find(source=>source&&key(source)===id&&Object.hasOwn(SOURCE_PROPS,source.group)&&(state[SOURCE_PROPS[source.group]]?.[source.key]||0)<6)||null;
+ return [draft.base,draft.attribute,draft.third].find(source=>source&&key(source)===id&&Object.hasOwn(SOURCE_PROPS,source.group)&&effectiveGrade(source.group,source.key)<6)||null;
 }
 function togglePreviewElevation(id){
  if(state.pending||editMode||!previewElevationSource(id))return;
@@ -5490,9 +5521,39 @@ function previewDiceMarkup(pool){
   return '<button type="button" class="fp-pool-die fp-preview-elevate fp-die-d'+d.sides+(selected?' is-elevated':'')+'" data-action="preview-elevate" data-id="'+esc(id)+'" aria-pressed="'+selected+'" aria-label="'+esc((selected?"Cancelar elevação de ":"Elevar ")+title+" · d"+d.sides+" · 1 Coragem")+'" title="'+esc(effect)+'">'+die+marker+'</button>';
  }).join("");
 }
+// Compara a pilha inteira, priorizando dados superiores (d20, d12, d10, d6, d4).
+function poolQuality(pool){return [20,12,10,6,4].map(n=>pool.filter(d=>d.sides===n).length);}
+function comparePoolQuality(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;}
+function bestElevation(){
+ if(!draft.base||!draft.attribute||state.pending||editMode||state.courage<1)return null;
+ const previous={step:draft.step,stepSourceId:draft.stepSourceId};
+ try{
+  draft.step=false;draft.stepSourceId="";
+  const baseline=buildPool(),quality=poolQuality(baseline.pool);
+  let best=null;
+  for(const source of [draft.base,draft.attribute,draft.third].filter(Boolean)){
+   const id=key(source);if(!previewElevationSource(id))continue;
+   draft.step=true;draft.stepSourceId=id;
+   const candidate=buildPool();
+   if(candidate.pool.length>9||candidate.pool.filter(d=>d.sides===20).length>1||candidate.errors.some(e=>!baseline.errors.includes(e)))continue;
+   const q=poolQuality(candidate.pool);
+   if(comparePoolQuality(q,quality)<=0)continue;
+   if(!best||comparePoolQuality(q,best.quality)>0)best={id,source,quality:q};
+  }
+  return best;
+ }finally{Object.assign(draft,previous);}
+}
+function compactCourageControls(){
+ const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
+ const chosen=bestElevation(),elevated=!!draft.step&&!!chosen;
+ const keepBlocked=spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1);
+ const keep='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(keepBlocked?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
+ const raise=chosen?'<button type="button" class="fp-secondary fp-roll-tool" data-action="auto-elevate" aria-pressed="'+elevated+'" title="'+esc((elevated?"Cancelar elevação de ":"Elevar automaticamente ")+label(chosen.source.group,chosen.source.key)+" por 1 Coragem")+'">'+codexIcon("status-coragem")+' <span>Elevar +1G</span><small>1</small></button>':"";
+ return '<div class="fp-source-roll-controls fp-compact-courage-controls">'+keep+raise+'</div>'+(elevated?'<small class="fp-auto-elevation-note">'+esc(label(chosen.source.group,chosen.source.key))+' · +1 Grau nesta rolagem</small>':"");
+}
 function renderSourceRollControls(){
  const root=$("source-roll-controls");if(!root)return;
- if(editMode){root.innerHTML="";return;}
+ if(editMode||(!NPC_MODE&&viewMode==="sheet")){root.innerHTML="";return;}
  const locked=!!state.pending||!draft.base||!draft.attribute;
  const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
  root.innerHTML='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(locked||spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1)?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
@@ -5501,8 +5562,8 @@ function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status"),contextual=$("rpg-contextual-roll");
  if(contextual){contextual.hidden=true;contextual.innerHTML="";}
  const modifiersOpen=!!box.querySelector("details.fp-roll-extras[open]");
- if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
- syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();syncRpgSessionTools();
+ if(!state.pending&&draft.step){if(!NPC_MODE&&viewMode==="sheet"){const best=bestElevation();draft.step=!!best;draft.stepSourceId=best?.id||"";}else if(!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}}
+ syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();syncRpgSessionTools();renderTempEffects();
  if(!state.pending&&viewMode==="sheet"&&!editMode)renderSources();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
@@ -5601,7 +5662,7 @@ function renderComposer(){
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
  const elevationGuide=viewMode==="sheet"&&!NPC_MODE?'<div class="fp-elevation-guide">'+(elevated?'<span><strong>'+esc(label(elevated.group,elevated.key))+' +1 Grau</strong> · 1 Coragem nesta rolagem</span><button type="button" class="fp-secondary" data-action="preview-elevate" data-id="'+esc(key(elevated))+'">Cancelar</button>':'<span><strong>Elevar +1G</strong> · selecione uma Aptidão da combinação e use ↑ +1G por 1 Coragem.</span>')+'</div>':"";
- const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong></div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide);
+ const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong>'+(compactPlayer?compactCourageControls():"")+'</div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide);
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
  options+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+' · Custo: '+cost+' Coragem.</p>'+poolHTML+
@@ -6999,6 +7060,16 @@ function onClick(event){
   if(field==="shieldRaise")draft.equipmentManual=true;
   renderSources();renderComposer();break;
  }
+ case "temp-effect-toggle":{
+  if(state.pending||editMode||NPC_MODE||!TEMP_EFFECTS.some(([k])=>k===id)||state.race==="runa_espinhos"&&["poison","numb"].includes(id))break;
+  state.tempEffects??=normalizeTempEffects();state.tempEffects[id]=activeEffect(id)?0:1;renderVitals();renderTempEffects();renderComposer();save();
+  if(state.tempEffects[id])document.querySelector(`[data-temp-effect="${id}"]`)?.focus();break;
+ }
+ case "auto-elevate":{
+  if(state.pending||editMode)break;
+  if(draft.step){draft.step=false;draft.stepSourceId="";}else{const best=bestElevation();if(!best)break;draft.step=true;draft.stepSourceId=best.id;}
+  renderComposer();break;
+ }
  case "source-extra-keep":{
   if(state.pending||editMode||!draft.base||!draft.attribute||isSpiritualStrike(draft)||keepLimit(false)===keepLimit(true)||(!draft.extraKeep&&state.courage<1))break;
   draft.extraKeep=!draft.extraKeep;renderComposer();break;
@@ -7126,6 +7197,7 @@ function onClick(event){
 }
 function onChange(event){
  const el=event.target;
+ if(el.dataset.tempEffect){const k=el.dataset.tempEffect;if(state.pending||editMode||NPC_MODE||!TEMP_EFFECTS.some(([id])=>id===k))return;state.tempEffects??=normalizeTempEffects();state.tempEffects[k]=effectGrade(el.value);renderVitals();renderTempEffects();renderComposer();save();return;}
  if(el.id==="rpg-personal-status"){if(!Object.hasOwn(SITUATIONS,el.value))return;state.personalSituation=el.value;el.dataset.situation=el.value;save();renderComposer();return;}
  if(el.dataset.rpgStatus&&["disadvantages","blessing","affliction","trauma","debuffs"].includes(el.dataset.rpgStatus)){state.statusNotes??={};state.statusNotes[el.dataset.rpgStatus]=String(el.value).slice(0,240);save();return;}
  if(el.id==="rpg-conditions"||el.id==="rpg-lore-text"){
