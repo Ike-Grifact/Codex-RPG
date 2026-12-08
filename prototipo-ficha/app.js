@@ -2320,7 +2320,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",sessionAdjustments:{defense:0,movement:0},pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2569,7 +2569,6 @@ function normalize(v){
  if(!v||typeof v!=="object")return s;
  s.lore=typeof v.lore==="string"?v.lore.slice(0,5000):"";
  s.conditionsText=typeof v.conditionsText==="string"?v.conditionsText.slice(0,240):"";
- s.sessionAdjustments=normalizeSessionAdjustments(v.sessionAdjustments);
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -3765,12 +3764,13 @@ function syncInventoryPane(){
   button.setAttribute("aria-current",active?"page":"false");
   button.classList.toggle("active",active);
  }
- if(inventoryPane==="shop"){
-  const market=$("inventory-shop-details");if(market)market.open=true;
- }
+ const shop=document.querySelector('[data-inventory-pane="shop"]');
+ if(shop)shop.hidden=NPC_MODE?inventoryPane!=="shop":sheetPage!=="market";
+ if((NPC_MODE&&inventoryPane==="shop")||sheetPage==="market"){const market=$("inventory-shop-details");if(market)market.open=true;}
 }
 function chooseInventoryPane(next){
  if(!["bag","wallet","shop"].includes(next))return;
+ if(!NPC_MODE&&next==="shop"){openSheetPage("market");return;}
  inventoryPane=next;syncInventoryPane();
  const market=document.querySelector(".fp-rpg-utilities [data-open-market]");
  if(market){const active=sheetPage==="inventory"&&next==="shop";market.classList.toggle("active",active);market.setAttribute("aria-current",active?"page":"false");}
@@ -3800,7 +3800,7 @@ function updateRpgLayout(active,spell,isPlay,management){
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
   [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
   [document.querySelector(".fp-fields-identity"),"rpg-lore-identity-slot"],[$("race-benefit-panel"),"rpg-lore-identity-slot"],
-  [$("genetic-view"),"rpg-management-slot"],[$("progressao"),"rpg-gene-evolution-slot"],[$("edit-sheet"),"rpg-gene-review-slot"]
+  [document.querySelector('[data-inventory-pane="shop"]'),"rpg-market-slot"],[$("genetic-view"),"rpg-management-slot"],[$("progressao"),"rpg-gene-evolution-slot"],[$("edit-sheet"),"rpg-gene-review-slot"]
  ];
  for(const [node,slot] of moves)moveRpgComponent(node,$(slot));
  layout.hidden=false;layout.classList.toggle("fp-rpg-secondary",!isPlay&&!management);layout.classList.toggle("fp-rpg-management",management);
@@ -3818,7 +3818,7 @@ function applySheetPage(){
  const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play"||chosen==="spells";
  const isLore=chosen==="lore",isNotes=chosen==="notes";
  const sessionShell=show&&!NPC_MODE;
- const management=isGene||isEvolve;
+ const isMarket=chosen==="market",management=isGene||isEvolve||isMarket;
  updateRpgLayout(sessionShell,chosen==="spells",isPlay,management);
  $("rpg-lore-panel").hidden=!show||!isLore;
  $("rpg-lore-text").value=state.lore||"";
@@ -3829,6 +3829,7 @@ function applySheetPage(){
  $("play-talents").hidden=!show||!isPlay;
  $("play-skill-panel").hidden=!show||!isPlay;
  document.body.classList.toggle("fp-playing",show&&isPlay);
+ $("rpg-market-panel").hidden=!show||!isMarket;
  $("genetic-view").hidden=!show||!(isGene||sessionShell&&isEvolve);
  $("progressao").hidden=!show||!(isEvolve||sessionShell&&isGene);
  $("pericias").hidden=true; // O catálogo fica na página Codex Genético, não na tela de XP.
@@ -3843,10 +3844,10 @@ function applySheetPage(){
  }
  syncInventoryPane();
  for(const b of document.querySelectorAll(".fp-rpg-utilities button[data-sheet-page]")){
-  const active=b.hasAttribute("data-open-market")?isInv&&inventoryPane==="shop":b.dataset.sheetPage===chosen||management&&b.dataset.sheetPage==="genetic";
+  const active=b.hasAttribute("data-open-market")?isMarket:b.dataset.sheetPage===chosen||(isGene||isEvolve)&&b.dataset.sheetPage==="genetic";
   b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
  }
- $("page-subtitle").textContent=isGene?"Explore os caminhos presentes e futuros do seu Codex Genético.":isInv?
+ $("page-subtitle").textContent=isMarket?"Mercado e compras do personagem.":isGene?"Explore os caminhos presentes e futuros do seu Codex Genético.":isInv?
  "Seus equipamentos, materiais e Valor de Troca num espaço próprio.":isEvolve?
  "XP, fontes e Perícias para construir sua próxima especialização.":"Uma ficha de jogo limpa: recursos, rolagens e somente as habilidades que você adquiriu.";
 }
@@ -4502,12 +4503,13 @@ function renderGenetic(){
  }
 }
 function openSheetPage(page,focusSkill="",openMarket=false){
- if(!["play","spells","evolution","genetic","inventory","lore","notes"].includes(page)||viewMode!=="sheet")return;
+ if(openMarket)page=NPC_MODE?"inventory":"market";
+ if(!["play","spells","evolution","genetic","inventory","lore","notes","market"].includes(page)||viewMode!=="sheet"||NPC_MODE&&page==="market")return;
  const openEvolution=!NPC_MODE&&page==="evolution";
  if(openEvolution)page="genetic";
  if(!NPC_MODE&&editMode&&page!=="genetic"&&genePendingCount()){toast("Confirme ou descarte os ajustes de evolução antes de sair da revisão de graus.");return;}
  sheetPage=page;
- if(page==="inventory")inventoryPane=openMarket?"shop":"bag";
+ if(page==="inventory")inventoryPane=NPC_MODE&&openMarket?"shop":"bag";
  if(focusSkill){geneSelected=focusSkill;geneInspectorOpen=true;geneListOpen=false;}
  if(editMode&&(NPC_MODE?page!=="evolution":page!=="genetic"))editMode=false;
  render();
@@ -5040,34 +5042,6 @@ function renderSmallCompanion(){
   "+1 Vida máxima registrado. Auxílio ativo: 1 Coragem por turno; a serpente aplica Envenenado se o alvo estiver em Sangramento, sem dano automático não definido.":
   "Comprar Domar Criatura Pequena não cria automaticamente um companheiro nem concede +1 Vida. Registre-o após a domesticação.";
 }
-// Ajustes manuais da sessão: somente apresentação; não alteram fórmulas nem resolução do comparador.
-function normalizeSessionAdjustments(value){
- const integer=n=>Number.isFinite(n)&&Number.isSafeInteger(n*2)?n:0;
- return {defense:integer(value?.defense),movement:integer(value?.movement)};
-}
-function sessionVitalValue(kind,base,adjustments){
- const delta=normalizeSessionAdjustments(adjustments)[kind]||0;
- return kind==="defense"?Math.min(9,Math.max(0,base+delta)):Math.max(0,base+delta);
-}
-function showSessionAdjustment(kind,base,id,unit=""){
- const adjustments=NPC_MODE?null:state.sessionAdjustments;
- const adjusted=sessionVitalValue(kind,base,adjustments),delta=adjusted-base;
- $(id).textContent=adjusted+unit;
- const caption=$(id+"-adjust");
- if(caption){caption.hidden=NPC_MODE||!delta;caption.textContent=delta?"Base "+base+unit+" · ajuste "+(delta>0?"+":"")+delta+unit:"";caption.title="Ajuste manual da sessão; não altera a fórmula nem o comparador.";}
- for(const b of document.querySelectorAll('[data-session-adjust="'+kind+'"]')){
-  b.disabled=NPC_MODE||sessionVitalValue(kind,base,{[kind]:delta+Number(b.dataset.delta)})===adjusted;
- }
-}
-function adjustSessionVital(kind,delta){
- if(NPC_MODE||!["defense","movement"].includes(kind)||![-1,1].includes(delta))return;
- const base=kind==="defense"?deDefense():movement();
- const current=sessionVitalValue(kind,base,state.sessionAdjustments);
- const next=sessionVitalValue(kind,base,{[kind]:current-base+delta});
- state.sessionAdjustments={...normalizeSessionAdjustments(state.sessionAdjustments),[kind]:next-base};
- // Movimento pode ter meia unidade após sobrecarga; preserve a precisão.
- renderVitals();save();
-}
 function renderVitals(){
  const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Limite: 5 Coragens por rolagem";
  const lifeMaxValue=maxLife();state.life=clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
@@ -5075,19 +5049,18 @@ function renderVitals(){
  $("courage-text").textContent=state.courage+" / "+maxCourage();
  const defense=defensePresentation();
  $("de-label").textContent=defense.label;
- showSessionAdjustment("defense",defense.value,"de-text");$("balance-text").textContent=balance();
+  $("de-text").textContent=defense.value;$("balance-text").textContent=balance();
  const protection=equippedArmor();
  const integrity=$("armor-integrity-text"),integrityCaption=$("armor-integrity-caption");
  if(integrity)integrity.textContent=protection?(protection.max>0?protection.hp+" / "+protection.max:"0 / 0"):"—";
  if(integrityCaption)integrityCaption.textContent=protection?protection.name:"Sem armadura";
- for(const b of document.querySelectorAll(".fp-vitals button[data-resource=integrity]"))b.disabled=!protection||(Number(b.dataset.delta)<0?protection.hp<=0:protection.hp>=protection.max);
  for(const b of document.querySelectorAll(".fp-vitals button[data-resource=life],.fp-vitals button[data-resource=courage]")){const resource=b.dataset.resource,max=resource==="life"?lifeMaxValue:maxCourage();b.disabled=Number(b.dataset.delta)<0?state[resource]<=0:state[resource]>=max;}
  $("de-caption").textContent="Base "+deNatural()+(protection?" · armadura "+(armorDodgeBonus()-armorDePenalty()>=0?"+":"")+(armorDodgeBonus()-armorDePenalty()):"")+(masteredShield()?" · Maestria em Escudos +1 DE":"");
  $("load-text").textContent=pad(loadUsed())+" / "+capacity();
  const loadCaption=$("balance-caption"),blocks=$("load-blocks");
  if(loadCaption)loadCaption.textContent=NPC_MODE?"Cálculo pendente":(state.race==="runa_espinhos"?"Peso natural":equippedArmor()?"Armadura equipada":"Peso sem armadura pendente");
  if(blocks){blocks.hidden=NPC_MODE;blocks.innerHTML=NPC_MODE?"":loadBlocksMarkup();blocks.setAttribute("aria-label","Carga física: "+pad(loadPercent())+"% ocupados, "+loadStatus(loadPercent()));}
- showSessionAdjustment("movement",movement(),"move-text"," m");
+  $("move-text").textContent=movement()+" m";
  $("move-caption").textContent=!NPC_MODE&&loadPercent()>=100?"Sobrecarga · metade do deslocamento":"Por deslocamento";
  const health=lifeStage(),names=["Saudável","Ferido","Incapacitado","Inconsciente"];
  const bands=health.bands;
@@ -5118,7 +5091,7 @@ function vitalHelpDetails(kind){
  defense:["DE Defensiva","Dificuldade que o atacante precisa alcançar em todas as defesas. Teto da DE base 8 e total com modificadores limitado a 9.",
  "DE base: min(8, 2 + ⌊(AGI "+(a.agilidade||0)+" + VIG "+(a.vigor||0)+")/2⌋) = "+natural+". "+(armor?"Armadura "+armor.name+": "+(mod>=0?"+":"")+mod+" (Leve 0; Média −1; Pesada −2; Muito Pesada −3). ":"Sem armadura. ")+"Total = "+deDefense()+". Esquiva não duplica bônus.",
  "Cálculo atual da ficha · Livro do Jogador, defesa e armaduras."],
- integrity:["Integridade",armor?"Resistência restante da armadura "+armor.name+". Use − para registrar dano à Integridade e + para corrigir ou registrar reparos.":"Não há armadura equipada; equipe uma peça no Inventário.",
+ integrity:["Integridade",armor?"Resistência restante da armadura "+armor.name+". Valor proveniente da peça equipada; a ficha do jogador não oferece ajuste manual.":"Não há armadura equipada; equipe uma peça no Inventário.",
  armor?"Atual / máxima: "+(armor.hp??0)+" / "+(armor.max??0)+". O valor vem da própria peça equipada. Escudos possuem Integridade separada.":"Sem armadura, não se calcula Integridade adicional.",
  "SRD Playtest Nível 1 v1.0 · Proteções; Inventário da ficha."],
  balance:["Peso do personagem",NPC_MODE?"Peso natural de criatura: regra pendente.":state.race==="runa_espinhos"?"Runa Espinhos são sempre Pesados.":"Peso determinado pela armadura equipada: "+balance()+".","Carga transportada é independente do peso; sobrecarga não muda sua categoria.","SRD v0.138."],
@@ -5155,17 +5128,13 @@ function showVitalTooltip(button,pinned=false){
  document.querySelectorAll(".fp-vital-open[aria-expanded='true']").forEach(b=>b.setAttribute("aria-expanded","false"));
  let controls="";
  const armor=kind==="integrity"?equippedArmor():null;
- if(kind==="life"||kind==="courage"||armor){
+ if(kind==="life"||kind==="courage"||NPC_MODE&&armor){
   const value=armor?armor.hp+" / "+armor.max:kind==="life"?state.life+" / "+maxLife():state.courage+" / "+maxCourage();
   const minusLabel=armor?"Reduzir Integridade da armadura":kind==="life"?"Perder Vida":"Gastar Coragem",plusLabel=armor?"Aumentar Integridade da armadura":kind==="life"?"Recuperar Vida":"Recuperar Coragem";
   controls='<div class="fp-vital-tooltip-actions"><strong>'+esc(value)+'</strong>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="-1" aria-label="'+minusLabel+'"'+(armor&&armor.hp<=0?' disabled':'')+'>−</button>'+
    '<button type="button" class="fp-counter" data-resource="'+kind+'" data-delta="1" aria-label="'+plusLabel+'"'+(armor&&armor.hp>=armor.max?' disabled':'')+'>+</button></div>';
   if(kind==="courage")controls+='<div class="fp-round-controls"><small>Limite: 5 Coragens por rolagem</small><button type="button" class="fp-secondary" data-action="advance-round"'+(state.pending||editMode?' disabled':'')+'>Nova rodada</button></div>';
- }
- if(!NPC_MODE&&["defense","movement"].includes(kind)){
-  const base=kind==="defense"?deDefense():movement(),value=sessionVitalValue(kind,base,state.sessionAdjustments);
-  controls+='<div class="fp-vital-tooltip-actions"><strong>'+esc(value+(kind==="movement"?" m":""))+'</strong><button type="button" class="fp-counter" data-session-adjust="'+kind+'" data-delta="-1" aria-label="Diminuir ajuste manual">−</button><button type="button" class="fp-counter" data-session-adjust="'+kind+'" data-delta="1" aria-label="Aumentar ajuste manual">+</button><button type="button" class="fp-secondary" data-session-reset="'+kind+'">Zerar ajuste</button></div><small>Valor de sessão manual; não altera a fórmula, os efeitos automáticos ou o comparador.</small>';
  }
  tip.innerHTML='<div class="fp-vital-tooltip-heading"><strong id="fp-vital-tooltip-title">'+esc(info[0])+'</strong>'+
   '<button type="button" class="fp-vital-tooltip-close" data-vital-close aria-label="Fechar explicação">×</button></div>'+
@@ -6043,6 +6012,7 @@ function updateGrade(group,id,delta){
  else toast("Grau reduzido para "+next+". XP da ficha recalculado.");
 }
 function adjustItemIntegrity(item,delta){
+ if(!NPC_MODE&&item?.type==="armadura"){toast("Integridade da armadura é registrada pela resolução do conflito.");return;}
  if(!item||!["armadura","escudo"].includes(item.type)||![-1,1].includes(Number(delta)))return;
  if(item.type==="escudo")changeShieldIntegrity(item,Number(delta));
  else item.hp=clamp(item.hp+Number(delta),0,item.max);
@@ -6050,7 +6020,7 @@ function adjustItemIntegrity(item,delta){
 }
 function adjustResource(resource,delta){
  if(![-1,1].includes(Number(delta)))return;
- if(resource==="integrity"){adjustItemIntegrity(equippedArmor(),delta);return;}
+ if(resource==="integrity"){if(NPC_MODE)adjustItemIntegrity(equippedArmor(),delta);return;}
  if(!["life","courage"].includes(resource))return;
  if(resource==="courage"&&delta<0&&state.courage>0){
 
@@ -6348,13 +6318,13 @@ function renderInventory(){
   inventorySelect("weight",it.weight,Object.entries(WEIGHTS).map(([id,values])=>[id,values[0]]),it.id)+
   (it.ammoRole==="container"?'<div class="fp-item-hint"><label>Posição '+inventorySelect("position",itemPosition(it),[["bag","Mochila"],["quick","Acesso rápido"]],it.id)+'</label></div>':"")+
   (handItem(it)?'<div class="fp-item-hint"><label>Posição '+inventorySelect("position",itemPosition(it),[["bag","Mochila"],...(it.type==="arma"?[["quick","Acesso rápido"]]:[]),["hands","Mãos"]],it.id)+'</label> '+(it.type==="arma"?'<label>Empunhadura '+inventorySelect("hands",String(it.hands||0),[["0","Automática pelo peso/modelo"],["1","1 mão"],["2","2 mãos"]],it.id)+'</label>':"1 mão")+'</div>':"")+
-  '<div class="fp-item-controls"><button type="button" data-action="integrity" data-id="'+esc(it.id)+'" data-delta="-1" aria-label="Reduzir integridade">−</button><b title="Integridade atual / máxima">Integridade '+(shieldIntegrity?shieldIntegrity.hp:it.hp)+' / '+(shieldIntegrity?shieldIntegrity.max:it.max)+'</b>'+
-  '<button type="button" data-action="integrity" data-id="'+esc(it.id)+'" data-delta="1" aria-label="Aumentar integridade">+</button>'+
+  '<div class="fp-item-controls">'+(NPC_MODE||it.type!=="armadura"?'<button type="button" data-action="integrity" data-id="'+esc(it.id)+'" data-delta="-1" aria-label="Reduzir integridade">−</button>':"")+'<b title="Integridade atual / máxima">Integridade '+(shieldIntegrity?shieldIntegrity.hp:it.hp)+' / '+(shieldIntegrity?shieldIntegrity.max:it.max)+'</b>'+
+  (NPC_MODE||it.type!=="armadura"?'<button type="button" data-action="integrity" data-id="'+esc(it.id)+'" data-delta="1" aria-label="Aumentar integridade">+</button>':"")+
   '<button type="button" class="'+((it.equipped||it.ammoRole==="container"&&itemPosition(it)==="quick")?"fp-item-equipped":"")+'" data-action="equip" data-id="'+esc(it.id)+'" title="Equipar/guardar">'+(it.equipped||it.ammoRole==="container"&&itemPosition(it)==="quick"?"✓":"○")+'</button>'+
   '<button type="button" data-action="delete-item" data-id="'+esc(it.id)+'" title="Excluir item">×</button></div>'+
   '<div class="fp-item-hint"><label>Grau <input type="number" data-item-field="grade" data-id="'+esc(it.id)+'" min="1" max="4" value="'+it.grade+'" style="width:40px"></label> · '+
   '<label>Qtd. <input type="number" data-item-field="qty" data-id="'+esc(it.id)+'" min="1" max="99" value="'+it.qty+'" style="width:44px"></label> · '+
-  '<label>Integridade máxima '+(it.type==="escudo"?'(base) ':'')+'<input type="number" data-item-field="max" data-id="'+esc(it.id)+'" min="0" max="999" value="'+it.max+'" style="width:50px" '+""+'> </label>'+
+  '<label>Integridade máxima '+(it.type==="escudo"?'(base) ':'')+'<input type="number" data-item-field="max" data-id="'+esc(it.id)+'" min="0" max="999" value="'+it.max+'" style="width:50px" '+(!NPC_MODE&&it.type==="armadura"?'readonly aria-readonly="true"':"")+'> </label>'+
   ' · '+(it.equipped?"Equipado":"No inventário")+'</div>'+
    '<div class="fp-item-hint">Ocupa '+pad(itemLoad(it))+' Cargas · '+pad(itemLoad(it)/Math.max(1,capacity())*100)+'% da capacidade de carga</div>'+
   (it.die?'<div class="fp-item-hint"><b>Dado:</b> d'+it.die+' (somente com Perícia pertinente)'+
@@ -7240,7 +7210,7 @@ function onChange(event){
    const n=magicElementId(el.value);
    if(n)it.element=n;
   }
-  else if(k==="max"){it.max=clamp(Math.floor(el.value),0,999);it.hp=clamp(it.hp,0,it.max);}
+  else if(k==="max"){if(!NPC_MODE&&it.type==="armadura"){renderInventory();return;}it.max=clamp(Math.floor(el.value),0,999);it.hp=clamp(it.hp,0,it.max);}
   else if(k==="elementalResistance"){it.elementalResistance=String(el.value).slice(0,70);}
   else if(k==="secondResistance"){it.secondResistance=String(el.value).slice(0,70);}
   else if(k==="specificImmunity"){it.specificImmunity=String(el.value).slice(0,70);}
@@ -7332,13 +7302,6 @@ function bind(){
   }
  });
  document.addEventListener("click",event=>{
-  const manual=event.target.closest("button[data-session-adjust],button[data-session-reset]");
-  if(manual){
-   if(manual.dataset.sessionReset&&!NPC_MODE){state.sessionAdjustments={...normalizeSessionAdjustments(state.sessionAdjustments),[manual.dataset.sessionReset]:0};renderVitals();save();}
-   else adjustSessionVital(manual.dataset.sessionAdjust,Number(manual.dataset.delta));
-   if(manual.closest("#fp-vital-tooltip")&&vitalTooltipTrigger)showVitalTooltip(vitalTooltipTrigger,true);
-   return;
-  }
   const b=event.target.closest("button[data-resource]");
   if(b){
    adjustResource(b.dataset.resource,Number(b.dataset.delta));
