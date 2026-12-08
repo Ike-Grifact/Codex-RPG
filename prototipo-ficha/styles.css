@@ -2697,10 +2697,10 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-layout:not(.fp-rpg-spells) #play-skills [data-skill-context="magic"],.fp-rpg-layout.fp-rpg-spells #play-skills [data-skill-context="general"]{display:none}
 .fp-rpg-layout #rpg-magic-slot{margin-top:7px}
 .fp-rpg-layout:not(.fp-rpg-spells) #rpg-magic-slot{display:none}
-.fp-rpg-layout #rpg-magic-slot .fp-magic-zoned{padding:9px;font-size:13px}
-.fp-rpg-layout #rpg-magic-slot .fp-magic-horizontal{grid-template-columns:1fr 1fr;gap:8px}
-.fp-rpg-layout #rpg-magic-slot .fp-magic-manifestations{grid-template-columns:1fr}
-.fp-rpg-layout #rpg-magic-slot .fp-magic-manifestation{min-height:34px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-zoned{padding:9px;font-size:13px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:1fr 1fr;gap:8px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-manifestations{grid-template-columns:1fr}
+.fp-rpg-layout #magic-composition-zone .fp-magic-manifestation{min-height:34px}
 .fp-rpg-layout #rpg-roll-tools-slot{border-top:1px solid var(--fp-stroke);margin-top:10px;padding:9px 0 5px;display:flex;justify-content:flex-end}
 .fp-rpg-layout #rpg-roll-tools-slot:before{content:"Preparação da rolagem";font:normal 16px Georgia,serif;color:var(--fp-gold);margin-right:auto;align-self:center}
 .fp-rpg-layout #composer-panel{border:0;background:transparent;padding:6px 0 0;box-shadow:none}
@@ -2728,7 +2728,7 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #attribute-list .fp-source-pick{min-height:65px}
  .fp-rpg-layout #practice-list .fp-source-item,.fp-rpg-layout #knowledge-list .fp-source-item{min-height:42px}
  .fp-rpg-layout .fp-rpg-status{grid-template-columns:1fr 1fr}
- .fp-rpg-layout #rpg-magic-slot .fp-magic-horizontal{grid-template-columns:1fr}
+ .fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:1fr}
  .fp-rpg-layout .fp-rpg-weapon-head{display:none}
  .fp-rpg-layout #equipped-shortcuts .fp-action-weapon{grid-template-columns:1fr}
  .fp-rpg-layout .fp-rpg-weapon-meta{grid-template-columns:repeat(3,auto) 1fr}
@@ -2858,3 +2858,10 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:14px}
  .fp-rpg-layout .fp-rpg-utilities button{font-size:11px;padding:5px 6px}
 }
+
+/* Composição imediatamente abaixo dos elementos, preservando a zona original. */
+.fp-rpg-layout:not(.fp-rpg-spells) #magic-composition-zone,.fp-rpg-layout #magic-composition-zone[hidden]{display:none!important}
+.fp-rpg-layout #magic-composition-zone{min-width:0;margin-top:2px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:700px){.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}}
+.fp-rpg-layout #equipped-shortcuts .fp-action-weapon>.fp-gear-mark{position:static;grid-column:1/-1;justify-self:end}
