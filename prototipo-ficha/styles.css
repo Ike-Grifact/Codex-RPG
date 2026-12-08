@@ -3220,3 +3220,8 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 @media(max-width:600px){.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr}.fp-rpg-layout #rpg-tabs-slot button{flex:1 1 auto}}
 
 @media(min-width:761px){.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Ficha jogável — pilha compacta, sem rótulos de origem antes da rolagem. */
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 9px}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice .fp-compact-die{gap:5px;font-size:17px;padding:5px 9px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:7px;line-height:1}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice .fp-compact-die svg{width:27px;height:27px}
