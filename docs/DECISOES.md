@@ -674,3 +674,7 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 08/12/2026 — Ajustes de interface da ficha após PR #288
 DEFINIDO — solicitação autoral nesta conversa: restaurar feedback colorido dos dados; simplificar rolador, remover modalidade, DE e modificadores adicionais da preparação comum, incluir Vantagem Extrema, aba Minhas Perícias, memorização nas passivas, composição sob conjurações, recursos de foco nessa zona, Mana Primordial vinculada a Domínio Mágico, condições/desvantagens e Bênção/Aflição/Trauma/debuffs em painel de estado. Interpretação operacional: manter comparação de DE após o sorteio para preservar resolução de efeitos; registros de estados manuais, sem criar automação normativa. Fonte: solicitação autoral de 08/12/2026.
+
+
+## 08/12/2026 — Pilha compacta no rolador
+**DEFINIDO — solicitação autoral:** antes de rolar na ficha jogável, exibir somente ícone colorido de cada tipo de dado e quantidade agregada, sem rótulo de origem nem repetição de ícones. Após rolar, manter os dados individuais no Roll & Keep, com seleção de mantidos. Substitui apenas a apresentação da prévia individual registrada no ajuste anterior; sem mudança nas regras, elevação de fontes ou histórico.
