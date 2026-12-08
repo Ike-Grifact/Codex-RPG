@@ -2865,3 +2865,65 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:700px){.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}}
 .fp-rpg-layout #equipped-shortcuts .fp-action-weapon>.fp-gear-mark{position:static;grid-column:1/-1;justify-self:end}
+
+/* 08/12/2026 — ficha de sessão: coluna de consulta contínua e gestão no cabeçalho. */
+.fp-rpg-layout .fp-rpg-identity-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-identity-caption{padding-top:0;flex:1 1 120px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{width:auto;flex:0 1 auto;justify-content:flex-end;gap:6px;margin-left:auto}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{flex:none;min-height:36px}
+#rpg-identity-utilities[hidden],#rpg-action-area[hidden],#rpg-management-slot[hidden],#rpg-gene-evolution[hidden]{display:none!important}
+.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr attr vitals" "nav nav nav" "know practice main"}
+.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-practice,.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-main-area{display:grid}
+.fp-rpg-layout .fp-rpg-page-slot{grid-area:auto;container-type:inline-size;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot>.fp-panel{padding:12px;min-width:0;max-width:100%;overflow-wrap:break-word}
+.fp-rpg-layout .fp-rpg-page-slot input,.fp-rpg-layout .fp-rpg-page-slot select,.fp-rpg-layout .fp-rpg-page-slot textarea{max-width:100%;min-width:0;box-sizing:border-box}
+.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr attr vitals" "nav nav nav" "management management management"}
+.fp-rpg-layout .fp-rpg-management>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-management>.fp-rpg-practice,.fp-rpg-layout .fp-rpg-management>.fp-rpg-main-area{display:none}
+.fp-rpg-layout .fp-rpg-management-slot{grid-area:management;min-width:0;width:100%}
+.fp-rpg-layout .fp-rpg-management-slot>.fp-genetic-panel{max-width:100%;margin:0;box-sizing:border-box;min-width:0}
+.fp-rpg-layout .fp-rpg-management-slot .fp-gene-evolution{margin-top:14px;border:1px solid var(--fp-stroke);border-radius:9px;padding:12px;background:var(--fp-deep)}
+.fp-rpg-layout .fp-gene-evolution>summary{cursor:pointer;color:var(--fp-gold);font-weight:700;padding:5px 0}
+.fp-rpg-layout #rpg-gene-evolution-slot>#progressao{margin:10px 0 0;box-shadow:none;width:100%;box-sizing:border-box;min-width:0}
+.fp-rpg-layout #rpg-gene-review-slot{display:flex;justify-content:flex-end;margin-top:8px}
+.fp-rpg-layout #rpg-gene-review-slot #edit-sheet{font-size:12px;min-height:36px}
+.fp-rpg-layout #rpg-gene-review-slot #edit-sheet[aria-pressed="true"]{border-color:var(--fp-gold)}
+.fp-rpg-layout #rpg-element-composition-slot{min-width:0;grid-column:1/-1}
+.fp-rpg-layout #rpg-element-composition-slot:has(> [hidden]){display:none}
+.fp-rpg-layout #rpg-element-composition-slot #magic-composition-zone{width:100%;min-width:0}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-manifestations,.fp-rpg-layout #rpg-element-composition-slot .fp-magic-summary{min-width:0}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-counter button{min-height:30px}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-manifestation-name{overflow-wrap:normal;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-owned .fp-item-compact .fp-item-summary{grid-template-columns:26px minmax(0,1fr) auto;gap:7px}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-owned .fp-item-compact .fp-item-summary small{grid-column:2/-1}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-tabs button{flex:1 1 120px;justify-content:center;padding:7px 8px;white-space:normal}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-stats>div{flex:1 1 90px;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot .fp-merchant-layout{grid-template-columns:minmax(0,1fr)}
+.fp-rpg-layout .fp-rpg-page-slot .fp-merchant-list{max-height:330px}
+.fp-rpg-layout .fp-rpg-page-slot .fp-trade-shop-grid{grid-template-columns:minmax(0,1fr)}
+.fp-rpg-layout .fp-rpg-page-slot .fp-merchant-categories{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-heading{flex-wrap:wrap}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-owned,.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-pane{min-width:0}
+@container (max-width:500px){
+ .fp-rpg-page-slot .fp-inventory-tabs{display:flex;flex-wrap:wrap;gap:5px}
+ .fp-rpg-page-slot .fp-inventory-tabs button{font-size:11px}
+ .fp-rpg-page-slot .fp-merchant{padding:8px}
+ .fp-rpg-page-slot .fp-merchant-categories button{min-height:56px}
+}
+@media(max-width:1000px){
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr attr" "vitals vitals" "nav nav" "know practice" "main main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr attr" "vitals vitals" "nav nav" "management management"}
+}
+@media(max-width:700px){
+ .fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr" "vitals" "nav" "practice" "know" "main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr" "vitals" "nav" "management"}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{justify-content:flex-end;flex-wrap:wrap}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{font-size:11px;padding:5px 6px}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button svg{width:20px;height:20px}
+}
+
+.fp-rpg-layout #rpg-lore-identity-slot{display:grid;gap:8px;margin:0 0 12px;min-width:0}
+.fp-rpg-layout #rpg-lore-identity-slot .fp-fields-identity{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
