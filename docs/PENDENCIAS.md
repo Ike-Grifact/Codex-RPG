@@ -422,3 +422,7 @@ Continuam em revisão efeitos, DE/duração mental, sustentação, custos mistos
 
 ## 08/12/2026 — Buffs/Debuffs na ficha
 **DEFINIDO — autor:** Bênção/Aflição passam a afetar todos os Atributos; Entorpecido reduz todos os Conhecimentos; Trauma afeta todas as Práticas; Veneno mantém penalidades de Saúde. Ver DECISOES.md. **DIVERGÊNCIA DOCUMENTAL:** os verbetes/Livro ainda podem descrever Bênção, Aflição ou venenos debilitantes como alteração de uma Aptidão individual; sincronização editorial não efetuada nesta revisão restrita à ficha. **AUTOMAÇÃO PENDENTE:** expiração, tratamento, recuperação de trauma, aplicação por terceiros/comparador e resolução de efeitos por alvo. A intensidade informada manualmente na ficha não cria custo, duração ou resistência nova.
+
+
+## 08/12/2026 — Segunda etapa: lógica de magia
+**PENDENTE — relatado pelo autor:** lógica de magia da ficha ainda incorreta; correção expressamente adiada para uma segunda etapa. Recuperar decisões e identificar divergências concretas ao retomar; não interpretar fechamento do redesign como validação matemática da conjuração. Nenhuma alteração na magia nesta revisão visual.
