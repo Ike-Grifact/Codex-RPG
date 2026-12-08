@@ -2116,7 +2116,7 @@ function quickRollItem(id){
  sheetPage="play";
  // Ação preparada: o jogador escolhe recursos antes de executar a rolagem.
  render();
- $("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+ revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
  toast("Ação preparada com "+item.name+". Ajuste seus recursos e clique em Rolar dados.");
 }
 
@@ -2443,6 +2443,7 @@ function renderPlayerSheets(){
  if(note)note.textContent=playerSheets.length+" "+(playerSheets.length===1?"ficha salva":"fichas salvas")+" neste navegador";
 }
 function resetPlayerView(wizard={}){
+ rpgRollOpen=false;rpgHistoryOpen=false;rpgPendingSeen=null;rpgHistorySignature="";
  draft=freshDraft();editMode=false;viewMode=state.creationLocked?"sheet":"builder";sheetPage="play";
  tradeDraft=null;tradeOwner=null;merchantView=merchantDefaults();
  geneDraft.clear();genePendingSkills.clear();geneSelected="";geneInspectorOpen=false;geneShowFuture=false;
@@ -3179,7 +3180,7 @@ function prepareShieldBoomerang(id){
  draft.mode="armas";draft.shieldThrowId=id;draft.shieldThrowMeters=8;
  draft.equipmentId="";draft.shieldRaise=false;
  sheetPage="play";render();save();
- $("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+ revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
  toast("Escudo Bumerangue: 1 Coragem para arremessar; no acerto, dano físico normal e características da peça. Até 8 m, retorno no acerto e queda na falha.");
 }
 function equippedArmor(s=state){return s.items.find(it=>it.type==="armadura"&&it.equipped&&canEquipArmor(s,it))||null;}
@@ -3777,6 +3778,57 @@ function chooseInventoryPane(next){
 }
 // Move os componentes reais; comentários preservam suas posições no modo edição.
 const rpgLayoutHomes=new Map();
+let rpgRollOpen=false,rpgHistoryOpen=false,rpgPendingSeen=null,rpgHistorySignature="";
+function rpgSessionAvailable(){
+ return !NPC_MODE&&viewMode==="sheet"&&!!state.creationLocked&&!editMode;
+}
+function rpgHistoryMarkup(rows){
+ return rows.length?rows.map(row=>{
+  const x=row&&typeof row==="object"?row:{};
+  const date=new Date(x.date||"");
+  const stamp=Number.isFinite(date.getTime())?date.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"";
+  const complete=Array.isArray(x.rolledFaces)&&x.rolledFaces.length>0;
+  const source=complete?x.rolledFaces:x.faces;
+  const faces=Array.isArray(source)?source.filter(d=>d&&[4,6,10,12,20].includes(d.sides)&&Number.isInteger(d.face)&&d.face>=1&&d.face<=d.sides):[];
+  const n=v=>Number.isFinite(Number(v))?Number(v):0;
+  return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
+   (n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+' / '+n(x.de)+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
+   (faces.length?'<details class="fp-history-faces"><summary>'+(complete?'Dados rolados · '+faces.filter(d=>d.kept===true).length+' mantidos de '+faces.length:'Dados mantidos · '+faces.length)+'</summary><div class="fp-history-dice">'+faces.map(d=>'<span class="fp-history-die'+(complete&&d.kept!==true?' is-discarded':'')+'" aria-label="d'+d.sides+', face '+d.face+(complete?(d.kept===true?', mantido':', descartado'):'')+'">'+dieIcon(d.sides)+'<b>'+d.face+'</b><span>'+faceRunesMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</span>'+(complete?'<small>'+(d.kept===true?'Mantido':'Descartado')+'</small>':'')+'</span>').join("")+'</div></details>':"")+
+   '</article>';
+ }).join(""):'<p class="fp-muted">Nenhuma ação concluída neste personagem.</p>';
+}
+function syncRpgSessionTools(){
+ const tools=$("rpg-session-tools");if(!tools)return;
+ const available=rpgSessionAvailable();
+ tools.hidden=!available;
+ if(!available){rpgRollOpen=false;rpgHistoryOpen=false;rpgPendingSeen=null;return;}
+ // Reabre uma rolagem pendente recém-criada ou recuperada, sem impedir minimizar.
+ if(state.pending&&rpgPendingSeen!==state.pending){rpgPendingSeen=state.pending;rpgRollOpen=true;if(window.innerWidth<760)rpgHistoryOpen=false;}
+ if(!state.pending)rpgPendingSeen=null;
+ $("rpg-roll-panel").hidden=!rpgRollOpen;
+ $("rpg-history-panel").hidden=!rpgHistoryOpen;
+ $("rpg-roll-toggle").setAttribute("aria-expanded",String(rpgRollOpen));
+ $("rpg-history-toggle").setAttribute("aria-expanded",String(rpgHistoryOpen));
+ $("rpg-roll-toggle").classList.toggle("is-ready",!!state.pending||!!(draft?.base&&draft?.attribute));
+ $("rpg-roll-launch-status").textContent=state.pending?"Dados pendentes":draft?.base&&draft?.attribute?"Combinação pronta":"Selecione Aptidões";
+ $("rpg-roll-context").textContent=state.pending?"Selecione e confirme os dados mantidos":draft?.base?[label(draft.base.group,draft.base.key),draft.attribute&&label(draft.attribute.group,draft.attribute.key)].filter(Boolean).join(" · "):"Preparação de ação";
+ if(!$("rpg-roll-icon").firstChild)$("rpg-roll-icon").innerHTML=dieIcon(12);
+ const rows=Array.isArray(state.history)?state.history.slice(0,20):[];
+ $("rpg-history-count").textContent=rows.length+" "+(rows.length===1?"registro":"registros");
+ const signature=JSON.stringify(rows);
+ if(signature!==rpgHistorySignature){$("rpg-history-list").innerHTML=rpgHistoryMarkup(rows);rpgHistorySignature=signature;}
+}
+function setRpgPanel(kind,open,focus=false){
+ if(!rpgSessionAvailable())return;
+ if(kind==="roll"){rpgRollOpen=open;if(open&&window.innerWidth<760)rpgHistoryOpen=false;}
+ else{rpgHistoryOpen=open;if(open&&window.innerWidth<760)rpgRollOpen=false;}
+ syncRpgSessionTools();
+ if(focus){const target=$(kind==="roll"?"rpg-roll-toggle":"rpg-history-toggle");target?.focus({preventScroll:true});}
+}
+function revealRollComposer(id="composer-panel",options={block:"nearest"}){
+ if(rpgSessionAvailable()){setRpgPanel("roll",true);return;}
+ $(id)?.scrollIntoView?.(options);
+}
 function moveRpgComponent(node,target){
  if(!node||!target)return;
  if(!rpgLayoutHomes.has(node)){const home=document.createComment("codex-layout-home");node.before(home);rpgLayoutHomes.set(node,home);}
@@ -3849,7 +3901,7 @@ function applySheetPage(){
   const active=b.dataset.sheetPage===chosen||isEvolve&&b.dataset.sheetPage==="genetic";
   b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
  }
- syncInventoryPane();
+ syncInventoryPane();syncRpgSessionTools();
  for(const b of document.querySelectorAll(".fp-rpg-utilities button[data-sheet-page]")){
   const active=b.hasAttribute("data-open-market")?isMarket:b.dataset.sheetPage===chosen||(isGene||isEvolve)&&b.dataset.sheetPage==="genetic";
   b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
@@ -3968,11 +4020,11 @@ function prepareQuickSkill(id){
   if(candidates.length===1){quickRollItem(candidates[0].id);input=$("composer-content").querySelector('[data-option="'+field+'"]');}
  }
  if(!input||input.disabled||(field==="fulminante"&&![...input.options].some(o=>o.value===id))){
-  toast("Selecione as fontes e o equipamento adequados para preparar esta Perícia.");$("composer-panel").scrollIntoView?.({block:"nearest"});return;
+  toast("Selecione as fontes e o equipamento adequados para preparar esta Perícia.");revealRollComposer();return;
  }
  if(input.type==="checkbox")input.checked=true;else input.value=id;
  input.dispatchEvent(new Event("change",{bubbles:true}));
- $("composer-panel").scrollIntoView?.({block:"nearest"});
+ revealRollComposer();
 }
 function prepareEquippedShield(id){
  const shield=state.items.find(it=>it.id===id&&it.type==="escudo"&&it.equipped);
@@ -3981,7 +4033,7 @@ function prepareEquippedShield(id){
  if(!attribute){toast("Selecione um Atributo treinado.");return;}
  const de=draft.de;
  draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:attribute};draft.mode="armas";draft.shieldRaise=true;draft.de=de;
- sheetPage="play";render();$("composer-panel").scrollIntoView?.({block:"nearest"});
+ sheetPage="play";render();revealRollComposer();
 }
 const RPG_MAGIC_ACTIVE=new Set(["escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
 function renderOwnedPanel(){
@@ -5439,7 +5491,7 @@ function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status");
  const modifiersOpen=!!box.querySelector("details.fp-roll-extras[open]");
  if(!state.pending&&draft.step&&!previewElevationSource(draft.stepSourceId)){draft.step=false;draft.stepSourceId="";}
- syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();
+ syncQuickSkillSelections();syncGearSelections();renderMagicZone();renderSourceRollControls();syncRpgSessionTools();
  if(!state.pending&&viewMode==="sheet"&&!editMode)renderSources();
  if(state.pending){stat.textContent="Rolagem pendente";box.innerHTML=renderPending();return;}
  if(!draft.base){
@@ -5986,11 +6038,12 @@ function finalize(){
   magicModular:p.opts.magicModular||null,magicPreparationTurns:p.opts.magicModular?p.opts.magicModular.turns:p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,
   cravarApplied:s.cravarApplied,cravarTargetShield:s.cravarTargetShield,shieldCravarPenalty:s.shieldCravarPenalty,damage:s.damage,armorDamage:s.armorDamage,fireMode:s.fireMode,fireArmorDamage:s.fireArmorDamage,fireDirectLifeDamage:s.fireDirectLifeDamage,directLifeDamage:s.directLifeDamage,bloodArcaneShieldNeutralized:s.bloodArcaneShieldNeutralized,health:s.health.id,trevas:!!p.opts.trevas,
    manejoPerfeitoActive:!!s.manejoPerfeitoActive,golpeCertoTriggered:!!s.manejoPerfeitoGolpeCerto,
-  faces:s.dice.map(d=>({id:d.id,sides:d.sides,face:d.face}))});
+  faces:s.dice.map(d=>({id:d.id,sides:d.sides,face:d.face})),rolledFaces:p.dice.map(d=>({id:d.id,sides:d.sides,face:d.face,kept:p.selected.includes(d.id)}))});
  // Uma conjuração vinculada consome a oportunidade também quando neutralizada pelo Escudo de Sangue.
  if(s.hemomancyLinked)state.hemomancy.directLifeResolved=true;
  if(removalSuccess)removalShield.embeddedWeapon=""; // Remover −2E e massa extra somente após sucesso
  state.history=state.history.slice(0,20);state.pending=null;save();render();
+ if(rpgSessionAvailable()){setRpgPanel("roll",false);setRpgPanel("history",true);}
  toast(p.shieldThrowId?(s.shieldThrowOutcome?.returned?
   "Escudo Bumerangue acertou e retornou no mesmo turno. Pavor mantém seus riscos.":
   "Escudo Bumerangue falhou e caiu "+(s.shieldThrowOutcome?.where==="caminho"?"no caminho":"próximo ao alvo")+". Recupere conforme Arremesso de Armas; ficou desequipado."):
@@ -6063,7 +6116,7 @@ function prepareMaosLeves(){
  draft.base={group:"practice",key:"armas_conjuracao"};
  draft.attribute={group:"practice",key:"furtividade"};draft.de=finalDe;
  sheetPage="play";render();save();
- $("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+ revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
  toast("Mãos Leves: DE "+de+" + Grau "+grade+(equipped?" + peso "+weight:" + peso 0 (não equipado)")+" = "+finalDe+". Teste sem dano; Narrador confirma retirada.");
 }
 function prepareArmadilha(){
@@ -6072,7 +6125,7 @@ function prepareArmadilha(){
  draft=freshDraft();draft.mode="normal";draft.situation="vantagem";draft.quickPrepared="pericia-armadilha";
  draft.base={group:"know",key:"protecao"};
  draft.attribute={group:"attr",key:(state.attributes.destreza||0)>0?"destreza":"inteligencia"};
- sheetPage="play";render();save();$("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"start"});
+ sheetPage="play";render();save();revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
  toast("Teste de armadilha: Proteção + Atributo, Vantagem (+1A). Ajuste a DE informada pelo Narrador.");
 }
 function sphereCount(){return clamp(Math.floor(state.spiritualSpheres?.count||0),0,5);}
@@ -6674,6 +6727,10 @@ function onClick(event){
   if(wizardStep!==3||!["list","genetic"].includes(button.dataset.mode))break;
   wizardMode=button.dataset.mode;wizardPersist();renderWizard();break;
  }
+ case "rpg-toggle-roll":setRpgPanel("roll",!rpgRollOpen);break;
+ case "rpg-toggle-history":setRpgPanel("history",!rpgHistoryOpen);break;
+ case "rpg-close-roll":setRpgPanel("roll",false,true);break;
+ case "rpg-close-history":setRpgPanel("history",false,true);break;
  case "prepare-element":prepareElementSkill(id);break;
  case "magic-prepare":prepareMagic();break;
  case "elemental-long-rest":{
@@ -7017,7 +7074,7 @@ function onClick(event){
   draft.cravarRemovalShieldId=id;draft.base={group:"practice",key:"atletismo"};
   draft.attribute={group:"attr",key:(state.attributes.vigor||0)>(state.attributes.forca||0)?"vigor":"forca"};
   draft.de=1;draft.cravarRemovalDEConfirmed=false;
-  render();$("composer-content")?.scrollIntoView?.({behavior:"smooth",block:"center"});
+  render();revealRollComposer("composer-content",{behavior:"smooth",block:"center"});
   toast("Retirar Cravar: escolha uma combinação com Força, Destreza, Atletismo ou Vigor e informe a DE correspondente ao Grau da arma (1 a 6).");break;
  }
  case "cravar-impact":{
@@ -7282,9 +7339,10 @@ function bind(){
   const tip=event.target.closest?.("#fp-vital-tooltip");
   if(tip&&!tip.contains(event.relatedTarget))scheduleVitalTooltipClose();
  });
- document.addEventListener("keydown",event=>{if(event.key==="Escape")closeVitalTooltip();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeVitalTooltip();if(rpgSessionAvailable()&&event.target.closest?.("#rpg-session-tools")){if(rpgRollOpen)setRpgPanel("roll",false,true);else if(rpgHistoryOpen)setRpgPanel("history",false,true);}}});
  window.addEventListener("resize",closeVitalTooltip);
  window.matchMedia("(min-width: 1100px)").addEventListener("change",syncRpgMagicDock);
+ window.matchMedia("(max-width: 759px)").addEventListener("change",()=>{if(window.innerWidth<760&&rpgRollOpen&&rpgHistoryOpen){rpgHistoryOpen=false;syncRpgSessionTools();}});
  window.addEventListener("scroll",event=>{if(!event.target.closest?.("#fp-vital-tooltip"))closeVitalTooltip();},true);
  document.addEventListener("click",event=>{
   const page=event.target.closest("button[data-sheet-page]");

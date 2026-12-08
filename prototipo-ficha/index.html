@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261208-ficha-sessao-9">
+  <link rel="stylesheet" href="./styles.css?v=20261208-ficha-sessao-10">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
@@ -31,7 +31,7 @@
   </nav>
   <button class="theme-toggle" type="button" id="theme-toggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">☾ Escuro</button>
   <button class="mobile-toggle" type="button" data-menu aria-label="Abrir menu" aria-expanded="false">☰</button>
- </header><aside role="note" style="max-width:1100px;margin:1rem auto;padding:.75rem;border:1px solid currentColor;border-radius:6px">Atenção: Domínio Mágico já não exige Artesão. A automação de conjuração ainda usa o modelo anterior de Graus e Coragem; a nova Mana e a composição de magias devem ser resolvidas manualmente. Consulte <a href="../livro.html#composicao-magica-mana">Conjuração e elementos</a>.</aside>
+ </header>
 <div class="fp-shell" id="ficha">
   <div class="fp-npc-embed-toolbar" id="npc-embed-toolbar" hidden>
     <div><strong>Criador de humanoide · Codex Genético</strong><small>Uma ficha independente. Escolha a identidade, distribua XP e, depois, envie ao encontro sem trocar de página.</small></div>
@@ -191,7 +191,7 @@
         <div class="fp-rpg-main-area">
           <section class="fp-panel fp-rpg-status"><div><h3>Mana Primordial</h3><div id="rpg-mana-slot"></div><span id="rpg-no-mana" class="fp-muted">Sem reserva habilitada</span></div><div><h3>Condições</h3><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual; não aplica modificadores automaticamente"></div></section>
           <div class="fp-rpg-session-nav"><div id="rpg-tabs-slot"></div></div>
-          <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div><div class="fp-rpg-roll-lane"><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div></div>
+          <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div></div>
           <div id="rpg-page-slot" class="fp-rpg-page-slot" hidden></div>
         </div>
       </div>
@@ -566,6 +566,22 @@
   <button type="button" class="fp-secondary" id="creation-mode-cancel" autofocus>Cancelar</button>
 </dialog>
 <div id="fp-quick-skill-tooltip" class="fp-quick-skill-tooltip" role="tooltip" hidden></div>
+<div id="rpg-session-tools" class="fp-rpg-session-tools" hidden>
+  <button type="button" class="fp-session-launch fp-roll-launch" id="rpg-roll-toggle" data-action="rpg-toggle-roll" aria-controls="rpg-roll-panel" aria-expanded="false" title="Abrir configuração da rolagem">
+    <span id="rpg-roll-icon" aria-hidden="true"></span><span><strong>Rolador</strong><small id="rpg-roll-launch-status">Selecione Aptidões</small></span>
+  </button>
+  <button type="button" class="fp-session-launch fp-history-launch" id="rpg-history-toggle" data-action="rpg-toggle-history" aria-controls="rpg-history-panel" aria-expanded="false" title="Histórico de ações">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></svg><span><strong>Histórico</strong><small id="rpg-history-count">0 registros</small></span>
+  </button>
+  <section class="fp-session-float fp-rpg-roll-lane" id="rpg-roll-panel" role="region" aria-labelledby="rpg-roll-heading" hidden>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading">Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
+    <div class="fp-session-float-body" id="rpg-roll-body"><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div>
+  </section>
+  <section class="fp-session-float fp-history-panel" id="rpg-history-panel" role="region" aria-labelledby="rpg-history-heading" hidden>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-history-heading">Histórico de ações</h2><small>Personagem atual · últimos 20 registros locais</small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-history" aria-label="Fechar histórico">×</button></header>
+    <div id="rpg-history-list" class="fp-session-float-body fp-history-list"></div>
+  </section>
+</div>
 <div id="toast" role="status" aria-live="polite" class="fp-toast"></div>
 </body>
 </html>

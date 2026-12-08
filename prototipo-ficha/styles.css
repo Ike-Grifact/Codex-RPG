@@ -3147,3 +3147,51 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 @media(min-width:1700px){
  .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+
+/* Rolador e histórico fora do fluxo da ficha; os componentes originais são realocados. */
+#rpg-session-tools[hidden],#rpg-session-tools [hidden]{display:none!important}
+.fp-rpg-layout #rpg-action-area{display:block}
+.fp-rpg-layout #rpg-action-area[hidden]{display:none!important}
+.fp-rpg-layout .fp-session-launch{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));z-index:510;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--fp-gold);background:var(--fp-raised);color:var(--fp-gold);box-shadow:0 4px 18px #0006;cursor:pointer;text-align:left}
+.fp-rpg-layout .fp-session-launch>span{display:grid;gap:2px}
+.fp-rpg-layout .fp-session-launch strong{font-size:13px}
+.fp-rpg-layout .fp-session-launch small{color:var(--fp-muted);font-size:10px;line-height:1.2}
+.fp-rpg-layout .fp-session-launch svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.4;flex:none}
+.fp-rpg-layout .fp-roll-launch{left:12px}
+.fp-rpg-layout .fp-history-launch{right:12px}
+.fp-rpg-layout .fp-roll-launch.is-ready{border-width:2px}
+.fp-rpg-layout .fp-session-launch[aria-expanded="true"]{background:var(--fp-deep)}
+.fp-rpg-layout .fp-session-float{position:fixed;z-index:520;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px);display:flex;flex-direction:column;box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 92px);min-width:0;background:var(--fp-surface);color:var(--fp-text);border:1px solid var(--fp-gold);border-radius:12px;box-shadow:0 14px 48px #0008;overflow:hidden}
+.fp-rpg-layout #rpg-roll-panel{left:12px;padding:0;border-inline-start:1px solid var(--fp-gold)}
+.fp-rpg-layout #rpg-history-panel{right:12px;width:min(350px,calc(100vw - 24px));top:12px}
+.fp-rpg-layout .fp-session-float-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--fp-stroke);background:var(--fp-raised);flex:none}
+.fp-rpg-layout .fp-session-float-heading h2{font:normal 19px/1.2 Georgia,serif;color:var(--fp-gold);margin:0}
+.fp-rpg-layout .fp-session-float-heading small{font-size:11px;color:var(--fp-muted)}
+.fp-rpg-layout .fp-session-close{font-size:21px;line-height:1;min-width:32px;min-height:32px;padding:3px}
+.fp-rpg-layout .fp-session-float-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px;scrollbar-width:thin}
+.fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot{margin:0;padding:0 0 6px;border:0;align-items:center}
+.fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot:before{content:none}
+.fp-rpg-layout #rpg-roll-panel #composer-panel{padding:0;min-width:0;max-width:none;width:100%;box-shadow:none}
+.fp-rpg-layout #rpg-roll-panel .fp-prepare-title{font-size:19px}
+.fp-rpg-layout #rpg-roll-panel .fp-composer-help{top:2px;right:0}
+.fp-rpg-layout .fp-history-list{display:grid;gap:8px;align-content:start}
+.fp-rpg-layout .fp-history-entry{padding:10px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.fp-rpg-layout .fp-history-entry-top{display:grid;gap:3px}
+.fp-rpg-layout .fp-history-entry-top strong{font-size:13px;color:var(--fp-gold)}
+.fp-rpg-layout .fp-history-entry-top small{font-size:10px;color:var(--fp-muted)}
+.fp-rpg-layout .fp-history-entry p{font-size:12px;margin:5px 0}
+.fp-rpg-layout .fp-history-totals{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:650}
+.fp-rpg-layout .fp-history-faces{font-size:11px;margin-top:6px}
+.fp-rpg-layout .fp-history-faces summary{cursor:pointer;color:var(--fp-muted)}
+.fp-rpg-layout .fp-history-dice{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.fp-rpg-layout .fp-history-die{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px;padding:4px;border:1px solid var(--fp-stroke);border-radius:5px;font-size:11px}
+.fp-rpg-layout .fp-history-die svg{width:17px;height:17px;stroke:var(--fp-gold);stroke-width:1.5;fill:none}
+.fp-rpg-layout .fp-history-die>span{grid-column:1/-1;text-align:center}
+.fp-rpg-layout .fp-footer{padding-bottom:76px}
+@media(max-width:759px){
+ .fp-rpg-layout .fp-session-float{width:calc(100vw - 24px);max-height:calc(100dvh - 90px)}
+ .fp-rpg-layout #rpg-history-panel{width:calc(100vw - 24px);top:auto}
+ .fp-rpg-layout .fp-session-launch{min-height:46px;padding:6px 9px}
+}
+
+.fp-rpg-layout .fp-history-die.is-discarded{opacity:.65;border-style:dashed}.fp-rpg-layout .fp-history-die small{grid-column:1/-1;font-size:9px;text-align:center;color:var(--fp-muted)}
