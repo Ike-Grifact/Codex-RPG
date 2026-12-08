@@ -678,3 +678,7 @@ DEFINIDO — solicitação autoral nesta conversa: restaurar feedback colorido d
 
 ## 08/12/2026 — Pilha compacta no rolador
 **DEFINIDO — solicitação autoral:** antes de rolar na ficha jogável, exibir somente ícone colorido de cada tipo de dado e quantidade agregada, sem rótulo de origem nem repetição de ícones. Após rolar, manter os dados individuais no Roll & Keep, com seleção de mantidos. Substitui apenas a apresentação da prévia individual registrada no ajuste anterior; sem mudança nas regras, elevação de fontes ou histórico.
+
+
+## 08/12/2026 — Retenção ampliada, Mana e estado pessoal
+**DEFINIDO — solicitação autoral:** ampliar horizontalmente o painel flutuante somente após rolar; Mana Primordial acima da seleção de elementos sob Elementos e Conjurações, mantendo vínculo com Domínio Mágico; seletor de estado temporário do personagem separado da condição circunstancial da ação/alvo. Memorização permanece nas passivas. **Interpretação de implementação:** estado pessoal utiliza a mesma escala de Vantagens e Desvantagens como registro persistente, com anotações detalhadas existentes recolhíveis. Não somar automaticamente patamares ou alterar regras de acúmulo; avaliação pelo Narrador. Não alterar regras, custos, retenção, NPC ou Foundry.
