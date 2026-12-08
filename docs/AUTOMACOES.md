@@ -659,3 +659,7 @@ IMPLEMENTADO: reutiliza compactDiceCounts/compactSourceDice sobre a pilha efetiv
 
 ## 08/12/2026 — Retenção ampliada e estado pessoal
 IMPLEMENTADO NA BRANCH: painel ganha largura até 880 px durante rolagem pendente, volta à largura original após finalização/descarte e preserva minimização. Grade de dados responsiva e resumo de símbolos em quatro colunas quando houver espaço; histórico não sobrepõe a retenção. Reutiliza contador original de Mana sob o título de Conjurações; memorização nas passivas. Seletor pessoal persistente por personagem com escala existente; condição ação/alvo independente; Bênção/Aflição/Trauma/debuffs em detalhes, preservando os registros anteriores. Estado pessoal é registro manual, não novo modificador automático. Verificação sintática/estática; inspeção visual e testes E2E pendentes.
+
+
+## 08/12/2026 — Efeitos temporários e seleção automática de elevação
+IMPLEMENTADO NA BRANCH: seletores simultâneos com Grau/acúmulos, persistência separada de Graus comprados, dados efetivos na ficha e buildPool (incluindo conjuração, Fulminante e Força espiritual), Saúde efetiva por Veneno sem alterar Vida, bloqueio durante retenção, imunidade Runa Espinhos. Mantém registros textuais legados. Elevação única automática na prévia do rolador, compara a pilha resultante inteira e não exibe opção sem melhoria válida. Retenção adicional ao lado da prévia. Duração, tratamento, remoção e aplicação por terceiros permanecem manuais; automação do comparador, NPC e Foundry fora do escopo. Testes isolados e sintaxe; E2E/visual pendentes.
