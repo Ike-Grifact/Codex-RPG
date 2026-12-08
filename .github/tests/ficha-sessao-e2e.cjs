@@ -23,6 +23,13 @@ const assert=require("node:assert/strict");
   };
   const go=async id=>{await nav.locator('[data-sheet-page="'+id+'"]').click();assert.equal(await page.locator("#rpg-sheet-layout").isVisible(),true);assert.equal(await page.locator("#rpg-vitals-slot .fp-vitals").isVisible(),true);await verifyTabs();};
   await verifyTabs();
+  const compactHeader=await page.evaluate(()=>{
+   const rect=s=>document.querySelector(s).getBoundingClientRect();
+   const sheets=rect("#player-sheets"),identity=rect(".fp-identity"),picker=rect(".fp-player-sheets-picker"),actions=rect(".fp-player-sheets-actions"),name=rect("#char-name"),level=rect("#char-level"),utilities=rect("#rpg-identity-utilities");
+   return {sheets:sheets.height,identity:identity.height,oneRow:Math.abs(picker.y-actions.y)<8,nameLevelAligned:Math.abs(name.y-level.y)<4,utilitiesBelow:utilities.top>=level.bottom-1};
+  });
+  assert.ok(compactHeader.sheets<=55&&compactHeader.identity<=85&&compactHeader.oneRow&&compactHeader.nameLevelAligned&&compactHeader.utilitiesBelow,"Cabeçalho compacto desktop: "+JSON.stringify(compactHeader));
+  for(const id of ["player-sheet-select","start-wizard","reset-builder","player-sheet-duplicate","player-sheet-delete","portrait-trigger","char-name","char-level","rpg-identity-utilities","export-json","import-trigger"])assert.equal(await page.locator("#"+id).isVisible(),true,"Comando preservado: "+id);
   const hud=page.locator("#rpg-vitals-slot");
   const life=page.locator("#life-text"),before=await life.textContent();
   await hud.locator('[data-resource="life"][data-delta="-1"]').click();assert.notEqual(await life.textContent(),before);
