@@ -3787,11 +3787,13 @@ function rpgHistoryMarkup(rows){
   const x=row&&typeof row==="object"?row:{};
   const date=new Date(x.date||"");
   const stamp=Number.isFinite(date.getTime())?date.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"";
-  const faces=Array.isArray(x.faces)?x.faces.filter(d=>d&&[4,6,10,12,20].includes(d.sides)&&Number.isInteger(d.face)&&d.face>=1&&d.face<=d.sides):[];
+  const complete=Array.isArray(x.rolledFaces)&&x.rolledFaces.length>0;
+  const source=complete?x.rolledFaces:x.faces;
+  const faces=Array.isArray(source)?source.filter(d=>d&&[4,6,10,12,20].includes(d.sides)&&Number.isInteger(d.face)&&d.face>=1&&d.face<=d.sides):[];
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+' / '+n(x.de)+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
-   (faces.length?'<details class="fp-history-faces"><summary>Dados mantidos · '+faces.length+'</summary><div class="fp-history-dice">'+faces.map(d=>'<span class="fp-history-die" aria-label="d'+d.sides+', face '+d.face+'">'+dieIcon(d.sides)+'<b>'+d.face+'</b><span>'+faceRunesMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</span></span>').join("")+'</div></details>':"")+
+   (faces.length?'<details class="fp-history-faces"><summary>'+(complete?'Dados rolados · '+faces.filter(d=>d.kept===true).length+' mantidos de '+faces.length:'Dados mantidos · '+faces.length)+'</summary><div class="fp-history-dice">'+faces.map(d=>'<span class="fp-history-die'+(complete&&d.kept!==true?' is-discarded':'')+'" aria-label="d'+d.sides+', face '+d.face+(complete?(d.kept===true?', mantido':', descartado'):'')+'">'+dieIcon(d.sides)+'<b>'+d.face+'</b><span>'+faceRunesMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</span>'+(complete?'<small>'+(d.kept===true?'Mantido':'Descartado')+'</small>':'')+'</span>').join("")+'</div></details>':"")+
    '</article>';
  }).join(""):'<p class="fp-muted">Nenhuma ação concluída neste personagem.</p>';
 }
@@ -6036,7 +6038,7 @@ function finalize(){
   magicModular:p.opts.magicModular||null,magicPreparationTurns:p.opts.magicModular?p.opts.magicModular.turns:p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,
   cravarApplied:s.cravarApplied,cravarTargetShield:s.cravarTargetShield,shieldCravarPenalty:s.shieldCravarPenalty,damage:s.damage,armorDamage:s.armorDamage,fireMode:s.fireMode,fireArmorDamage:s.fireArmorDamage,fireDirectLifeDamage:s.fireDirectLifeDamage,directLifeDamage:s.directLifeDamage,bloodArcaneShieldNeutralized:s.bloodArcaneShieldNeutralized,health:s.health.id,trevas:!!p.opts.trevas,
    manejoPerfeitoActive:!!s.manejoPerfeitoActive,golpeCertoTriggered:!!s.manejoPerfeitoGolpeCerto,
-  faces:s.dice.map(d=>({id:d.id,sides:d.sides,face:d.face}))});
+  faces:s.dice.map(d=>({id:d.id,sides:d.sides,face:d.face})),rolledFaces:p.dice.map(d=>({id:d.id,sides:d.sides,face:d.face,kept:p.selected.includes(d.id)}))});
  // Uma conjuração vinculada consome a oportunidade também quando neutralizada pelo Escudo de Sangue.
  if(s.hemomancyLinked)state.hemomancy.directLifeResolved=true;
  if(removalSuccess)removalShield.embeddedWeapon=""; // Remover −2E e massa extra somente após sucesso
