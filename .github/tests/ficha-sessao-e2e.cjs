@@ -10,7 +10,19 @@ const assert=require("node:assert/strict");
   await page.locator("#import-json").setInputFiles({name:"sessao.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fixture))});
   await page.locator("#rpg-sheet-layout").waitFor({state:"visible"});
   const nav=page.locator("#sheet-navigation");
-  const go=async id=>{await nav.locator('[data-sheet-page="'+id+'"]').click();assert.equal(await page.locator("#rpg-sheet-layout").isVisible(),true);assert.equal(await page.locator("#rpg-vitals-slot .fp-vitals").isVisible(),true);};
+  const verifyTabs=async()=>{
+   assert.equal(await nav.evaluate(el=>el.parentElement.id),"rpg-tabs-slot");
+   const pos=await page.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect();
+    const n=rect(".fp-rpg-main-area>.fp-rpg-session-nav"),right=rect(".fp-rpg-main-area"),status=rect(".fp-rpg-status");
+    const panel=rect(document.querySelector("#rpg-action-area").hidden?"#rpg-page-slot":"#rpg-action-area");
+    return {inside:n.left>=right.left-1&&n.right<=right.right+1,width:Math.abs(n.width-right.width)<2,order:status.bottom<=n.top+1&&n.bottom<=panel.top+1,navRows:getComputedStyle(document.querySelector("#rpg-sheet-layout")).gridTemplateAreas};
+   });
+   assert.ok(pos.inside&&pos.width&&pos.order,"Abas dentro da coluna, entre status e painel: "+JSON.stringify(pos));
+   assert.doesNotMatch(pos.navRows,/\bnav\b/,"Sem faixa de navegação no grid geral");
+  };
+  const go=async id=>{await nav.locator('[data-sheet-page="'+id+'"]').click();assert.equal(await page.locator("#rpg-sheet-layout").isVisible(),true);assert.equal(await page.locator("#rpg-vitals-slot .fp-vitals").isVisible(),true);await verifyTabs();};
+  await verifyTabs();
   const hud=page.locator("#rpg-vitals-slot");
   const life=page.locator("#life-text"),before=await life.textContent();
   await hud.locator('[data-resource="life"][data-delta="-1"]').click();assert.notEqual(await life.textContent(),before);
@@ -35,6 +47,7 @@ const assert=require("node:assert/strict");
   await go("lore");await page.locator("#rpg-lore-text").fill("História de teste");
   await go("notes");await page.locator("#char-notes").fill("Nota de sessão");
   await page.locator('.fp-rpg-utilities [data-sheet-page="genetic"]').click();assert.equal(await page.locator("#gene-map").isVisible(),true);
+  assert.equal(await nav.evaluate(el=>el.parentElement.id),"rpg-management-tabs-slot");assert.equal(await nav.isVisible(),true,"Retorno da gestão acessível");
   await page.locator('#genetic-view [data-sheet-page="evolution"]').click();
   assert.equal(await page.locator("#gene-map").isVisible(),true);
   assert.equal(await page.locator("#progressao").isVisible(),true);
