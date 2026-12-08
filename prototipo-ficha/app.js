@@ -2320,7 +2320,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:null,elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2567,6 +2567,8 @@ function load(){
 function normalize(v){
  const s=defaultState();
  if(!v||typeof v!=="object")return s;
+ s.lore=typeof v.lore==="string"?v.lore.slice(0,5000):"";
+ s.conditionsText=typeof v.conditionsText==="string"?v.conditionsText.slice(0,240):"";
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -3606,7 +3608,7 @@ function prepareMagic(element=""){
   const de=draft.de;draft=freshDraft();draft.mode="conjuracao";draft.de=de;draft.base={group:"practice",key:"armas_conjuracao"};
   if((state.attributes.inteligencia||0)>0)draft.attribute={group:"attr",key:"inteligencia"};
  }
- draft.magicElement=chosen;alignMagicDraft();sheetPage="play";render();
+ draft.magicElement=chosen;alignMagicDraft();sheetPage=NPC_MODE?"play":"spells";render();
  // Permanece na zona de Equipamentos e Elementos.
 }
 function magicAdditionIssue(element,index,plan=draft){
@@ -3712,6 +3714,7 @@ function renderMagicZone(){
  const active=!state.pending&&!editMode&&usingDiscipline()&&draft.mode==="conjuracao"&&!!draft.magicElement;
  const recovery=manaRecoveryMarkup(),resource=$("mana-resource-zone");
  if(resource){resource.hidden=!recovery;resource.innerHTML=recovery;}
+ const empty=$("rpg-no-mana");if(empty)empty.hidden=!!recovery;
  root.hidden=!active;
  root.innerHTML=active?magicComposerFields():"";
 }
@@ -3769,12 +3772,49 @@ function chooseInventoryPane(next){
  if(!["bag","wallet","shop"].includes(next))return;
  inventoryPane=next;syncInventoryPane();
 }
+// Move os componentes reais; comentários preservam suas posições no modo edição.
+const rpgLayoutHomes=new Map();
+function moveRpgComponent(node,target){
+ if(!node||!target)return;
+ if(!rpgLayoutHomes.has(node)){const home=document.createComment("codex-layout-home");node.before(home);rpgLayoutHomes.set(node,home);}
+ if(node.parentNode!==target)target.append(node);
+}
+function restoreRpgComponents(){
+ for(const [node,home] of rpgLayoutHomes){if(home.parentNode){home.after(node);home.remove();}}
+ rpgLayoutHomes.clear();
+}
+function updateRpgLayout(active,spell){
+ const layout=$("rpg-sheet-layout");if(!layout)return;
+ if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells");return;}
+ const moves=[
+  [$("attribute-list").closest(".fp-source-panel"),"rpg-attribute-slot"],
+  [$("practice-list").closest(".fp-source-panel"),"rpg-practice-slot"],
+  [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
+  [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
+  [$("sheet-navigation"),"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
+  [$("magic-composition-zone"),"rpg-magic-slot"],[$("mana-resource-zone"),"rpg-mana-slot"],
+  [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
+  [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"]
+ ];
+ for(const [node,slot] of moves)moveRpgComponent(node,$(slot));
+ layout.hidden=false;document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
+ $("rpg-conditions").value=state.conditionsText||"";
+ $("rpg-no-mana").hidden=!!manaMaximum();
+}
 function applySheetPage(){
  const show=viewMode==="sheet"&&!!state.creationLocked;
  const nav=$("sheet-navigation");if(!nav)return;
  nav.hidden=!show;
  const chosen=sheetPage;
- const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play";
+ const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play"||chosen==="spells";
+ const isLore=chosen==="lore",isNotes=chosen==="notes";
+ updateRpgLayout(show&&isPlay&&!NPC_MODE,chosen==="spells");
+ $("rpg-lore-panel").hidden=!show||!isLore;
+ $("rpg-lore-text").value=state.lore||"";
+ document.querySelector(".fp-notes-panel").hidden=show&&!isNotes&&!NPC_MODE;
+ document.body.classList.toggle("fp-rpg-lore",show&&isLore);
+ document.body.classList.toggle("fp-rpg-character",show&&!NPC_MODE);
+ for(const b of nav.querySelectorAll('[data-sheet-page="spells"],[data-sheet-page="lore"],[data-sheet-page="notes"]'))b.hidden=NPC_MODE;
  $("play-talents").hidden=!show||!isPlay;
  $("play-skill-panel").hidden=!show||!isPlay;
  document.body.classList.toggle("fp-playing",show&&isPlay);
@@ -3815,8 +3855,8 @@ function quickSkillSelected(id){
  return field==="fulminante"?draft.fulminante===id:!!(field&&draft[field]);
 }
 function syncQuickSkillSelections(){
- const root=$("play-skills");if(!root)return;
- for(const button of root.querySelectorAll("[data-quick-toggle]")){
+ const root=$("full-sheet");if(!root)return;
+ for(const button of root.querySelectorAll("#play-skills [data-quick-toggle],#rpg-passive-skills [data-quick-toggle]")){
   const selected=quickSkillSelected(button.dataset.id);
   button.setAttribute("aria-pressed",String(selected));
   button.classList.toggle("is-prepared",selected);
@@ -3920,15 +3960,16 @@ function prepareEquippedShield(id){
  draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:attribute};draft.mode="armas";draft.shieldRaise=true;draft.de=de;
  sheetPage="play";render();$("composer-panel").scrollIntoView?.({block:"nearest"});
 }
+const RPG_MAGIC_ACTIVE=new Set(["escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
 function renderOwnedPanel(){
  const learned=SKILLS.filter(([id])=>ownsSkill(id)&&!HIDDEN_CATALOG_SKILLS.has(id));
  const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(learned.length);
  const playable=learned.filter(([id])=>!ELEMENT_SKILLS.some(([key])=>key===id));
  const playCount=$("play-skills-count");if(playCount)playCount.textContent=String(playable.length);
  const owned=$("owned-skills");if(owned)owned.innerHTML=ownedSkillRows(learned);
- const root=$("play-skills");
+ const root=$("play-skills"),passive=$("rpg-passive-skills");
  if(root){
-  const opened=new Set([...root.querySelectorAll("details[open]")].map(el=>el.dataset.quickSkill||el.dataset.skillGroup));
+  const opened=new Set([...root.querySelectorAll("details[open]"),...(passive?[...passive.querySelectorAll("details[open]")]:[])].map(el=>el.dataset.quickSkill||el.dataset.skillGroup));
   const scroll=root.scrollTop;
   hideQuickSkillTooltip();
   const markup=([id,name,detail])=>{
@@ -3943,9 +3984,12 @@ function renderOwnedPanel(){
    const details='<details class="fp-quick-skill'+(direct?' fp-quick-info':'')+'" data-quick-skill="'+esc(id)+'"><summary'+tipAttrs+(direct?' aria-label="Consultar '+esc(name)+'"':'')+'>'+ (direct?'<span aria-hidden="true">ⓘ</span>':codexSkillIcon(id)+'<strong>'+esc(name)+'</strong>')+'</summary><p>'+esc(description)+'</p>'+
     (action&&!action[0].endsWith("-prepare")?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(action[1])+'</button>':!action&&!prep?'<small>Consulte o efeito e aplique conforme a regra; sem atalho automático.</small>':"")+
     asura+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>';
-   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'">'+button+details+'</div>';
+   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'" data-skill-context="'+(RPG_MAGIC_ACTIVE.has(id)?"magic":"general")+'">'+button+details+'</div>';
   };
-  const groups=[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
+  const rpg=viewMode==="sheet"&&!NPC_MODE;
+  const groups=rpg?[["ativa","Perícias ativas e técnicas"]]:[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
+  if(passive)passive.innerHTML=rpg?(playable.filter(([id])=>quickSkillType(id)!=="ativa").map(markup).join("")||'<p class="fp-muted">Nenhuma Perícia passiva adquirida.</p>'):"";
+  if(passive)for(const el of passive.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill))el.open=true;
   root.innerHTML=playable.length?groups.map(([kind,title])=>{
    const rows=playable.filter(([id])=>quickSkillType(id)===kind);
    return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
@@ -3959,12 +4003,13 @@ function renderOwnedPanel(){
  renderMagicActions();
  // Armamento e composição elemental compartilham a zona; focos são selecionados na composição.
  const weapons=state.items.filter(it=>it.equipped&&["arma","escudo"].includes(it.type));
- $("equipped-shortcuts").innerHTML=weapons.length?weapons.map(it=>{
+ $("equipped-shortcuts").innerHTML=weapons.length?(!NPC_MODE?'<div class="fp-rpg-weapon-head"><span>Arma / proteção</span><span>Alcance</span><span>Dado</span><span>Peso</span><span>Características</span></div>':"")+weapons.map(it=>{
   const shield=it.type==="escudo",kind=shield?"shield":"weapon",dice=shield?[]:combatItem(it,"armas");
   const chosen=preferredQuickAttribute(it),ready=shield||!!chosen&&(dice.length>0||projectileFamily(it));
   const hint=shield?"Levantar":dice.length?dice.map(n=>"d"+n).join(" + "):ready?"Preparar projétil":"Requer Perícia";
   const effect=equipmentDetails(it)+(shield?"; Levantar escudo físico.":dice.length?"; Dados da arma: "+dice.map(n=>"d"+n).join(" + "):"");
-  const markup='<span class="fp-owned-heading">'+codexItemIcon(it)+'<strong>'+esc(it.name)+'</strong></span><small>'+esc(hint)+'</small>';
+  const markup='<span class="fp-owned-heading">'+codexItemIcon(it)+'<strong>'+esc(it.name)+'</strong></span>'+
+   (NPC_MODE?'<small>'+esc(hint)+'</small>':'<span class="fp-rpg-weapon-meta"><span title="Alcance">'+(it.range>0?effectiveWeaponRange(it)+" m":"—")+'</span><span title="Dados habilitados">'+(dice.length?compactSourceDice(dice):shield?"—":it.die?'<small title="Requer habilitação">'+dieIcon(it.die)+'</small>':"—")+'</span><span title="Peso">'+esc(equipmentWeightName(equipmentWeight(it)))+'</span><span class="fp-rpg-weapon-properties">'+esc((it.properties||[]).join(" · ")||"—")+'</span></span>');
   return '<div class="fp-gear-row">'+(ready?
    '<button type="button" class="fp-action-weapon" data-action="'+(shield?"quick-shield-prepare":"repertoire-roll")+'" data-gear-kind="'+kind+'" data-id="'+esc(it.id)+'" aria-pressed="false"'+gearInfoAttrs(it.name,effect)+'>'+markup+gearMarker(kind,it.id)+'</button>':
    '<div class="fp-action-weapon is-unavailable"'+gearInfoAttrs(it.name,effect)+'>'+markup+'</div>')+gearInfoButton(it.name,effect)+'</div>';
@@ -4439,11 +4484,11 @@ function renderGenetic(){
  }
 }
 function openSheetPage(page,focusSkill=""){
- if(!["play","evolution","genetic","inventory"].includes(page)||viewMode!=="sheet")return;
+ if(!["play","spells","evolution","genetic","inventory","lore","notes"].includes(page)||viewMode!=="sheet")return;
  sheetPage=page;
  if(page==="inventory")inventoryPane="bag";
  if(focusSkill){geneSelected=focusSkill;geneInspectorOpen=true;geneListOpen=false;}
- if((page==="play"||page==="inventory")&&editMode)editMode=false;
+ if(page!=="evolution"&&editMode)editMode=false;
  render();
  $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
 }
@@ -5103,7 +5148,7 @@ function compactSourceDice(dice){
 }
 const SOURCE_SHORT={forca:"FOR",agilidade:"AGI",destreza:"DES",inteligencia:"INT",influencia:"INF",vigor:"VIG",armas_conjuracao:"DIS",atletismo:"ATL",furtividade:"FUR",artesao:"ART",apresentacao:"APR",coleta:"COL",protecao:"PRO",astronomia:"AST",medicina:"MED",alquimia:"ALQ",engenharia:"ENG",erudicao:"ERU"};
 function syncSourcePool(pool){
- const root=$("source-grid");if(!root||viewMode!=="sheet"||editMode||state.pending)return;
+ const root=$("full-sheet");if(!root||viewMode!=="sheet"||editMode||state.pending)return;
  for(const source of [draft.base,draft.attribute,draft.third].filter(Boolean)){
   const row=[...root.querySelectorAll("[data-source-dice]")].find(el=>el.dataset.sourceDice===key(source));
   if(!row)continue;
@@ -5124,7 +5169,7 @@ function renderSources(){
    const title=label(group,id),dice=dataDice(group,g);
    const compact=viewMode==="sheet"&&!editMode,selected=!!flag,elevated=selected&&draft.step&&draft.stepSourceId===key(source);
    const canElevate=compact&&selected&&!!draft.base&&!!draft.attribute&&!state.pending&&!!previewElevationSource(key(source));
-   const short=compact?(SOURCE_SHORT[id]||title):title;
+   const short=title;
    const elevateTitle=(elevated?"Cancelar elevação de ":"Elevar ")+title+" em 1 Grau nesta rolagem · 1 Coragem";
    const gradeMarkup='<span class="fp-source-grade" title="Grau permanente '+g+'" aria-label="Grau permanente '+g+'">G'+g+'</span>';
    const directElevation=canElevate?'<button class="fp-source-elevate'+(elevated?' is-elevated':'')+'" type="button" data-action="preview-elevate" data-id="'+esc(key(source))+'" aria-pressed="'+!!elevated+'" aria-label="'+esc(elevateTitle)+'" title="'+esc(elevateTitle)+'"'+(!elevated&&state.courage<1?' disabled':'')+'>'+ (elevated?'↑1':'↑')+'</button>':"";
@@ -5366,7 +5411,7 @@ function renderComposer(){
  if(!draft.base){
   stat.textContent=draft.attribute?"Escolha a Base":"Selecione suas fontes";
   const chosen=draft.attribute?'<p><strong>'+esc(label(draft.attribute.group,draft.attribute.key))+'</strong> já está selecionado. Agora escolha uma Prática ou Conhecimento para definir a Base.</p>':
-   '<p>Selecione um Atributo à esquerda e uma Base em Práticas ou Conhecimentos. A ordem dos cliques é livre.</p>';
+   '<p>Clique nos dados de um Atributo e de uma Prática ou Conhecimento. A ordem é livre.</p>';
   box.innerHTML='<div class="fp-empty"><h4>Selecione as Aptidões</h4>'+chosen+'</div>'+
    (state.history.length?'<p class="fp-caption">Última ação: '+esc(state.history[0].name)+' · '+esc(state.history[0].outcome)+'</p>':"");
   return;
@@ -6976,6 +7021,11 @@ function onClick(event){
 }
 function onChange(event){
  const el=event.target;
+ if(el.id==="rpg-conditions"||el.id==="rpg-lore-text"){
+  if(el.id==="rpg-conditions")state.conditionsText=String(el.value).slice(0,240);
+  else state.lore=String(el.value).slice(0,5000);
+  save();return;
+ }
  if(el.dataset.merchantField){
   const k=el.dataset.merchantField;
   if(k==="query"){merchantView.query=String(el.value).slice(0,90);merchantView.selected="";merchantView.ammo={};}
@@ -7153,19 +7203,19 @@ function bind(){
  document.addEventListener("click",onClick);
  document.addEventListener("pointerover",event=>{
   if(event.pointerType!=="mouse")return;
-  const anchor=event.target.closest?.("#play-talents [data-quick-effect]");
+  const anchor=event.target.closest?.("#play-talents [data-quick-effect], #rpg-passive-skills [data-quick-effect]");
   if(anchor&&!anchor.contains(event.relatedTarget))showQuickSkillTooltip(anchor);
  });
  document.addEventListener("pointerout",event=>{
-  const anchor=event.target.closest?.("#play-talents [data-quick-effect]");
+  const anchor=event.target.closest?.("#play-talents [data-quick-effect], #rpg-passive-skills [data-quick-effect]");
   if(anchor&&!anchor.contains(event.relatedTarget))hideQuickSkillTooltip();
  });
  document.addEventListener("focusin",event=>{
-  const anchor=event.target.closest?.("#play-talents [data-quick-effect]");
+  const anchor=event.target.closest?.("#play-talents [data-quick-effect], #rpg-passive-skills [data-quick-effect]");
   if(anchor&&anchor.matches(":focus-visible"))showQuickSkillTooltip(anchor);
  });
  document.addEventListener("focusout",event=>{
-  if(event.target.closest?.("#play-talents [data-quick-effect]"))hideQuickSkillTooltip();
+  if(event.target.closest?.("#play-talents [data-quick-effect], #rpg-passive-skills [data-quick-effect]"))hideQuickSkillTooltip();
  });
  document.addEventListener("click",event=>{if(!event.target.closest('[data-action="gear-info"]'))hideQuickSkillTooltip();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")hideQuickSkillTooltip();});

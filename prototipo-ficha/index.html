@@ -8,12 +8,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261208-tres-colunas-1">
+  <link rel="stylesheet" href="./styles.css?v=20261208-ficha-rpg-1">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261208-tres-colunas-1" defer></script>
+  <script src="./app.js?v=20261208-ficha-rpg-1" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -163,11 +163,24 @@
 
 
     <nav class="fp-sheet-navigation" id="sheet-navigation" aria-label="Páginas da ficha">
-      <button type="button" data-sheet-page="play" aria-current="page">Jogar <small>Rolagens e habilidades</small></button>
-      <button type="button" data-sheet-page="inventory">Inventário <small>Equipamentos e VT</small></button>
-      <button type="button" data-sheet-page="genetic">Codex Genético <small>Mapa, Perícias e evolução</small></button>
+      <button type="button" data-sheet-page="play" aria-current="page">Ações</button>
+      <button type="button" data-sheet-page="spells">Conjurações</button>
+      <button type="button" data-sheet-page="inventory">Inventário</button>
+      <button type="button" data-sheet-page="genetic">Codex Genético</button>
+      <button type="button" data-sheet-page="lore">Lore</button>
+      <button type="button" data-sheet-page="notes">Notas</button>
     </nav>
     <div class="fp-workspace">
+      <div id="rpg-sheet-layout" class="fp-rpg-sheet-layout" hidden>
+        <div id="rpg-attribute-slot" class="fp-rpg-attribute-slot"></div>
+        <div id="rpg-vitals-slot" class="fp-rpg-vitals-slot"></div>
+        <aside class="fp-rpg-knowledge"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-passives"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div></section></aside>
+        <aside class="fp-rpg-practice"><div id="rpg-practice-slot"></div><div id="rpg-legend-slot"></div><div id="rpg-companion-slot"></div></aside>
+        <div class="fp-rpg-main-area">
+          <section class="fp-panel fp-rpg-status"><div><h3>Mana Primordial</h3><div id="rpg-mana-slot"></div><span id="rpg-no-mana" class="fp-muted">Sem reserva habilitada</span></div><div><h3>Condições</h3><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual; não aplica modificadores automaticamente"></div></section>
+          <div class="fp-panel fp-rpg-action-area"><div id="rpg-tabs-slot"></div><div id="rpg-talents-slot"></div><div id="rpg-magic-slot"></div><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div>
+        </div>
+      </div>
       <div class="fp-primary-column">
       <section class="fp-panel fp-active-panel" id="play-talents" aria-label="Atalhos de equipamento, elementos e Perícias">
             <div class="fp-play-talent-grid">
@@ -508,6 +521,7 @@
       </section>
     </section>
 
+    <section id="rpg-lore-panel" class="fp-panel" hidden><div class="fp-panel-heading"><div><h3>História e vínculos</h3><small>Origem, passado, relações e objetivos</small></div></div><textarea id="rpg-lore-text" rows="9" maxlength="5000" placeholder="Conte a história do personagem..."></textarea></section>
     <section class="fp-panel fp-notes-panel">
       <div class="fp-panel-heading"><span class="fp-panel-icon">✎</span><div><h3>Anotações do personagem</h3><small>Salvamento automático e compatível com o criador anterior</small></div></div>
       <textarea id="char-notes" rows="4" maxlength="5000" placeholder="Objetivos, contatos, descobertas, condições e lembretes de sessão..."></textarea>

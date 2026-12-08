@@ -2608,3 +2608,128 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-playing #play-talents .fp-magic-action .fp-owned-elements{flex-direction:row;flex-wrap:wrap}
  .fp-playing #play-talents .fp-magic-action .fp-gear-row{width:auto;flex:1 1 100px}
 }
+
+/* Ficha RPG — composição de dados integrada aos componentes originais. */
+#rpg-sheet-layout[hidden],#rpg-lore-panel[hidden],.fp-notes-panel[hidden]{display:none!important}
+.fp-rpg-character .fp-sheet-navigation{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 10px}
+.fp-rpg-character .fp-sheet-navigation button{flex:1 0 auto;font-size:13px;padding:9px 12px;min-height:36px;border-radius:5px}
+.fp-rpg-character .fp-sheet-navigation button[hidden]{display:none}
+.fp-rpg-layout .fp-main{max-width:1440px;margin-inline:auto}
+.fp-rpg-layout .fp-workspace{display:block;max-width:1280px;width:100%;margin-inline:auto}
+.fp-rpg-layout .fp-workspace>.fp-primary-column,.fp-rpg-layout .fp-workspace>.fp-side-column{display:none!important}
+.fp-rpg-sheet-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(205px,1.15fr) minmax(380px,2.5fr);grid-template-areas:"attr attr vitals" "know practice main";gap:14px;align-items:start}
+.fp-rpg-attribute-slot{grid-area:attr;min-width:0}
+.fp-rpg-vitals-slot{grid-area:vitals;min-width:0}
+.fp-rpg-knowledge{grid-area:know;display:grid;gap:12px;min-width:0}
+.fp-rpg-practice{grid-area:practice;display:grid;gap:12px;min-width:0}
+.fp-rpg-main-area{grid-area:main;display:grid;gap:10px;min-width:0}
+.fp-rpg-layout .fp-source-panel{padding:10px;min-width:0;border-color:var(--fp-stroke);border-radius:9px}
+.fp-rpg-layout .fp-source-panel .fp-panel-heading{margin:0 0 9px;padding:0 0 5px;border-bottom:1px solid var(--fp-stroke)}
+.fp-rpg-layout .fp-source-panel .fp-panel-heading h3,.fp-rpg-passives h3,.fp-rpg-status h3{font:normal 17px/1.3 Georgia,serif;color:var(--fp-gold);margin:0 0 4px}
+.fp-rpg-layout .fp-source-panel .fp-panel-heading small,.fp-rpg-layout .fp-source-panel .fp-count{display:none}
+.fp-rpg-layout .fp-attribute-slot .fp-panel-heading{display:none}
+.fp-rpg-layout .fp-rpg-attribute-slot .fp-source-panel{padding:0;background:none;border:0}
+.fp-rpg-layout .fp-rpg-attribute-slot .fp-panel-heading{display:none}
+.fp-rpg-layout #attribute-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.fp-rpg-layout #attribute-list .fp-source-item{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:1fr auto;min-height:105px;background:linear-gradient(155deg,var(--fp-raised),var(--fp-deep));border:1px solid var(--fp-gold);border-radius:12px 4px 12px 4px;overflow:visible}
+.fp-rpg-layout #attribute-list .fp-source-pick{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 2px;min-height:76px}
+.fp-rpg-layout #attribute-list .fp-src-title{white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:11px;text-transform:uppercase;color:var(--fp-text)}
+.fp-rpg-layout #attribute-list .fp-compact-dice{justify-content:center;gap:4px}
+.fp-rpg-layout #attribute-list .fp-compact-die{font:600 22px/1 Georgia,serif}
+.fp-rpg-layout #attribute-list .fp-compact-die svg{width:26px;height:26px}
+.fp-rpg-layout #attribute-list .fp-source-grade{justify-self:center;min-width:34px;margin-bottom:-5px;border:1px solid var(--fp-gold);border-radius:12px;background:var(--fp-deep);font-size:12px;padding:3px 8px}
+.fp-rpg-layout #attribute-list .fp-source-elevate{position:absolute;right:2px;bottom:2px;min-width:24px;min-height:24px;border-radius:5px;border:1px solid var(--fp-stroke)}
+.fp-rpg-layout #attribute-list .fp-is-attr,.fp-rpg-layout #attribute-list .fp-is-third{box-shadow:0 0 0 2px var(--fp-a);border-color:var(--fp-a)}
+.fp-rpg-layout #practice-list,.fp-rpg-layout #knowledge-list{display:grid;gap:0}
+.fp-rpg-layout #practice-list .fp-source-item,.fp-rpg-layout #knowledge-list .fp-source-item{min-height:42px;border-radius:0;border:0;border-bottom:1px solid var(--fp-stroke);background:transparent}
+.fp-rpg-layout #practice-list .fp-source-pick,.fp-rpg-layout #knowledge-list .fp-source-pick{padding:8px 4px;gap:5px}
+.fp-rpg-layout .fp-src-title{font-size:13px;white-space:normal;overflow-wrap:normal;flex:1 1 auto}
+.fp-rpg-layout .fp-compact-die{font-size:13px}
+.fp-rpg-layout .fp-compact-die svg{width:19px;height:19px}
+.fp-rpg-layout .fp-source-grade{font-size:11px;background:transparent;border:0}
+.fp-rpg-layout .fp-source-elevate{border-radius:5px;min-width:26px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals{display:flex;flex-direction:column;gap:6px;margin:0}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals-primary,.fp-rpg-layout #rpg-vitals-slot .fp-vitals-secondary{display:flex;flex-wrap:wrap;gap:5px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital{flex:1 1 auto;min-width:58px;max-width:none;min-height:44px;padding:5px 8px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-label{font-size:10px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:20px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-inventory{display:none}
+.fp-rpg-layout .fp-rpg-status{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:10px}
+.fp-rpg-layout .fp-rpg-status input{width:100%;min-height:36px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;padding:7px;font-size:13px}
+.fp-rpg-layout .fp-rpg-status .fp-mana-bar{border:0;padding:0;min-height:34px;font-size:14px;justify-content:flex-start}
+.fp-rpg-layout .fp-rpg-status .fp-mana-bar button{margin-left:auto}
+.fp-rpg-layout .fp-rpg-passives{padding:10px}
+.fp-rpg-layout #rpg-passive-skills .fp-quick-skill{border:0;border-bottom:1px solid var(--fp-stroke);background:transparent;border-radius:0;padding:6px 0;font-size:13px}
+.fp-rpg-layout #rpg-passive-skills summary{cursor:pointer;display:flex;align-items:center;gap:5px;min-height:28px}
+.fp-rpg-layout #rpg-passive-skills .fp-codex-icon{width:20px;height:20px}
+.fp-rpg-layout #rpg-passive-skills p{font-size:12px;line-height:1.5}
+.fp-rpg-layout .fp-rpg-action-area{padding:12px;min-width:0}
+.fp-rpg-layout #sheet-navigation{border-bottom:1px solid var(--fp-stroke);padding-bottom:6px}
+.fp-rpg-layout #sheet-navigation button{border:0;background:transparent;font-weight:650;padding:7px 8px;font-size:12px;box-shadow:none}
+.fp-rpg-layout #sheet-navigation button.active{border-bottom:2px solid var(--fp-gold);color:var(--fp-gold)}
+.fp-rpg-layout #play-talents{padding:0;border:0;background:transparent;margin:0}
+.fp-rpg-layout #play-talents .fp-play-talent-grid{display:block}
+.fp-rpg-layout #play-talents .fp-gear-elements{display:grid;gap:8px}
+.fp-rpg-layout #play-talents .fp-gear-elements>h4{font:normal 17px Georgia,serif;font-size:0}
+.fp-rpg-layout #play-talents .fp-gear-elements>h4:after{content:"Armas e ataques";font:normal 17px Georgia,serif;color:var(--fp-gold)}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements>h4:after{content:"Elementos e conjurações"}
+.fp-rpg-layout:not(.fp-rpg-spells) #play-talents .fp-magic-action,.fp-rpg-layout:not(.fp-rpg-spells) #element-memory-zone,.fp-rpg-layout:not(.fp-rpg-spells) #hemo-details{display:none}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-weapons-action{display:none}
+.fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;max-height:none}
+.fp-rpg-layout #play-talents .fp-magic-action .fp-gear-row{flex:1 1 110px;width:auto}
+.fp-rpg-layout #play-talents .fp-gear-row>.fp-magic-element{min-height:36px;font-size:13px}
+.fp-rpg-layout #equipped-shortcuts{display:grid;gap:3px}
+.fp-rpg-layout .fp-rpg-weapon-head,.fp-rpg-layout #equipped-shortcuts .fp-action-weapon{display:grid;grid-template-columns:minmax(100px,1.3fr) minmax(0,2.2fr);gap:6px;align-items:center}
+.fp-rpg-layout .fp-rpg-weapon-head{grid-template-columns:minmax(100px,1.3fr) repeat(3,minmax(40px,.5fr)) minmax(55px,.7fr);font-size:10px;color:var(--fp-muted);padding:5px 28px 5px 6px}
+.fp-rpg-layout .fp-rpg-weapon-meta{display:grid;grid-template-columns:repeat(3,minmax(40px,.5fr)) minmax(55px,.7fr);gap:4px;align-items:center;font-size:12px}
+.fp-rpg-layout .fp-rpg-weapon-meta svg{width:19px;height:19px}
+.fp-rpg-layout #equipped-shortcuts .fp-action-weapon{min-height:43px;font-size:13px;padding:6px;position:relative}
+.fp-rpg-layout #equipped-shortcuts .fp-gear-mark{position:absolute;right:0;bottom:0}
+.fp-rpg-layout .fp-rpg-weapon-properties{overflow-wrap:anywhere;font-size:11px}
+.fp-rpg-layout #play-skill-panel{padding:8px 0;margin:8px 0 0;border:0;border-top:1px solid var(--fp-stroke);background:transparent}
+.fp-rpg-layout #play-skill-panel>summary{font-size:0}
+.fp-rpg-layout #play-skill-panel>summary:before{content:"Perícias ativas";font:normal 17px Georgia,serif;color:var(--fp-gold)}
+.fp-rpg-layout #play-skill-panel .fp-tiny-tag{font-size:11px}
+.fp-rpg-layout #play-skills{max-height:none;overflow:visible}
+.fp-rpg-layout #play-skills .fp-spellbook-group{display:block}
+.fp-rpg-layout #play-skills .fp-spellbook-row{margin:5px 0}
+.fp-rpg-layout #play-skills .fp-spellbook-row strong{font-size:13px}
+.fp-rpg-layout:not(.fp-rpg-spells) #play-skills [data-skill-context="magic"],.fp-rpg-layout.fp-rpg-spells #play-skills [data-skill-context="general"]{display:none}
+.fp-rpg-layout #rpg-magic-slot{margin-top:7px}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-magic-slot{display:none}
+.fp-rpg-layout #rpg-magic-slot .fp-magic-zoned{padding:9px;font-size:13px}
+.fp-rpg-layout #rpg-magic-slot .fp-magic-horizontal{grid-template-columns:1fr 1fr;gap:8px}
+.fp-rpg-layout #rpg-magic-slot .fp-magic-manifestations{grid-template-columns:1fr}
+.fp-rpg-layout #rpg-magic-slot .fp-magic-manifestation{min-height:34px}
+.fp-rpg-layout #rpg-roll-tools-slot{border-top:1px solid var(--fp-stroke);margin-top:10px;padding:9px 0 5px;display:flex;justify-content:flex-end}
+.fp-rpg-layout #rpg-roll-tools-slot:before{content:"Preparação da rolagem";font:normal 16px Georgia,serif;color:var(--fp-gold);margin-right:auto;align-self:center}
+.fp-rpg-layout #composer-panel{border:0;background:transparent;padding:6px 0 0;box-shadow:none}
+.fp-rpg-layout #composer-panel .fp-panel-heading{display:none}
+.fp-rpg-layout #composer-panel .fp-prepare-title{font-size:21px}
+.fp-rpg-layout #composer-panel .fp-form-field{font-size:12px}
+.fp-rpg-layout #composer-panel .fp-form-field input,.fp-rpg-layout #composer-panel .fp-form-field select{min-height:35px;font-size:13px}
+.fp-rpg-layout .fp-bottom-note{padding:8px;font-size:12px}
+.fp-rpg-layout .fp-roll-jump{display:none}
+.fp-rpg-character:not(.fp-rpg-lore) .fp-identity .fp-fields-identity,.fp-rpg-character:not(.fp-rpg-lore) .fp-identity #race-benefit-panel{display:none}
+.fp-rpg-character #rpg-lore-panel textarea{width:100%;padding:10px;min-height:200px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:8px;resize:vertical}
+@media(max-width:1100px){
+ .fp-rpg-sheet-layout{grid-template-columns:minmax(155px,1fr) minmax(175px,1.1fr) minmax(330px,2.1fr);gap:9px}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:10px}
+ .fp-rpg-layout #attribute-list .fp-compact-die{font-size:19px}
+}
+@media(max-width:900px){
+ .fp-rpg-sheet-layout{grid-template-columns:1fr 1fr;grid-template-areas:"attr attr" "vitals vitals" "know practice" "main main"}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:12px}
+}
+@media(max-width:520px){
+ .fp-rpg-sheet-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"attr" "vitals" "practice" "know" "main";gap:8px}
+ .fp-rpg-layout #attribute-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .fp-rpg-layout #attribute-list .fp-source-item{min-height:94px}
+ .fp-rpg-layout #attribute-list .fp-source-pick{min-height:65px}
+ .fp-rpg-layout #practice-list .fp-source-item,.fp-rpg-layout #knowledge-list .fp-source-item{min-height:42px}
+ .fp-rpg-layout .fp-rpg-status{grid-template-columns:1fr 1fr}
+ .fp-rpg-layout #rpg-magic-slot .fp-magic-horizontal{grid-template-columns:1fr}
+ .fp-rpg-layout .fp-rpg-weapon-head{display:none}
+ .fp-rpg-layout #equipped-shortcuts .fp-action-weapon{grid-template-columns:1fr}
+ .fp-rpg-layout .fp-rpg-weapon-meta{grid-template-columns:repeat(3,auto) 1fr}
+}
