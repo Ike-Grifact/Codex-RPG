@@ -3786,22 +3786,25 @@ function restoreRpgComponents(){
  for(const [node,home] of rpgLayoutHomes){if(home.parentNode){home.after(node);home.remove();}}
  rpgLayoutHomes.clear();
 }
-function updateRpgLayout(active,spell,isPlay){
+function updateRpgLayout(active,spell,isPlay,management){
  const layout=$("rpg-sheet-layout");if(!layout)return;
- if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells");return;}
+ if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells");$("rpg-identity-utilities").hidden=true;$("rpg-gene-evolution").hidden=true;return;}
  const moves=[
   [$("attribute-list").closest(".fp-source-panel"),"rpg-attribute-slot"],
   [$("practice-list").closest(".fp-source-panel"),"rpg-practice-slot"],
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
   [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
   [$("sheet-navigation"),"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
-  [$("mana-resource-zone"),"rpg-mana-slot"],
+  [$("magic-composition-zone"),"rpg-element-composition-slot"],[$("mana-resource-zone"),"rpg-mana-slot"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
-  [$("equipamentos"),"rpg-page-slot"],[$("genetic-view"),"rpg-page-slot"],[$("progressao"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"]
+  [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
+  [$("genetic-view"),"rpg-management-slot"],[$("progressao"),"rpg-gene-evolution-slot"],[$("edit-sheet"),"rpg-gene-review-slot"]
  ];
  for(const [node,slot] of moves)moveRpgComponent(node,$(slot));
- layout.hidden=false;layout.classList.toggle("fp-rpg-secondary",!isPlay);$("rpg-page-slot").hidden=isPlay;document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
+ layout.hidden=false;layout.classList.toggle("fp-rpg-secondary",!isPlay&&!management);layout.classList.toggle("fp-rpg-management",management);
+ $("rpg-page-slot").hidden=isPlay||management;$("rpg-action-area").hidden=!isPlay;$("rpg-management-slot").hidden=!management;$("rpg-identity-utilities").hidden=false;$("rpg-gene-evolution").hidden=false;
+ document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
  $("rpg-conditions").value=state.conditionsText||"";
  $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],state.concept].filter(Boolean).join(" · ");
  $("rpg-no-mana").hidden=!!manaMaximum();
@@ -3813,8 +3816,9 @@ function applySheetPage(){
  const chosen=sheetPage;
  const isEvolve=chosen==="evolution",isInv=chosen==="inventory",isGene=chosen==="genetic",isPlay=chosen==="play"||chosen==="spells";
  const isLore=chosen==="lore",isNotes=chosen==="notes";
- const sessionShell=show&&!NPC_MODE&&!(isEvolve&&editMode);
- updateRpgLayout(sessionShell,chosen==="spells",isPlay);
+ const sessionShell=show&&!NPC_MODE;
+ const management=isGene||isEvolve;
+ updateRpgLayout(sessionShell,chosen==="spells",isPlay,management);
  $("rpg-lore-panel").hidden=!show||!isLore;
  $("rpg-lore-text").value=state.lore||"";
  document.querySelector(".fp-notes-panel").hidden=show&&!isNotes&&!NPC_MODE;
@@ -3824,8 +3828,8 @@ function applySheetPage(){
  $("play-talents").hidden=!show||!isPlay;
  $("play-skill-panel").hidden=!show||!isPlay;
  document.body.classList.toggle("fp-playing",show&&isPlay);
- $("genetic-view").hidden=!show||!isGene;
- $("progressao").hidden=!show||!isEvolve;
+ $("genetic-view").hidden=!show||!(isGene||sessionShell&&isEvolve);
+ $("progressao").hidden=!show||!(isEvolve||sessionShell&&isGene);
  $("pericias").hidden=true; // O catálogo fica na página Codex Genético, não na tela de XP.
  $("equipamentos").hidden=!show||!isInv;
  document.querySelector(".fp-workspace").hidden=!show||!(sessionShell||isPlay||isEvolve&&editMode);
@@ -3838,7 +3842,7 @@ function applySheetPage(){
  }
  syncInventoryPane();
  for(const b of document.querySelectorAll(".fp-rpg-utilities button[data-sheet-page]")){
-  const active=b.hasAttribute("data-open-market")?isInv&&inventoryPane==="shop":b.dataset.sheetPage===chosen;
+  const active=b.hasAttribute("data-open-market")?isInv&&inventoryPane==="shop":b.dataset.sheetPage===chosen||management&&b.dataset.sheetPage==="genetic";
   b.setAttribute("aria-current",active?"page":"false");b.classList.toggle("active",active);
  }
  $("page-subtitle").textContent=isGene?"Explore os caminhos presentes e futuros do seu Codex Genético.":isInv?
@@ -4498,13 +4502,17 @@ function renderGenetic(){
 }
 function openSheetPage(page,focusSkill="",openMarket=false){
  if(!["play","spells","evolution","genetic","inventory","lore","notes"].includes(page)||viewMode!=="sheet")return;
+ const openEvolution=!NPC_MODE&&page==="evolution";
+ if(openEvolution)page="genetic";
+ if(!NPC_MODE&&editMode&&page!=="genetic"&&genePendingCount()){toast("Confirme ou descarte os ajustes de evolução antes de sair da revisão de graus.");return;}
  sheetPage=page;
  if(page==="inventory")inventoryPane=openMarket?"shop":"bag";
  if(focusSkill){geneSelected=focusSkill;geneInspectorOpen=true;geneListOpen=false;}
- if(page!=="evolution"&&editMode)editMode=false;
+ if(editMode&&(NPC_MODE?page!=="evolution":page!=="genetic"))editMode=false;
  render();
  if(page==="genetic")renderGenetic();
- $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
+ if(openEvolution){const panel=$("rpg-gene-evolution");panel.open=true;panel.scrollIntoView?.({behavior:"smooth",block:"nearest"});}
+ else $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
 }
 function prepareElementSkill(id){
  // Domínio Mágico habilita a conjuração; Perícia elemental habilita o elemento.
@@ -4963,10 +4971,10 @@ function renderWizard(){
  editButton.hidden=show;
  editButton.disabled=!!state.pending;
  editButton.setAttribute("aria-pressed",String(editMode));
- editButton.textContent=editMode?"Concluir edição":"Editar ficha";
+ editButton.textContent=NPC_MODE?(editMode?"Concluir edição":"Editar ficha"):(editMode?"Encerrar revisão de graus":"Revisar graus · playtest");
  $("edit-sheet-help").hidden=show||!editMode;
  $("source-grid").classList.toggle("fp-edit-mode",editMode);
- $("xp-shortcut").hidden=show;$("start-wizard").hidden=NPC_MODE;
+ $("xp-shortcut").hidden=show||!NPC_MODE;$("start-wizard").hidden=NPC_MODE;
  $("page-title").innerHTML=show?'Construa seu <span>Aprendiz.</span>':'Ficha de personagem <span>jogável.</span>';
  $("page-subtitle").textContent=show?
   (wizardAdvanced?"Criação avançada: XP e equipamentos em ordem livre.":"Criação guiada: o Codex Genético é o modo principal para Atributos, Conhecimentos, Práticas e Perícias."):
@@ -5278,6 +5286,7 @@ function selectSource(group,k){
   if(!mayThird(source)){toast("Terceira fonte exige uma Perícia pertinente de combinação.");return;}
   draft.third=same(source,draft.third)?null:source;draft.contextOK=false;
  }
+ if(!NPC_MODE&&viewMode==="sheet"&&["inventory","lore","notes"].includes(sheetPage)){sheetPage=draft.mode==="conjuracao"?"spells":"play";applySheetPage();renderOwnedPanel();}
  renderSources();renderComposer();
  if(draft.base&&draft.attribute&&!draft.third)toast("Combinação básica pronta. Revise a preparação antes de rolar.");
 }
@@ -7401,8 +7410,10 @@ function bind(){
  $("edit-sheet").addEventListener("click",()=>{
   if(state.pending){toast("Finalize ou descarte a rolagem antes de editar.");return;}
   if(viewMode!=="sheet")return;
-  editMode=!editMode;sheetPage=editMode?"evolution":"play";draft=freshDraft();render();save();
-  toast(editMode?"Edição ativa: use + ou − para ajustar graus e XP.":"Edição concluída. Selecione fontes para rolar.");
+  if(!NPC_MODE&&editMode&&genePendingCount()){toast("Confirme ou descarte os ajustes antes de encerrar a revisão.");return;}
+  editMode=!editMode;sheetPage=NPC_MODE?(editMode?"evolution":"play"):"genetic";draft=freshDraft();render();save();
+  if(!NPC_MODE){$("rpg-gene-evolution").open=true;renderGenetic();}
+  toast(editMode?(NPC_MODE?"Edição ativa: use + ou − para ajustar graus e XP.":"Revisão de playtest ativa: use os nós do Codex Genético e confirme os ajustes."):"Revisão concluída.");
  });
  $("demo-load").addEventListener("click",()=>{
   if(NPC_MODE){
