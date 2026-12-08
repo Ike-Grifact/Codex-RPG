@@ -3218,3 +3218,5 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-layout #rpg-roll-panel .fp-preview-dice{display:flex!important;flex-wrap:wrap;gap:5px}
 .fp-rpg-layout #rpg-roll-panel .fp-preview-heading{display:flex!important}
 @media(max-width:600px){.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr}.fp-rpg-layout #rpg-tabs-slot button{flex:1 1 auto}}
+
+@media(min-width:761px){.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}}
