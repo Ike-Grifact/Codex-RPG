@@ -8,7 +8,7 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261208-ficha-sessao-6">
+  <link rel="stylesheet" href="./styles.css?v=20261208-ficha-sessao-7">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
@@ -60,7 +60,7 @@
   <section class="fp-player-sheets fp-panel" id="player-sheets" aria-label="Meus personagens">
     <div class="fp-player-sheets-picker">
       <label for="player-sheet-select">MEUS PERSONAGENS</label>
-      <select id="player-sheet-select" aria-label="Selecionar ficha de jogador"></select>
+      <select id="player-sheet-select" aria-label="Selecionar ficha de jogador" aria-describedby="player-sheets-count player-sheets-help" title="Fichas salvas neste navegador. Use Exportar ficha para guardar cópias."></select>
       <small id="player-sheets-count">Carregando fichas locais...</small>
     </div>
     <div class="fp-player-sheets-actions">
@@ -69,7 +69,7 @@
       <button type="button" class="fp-secondary" id="player-sheet-duplicate">Duplicar</button>
       <button type="button" class="fp-secondary fp-danger-button" id="player-sheet-delete" disabled>Excluir ficha</button>
     </div>
-    <p class="fp-player-sheets-help">Cada personagem tem XP, raça, inventário, rolagens e progresso próprios. O salvamento é local neste navegador; use <strong>Exportar ficha</strong> para guardar cópias.</p>
+    <p class="fp-player-sheets-help" id="player-sheets-help">Cada personagem tem XP, raça, inventário, rolagens e progresso próprios. O salvamento é local neste navegador; use <strong>Exportar ficha</strong> para guardar cópias.</p>
   </section>
 
   <section class="fp-wizard fp-panel" id="builder-root" aria-label="Construtor de personagem por etapas">
@@ -94,7 +94,7 @@
   <main class="fp-main" id="full-sheet" hidden>
     <section class="fp-identity fp-panel" aria-label="Identidade do personagem">
       <div class="fp-portrait-wrap">
-        <button type="button" id="portrait-trigger" class="fp-portrait" aria-label="Alterar retrato do personagem">
+        <button type="button" id="portrait-trigger" class="fp-portrait" aria-label="Alterar retrato do personagem" title="Alterar retrato · a imagem é salva apenas neste navegador">
           <img id="portrait-image" src="../assets/codex-logo.svg" alt="Retrato ou emblema do personagem">
           <span class="fp-portrait-overlay">Alterar retrato</span>
         </button>
@@ -103,8 +103,8 @@
       <div class="fp-identity-main">
         <div class="fp-identity-top"><span class="fp-overline">REGISTRO DE PERSONAGEM</span><span class="fp-portrait-hint">A imagem é salva apenas neste navegador</span></div>
         <div class="fp-name-row">
-          <label class="fp-field fp-field-hero">Nome do personagem<input id="char-name" type="text" maxlength="70" placeholder="Seu Aprendiz"></label>
-          <label class="fp-field fp-level-field">Nível <input id="char-level" type="number" min="1" max="20" value="1" readonly title="Alterar nível na área Evolução"></label>
+          <label class="fp-field fp-field-hero"><span class="fp-session-name-label">Nome do personagem</span><input id="char-name" type="text" maxlength="70" placeholder="Seu Aprendiz"></label>
+          <label class="fp-field fp-level-field"><span>Nível</span><input id="char-level" type="number" min="1" max="20" value="1" readonly title="Alterar nível na área Evolução"></label>
         </div>
         <div class="fp-fields fp-fields-identity">
           <label class="fp-field">Conceito / profissão emergente<input id="char-concept" type="text" maxlength="100" placeholder="Quem pretende se tornar?"></label>
