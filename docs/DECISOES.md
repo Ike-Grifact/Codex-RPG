@@ -694,3 +694,7 @@ DEFINIDO — solicitação autoral nesta conversa: restaurar feedback colorido d
 
 ## 08/12/2026 — Elevação pelos ícones de dados
 **DEFINIDO — solicitação autoral:** retirar botão separado Elevar +1G do rolador; clicar diretamente no ícone agregado do tipo de dado para elevar uma fonte pertinente em 1 Grau por 1 Coragem. **Interpretação operacional:** quando duas fontes compartilham o mesmo tipo, selecionar a que oferece a melhor pilha pelo critério já existente; clicar novamente em um grupo da fonte elevada cancela; clicar em outro grupo elegível troca a fonte, sem acumular custo. Não elevar equipamentos ou ultrapassar limites. Preserva seleção individual após o sorteio, Manter +1 e cálculos de magia sem alterações.
+
+
+## 08/12/2026 — Clareza do controle de retenção
+**DEFINIDO — solicitação autoral:** acrescentar ícone de dado ao benefício Manter +1 no rolador; separar visualmente o custo de 1 Coragem. Ajuste exclusivamente visual, sem alterar retenção, elevação ou magia.

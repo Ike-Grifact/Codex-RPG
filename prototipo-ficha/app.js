@@ -5579,7 +5579,8 @@ function compactElevationDice(pool){
 function compactCourageControls(){
  const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
  const keepBlocked=spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1);
- const keep='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(keepBlocked?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
+ const keep='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(keepBlocked?' disabled':'')+' aria-label="Manter mais um dado por 1 Coragem" title="Manter um dado adicional por 1 Coragem">'+
+  '<span class="fp-keep-benefit">Manter +1 <span class="fp-keep-die">'+dieIcon(12)+'</span></span><span class="fp-keep-cost">'+codexIcon("status-coragem")+'<small>1</small></span></button>';
  return '<div class="fp-source-roll-controls fp-compact-courage-controls">'+keep+'</div>';
 }
 function renderSourceRollControls(){
