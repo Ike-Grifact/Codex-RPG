@@ -651,3 +651,7 @@ Implementado em branch: nova arquitetura, navegação e campos locais; testes de
 
 ## 08/12/2026 — Feedback rúnico e organização da ficha jogável
 IMPLEMENTADO NA BRANCH, validação de navegador pendente: prévia individual por tipo de dado com cores existentes, Vantagem Extrema +2E (sem duplicar Manejo Perfeito), aba Minhas Perícias, composição abaixo dos elementos, memorização e Mana Primordial junto das passivas/Domínio Mágico, cargas de focos existentes, campos textuais persistentes de condições, desvantagens, Bênção, Aflição, Trauma e demais efeitos. Estes campos são registro manual e não aplicam modificadores automaticamente. DE deslocada da preparação à resolução de testes comuns; Retirar Cravar e Mãos Leves conservam procedimento específico. Opções de peso/munição/contexto na zona de ações. NPC preserva compositor. Sem alterar Foundry ou regras de carga.
+
+
+## 08/12/2026 — Pilha compacta no rolador do jogador
+IMPLEMENTADO: reutiliza compactDiceCounts/compactSourceDice sobre a pilha efetiva calculada por buildPool. Um ícone e quantidade por tipo, com cores originais e nome do tipo acessível; sem nomes de Aptidões ou equipamentos na prévia. Elevação continua nas Aptidões. Dados sorteados, retenção individual, origem, faces rúnicas, histórico e fluxo NPC permanecem intactos. Validação isolada da contagem e sintaxe; E2E e inspeção visual pendentes.
