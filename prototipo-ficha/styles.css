@@ -3195,3 +3195,28 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 }
 
 .fp-rpg-layout .fp-history-die.is-discarded{opacity:.65;border-style:dashed}.fp-rpg-layout .fp-history-die small{grid-column:1/-1;font-size:9px;text-align:center;color:var(--fp-muted)}
+
+/* 08/12/2026 — ficha: feedback e recursos contextuais */
+.fp-rpg-layout #rpg-memory-slot #element-memory-zone:not([hidden]){display:block!important;margin-top:8px}
+.fp-rpg-layout #rpg-mana-domain:not([hidden]){margin-top:8px;border-top:1px solid var(--fp-stroke);padding-top:8px}
+#rpg-mana-domain h4,.fp-rpg-focus-resources h4{color:var(--fp-gold);margin:0 0 5px;font-size:13px}
+.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr 1.4fr;align-items:start}
+.fp-rpg-status-expanded>div:first-child input+input{margin-top:5px}
+.fp-rpg-effects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+.fp-rpg-effects-grid label{font-size:11px;color:var(--fp-muted);min-width:0}
+.fp-rpg-effects-grid label input{display:block;box-sizing:border-box;margin-top:2px}
+.fp-rpg-layout.fp-rpg-skills #play-talents .fp-gear-elements{display:none}
+.fp-rpg-layout.fp-rpg-skills #play-skills [data-skill-context]{display:flex}
+#rpg-pericias-slot:empty{display:none}
+#rpg-pericias-slot:not(:empty){margin-top:8px}
+.fp-rpg-focus-resources,.fp-rpg-contextual-roll{padding:8px;border:1px solid var(--fp-stroke);border-radius:7px;margin-top:6px}
+.fp-rpg-focus-resources[hidden],.fp-rpg-contextual-roll[hidden],#rpg-mana-domain[hidden]{display:none!important}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-focus-resources{display:none!important}
+.fp-focus-resource{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;padding:4px 0}
+.fp-focus-resource>span:first-child{flex:1;min-width:0}
+.fp-pool-die.fp-die-d4{color:var(--fp-d4)}.fp-pool-die.fp-die-d6{color:var(--fp-d6)}.fp-pool-die.fp-die-d10{color:var(--fp-d10)}.fp-pool-die.fp-die-d12{color:var(--fp-d12)}.fp-pool-die.fp-die-d20{color:var(--fp-d20)}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice{display:flex!important;flex-wrap:wrap;gap:5px}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-heading{display:flex!important}
+@media(max-width:600px){.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr}.fp-rpg-layout #rpg-tabs-slot button{flex:1 1 auto}}
+
+@media(min-width:761px){.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}}
