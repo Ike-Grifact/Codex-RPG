@@ -690,3 +690,7 @@ DEFINIDO — solicitação autoral nesta conversa: restaurar feedback colorido d
 
 ## 08/12/2026 — Fechamento visual do painel de efeitos
 **DEFINIDO — solicitação autoral:** trocar a seleção por chips por um seletor único de adição, semelhante ao de Vantagens e Desvantagens. Cada efeito selecionado aparece em uma linha com ajuste −1/+1; efeitos distintos permanecem simultâneos. Ao chegar a zero, remove-se a linha e o efeito volta ao seletor (interpretação operacional). Nenhuma regra de intensidade, dados, duração ou Saúde alterada. Autor considera o redesign bom por hora; lógica de magia incorreta será revisada em segunda etapa, fora deste ajuste.
+
+
+## 08/12/2026 — Elevação pelos ícones de dados
+**DEFINIDO — solicitação autoral:** retirar botão separado Elevar +1G do rolador; clicar diretamente no ícone agregado do tipo de dado para elevar uma fonte pertinente em 1 Grau por 1 Coragem. **Interpretação operacional:** quando duas fontes compartilham o mesmo tipo, selecionar a que oferece a melhor pilha pelo critério já existente; clicar novamente em um grupo da fonte elevada cancela; clicar em outro grupo elegível troca a fonte, sem acumular custo. Não elevar equipamentos ou ultrapassar limites. Preserva seleção individual após o sorteio, Manter +1 e cálculos de magia sem alterações.
