@@ -7,7 +7,7 @@ const extract=name=>{
  assert.ok(start>=0&&end>start,name);
  return source.slice(start,end);
 };
-const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","mentalPsychicComposition","psychicInfluencePair","modularMagic","magicAdditionIssue"];
+const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","psychicInfluencePair","modularMagic","magicAdditionIssue"];
 const functions=names.map(extract).join("\n");
 function harness(race="lucker_puro"){
  return new Function("race",`
@@ -19,7 +19,7 @@ function harness(race="lucker_puro"){
  const focusMatches=()=>false;
  let draft={mode:"conjuracao",base:{group:"practice",key:"armas_conjuracao"},magicComponents:[{element:"psiquico",level:2,name:"Mentalismo"}],magicFocusUse:{},magicPredominance:{},magicPrimordial:0};
  ${functions}
- return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,psychicInfluencePair,modularMagic,magicAdditionIssue};
+ return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,recoverTurnMana,psychicInfluencePair,modularMagic,magicAdditionIssue};
  `)(race);
 }
 test("Mana racial, G6 e aumento de capacidade sem recarga indevida",()=>{
@@ -116,4 +116,29 @@ test("Predominância e Elemento Primordial são independentes",()=>{
  m=h.modularMagic();assert.equal(m.predominanceBonus,1);assert.equal(m.turns,2);
  h.draft.magicComponents=h.draft.magicComponents.slice(0,1);
  assert.equal(h.modularMagic().turns,0);
+});
+
+test("Recuperação de turno próprio é parcial e não ocorre sem confirmação",()=>{
+ const h=harness();
+ h.setPrimordialMana(0);
+ assert.equal(h.recoverTurnMana(false),0);
+ assert.equal(h.manaAvailable(),0);
+ assert.equal(h.recoverTurnMana(true),1);
+ assert.equal(h.manaAvailable(),1);
+ assert.equal(h.recoverTurnMana(true),1);
+ assert.equal(h.recoverTurnMana(true),0);
+});
+test("Modificadores fixos de Predominância e condição usam a mesma função da resolução",()=>{
+ const fn=new Function(`
+ const SITUATIONS={normal:["Normal",0,0],vantagem:["Vantagem",0,1],desvantagem:["Desvantagem",0,-1],absoluta:["Absoluta",1,0],desv_absoluta:["Desvantagem absoluta",-1,0]};
+ const ownsSkill=()=>false,skillReq=()=>false,projectileFamily=()=>null,affinity=()=>0,equipmentWeight=()=>null;
+ ${extract("fixedRollModifiers")}
+ return fixedRollModifiers;
+ `)();
+ const health={e:0,a:0,p:0},p={mode:"conjuracao",base:{group:"practice",key:"armas_conjuracao"},opts:{situation:"absoluta",magicModular:{predominanceBonus:1,shadowBonus:0}}};
+ assert.equal(fn(p,health,null,[]).fixedE,1);
+ assert.equal(fn(p,health,null,[]).fixedA,1);
+ p.opts.situation="vantagem";assert.equal(fn(p,health,null,[]).fixedA,1);
+ p.opts.situation="desv_absoluta";assert.equal(fn(p,health,null,[]).fixedE,-1);
+ p.opts.situation="desvantagem";assert.equal(fn(p,health,null,[]).fixedA,0);
 });

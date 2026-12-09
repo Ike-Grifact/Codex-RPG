@@ -3327,3 +3327,5 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 #rpg-action-situation{width:100%;min-height:32px;box-sizing:border-box;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:inherit;padding:4px 6px;margin-bottom:5px}
 #rpg-action-situation:is([data-situation="vantagem"],[data-situation="absoluta"],[data-situation="extrema"]){color:var(--fp-e)}
 #rpg-action-situation:is([data-situation="desvantagem"],[data-situation="desv_absoluta"],[data-situation="sorte"]){color:var(--fp-p)}
+
+#rpg-environment-resources[hidden]{display:none!important}

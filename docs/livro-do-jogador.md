@@ -1215,7 +1215,7 @@ O foco do elemento habilitado pode permanecer no inventário, sem precisar estar
 
 Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Trevas é o Item Obscuro, disponível por 20 VT. A Pedra da Alma contém a parte da alma correspondente à Psique e serve de foco para ambos os elementos. Psique pode ser conjurada sem foco físico, consumindo Mana Primordial igual ao nível de suas manifestações.
 
-#### Predominância Elemental — Elemento Primordial
+#### Predominância Elemental e Elemento Primordial
 
 Predominância Elemental e Elemento Primordial são benefícios distintos, confirmados pelo Narrador: a Predominância concede +1A na rolagem do elemento correspondente; o Elemento Primordial serve como foco ambiental compatível e adianta 1 turno da conjuração. Nenhum acrescenta Mana à reserva pessoal.
 
@@ -3690,7 +3690,7 @@ Use este resumo para recordar procedimentos durante a partida. As regras complet
 
 **Durabilidade.** Armas e escudos físicos G1: Leves 2, Médios 3, Pesados 4; Resistente +2 ao máximo. Desgaste comum de armas não é automático; o procedimento exato ainda está em revisão.
 
-**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas físicas e cargas do Elemento Primordial podem acelerar conforme as regras atuais; custo-base e piso de G5 em revisão.
+**Conjuração.** G1 e G2 instantâneos; G3: 2 turnos; G4: 3 turnos; G5: 2, 4 ou 6 conforme intensidade. Cargas de foco e o redutor de 1 turno do Elemento Primordial podem acelerar conforme as regras atuais; custo-base e piso de G5 em revisão.
 
 **Descanso.** Curto: 1 hora, sem recuperação natural de Vida ou Coragem. Longo: 8 horas, com pelo menos 6 horas de sono. Consulte tratamento, alimentação, água e reparos.
 

@@ -3601,6 +3601,12 @@ function setPrimordialMana(amount,s=state){
  s.primordialManaCapacity=manaMaximum(s);
  s.primordialMana=clamp(Math.floor(Number(amount)||0),0,s.primordialManaCapacity);
 }
+function recoverTurnMana(confirmed,s=state){
+ if(!confirmed||!manaMaximum(s))return 0;
+ const before=manaAvailable(s);
+ setPrimordialMana(before+1,s);
+ return manaAvailable(s)-before;
+}
 function mentalPsychicComposition(plan=draft){
  return plan.mode==="conjuracao"&&plan.magicComponents?.some(c=>c.element==="psiquico"&&["Mentalismo","Ilusão"].includes(c.name)&&c.level===2);
 }
@@ -3780,7 +3786,7 @@ function renderMagicZone(){
  const domain=$("rpg-mana-domain");if(domain)domain.hidden=!recovery;
  const focusRoot=$("rpg-focus-resources");if(focusRoot){const foci=state.items.filter(it=>it.type==="foco");focusRoot.hidden=NPC_MODE||!foci.length;focusRoot.innerHTML=foci.length?'<h4>Itens de foco</h4>'+foci.map(it=>'<div class="fp-focus-resource"><span>'+esc(it.name)+'</span><span class="fp-mana-inline">'+codexIcon("status-mana")+' <strong>'+Number(it.focusCharges??focusCapacity(it))+'/'+focusCapacity(it)+'</strong></span><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" title="Registre a recuperação somente quando cumprir o intervalo da regra"'+(isSoulStone(it)||state.pending||editMode||(it.focusCharges??focusCapacity(it))>=focusCapacity(it)?' disabled':'')+'>+1</button></div>').join(""):"";}
  const envRoot=$("rpg-environment-resources");
- if(envRoot){const elements=[...new Set([draft.magicElement,...(draft.magicComponents||[]).map(c=>c.element)])];const known=magicKnownElements();const markup=active?magicEnvironmentMarkup(elements,el=>known.find(([id])=>id===el)?.[1]||el):"";envRoot.hidden=!markup;envRoot.innerHTML=markup?'<h4>Ambiente</h4>'+markup+'<small>Confirme com o Narrador.</small>':"";}
+ if(envRoot){const elements=[...new Set([draft.magicElement,...(draft.magicComponents||[]).map(c=>c.element)])];const known=magicKnownElements();const markup=active&&viewMode==="sheet"&&!NPC_MODE?magicEnvironmentMarkup(elements,el=>known.find(([id])=>id===el)?.[1]||el):"";envRoot.hidden=!markup;envRoot.innerHTML=markup?'<h4>Ambiente</h4>'+markup+'<small>Confirme com o Narrador.</small>':"";}
  if(focusRoot&&active&&viewMode==="sheet"&&!NPC_MODE){const elements=[...new Set([draft.magicElement,...(draft.magicComponents||[]).map(c=>c.element)])];const options=magicFocusMarkup(elements);if(options){focusRoot.hidden=false;focusRoot.innerHTML+='<div class="fp-magic-config">'+options+'</div>';}}
  root.hidden=!active;
  root.innerHTML=active?magicComposerFields():"";
@@ -5894,7 +5900,7 @@ function score(){
  const freeElementEffect=p.mode==="conjuracao"&&item?.type==="foco"
   &&ownsSkill("criar-item-foco-magia")&&!!elementSkill&&ownsSkill(elementSkill);
  // v0.69: Barulhenta sempre concede +1P passivo, inclusive no crítico.
- const pBonus=properties.includes("Barulhenta")?1:0;
+
  // Perfurante de arma de fogo é passivo se a arma possui a propriedade.
  const passivePiercing=!!(item?.equipped&&item.firearm&&properties.includes("Perfurante"));
 
@@ -6061,7 +6067,7 @@ function renderPending(){
  const magicWait=p.opts.magicElement&&!p.opts.magicTimeConfirmed?
    '<div class="fp-alert"><strong>Conjuração em preparação.</strong> Os dados já foram rolados e os símbolos são conhecidos. Pavor mantido oferece ao inimigo oportunidade de revidar, fugir ou tentar interromper, conforme o Narrador; não é cancelamento automático.</div>'+
    '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">'+(p.opts.magicModular?'Avançar 1 turno resolvido · '+p.opts.magicRemainingTurns+' restante(s)':'Preparação concluída')+'</button>':"";
- const magicSummary=p.opts.magicModular?'<div class="fp-alert"><strong>Conjuração modular · Nv. '+p.opts.magicModular.level+'</strong><p>'+p.opts.magicModular.components.map(c=>esc(c.element+' · '+c.name+' Nv. '+c.level)).join(' + ')+'</p><p>Preparação restante: '+p.opts.magicRemainingTurns+' turno(s). Mana Primordial consumida: '+p.opts.magicModular.spent+' · Mana Elemental consumida: '+p.opts.magicModular.focusSpent+(p.opts.magicModular.predominanceRows?.length?' · Mana ambiental utilizada: '+p.opts.magicModular.environment+' · Predominância (+1A)':'')+'. Efeitos específicos em revisão: resolução manual.</p></div>':p.opts.magicElement?
+ const magicSummary=p.opts.magicModular?'<div class="fp-alert"><strong>Conjuração modular · Nv. '+p.opts.magicModular.level+'</strong><p>'+p.opts.magicModular.components.map(c=>esc(c.element+' · '+c.name+' Nv. '+c.level)).join(' + ')+'</p><p>Preparação restante: '+p.opts.magicRemainingTurns+' turno(s). Mana Primordial consumida: '+p.opts.magicModular.spent+' · Mana Elemental consumida: '+p.opts.magicModular.focusSpent+(p.opts.magicModular.predominanceBonus?' · Predominância (+1A)':'')+(p.opts.magicModular.environment?' · Aceleração ambiental: −'+p.opts.magicModular.environment+' turno(s)':'')+'. Efeitos específicos em revisão: resolução manual.</p></div>':p.opts.magicElement?
   '<div class="fp-alert"><strong>Conjuração: '+esc(magicKnownElements().find(([id])=>id===p.opts.magicElement)?.[1]||p.opts.magicElement)+' G'+p.opts.magicGrade+
   '</strong> '+(p.opts.magicSecondElement?" + "+esc(magicKnownElements().find(([id])=>id===p.opts.magicSecondElement)?.[1]||p.opts.magicSecondElement):"")+
   ' · '+magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement)+' turno(s) · '+(p.opts.magicCharges||0)+
@@ -6201,7 +6207,7 @@ function finalize(){
  // Uma conjuração vinculada consome a oportunidade também quando neutralizada pelo Escudo de Sangue.
  if(s.hemomancyLinked)state.hemomancy.directLifeResolved=true;
  if(removalSuccess)removalShield.embeddedWeapon=""; // Remover −2E e massa extra somente após sucesso
- if(p.opts.recoverManaOnFinalize&&manaMaximum()){const before=manaAvailable();setPrimordialMana(before+1);state.history[0].manaRecovered=manaAvailable()-before;}
+ state.history[0].manaRecovered=recoverTurnMana(p.opts.recoverManaOnFinalize);
  state.history=state.history.slice(0,20);state.pending=null;save();render();
  if(rpgSessionAvailable()){setRpgPanel("roll",false);setRpgPanel("history",true);}
  toast(p.shieldThrowId?(s.shieldThrowOutcome?.returned?
