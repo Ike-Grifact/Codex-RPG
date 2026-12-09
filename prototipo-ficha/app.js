@@ -3928,7 +3928,7 @@ function magicFocusMarkup(element){
   const accel=Math.max(0,Math.min(n,Number(draft.magicFocusAcceleration?.[it.id])||0));
   const icon=codexSkillIcon(element);
   return '<div class="fp-magic-focus-line" style="flex-wrap:wrap"><span class="fp-magic-focus-name"><span class="fp-focus-element-icon">'+icon+'</span><strong>'+esc(it.name)+' · '+cap+'/'+max+' cargas</strong></span><select data-magic-field="modularFocus" data-id="'+esc(it.id)+'" aria-label="Cargas investidas de '+esc(it.name)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Só fonte (0 carga)':x+' carga(s) investida(s)')+'</option>').join("")+'</select><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" aria-label="Recuperar uma carga de '+esc(it.name)+'" title="Registre apenas após cumprir o intervalo de recuperação"'+(isSoulStone(it)||cap>=max?' disabled':'')+'>+1</button>'+
-  (n>0?'<label><small>Das cargas investidas, acelerar com </small><select data-magic-field="modularFocusAcceleration" data-id="'+esc(it.id)+'" aria-label="Cargas para acelerar">'+Array.from({length:n+1},(_,i)=>'<option value="'+i+'"'+(i===accel?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Investimento no elemento: '+(n-accel)+' (efeitos específicos sob arbitragem)</small>':"")+'</div>';
+  (n>0?'<label><small>Das cargas investidas, acelerar com </small><select data-magic-field="modularFocusAcceleration" data-id="'+esc(it.id)+'" aria-label="Cargas para acelerar">'+Array.from({length:n+1},(_,i)=>'<option value="'+i+'"'+(i===accel?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Amplificação / aplicação elemental: '+(n-accel)+' (efeitos específicos sob arbitragem)</small>':"")+'</div>';
  }).join("");
 }
 function magicConversionMarkup(element){
@@ -3957,10 +3957,11 @@ function magicComposerFields(){
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+(draft.third?.key==="inteligencia")+'">'+(draft.third?.key==="inteligencia"?'Retirar Inteligência':'+ Inteligência complementar')+'</button>':"";
  return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
  (!docked&&predominance?'<div class="fp-magic-environment-line">'+predominance+'</div>':"")+
- (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis com '+esc(name(chosen))+'">'+foci+'</div>':"")+
- magicConversionMarkup(chosen)+
  '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section>'+
  (docked?'<div id="magic-active-skills-slot" class="fp-magic-active-skills"></div>':"")+'</div>'+
+  (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis com '+esc(name(chosen))+'">'+foci+'</div>':"")+
+ magicConversionMarkup(chosen)+
+ '<small>Para invocações, escudos e efeitos de concentração, registre a Mana comprometida separadamente. Sustentação ainda é manual.</small>'+
  '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'/'+m.maxLevel+'</strong></div><div><small>'+attributeName+'</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.level+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de '+attributeName+'</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
  ((m.base||m.conversion||m.primordial)?'<small>Mana obrigatória: '+m.base+' · Convertida: '+m.conversion+' · Aceleração: '+m.primordial+'</small>':"")+
  (m.environment?'<small>Elemento Primordial: −1 turno</small>':"")+
