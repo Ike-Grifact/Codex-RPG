@@ -433,3 +433,6 @@ PARCIALMENTE IMPLEMENTADO: pilha extraordinária, prioridade de fontes, saldo e 
 
 ## 08/12/2026 — Correção ambiental
 DEFINIDO: +1A da Predominância, −1 turno do Elemento Primordial. Substitui o registro de 07/12. PENDENTE: empilhamento de benefícios em misturas, sustentação e validação da recuperação por turno próprio, sem automatizar contagem de turnos.
+
+## 08/12/2026 — Antecipar de aceleração
+EXPERIMENTAL: +1A por conjuração quando Mana Primordial pessoal extra acelera efetivamente, sem duplicar Vantagem/Predominância. Seletor ambiental exclusivo por elemento em teste. PENDENTE: confirmar se autor também deseja +1A do Elemento Primordial ambiental e se o bônus deve escalar por Mana. Preservado custo-base de Psique.

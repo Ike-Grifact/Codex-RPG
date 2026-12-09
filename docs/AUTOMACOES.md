@@ -685,3 +685,6 @@ IMPLEMENTADO NA BRANCH DE PRÉVIA: controles ambientais independentes, redutor f
 
 ## 08/12/2026 — Correção de publicação e regressão da prévia
 Render permanecia no commit e275302 (PR #296), embora a branch tivesse f61ed5e. O run 48193361823 falhou procurando botão antigo de elevação removido pelo redesign. Atualizados os testes para o rolador por grupos de dados, compositor inline, resumo atual, condições e controles ambientais independentes. Cache de CSS e JS versionado como 20261208-conjuracao-ambiente-3. Incluídos testes isolados de conjuração no workflow. Sem alterações na main; validação completa depende do novo run e da implantação.
+
+## 08/12/2026 — Compositor compacto
+IMPLEMENTADO na branch de prévia: seletor ambiental, foco filtrado, Perícias ativas reais movidas para o compositor, resumo e preparação abaixo, contador de Mana, Condições simplificado (notas preservadas), hipótese de +1A de aceleração. Testes isolados e E2E atualizados, aguardando execução completa e publicação.

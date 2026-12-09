@@ -142,3 +142,21 @@ test("Modificadores fixos de Predominância e condição usam a mesma função d
  p.opts.situation="desv_absoluta";assert.equal(fn(p,health,null,[]).fixedE,-1);
  p.opts.situation="desvantagem";assert.equal(fn(p,health,null,[]).fixedA,0);
 });
+
+test("Mana Primordial de aceleração concede +1A experimental por conjuração, não por carga",()=>{
+ const h=harness();h.draft.magicComponents=Array.from({length:4},()=>({element:"fogo",level:1,name:"Queimar"}));
+ let m=h.modularMagic();assert.equal(m.primordialBonus,0);assert.equal(m.magicAnticipateBonus,0);assert.equal(m.base,1);
+ h.draft.magicPrimordial=1;m=h.modularMagic();assert.equal(m.primordial,1);assert.equal(m.turns,2);assert.equal(m.magicAnticipateBonus,1);
+ h.draft.magicPredominance={fogo:0};assert.equal(h.modularMagic().magicAnticipateBonus,1);
+ h.draft.magicPrimordial=0;h.draft.magicPredominance={};h.draft.magicEnvironmental={fogo:true};
+ m=h.modularMagic();assert.equal(m.turns,2);assert.equal(m.magicAnticipateBonus,0);
+ h.draft.magicComponents=[{element:"psiquico",level:2,name:"Mentalismo"}];h.draft.magicPrimordial=2;
+ m=h.modularMagic();assert.equal(m.primordial,0);assert.equal(m.magicAnticipateBonus,0);
+});
+test("Seletor de ambiente substitui a opção anterior no mesmo elemento",()=>{
+ const set=new Function(extract("setMagicEnvironment")+";return setMagicEnvironment")(),p={};
+ set(p,"fogo","predominance");assert.equal(Object.hasOwn(p.magicPredominance,"fogo"),true);
+ set(p,"fogo","primordial");assert.equal(Object.hasOwn(p.magicPredominance,"fogo"),false);assert.equal(p.magicEnvironmental.fogo,true);
+ set(p,"fogo","none");assert.equal(Object.hasOwn(p.magicEnvironmental,"fogo"),false);
+ set(p,"psiquico","primordial");assert.equal(Object.hasOwn(p.magicEnvironmental,"psiquico"),false);
+});
