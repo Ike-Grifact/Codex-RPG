@@ -790,3 +790,7 @@ Preferência autoral de interface: clicar na Perícia de Armas correspondente à
 **IMPLEMENTADO:** Vida = 4 + Vigor efetivo + piso(Força efetiva/2); efetivo = Grau adquirido + conversões permanentes em d20. Sem duplicação; a mesma contribuição alimenta as faixas de Saúde. DE progressiva preservada. Substitui o playtest de Vida ×2. Atualizar cache do criador e comparador; validação pontual e revisão de navegador separadas. Foundry preservado.
 
 **Validação isolada:** 2.197 combinações legais de Graus de Força, Vigor e Agilidade e conversões em d20 verificadas nas funções reais: Vida, soma das faixas de Saúde e DE progressiva sem falhas. Exemplos humanoide e Runa Espinhos preservados. Suíte integral e navegador não executados.
+
+
+## 09/12/2026 — Seletor de raça e herança em Identidade
+**IMPLEMENTADO:** menu do criador com seis raças, Humano Arcano/Humano Híbrido separados da escolha de herança. A escolha pendente é persistida no rascunho, sem alterar a raça efetiva até a confirmação. Bloqueio de avanço guiado/avançado e conclusão enquanto pendente. IDs antigos e compras preservados. Nomes de variantes atualizados no editor direto de conflitos. **Validação isolada:** 32 verificações das funções de seleção, troca, benefícios, custos, nomes, cancelamento e reabertura da herança; sintaxe e guardas de avanço conferidas. Teste visual e E2E de persistência no navegador não executados.
