@@ -463,3 +463,8 @@ PENDENTE: homologar nomes Rarefação/Oposição, +1 turno/−1A, acúmulos e ca
 
 
 09/12/2026 — Resolvida a pendência da fórmula de Integridade do Escudo Arcano: E + piso(T/2), separada da armadura. Nível sem acréscimo da Perícia. Restam precedência/desgaste no comparador, gatilhos elementais e validação de navegador; não reabrir a fórmula. Registros antigos preservados.
+
+
+## 09/12/2026 — Painel de concentração e Ocultação
+**DEFINIDO — decisão autoral:** Ocultação (Trevas Nv. 1) converte 1 Êxito do atacante em 1 Temor (−1E, +1T) ao ser atacado; concede Vantagem Absoluta (+1E) em rolagens de Furtividade. Escudo de Trevas conserva Integridade própria, sem absorção de dano físico na ausência de Psique. Exibir Integridade atual/máxima separada da armadura; DE alcançável (E+T residual), distinta da Integridade do Escudo (E+piso(T/2)). Painel genérico de concentração/conjuração: Quebrar concentração e −1 Integridade quando aplicável; retirar o formulário manual de ruptura, sem revogar os gatilhos de interrupção vigentes. Controles usam suas fórmulas aprovadas, não a do Escudo Arcano.
+Pendências operacionais: validação visual, comparador de ataques e aplicação de CC ao alvo, incluindo dano híbrido. Não reabrir a regra de Ocultação nem a fórmula do Escudo.

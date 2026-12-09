@@ -2478,7 +2478,7 @@ Em revisão: ordem e repetição da conversão, purificação, recuperação de 
 
 | Nível | Manifestação | Aplicação |
 |---:|---|---|
-| 1 | Ocultação | Ocultar ou aplicar sombra. |
+| 1 | Ocultação | Ao ser atacado, converta 1 Êxito do atacante em 1 Temor (−1E, +1T). Vantagem Absoluta (+1E) nas rolagens de Furtividade. |
 | 2 | Amplificação Sinistra | +1T antes da DE. |
 | 3 | Divisão das Sombras | +2T e dois alvos. |
 | 4 | Aflição | Reduzir Atributos. |

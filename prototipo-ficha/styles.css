@@ -3490,3 +3490,8 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 #fp-magic-technique-dialog .fp-technique-element-mark{position:absolute;right:2px;bottom:1px;font-size:10px;line-height:1;color:var(--fp-gold)}
 #fp-magic-technique-dialog .fp-technique-elements>small{font-size:11px;color:var(--fp-muted)}
 #fp-magic-technique-dialog .fp-technique-focus{padding-top:5px}
+
+/* Indicador de Escudo Arcano: não usar small, ocultado no HUD compacto. */
+#fp-concentration-integrity{max-width:100%;flex-wrap:wrap;justify-content:center;line-height:1.2}
+#fp-concentration-integrity .fp-arcane-integrity{display:inline-block;font-size:11px;font-weight:600;white-space:nowrap;color:var(--fp-gold)}
+.fp-concentration-integrity-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
