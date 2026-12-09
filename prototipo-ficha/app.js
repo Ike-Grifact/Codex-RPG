@@ -4169,7 +4169,7 @@ function rpgHistoryMarkup(rows){
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (x.resolutionMode||n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+(x.resolutionMode&&x.resolutionMode!=="known"?" alcançável":" / "+n(x.de))+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
-   (x.comparisonPending?'<p class="fp-history-active-elements">Comparação posterior pelo Narrador.'+(x.damagePotential?' Dano potencial: '+n(x.damagePotential)+' (se acertar).':"")+'</p>':"")+
+   (x.comparisonPending?'<p class="fp-history-active-elements">Comparação posterior pelo Narrador.'+(x.damagePotential?' Dano potencial: '+n(x.damagePotential)+' (se acertar).':"")+(x.declaredCharacteristics?.length?' Efeitos declarados: '+esc(x.declaredCharacteristics.join(", "))+'.':"")+'</p>':"")+
    (x.arcaneShieldIntegrity!=null?'<p class="fp-history-active-elements">Integridade temporária do Escudo Arcano: '+n(x.arcaneShieldIntegrity)+'</p>':"")+
    (x.magicModular?'<p class="fp-history-active-elements">Conjuração: '+n(x.magicTotalTurns??(n(x.magicModular.turns)+1))+' turno(s) no total · '+n(x.magicPreparationTurns??x.magicModular.turns)+' de espera · Narrador controla a conclusão.</p>':"")+
    (Array.isArray(x.magicModular?.activeElements)?'<p class="fp-history-active-elements">Elementos ativos: '+esc(x.magicModular.activeElements.map(id=>id==="psiquico"?"Psique":ELEMENT_SKILLS.find(([key])=>key===id)?.[1]||id).join(" · "))+'</p>':"")+
@@ -6467,6 +6467,7 @@ function renderPending(){
   ' ('+(s.health.e?s.health.e+'E ':'')+(s.health.a?s.health.a+'A ':'')+(s.health.p?'+'+s.health.p+'P':'')+
   '). Custo total: '+cost+' Coragem ('+s.prepaidCourage+' já pagas; '+s.remainingCourageCost+' restantes na ficha isolada).</p>'+dice+controls+
  (s.dice.length?stats:"<p class=\"fp-caption\" style=\"margin-top:10px\">Clique nos dados que deseja manter. Só eles geram símbolos.</p>")+
+ (p.opts.shieldRaise&&s.dice.length?'<div class="fp-alert"><strong>Integridade simbólica do escudo físico: '+(s.E+s.P)+'</strong> · regra própria de Levantar Escudo.</div>':"")+
  (p.opts.magicModular?.shield&&s.dice.length?'<div class="fp-alert"><strong>Integridade temporária do Escudo Arcano: '+arcaneShieldIntegrity(s)+'</strong> · '+s.E+' Êxito(s) + '+Math.floor(s.P/2)+' por pares de Temor. '+(s.P%2?'A fração de ½ é descartada. ':"")+'O Temor residual mantém seus riscos. '+"Será registrada ao finalizar."+'</div>':"")+
  s.errors.filter(x=>x!=="Selecione os dados que deseja manter.").map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  (!s.dice.length?'<div class="fp-alert">Selecione os dados que deseja manter.</div>':"")+
@@ -6499,11 +6500,11 @@ function finalize(){
   thrownShield.shieldFallCase=s.shieldThrowOutcome.where;
   thrownShield.shieldFallMeters=s.shieldThrowOutcome.distance;
  }
- state.history.unshift({date:new Date().toISOString(),name,outcome:s.outcome,de:s.resolutionMode==="known"?p.opts.de:null,resolutionMode:s.resolutionMode,comparisonPending:s.comparisonPending,damagePotential:s.damagePotential,declaredCharacteristics:[p.characteristic,p.secondCharacteristic].filter(Boolean),reached:s.reached,
+ state.history.unshift({date:new Date().toISOString(),name,outcome:s.outcome,de:s.resolutionMode==="known"?p.opts.de:null,resolutionMode:s.resolutionMode,comparisonPending:s.comparisonPending,damagePotential:s.damagePotential,declaredCharacteristics:[p.characteristic,p.secondCharacteristic,p.shotEffect].filter(Boolean),declaredFireMode:p.fireMode||"",declaredHemomancy:!!p.hemomancyDirectLife,reached:s.reached,
   cravarRemovalAttempt:!!p.cravarRemovalShieldId,cravarRemovalSuccess:removalSuccess,cravarRemovalShieldName:removalShield?.name||"",
   shieldThrowId:p.shieldThrowId||"",shieldThrowMeters:p.opts.shieldThrowMeters||0,
-  shieldThrowReturned:!!s.shieldThrowOutcome?.returned,shieldThrowFallCase:s.shieldThrowOutcome?.grounded?s.shieldThrowOutcome.where:"",shieldThrowFallMeters:s.shieldThrowOutcome?.distance??null,
-  asura:!!p.opts.asura,asuraSpheresSpent:(p.opts.asura||p.opts.sphereShot)?p.opts.spiritualSpheres:0,sphereShot:!!p.opts.sphereShot,asuraCourageSpent:p.opts.asura?1:0,asuraD20Face:p.opts.asura?(p.dice.find(d=>d.asuraSpecial&&d.sides===20)?.face??null):null,asuraNeutral:!!p.opts.asura,E:s.E,A:s.remainingA,P:s.P,critTier:s.critTier,critConverted:s.criticalConverted,item:state.items.find(x=>x.id===p.opts.equipmentId)?.name||"",active:s.active,
+  shieldThrowReturned:s.comparisonPending&&p.shieldThrowId?null:!!s.shieldThrowOutcome?.returned,shieldThrowFallCase:s.shieldThrowOutcome?.grounded?s.shieldThrowOutcome.where:"",shieldThrowFallMeters:s.shieldThrowOutcome?.distance??null,
+  asura:!!p.opts.asura,asuraSpheresSpent:(p.opts.asura||p.opts.sphereShot)?p.opts.spiritualSpheres:0,sphereShot:!!p.opts.sphereShot,asuraCourageSpent:p.opts.asura?1:0,asuraD20Face:p.opts.asura?(p.dice.find(d=>d.asuraSpecial&&d.sides===20)?.face??null):null,asuraNeutral:!!p.opts.asura,E:s.E,A:s.remainingA,P:s.P,critTier:s.critTier,critConverted:s.criticalConverted,item:state.items.find(x=>x.id===p.opts.equipmentId)?.name||"",active:s.comparisonPending?[]:s.active,
   courageRecovered:gainedCourage,magicElement:p.opts.magicElement||"",magicGrade:p.opts.magicGrade||0,
   magicFocusName:p.opts.magicModular?.focusRows.map(x=>x.name).join(" + ")||usedFocus?.name||"",magicChargesSpent:p.opts.magicModular?.focusSpent??(p.opts.magicCharges||0),magicAmplify:!!p.opts.magicAmplify,
   magicSecondElement:p.opts.magicSecondElement||"",magicSecondFocusName:secondUsedFocus?.name||"",
@@ -6519,7 +6520,7 @@ function finalize(){
  state.history[0].manaRecovered=recoverTurnMana(p.opts.recoverManaOnFinalize);
  state.history=state.history.slice(0,20);state.pending=null;save();render();
  if(rpgSessionAvailable()){setRpgPanel("roll",false);setRpgPanel("history",true);}
- toast(p.shieldThrowId?(s.shieldThrowOutcome?.returned?
+ toast(p.shieldThrowId&&!s.comparisonPending?(s.shieldThrowOutcome?.returned?
   "Escudo Bumerangue acertou e retornou no mesmo turno. Pavor mantém seus riscos.":
   "Escudo Bumerangue falhou e caiu "+(s.shieldThrowOutcome?.where==="caminho"?"no caminho":"próximo ao alvo")+". Recupere conforme Arremesso de Armas; ficou desequipado."):
   p.cravarRemovalShieldId?(removalSuccess?"Sucesso: arma retirada do escudo; carga e penalidade atualizadas.":"Falha: arma permanece cravada no escudo."):
