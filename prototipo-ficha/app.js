@@ -3665,10 +3665,11 @@ function heldMana(s=state){return concentrationRows(s).reduce((n,x)=>n+Number(x.
 function heldFocus(id,s=state){return concentrationRows(s).reduce((n,x)=>n+(x.foci||[]).filter(y=>y.id===id).reduce((k,y)=>k+Number(y.amount||0),0),0);}
 function freeManaCeiling(s=state){return Math.max(0,manaMaximum(s)-heldMana(s));}
 function freeFocusCeiling(it,s=state){return Math.max(0,focusCapacity(it)-heldFocus(it.id,s));}
+function arcaneShieldIntegrity(result){return Math.max(0,Number(result.E)||0)+Math.floor(Math.max(0,Number(result.P)||0)/2);}
 function registerMagicConcentration(p,result){
  const m=p.opts.magicModular;if(!m?.concentrate||!result.success)return;
  const effects=m.components.map(x=>{const i=MAGIC_MANIFESTATIONS[x.element]?.findIndex(([lv,name])=>lv===x.level&&name===x.name);return x.name+(i>=0&&MAGIC_MANIFESTATION_EFFECTS[x.element]?.[i]?": "+MAGIC_MANIFESTATION_EFFECTS[x.element][i]:"");}).join(" · ").slice(0,500);
- const integrity=m.physicalShield?result.E+result.P:null;
+ const integrity=m.shield?arcaneShieldIntegrity(result):null;
  state.concentrations=[...concentrationRows(),{id:getId(),skill:m.shield?"escudo-arcano":m.invocation?"invocacao-elemental":"",name:m.shield?"Escudo Arcano":m.invocation?"Invocação Elemental":m.components.map(x=>x.name).join(" + ").slice(0,160)||"Manifestação",elements:m.elements,effects,preparationTurns:recordedMagicWait(m),primordial:m.heldPrimordial,foci:m.heldFoci,force:result.E+Math.floor(result.P/2),integrity,integrityMax:integrity}];
 }
 function cancelMagicForDamage(damage,life){
@@ -3751,8 +3752,7 @@ function modularMagic(plan=draft){
  const elements=[...new Set([...components.map(c=>c.element),...(shield?[shieldElement]:[]),...(invocation?[invocationElement]:[])].filter(Boolean))],known=magicKnownElements(),errors=[];
  const manifestationLevel=components.reduce((n,c)=>n+Number(c.level||0),0);
  const physicalShield=shield&&elements.includes("psiquico");
- const level=shield?Math.max(1+manifestationLevel,physicalShield?2:1):manifestationLevel,elevation=manifestationLevel;
- const immediatePsychicShield=physicalShield&&elements.length===1&&components.length===1&&components[0].element==="psiquico"&&components[0].level===1;
+ const level=shield?Math.max(1,manifestationLevel):manifestationLevel,elevation=manifestationLevel;
  if(!components.length&&!shield)errors.push("Adicione pelo menos uma manifestação.");
  if(shield&&(!ownsSkill("escudo-arcano")||skillReq("escudo-arcano")||!known.some(([id])=>id===shieldElement)))errors.push("Escudo Arcano exige Perícia e elemento ativo.");
  if(invocation&&(!ownsSkill("invocacao-elemental")||skillReq("invocacao-elemental")||!known.some(([id])=>id===invocationElement)||!components.length))errors.push("Invocação exige Perícia, elemento ativo e manifestação declarada.");
@@ -3789,8 +3789,7 @@ function modularMagic(plan=draft){
  const heldPrimordial=concentrate?base+conversion+concentrationExtra:0;
  const heldFoci=concentrate?focusRows.filter(x=>x.investment>0).map(x=>({id:x.id,name:x.name,amount:x.investment})):[];
  if(concentrate&&!heldPrimordial&&!heldFoci.length)errors.push("Concentração exige Mana Primordial ou carga de foco comprometida.");
- const focusShieldImmediate=immediateFocusedShield({shield,physicalShield,level,elements,components,heldFoci});
- const natural=shield&&(!components.length||immediatePsychicShield||focusShieldImmediate)?0:Math.max(0,level-1);
+ const natural=Math.max(0,level-1);
  const racialReduction=Number(ownsSkill("dominio-psiquico")&&elements.length===1&&elements[0]==="psiquico"&&natural>0);
  const accelerationLimit=Math.max(0,natural-racialReduction+environmentalDelay);
  let remaining=accelerationLimit;
@@ -3808,7 +3807,7 @@ function modularMagic(plan=draft){
  const magicAnticipateBonus=Number(!!(predominanceBonus||primordialBonus));
  if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Reduza o investimento ou recupere Mana.");
  const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
- return {components:components.map(c=>({...c})),primaryElement:shield?null:magicPrimaryElement(components,invocation?invocationElement:plan.magicElement),shield,physicalShield,invocation,concentrate,heldPrimordial,heldFoci,concentrationExtra,elevation,elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,focusShieldImmediate,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,ambientStates,environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,conversion,conversionRows,primordial,spent,focusRows,focusSpent,focusAcceleration,uncovered,courage:Number(elements.length>2)+Number(shield)+Number(invocation),shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
+ return {components:components.map(c=>({...c})),primaryElement:shield?null:magicPrimaryElement(components,invocation?invocationElement:plan.magicElement),shield,physicalShield,invocation,concentrate,heldPrimordial,heldFoci,concentrationExtra,elevation,elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,shieldLevelRule:2,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,ambientStates,environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,conversion,conversionRows,primordial,spent,focusRows,focusSpent,focusAcceleration,uncovered,courage:Number(elements.length>2)+Number(shield)+Number(invocation),shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
 function magicPrimordialAccelerationLimit(m=modularMagic()){
  return Math.max(0,Math.min(manaAvailable()-m.base-m.conversion-m.concentrationExtra,m.accelerationLimit-m.focusAcceleration-m.environment));
@@ -3881,7 +3880,7 @@ function prepareMagic(element=""){
 function magicAdditionIssue(element,index,plan=draft){
  const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row)return "Manifestação inválida.";
  const components=plan.magicComponents||[];
- if(components.reduce((n,c)=>n+Number(c.level||0),0)+row[0]+Number(!!plan.magicShield)>magicLevelLimit())return "Limite de nível atingido: INT + DES = "+magicLevelLimit()+".";
+ if(components.reduce((n,c)=>n+Number(c.level||0),0)+row[0]>magicLevelLimit())return "Limite de nível atingido: INT + DES = "+magicLevelLimit()+".";
  if(magicKnownElements().filter(([id])=>id!=="psiquico").length>elementalMemoryCapacity())return "Reduza os elementos ativos ao limite.";
  if(new Set([...components.map(c=>c.element),...(plan.magicShield?[plan.magicShieldElement]:[]),...(plan.magicInvocation?[plan.magicInvocationElement]:[]),element].filter(Boolean)).size>magicElementLimit())return "Limite de elementos distintos atingido.";
  if(element==="psiquico"){
@@ -4045,7 +4044,7 @@ function magicComposerFields(popup=false){
  const actualGrade=Math.min(NPC_MODE?6:15,grade+m.elevation+raised),intPool=magicIntelligenceDice(grade,m.elevation,!!raised);
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
  const issues=m.errors.filter(e=>m.shield||m.invocation||m.components.length||e!=="Adicione pelo menos uma manifestação.");
- const shieldSelector=m.shield?'<small>'+(m.physicalShield?'Escudo Nv. 1 + Pulso Nv. 1: 2 Manas Primordiais reservadas, 1 turno total.':'Comprometa uma carga de foco ou Mana Primordial para sustentar.')+'</small>':"";
+ const shieldSelector=m.shield?'<small>'+(m.physicalShield?'Pulso Nv. 1 aplicado ao escudo: 2 Manas Primordiais reservadas, 1 turno natural.':'Comprometa uma carga de foco ou Mana Primordial para sustentar.')+'</small>':"";
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+(draft.third?.key==="inteligencia")+'">'+(draft.third?.key==="inteligencia"?'Retirar Inteligência':'+ Inteligência complementar')+'</button>':"";
  const heading='<div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>';
  return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact">'+
@@ -4089,7 +4088,7 @@ function magicTechniqueControls(m,known){
  '<section class="fp-technique-section"><strong>Sustentação</strong>'+magicConversionMarkup(chosen)+
  (extra>0?'<label>Mana Primordial adicional <select data-magic-field="modularConcentrationMana">'+Array.from({length:extra+1},(_,i)=>'<option value="'+i+'"'+(i===draft.magicConcentrationMana?' selected':'')+'>'+i+'</option>').join("")+'</select></label>':'')+
  '<small>'+m.heldPrimordial+' Mana Primordial e '+m.heldFoci.reduce((n,x)=>n+x.amount,0)+' carga(s) de foco reservadas.</small>'+
- (m.physicalShield?'<small>Proteção física / Integridade temporária de Psique (referência em revisão).</small>':'')+'</section>'+
+ (m.shield?'<small>Integridade do escudo: E + piso(T/2).'+(m.physicalShield?' Psique: resistência física.':' Proteção elemental conforme os efeitos declarados.')+'</small>':'')+'</section>'+
  (m.natural||m.turns||m.primordial||m.focusAcceleration?'<section class="fp-technique-section"><div class="fp-technique-inline"><strong>Acelerar com Mana</strong><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="-1"'+(!m.primordial?' disabled':'')+'>−</button><output>'+m.primordial+'</output><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="1"'+(m.primordial>=maxAccel?' disabled':'')+'>＋</button></div></div></section>':'')+
  (m.errors.length?'<p class="fp-alert invalid">'+m.errors.map(esc).join(" · ")+'</p>':'');
 }
@@ -4170,6 +4169,7 @@ function rpgHistoryMarkup(rows){
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+' / '+n(x.de)+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
+   (x.arcaneShieldIntegrity!=null?'<p class="fp-history-active-elements">Integridade temporária do Escudo Arcano: '+n(x.arcaneShieldIntegrity)+'</p>':"")+
    (x.magicModular?'<p class="fp-history-active-elements">Conjuração: '+n(x.magicTotalTurns??(n(x.magicModular.turns)+1))+' turno(s) no total · '+n(x.magicPreparationTurns??x.magicModular.turns)+' de espera · Narrador controla a conclusão.</p>':"")+
    (Array.isArray(x.magicModular?.activeElements)?'<p class="fp-history-active-elements">Elementos ativos: '+esc(x.magicModular.activeElements.map(id=>id==="psiquico"?"Psique":ELEMENT_SKILLS.find(([key])=>key===id)?.[1]||id).join(" · "))+'</p>':"")+
    (Array.isArray(x.magicModular?.ambientStates)&&x.magicModular.ambientStates.length?'<p class="fp-history-active-elements">Ambiente: '+esc(x.magicModular.ambientStates.map(v=>(ELEMENT_SKILLS.find(([id])=>id===v.element)?.[1]||v.element)+' · '+(v.present===undefined?({none:"Ausente",neutral:"Neutro",predominance:"Predominância",primordial:"Primordial",rarefied:"Rarefação (+1 turno)",adverse:"Oposição (−1A)"}[v.state]||v.state):[v.present?"Presente":"Ausente",v.roll==="predominance"?"Predominância (+1A)":v.roll==="adverse"?"Oposição (−1A)":"Manipulação neutra",v.time==="primordial"?"Primordial (−1 turno)":v.time==="rarefied"?"Rarefação (+1 turno)":"Tempo normal"].join(" · "))).join(" / "))+'</p>':"")+
@@ -6461,6 +6461,7 @@ function renderPending(){
   ' ('+(s.health.e?s.health.e+'E ':'')+(s.health.a?s.health.a+'A ':'')+(s.health.p?'+'+s.health.p+'P':'')+
   '). Custo total: '+cost+' Coragem ('+s.prepaidCourage+' já pagas; '+s.remainingCourageCost+' restantes na ficha isolada).</p>'+dice+controls+
  (s.dice.length?stats:"<p class=\"fp-caption\" style=\"margin-top:10px\">Clique nos dados que deseja manter. Só eles geram símbolos.</p>")+
+ (p.opts.magicModular?.shield&&s.dice.length?'<div class="fp-alert"><strong>Integridade temporária do Escudo Arcano: '+arcaneShieldIntegrity(s)+'</strong> · '+s.E+' Êxito(s) + '+Math.floor(s.P/2)+' por pares de Temor. '+(s.P%2?'A fração de ½ é descartada. ':"")+'O Temor residual mantém seus riscos. '+(p.opts.deDeferred?"Aguarda DE.":s.success?"Será registrada ao finalizar.":"Não aplicada em caso de falha.")+'</div>':"")+
  s.errors.filter(x=>x!=="Selecione os dados que deseja manter.").map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  (!s.dice.length?'<div class="fp-alert">Selecione os dados que deseja manter.</div>':"")+
  (p.opts.deDeferred?'<div class="fp-alert invalid">Informe a DE determinada pelo Narrador para finalizar a ação.</div>':"")+
@@ -6501,7 +6502,7 @@ function finalize(){
   magicFocusName:p.opts.magicModular?.focusRows.map(x=>x.name).join(" + ")||usedFocus?.name||"",magicChargesSpent:p.opts.magicModular?.focusSpent??(p.opts.magicCharges||0),magicAmplify:!!p.opts.magicAmplify,
   magicSecondElement:p.opts.magicSecondElement||"",magicSecondFocusName:secondUsedFocus?.name||"",
   magicSecondChargesSpent:Number(p.opts.magicGrade)===4?(p.opts.magicCharges||0):0,magicG4MixASpent:!p.opts.magicModular&&Number(p.opts.magicGrade)===4?1:0,
-  magicModular:p.opts.magicModular||null,magicTotalTurns:p.opts.magicModular?recordedMagicWait(p.opts.magicModular)+1:p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,magicPreparationTurns:p.opts.magicModular?recordedMagicWait(p.opts.magicModular):p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,
+  magicModular:p.opts.magicModular||null,arcaneShieldIntegrity:p.opts.magicModular?.shield?(s.success?arcaneShieldIntegrity(s):0):null,magicTotalTurns:p.opts.magicModular?recordedMagicWait(p.opts.magicModular)+1:p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,magicPreparationTurns:p.opts.magicModular?recordedMagicWait(p.opts.magicModular):p.opts.magicGrade?magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement):0,
   cravarApplied:s.cravarApplied,cravarTargetShield:s.cravarTargetShield,shieldCravarPenalty:s.shieldCravarPenalty,damage:s.damage,armorDamage:s.armorDamage,fireMode:s.fireMode,fireArmorDamage:s.fireArmorDamage,fireDirectLifeDamage:s.fireDirectLifeDamage,directLifeDamage:s.directLifeDamage,bloodArcaneShieldNeutralized:s.bloodArcaneShieldNeutralized,health:s.health.id,trevas:!!p.opts.trevas,
    manejoPerfeitoActive:!!s.manejoPerfeitoActive,golpeCertoTriggered:!!s.manejoPerfeitoGolpeCerto,
   faces:s.dice.map(d=>({id:d.id,sides:d.sides,face:d.face})),rolledFaces:p.dice.map(d=>({id:d.id,sides:d.sides,face:d.face,kept:p.selected.includes(d.id)}))});
