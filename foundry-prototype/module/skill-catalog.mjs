@@ -3,7 +3,7 @@ export const SKILLS=[
   {
     "id": "dominio-psiquico",
     "name": "Domínio Psíquico",
-    "detail": "Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",
+    "detail": "Perícia racial dos Luckers Puros. Reduz em 1 turno a espera de composições exclusivamente de Psique, até o mínimo de zero. Preserve o custo e os requisitos de Domínio Mágico.",
     "cost": 0,
     "legacy": false,
     "origin": "lucker_puro",
@@ -12,17 +12,17 @@ export const SKILLS=[
       []
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",
+        "description": "Perícia racial dos Luckers Puros. Reduz em 1 turno a espera de composições exclusivamente de Psique, até o mínimo de zero. Preserve o custo e os requisitos de Domínio Mágico.",
         "kind": "ativo ou narrativo",
         "activation": "Consultar descrição normativa",
-        "conditions": "Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Perícia racial dos Luckers Puros. Reduz em 1 turno a espera de composições exclusivamente de Psique, até o mínimo de zero. Preserve o custo e os requisitos de Domínio Mágico.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1315,7 +1315,7 @@ export const SKILLS=[
   {
     "id": "criar-item-foco-magia",
     "name": "Domínio Mágico",
-    "detail": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
+    "detail": "Habilita a conjuração e Psique sem ocupar espaço de elemento ativo. Pulso Psíquico Nv. 1 custa 1 Mana Primordial. Mentalismo e Ilusão Nv. 2 custam 2 Manas cada, usam Disciplina + Influência e permitem Inteligência como complemento sem Especialização. A reserva máxima é 1 Mana Primordial (2 para Lucker Puro), com +1 por Inteligência permanente G6. Recupere 1 Mana consumida por turno próprio; a Mana sustentada permanece comprometida.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -1326,17 +1326,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
+        "description": "Habilita a conjuração e Psique sem ocupar espaço de elemento ativo. Pulso Psíquico Nv. 1 custa 1 Mana Primordial. Mentalismo e Ilusão Nv. 2 custam 2 Manas cada, usam Disciplina + Influência e permitem Inteligência como complemento sem Especialização. A reserva máxima é 1 Mana Primordial (2 para Lucker Puro), com +1 por Inteligência permanente G6. Recupere 1 Mana consumida por turno próprio; a Mana sustentada permanece comprometida.",
         "kind": "ativo ou narrativo",
         "activation": "Habilitação passiva; Mana conforme a manifestação",
-        "conditions": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Habilita a conjuração e Psique sem ocupar espaço de elemento ativo. Pulso Psíquico Nv. 1 custa 1 Mana Primordial. Mentalismo e Ilusão Nv. 2 custam 2 Manas cada, usam Disciplina + Influência e permitem Inteligência como complemento sem Especialização. A reserva máxima é 1 Mana Primordial (2 para Lucker Puro), com +1 por Inteligência permanente G6. Recupere 1 Mana consumida por turno próprio; a Mana sustentada permanece comprometida.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1374,7 +1374,7 @@ export const SKILLS=[
   {
     "id": "magus",
     "name": "Magus",
-    "detail": "1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",
+    "detail": "Permite combinar até quatro elementos dominados e ativos. Gaste 1 Coragem ao declarar uma composição que usa mais de dois elementos. Some os níveis das manifestações até o limite comum de Inteligência + Destreza adquiridas. Eleve o Atributo de conjuração pelo nível total e calcule espera natural de nível total menos 1, sujeita a aceleração.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -1389,17 +1389,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",
+        "description": "Permite combinar até quatro elementos dominados e ativos. Gaste 1 Coragem ao declarar uma composição que usa mais de dois elementos. Some os níveis das manifestações até o limite comum de Inteligência + Destreza adquiridas. Eleve o Atributo de conjuração pelo nível total e calcule espera natural de nível total menos 1, sujeita a aceleração.",
         "kind": "ativo ou narrativo",
         "activation": "1 Coragem",
-        "conditions": "1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Permite combinar até quatro elementos dominados e ativos. Gaste 1 Coragem ao declarar uma composição que usa mais de dois elementos. Some os níveis das manifestações até o limite comum de Inteligência + Destreza adquiridas. Eleve o Atributo de conjuração pelo nível total e calcule espera natural de nível total menos 1, sujeita a aceleração.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1407,7 +1407,7 @@ export const SKILLS=[
   {
     "id": "escudo-arcano",
     "name": "Escudo Arcano",
-    "detail": "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+    "detail": "Ative por 1 Coragem e sustente por concentração. Psique permite proteção física e exige pelo menos 2 Manas Primordiais reservadas. A barreira de outro elemento usa Mana ou carga de foco comprometida e registra seus efeitos declarados e a Integridade própria. A Integridade é Êxitos mantidos mais a parte inteira da metade do Temor residual, após conversões e anulações. O nível é o maior entre 1 e a soma das manifestações. O Narrador adjudica geometria, cobertura e efeitos elementais específicos.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -1419,17 +1419,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "parcial",
     "effects": [
       {
-        "description": "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+        "description": "Ative por 1 Coragem e sustente por concentração. Psique permite proteção física e exige pelo menos 2 Manas Primordiais reservadas. A barreira de outro elemento usa Mana ou carga de foco comprometida e registra seus efeitos declarados e a Integridade própria. A Integridade é Êxitos mantidos mais a parte inteira da metade do Temor residual, após conversões e anulações. O nível é o maior entre 1 e a soma das manifestações. O Narrador adjudica geometria, cobertura e efeitos elementais específicos.",
         "kind": "passivo ou condicionado",
         "activation": "1 Coragem (+ custo por expansão)",
-        "conditions": "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Ative por 1 Coragem e sustente por concentração. Psique permite proteção física e exige pelo menos 2 Manas Primordiais reservadas. A barreira de outro elemento usa Mana ou carga de foco comprometida e registra seus efeitos declarados e a Integridade própria. A Integridade é Êxitos mantidos mais a parte inteira da metade do Temor residual, após conversões e anulações. O nível é o maior entre 1 e a soma das manifestações. O Narrador adjudica geometria, cobertura e efeitos elementais específicos.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "parcial"
       }
     ]
@@ -1586,7 +1586,7 @@ export const SKILLS=[
   {
     "id": "encantar-com-elemento",
     "name": "Encantar com Elemento",
-    "detail": "1 XP. Requisitos: uma Perícia Elemental adquirida + Domínio Mágico. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
+    "detail": "Exige Domínio Mágico e uma Perícia Elemental adquirida. Por 1 Coragem, a armadura ou o escudo recebe resistência ao elemento escolhido (metade do dano por Êxito; Temor não causa dano elemental resistido). A arma pode se tornar temporariamente do elemento escolhido. A duração usa Êxitos menos Temor, com resultado maior que zero. Unidade de tempo, DE, fontes e custo específico de arma seguem em revisão.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -1625,17 +1625,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP. Requisitos: uma Perícia Elemental adquirida + Domínio Mágico. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
+        "description": "Exige Domínio Mágico e uma Perícia Elemental adquirida. Por 1 Coragem, a armadura ou o escudo recebe resistência ao elemento escolhido (metade do dano por Êxito; Temor não causa dano elemental resistido). A arma pode se tornar temporariamente do elemento escolhido. A duração usa Êxitos menos Temor, com resultado maior que zero. Unidade de tempo, DE, fontes e custo específico de arma seguem em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "Armadura/escudo: 1 Coragem. Arma: custo PENDENTE. Duração E-P>0 para ambos",
-        "conditions": "1 XP. Requisitos: uma Perícia Elemental adquirida + Domínio Mágico. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Exige Domínio Mágico e uma Perícia Elemental adquirida. Por 1 Coragem, a armadura ou o escudo recebe resistência ao elemento escolhido (metade do dano por Êxito; Temor não causa dano elemental resistido). A arma pode se tornar temporariamente do elemento escolhido. A duração usa Êxitos menos Temor, com resultado maior que zero. Unidade de tempo, DE, fontes e custo específico de arma seguem em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1643,7 +1643,7 @@ export const SKILLS=[
   {
     "id": "mestre",
     "name": "Elementalista",
-    "detail": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
+    "detail": "Elementalista concede um espaço adicional de elemento ativo e permite compor dois elementos dominados e ativos. Some os níveis das manifestações para elevar o Atributo pertinente. A espera natural é nível total menos 1. O limite comum é Inteligência + Destreza adquiridas. Os efeitos de misturas seguem suas próprias regras.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -1714,17 +1714,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "parcial",
     "effects": [
       {
-        "description": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
+        "description": "Elementalista concede um espaço adicional de elemento ativo e permite compor dois elementos dominados e ativos. Some os níveis das manifestações para elevar o Atributo pertinente. A espera natural é nível total menos 1. O limite comum é Inteligência + Destreza adquiridas. Os efeitos de misturas seguem suas próprias regras.",
         "kind": "passivo ou condicionado",
         "activation": "Mistura: 1A; custo próprio da Maestria PENDENTE",
-        "conditions": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Elementalista concede um espaço adicional de elemento ativo e permite compor dois elementos dominados e ativos. Some os níveis das manifestações para elevar o Atributo pertinente. A espera natural é nível total menos 1. O limite comum é Inteligência + Destreza adquiridas. Os efeitos de misturas seguem suas próprias regras.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "parcial"
       }
     ]
@@ -1732,7 +1732,7 @@ export const SKILLS=[
   {
     "id": "fogo",
     "name": "Perícia em Elemento Fogo",
-    "detail": "1 XP · Disciplina 1 + Inteligência 1. G1: disparo de Fogo, iluminação e conduzir chamas existentes, sem dano direto extra à Vida. G2 QUEIMAR: em acerto, E válidos + 1 dano por Pavor não anulado à Integridade da armadura, substituindo a parcela padrão de Pavor, área 4×4 em cone/linha/círculo, sem dano direto adicional à Vida. G1/G2 com Perícia e Grau habilitados: ativação-base gratuita, inclusive sem foco se a fonte elemental estiver disponível no ambiente; não há adicional de Coragem em G2. G3: 1 Coragem para elevar o efeito. Na G4 conjunta: 1 Coragem pela elevação de Fogo a G3, respeitando o custo separado do outro elemento e 1 Antecipar da mistura. G3 DERRETER: mesmo dano de Queimar à armadura + exatamente 1 Vida direta fixa (não dobrada por crítico); área 8×8, conjurar ao final do turno dos aliados. Graus superiores e procedimento contra imunidade/barreiras exigem confirmação do Narrador.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Queimar, Nv. 2 Incendiar, Nv. 3 Incinerar, Nv. 4 Derreter. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1743,21 +1743,22 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP · Disciplina 1 + Inteligência 1. G1: disparo de Fogo, iluminação e conduzir chamas existentes, sem dano direto extra à Vida. G2 QUEIMAR: em acerto, E válidos + 1 dano por Pavor não anulado à Integridade da armadura, substituindo a parcela padrão de Pavor, área 4×4 em cone/linha/círculo, sem dano direto adicional à Vida. G1/G2 com Perícia e Grau habilitados: ativação-base gratuita, inclusive sem foco se a fonte elemental estiver disponível no ambiente; não há adicional de Coragem em G2. G3: 1 Coragem para elevar o efeito. Na G4 conjunta: 1 Coragem pela elevação de Fogo a G3, respeitando o custo separado do outro elemento e 1 Antecipar da mistura. G3 DERRETER: mesmo dano de Queimar à armadura + exatamente 1 Vida direta fixa (não dobrada por crítico); área 8×8, conjurar ao final do turno dos aliados. Graus superiores e procedimento contra imunidade/barreiras exigem confirmação do Narrador.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Queimar, Nv. 2 Incendiar, Nv. 3 Incinerar, Nv. 4 Derreter. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: gratuito com Perícia e Grau habilitados, com ou sem foco se houver fonte elemental; G3: 1 Coragem; G4: 1 Coragem pela elevação de Fogo (2 no total se os dois elementos chegam a G3)",
-        "conditions": "1 XP · Disciplina 1 + Inteligência 1. G1: disparo de Fogo, iluminação e conduzir chamas existentes, sem dano direto extra à Vida. G2 QUEIMAR: em acerto, E válidos + 1 dano por Pavor não anulado à Integridade da armadura, substituindo a parcela padrão de Pavor, área 4×4 em cone/linha/círculo, sem dano direto adicional à Vida. G1/G2 com Perícia e Grau habilitados: ativação-base gratuita, inclusive sem foco se a fonte elemental estiver disponível no ambiente; não há adicional de Coragem em G2. G3: 1 Coragem para elevar o efeito. Na G4 conjunta: 1 Coragem pela elevação de Fogo a G3, respeitando o custo separado do outro elemento e 1 Antecipar da mistura. G3 DERRETER: mesmo dano de Queimar à armadura + exatamente 1 Vida direta fixa (não dobrada por crítico); área 8×8, conjurar ao final do turno dos aliados. Graus superiores e procedimento contra imunidade/barreiras exigem confirmação do Narrador.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Queimar, Nv. 2 Incendiar, Nv. 3 Incinerar, Nv. 4 Derreter. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1765,7 +1766,7 @@ export const SKILLS=[
   {
     "id": "agua",
     "name": "Perícia em Elemento Água",
-    "detail": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Dano convencional, Nv. 2 Congelar, Nv. 2 Descongelar, Nv. 3 Cortar, Nv. 3 Derrubar, Nv. 4 Perfurar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1776,21 +1777,22 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Dano convencional, Nv. 2 Congelar, Nv. 2 Descongelar, Nv. 3 Cortar, Nv. 3 Derrubar, Nv. 4 Perfurar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Dano convencional, Nv. 2 Congelar, Nv. 2 Descongelar, Nv. 3 Cortar, Nv. 3 Derrubar, Nv. 4 Perfurar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1798,7 +1800,7 @@ export const SKILLS=[
   {
     "id": "vento",
     "name": "Perícia em Elemento Ar",
-    "detail": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: até 4 m para empurrar, puxar, elevar ou autoempurrar; linha, círculo, cone, X. G2: até 8 m para esses deslocamentos; sufocar com dano à Vida ou armadura, empurrar + derrubar com dano. G3: até 12 m para esses deslocamentos; conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada. Elevação por ataque segue a altura efetiva do resultado válido e as regras de queda; trajetórias curvas somam seus trechos dentro do limite do Grau. Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Disparo de Vácuo, Nv. 2 Elevação, Nv. 3 Rajada Direcionada, Nv. 4 Tornado. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1809,21 +1811,22 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: até 4 m para empurrar, puxar, elevar ou autoempurrar; linha, círculo, cone, X. G2: até 8 m para esses deslocamentos; sufocar com dano à Vida ou armadura, empurrar + derrubar com dano. G3: até 12 m para esses deslocamentos; conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada. Elevação por ataque segue a altura efetiva do resultado válido e as regras de queda; trajetórias curvas somam seus trechos dentro do limite do Grau. Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Disparo de Vácuo, Nv. 2 Elevação, Nv. 3 Rajada Direcionada, Nv. 4 Tornado. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: até 4 m para empurrar, puxar, elevar ou autoempurrar; linha, círculo, cone, X. G2: até 8 m para esses deslocamentos; sufocar com dano à Vida ou armadura, empurrar + derrubar com dano. G3: até 12 m para esses deslocamentos; conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada. Elevação por ataque segue a altura efetiva do resultado válido e as regras de queda; trajetórias curvas somam seus trechos dentro do limite do Grau. Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Disparo de Vácuo, Nv. 2 Elevação, Nv. 3 Rajada Direcionada, Nv. 4 Tornado. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1831,7 +1834,7 @@ export const SKILLS=[
   {
     "id": "terra",
     "name": "Perícia em Elemento Terra",
-    "detail": "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Prender, Nv. 1 Derrubar, Nv. 2 Cravar, Nv. 2 Deslocar, Nv. 2 Ruptura, Nv. 3 Sentido Sísmico. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1842,8 +1845,8 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
@@ -1852,11 +1855,11 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Prender, Nv. 1 Derrubar, Nv. 2 Cravar, Nv. 2 Deslocar, Nv. 2 Ruptura, Nv. 3 Sentido Sísmico. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Prender, Nv. 1 Derrubar, Nv. 2 Cravar, Nv. 2 Deslocar, Nv. 2 Ruptura, Nv. 3 Sentido Sísmico. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1864,7 +1867,7 @@ export const SKILLS=[
   {
     "id": "sagrado",
     "name": "Perícia em Elemento Sagrado",
-    "detail": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base gratuita em G1/G2 quando habilitada. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Converter Temor, Nv. 2 Recuperar Coragem, Nv. 3 Bênção. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
     "cost": 2,
     "legacy": false,
     "family": "artesao",
@@ -1875,8 +1878,8 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
@@ -1885,11 +1888,11 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base gratuita em G1/G2 quando habilitada. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Converter Temor, Nv. 2 Recuperar Coragem, Nv. 3 Bênção. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base gratuita em G1/G2 quando habilitada. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Converter Temor, Nv. 2 Recuperar Coragem, Nv. 3 Bênção. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1897,7 +1900,7 @@ export const SKILLS=[
   {
     "id": "veneno",
     "name": "Perícia em Elemento Veneno",
-    "detail": "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, aplica gratuitamente 1 acúmulo G1/G2 habilitado por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Manipular, Nv. 2 Modificar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
     "cost": 2,
     "legacy": false,
     "family": "artesao",
@@ -1910,21 +1913,20 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
-      2,
-      3
+      2
     ],
     "automation": "manual",
     "effects": [
       {
-        "description": "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, aplica gratuitamente 1 acúmulo G1/G2 habilitado por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Manipular, Nv. 2 Modificar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, aplica gratuitamente 1 acúmulo G1/G2 habilitado por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Manipular, Nv. 2 Modificar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1932,7 +1934,7 @@ export const SKILLS=[
   {
     "id": "sangue",
     "name": "Perícia em Elemento Sangue",
-    "detail": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
     "cost": 2,
     "legacy": false,
     "family": "artesao",
@@ -1943,21 +1945,22 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "automation": "manual",
     "effects": [
       {
-        "description": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
         "kind": "ativo ou narrativo",
         "activation": "1 Vida própria OU 3 Sangues de inimigos · 1 uso/turno",
-        "conditions": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1965,7 +1968,7 @@ export const SKILLS=[
   {
     "id": "trevas",
     "name": "Perícia em Elemento Trevas",
-    "detail": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Ocultação, Nv. 2 Amplificação Sinistra, Nv. 3 Divisão das Sombras, Nv. 4 Aflição. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Ocultação sustentada converte 1 Êxito do atacante em 1 Temor e concede +1 Êxito em Furtividade.",
     "cost": 3,
     "legacy": false,
     "family": "artesao",
@@ -1976,21 +1979,22 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "automation": "manual",
     "effects": [
       {
-        "description": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Ocultação, Nv. 2 Amplificação Sinistra, Nv. 3 Divisão das Sombras, Nv. 4 Aflição. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Ocultação sustentada converte 1 Êxito do atacante em 1 Temor e concede +1 Êxito em Furtividade.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Ocultação, Nv. 2 Amplificação Sinistra, Nv. 3 Divisão das Sombras, Nv. 4 Aflição. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Ocultação sustentada converte 1 Êxito do atacante em 1 Temor e concede +1 Êxito em Furtividade.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -3886,7 +3890,7 @@ export const SKILLS=[
   {
     "id": "invocacao-elemental",
     "name": "Invocação Elemental",
-    "detail": "1 XP; exige Domínio Mágico, Domar Criatura Pequena e elemento habilitado. Domínio Mágico já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Extração Elemental + Elementalista adquiridos, além das habilitações de ambos os elementos; Elementalista na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Domínio Mágico; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
+    "detail": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -3897,17 +3901,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP; exige Domínio Mágico, Domar Criatura Pequena e elemento habilitado. Domínio Mágico já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Extração Elemental + Elementalista adquiridos, além das habilitações de ambos os elementos; Elementalista na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Domínio Mágico; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
+        "description": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
         "kind": "ativo ou narrativo",
         "activation": "1 Coragem; segundo elemento +1 Coragem (Improviso + Maestria); efeitos especiais +1 Coragem",
-        "conditions": "1 XP; exige Domínio Mágico, Domar Criatura Pequena e elemento habilitado. Domínio Mágico já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Extração Elemental + Elementalista adquiridos, além das habilitações de ambos os elementos; Elementalista na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Domínio Mágico; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]

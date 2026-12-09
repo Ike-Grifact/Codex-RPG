@@ -1,6 +1,7 @@
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,sourceDice,xpLedger,maxCourage} from "./rules.mjs";
 import {advancementPlan} from "./advancement.mjs";
-import {RACES,RUNE_ELEMENTS,allOwnedSkills,gradeXPTable,skillNameFor,isRuna} from "./races.mjs";
+import {RACES,RUNE_ELEMENTS,allOwnedSkills,costOrigin,gradeXPTable,raceGroup,raceGroups,raceHeritageRows,raceName,racialOrigin,skillNameFor,isRuna} from "./races.mjs";
+import {heritageCardsMarkup} from "./race-heritages.mjs";
 import {G1_CATALOG} from "./catalog.mjs";
 import {RESOURCE_NAMES,STARTING_VT,startingResources,purchasableEquipment,purchaseQuote,catalogPrice} from "./equipment-workflow.mjs";
 import {carriedWeight,loadStatus,armorFits} from "./equipment-logic.mjs";
@@ -87,12 +88,14 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
   const base=creationIdentity(this.draft).system;
   const ownedSkills=new Set(allOwnedSkills(system));
   const plan=creationStarter(this.draft,base);
+  const lineage=this.draft.pendingLineage||raceGroup(identity.race);
+  const origin=RACES[racialOrigin(base)],evolution=RACES[costOrigin(base)];
   const choices=sourceGroups.map(group=>({...group,options:group.rows.map(([id,label])=>{
    const value=group.id==="attribute"?id:group.id+":"+id;
    const grade=base[group.field][id]??0;
    const sides=sourceDice(group.id,id,base)[0];
    return {id,label,value,selected:group.id==="attribute"?starter.attribute===value:starter.training===value,
-    cost:grade>=1?0:gradeXPTable(base,group.id,id)[1],dice:dieSvg(sides),sides,
+    cost:grade>=1?0:gradeXPTable(base,group.id,id)[1],needsGrade:grade<1,dice:dieSvg(sides),sides,
     targetDice:dieSvg(sourceDice(group.id,id,{...base,[group.field]:{...base[group.field],[id]:1}})[0]),
     targetSides:group.id==="attribute"?6:10};
   })}));
@@ -100,9 +103,11 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
    identity,step,steps:steps.map((label,index)=>({label,index,active:index===step,disabled:index>=step})),
    identityStep:step===0,starterStep:step===1,developmentStep:step===2,tradeStep:step===3,reviewStep:step===4,
    canBack:step>0,portrait:identity.img||blankPortrait,hasPortrait:Boolean(identity.img),
-   races:optionRows(Object.entries(RACES).map(([id,race])=>[id,race.name]),identity.race),
-   raceName:RACES[identity.race]?.name,raceDescription:RACES[identity.race]?.description,elements:optionRows(elementChoices(identity.race),identity.element),
-   racialGifts:RACES[identity.race]?.favored.map(id=>ATTRIBUTES.find(([key])=>key===id)?.[1]).join(" e "),
+   races:optionRows(raceGroups,lineage),
+   heritageCards:heritageCardsMarkup(lineage,this.draft.pendingLineage?"":identity.race,this.id+"-heritage"),
+   raceName:this.draft.pendingLineage?raceGroups.find(([id])=>id===lineage)?.[1]:raceName(identity.race),
+   raceDescription:origin?.description,elements:optionRows(this.draft.pendingLineage?[]:elementChoices(identity.race),identity.element),
+   racialGifts:evolution?.favored.map(id=>ATTRIBUTES.find(([key])=>key===id)?.[1]).join(" e "),
    choices:choices.map(group=>({...group,starterGroup:group.id==="attribute"?"attribute":"training"})),
    plan:plan.ok?plan:null,resources:resourceRows.map(([id,label])=>({id,label,qty:this.draft.allocation?.[id]??0})),
    payment:optionRows(resourceRows,this.draft.preferredResource),startingVT:STARTING_VT,hasAllocation:Boolean(this.draft.allocation),
@@ -129,13 +134,21 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
    if(field==="name"&&preview)preview.textContent=event.target.value.trim()||"Novo Aprendiz";
    this.persist();
   });
-  root.addEventListener("change",event=>{
+  root.addEventListener("change",async event=>{
    if(event.target.matches("[data-wizard-equipment],[data-wizard-payment]"))this.previewTrade();
    const field=event.target.dataset.wizardSelect;
-   if(field==="race"&&Object.hasOwn(RACES,event.target.value)){
-    this.draft.identity.race=event.target.value;
-    this.draft.identity.element="";
-    void this.refresh();
+   const value=event.target.value;
+   if(event.target.matches("[data-race-heritage]")){
+    if(!raceHeritageRows(this.draft.pendingLineage||raceGroup(this.draft.identity.race)).some(row=>row.id===value))return;
+    this.chooseRace(value);
+    await this.refresh();
+    this.element?.querySelector("[data-race-heritage]:checked")?.focus();
+   }else if(field==="race"&&raceGroups.some(([id])=>id===value)){
+    const mixed=raceHeritageRows(value).length>0;
+    this.draft.pendingLineage=mixed&&raceGroup(this.draft.identity.race)!==value?value:"";
+    if(!mixed)this.chooseRace(value);
+    await this.refresh();
+    this.element?.querySelector('[data-wizard-select="race"]')?.focus();
    }else if(field==="element"){
     this.draft.identity.element=event.target.value;
     this.persist();
@@ -143,6 +156,12 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
   });
   if(this.draft.step===2)await this.showDNA();
   if(this.draft.step===3)this.previewTrade();
+ }
+ chooseRace(race){
+  this.draft.pendingLineage="";
+  if(this.draft.identity.race===race)return;
+  this.draft.identity.race=race;
+  this.draft.identity.element="";
  }
  async showDNA(){
   this.draftSystem=characterBuild(this.draft).system;

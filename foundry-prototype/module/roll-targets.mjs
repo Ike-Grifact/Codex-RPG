@@ -1,4 +1,5 @@
 import {defenseDE, dodgeDE,equippedArmor} from "./equipment-logic.mjs";
+import {concentrationDefense} from "./conjuration.mjs";
 import {isRuna} from "./races.mjs";
 
 const namespace = "codex-rpg-foundry";
@@ -23,6 +24,7 @@ export function lookupTarget(game, user, sceneId, targetIds = [], dodges = false
     tokenUuid: token.hidden ? null : token.uuid,
     actorUuid: token.hidden ? null : actor.uuid,
     de: dodges ? dodgeDE(actor) : defenseDE(actor),
+    concealed:concentrationDefense(actor.system,{e:1,p:0}).converted===1,
     publicDefense: !token.hidden && Number(actor.ownership?.default ?? 0) >= 2,
     armorCategory: actor.system.monsterRules||actor.system.animalRules?"":isRuna(actor.system)?"pesado":equippedArmor(actor)?.system.category??"",
     canInspect: user.isGM || actor.testUserPermission(user, "OBSERVER"),

@@ -119,7 +119,7 @@ export function originChangePlan(system, request, creationPending=false) {
   }
   const blocker=creationPending?lostRequirement(system,next):gradeRemovalBlocker(system,next);
   if(blocker)throw Error(blocker);
-  if(xpLedger(next).left<0)throw Error("O saldo de XP é insuficiente para essa origem.");
+  if(!system.monsterHumanoidRules&&xpLedger(next).left<0)throw Error("O saldo de XP é insuficiente para essa origem.");
   if(creationPending){
     const reserve=starterReserveBlocker(next);
     if(reserve)throw Error(reserve);

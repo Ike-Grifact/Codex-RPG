@@ -1,4 +1,6 @@
-import {hasSkill,isRuna} from "./races.mjs";
+import {hasSkill,racialOrigin} from "./races.mjs";
+import {planConjuration} from "./magic-composer.mjs";
+export * from "./magic-composer.mjs";
 
 export const ELEMENTS = [
  ["psiquico","Psíquico"],["vento","Ar"],["agua","Água"],["terra","Terra"],["fogo","Fogo"],
@@ -28,7 +30,7 @@ export function compatibleFoci(actor,element){
 
 export function primordialMana(system){
  const canChannel=["criar-item-foco-magia","dominio-psiquico"].some(skill=>hasSkill(system,skill));
- const max=canChannel?1+Number(system.race==="lucker_puro")+Number((system.attributes?.inteligencia??0)>=6):0;
+ const max=canChannel?1+Number(racialOrigin(system)==="lucker_puro")+Number((system.attributes?.inteligencia??0)>=6):0;
  return {max,available:Math.max(0,max-(system.manaSpent??0))};
 }
 export function focusMana(item){
@@ -36,6 +38,16 @@ export function focusMana(item){
  return {max,available:Math.min(max,item?.system.focusCharges??max)};
 }
 export function spellPlan(actor,input){
+ if(input.magicComposer===true||input.magicShield||input.magicInvocation||input.magicComponents?.some?.(row=>row?.id)){
+  const plan=planConjuration(actor,input);
+  if(plan.errors.length)throw Error(plan.errors[0]);
+  return plan;
+ }
+ return legacySpellPlan(actor,input);
+}
+
+// Compatibilidade com ações e testes gravados antes do compositor de manifestações.
+function legacySpellPlan(actor,input){
  const {system}=actor, available=availableElements(system);
  if(!Array.isArray(input.magicComponents)||input.magicComponents.length>4)throw Error("Composição mágica inválida.");
  const components=input.magicComponents.filter(row=>row?.element);

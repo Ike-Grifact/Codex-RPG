@@ -4,6 +4,7 @@ import {equippedDie,effectiveWeaponRange,itemLoad,equipmentHands} from './equipm
 import {walletValue,isTradeResource,RESOURCE_NAMES,purchasableEquipment,catalogPrice} from './equipment-workflow.mjs';
 import {dieSvg} from './dice-icons.mjs';
 import {equipmentIconId,iconMarkup} from './iconography.mjs';
+import {projectileCount,projectileStock,projectileStorage,storedProjectiles} from './projectile-ammo.mjs';
 
 function rowView(name,s,id){
  const family=equipmentFamily({name,...s}),weight=equipmentWeight(s);
@@ -42,8 +43,13 @@ export function equipmentView(actor,filters){
  let previous='';
  const gear=inventory.map(item=>{
   const s=item.system,row=rowView(item.name,s,item.id),group=row.family+' · '+row.weightName;
+  const storage=projectileStorage(item),mix=storage?storedProjectiles(item):null;
+  const projectiles=storage?{
+   count:mix?projectileCount(mix):projectileStock(item),capacity:storage.capacity,
+   quick:storage.quick,types:mix?Object.entries(mix).filter(([,count])=>count>0).map(([type,count])=>count+" "+type).join(" · "):"",
+  }:null;
   const result={...row,load:itemLoad(item,actor.system),hands:equipmentHands(item),embeddedMedium:s.embeddedWeapon==='medio',embeddedHeavy:s.embeddedWeapon==='pesado',groupTitle:group!==previous?group:null,range:effectiveWeaponRange(actor.system,s)||s.range,
-   canShortcut:['weapon','firearm'].includes(s.kind),hasShortcut:shortcutIds.has(item.id),
+   canShortcut:['weapon','firearm'].includes(s.kind),hasShortcut:shortcutIds.has(item.id),projectiles,
    enabledDie:equippedDie(actor,item,s.kind==='focus'?'conjuracao':'armas')};
   previous=group;
   return result;

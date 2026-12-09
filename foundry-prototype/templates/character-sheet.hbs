@@ -44,10 +44,38 @@
   </header>
 
   {{#if codex.mana.max}}<p class="codex-mana"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""> Mana Primordial · {{codex.mana.available}} / {{codex.mana.max}}</p>{{/if}}
+  {{#with codex.magicMemory}}
+  {{#if hasDomain}}
+    <details class="codex-block codex-magic-vault" data-sync="magic-vault">
+      <summary>Domínio Mágico · {{mana.available}}/{{mana.max}} Mana Primordial{{#if mana.held}} · {{mana.held}} comprometida{{/if}}</summary>
+      {{#if choices.length}}
+      <p>Elementos ativos · {{used}}/{{capacity}} · Psique tem espaço próprio</p>
+      <div class="codex-magic-elements">
+        {{#each choices}}<label class="codex-magic-chip"><input type="checkbox" value="{{id}}" data-memorize-element {{#if active}}checked{{/if}}><img src="{{icon}}" alt=""><span>{{label}}</span></label>{{/each}}
+      </div>
+      {{#if @root.codex.isOwner}}<button type="button" data-action="applyMagicMemory">Salvar elementos ativos</button>{{/if}}
+      {{/if}}
+      {{#if @root.codex.isGM}}<button type="button" data-action="editEnvironment">Ambiente da cena</button>{{/if}}
+      {{#each protocols}}<details data-sync="magic-protocol-{{id}}" class="codex-magic-record">
+        <summary>{{label}}</summary><p>{{note}}</p>
+        <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
+      </details>{{/each}}
+      {{#each records}}
+        <div class="codex-magic-record"><strong>{{name}}</strong>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
+          {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
+          {{#each foci}}<span>{{name}} · {{amount}} Mana Elemental comprometida</span>{{/each}}
+          {{#if effects}}<small>{{effects}}</small>{{/if}}
+          {{#if @root.codex.isGM}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}
+        </div>
+      {{/each}}
+    </details>
+  {{/if}}
+  {{/with}}
   {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
     <p>Conjuração · Nv. {{codex.castingPending.grade}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos</p>
+    {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
     {{#if codex.castingPending.manualClock}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}
-    {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Confirmar efeito</button>
+    {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" {{#if codex.castingPending.manualClock}}data-scene-time="true"{{/if}}>Confirmar efeito</button>
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 
@@ -61,7 +89,7 @@
       <button type="button" class="codex-vital " data-action="resourceDetails" data-vital="courage" aria-expanded="false" aria-controls="{{codex.appId}}-vital-courage" aria-label="Coragem {{codex.courage}} / {{codex.courageMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.courage}} / {{codex.courageMax}}</strong></button>
       {{/unless}}
       {{#if codex.isHostile}}
-      <button type="button" class="codex-vital codex-vital-pavor" data-action="resourceDetails" data-vital="pavor" aria-expanded="false" aria-controls="{{codex.appId}}-vital-pavor" aria-label="Pavor local {{codex.pavorLocal}} de {{codex.pavorCap}}"><span aria-hidden="true">ᚦ</span><strong>{{codex.pavorLocal}} / {{codex.pavorCap}}</strong></button>
+      <button type="button" class="codex-vital codex-vital-pavor" data-action="resourceDetails" data-vital="pavor" aria-expanded="false" aria-controls="{{codex.appId}}-vital-pavor" aria-label="Temor local {{codex.pavorLocal}} de {{codex.pavorCap}}"><span aria-hidden="true">ᚦ</span><strong>{{codex.pavorLocal}} / {{codex.pavorCap}}</strong></button>
       {{/if}}
       <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso da armadura: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong></button>
       <button type="button" class="codex-vital codex-vital-inventory" data-action="sheetPage" data-page="inventory" aria-label="Abrir Inventário"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-inventario.svg" alt=""><span>Inventário</span></button>
@@ -121,12 +149,12 @@
     {{/unless}}
     {{#if codex.isHostile}}
     <section id="{{codex.appId}}-vital-pavor" class="codex-vital-detail" data-vital-panel="pavor" hidden>
-      <h3>Pavor local</h3>
+      <h3>Temor local</h3>
       <p>{{codex.pavorLocal}} / {{codex.pavorCap}}</p>
       {{#if codex.isMonster}}<p>Ativação ofensiva em combate custa 1P.</p>{{/if}}
       {{#if codex.isGM}}<div class="codex-step">
-        <button type="button" data-action="adjustPavor" data-delta="-1" aria-label="Retirar 1 Pavor">−</button>
-        <button type="button" data-action="adjustPavor" data-delta="1" aria-label="Adicionar 1 Pavor">+</button>
+        <button type="button" data-action="adjustPavor" data-delta="-1" aria-label="Retirar 1 Temor">−</button>
+        <button type="button" data-action="adjustPavor" data-delta="1" aria-label="Adicionar 1 Temor">+</button>
       </div>{{/if}}
     </section>
     {{/if}}
@@ -175,6 +203,7 @@
           <summary><img src="{{icon}}" alt=""><strong>{{name}}</strong>{{#if racial}}<small>Origem</small>{{/if}}</summary>
           <p>{{detail}}</p>
           <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar no Compendium</button>
+          {{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}">Preparar ataque com a Perícia</button>{{/if}}{{/if}}
         </details>
         {{else}}
         <p>Nenhuma Perícia adquirida.</p>
@@ -252,7 +281,7 @@
   <div class="codex-rune-legend" role="note" aria-label="Símbolos oficiais do Codex RPG">
     <span class="legend-e"><b aria-hidden="true">ᛋ</b> Êxito</span>
     <span class="legend-a"><b aria-hidden="true">ᚨ</b> Antecipar</span>
-    <span class="legend-p"><b aria-hidden="true">ᚦ</b> Pavor</span>
+    <span class="legend-p"><b aria-hidden="true">ᚦ</b> Temor</span>
   </div>
 
   <div class="codex-source-layout {{#if codex.attributesOnly}}is-attributes-only{{/if}}">
@@ -339,7 +368,7 @@
         <div><small>BASE</small>{{#if codex.prepare.lockedDiscipline}}<strong>Disciplina</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.baseName}}</strong>{{else}}
           <select data-roll-source="base" aria-label="Fonte base">{{#each codex.prepare.baseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
         <div><small>{{#if codex.prepare.lockedDiscipline}}ATRIBUTO{{else}}2ª FONTE{{/if}}</small>
-          {{#if codex.prepare.lockedIntelligence}}<strong>Inteligência</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.secondName}}</strong>{{else}}<select data-roll-source="second" aria-label="Segunda fonte">{{#each codex.prepare.secondOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
+          {{#if codex.prepare.lockedIntelligence}}<strong>{{codex.prepare.magic.castingName}}</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.secondName}}</strong>{{else}}<select data-roll-source="second" aria-label="Segunda fonte">{{#each codex.prepare.secondOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
         {{#if codex.prepare.complementOptions.length}}<div><small>COMPLEMENTO</small>
           {{#if codex.prepare.repeatedDiscipline}}<strong>Disciplina</strong>{{else}}
           <select data-roll-source="complement" aria-label="Complemento"><option value="">Nenhum</option>{{#each codex.prepare.complementOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
@@ -354,21 +383,66 @@
        </select>{{#if codex.prepare.effectiveRange}}<small>Alcance efetivo {{codex.prepare.effectiveRange}} m</small>{{/if}}</label>
        {{/unless}}{{/if}}
        {{#with codex.prepare.magic}}
-       {{#each components}}
-       <label>Elemento<select data-magic-element="{{index}}"><option value="">Nenhum</option>{{#each elements}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-       <label>Nível da manifestação<input type="number" data-magic-level="{{index}}" min="1" max="6" value="{{level}}"></label>
-       {{/each}}
-       <label>Mana Primordial para acelerar<input type="number" data-roll-option="magicMana" min="0" max="{{maxMana}}" value="{{mana}}"><small>{{maxMana}} disponível</small></label>
-       {{#if foci}}<label>Foco<select data-roll-option="focusId"><option value="">Sem foco</option>
-        {{#each foci}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} · {{available}}/{{max}} Mana{{#if unstable}} · Instável{{/if}}</option>{{/each}}
-       </select></label>{{/if}}
-       {{#if maxFocusMana}}<label>Mana Elemental para acelerar<input type="number" data-roll-option="magicFocusMana" min="0" max="{{maxFocusMana}}" value="{{focusSpend}}"></label>{{/if}}
-       <label class="codex-check"><input type="checkbox" data-roll-option="magicEnvironment" {{#if environment}}checked{{/if}}> Elemento abundante na cena (−1 turno)</label>
-       {{#if total}}<p>Magia Nv. {{total}} · {{turns}} turno(s) de preparação · +{{elevation}} graus temporários de Inteligência.</p>{{/if}}
-       {{#if courage}}<p>Magus · {{courage}} {{@root.codex.resourceName}} na declaração.</p>{{/if}}
-       <small>Descreva o efeito escolhido. O Narrador resolve efeitos específicos conforme o verbete.</small>
+       <section class="codex-magic-composer" aria-label="Compositor de conjurações">
+         <div class="codex-magic-elements" aria-label="Elementos ativos">
+           {{#each elements}}<button type="button" class="codex-magic-chip" data-action="chooseMagicElement" data-element="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" title="{{environment}}"><img src="{{icon}}" alt="">{{label}}</button>{{/each}}
+         </div>
+         {{#if catalog.length}}<div class="codex-magic-catalog" aria-label="Manifestações de {{selectedLabel}}">
+           {{#each catalog}}<button type="button" class="codex-magic-option" data-action="addManifestation" data-id="{{id}}"><strong>{{name}}</strong><span>Nv. {{level}}</span><small>{{effect}}</small></button>{{/each}}
+         </div>{{/if}}
+         {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
+           {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
+         </div>{{/if}}
+         <div class="codex-magic-actions">
+           {{#if canShield}}<button type="button" data-action="toggleMagicTechnique" data-kind="shield" aria-pressed="{{#if shield}}true{{else}}false{{/if}}">Escudo Arcano</button>{{/if}}
+           {{#if canInvoke}}<button type="button" data-action="toggleMagicTechnique" data-kind="invoke" aria-pressed="{{#if invocation}}true{{else}}false{{/if}}">Invocação Elemental</button>{{/if}}
+           {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
+           {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
+         </div>
+         {{#if ambientStates.length}}<ul class="codex-magic-ambient" aria-label="Condições da cena">
+           {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
+         </ul>{{/if}}
+         <details data-sync="magic-mana" class="codex-magic-mana"><summary>Mana e focos · {{available.available}}/{{available.max}} Primordial{{#if available.held}} · {{available.held}} comprometida{{/if}}</summary>
+           <div class="codex-prep-controls">
+             <label>Mana Primordial para acelerar<input type="number" data-roll-option="magicPrimordial" min="0" max="{{primordialLimit}}" value="{{primordial}}"></label>
+             {{#if concentrate}}<label>Mana Primordial para sustentar<input type="number" data-roll-option="magicConcentrationMana" min="0" max="{{available.available}}" value="{{extra}}"></label>{{/if}}
+             {{#each conversions}}<label>Converter Mana para {{label}}<input type="number" data-magic-map="magicConversion" data-id="{{id}}" min="0" max="{{@root.codex.prepare.magic.available.available}}" value="{{value}}"></label>{{/each}}
+           </div>
+           {{#each foci}}
+           <div class="codex-magic-focus">
+             <label><input type="checkbox" data-magic-focus-toggle="{{id}}" {{#if selected}}checked{{/if}}> {{name}} · {{available}}/{{max}} Mana Elemental{{#if held}} · {{held}} comprometida{{/if}}</label>
+             {{#if selected}}<div class="codex-prep-controls">
+               <label>Cargas para acelerar<input type="number" data-magic-map="magicFocusAcceleration" data-id="{{id}}" min="0" max="{{available}}" value="{{accelerate}}"></label>
+               <label>Cargas investidas<input type="number" data-magic-map="magicFocusUse" data-id="{{id}}" min="0" max="{{available}}" value="{{amount}}"></label>
+             </div>{{/if}}
+           </div>
+           {{/each}}
+         </details>
+         <p class="codex-magic-totals"><strong>Nv. {{level}} / {{maxLevel}}</strong><span>+{{elevation}} Graus em {{castingName}}</span><span>{{turns}} turno(s)</span><span>{{spent}} Mana Primordial + {{focusSpent}} Mana Elemental</span>{{#if courage}}<span>{{courage}} {{@root.codex.resourceName}}</span>{{/if}}</p>
+       </section>
        {{/with}}
-       {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar o dado da arma por 1 {{codex.resourceName}}</label>{{/if}}
+       {{#with codex.prepare.martial}}
+        {{#if characteristics.length}}<label>Característica da arma
+          <select data-roll-option="characteristic"><option value="">Nenhuma</option>
+          {{#each characteristics}}<option value="{{name}}" {{#if selected}}selected{{/if}} {{#unless enabled}}disabled{{/unless}}>{{name}} · {{#if enabled}}{{cost}} {{@root.codex.resourceName}}{{else}}{{reason}}{{/if}}</option>{{/each}}
+          </select>
+        </label>{{/if}}
+        <p class="codex-tip">Condição final · {{finalLabel}}{{#if condition.bonusA}} · {{condition.bonusA}} Antecipar{{/if}}{{#if condition.bonusE}} · {{condition.bonusE}} Êxito{{/if}}</p>
+       {{/with}}
+       {{#if codex.prepare.canPair}}<label>Ambidestria · segunda técnica
+         <select data-roll-option="pairedItemId"><option value="">Ação única</option>
+         {{#each codex.prepare.pairedItems}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+         </select>
+         {{#if codex.prepare.combined}}<small>A mesma rolagem registra as duas técnicas. O Narrador distribui os efeitos.</small>{{/if}}
+       </label>{{/if}}
+       {{#with codex.prepare.projectile}}
+       <label>Projétil em recipiente de acesso rápido<select data-projectile-choice>
+         <option value="">Selecione o projétil</option>
+         {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+       </select></label>
+       {{#if canActivate}}<label class="codex-check"><input type="checkbox" data-roll-option="activateProjectile" {{#if activated}}checked{{/if}}> Ativar efeito do projétil · 1 {{@root.codex.resourceName}}</label>{{/if}}
+       {{/with}}
+       {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar Disciplina por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.companionHelp}}<label class="codex-check"><input type="checkbox" data-roll-option="companionHelp" {{#if codex.prepare.companionActive}}checked{{/if}}> Auxílio do companheiro · +1 Antecipar por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.stealthAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="stealthAttack" {{#if codex.prepare.stealthAttack}}checked{{/if}}> Golpe Furtivo · +1 dado de arma</label>{{/if}}
        {{#if codex.prepare.potionAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="potionResearch" {{#if codex.prepare.potionResearch}}checked{{/if}}> Criar poção · Pesquisa Avançada (+1 Êxito)</label>{{/if}}
@@ -409,19 +483,6 @@
          {{/if}}{{/if}}
          {{/unless}}
         {{#if codex.prepare.hasCombatSkill}}<label class="codex-check"><input type="checkbox" data-roll-option="combatBonus" {{#if codex.prepare.combatBonus}}checked{{/if}}> Perícia Combate: +1A (se pertinente)</label>{{/if}}
-        {{#unless codex.prepare.fixedSources}}<label class="codex-check"><input type="checkbox" data-roll-option="weightEnabled" {{#if codex.prepare.weightEnabled}}checked{{/if}}> Aplicar afinidade de peso e balanço (somente se pertinente)</label>{{/unless}}
-        {{#if codex.prepare.weightEnabled}}
-          <label>Peso do ataque<select data-roll-option="attackWeight">
-            <option value="leve" {{#if codex.prepare.attackWeightLeve}}selected{{/if}}>Leve</option>
-            <option value="medio" {{#if codex.prepare.attackWeightMedio}}selected{{/if}}>Médio</option>
-            <option value="pesado" {{#if codex.prepare.attackWeightPesado}}selected{{/if}}>Pesado</option>
-          </select></label>
-          <label>Balanço do alvo<select data-roll-option="targetWeight">
-            <option value="leve" {{#if codex.prepare.targetWeightLeve}}selected{{/if}}>Leve</option>
-            <option value="medio" {{#if codex.prepare.targetWeightMedio}}selected{{/if}}>Médio</option>
-            <option value="pesado" {{#if codex.prepare.targetWeightPesado}}selected{{/if}}>Pesado</option>
-          </select></label>
-        {{/if}}
       </div>
       </details>
       {{#if codex.prepare.canRepeatDisc}}<div class="codex-actions"><button type="button" data-action="repeatDiscipline" aria-pressed="{{#if codex.prepare.repeatedDiscipline}}true{{else}}false{{/if}}">{{#if codex.prepare.repeatedDiscipline}}Retirar segunda Disciplina{{else}}Adicionar segunda Disciplina{{/if}}</button></div>{{/if}}
@@ -440,7 +501,7 @@
     {{else}}
     <section class="codex-block codex-roll-results" aria-label="Dados rolados e escolha dos mantidos">
       <div class="codex-block-title"><h2>Resultado dos dados — escolha os mantidos</h2><span>Rolagem pendente preservada no personagem</span></div>
-      <p class="codex-tip">{{codex.pending.selectedCount}} / {{codex.pending.limit}} mantidos · na confirmação: {{codex.pending.courageCost}} Coragem e {{codex.pending.localCost}}P local, antes de técnicas.</p>
+      <p class="codex-tip">{{codex.pending.selectedCount}} / {{codex.pending.limit}} mantidos · na confirmação: {{codex.pending.courageCost}} Coragem e {{codex.pending.localCost}}T local, antes de técnicas.</p>
       <div class="codex-result-dice">
       {{#each codex.pending.dice}}
         <button type="button" class="codex-result-die {{#if this.selected}}is-kept{{/if}}" data-action="toggleKept" data-id="{{this.id}}" aria-pressed="{{#if this.selected}}true{{else}}false{{/if}}">
@@ -452,23 +513,24 @@
       </div>
       <div class="codex-prep-controls">
         {{#if codex.pending.hasProperties}}
-        <label>Característica ativada<select data-pending-option="characteristic">
+        {{#if codex.pending.declaration}}<p>Característica declarada · <strong>{{codex.pending.declaration}}</strong></p>{{/if}}
+        {{#if codex.pending.canPickPrimary}}<label>Característica ativada<select data-pending-option="characteristic">
          <option value="">Nenhuma</option>{{#each codex.pending.properties}}
           <option value="{{this.name}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
          {{/each}}
-        </select></label>
-        <label>Segunda característica (somente em crítico)<select data-pending-option="secondCharacteristic">
+        </select></label>{{/if}}
+        {{#if codex.pending.canSecond}}<label>Característica adicional (somente em crítico)<select data-pending-option="secondCharacteristic">
          <option value="">Nenhuma</option>{{#each codex.pending.properties}}
           <option value="{{this.name}}" {{#if this.selectedSecond}}selected{{/if}}>{{this.name}}</option>
          {{/each}}
-        </select></label>
+        </select></label>{{/if}}
         {{#if codex.pending.canThird}}<label>Terceira característica (Maestria em crítico)<select data-pending-option="thirdCharacteristic">
          <option value="">Nenhuma</option>{{#each codex.pending.properties}}<option value="{{name}}" {{#if selectedThird}}selected{{/if}}>{{name}}</option>{{/each}}
         </select></label>{{/if}}
         {{#if codex.pending.canBlockPiercing}}<label class="codex-check"><input type="checkbox" data-pending-option="piercingBlocked" {{#if codex.pending.piercingBlocked}}checked{{/if}}> Escudo levantado ou psíquico bloqueia Perfurante</label>{{/if}}
         {{/if}}
         {{#if codex.pending.hasTarget}}<p>Alvo travado: <strong>{{codex.pending.targetName}}</strong>.</p>{{/if}}
-        <label>Anular Pavor (1A por 1P)<input type="number" data-pending-option="cancelP" min="0" value="{{codex.pending.cancelP}}"></label>
+        <label>Anular Temor (1A por 1T)<input type="number" data-pending-option="cancelP" min="0" value="{{codex.pending.cancelP}}"></label>
         {{#if codex.pending.targetOptions.length}}
         <label>Passar a oportunidade (1A)<select data-pending-option="passAllyId">
           <option value="">Manter oportunidade</option>
@@ -484,7 +546,7 @@
       {{/if}}
       <details data-sync="comparisons" class="codex-compare-rolls">
        <summary>Comparar escolhas de dados mantidos (sem rolar novamente)</summary>
-       <p class="codex-tip">Resultados exatos das faces atuais, sem anulações ou conversões adicionais. Nenhuma alternativa é aplicada automaticamente; compare acerto, Pavor e dano. Você pode escolher uma delas sem rerrolar nem gastar recursos até finalizar.</p>
+       <p class="codex-tip">Resultados exatos das faces atuais, sem anulações ou conversões adicionais. Nenhuma alternativa é aplicada automaticamente; compare acerto, Temor e dano. Você pode escolher uma delas sem rerrolar nem gastar recursos até finalizar.</p>
        <div class="codex-compare-grid">
        {{#each codex.comparisons}}
         <div class="codex-compare-option">
@@ -565,8 +627,13 @@
             {{/if}}{{/if}}
             <label>Integridade<input type="number" min="0" value="{{this.integrity.value}}" data-item-field="integrity.value" data-id="{{this.id}}"></label>
             <label>Integridade máxima<input type="number" min="0" value="{{this.integrity.max}}" data-item-field="integrity.max" data-id="{{this.id}}"></label>
-            <label>Munição restante<input type="number" min="0" value="{{this.ammo.value}}" data-item-field="ammo.value" data-id="{{this.id}}"></label>
-            <label>Munição máxima<input type="number" min="0" value="{{this.ammo.max}}" data-item-field="ammo.max" data-id="{{this.id}}"></label>
+            {{#if this.projectiles}}
+              <p>{{this.projectiles.count}}/{{this.projectiles.capacity}} projéteis{{#if this.projectiles.quick}} · Acesso rápido{{/if}}{{#if this.projectiles.types}} · {{this.projectiles.types}}{{/if}}</p>
+              {{#if @root.codex.isOwner}}<button type="button" data-action="openEquipment" data-id="{{this.id}}" data-projectiles="true">Gerenciar projéteis</button>{{/if}}
+            {{else}}
+              <label>Munição restante<input type="number" min="0" value="{{this.ammo.value}}" data-item-field="ammo.value" data-id="{{this.id}}"></label>
+              <label>Munição máxima<input type="number" min="0" value="{{this.ammo.max}}" data-item-field="ammo.max" data-id="{{this.id}}"></label>
+            {{/if}}
             <label>Propriedades<input value="{{this.propertiesText}}" data-item-field="properties" data-id="{{this.id}}"></label>
             <label>Equipamentos associados<input value="{{this.associatedEquipment}}" data-item-field="associatedEquipment" data-id="{{this.id}}"></label>
             {{#if this.shield}}

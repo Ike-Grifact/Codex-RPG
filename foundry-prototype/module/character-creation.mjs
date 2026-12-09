@@ -2,13 +2,13 @@ import {actorData} from "./creation.mjs";
 import {advancementPlan,creationMissing} from "./advancement.mjs";
 import {starterPurchasePlan,xpLedger,lifeMax} from "./rules.mjs";
 import {armorFits} from "./equipment-logic.mjs";
-import {racialChoicesComplete} from "./races.mjs";
+import {RACES,racialChoicesComplete} from "./races.mjs";
 import {purchaseItemsPlan,startingWealth,walletValue} from "./equipment-workflow.mjs";
 
 export function newCharacterDraft(){
  return {
   step:0,identity:{name:"",concept:"",race:"humano",element:"",virtue:"",personality:"",img:""},
-  starter:{attribute:"",training:""},confirmed:"",advances:[],
+  pendingLineage:"",starter:{attribute:"",training:""},confirmed:"",advances:[],
   allocation:null,
   preferredResource:"ervas",orders:[],
  };
@@ -21,6 +21,7 @@ export function creationIdentity(draft){
 
 export function validateCreationIdentity(draft){
  if(!draft.identity.name.trim())throw Error("Informe o nome do personagem.");
+ if(draft.pendingLineage||!Object.hasOwn(RACES,draft.identity.race))throw Error("Escolha a herança do personagem.");
  if(!racialChoicesComplete(creationIdentity(draft).system))throw Error("Escolha o elemento inicial da linhagem.");
 }
 

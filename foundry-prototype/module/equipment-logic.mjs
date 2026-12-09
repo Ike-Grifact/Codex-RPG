@@ -88,7 +88,8 @@ export function itemLoad(item,system={}){
  if(s.kind==="misc"&&s.load==null)return (Number(s.weight)||0)*qty+embedded;
  const catalog=catalogRow(item);
  const role=s.ammoRole||catalog?.ammoRole,lot=s.ammoLotWeight??catalog?.ammoLotWeight;
- const ammo=(lot===.0125?.5:lot===.125?1:0)*(s.ammo?.value??0)/20*qty;
+ const units=(s.ammo?.value??0)*(s.ammoMix?1:qty);
+ const ammo=(lot===.0125?.5:lot===.125?1:0)*units/20;
  if(role==="supply")return ammo;
  const base=s.load??catalog?.load??cargoClasses[s.category]??0;
  return base*qty*(s.properties?.includes("Muito Leve")?.5:1)+embedded+(role==="container"?ammo:0);

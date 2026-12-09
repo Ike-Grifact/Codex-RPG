@@ -6,7 +6,8 @@ import {openSkillDefinition} from './compendium-data.mjs';
 import {escapeHTML as esc} from "./roll-engine.mjs";
 import {dieSvg} from "./dice-icons.mjs";
 import {iconBase,iconMarkup,skillIconId} from "./iconography.mjs";
-import {RACES,RUNE_ELEMENTS,usesRacialRules,racialChoicesComplete,racialGrants,allOwnedSkills,skillNameFor,isRuna} from "./races.mjs";
+import {RACES,RUNE_ELEMENTS,costOrigin,raceGroup,raceGroups,raceHeritageRows,raceName,racialOrigin,usesRacialRules,racialChoicesComplete,racialGrants,allOwnedSkills,skillNameFor,isRuna} from "./races.mjs";
+import {heritageCardsMarkup} from "./race-heritages.mjs";
 
 import {canUseTechnique} from "./techniques.mjs";
 import {summonPlan} from "./summon-planning.mjs";
@@ -189,8 +190,21 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   root.querySelector("[data-dna-skill-query]").addEventListener("input",()=>this.renderSkillResults(root));
   root.addEventListener("change",async event=>{
    if(event.target.dataset.originRace!==undefined){
-    this.originDraft={race:event.target.value,pureElement:"",runeElements:[]};
+    const group=event.target.value;
+    const current=this.originDraft?.race??this.actor.system.race;
+    if(raceHeritageRows(group).length){
+     if(raceGroup(current)!==group)this.originDraft={race:"",group,pureElement:"",runeElements:[]};
+    }else this.chooseOrigin(group);
     this.renderOrigin(root);
+    root.querySelector("[data-origin-race]")?.focus();
+    return;
+   }
+   if(event.target.matches("[data-race-heritage]")){
+    const race=event.target.value;
+    if(!raceHeritageRows(this.originDraft?.group||raceGroup(this.actor.system.race)).some(row=>row.id===race))return;
+    this.chooseOrigin(race);
+    this.renderOrigin(root);
+    root.querySelector("[data-race-heritage]:checked")?.focus();
     return;
    }
    if(event.target.dataset.originElement!==undefined){
@@ -198,6 +212,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
     this.originDraft??={race:system.race,pureElement:system.pureElement,runeElements:[...system.runeElements]};
     if(event.target.dataset.originElement==="pure")this.originDraft.pureElement=event.target.value;
     else this.originDraft.runeElements[Number(event.target.dataset.originElement)]=event.target.value;
+    root.querySelector('[data-action="saveOrigin"]').disabled=!racialChoicesComplete({...system,...this.originDraft});
     return;
    }
    const planner=event.target.closest("[data-summon-plan]");
@@ -378,6 +393,14 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   this.stageName=target.dataset.stage;
   this.refresh();
  }
+ chooseOrigin(race){
+  const system=this.actor.system;
+  const previous=this.originDraft??system;
+  if(previous.race===race&&this.originDraft)return;
+  const same=system.race===race;
+  this.originDraft={race,group:raceGroup(race),pureElement:same?system.pureElement:"",
+   runeElements:same?[...system.runeElements]:[]};
+ }
  renderOrigin(root){
   const panel=root.querySelector("[data-dna-origin]");
   if(!panel)return;
@@ -388,23 +411,27 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   const canEdit=game.user.isGM||Boolean(this.actor.getFlag(ns,"creationPending"));
   const choices=(list,current)=>'<option value="">Escolha</option>'+list.map(([id,name])=>
    '<option value="'+esc(id)+'"'+(current===id?" selected":"")+'>'+esc(name)+'</option>').join("");
-  const meta=Object.hasOwn(RACES,draft.race)?RACES[draft.race]:null;
-  const elements=draft.race==="runa_espinhos"?
+  const group=draft.group||raceGroup(draft.race);
+  const candidate={...system,race:draft.race,runeElements:draft.runeElements};
+  const meta=RACES[racialOrigin(candidate)],evolution=RACES[costOrigin(candidate)];
+  const cards=heritageCardsMarkup(group,draft.race,this.id+"-heritage",system.monsterHumanoidRules);
+  const elements=isRuna(candidate)?
    '<label>Essência corporal<select data-origin-element="0">'+choices(RUNE_ELEMENTS,draft.runeElements[0])+'</select></label>':"";
-  const favors=meta?.favored.map(key=>gradeDetails(system,"attribute",key).name)??[];
-  const notice=favors.length?'<p>XP reduzido · '+esc(favors.join(" e "))+'</p>':"";
+  const favors=evolution?.favored.map(key=>gradeDetails(system,"attribute",key).name)??[];
+  const notice=favors.length?'<p>G1 disponível por 0 XP em '+esc(favors.join(" e "))+'. Escolha os Graus que deseja adquirir.</p>':"";
+  const detail=meta?'<p>'+esc(meta.description)+'</p>'+notice:"";
+  const canSave=Object.hasOwn(RACES,draft.race)&&racialChoicesComplete(candidate);
   panel.innerHTML=(canEdit?'<fieldset'+(locked?" disabled":"")+'><legend>Origem / Raça</legend>'+
-   '<label>Linhagem<select data-origin-race>'+choices(Object.entries(RACES).map(([id,row])=>[id,row.name]),draft.race)+'</select></label>'+
-   elements+'<button type="button" data-action="saveOrigin">Salvar origem</button></fieldset>':
-   '<p><strong>Origem / Raça · '+esc(meta?.name??"A definir com o Narrador")+'</strong></p>')+
-   (meta?'<p>'+esc(meta.description)+'</p>'+notice:"")+
-   (stored.race==="humano"?'<button type="button" data-action="perseverance"'+(locked||system.perseverancaUsed?" disabled":"")+
+   '<label>Linhagem<select data-origin-race>'+choices(raceGroups,group)+'</select></label>'+
+   (cards||detail)+elements+'<button type="button" data-action="saveOrigin"'+(canSave?"":" disabled")+'>Salvar origem</button></fieldset>':
+   '<p><strong>Origem / Raça · '+esc(raceName(draft.race)??"A definir com o Narrador")+'</strong></p>'+detail)+
+   (racialOrigin(system)==="humano"?'<button type="button" data-action="perseverance"'+(locked||system.perseverancaUsed?" disabled":"")+
     '>'+ (system.perseverancaUsed?"Perseverança usada":"Marcar uso da Perseverança")+'</button>':"")+
    (isRuna(system)?'<p><strong>Explosão Rúnica</strong> · Consulte o verbete para resolver na mesa.</p>':"");
  }
  static async saveOrigin(){
   const root=this.element.querySelector(".codex-dna-root");
-  const race=root.querySelector("[data-origin-race]")?.value;
+  const race=this.originDraft?.race??this.actor.system.race;
   if(!Object.hasOwn(RACES,race))return ui.notifications.warn("Escolha uma origem.");
   const pureElement=root.querySelector('[data-origin-element="pure"]')?.value;
   const runeElements=[...root.querySelectorAll('[data-origin-element="0"]')].map(el=>el.value);

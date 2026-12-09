@@ -22,8 +22,25 @@ export function equipmentIconId(item) {
     if (/media|medio/.test(name) || item.category === "medio") return "armadura-media";
     return "armadura-leve";
   }
-  if (item.kind === "focus") return "magia-foco";
-  if (item.kind === "firearm") return "arma-pistola";
+  if (item.kind === "focus") {
+    if(/pedra da alma/.test(name))return "fonte-alma";
+    const element=String(item.element??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+    const ids={ar:"ar",vento:"ar",agua:"agua",terra:"terra",fogo:"fogo",sagrado:"sagrado",veneno:"veneno",trevas:"trevas"};
+    return Object.hasOwn(ids,element)?"fonte-"+ids[element]:"magia-foco";
+  }
+  if (item.kind === "kit") {
+    const types=["ferraria","alquimia","medicina","arrombamento","cartografia","couraria","carpintaria","engenharia","costura","herbalismo","escrita","escalada","caca","acampamento","cozinha","explorador"];
+    const selected=types.find(tag=>name.includes(tag));
+    if(selected)return "kit-"+selected;
+  }
+  if (item.kind === "firearm") {
+    const models=[
+      [/lanca.granadas/,"lanca-granadas"],[/bacamarte/,"bacamarte"],[/revolver/,"revolver"],[/pistola/,"pistola"],
+      [/mosquete/,"mosquete"],[/fuzil|rifle/,"fuzil"],[/metralhadora/,"metralhadora"],[/escopeta|doze/,"escopeta"],
+    ];
+    const model=models.find(([pattern])=>pattern.test(name));
+    return model?"equip-"+model[1]:"arma-pistola";
+  }
   if (item.kind !== "weapon") return null;
   const patterns = [
     [/punho|luva|soqueira|manopla/,"punhos"], [/arco/,"arco"], [/besta/,"besta"],

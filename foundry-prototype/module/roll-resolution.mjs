@@ -1,10 +1,15 @@
-import {buildPool, resolveRoll, compareKeptOptions, affinity, keepLimit, maxCourage, passiveAnticipar,hasSmallCompanion,monsterCap, sourceLabel, faceSymbols, healthByLife,criticalCount,isMaximumFace} from "./rules.mjs";
+import {buildPool, resolveRoll, compareKeptOptions, affinity, keepLimit, maxCourage, passiveAnticipar,hasSmallCompanion,monsterCap, sourceLabel, faceSymbols, healthByLife,criticalCount,isMaximumFace,isDiscipline} from "./rules.mjs";
 import {equippedDie,loadStatus,carriedWeight,firearmPlan} from "./equipment-logic.mjs";
 import {lookupTarget} from "./roll-targets.mjs";
 import {escapeHTML, rollPool} from "./roll-engine.mjs";
 import {faceIcons} from "./dice-icons.mjs";
 import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
-import {spellPlan,focusMana,focusCharges,runeBarrier,ELEMENTS} from "./conjuration.mjs";
+import {spellPlan,focusManaState,focusMana,focusCharges,runeBarrier,ELEMENTS,concentrationPlan,magicIntelligenceDice,concentrationStealthBonus} from "./conjuration.mjs";
+
+import {sceneMagicConditions} from "./magic-environment.mjs";
+import {martialPlan,resolveMartialCharacteristics,projectilePlan,martialFulminanteFor} from "./martial-plan.mjs";
+
+import {combinedAction} from "./combined-action.mjs";
 
 export const rollNamespace = "codex-rpg-foundry";
 export function pendingRollEntry(actor) {
@@ -27,7 +32,6 @@ export const keepLevel = (actor,version) => humanoid(actor) ? (actor.system.thre
 export const keepForActor = (actor, extra, version=8) => actor.system.animalRules ? 2 : keepLimit(
   actor.system.monsterRules ? actor.system.threatGrade : keepLevel(actor,version), extra, actor.system.monsterRules,version,
 );
-const armorWeight=category=>({"muito-leve":"leve","muito-pesado":"pesado"})[category]??category;
 const costToActivate = (actor, combat, requested = 1) => actor.type !== "character" && !actor.system.animalRules && combat ? requested : 0;
 
 export async function preparePendingRoll(actor, request, user, game) {
@@ -43,27 +47,33 @@ export async function preparePendingRoll(actor, request, user, game) {
   if (!["normal", "armas", "conjuracao"].includes(mode)) throw Error("Modo de rolagem inválido.");
   if (!["","attack","spell"].includes(actionType) ||
       (actionType==="attack"&&mode!=="armas") || (actionType==="spell"&&mode!=="conjuracao")) throw Error("Ação ofensiva inválida.");
-  const magic=mode==="conjuracao"?spellPlan(actor,input):null;
+  const scene = game.scenes.get(sceneId);
+  const magic=mode==="conjuracao"?spellPlan(actor,{...input,magicComposer:true,sceneMagicConditions:sceneMagicConditions(scene)}):null;
   if(magic&&castingFor(actor))throw Error("Resolva a conjuração em preparação antes de declarar outra.");
-  if(magic?.manualDice)throw Error("Pilha acima de Inteligência G6: resolva os dados extraordinários na mesa.");
-  if(magic&&((selection.second??selection.attribute)?.key!=="inteligencia"||input.step))
-    throw Error("Conjure com Disciplina e Inteligência, usando a elevação da própria magia.");
+  if(magic&&(!isDiscipline(selection.base)||(selection.second??selection.attribute)?.group!=="attribute"||(selection.second??selection.attribute)?.key!==magic.castingAttribute))
+    throw Error("A composição exige Disciplina e "+sourceLabel("attribute",magic.castingAttribute)+".");
+  if(magic&&input.step&&(stepDieId!=="attribute."+magic.castingAttribute))
+    throw Error("A elevação comum deve incidir sobre o Atributo principal da conjuração.");
   if (!Number.isInteger(de) || de < 0 || de > 30) throw Error("Informe uma DE inteira de 0 a 30.");
   if (![stepDieId, equipmentId].every(id => typeof id === "string")) throw Error("Fonte de dado inválida.");
   const step = !system.animalRules && input.step === true;
-  const extraKeep = system.animalRules ? 0 : Math.max(0, Math.min(system.monsterRules ? (system.threatGrade>=6?4:2) : 1, Math.trunc(Number(input.extraKeep)) || 0));
+  const freeExtraKeep=Boolean(input.asuraDieId&&!system.monsterRules);
+  const extraKeep = freeExtraKeep ? 1 : system.animalRules ? 0 : Math.max(0, Math.min(system.monsterRules ? (system.threatGrade>=6?4:2) : 1, Math.trunc(Number(input.extraKeep)) || 0));
   const health = system.life ? healthByLife(system,system.life.value) : null;
   if(health?.id==="morto")throw Error("Vida zero: o personagem não pode agir.");
   const loadPenalty=!system.monsterRules&&!system.animalRules&&loadStatus(system,carriedWeight(actor)).overloaded?-2:0;
-  const scene = game.scenes.get(sceneId);
   const combat = game.combats.find(entry => entry.started && entry.scene?.id === scene?.id);
   const target = lookupTarget(game, user, sceneId, targetIds, input.targetDodges === true);
   if(actionType&&target?.actorUuid===actor.uuid)throw Error("Escolha outro token como alvo do ataque.");
-  const item = actor.items.get(magic?.focusId??equipmentId);
+  const item = magic?null:actor.items.get(equipmentId);
   const available=system[actionResource(actor)]??0;
-  const equipmentDie = item ? equippedDie(actor, item, mode) : 0;
-  if (!magic && equipmentId && !equipmentDie) throw Error("Equipamento não habilitado por Perícia ou elemento.");
+  const martial=actionType==="attack"?martialPlan(actor,item,target,{situation,characteristic:input.characteristic}):null;
+  const equipmentDie=martial?.die??(item?equippedDie(actor,item,mode):0);
+  if(!magic&&equipmentId&&!equipmentDie)throw Error("Equipamento não habilitado por Perícia.");
   const firearm=item?.system.kind==="firearm"?firearmPlan(actor,item):null;
+  if(martial?.errors.length)throw Error(martial.errors.join(" "));
+  const projectile=martial?projectilePlan(actor,item,input):null;
+  if(projectile?.errors.length)throw Error(projectile.errors.join(" "));
   if(firearm&&input.fulminante)throw Error("Resolva Fulminante com a reserva de munição na mesa.");
   const element=magic?.element??"";
   const lightHands=input.lightHands===true,potionResearch=input.potionResearch===true,stealthAttack=input.stealthAttack===true;
@@ -75,44 +85,56 @@ export async function preparePendingRoll(actor, request, user, game) {
     throw Error("Golpe Furtivo exige ataque com arma equipada e Perícia válida.");
   if(typeof asuraDieId!=="string"||asuraDieId&&(actionType!=="attack"||!canAsura(system,round,item,available)))
     throw Error("Asura exige Disciplina corpo a corpo e 5 esferas de rodada anterior.");
-  const fulminante=input.fulminante?fulminanteFor(actor,item):"";
+  const fulminante=input.fulminante?martialFulminanteFor(actor,item):"";
   if(input.fulminante&&(!fulminante||actionType!=="attack"))throw Error("Fulminante exige arma equipada e Perícia habilitada.");
   const companionHelp=input.companionHelp===true;
   if(companionHelp&&(!actionType||!hasSmallCompanion(system)))throw Error("O auxílio exige companheiro Pequeno presente em uma ação de combate.");
   const activation=Number(Boolean(fulminante))+Number(companionHelp)+(magic?.courage??0)+Number(Boolean(asuraDieId));
-  const preparationCost=healthCost(actor,health)+Number(step)+activation+extraKeep;
+  const declaredCost=(martial?.declaration?.prepaidCost??0)+(projectile?.prepaidCost??0);
+  const preparationCost=healthCost(actor,health)+Number(step)+activation+(freeExtraKeep?0:extraKeep)+declaredCost;
   spendActionResource(actor,preparationCost,combat);
   const plan = buildPool(system, selection, {
-    mode, actionType, contextApproved: input.contextApproved === true, step, stepDieId, equipmentDie,firearmDice:firearm?.dice,magicIntelligence:magic?.raisedIntelligence,
+    mode, actionType, contextApproved: input.contextApproved === true, step, stepDieId, equipmentDie,firearmDice:firearm?.dice,magicDice:magic&&step?magicIntelligenceDice(magic.castingGrade,magic.elevation,true,{npc:system.monsterHumanoidRules}):magic?.castingDice,magicAttribute:magic?.castingAttribute,kineticPair:magic?.castingAttribute==="influencia",currentFulminante:true,ambidextrous:Boolean(input.pairedItemId),
     fulminante,lightHands,stealthAttack,asuraDieId,
   });
   if (!plan.ok) throw Error(plan.errors.join(" "));
+  const combined=combinedAction(actor,{options:input,primary:item,magic,selection,diceCount:plan.pool.length,spent:preparationCost});
+  if(combined?.errors.length)throw Error(combined.errors.join(" "));
   const elevation = combat ? `${combat.id}:${combat.round}` : null;
   if (step && elevation && actor.getFlag(rollNamespace, "lastElevation") === elevation) {
     throw Error("O reforço comum já foi usado nesta rodada.");
   }
   const {dice, formula, roll} = await rollPool(plan.pool);
   const pending = {
-    version: 8, id: foundry.utils.randomID(), created: Date.now(), requester: user.id,
+    version: 9, id: foundry.utils.randomID(), created: Date.now(), requester: user.id,
     base: selection.base, second: selection.second ?? selection.attribute, complement: selection.complement ?? null,
     formula, dice, selected: [], options: {
-      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura:Boolean(asuraDieId),sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,de: target && !target.publicDefense ? null : (target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation, step, extraKeep,bonusA:passiveAnticipar(system,selection)+Number(companionHelp),fulminante,companionHelp,
+      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura:Boolean(asuraDieId),sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",de: target && !target.publicDefense ? null : (target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
       companionSpecies:companionHelp?system.companion.species:"",
       stepPaid: step, activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
-      attackWeight:armorWeight(item?.system.category),targetWeight:armorWeight(target?.armorCategory),
-      weightEnabled:input.weightEnabled===true&&actionType==="attack"&&Boolean(equipmentDie&&target?.armorCategory),
+      weightEnabled:false,martial:martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
+      concealed:Boolean(actionType&&target?.concealed),occultStealth:Number(situation!=="superior"&&[selection.base,selection.second,selection.complement]
+        .some(source=>source?.group==="practice"&&source.key==="furtividade"))*concentrationStealthBonus(system),
       noisy:!firearm&&Boolean(item?.system.properties?.includes("Barulhenta")),firearmPavor:firearm?.pavor,
       targetActorUuid: target?.actorUuid ?? null, targetTokenUuid: target?.tokenUuid ?? null, targetName: target?.name ?? "",
-      cancelP: 0, convertPairs: 0, characteristic: "", secondCharacteristic: "", activationPayment: "courage",
+      cancelP: 0, convertPairs: 0, characteristic: martial?.declaration?.primary??"", secondCharacteristic: "", activationPayment: "courage",
     },
   };
-  const changes=spendActionResource(actor,Number(step)+(magic?.courage??0),combat);
-  if(magic?.mana)changes["system.manaSpent"]=(system.manaSpent??0)+magic.mana;
-  if(firearm||magic?.focusSpend){
+  const changes=spendActionResource(actor,Number(step)+(magic?.courage??0)+declaredCost,combat);
+  if(magic?.spent)changes["system.manaSpent"]=(system.manaSpent??0)+magic.spent;
+  if(magic?.concentrate)changes["system.concentrations"]=[...(system.concentrations??[]),{
+    id:pending.id,state:"rolling",elements:magic.elements,primordial:magic.heldPrimordial,foci:magic.heldFoci
+  }];
+  if(firearm||projectile?.ammoUpdate||magic?.focusRows.some(row=>row.amount)){
+    const charges=new Map(magic?.focusRows.map(row=>[row.id,row.amount])??[]);
     changes.items=[...actor.items.values()].map(owned=>{
       const data=owned.toObject();
       if(firearm&&owned.id===item.id)data.system.ammo.value-=1;
-      if(magic?.focusSpend&&owned.id===magic.focusId)data.system.focusCharges=focusMana(owned).available-magic.focusSpend;
+      if(owned.id===projectile?.ammoUpdate?.itemId){
+        data.system.ammoMix=projectile.ammoUpdate.mix;
+        data.system.ammo.value=projectile.ammoUpdate.value;
+      }
+      if(charges.get(owned.id))data.system.focusCharges=focusManaState(actor,owned).available-charges.get(owned.id);
       return data;
     });
   }
@@ -129,8 +151,9 @@ function optionsFor(actor, options,version) {
     courage: version>=7?(s[actionResource(actor)]??0)-healthCost(actor,options.health)-
       (options.magic?.modern?0:options.magic?.courage??0)-Number(Boolean(options.asura))-Number(Boolean(options.fulminante))-Number(Boolean(options.companionHelp)):
       s.courage-(options.health?.coragem??0)-(options.magic?.courage??0)-Number(Boolean(options.asura)),
-    legacyNoisy:!(version>=7),magicMixA:Number(options.magic?.grade===4&&!options.magic?.modern),
-    bonusP:options.firearmPavor??0,skillBonusE:Number(Boolean(options.potionResearch))+(options.loadPenalty??0), monster: s.monsterRules,
+    criticalWeapon:options.martial?.passives??[],legacyNoisy:!(version>=7),magicMixA:Number(options.magic?.grade===4&&!options.magic?.modern),
+    bonusP:(options.firearmPavor??0)+(options.magic?.shadowBonus??0),magicBonusA:Number(Boolean(options.magic?.magicAnticipateBonus)&&options.situation!=="advantage")-Number(Boolean(options.magic?.environmentalPenalty)&&options.situation!=="disadvantage"),
+    skillBonusE:Number(Boolean(options.potionResearch))+(options.loadPenalty??0)+(options.martialBonusE??0)+(options.occultStealth??0), monster: s.monsterRules,
     animal: s.animalRules, threatGrade: s.threatGrade, hostile: actor.type !== "character", requireAttributeInPool:Boolean(options.actionType),
     weight: options.weightEnabled ? affinity(options.attackWeight, options.targetWeight) : 0,
   };
@@ -144,7 +167,7 @@ export function rollResult(actor, pending, de = pending.options.de) {
   const options = {...optionsFor(actor, pending.options,pending.version), legacyD4Faces:pending.version!=null&&pending.version<4, de};
   const kept = pending.dice.filter(die => pending.selected.includes(die.id));
   const critical = criticalCount(kept,options.version);
-  const bonusP = options.noisy ? (critical&&options.legacyNoisy ? 2 : 1) : Number(options.bonusP??0);
+  const bonusP = Number(options.bonusP??0)+(options.noisy?(critical&&options.legacyNoisy?2:1):0);
   return resolveRoll(pending.dice, pending.selected, {...options, bonusP});
 }
 
@@ -157,7 +180,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const result = rollResult(actor, pending, de);
   if (!result.ok) throw Error(result.errors.join(" "));
 
-  const extra = Math.max(0, pending.selected.length - keepForActor(actor, 0,pending.version??7));
+  const extra = o.freeExtraKeep?0:Math.max(0, pending.selected.length - keepForActor(actor, 0,pending.version??7));
   const currentRules=pending.version>=7;
   let courage = (o.health?.coragem??0) + (o.magic?.courage??0) + Number(Boolean(o.asura)) + Number(Boolean(o.step && !o.stepPaid)) + (usedLocalBefore91(actor) ? 0 : extra);
   let pavor = (o.activationCost ?? costToActivate(actor, game.combat?.started)) + (usedLocalBefore91(actor) ? extra : 0);
@@ -168,11 +191,18 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     pavor=usesLocal(actor)?cost:0;
   }
   const item = actor.items.get(o.equipmentId);
-  const active = [o.characteristic, o.secondCharacteristic,o.thirdCharacteristic].filter(Boolean);
+  let active = [o.characteristic, o.secondCharacteristic,o.thirdCharacteristic].filter(Boolean);
+  if(o.martial){
+    const planned=resolveMartialCharacteristics(o.martial,result,[o.secondCharacteristic,o.thirdCharacteristic].filter(Boolean));
+    if(planned.errors.length)throw Error(planned.errors.join(" "));
+    active=planned.active;
+    if(usesLocal(actor))pavor+=planned.paidCost;
+    else courage+=planned.paidCost;
+  }
   const trainedMastery=weaponMastery(item);
   const mastery=!!trainedMastery&&canUseTechnique(s,trainedMastery);
-  if(currentRules&&o.fulminante&&fulminanteFor(actor,item)!==o.fulminante)throw Error("A arma ou a Perícia Fulminante mudou.");
-  if (active.length) {
+  if(currentRules&&o.fulminante&&(pending.version>=9?martialFulminanteFor(actor,item):fulminanteFor(actor,item))!==o.fulminante)throw Error("A arma ou a Perícia Fulminante mudou.");
+  if (!o.martial&&active.length) {
     if (!result.success || !equippedDie(actor, item, o.mode) || active.some(name => !item.system.properties.includes(name)||currentRules&&name==="Barulhenta")) {
       throw Error("A característica exige acerto e equipamento habilitado.");
     }
@@ -189,7 +219,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     }
   }
 
-  if((currentRules&&!usesLocal(actor)||o.magic&&!currentRules)&&courage+Number(Boolean(o.stepPaid))>5)throw Error("Máximo de 5 Coragens por rolagem.");
+  if((currentRules&&!usesLocal(actor)||o.magic&&!currentRules)&&courage+Number(Boolean(o.stepPaid))+(o.declaredCost??0)+(pending.version>=9?(o.magic?.courage??0):0)>5)throw Error("Máximo de 5 Coragens por rolagem.");
   if (courage > s.courage || pavor > s.pavorLocal) throw Error("Recursos insuficientes para confirmar.");
   let ally;
   if (o.passAllyId) {
@@ -222,7 +252,28 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     });
   }
   let rupture=false;
-  if(magic?.modern&&magic.focusSpend&&item&&!item.system.broken){
+  const modular=pending.version>=9&&Boolean(magic);
+  const brokenFoci=new Set();
+  if(modular&&magic.focusRows.length){
+    const used=new Set(magic.focusRows.map(row=>row.id));
+    const focusChanges=new Map();
+    for(const id of used){
+      const focus=actor.items.get(id);
+      if(!focus||focus.system.broken)continue;
+      const breaks=focus.system.unstable&&result.p>0;
+      if(breaks)brokenFoci.add(id);
+      if(breaks||!focus.system.unstable&&result.p>result.e)focusChanges.set(id,breaks);
+    }
+    rupture=brokenFoci.size>0;
+    if(focusChanges.size)changes.items=[...actor.items.values()].map(owned=>{
+      const data=owned.toObject();
+      if(focusChanges.has(owned.id)){
+        data.system.unstable=true;
+        data.system.broken=focusChanges.get(owned.id);
+      }
+      return data;
+    });
+  }else if(magic?.modern&&magic.focusSpend&&item&&!item.system.broken){
     rupture=item.system.unstable&&result.p>0;
     const risky=result.p>result.e;
     if(rupture||(!item.system.unstable&&risky)){
@@ -236,7 +287,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
       });
     }
   }
-  if(magic?.shield&&!s.runeShieldFreeUsed)changes["system.runeShieldFreeUsed"]=true;
+  if(magic?.shield&&pending.version<9&&!s.runeShieldFreeUsed)changes["system.runeShieldFreeUsed"]=true;
   const form=s.transformation;
   if(form?.kind==='animal'&&((form.size==='media'&&result.p>result.e)||(form.size==='grande'&&result.p>0)))changes['system.transformation']={};
   if (courage || result.criticalRefundCourage) changes["system.courage"] = Math.min(Math.max(s.courage,maxCourage(s.level)), s.courage - courage + result.criticalRefundCourage);
@@ -257,45 +308,56 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     .map(source => escapeHTML(sourceLabel(source.group, source.key))).join(" + ");
   const overflow = result.monsterCriticalPavor - localReward;
   const offensive=Boolean(o.actionType&&!magic?.shield);
-  const piercing=currentRules&&active.includes("Perfurante")&&item?.system.kind==="weapon";
+  const piercing=currentRules&&active.includes("Perfurante")&&item?.system.kind==="weapon"&&!o.piercingBlocked;
   const piercingDamage=pending.version<8&&piercing&&!o.fulminante&&!o.piercingBlocked?result.p-Math.floor(result.p/2):0;
-  const impact=offensive&&o.targetTokenUuid&&!rupture?{
+  const impact=offensive&&o.targetTokenUuid&&!rupture&&!o.combined?{
     tokenUuid:o.targetTokenUuid,actorUuid:o.targetActorUuid,version:pending.version,
-    ...(pending.version>=8?{force:result.success?result.e+Math.floor(result.p/2):-1,successDamage:result.e*(result.critical===4?2:1),piercing:result.success&&piercing}:{}),damage:result.damage+piercingDamage*(result.critical===4?2:1),pavor:result.p,mode:o.mode,element:o.element,
+    ...(pending.version>=8?{force:result.success?result.e+Math.floor(result.p/2):-1,successDamage:o.projectile?.zeroDamage?0:result.e*(result.critical===4?2:1),piercing:result.success&&piercing}:{}),damage:o.projectile?.zeroDamage?0:result.damage+piercingDamage*(result.critical===4?2:1),pavor:result.p,mode:o.mode,element:o.element,
     ...(currentRules?{reached:result.success?result.reached:0,critical:result.critical,sangramento:result.success&&active.includes("Cortante"),
+      projectilePoison:result.success&&o.projectile?.effect==="Envenenar",
       veneno:result.success&&o.companionHelp&&/serpente|cobra/i.test(o.companionSpecies??"")}:{}),
-    manualDamage:o.manualDamage||Boolean(magic?.modern),special:(!currentRules&&active.length>0)||item?.system.kind==="firearm"&&item.system.properties?.includes("Perfurante"),
+    manualDamage:o.manualDamage||Boolean(magic?.modern&&!magic.components.every(component=>["fogo:0","agua:0"].includes(component.id))),special:["Cravar","Cortante"].includes(o.projectile?.effect)||(!currentRules&&active.length>0)||item?.system.kind==="firearm"&&item.system.properties?.includes("Perfurante"),
   }:null;
-  const delayed=!rupture&&currentRules&&magic&&(magic.modern?magic.turns>0:magic.turns>1);
+  const concentration=modular?concentrationPlan(magic,result,pending.id):null;
+  const delayed=!rupture&&currentRules&&magic&&(modular?(result.success&&(magic.turns>0||concentration)):magic.modern?magic.turns>0:magic.turns>1);
+  if(modular&&(magic.concentrate||brokenFoci.size)){
+    changes["system.concentrations"]=(s.concentrations??[]).filter(record=>record.id!==pending.id&&
+      !(record.foci??[]).some(focus=>brokenFoci.has(focus.id)));
+    if(delayed&&concentration)changes["system.concentrations"].push({...concentration,state:"preparing"});
+  }
   if(delayed)changes["flags."+rollNamespace+".casting"]={
     id:pending.id,turns:magic.turns,combatId:o.combatId,round:o.combatRound,
     impact:impact?{...impact,pavor:0}:null,element:magic.element,grade:magic.level??magic.grade,
+    ...(modular?{version:9,concentrationId:concentration?.id??null,components:magic.components,primordial:magic.spent,focusSpent:magic.focusSpent,courage:magic.courage,reached:result.reached,result:{e:result.e,a:result.aRemaining,p:result.p}}:{}),
     modern:Boolean(magic.modern),progress:0,turn:combat?.turn??0,turnCount:combat?.turns?.length??0,force:result.e+Math.floor(result.p/2)
   };
   const outset=delayed&&impact?{...impact,damage:0,force:-1,piercing:false,sangramento:false,veneno:false}:impact;
   const generic=pending.version>=6&&!offensive;
-  const label=o.asura?"Punho Supremo de Asura":o.lightHands?"Mãos Leves":magic?.shield?"Escudo Rúnico":o.actionType==="attack"?"Ataque":o.actionType==="spell"?"Conjuração":"Codex RPG";
-  const barrier=magic?.shield?runeBarrier(result.e,result.p):null;
+  const label=o.asura?"Punho Supremo de Asura":o.lightHands?"Mãos Leves":magic?.shield?(modular?"Escudo Arcano":"Escudo Rúnico"):magic?.invocation?"Invocação Elemental":o.actionType==="attack"?"Ataque":magic?"Conjuração":"Codex RPG";
+  const barrier=!modular&&magic?.shield?runeBarrier(result.e,result.p):null;
   const content = `<div class="codex-chat-result"><h3>${label} · ${escapeHTML(result.outcome)}</h3>
     <p>${sources}${o.targetName ? ` · Alvo ${escapeHTML(o.targetName)}` : ""}</p>
     ${o.asura?'<p>5 Esferas Espirituais consumidas · dano neutro.</p>':""}
-    ${o.fulminante?'<p>Fulminante · dado de arma elevado.</p>':""}
+    ${o.fulminante?'<p>Fulminante · Disciplina elevada.</p>':""}
+    ${o.combined?"<p>Ambidestria · "+escapeHTML(o.combined)+". Uma pilha compartilhada. O Narrador distribui os efeitos.</p>":""}
     ${o.companionHelp?'<p>Auxílio do companheiro · +1 Antecipar.</p>':""}
     ${delayed?'<p>Em preparação. O Narrador confirma o efeito ao completar os turnos.</p>':""}
     ${rupture?'<p>Ruptura Elemental: o foco quebrou e o efeito volta contra o conjurador. Resolva o dano potencial na mesa.</p>':""}
     ${o.stealthAttack?'<p>Golpe Furtivo · um dado adicional da arma.</p>':""}
     ${o.potionResearch?'<p>Pesquisa Avançada em Poções · +1 Êxito.</p>':""}
     ${o.element?'<p>Elemento · '+escapeHTML(o.element)+'</p>':''}
-    ${magic?.modern?'<p>Nv. '+magic.level+' · '+magic.turns+' turno(s) · '+magic.mana+' Mana Primordial + '+magic.focusSpend+' Mana Elemental · +'+magic.elevation+' Graus temporários de Inteligência.</p>':magic?'<p>G'+magic.grade+' · '+(magic.turns===1?'imediata':magic.turns+' turnos')+' · '+magic.charges+' cargas'+(magic.amplify?' · amplificada':'')+(magic.pathMeters?' · trajetória '+magic.pathMeters+' m':'')+'</p>':''}
+    ${modular?'<p>Nv. '+magic.level+' · '+magic.turns+' turno(s) de preparação · '+magic.spent+' Mana Primordial + '+magic.focusSpent+' Mana Elemental.</p><p>'+
+     magic.components.map(component=>escapeHTML(component.name)).join(" + ")+'</p>':magic?.modern?'<p>Nv. '+magic.level+' · '+magic.turns+' turno(s) · '+magic.mana+' Mana Primordial + '+magic.focusSpend+' Mana Elemental · +'+magic.elevation+' Graus temporários de Inteligência.</p>':magic?'<p>G'+magic.grade+' · '+(magic.turns===1?'imediata':magic.turns+' turnos')+' · '+magic.charges+' cargas'+(magic.amplify?' · amplificada':'')+(magic.pathMeters?' · trajetória '+magic.pathMeters+' m':'')+'</p>':''}
     ${barrier?'<p>Barreira por 1 rodada · '+barrier.e+' E e '+barrier.p+' P · DE e Integridade simbólica '+barrier.de+
      '. Resistência a '+escapeHTML(ELEMENTS.find(([id])=>id===magic.element)[1])+': 0,5 de dano por E e 0 por P. Resolva a barreira na mesa.</p>':''}
     <p>Total ${result.reached} · DE ${o.privateDefense ? "reservada" : result.de} · ᛋ ${result.e} · ᚨ ${result.aRemaining} · ᚦ ${result.p}</p>
     ${result.critical ? `<p>Crítico · ${result.critical} · todos os dados mantidos em faces críticas.</p>` : ""}
+    ${o.projectile?`<p>Projétil · ${escapeHTML(o.projectile.type)}.${result.success&&o.projectile.effect?" "+escapeHTML(o.projectile.effect)+".":""}</p>`:""}
     ${active.length ? `<p>Características · ${active.map(escapeHTML).join(", ")}.</p>` : ""}
     ${currentRules&&active.some(name=>!["Cortante","Perfurante"].includes(name))?'<p>O Narrador resolve as manobras ativadas.</p>':""}
-    ${!generic?`<p>Dano básico ${result.damage}${impact?"":" · resolução na mesa"}.</p>`:""}
+    ${!generic?`<p>Dano básico ${o.projectile?.zeroDamage?0:result.damage}${impact?"":" · resolução na mesa"}.</p>`:""}
     ${o.health ? `<p>Saúde ao agir · ${o.health.label}.</p>` : ""}
-    <p>Custo · ${courage + Number(Boolean(o.stepPaid)&&(!currentRules||!usesLocal(actor)))} Coragem, ${pavor + Number(Boolean(o.stepPaid)&&currentRules&&usesLocal(actor))} Pavor local.</p>
+    <p>Custo · ${courage + (usesLocal(actor)?0:(o.declaredCost??0)+(modular?magic.courage:0)) + Number(Boolean(o.stepPaid)&&(!currentRules||!usesLocal(actor)))} Coragem, ${pavor + (usesLocal(actor)?(o.declaredCost??0)+(modular?magic.courage:0):0) + Number(Boolean(o.stepPaid)&&currentRules&&usesLocal(actor))} Pavor local.</p>
     ${ally ? `<p>1A para passar a oportunidade a ${escapeHTML(ally.name)} · validação do Narrador.</p>` : ""}
     ${result.p&&!impact ? `<p>Pavor residual · ${result.p}P para resolução na mesa.</p>` : ""}
     ${overflow ? `<p>Crítico · ${overflow}P excedentes para adjudicação na reserva pública.</p>` : ""}

@@ -13,7 +13,7 @@ export function faceIcons(symbols,maximum=false) {
  const kinds=[
   {n:e,key:"e",rune:"ᛋ",name:"Êxito"},
   {n:a,key:"a",rune:"ᚨ",name:"Antecipar"},
-  {n:p,key:"p",rune:"ᚦ",name:"Pavor"}
+  {n:p,key:"p",rune:"ᚦ",name:"Temor"}
  ];
  const accent=maximum?" codex-face-maximum":"";
  return kinds.filter(x=>Number.isInteger(x.n)&&x.n>0&&x.n<=8).map(x=>(

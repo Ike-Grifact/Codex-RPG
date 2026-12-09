@@ -112,3 +112,27 @@
  .codex-wizard .codex-dna-map {height:auto;min-height:0}
  .codex-wizard .codex-dna-detail {min-height:0;max-height:none}
 }
+
+.codex-heritages {display:grid;gap:8px;margin-block:12px;color:var(--cx-text)}
+.codex-heritages p {margin:4px 0;color:var(--cx-muted)}
+.codex-heritage-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.codex-heritage-card {
+ display:grid;grid-template-rows:auto 1fr auto;gap:8px;min-width:0;padding:10px;
+ border:1px solid var(--cx-line);border-radius:10px;background:var(--cx-field);cursor:pointer
+}
+.codex-heritage-card:hover,.codex-heritage-card:focus-within {border-color:var(--cx-gold)}
+.codex-heritage-card:has(input:checked) {
+ border-color:var(--cx-gold);background:var(--cx-panel2);box-shadow:inset 3px 0 var(--cx-gold)
+}
+.codex-heritage-card-title {display:flex;align-items:center;gap:8px;font:400 19px/1.15 Georgia,serif}
+.codex-foundry-root .codex-heritage-card-title input[type="radio"] {
+ flex:none;width:1rem;height:1rem;margin:0;padding:0;border:0;background:transparent;accent-color:var(--cx-gold)
+}
+.codex-heritage-card-title strong {min-width:0;overflow-wrap:anywhere}
+.codex-heritage-package {
+ display:grid;align-content:start;gap:6px;padding:8px;border:1px solid var(--cx-line);
+ border-radius:6px;overflow-wrap:anywhere
+}
+.codex-heritage-package strong,.codex-heritage-package small {display:block}
+.codex-heritage-label {font-size:11px;color:var(--cx-gold);font-weight:700;text-transform:uppercase}
+.codex-heritage-package small {color:var(--cx-muted);line-height:1.35}

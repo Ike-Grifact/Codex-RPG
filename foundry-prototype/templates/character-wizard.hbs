@@ -27,10 +27,14 @@
           {{/if}}
         </div>
       </div>
-      <div class="codex-wizard-notice">
-        <strong>{{raceName}}</strong><p>{{raceDescription}}</p>
-        {{#if racialGifts}}<p>G1 gratuito em {{racialGifts}}.</p>{{/if}}
-      </div>
+      {{#if heritageCards}}
+        {{{heritageCards}}}
+      {{else}}
+        <div class="codex-wizard-notice">
+          <strong>{{raceName}}</strong><p>{{raceDescription}}</p>
+          {{#if racialGifts}}<p>G1 disponível por 0 XP em {{racialGifts}}. Escolha os Graus que deseja adquirir.</p>{{/if}}
+        </div>
+      {{/if}}
       {{/if}}
 
       {{#if starterStep}}
@@ -46,7 +50,7 @@
             <strong>{{label}}</strong>
             <span class="codex-wizard-source-dice">
               <span class="codex-small-die">{{{dice}}}<b>d{{sides}}</b></span>
-              {{#if cost}}<span aria-hidden="true">→</span><span class="codex-small-die">{{{targetDice}}}<b>d{{targetSides}}</b></span>{{/if}}
+              {{#if needsGrade}}<span aria-hidden="true">→</span><span class="codex-small-die">{{{targetDice}}}<b>d{{targetSides}}</b></span>{{/if}}
             </span>
             <small>{{cost}} XP · G1</small>
           </button>

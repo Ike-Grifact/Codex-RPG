@@ -60,11 +60,9 @@ export function sourceDice(group,key,system){
  return dice;
 }
 export const hasSmallCompanion=s=>Boolean(s.companion?.present&&s.companion.name&&s.companion.species&&allOwnedSkills(s).includes("domar-criatura-pequena"));
+export const effectiveAttribute=(s,key)=>Number(s.attributes?.[key]??0)+(s.monsterRules?Number(s.monsterD20?.[key]??0):0);
 export const lifeMax=s=>{
- const scale=s.monsterRules?3:1;
- const upgrades=s.monsterRules?s.monsterD20:{};
- const vigor=scale*Number(s.attributes?.vigor||0)+(upgrades?.vigor??0);
- const forca=scale*Number(s.attributes?.forca||0)+(upgrades?.forca??0);
+ const vigor=effectiveAttribute(s,"vigor"),forca=effectiveAttribute(s,"forca");
  return 4+vigor+Math.floor(forca/2)+Number(hasSmallCompanion(s))+2*Number(isRuna(s));
 };
 export function healthByLife(s,currentLife){
@@ -79,10 +77,9 @@ export function healthByLife(s,currentLife){
  return {id:"saudavel",label:"Saudável",e:0,a:0,p:0,coragem:0,bands};
 }
 export const naturalDE=s=>{
- const {agilidade=0,destreza=0,vigor=0}=s.attributes??{};
- if(s.monsterRules)return 3*agilidade+(s.monsterD20?.agilidade??0)+Math.floor((3*destreza+(s.monsterD20?.destreza??0))/2);
- if(s.animalRules)return Math.min(9,agilidade+Math.floor(destreza/2));
- return Math.min(8,2+Math.floor((agilidade+vigor)/2));
+ const sum=effectiveAttribute(s,"agilidade")+effectiveAttribute(s,"vigor");
+ const base=2+Math.floor(sum/2);
+ return s.monsterRules?base+Math.max(0,sum-6):Math.min(8,base);
 };
 export const maxPP=()=>0; // Saldo histórico preservado, recurso operacional revogado.
 export const maxCourage=level=>10+Number(level>=5)+Number(level>=10)+Number(level>=20);
@@ -150,7 +147,7 @@ export function passiveAnticipar(system,selection){
  return Number(skills.includes("furtividade")&&sources.some(s=>s.group==="practice"&&s.key==="furtividade"));
 }
 
-export function buildPool(system,selection,{mode="normal",actionType="",contextApproved=false,step=false,stepDieId="",equipmentDie=0,firearmDice=[],magicGrade=1,magicIntelligence=null,fulminante="",stealthAttack=false,asuraDieId="",lightHands=false}={}){
+export function buildPool(system,selection,{mode="normal",actionType="",contextApproved=false,step=false,stepDieId="",equipmentDie=0,firearmDice=[],magicGrade=1,magicIntelligence=null,magicAttribute="inteligencia",magicDice=null,kineticPair=false,currentFulminante=false,ambidextrous=false,fulminante="",stealthAttack=false,asuraDieId="",lightHands=false}={}){
  const errors=[],pool=[],b=selection?.base,a=selection?.second??selection?.attribute,c=selection?.complement;
  const lightHandsPair=lightHands&&isDiscipline(b)&&a?.group==="practice"&&a.key==="furtividade"&&!c&&!equipmentDie&&mode==="normal";
  const pairError=lightHandsPair?"":sourcePairError(system,b,a);
@@ -167,9 +164,9 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
   }
   else if(!validSource(c)||attributesOnly(system))errors.push("Complemento inválido para esta ficha.");
   else if(!pairError&&disciplineNeedsAttribute(sources))errors.push("Disciplina deve ser combinada com um Atributo.");
-  else if(repeatedDiscipline&&(!canRepeatDiscipline(system,b,a)||mode!=="armas"))errors.push("Repetir Disciplina exige Manejo Duplo e o modo Armas.");
+  else if(repeatedDiscipline&&(!canRepeatDiscipline(system,b,a)||mode!=="armas"&&!ambidextrous))errors.push("Repetir Disciplina exige habilitação e técnica compatível.");
   else if(duplicate&&!repeatedDiscipline)errors.push("O complemento deve ser uma fonte diferente.");
-  else if(!repeatedDiscipline&&!mayComplement(system,b,a))errors.push("O complemento exige uma Perícia que o habilite.");
+  else if(!repeatedDiscipline&&!(kineticPair&&a?.key==="influencia"&&c.group==="attribute"&&c.key==="inteligencia")&&!mayComplement(system,b,a))errors.push("O complemento exige uma Perícia que o habilite.");
   else if(!repeatedDiscipline&&!contextApproved)errors.push("Confirme pertinência do complemento.");
  }
  if(sources.some(isDiscipline)){
@@ -188,15 +185,17 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
    occurrences.set(sourceId,occurrence+1);
    const raised=src===elevation&&canElevateSource(system,src);
    const field=sourceField[src.group];
-   const magical=mode==="conjuracao"&&magicIntelligence!=null&&src.group==="attribute"&&src.key==="inteligencia";
-   const grade=magical?magicIntelligence:(system[field]?.[src.key]??0)+1;
-   const build=magical||raised?{...system,[field]:{...system[field],[src.key]:grade}}:system;
-   for(const [i,sides] of sourceDice(src.group,src.key,build).entries()){
+   const magical=mode==="conjuracao"&&(magicDice!=null||magicIntelligence!=null)&&src.group==="attribute"&&src.key===magicAttribute;
+   const extraDisc=Number(Boolean(currentFulminante&&fulminante&&isDiscipline(src)));
+   const grade=magical&&magicIntelligence!=null?magicIntelligence:Math.min(6,(system[field]?.[src.key]??0)+Number(raised)+extraDisc+Number(magical));
+   const build=magical||raised||extraDisc?{...system,[field]:{...system[field],[src.key]:grade}}:system;
+   const dice=magical&&magicDice!=null?magicDice:sourceDice(src.group,src.key,build);
+   for(const [i,sides] of dice.entries()){
     const id=sourceId+"."+i+(occurrence?"."+occurrence:"");
-    pool.push({id,group:src.group,key:src.key,sides,...(raised||magical&&grade>system.attributes.inteligencia?{elevated:true}:{})});
+    pool.push({id,group:src.group,key:src.key,sides,...(raised||extraDisc||magical&&(!magicDice||dice.join()!==sourceDice(src.group,src.key,system).join())?{elevated:true}:{})});
    }
   }
-  if(mode==="conjuracao"&&magicIntelligence==null){
+  if(mode==="conjuracao"&&magicDice==null&&magicIntelligence==null){
    const dice=MAGIC_GRADE_DICE[magicGrade];
    if(!dice)errors.push("Grau mágico inválido.");
    else dice.forEach((sides,i)=>pool.push({id:"magic."+i,group:"magic",key:"Magia G"+magicGrade,sides}));
@@ -216,9 +215,10 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
   }else if(equipmentDie&&mode!=="conjuracao"){
    if(![4,6,10,12].includes(equipmentDie))errors.push("Dado de equipamento inválido.");
    else {
-    const sides=fulminante?({4:6,6:10,10:12,12:12})[equipmentDie]:equipmentDie;
+    const oldFulminante=fulminante&&!currentFulminante;
+    const sides=oldFulminante?({4:6,6:10,10:12,12:12})[equipmentDie]:equipmentDie;
     pool.push({id:"equipment.0",group:"equipment",key:"equipment",sides});
-    if(fulminante&&equipmentDie===12)pool.push({id:"equipment.fulminante",group:"equipment",key:fulminante,sides});
+    if(oldFulminante&&equipmentDie===12)pool.push({id:"equipment.fulminante",group:"equipment",key:fulminante,sides});
     if(stealthAttack)pool.push({id:"equipment.stealth",group:"equipment",key:"golpe-furtivo",sides:equipmentDie});
    }
   }
@@ -229,7 +229,7 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
   }
  }
  if(pool.length>9)errors.push("Máximo absoluto de nove dados rolados.");
- if(!system.monsterRules&&pool.filter(x=>x.sides===20).length>1)errors.push("Máximo de um d20 por rolagem comum.");
+ if(!system.monsterRules&&pool.filter(x=>x.sides===20&&(!magicDice||x.group!=="attribute"||x.key!==magicAttribute)).length>(magicDice?.includes(20)?0:1))errors.push("Máximo de um d20 por rolagem comum.");
  return {ok:errors.length===0,errors,pool};
 }
 // Comparador determinístico das faces já roladas. Não rerrola dados nem
@@ -277,7 +277,7 @@ export function compareKeptOptions(rolled,options={},limit=5){
 }
 export function resolveRoll(rolled,selectedIds,options={}){
  const {de=1,level=1,extraKeep=false,step=false,courage=10,situation="neutral",
-  weight=0,cancelP=0,convertPairs=0,skillBonusE=0,monster=false,hostile=false,animal=false,threatGrade=1,bonusA=0,bonusP=0,health=null,fulminante=false,fullPavorDamage=false,magicMixA=0,legacyD4Faces=false,requireAttributeInPool=false,version=8}=options;
+  weight=0,cancelP=0,convertPairs=0,skillBonusE=0,monster=false,hostile=false,animal=false,threatGrade=1,bonusA=0,bonusP=0,magicBonusA=0,freeExtraKeep=false,concealed=false,criticalWeapon=[],health=null,fulminante=false,fullPavorDamage=false,magicMixA=0,legacyD4Faces=false,requireAttributeInPool=false,version=8}=options;
  const errors=[],kept=rolled.filter(d=>selectedIds.includes(d.id));
  if(kept.length!==new Set(selectedIds).size)errors.push("Dados mantidos não encontrados.");
  const maxKeep=animal?2:keepLimit(monster?threatGrade:level,extraKeep,monster,version);
@@ -285,17 +285,19 @@ export function resolveRoll(rolled,selectedIds,options={}){
  if(requireAttributeInPool&&!rolled.some(die=>die.group==="attribute"||die.id?.startsWith("equipment.firearm.")))errors.push("Role ao menos um dado de Atributo.");
 
  const extraKept=Math.max(0,kept.length-(animal?2:keepLimit(monster?threatGrade:level,0,monster,version)));
-  if(extraKept+Number(step)>(monster&&version<8?99:courage))errors.push("Coragem insuficiente.");
+  if((freeExtraKeep?0:extraKept)+Number(step)>(monster&&version<8?99:courage))errors.push("Coragem insuficiente.");
  const raw=[0,0,0];for(const d of kept)faceSymbols(d.sides,d.face,legacyD4Faces,version).forEach((v,i)=>raw[i]+=v);
  const critical=criticalCount(kept,version);
  let convertedCrit=0,extraCritE=0,extraCritA=0;
  if(critical){convertedCrit=raw[2]>0?1:0;extraCritE=critical>=3?1:0;extraCritA=critical>=3?1:0;}
  const st=SITUATIONS[situation]||SITUATIONS.neutral;
- const a=Math.max(0,raw[1]+extraCritA+st.a+Number(weight)+Number(bonusA)+(health?.a??0));
+ const a=Math.max(0,raw[1]+extraCritA+(critical?Number(criticalWeapon.includes("Longa"))+Number(criticalWeapon.includes("Silenciosa")):0)+st.a+Number(weight)+Number(bonusA)+(st.a>0?Math.min(0,magicBonusA):magicBonusA)+(health?.a??0));
  const pBefore=Math.max(0,raw[2]-convertedCrit+Number(bonusP)+(health?.p??0));
  if(!Number.isInteger(cancelP)||cancelP<0||cancelP>Math.min(pBefore,a))errors.push("Anulação de Pavor inválida.");
  if(!Number.isInteger(convertPairs)||convertPairs<0||cancelP+2*convertPairs+magicMixA>a)errors.push("Conversão 2A → 1E inválida.");
- const e=Math.max(0,raw[0]+convertedCrit+extraCritE+st.e+convertPairs+Number(skillBonusE)+(health?.e??0)),p=Math.max(0,pBefore-cancelP),reached=e+p,success=reached>=de;
+ const successes=Math.max(0,raw[0]+convertedCrit+extraCritE+Number(Boolean(critical&&criticalWeapon.includes("Precisa")))+st.e+convertPairs+Number(skillBonusE)+(health?.e??0));
+ const occult=Number(concealed&&successes>0);
+ const e=successes-occult,p=Math.max(0,pBefore-cancelP+occult),reached=e+p,success=reached>=de;
   const outcome=version<8?(success?(p===0?"Acerto sem Pavor":p>e?"Acerto com Pavor":"Acerto neutro (com Pavor mantido)"):(p>0?"Falha com Pavor":e>0?"Falha com Êxito":"Falha")):
   (success?"Acerto ":"Falha ")+(p===0?(success?"Limpo":"Limpa"):p>e?(success?"Pavoroso":"Pavorosa"):(success?"Misto":"Mista"));
  const rawDamage=e+(fulminante||fullPavorDamage?p:Math.floor(p/2)),damage=success?rawDamage*(critical===4?2:1):0;

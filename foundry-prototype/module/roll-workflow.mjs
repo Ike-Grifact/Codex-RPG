@@ -9,13 +9,13 @@ import {armorFits,equipmentHands} from "./equipment-logic.mjs";
 import {animalTransformationPlan} from './transformations.mjs';
 import {maxCourage,lifeMax,hasSmallCompanion} from './rules.mjs';
 import {advancementPlan, creationMissing, gradeDetails, originChangePlan, skillRefundPlan, xpAdjustmentPlan} from "./advancement.mjs";
-import {racialChoicesComplete,usesRacialRules,hasSkill,isRuna} from "./races.mjs";
+import {racialChoicesComplete,usesRacialRules,hasSkill,isRuna,racialOrigin} from "./races.mjs";
 import {spherePlan,sphereRound,canUseTechnique} from "./techniques.mjs";
 import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
 
-import {castingProgress,castingUsesCombat,focusMana,primordialMana} from "./conjuration.mjs";
+import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
 
 const query = `${NS}.roll`;
 const xpHistory = "xpHistory";
@@ -82,22 +82,34 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     await actor.update(changes);
     return;
   }
+  if(request.action==="activeElements"){
+    if(pending||castingFor(actor))throw Error("Resolva a rolagem e a preparação antes de trocar os elementos ativos.");
+    await actor.update({"system.memorizedElements":planActiveElements(actor.system,request.ids)});
+    return;
+  }
+  if(request.action==="endConcentration"){
+    if(!user.isGM)throw Error("A interrupção exige o Narrador.");
+    const active=actor.system.concentrations??[];
+    if(!active.some(record=>record.id===request.id&&record.state==="active"))return;
+    await actor.update({"system.concentrations":active.filter(record=>record.id!==request.id)});
+    return;
+  }
   if(request.action==="refreshMana"){
     if(!user.isGM)return;
     const changes={};
     if(Number.isSafeInteger(request.round)&&request.focusKey&&actor.getFlag(NS,"manaFocusRound")!==request.focusKey){
       const all=[...actor.items.values()];
       const recovering=all.filter(item=>item.system.kind==="focus"&&!item.system.broken&&!/pedra da alma/i.test(item.name)&&
-        focusMana(item).available<focusMana(item).max);
+        focusManaState(actor,item).recoverable>0);
       if(recovering.length)changes.items=all.map(item=>{
         const data=item.toObject();
-        if(recovering.includes(item))data.system.focusCharges=focusMana(item).available+1;
+        if(recovering.includes(item))data.system.focusCharges=focusManaState(actor,item).available+1;
         return data;
       });
       changes["flags."+NS+".manaFocusRound"]=request.focusKey;
     }
-    if(request.turnKey&&actor.getFlag(NS,"manaOwnTurn")!==request.turnKey&&primordialMana(actor.system).max){
-      changes["system.manaSpent"]=Math.max(0,(actor.system.manaSpent??0)-1);
+    if(request.turnKey&&actor.getFlag(NS,"manaOwnTurn")!==request.turnKey&&manaState(actor.system).max){
+      if(manaState(actor.system).recoverable>0)changes["system.manaSpent"]=Math.max(0,(actor.system.manaSpent??0)-1);
       changes["flags."+NS+".manaOwnTurn"]=request.turnKey;
     }
     if(Object.keys(changes).length)await actor.update(changes);
@@ -115,11 +127,32 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       await actor.setFlag(NS,"casting",{...cast,progress:Math.min(cast.turns,progress+1)});
       return;
     }
-    if(!request.cancel&&(cast.modern?progress<cast.turns:combat?.started&&combat.round<cast.round+cast.turns-1))
+    if(!request.cancel&&request.sceneTime!==true&&
+      (cast.modern?progress<cast.turns:combat?.started&&combat.round<cast.round+cast.turns-1))
       throw Error("A conjuração ainda está em preparação.");
-    if(!request.cancel&&cast.impact)await applyAttackImpact(cast.impact,cast.id+"-efeito",game,resolveUuid);
-    await actor.unsetFlag(NS,"casting");
-    return;
+    const next=publishing.then(async()=>{
+      verifyAuthority(game);
+      const receipt=!request.cancel&&cast.impact?await applyAttackImpact(cast.impact,cast.id+"-efeito",game,resolveUuid):null;
+      if(cast.version>=9){
+        const message=game.messages.get(cast.id.replaceAll("-","").slice(0,16));
+        if(message?.getFlag(NS,"rollId")===cast.id&&!message.getFlag(NS,"castEffect")){
+          const status=request.cancel?"Conjuração interrompida pelo Narrador.":cast.concentrationId?"Conjuração efetivada · efeito sustentado.":"Conjuração efetivada pelo Narrador.";
+          const outcomes=receipt?impactSummary(receipt,true):"";
+          await message.update({content:message.content.replace(/<\/div>\s*$/,"<p class=\"codex-chat-impact\">"+escapeHTML([status,outcomes].filter(Boolean).join(" "))+"</p></div>"),
+            ["flags."+NS+".castEffect"]:request.cancel?"cancelled":"activated"});
+        }
+      }
+      verifyAuthority(game);
+      const changes={["flags."+NS+".-=casting"]:null};
+      if(cast.concentrationId){
+        const records=actor.system.concentrations??[];
+        changes["system.concentrations"]=request.cancel?records.filter(record=>record.id!==cast.concentrationId):
+          records.map(record=>record.id===cast.concentrationId?{...record,state:"active"}:record);
+      }
+      await actor.update(changes);
+    });
+    publishing=next.catch(()=>{});
+    return next;
   }
   if(request.action==="companion"){
     if(pending||!hasSkill(actor.system,"domar-criatura-pequena"))throw Error("Finalize a rolagem e verifique Domar Criatura Pequena.");
@@ -157,7 +190,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if(request.action==="perseverance"){
     if(pending)throw Error("Finalize a rolagem antes de marcar Perseverança.");
-    if(!usesRacialRules(actor.system)||actor.system.race!=="humano"||actor.system.perseverancaUsed){
+    if(!usesRacialRules(actor.system)||racialOrigin(actor.system)!=="humano"||actor.system.perseverancaUsed){
       throw Error("Perseverança Humana indisponível.");
     }
     await actor.update({"system.perseverancaUsed":true});
@@ -188,7 +221,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(pendingRollFor(actor))throw Error('A ficha tem uma rolagem pendente.');
     const amount=request.kind==='short'?2:Number(actor.system.attributes.vigor)+1;
     const changes={'system.courage':Math.min(Math.max(actor.system.courage,maxCourage(actor.system.level)),actor.system.courage+amount)};
-    if(request.kind==='long'&&actor.system.race==='humano')changes['system.perseverancaUsed']=false;
+    if(request.kind==='long'&&racialOrigin(actor.system)==='humano')changes['system.perseverancaUsed']=false;
     await actor.update(changes);return;
   }
   if(request.action==='grantVT'){
@@ -312,7 +345,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (request.action === "target") {
     const target = lookupTarget(game, user, request.sceneId, request.targetIds, request.dodges === true);
-    return target && {name: target.name, de: target.canInspect ? target.de : null};
+    return target && {name: target.name, de: target.canInspect ? target.de : null, armorCategory: target.canInspect ? target.armorCategory : ""};
   }
   if (request.action === "grade") {
     if (!Number.isInteger(request.value) || request.value < 1 || request.value > 6) throw Error("Grau inválido.");
@@ -349,7 +382,10 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (pending.publication) throw Error("A ação foi confirmada. Retome a publicação no chat.");
   if (request.action === "discard") {
-    await actor.unsetFlag(NS, pendingKey);
+    if(pending.version>=9&&pending.options.magic?.concentrate){
+      await actor.update({["flags."+NS+".-="+pendingKey]:null,"system.concentrations":
+        (actor.system.concentrations??[]).filter(record=>record.id!==pending.id)});
+    }else await actor.unsetFlag(NS, pendingKey);
     return;
   }
   const config = {...pending.options};
@@ -362,8 +398,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     }
     selected = [...ids];
     Object.assign(config, {cancelP: 0, convertPairs: 0, passAllyId: ""});
+    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
   } else if (request.action === "option" && options.includes(request.key)) {
     const {key, value} = request;
+    if(key==="characteristic"&&pending.version>=9)
+      throw Error("Declare a característica principal antes de rolar.");
     if (["cancelP", "convertPairs"].includes(key)) {
       if (!Number.isSafeInteger(value) || value < 0 || value > 100) throw Error("Quantidade de Antecipar inválida.");
     } else if(key==="piercingBlocked"){

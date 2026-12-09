@@ -1071,3 +1071,19 @@
 .codex-sheet [data-vt-grant],.codex-sheet [data-pure-choice]{margin-block:.8rem}
 
 .codex-mana{display:flex;align-items:center;gap:.45rem}.codex-mana img{width:1.5rem;height:1.5rem;border:0}
+
+.codex-sheet .codex-magic-composer{grid-column:1/-1;display:grid;gap:.65rem;min-width:0}
+.codex-sheet .codex-magic-elements,.codex-sheet .codex-magic-actions,.codex-sheet .codex-magic-tags,.codex-sheet .codex-magic-totals{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.codex-sheet .codex-magic-chip{display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:.25rem .6rem}
+.codex-sheet .codex-magic-chip img{height:1.4rem;width:1.4rem;object-fit:contain;filter:brightness(0) invert(1);border:0}
+.codex-sheet .codex-magic-chip[aria-pressed="true"],.codex-sheet .codex-magic-actions [aria-pressed="true"]{outline:1px solid #d7b879;background:#574628;color:#fff}
+.codex-sheet .codex-magic-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.35rem;max-height:12rem;overflow:auto;overscroll-behavior:contain;padding:.15rem}
+.codex-sheet .codex-magic-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;text-align:left;gap:.25rem;min-height:3rem;white-space:normal}
+.codex-sheet .codex-magic-option small,.codex-sheet .codex-magic-record small{display:block;grid-column:1/-1;overflow-wrap:anywhere;font-size:.78em;line-height:1.3}
+.codex-sheet .codex-magic-tag{display:inline-flex;width:auto;gap:.3rem;padding:.2rem .5rem;border:1px solid #9a7940;border-radius:.4rem}
+.codex-sheet .codex-magic-ambient{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:.35rem .7rem;font-size:.85em}
+.codex-sheet .codex-magic-mana,.codex-sheet .codex-magic-record,.codex-sheet .codex-magic-focus{border:1px solid #8a795c66;border-radius:.55rem;padding:.5rem .65rem}
+.codex-sheet .codex-magic-record,.codex-sheet .codex-magic-focus{margin-top:.45rem}
+.codex-sheet .codex-magic-record span{margin-inline-start:.65rem}
+.codex-sheet .codex-magic-totals{margin:0}
+.codex-sheet .codex-magic-totals span{border-inline-start:1px solid #8a795c99;padding-inline-start:.45rem}

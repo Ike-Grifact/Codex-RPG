@@ -147,28 +147,29 @@ test("retomar o chat após falha não repete dano, Pavor ou cobrança; dados des
  await Promise.all([send(),send()]);
  assert.equal(target.updates,1);
  assert.equal(messages.size,1);
- assert.match([...messages.values()][0].source.content,/Pavor transferido ao alvo/);
+ assert.match([...messages.values()][0].source.content,/Temor transferido ao alvo/);
  assert.equal([...messages.values()][0].source.flags[ns].adjudication.autoTarget,true);
  assert.equal([...messages.values()][0].source.flags[ns].adjudication.targetTokenUuid,targetUuid);
 });
 
 test("conjuração de elemento requer Domínio Mágico e roda sem aprovação extra",async()=>{
- const caster=actor("character","caster",{skills:["fogo"],attributes:{inteligencia:1},practices:{armas_conjuracao:1}});
+ const caster=actor("character","caster",{skills:["fogo"],attributes:{inteligencia:2},practices:{armas_conjuracao:1,artesao:1}});
  assert.throws(()=>prepareCombatAction(caster,"spell"),/Domínio Mágico/);
  caster.system.skills.push("criar-item-foco-magia");
+ caster.system.memorizedElements=["fogo"];
  const selection=prepareCombatAction(caster,"spell");
  const game={scenes:new Map(),combats:[]};
  globalThis.foundry={utils:{randomID:()=>rollId}};
  globalThis.Roll=class {constructor(formula){this.dice=formula.split(" + ").map(()=>({results:[{result:1}]}));}async evaluate(){return this;}toJSON(){return {};}}
  try{
   const deps={game,confirm:async()=>assert.fail("Não deve pedir aprovação")};
-  const response=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",magicComponents:[{element:"fogo",level:1}]}},deps);
+  const response=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",magicComponents:[{element:"fogo",id:"fogo:0"}]}},deps);
   assert.equal(response.started,true);
   assert.equal(caster.getFlag(ns,"pendingRoll").options.element,"fogo");
   await caster.unsetFlag(ns,"pendingRoll");
   const focus={id:"f",system:{kind:"focus",equipped:true,grade:1,category:"leve",die:6,element:"Fogo"}};
   caster.items.set(focus.id,focus);
-  const focused=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",focusId:"f",magicComponents:[{element:"fogo",level:1}]}},deps);
+  const focused=await enqueueRoll(caster,user,{action:"start",selection,options:{mode:"conjuracao",actionType:"spell",magicFocusUse:{f:0},magicComponents:[{element:"fogo",id:"fogo:0"}]}},deps);
   assert.equal(focused.started,true);
   const roll=caster.getFlag(ns,"pendingRoll");
   assert.equal(roll.options.element,"fogo");
