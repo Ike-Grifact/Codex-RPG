@@ -3560,3 +3560,18 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-heritage-detail{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:var(--fp-text)}
 .fp-heritage-cost-origin{font-size:14px;color:var(--fp-text)}
 @media(prefers-reduced-motion:reduce){.fp-heritage-option{transition:none}}
+
+/* Ficha em uma coluna: legenda encerra o painel de Aptidões, não separa Práticas e Conhecimentos. */
+@media(max-width:520px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management){grid-template-areas:"attr" "vitals" "left" "main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-aptitude-lane{grid-area:left;display:flex;flex-direction:column;gap:9px;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-practice{display:contents}
+ .fp-rpg-layout #rpg-practice-slot{order:0}
+ .fp-rpg-layout #rpg-knowledge-slot{order:1}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-status{order:2}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-passives{order:3}
+ .fp-rpg-layout #rpg-environment-slot{order:4}
+ .fp-rpg-layout #rpg-companion-slot{order:5}
+ .fp-rpg-layout #rpg-legend-slot{order:6}
+ .fp-rpg-layout #rpg-companion-slot:empty,.fp-rpg-layout #rpg-legend-slot:empty{display:none}
+}
