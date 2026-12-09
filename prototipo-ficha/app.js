@@ -3722,7 +3722,8 @@ function modularMagic(plan=draft){
  const elements=[...new Set([...components.map(c=>c.element),...(shield?[shieldElement]:[]),...(invocation?[invocationElement]:[])].filter(Boolean))],known=magicKnownElements(),errors=[];
  const manifestationLevel=components.reduce((n,c)=>n+Number(c.level||0),0);
  const physicalShield=shield&&elements.includes("psiquico");
- const level=Math.max(manifestationLevel,shield?(physicalShield?2:1):0),elevation=manifestationLevel;
+ const level=shield?Math.max(1+manifestationLevel,physicalShield?2:1):manifestationLevel,elevation=manifestationLevel;
+ const immediatePsychicShield=shield&&shieldElement==="psiquico"&&components.length===1&&components[0].element==="psiquico"&&components[0].level===1;
  if(!components.length&&!shield)errors.push("Adicione pelo menos uma manifestação.");
  if(shield&&(!ownsSkill("escudo-arcano")||skillReq("escudo-arcano")||!known.some(([id])=>id===shieldElement)))errors.push("Escudo Arcano exige Perícia e elemento ativo.");
  if(invocation&&(!ownsSkill("invocacao-elemental")||skillReq("invocacao-elemental")||!known.some(([id])=>id===invocationElement)||!components.length))errors.push("Invocação exige Perícia, elemento ativo e manifestação declarada.");
@@ -3754,12 +3755,12 @@ function modularMagic(plan=draft){
  const conversion=conversionRows.reduce((n,x)=>n+x.amount,0);
  const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!ambientStates.some(x=>x.element===el&&x.present)&&!conversionRows.some(x=>x.element===el));
  const psychicBase=components.filter(c=>c.element==="psiquico").reduce((n,c)=>n+Number(c.level||0),0);
- const base=Math.max(psychicBase,physicalShield?2:0,uncovered.length?1:0);
+ const base=Math.max(psychicBase+Number(shield&&shieldElement==="psiquico"),physicalShield?2:0,uncovered.length?1:0);
  const concentrationExtra=concentrate?Math.max(0,Math.floor(Number(plan.magicConcentrationMana)||0)):0;
  const heldPrimordial=concentrate?base+conversion+concentrationExtra:0;
  const heldFoci=concentrate?focusRows.filter(x=>x.investment>0).map(x=>({id:x.id,name:x.name,amount:x.investment})):[];
  if(concentrate&&!heldPrimordial&&!heldFoci.length)errors.push("Concentração exige Mana Primordial ou carga de foco comprometida.");
- const natural=shield&&!components.length?0:Math.max(0,level-1);
+ const natural=shield&&(!components.length||immediatePsychicShield)?0:Math.max(0,level-1);
  const racialReduction=Number(ownsSkill("dominio-psiquico")&&elements.length===1&&elements[0]==="psiquico"&&natural>0);
  const accelerationLimit=Math.max(0,natural-racialReduction+environmentalDelay);
  let remaining=accelerationLimit;
@@ -3824,7 +3825,9 @@ function alignMagicDraft(){
  }
  if(draft.third&&!mayThird())draft.third=null;
  // Ao retirar uma manifestação, não deixar aceleração primordial residual impedir a nova magia.
- const m=modularMagic();
+ let m=modularMagic();
+ draft.magicConcentrationMana=Math.max(0,Math.min(Number(draft.magicConcentrationMana)||0,manaAvailable()-m.base-m.conversion));
+ m=modularMagic();
  draft.magicPrimordial=Math.max(0,Math.min(Number(draft.magicPrimordial)||0,manaAvailable()-m.base-m.conversion-m.concentrationExtra,m.accelerationLimit-m.focusAcceleration-m.environment));
 }
 function prepareMagic(element=""){
@@ -3841,7 +3844,7 @@ function prepareMagic(element=""){
 function magicAdditionIssue(element,index,plan=draft){
  const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row)return "Manifestação inválida.";
  const components=plan.magicComponents||[];
- if(components.reduce((n,c)=>n+Number(c.level||0),0)+row[0]>magicLevelLimit())return "Limite de nível atingido: INT + DES = "+magicLevelLimit()+".";
+ if(components.reduce((n,c)=>n+Number(c.level||0),0)+row[0]+Number(!!plan.magicShield)>magicLevelLimit())return "Limite de nível atingido: INT + DES = "+magicLevelLimit()+".";
  if(magicKnownElements().filter(([id])=>id!=="psiquico").length>elementalMemoryCapacity())return "Reduza os elementos ativos ao limite.";
  if(new Set([...components.map(c=>c.element),...(plan.magicShield?[plan.magicShieldElement]:[]),...(plan.magicInvocation?[plan.magicInvocationElement]:[]),element].filter(Boolean)).size>magicElementLimit())return "Limite de elementos distintos atingido.";
  if(element==="psiquico"){
@@ -3947,7 +3950,7 @@ function renderMagicZone(){
  const skillPanel=$("play-skill-panel"),home=$("rpg-active-skills-home");
  if(skillPanel&&home&&skillPanel.parentElement!==home)home.append(skillPanel);
  root.hidden=!active;
- root.innerHTML=active?magicComposerFields():"";
+ root.innerHTML=active?((draft.magicShield||draft.magicInvocation)?magicTechniqueSummary():magicComposerFields()):"";
  const environment=$("rpg-environment-slot");
  if(environment){
   const display=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells"&&active&&draft.magicElement!=="psiquico";
@@ -3957,6 +3960,7 @@ function renderMagicZone(){
  }
  const slot=$("magic-active-skills-slot");
  if(slot&&skillPanel&&sheetPage==="spells"&&viewMode==="sheet"&&!NPC_MODE)slot.append(skillPanel);
+ if($("fp-magic-technique-dialog")?.open&&magicTechniqueKind!=="encantar-com-elemento")refreshMagicTechniqueDialog();
 }
 function magicEnvironmentMarkup(element){
  if(element==="psiquico")return "";
@@ -3980,7 +3984,7 @@ function magicConversionMarkup(element){
  const n=Math.max(0,Number(draft.magicConversion?.[element])||0);
  return '<div class="fp-magic-focus-line"><label class="fp-magic-focus-name"><strong>Converter Mana Primordial neste elemento</strong></label><select data-magic-field="modularConversion" data-id="'+esc(element)+'" aria-label="Mana Primordial convertida">'+Array.from({length:Math.max(n,manaAvailable())+1},(_,i)=>'<option value="'+i+'"'+(i===n?' selected':'')+'>'+i+'</option>').join("")+'</select></div>';
 }
-function magicComposerFields(){
+function magicComposerFields(popup=false){
  if(state.pending||editMode||!usingDiscipline()||draft.mode!=="conjuracao"||!draft.magicElement)return "";
  const m=modularMagic(),chosen=draft.magicElement,known=magicKnownElements(),name=el=>known.find(([id])=>id===el)?.[1]||el;
  const limit=magicElementLimit(),canAddElement=m.elements.includes(chosen)||m.elements.length<limit;
@@ -3990,7 +3994,7 @@ function magicComposerFields(){
   const removeIndex=m.components.findIndex(c=>c.element===chosen&&c.level===lv&&c.name===title);
   return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><button type="button" class="fp-magic-manifestation-name fp-manifestation-info" data-action="magic-manifestation-info" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Consultar efeito de '+esc(title)+'">'+esc(title)+(chosen==="psiquico"?'<small class="fp-mana-inline">'+codexIcon("status-mana")+' '+lv+'</small>':"")+'<span class="fp-manifestation-info-mark" aria-hidden="true">ⓘ</span></button><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(issue)+'"':'')+'>＋</button></div></div>';
  }).join("");
- const docked=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells";
+ const docked=!popup&&viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells";
  const predominance=magicEnvironmentMarkup(chosen);
  const foci=magicFocusMarkup(chosen);
  const maxAccel=magicPrimordialAccelerationLimit(m);
@@ -3998,7 +4002,7 @@ function magicComposerFields(){
  const actualGrade=Math.min(NPC_MODE?6:15,grade+m.elevation+raised),intPool=magicIntelligenceDice(grade,m.elevation,!!raised);
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
  const issues=m.errors.filter(e=>m.shield||m.invocation||m.components.length||e!=="Adicione pelo menos uma manifestação.");
- const shieldSelector=m.shield?'<label class="fp-shield-element-choice">Elemento do Escudo <select data-magic-field="modularShieldElement" aria-label="Elemento do Escudo Arcano">'+known.map(([id,title])=>'<option value="'+esc(id)+'"'+(id===draft.magicShieldElement?' selected':'')+'>'+esc(title)+'</option>').join("")+'</select></label><small>'+(m.physicalShield?'Resistência física · 2 Manas Primordiais reservadas.':'Escolha uma carga de foco para sustentar o escudo, ou comprometa Mana Primordial.')+'</small>':"";
+ const shieldSelector=m.shield?'<small>'+(m.physicalShield?'Escudo Nv. 1 + Pulso Nv. 1: 2 Manas Primordiais reservadas, 1 turno total.':'Comprometa uma carga de foco ou Mana Primordial para sustentar.')+'</small>':"";
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+(draft.third?.key==="inteligencia")+'">'+(draft.third?.key==="inteligencia"?'Retirar Inteligência':'+ Inteligência complementar')+'</button>':"";
  const heading='<div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>';
  return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact">'+
@@ -4007,7 +4011,7 @@ function magicComposerFields(){
  (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis">'+foci+'</div>':'')+manifestations+magicConversionMarkup(chosen)+'</section>'+
  (docked?'<div id="magic-active-skills-slot" class="fp-magic-active-skills"></div>':"")+'</div>'+
  '<div class="fp-magic-concentration-setup">'+(m.shield?'<strong>Escudo Arcano · '+esc(name(draft.magicShieldElement))+' · 1 Coragem</strong>'+shieldSelector:m.invocation?'<strong>Invocação Elemental · '+esc(name(draft.magicInvocationElement))+' · 1 Coragem de ativação</strong><small>Confirme porte, habilitações e demais custos da invocação com o Narrador; ficha da criatura ainda manual.</small>':'<label><input type="checkbox" data-magic-field="modularConcentrate"'+(draft.magicConcentrate?' checked':'')+'> Concentrar manifestação</label>')+
- (m.concentrate?'<label>Mana Primordial adicional para concentração <select data-magic-field="modularConcentrationMana">'+Array.from({length:manaAvailable()+1},(_,i)=>'<option value="'+i+'"'+(i===draft.magicConcentrationMana?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Reservadas ao concluir: '+m.heldPrimordial+' Mana Primordial · '+m.heldFoci.reduce((n,x)=>n+x.amount,0)+' cargas de foco. As cargas de aceleração são consumidas, não reservadas.</small>':"")+'</div>'+
+ (m.concentrate?'<label>Mana Primordial adicional (opcional) <select data-magic-field="modularConcentrationMana">'+Array.from({length:Math.max(0,manaAvailable()-m.base-m.conversion)+1},(_,i)=>'<option value="'+i+'"'+(i===draft.magicConcentrationMana?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Reservadas ao concluir: '+m.heldPrimordial+' Mana Primordial · '+m.heldFoci.reduce((n,x)=>n+x.amount,0)+' cargas de foco. As cargas de aceleração são consumidas, não reservadas.</small>':"")+'</div>'+
  '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'/'+m.maxLevel+'</strong></div><div><small>'+attributeName+'</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.elevation+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de '+attributeName+'</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
  ((m.base||m.conversion||m.primordial)?'<small>Mana obrigatória: '+m.base+' · Convertida: '+m.conversion+' · Aceleração: '+m.primordial+'</small>':"")+
  (m.environment?'<small>Elemento Primordial: −1 turno</small>':"")+
@@ -4023,6 +4027,40 @@ function magicComposerFields(){
  (docked&&m.shield?'<button type="button" class="fp-secondary fp-shield-roll-shortcut" data-action="magic-shield-open-roll">Abrir rolador · Escudo Arcano</button>':"")+
  '<details class="fp-context-help"><summary>Regras da composição</summary><p>Psique custa a soma dos níveis em Mana Primordial e não possui ambiente elemental. Pedra da Alma pode acelerar, mas não substitui esse custo. A redução racial afeta apenas a preparação. Em teste: Mana Primordial adicional usada para acelerar concede +1A por conjuração, sem acumular com Predominância ou Vantagem comum. Confirme presença, manipulação e preparação com o Narrador. Foco e Mana convertida são investimentos explícitos; somente a parcela destinada à aceleração reduz turnos. Ative Escudo Arcano ou Invocação Elemental junto à composição ou marque Concentrar manifestação; efeitos específicos e custos ainda em revisão. <a href="../pericias/criar-item-de-foco-e-magia.html">Consultar Domínio Mágico</a>.</p></details></div>';
 }
+
+
+let magicTechniqueKind="",magicTechniqueBefore=null;
+function magicTechniqueSummary(){
+ const m=modularMagic(),title=m.shield?"Escudo Arcano":"Invocação Elemental",kind=m.shield?"escudo-arcano":"invocacao-elemental";
+ return '<div class="fp-magic-horizontal fp-magic-with-skills"><section class="fp-magic-technique-preview"><strong>'+title+' · Nv. '+m.level+'</strong><p>'+esc(m.components.map(c=>c.name+' Nv. '+c.level).join(" + ")||"Sem manifestações adicionais")+'</p><small>'+m.spent+' Mana Primordial · '+m.focusSpent+' cargas · '+m.courage+' Coragem · '+(m.turns+1)+' turno(s)</small><button type="button" class="fp-secondary" data-action="quick-skill-toggle" data-id="'+kind+'">Configurar '+title+'</button><button type="button" class="fp-secondary" data-action="magic-technique-clear">Retirar Perícia da composição</button></section><div id="magic-active-skills-slot" class="fp-magic-active-skills"></div></div>';
+}
+function refreshMagicTechniqueDialog(){
+ const d=$("fp-magic-technique-dialog");if(!d||magicTechniqueKind==="encantar-com-elemento")return;
+ if(state.pending||editMode||!draft.magicElement||(!draft.magicShield&&!draft.magicInvocation)){if(d.open)d.close();magicTechniqueBefore=null;magicTechniqueKind="";return;}
+ const m=modularMagic(),title=m.shield?"Escudo Arcano":"Invocação Elemental",main=m.shield?draft.magicShieldElement:draft.magicInvocationElement,known=magicKnownElements();
+ const options=current=>known.map(([id,n])=>'<option value="'+esc(id)+'"'+(current===id?' selected':'')+'>'+esc(n)+'</option>').join("");
+ const effects=m.components.map((c,i)=>'<li><span>'+esc(c.name)+' · Nv. '+c.level+' ('+esc(known.find(([id])=>id===c.element)?.[1]||c.element)+')</span><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+i+'" aria-label="Remover '+esc(c.name)+'">−</button></li>').join("");
+ const ambi=ownsSkill("maestria-manejo-duplo")&&!skillReq("maestria-manejo-duplo");
+ const scroll=d.scrollTop;
+ d.innerHTML='<div class="fp-concentration-heading"><h3>'+title+'</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Cancelar</button></div><div class="fp-technique-selects"><label>Elemento principal <select data-magic-field="modularTechniqueElement">'+options(main)+'</select></label><label>Consultar / adicionar efeitos de <select data-magic-field="modularTechniqueBrowse">'+options(draft.magicElement)+'</select></label></div><section class="fp-technique-effects"><strong>Efeitos incorporados</strong><ul>'+(effects||'<li>Nenhum efeito adicional.</li>')+'</ul><small>'+(m.shield?'As manifestações selecionadas integram o escudo; resolução ao ser atacado permanece manual.':'Porte, habilitações e ficha da criatura: confirmar com Narrador.')+'</small></section>'+magicComposerFields(true)+(m.shield?'<section class="fp-technique-effects"><strong>Ambidestria</strong><small>'+(ambi?'Habilitada: pode declarar ataque compatível junto ao escudo. Resolução conjunta ainda manual.':'Requer Ambidestria para combinar ataque e escudo na mesma ação.')+'</small></section>':'')+'<div class="fp-technique-footer"><button type="button" class="fp-primary-btn" data-action="magic-technique-confirm"'+(m.errors.length?' disabled':'')+'>Confirmar composição e abrir rolador</button></div>';d.scrollTop=scroll;
+}
+function openMagicTechnique(id){
+ const issue=skillReq(id);if(state.pending||editMode||!ownsSkill(id)||issue){if(issue)toast(issue);return;}
+ let d=$("fp-magic-technique-dialog");if(!d){d=document.createElement("dialog");d.id="fp-magic-technique-dialog";d.className="fp-concentration-dialog fp-magic-technique-dialog";d.addEventListener("cancel",event=>{event.preventDefault();cancelMagicTechnique();});document.body.append(d);}
+ if(d.open)return;
+ magicTechniqueKind=id;magicTechniqueBefore=JSON.parse(JSON.stringify(draft));
+ if(id==="encantar-com-elemento"){
+  const known=magicKnownElements().filter(([el])=>el!=="psiquico");
+  d.innerHTML='<div class="fp-concentration-heading"><h3>Encantar com Elemento</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Fechar</button></div><label>Elemento habilitado <select>'+known.map(([el,n])=>'<option value="'+esc(el)+'">'+esc(n)+'</option>').join("")+'</select></label><label>Equipamento <select><option>Arma</option><option>Armadura</option><option>Escudo</option></select></label><p>Armadura/escudo: 1 Coragem para resistência elemental. Arma: mudança temporária de elemento, custo em revisão. Duração E − T positiva; unidade e DE em revisão. Consulta manual, sem débito de recursos.</p><a href="../pericias/encantar-com-elemento.html" target="_blank" rel="noopener">Consultar regra completa</a>';d.showModal();return;
+ }
+ if(draft.mode!=="conjuracao"||!usingDiscipline()||!draft.magicElement)prepareMagic(draft.magicElement||"psiquico");
+ if(draft.mode!=="conjuracao"||!draft.magicElement){magicTechniqueBefore=null;magicTechniqueKind="";return;}
+ if(id==="escudo-arcano"){if(!draft.magicShield){draft.magicShield=true;draft.magicShieldElement=draft.magicElement;}draft.magicInvocation=false;draft.magicInvocationElement="";}
+ else{if(!draft.magicInvocation){draft.magicInvocation=true;draft.magicInvocationElement=draft.magicElement;}draft.magicShield=false;draft.magicShieldElement="";}
+ alignMagicDraft();render();refreshMagicTechniqueDialog();d.showModal();
+}
+function cancelMagicTechnique(){const d=$("fp-magic-technique-dialog");if(d?.open)d.close();if(magicTechniqueBefore&&magicTechniqueKind!=="encantar-com-elemento")draft=magicTechniqueBefore;magicTechniqueBefore=null;magicTechniqueKind="";render();}
+function confirmMagicTechnique(){if(state.pending||editMode||modularMagic().errors.length)return;$("fp-magic-technique-dialog")?.close();magicTechniqueBefore=null;magicTechniqueKind="";renderComposer();setRpgPanel("roll",true);}
 
 let inventoryPane="bag";
 function syncInventoryPane(){
@@ -4220,16 +4258,7 @@ function syncQuickSkillSelections(){
 }
 function quickSkillToggle(id){
  if(state.pending||editMode)return;
- if(id==="invocacao-elemental"){if(!ownsSkill(id)||skillReq(id))return;if(draft.mode!=="conjuracao")prepareMagic("psiquico");if(draft.mode!=="conjuracao")return;draft.magicInvocation=!draft.magicInvocation;draft.magicInvocationElement=draft.magicInvocation?draft.magicElement:"";alignMagicDraft();render();return;}
- if(id==="escudo-arcano"){
-  const issue=skillReq(id);if(!ownsSkill(id)||issue){toast(issue||"Adquira Escudo Arcano primeiro.");return;}
-  if(draft.mode!=="conjuracao"||!usingDiscipline()||!draft.magicElement)prepareMagic(draft.magicElement||"psiquico");
-  if(draft.mode!=="conjuracao"||!draft.magicElement)return;
-  draft.magicShield=!draft.magicShield;draft.magicShieldElement=draft.magicShield?draft.magicElement:"";
-  alignMagicDraft();render();
-  if(draft.magicShield)toast("Escudo Arcano preparado. Escolha o elemento e a sustentação; depois abra o rolador.");
-  return;
- }
+ if(["escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)){openMagicTechnique(id);return;}
  if(quickSkillSelected(id)){
   const field=QUICK_SKILL_FIELDS[id];
   if(field){
@@ -4273,7 +4302,7 @@ function quickSkillMetadataType(id){
 }
 function quickSkillType(id){
  const type=quickSkillMetadataType(id);
- return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
+ return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
 }
 function ownedSkillTypeLabel(id){
  const type=quickSkillMetadataType(id);
@@ -4324,7 +4353,7 @@ function prepareEquippedShield(id){
  draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:attribute};draft.mode="armas";draft.shieldRaise=true;draft.de=de;
  sheetPage="play";render();revealRollComposer();
 }
-const RPG_MAGIC_ACTIVE=new Set(["escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
+const RPG_MAGIC_ACTIVE=new Set(["encantar-com-elemento","escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
 function renderOwnedPanel(){
  const learned=SKILLS.filter(([id])=>ownsSkill(id)&&!HIDDEN_CATALOG_SKILLS.has(id));
  const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(learned.length);
@@ -4338,7 +4367,7 @@ function renderOwnedPanel(){
   hideQuickSkillTooltip();
   const markup=([id,name,detail])=>{
    name=ownedSkillDisplayName(id,name);
-   const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental",slug=SKILL_PERMALINKS[id];
+   const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
    const tooltipCost=QUICK_COURAGE_SKILLS.has(id)?(id==="domar-criatura-pequena"?"Auxílio do companheiro: 1 Coragem":"1 Coragem prevista"):(!direct?(window.CODEX_SKILL_PRESENTATION?.byId[id]?.cost||""):"");
@@ -7116,7 +7145,10 @@ function onClick(event){
  case "concentration-hit":{const n=Number($("fp-concentration-damage")?.value);if(!Number.isFinite(n)||n<0)break;cancelMagicForDamage(n,false);save();render();break;}
  case "concentration-integrity":{const x=concentrationRows().find(x=>x.id===id);if(x&&x.integrity!==null){x.integrity=Math.max(0,x.integrity-1);if(!x.integrity)state.concentrations=concentrationRows().filter(y=>y.id!==id);save();render();}break;}
  case "magic-element":toggleGear("element",id);break;
- case "magic-shield-open-roll":if(!state.pending&&!editMode&&draft.magicShield)setRpgPanel("roll",true);break;
+ case "magic-shield-open-roll":if(!state.pending&&!editMode&&draft.magicShield)openMagicTechnique("escudo-arcano");break;
+ case "magic-technique-cancel":cancelMagicTechnique();break;
+ case "magic-technique-confirm":confirmMagicTechnique();break;
+ case "magic-technique-clear":if(!state.pending&&!editMode){draft.magicShield=false;draft.magicShieldElement="";draft.magicInvocation=false;draft.magicInvocationElement="";draft.magicConcentrationMana=0;alignMagicDraft();render();}break;
  case "magic-manifestation-info":{
   const index=Number(button.dataset.index),row=MAGIC_MANIFESTATIONS[id]?.[index],effect=MAGIC_MANIFESTATION_EFFECTS[id]?.[index];
   if(!row||!effect)break;
@@ -7552,6 +7584,8 @@ function onChange(event){
   const field=el.dataset.magicField;
   if(field==="modularFocus"){const n=Number(el.value);draft.magicFocusUse[el.dataset.id]=n;draft.magicFocusAcceleration[el.dataset.id]=Math.max(0,Math.min(n,Number(draft.magicFocusAcceleration[el.dataset.id])||0));}
   else if(field==="modularFocusAcceleration"){draft.magicFocusAcceleration[el.dataset.id]=Math.max(0,Math.floor(Number(el.value)||0));}
+  else if(field==="modularTechniqueBrowse"){if(magicKnownElements().some(([id])=>id===el.value))draft.magicElement=el.value;}
+  else if(field==="modularTechniqueElement"){if(magicKnownElements().some(([id])=>id===el.value)){if(draft.magicShield)draft.magicShieldElement=el.value;else if(draft.magicInvocation)draft.magicInvocationElement=el.value;draft.magicElement=el.value;}}
   else if(field==="modularShieldElement"){
    const chosen=el.value;
    if(!draft.magicShield||!magicKnownElements().some(([id])=>id===chosen)){renderComposer();return;}
