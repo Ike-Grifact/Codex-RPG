@@ -3478,28 +3478,22 @@ function mixedHeritageForm(){
   lucker_puro:[["discount","XP reduzido","Inteligência e Destreza. G1 de cada Atributo disponível por 0 XP."],["elevated","XP elevado","Força e Atletismo."]],
   lucker_sangue:[["discount","XP reduzido","Vigor e Agilidade. G1 de cada Atributo disponível por 0 XP."],["elevated","XP elevado","Influência e Apresentação."]]
  };
- const ids=chosen?[chosen]:mixed.variants;
- const racialDetails=ids.map(id=>{
-  const [origin]=MIXED_ORIGINS[id];
-  return '<div class="fp-heritage-package"><h5>'+names[origin]+'</h5>'+
-   racial[origin].map(([title,detail])=>'<div class="fp-heritage-benefit"><strong>'+title+'</strong><p>'+detail+'</p></div>').join("")+'</div>';
- }).join("");
- const evolutionDetails=ids.map(id=>{
-  const [origin,cost]=MIXED_ORIGINS[id];
-  return '<div class="fp-heritage-package"><h5>'+names[cost]+'</h5>'+
-   (!chosen?'<small>Ao escolher a racial de '+names[origin]+'.</small>':'')+
-   evolution[cost].map(([tone,title,detail])=>'<div class="fp-heritage-benefit"><strong class="fp-heritage-'+tone+'">'+title+'</strong><p>'+detail+'</p></div>').join("")+'</div>';
+ const cards=mixed.variants.map(id=>{
+  const [origin,cost]=MIXED_ORIGINS[id],selected=chosen===id;
+  return '<label class="fp-heritage-card fp-heritage-option'+(selected?' is-selected':'')+'">'+
+   '<span class="fp-heritage-option-head"><input type="radio" name="mixed-heritage" data-mixed-heritage value="'+id+'"'+(selected?' checked':'')+' aria-label="Racial '+names[origin]+' e evolução '+names[cost]+'"><span class="fp-heritage-option-state">'+(selected?'Selecionado':'Selecionar')+'</span></span>'+
+   '<span class="fp-heritage-origin">'+names[origin]+'</span>'+
+   '<span class="fp-heritage-package"><span class="fp-kicker">01 · BÔNUS RACIAL</span>'+
+   racial[origin].map(([title,detail])=>'<span class="fp-heritage-benefit"><strong>'+title+'</strong><span class="fp-heritage-detail">'+detail+'</span></span>').join("")+'</span>'+
+   '<span class="fp-heritage-package"><span class="fp-kicker">02 · EVOLUÇÃO DE XP</span><strong class="fp-heritage-cost-origin">'+names[cost]+'</strong>'+
+   evolution[cost].map(([tone,title,detail])=>'<span class="fp-heritage-benefit"><strong class="fp-heritage-'+tone+'">'+title+'</strong><span class="fp-heritage-detail">'+detail+'</span></span>').join("")+'</span></label>';
  }).join("");
  const lore=group==="humano_arcano"?"Descendente da união de casas humanas e Luckers Puros em Arcanum.":"Criado artificialmente por magia e modificação genética, com Pedra da Alma implantada no coração.";
  return '<section class="fp-heritage-section" aria-label="Herança de '+mixed.label+'">'+
-  '<div class="fp-wiz-reminder fp-heritage-intro"><b>Herança de '+mixed.label+'</b><p>'+lore+'</p><p>Escolha o bônus racial de uma origem. A evolução de XP será herdada automaticamente da outra.</p>'+
-  '<label class="fp-wiz-field">Escolha o bônus racial<select data-mixed-heritage aria-label="Escolher bônus racial"><option value="" disabled'+(!chosen?' selected':'')+'>Escolha a origem racial</option>'+
-  mixed.variants.map(id=>'<option value="'+id+'"'+(chosen===id?' selected':'')+'>'+names[MIXED_ORIGINS[id][0]]+'</option>').join("")+'</select></label></div>'+
-  '<div class="fp-heritage-cards" aria-live="polite">'+
-   '<article class="fp-heritage-card"><span class="fp-kicker">01 · BENEFÍCIOS</span><h4>Bônus racial'+(chosen?' recebido':' · opções')+'</h4>'+racialDetails+'<p class="fp-heritage-note">Perícias comuns continuam com seus custos e requisitos.</p></article>'+
-   '<article class="fp-heritage-card"><span class="fp-kicker">02 · PROGRESSÃO</span><h4>Evolução de XP'+(chosen?' herdada':' · opções')+'</h4>'+evolutionDetails+'<p class="fp-heritage-note">Os descontos alteram o custo de compra, não concedem Graus automaticamente.</p></article></div>'+
-  '<div class="fp-heritage-result">'+(chosen?'<strong>Resultado da herança</strong><p>'+mixed.label+' · Racial: '+names[MIXED_ORIGINS[chosen][0]]+' · Evolução: '+names[MIXED_ORIGINS[chosen][1]]+'</p>':'<strong>Herança pendente</strong><p>Escolha o bônus racial antes de avançar aos Atributos.</p>')+'</div>'+
-  '<p class="fp-heritage-note">Longevidade e efeitos mecânicos do implante nas linhagens mistas permanecem em revisão.</p></section>';
+  '<div class="fp-wiz-reminder fp-heritage-intro"><b>Herança de '+mixed.label+'</b><p>'+lore+'</p><p>Selecione um dos cards. Você recebe o bônus racial da origem escolhida e a evolução de XP da outra.</p></div>'+
+  '<div class="fp-heritage-cards" role="radiogroup" aria-label="Escolha de herança">'+cards+'</div>'+
+  '<div class="fp-heritage-result" role="status">'+(chosen?'<strong>Herança selecionada</strong><p>'+mixed.label+' · Racial: '+names[MIXED_ORIGINS[chosen][0]]+' · Evolução: '+names[MIXED_ORIGINS[chosen][1]]+'</p>':'<strong>Herança pendente</strong><p>Selecione um card antes de avançar aos Atributos.</p>')+'</div>'+
+  '<p class="fp-heritage-note">Perícias comuns mantêm seus custos e requisitos. Descontos não concedem Graus automaticamente. Longevidade e efeitos mecânicos do implante nas linhagens mistas permanecem em revisão.</p></section>';
 }
 function chooseRaceGroup(id){
  if(state.creationLocked||state.pending||!raceGroupChoices().some(([key])=>key===id))return;
@@ -8094,7 +8088,7 @@ function bind(){
  document.addEventListener("change",event=>{
   const el=event.target;
   if(el.matches?.("[data-race-select]"))chooseRaceGroup(el.value);
-   else if(el.matches?.("[data-mixed-heritage]"))chooseMixedHeritage(el.value);
+   else if(el.matches?.("[data-mixed-heritage]")&&el.checked){chooseMixedHeritage(el.value);document.querySelector("[data-mixed-heritage]:checked")?.focus({preventScroll:true});}
   else if(el.matches?.("[data-race-element]"))changeRaceElement(el.dataset.raceElement,el.value);
  });
  document.addEventListener("input",event=>{
