@@ -3743,7 +3743,7 @@ function modularMagic(plan=draft){
  const manifestationLevel=components.reduce((n,c)=>n+Number(c.level||0),0);
  const physicalShield=shield&&elements.includes("psiquico");
  const level=shield?Math.max(1+manifestationLevel,physicalShield?2:1):manifestationLevel,elevation=manifestationLevel;
- const immediatePsychicShield=shield&&shieldElement==="psiquico"&&components.length===1&&components[0].element==="psiquico"&&components[0].level===1;
+ const immediatePsychicShield=physicalShield&&elements.length===1&&components.length===1&&components[0].element==="psiquico"&&components[0].level===1;
  if(!components.length&&!shield)errors.push("Adicione pelo menos uma manifestação.");
  if(shield&&(!ownsSkill("escudo-arcano")||skillReq("escudo-arcano")||!known.some(([id])=>id===shieldElement)))errors.push("Escudo Arcano exige Perícia e elemento ativo.");
  if(invocation&&(!ownsSkill("invocacao-elemental")||skillReq("invocacao-elemental")||!known.some(([id])=>id===invocationElement)||!components.length))errors.push("Invocação exige Perícia, elemento ativo e manifestação declarada.");
@@ -3775,7 +3775,7 @@ function modularMagic(plan=draft){
  const conversion=conversionRows.reduce((n,x)=>n+x.amount,0);
  const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!ambientStates.some(x=>x.element===el&&x.present)&&!conversionRows.some(x=>x.element===el));
  const psychicBase=components.filter(c=>c.element==="psiquico").reduce((n,c)=>n+Number(c.level||0),0);
- const base=Math.max(psychicBase+Number(shield&&shieldElement==="psiquico"),physicalShield?2:0,uncovered.length?1:0);
+ const base=Math.max(psychicBase+Number(physicalShield),physicalShield?2:0,uncovered.length?1:0);
  const concentrationExtra=concentrate?Math.max(0,Math.floor(Number(plan.magicConcentrationMana)||0)):0;
  const heldPrimordial=concentrate?base+conversion+concentrationExtra:0;
  const heldFoci=concentrate?focusRows.filter(x=>x.investment>0).map(x=>({id:x.id,name:x.name,amount:x.investment})):[];
@@ -4086,7 +4086,7 @@ function magicTechniqueControls(m,known){
 function refreshMagicTechniqueDialog(){
  const d=$("fp-magic-technique-dialog");if(!d||magicTechniqueKind==="encantar-com-elemento")return;
  if(state.pending||editMode||!draft.magicElement||(!draft.magicShield&&!draft.magicInvocation)){if(d.open)d.close();magicTechniqueBefore=null;magicTechniqueKind="";return;}
- const m=modularMagic(),title=m.shield?"Escudo Arcano":"Invocação Elemental",main=m.shield?draft.magicShieldElement:draft.magicInvocationElement,known=magicKnownElements();
+ const m=modularMagic(),title=m.shield?"Escudo Arcano":"Invocação Elemental",known=magicKnownElements();
  const iconTabs=known.map(([id,name])=>{
   const browsing=draft.magicElement===id,included=m.elements.includes(id);
   return '<button type="button" class="fp-technique-element'+(browsing?' is-browsing':'')+(included?' is-included':'')+'" data-action="magic-technique-element" data-id="'+esc(id)+'" aria-label="'+esc(name+(included?' · incorporado':'')+(browsing?' · efeitos abertos':''))+'" aria-pressed="'+browsing+'" title="'+esc(name+(included?' · incorporado':''))+'">'+codexSkillIcon(id)+(included?'<span class="fp-technique-element-mark" aria-hidden="true">✓</span>':'')+'</button>';
