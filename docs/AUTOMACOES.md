@@ -757,3 +757,8 @@ IMPLEMENTADO NA PRÉVIA: modos simbólico, comparação posterior e DE conhecida
 
 ## 09/12/2026 — Integração da revisão de Psique e ficha na main
 Autorizada explicitamente pelo autor após revisão da Integridade, DE e Ocultação. Preservar os registros das duas branches. Testes isolados da correção e sintaxe aprovados; validação de navegador e automação dos efeitos no simulador ainda pendentes. Foundry fora do escopo.
+
+
+## 09/12/2026 — Rolador de armas e Transfusão Sanguinária
+**DEFINIDO — decisão autoral:** Transfusão Sanguinária custa 1 Coragem e consome 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida; aquisição racial 0 XP preservada. Registro em painel único de Sangue acessível pela Perícia racial e pelo elemento, sem duplicar reservas. Demais procedimentos ainda em revisão. No rolador compacto, declarar Vantagem/Desvantagem e característica habilitada da arma antes dos dados; remover seletor manual de afinidade de peso da ficha do jogador (não revogar regra de afinidade). Custos e requisitos existentes preservados.
+**IMPLEMENTADO:** seleção de característica primária antes da rolagem, desconto antecipado de Coragem, validação da Perícia por tipo/peso e correção de variável fora de escopo no cálculo de efeitos. Munições mantêm fluxo próprio. A afinidade deverá ser resolvida com o alvo no comparador; validação de navegador e automação dos efeitos no alvo pendentes.

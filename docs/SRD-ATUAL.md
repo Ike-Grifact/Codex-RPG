@@ -645,3 +645,7 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 09/12/2026 — Painel de concentração e Ocultação
 **DEFINIDO — decisão autoral:** Ocultação (Trevas Nv. 1) converte 1 Êxito do atacante em 1 Temor (−1E, +1T) ao ser atacado; concede Vantagem Absoluta (+1E) em rolagens de Furtividade. Escudo de Trevas conserva Integridade própria, sem absorção de dano físico na ausência de Psique. Exibir Integridade atual/máxima separada da armadura; DE alcançável (E+T residual), distinta da Integridade do Escudo (E+piso(T/2)). Painel genérico de concentração/conjuração: Quebrar concentração e −1 Integridade quando aplicável; retirar o formulário manual de ruptura, sem revogar os gatilhos de interrupção vigentes. Controles usam suas fórmulas aprovadas, não a do Escudo Arcano.
+
+
+## 09/12/2026 — Rolador de armas e Transfusão Sanguinária
+**DEFINIDO — decisão autoral:** Transfusão Sanguinária custa 1 Coragem e consome 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida; aquisição racial 0 XP preservada. Registro em painel único de Sangue acessível pela Perícia racial e pelo elemento, sem duplicar reservas. Demais procedimentos ainda em revisão. No rolador compacto, declarar Vantagem/Desvantagem e característica habilitada da arma antes dos dados; remover seletor manual de afinidade de peso da ficha do jogador (não revogar regra de afinidade). Custos e requisitos existentes preservados.

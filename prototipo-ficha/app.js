@@ -1443,7 +1443,7 @@ const CARD_EFFECTS={
  "criar-veneno": "Produz venenos; 1 dose por arma e 1 acúmulo por efeito ativado",
  "criar-antidoto": "Fabrica Antídoto; cada dose não diluída remove 1 acúmulo de Envenenamento",
  "transfusao": "Transfere 1 Vida ou aplica Antídoto à distância.",
- "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, concedida por 0 XP; condições de uso permanecem.",
+ "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue; conjuração ativa. 1 Coragem + 3 marcas disponíveis de sangue inimigo recuperam +1 Vida, concedida por 0 XP; condições de uso permanecem.",
  "armas-longo-alcance": "Ignora Desvantagens naturais de peso passivamente; ativa a característica do projétil declarado por 1 Coragem.",
  "golpe-fulminante": "Por 1 Coragem: Disciplina +1 Grau temporário; no acerto, cada Temor válido causa 1 dano",
  "espalhar-golpe": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por rolagem.",
@@ -1528,7 +1528,7 @@ const CARD_BRIEFS={
  "criar-antidoto": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos f…",
  "criar-veneno": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se…",
  "transfusao": "Perícia separada, utilizável em combate: transfere exatamente 1 Vida do Hemomante ao aliado ou leva Antídoto à distância consumindo doses.",
- "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 0 XP; concedida na criação. Conjuração ativa; 3 marcas inimigas por 1 Vida; não exige Perícias comuns; procedimento complementar em revisão.",
+ "transfusao-sanguinaria": "Exclusiva de Lucker de Sangue. 0 XP; concedida na criação. Conjuração ativa; 1 Coragem + 3 marcas inimigas por 1 Vida; não exige Perícias comuns; procedimento complementar em revisão.",
  "fogo": "SRD v0.76: G1 disparo convencional; G2 Queimar causa E+P à Integridade; G3 Derreter mantém esse dano e acrescenta só 1 Vida direta, não dobrada no crítico. Áreas e custos mantidos; validação dos Graus pelo Narrador.",
  "agua": "Manipula água, produz congelamento leve e abre efeitos de perfuração nos Graus superiores, com os custos pertinentes.",
  "vento": "Manipula deslocamento e correntes de ar, incluindo autoempurrão, formas em L e X e outras curvas por caminhos abertos para tirar alvos de cobertura; alcance, DE e procedimentos pendentes.",
@@ -1625,7 +1625,7 @@ const CARD_ACTIVATIONS={
  "criar-veneno": "Preparação alquímica; ativação conforme arma",
  "criar-antidoto": "1 dose remove 1 acúmulo",
  "transfusao": "Custo de Vida; custo de ativação PENDENTE",
- "transfusao-sanguinaria": "Conjuração ativa · custo e procedimento pendentes",
+ "transfusao-sanguinaria": "Conjuração ativa · 1 Coragem + 3 marcas inimigas",
  "armas-longo-alcance": "1 Coragem antes de rolar",
  "golpe-fulminante": "1 Coragem antes de rolar",
  "espalhar-golpe": "1 Coragem antes de rolar; +1 por até 2 outros alvos",
@@ -2108,8 +2108,8 @@ function quickRollItem(id){
  }
  const attr=preferredQuickAttribute(item);
  if(!attr){toast("Selecione um Atributo treinado para rolar com Disciplina.");sheetPage="play";render();return;}
- const de=Number.isInteger(draft.de)?draft.de:1;
- draft=freshDraft();
+ const de=Number.isInteger(draft.de)?draft.de:1,situation=draft.situation;
+ draft=freshDraft();draft.situation=situation;
  draft.base={group:"practice",key:"armas_conjuracao"};
  draft.attribute={group:"attr",key:attr};
  draft.mode=mode;draft.equipmentId=id;draft.de=de;
@@ -2129,6 +2129,28 @@ const STONE_CATALOG=[["Fogo","common"],["Água","common"],["Ar","common"],["Terr
 // Preserve STONE_CATALOG para a leitura de compras antigas, mas não ofereça novos registros incompatíveis.
 const STONE_FOR_SALE=STONE_CATALOG.filter(([el])=>["Fogo","Água","Ar","Terra","Sagrado"].includes(el));
 const ACTIVE_PROPERTIES=new Set(["Envenenar","Contundente","Cortante","Perfurante","Cravar","Enganchar","Elemental","Explosivo","Muito Leve"]);
+function weaponCharacteristicSkill(item){
+ if(!item||item.type!=="arma")return "";
+ if(item.firearm)return "armas-fogo";
+ if(projectileFamily(item)||(item.properties||[]).includes("À Distância"))return "armas-longo-alcance";
+ return {leve:"armas-leves",medio:"armas-medias",pesado:"armas-pesadas"}[equipmentWeight(item)]||"";
+}
+function weaponCharacteristicOptions(plan=draft,s=state){
+ if(plan.mode!=="armas"||plan.shieldRaise||plan.shieldThrowId||plan.maosLeves||plan.asura||plan.sphereShot)return [];
+ const item=s.items.find(x=>x.id===plan.equipmentId&&x.equipped&&x.type==="arma");
+ if(!item||projectileFamily(item))return [];
+ const skill=weaponCharacteristicSkill(item);
+ if(!skill||!ownsSkill(skill,s)||skillReq(skill,s))return [];
+ return [...new Set(item.properties||[])].filter(x=>ACTIVE_PROPERTIES.has(x)&&x!=="Envenenar"&&!(item.firearm&&x==="Perfurante")&&(x!=="Cravar"||!item.firearm&&["medio","pesado"].includes(equipmentWeight(item))));
+}
+function weaponCharacteristicCost(plan=draft,s=state){
+ if(!plan.characteristic||!weaponCharacteristicOptions(plan,s).includes(plan.characteristic))return 0;
+ const item=s.items.find(x=>x.id===plan.equipmentId);
+ return weaponMasteryCanActivate(item,s)?0:1;
+}
+function canRegisterBloodTransfusion(s=state){
+ return ownsSkill("transfusao-sanguinaria",s)&&s.race==="lucker_sangue"&&s.hemomancy.spilled>=3&&s.courage>=1&&s.life>0&&s.life<maxLife(s)&&!s.pending;
+}
 const SOUND_KEY="codex-roll-sound-v1";
 let soundEnabled=true,audioContext=null,tradeDraft=null,tradeOwner=null;
 try{soundEnabled=localStorage.getItem(SOUND_KEY)!=="off";}catch(e){}
@@ -2409,7 +2431,7 @@ const WIZARD_TRAINING_GUIDE={
 };
 const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,situation:"normal",quickPrepared:"",
   extraKeep:false,step:false,stepSourceId:"",fulminante:"",attackThrown:false,domarActivate:false,combatBonus:false,weightEnabled:false,attackWeight:"leve",targetWeight:"medio",
-  shieldRaise:false,contextOK:false,equipmentId:"",equipmentManual:false,shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
+  shieldRaise:false,contextOK:false,equipmentId:"",equipmentManual:false,characteristic:"",shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
   shieldThrowId:"",shieldThrowMeters:8,maosLeves:false,stealthAttack:false,potionResearch:false,asura:false,asuraDieId:"",sphereShot:false,strengthBlessing:0,
   magicComponents:[],magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicConcentrate:false,magicControlIntegrity:"",magicConcentrationMana:0,magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicConditions:{},magicPrimordial:0,magicPredominance:{},magicEnvironmental:{},magicAmbientStates:{},recoverManaOnFinalize:true,magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
 // Múltiplas fichas de jogadores compartilham a lógica da ficha, nunca suas compras ou saldos.
@@ -3954,7 +3976,7 @@ function toggleGear(kind,id){
   return;
  }
  if(kind==="weapon"){
-  draft.equipmentId="";draft.equipmentManual=true;draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;
+  draft.equipmentId="";draft.equipmentManual=true;draft.characteristic="";draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;
   draft.stealthAttack=false;draft.fulminante="";draft.attackThrown=false;
  }else{
   const {base,attribute,third,de,situation}=draft;
@@ -3978,7 +4000,7 @@ function renderMagicActions(){
   const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Selecione manifestações e Mana na área Equipamentos e Elementos.":"Conjuração elemental: consulte o verbete.");
   const ready=enabled.has(id),status=ready?"":!memorized.has(id)&&id!=="psiquico"&&!skillReq(id)?"Não memorizado":skillReq(id)?"Requisitos não atendidos":"Exige Domínio Mágico";
   const cost="Mana e preparação conforme manifestações; Magus: 1 Coragem."+(status?" "+status+".":"");
-  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element'+(ready?"":" is-element-unavailable")+'" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+(ready?"":" disabled")+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+(status?'<small class="fp-element-status">'+esc(status)+'</small>':'')+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+'</div>';
+  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element'+(ready?"":" is-element-unavailable")+'" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+(ready?"":" disabled")+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+(status?'<small class="fp-element-status">'+esc(status)+'</small>':'')+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+(id==="sangue"?'<button type="button" class="fp-secondary fp-blood-open" data-action="hemo-open">Marcas de Sangue</button>':"")+'</div>';
  }).join("");
  if(memory){
   const opened=memory.open,markup=elementalMemoryMarkup();memory.hidden=!markup;memory.innerHTML=markup;memory.open=!!markup&&opened;
@@ -4391,7 +4413,7 @@ function quickSkillMetadataType(id){
 }
 function quickSkillType(id){
  const type=quickSkillMetadataType(id);
- return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
+ return id==="transfusao-sanguinaria"||QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
 }
 function ownedSkillTypeLabel(id){
  const type=quickSkillMetadataType(id);
@@ -4456,7 +4478,7 @@ function renderOwnedPanel(){
   hideQuickSkillTooltip();
   const markup=([id,name,detail])=>{
    name=ownedSkillDisplayName(id,name);
-   const action=QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
+   const action=id==="transfusao-sanguinaria"?["hemo-open","Abrir Transfusão Sanguinária"]:QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
    const tooltipCost=QUICK_COURAGE_SKILLS.has(id)?(id==="domar-criatura-pequena"?"Auxílio do companheiro: 1 Coragem":"1 Coragem prevista"):(!direct?(window.CODEX_SKILL_PRESENTATION?.byId[id]?.cost||""):"");
@@ -4506,7 +4528,7 @@ function renderHemomancy(){
  const panel=$("hemomancy-panel");
  if(!panel)return;
  const available=ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria");
- const details=$("hemo-details");if(details)details.hidden=!available;
+ const details=$("hemo-details");if(details){details.hidden=!available;if(!available&&details.open)details.close();}
  panel.hidden=!available;
  if(panel.hidden)return;
  const h=state.hemomancy||{spilled:0,selfBleeding:false,usedThisTurn:false};
@@ -4524,14 +4546,16 @@ function renderHemomancy(){
  const lifePay=$("hemo-amplify-life"),bloodPay=$("hemo-amplify-blood");
  if(lifePay)lifePay.disabled=!ownsSkill("sangue")||h.usedThisTurn||state.life<1||!!state.pending;
  if(bloodPay)bloodPay.disabled=!ownsSkill("sangue")||h.usedThisTurn||h.spilled<3||!!state.pending;
- $("hemo-transfusion-potential").textContent=String(Math.floor(h.spilled/3));
+ $("hemo-transfusion-potential").textContent=String(Math.min(Math.floor(h.spilled/3),state.courage,Math.max(0,maxLife()-state.life)));
  const transfusion=$("hemo-transfusion-record");
- transfusion.disabled=!ownsSkill("transfusao-sanguinaria")||h.spilled<3||state.life<=0||state.life>=maxLife()||!!state.pending;
+ transfusion.disabled=!canRegisterBloodTransfusion();
+ const transfusionSection=transfusion.closest(".fp-hemo-transfusion");if(transfusionSection)transfusionSection.hidden=!ownsSkill("transfusao-sanguinaria");
+ const amplification=panel.querySelector(".fp-hemo-actions");if(amplification)amplification.hidden=!ownsSkill("sangue");
  transfusion.title=state.race!=="lucker_sangue"?"Exclusiva de Lucker de Sangue; outras origens não podem utilizar Transfusão Sanguinária.":!ownsSkill("transfusao-sanguinaria")?
   "Exige Transfusão Sanguinária.":
-  h.spilled<3?"Exige 3 marcas de sangue inimigo disponível.":"Registrar conjuração já resolvida com o Narrador.";
+  h.spilled<3?"Exige 3 marcas de sangue inimigo disponíveis.":state.courage<1?"Exige 1 Coragem.":"Registrar conjuração já resolvida com o Narrador.";
  $("hemo-transfusion-state").textContent=state.race!=="lucker_sangue"?"Transfusão Sanguinária é exclusiva dos Luckers de Sangue, não disponível para esta origem.":ownsSkill("transfusao-sanguinaria")?
-  "Perícia adquirida. Registro somente após resolver a conjuração com o Narrador.":
+  "1 Coragem + 3 marcas por 1 Vida. Registro após resolver a conjuração com o Narrador.":
   "Concessão racial gratuita; procedimento complementar permanece em revisão.";
 }
 function geneLayout(mapId,detailId){
@@ -5836,7 +5860,8 @@ function buildPool(){
   if(!validD20Pool(pool))errors.push("Máximo de um d20 comum; conjurações extraordinárias admitem até três d20, exclusivamente do Atributo de conjuração.");
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
- const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
+ if(draft.characteristic&&!weaponCharacteristicOptions().includes(draft.characteristic))errors.push("Característica não habilitada para a arma atual.");
+ const totalPreparationCost=weaponCharacteristicCost()+Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   lifeStage().coragem;
  if(totalPreparationCost>5)errors.push("Máximo de 5 Coragens por rolagem, incluindo Grau, amplificação e condição.");
  
@@ -5981,7 +6006,8 @@ function renderComposer(){
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
  syncGearSelections();
- const {errors,pool}=buildPool(),cost=Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
+ if(!NPC_MODE&&viewMode==="sheet"){draft.weightEnabled=false;if(draft.characteristic&&!weaponCharacteristicOptions().includes(draft.characteristic))draft.characteristic="";}
+ const {errors,pool}=buildPool(),cost=weaponCharacteristicCost()+Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  syncSourcePool(pool);
  const removalShield=draft.cravarRemovalShieldId?
   state.items.find(it=>it.id===draft.cravarRemovalShieldId&&it.type==="escudo"&&it.embeddedWeapon):null;
@@ -6048,18 +6074,20 @@ function renderComposer(){
  const options=quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
  '<div class="fp-form-grid">'+(draft.maosLeves?"":contextualGear+(compactPlayer?"":shotFields))+
  (!compactPlayer||draft.cravarRemovalShieldId?'<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>':"")+
- (!compactPlayer?'<label class="fp-form-field full">Vantagens e desvantagens '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>':"")+
+ ('<label class="fp-form-field full fp-action-situation-label">Vantagens e desvantagens '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>')+
  (compactPlayer&&state.personalSituation&&state.personalSituation!=="normal"?'<p class="fp-caption full">Estado pessoal: '+esc(SITUATIONS[state.personalSituation]?.[0]||"Normal")+' · registro separado; considere na resolução com o Narrador.</p>':"")+
  (!compactPlayer&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div>'+(!compactPlayer&&checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
- if(compactPlayer&&contextual){const attack=draft.mode==="armas"&&!!selectedItem;const weightFields=attack&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Proteção ou porte do alvo '+select("targetWeight",weight,draft.targetWeight)+'</label>':"";const affinity=attack?'<label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?' checked':'')+'> Afinidade de peso</label>':"";const content=shotFields+thrownControl+strengthBlessingControl+affinity+weightFields;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
+ if(compactPlayer&&contextual){const content=shotFields+thrownControl+strengthBlessingControl;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
+ const weaponEffects=weaponCharacteristicOptions(),weaponEffectMarkup=compactPlayer&&draft.mode==="armas"&&selectedItem?.type==="arma"&&!projectileFamily(selectedItem)&&!draft.shieldRaise&&!draft.shieldThrowId?'<div class="fp-weapon-effect-preparation"><strong>Característica da arma</strong>'+(weaponEffects.length?select("characteristic",[["","Não ativar"],...weaponEffects.map(x=>[x,x+" · "+(weaponMasteryCanActivate(selectedItem,state)?"0":"1")+" Coragem"])],draft.characteristic):'<small>Nenhuma característica ativa habilitada para esta arma.</small>')+(draft.characteristic?'<small>Declarada antes da rolagem; aplica-se no acerto.</small>':"")+'</div>':"";
+
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
  const elevationGuide=viewMode==="sheet"&&!NPC_MODE?'<div class="fp-elevation-guide">'+(elevated?'<span><strong>'+esc(label(elevated.group,elevated.key))+' +1 Grau</strong> · 1 Coragem nesta rolagem</span><button type="button" class="fp-secondary" data-action="preview-elevate" data-id="'+esc(key(elevated))+'">Cancelar</button>':'<span><strong>Elevar +1G</strong> · selecione uma Aptidão da combinação e use ↑ +1G por 1 Coragem.</span>')+'</div>':"";
  const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong>'+(compactPlayer?compactCourageControls(pool):"")+'</div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide)+rollModifierMarkup();
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
- options+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
+ options+weaponEffectMarkup+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
 
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
@@ -6077,7 +6105,7 @@ function roll(){
  const health=lifeStage();
  if(health.id==="morto"){toast("Vida zero: personagem morto não pode agir.");return;}
  const shot=prepareShot();if(!shot.ok){toast(shot.error);return;}
- const precoPrevisto=Number(shot.cost||0)+health.coragem+retentionCourage(draft)+Number(draft.step||0)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
+ const precoPrevisto=weaponCharacteristicCost()+Number(shot.cost||0)+health.coragem+retentionCourage(draft)+Number(draft.step||0)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
   (draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0);
  if(precoPrevisto>5){toast("Limite de 5 Coragens por rolagem excedido.");return;}
  if(precoPrevisto>state.courage){toast("Coragem insuficiente: "+health.label+" e a preparação exigem "+precoPrevisto+" Coragem.");return;}
@@ -6087,7 +6115,7 @@ function roll(){
  if(data.errors.length){toast(data.errors[0]);renderComposer();return;}
  // Técnicas Fulminantes e retenção adicional física são pagas antes de gerar as faces.
  const modular=draft.mode==="conjuracao"&&draft.magicElement?modularMagic():null;
- const prepaidCourage=draft.mode==="armas"?Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?precoPrevisto:0;
+ const prepaidCourage=draft.mode==="armas"?weaponCharacteristicCost()+Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?precoPrevisto:0;
  state.items=shot.items;
  state.courage-=prepaidCourage;
  if(modular){setPrimordialMana(manaAvailable()-modular.spent);for(const f of modular.focusRows){const it=state.items.find(x=>x.id===f.id);it.focusCharges-=f.amount;}}
@@ -6109,7 +6137,7 @@ function roll(){
     magicAmplify:draft.mode==="conjuracao"&&!!draft.magicAmplify,
     magicGradeConfirmed:!!draft.magicGradeConfirmed,
     magicTimeConfirmed:modular?modular.turns===0:draft.mode!=="conjuracao"||!draft.magicElement||magicPreparationTurns(draft.magicGrade,draft.magicCharges,!!magicSelectedFocus(),!!magicSelectedSecondFocus(),draft.magicElement)===1},
-  dice:data.pool.map(d=>({...d,face:randomFace(d.sides)})),selected:[],cancelP:0,pairs:0,pass:0,characteristic:"",secondCharacteristic:"",payment:"courage",
+  dice:data.pool.map(d=>({...d,face:randomFace(d.sides)})),selected:[],cancelP:0,pairs:0,pass:0,characteristic:draft.characteristic||"",characteristicDeclared:!NPC_MODE&&viewMode==="sheet"&&draft.mode==="armas"&&!draft.shieldThrowId,secondCharacteristic:"",payment:"courage",
   cravarTargetShield:"",
   fireMode:"",fireGradeConfirmed:false};
  playRollSound();draft=freshDraft();save();render();
@@ -6293,10 +6321,9 @@ function score(){
  if(success&&p.shotEffect==="Envenenar")active.push("Envenenar");
  if((success||comparisonPending)&&p.characteristic){
   // Crítico e gasto de Coragem não habilitam características sem Perícia do peso da arma.
-  const weaponSkillId=weaponWeight==="leve"?"armas-leves":weaponWeight==="medio"?"armas-medias":
-   weaponWeight==="pesado"?"armas-pesadas":null;
-  if(!poisonOnly&&weaponSkillId&&
-    (p.mode!=="armas"||!ownsSkill(weaponSkillId)||skillReq(weaponSkillId)))
+  const weaponSkillId=weaponCharacteristicSkill(item);
+  if(!poisonOnly&&item?.type==="arma"&&
+    (p.mode!=="armas"||!weaponSkillId||!ownsSkill(weaponSkillId)||skillReq(weaponSkillId)))
    errs.push("Ativar características desta arma exige a Perícia de Armas do peso correspondente e seus requisitos atuais.");
   if(!properties.includes(p.characteristic)||!ACTIVE_PROPERTIES.has(p.characteristic))
    errs.push("A característica escolhida não é ativável neste equipamento.");
@@ -6419,10 +6446,10 @@ function renderPending(){
   "Especialização: primeira característica gratuita no acerto. Para tentar uma segunda, declare 1 Coragem antes de rolar; a recuperação normal do crítico devolve esse gasto em um crítico válido. A terceira característica da Especialização segue registro manual.":
   "Perícia de Armas: declare e pague 1 Coragem antes de rolar para tentar ativar a característica; a falha não devolve o gasto. Um crítico válido recupera Coragem pelo benefício normal, uma única vez.";
  const effects=specials.length?'<div class="fp-form-grid">'+
-  chooseEffect("characteristic","Característica escolhida",p.characteristic||"")+
-  (s.critTier?chooseEffect("secondCharacteristic","Segunda característica (só no crítico)",p.secondCharacteristic||""):"")+
+  (p.characteristicDeclared?'<p class="fp-caption full"><strong>Característica declarada:</strong> '+esc(p.characteristic||"Nenhuma")+'</p>':chooseEffect("characteristic","Característica escolhida",p.characteristic||""))+
+  (s.critTier&&p.characteristic?chooseEffect("secondCharacteristic","Segunda característica (só no crítico)",p.secondCharacteristic||""):"")+
   '<p class="fp-caption">'+esc(effectRule)+'</p></div>'+
-  '<p class="fp-caption">Só características existentes na arma. Efeitos G1/G2 habilitados têm ativação-base gratuita; o Narrador aplica danos e condições.</p>'+cravarSelector:"";
+  '<p class="fp-caption">Somente características habilitadas e existentes na arma. O Narrador aplica danos e condições após confirmar o acerto.</p>'+cravarSelector:"";
  const trevasPayment=p.opts.trevas&&!specials.length?(s.freeElementEffect?
   '<p class="fp-caption">Trevas: efeito habilitado gratuito.</p>':
   '<p class="fp-caption">Trevas: ativação paga no acerto custa 1 Coragem.</p>'):'';
@@ -6580,7 +6607,7 @@ function adjustResource(resource,delta){
   
  }
  const max=resource==="life"?maxLife():maxCourage();
- const before=state[resource];state[resource]=clamp(before+delta,0,max);if(resource==="life"&&state.life<before){cancelMagicForDamage(0,true);render();}else renderVitals();save();
+ const before=state[resource];state[resource]=clamp(before+delta,0,max);if(resource==="life"&&state.life<before){cancelMagicForDamage(0,true);render();}else {renderVitals();renderHemomancy();}save();
 }
 // Mãos Leves: exceção deliberada e EXCLUSIVA à combinação usual de fontes.
 function prepareMaosLeves(){
@@ -7424,6 +7451,8 @@ function onClick(event){
   state.pending.targetBloodArcaneShield=!state.pending.targetBloodArcaneShield;
   save();renderComposer();break;
  }
+ case "hemo-open":{if(!ownsSkill("sangue")&&!ownsSkill("transfusao-sanguinaria"))break;const d=$("hemo-details");if(d){document.body.append(d);renderHemomancy();if(!d.open)d.showModal();}break;}
+ case "hemo-close":$("hemo-details")?.close();break;
  case "hemo-record-damage":{
   if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
   const amount=Number($("hemo-damage-points")?.value);
@@ -7472,10 +7501,10 @@ function onClick(event){
  }
  case "hemo-transfusion":{
   const h=state.hemomancy;
-  if(!ownsSkill("transfusao-sanguinaria")||h.spilled<3||state.life<=0||state.life>=maxLife()||state.pending)return;
-  if(!confirm("Registrar a conjuração Transfusão Sanguinária JÁ RESOLVIDA pelo Narrador? Consome 3 marcas de sangue inimigo e recupera 1 Vida. Sem dispensa de testes e custos pendentes."))return;
-  h.spilled-=3;state.life=clamp(state.life+1,0,maxLife());
-  renderVitals();renderHemomancy();save();toast("Transfusão registrada: −3 marcas inimigas, +1 Vida.");break;
+  if(!canRegisterBloodTransfusion())return;
+  if(!confirm("Registrar Transfusão Sanguinária já resolvida pelo Narrador? Consome 1 Coragem e 3 marcas de sangue inimigo para recuperar 1 Vida."))return;
+  state.courage-=1;h.spilled-=3;state.life=clamp(state.life+1,0,maxLife());
+  save();render();toast("Transfusão registrada: −1 Coragem, −3 marcas inimigas, +1 Vida.");break;
  }
  case "source":selectSource(group,source);break;
  case "grade":updateGrade(group,source,Number(delta));break;
@@ -7764,12 +7793,14 @@ function onChange(event){
  }
  if(el.dataset.option){
   const k=el.dataset.option;
-  if(!Object.hasOwn(draft,k))return;
+  if(!Object.hasOwn(draft,k)||state.pending||editMode)return;
+  if(k==="characteristic"&&el.value&&!weaponCharacteristicOptions().includes(el.value))return;
   draft[k]=el.type==="checkbox"?el.checked:el.type==="number"?clamp(Math.floor(el.value),0,30):el.value;
   if(k==="stepSourceId")draft.step=!!draft.stepSourceId;
-  if(k==="equipmentId"||k==="mode"){draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;draft.equipmentManual=k==="equipmentId";}
+  if(k==="equipmentId"||k==="mode"){draft.characteristic="";draft.shotChoice="";draft.shotActivate=false;draft.multipleShotCost=0;draft.equipmentManual=k==="equipmentId";}
   if(k==="mode"){draft.third=null;draft.contextOK=false;draft.equipmentId="";draft.fulminante="";draft.attackThrown=false;draft.trevas=false;draft.shieldRaise=false;draft.asura=false;draft.sphereShot=false;draft.asuraDieId="";}
   if(k==="mode"&&draft.mode==="conjuracao"){if(magicKnownElements().length){prepareMagic();return;}draft.mode="armas";toast("Conjuração exige Domínio Mágico.");}
+  if(["asura","sphereShot","shieldRaise"].includes(k)&&draft[k])draft.characteristic="";
   if(k==="asura"||k==="sphereShot"){if(draft[k]){draft.extraKeep=false;draft[k==="asura"?"sphereShot":"asura"]=false;}}
   if(k==="equipmentId"&&draft.mode==="conjuracao"&&draft.magicElement){draft.magicFocusId=draft.equipmentId;alignMagicDraft();}
   if(k==="de"&&draft.cravarRemovalShieldId)draft.cravarRemovalDEConfirmed=false;
@@ -7779,6 +7810,7 @@ function onChange(event){
   const k=el.dataset.pending;
   if(k==="resolveDE"){state.pending.opts.deInResolution=true;state.pending.opts.deDeferred=el.value==="";if(!state.pending.opts.deDeferred)state.pending.opts.de=clamp(Math.floor(Number(el.value)),0,30);save();renderComposer();return;}
   if(["characteristic","secondCharacteristic","fireMode","cravarTargetShield"].includes(k)){
+   if(k==="characteristic"&&state.pending.characteristicDeclared)return;
    state.pending[k]=String(el.value).slice(0,40);
    if(k==="fireMode")state.pending.fireGradeConfirmed=false;
    save();renderComposer();return;

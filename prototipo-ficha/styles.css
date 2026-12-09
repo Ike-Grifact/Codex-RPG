@@ -2673,7 +2673,7 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-layout #play-talents .fp-gear-elements>h4{font:normal 17px Georgia,serif;font-size:0}
 .fp-rpg-layout #play-talents .fp-gear-elements>h4:after{content:"Armas e ataques";font:normal 17px Georgia,serif;color:var(--fp-gold)}
 .fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements>h4:after{content:"Elementos e conjurações"}
-.fp-rpg-layout:not(.fp-rpg-spells) #play-talents .fp-magic-action,.fp-rpg-layout:not(.fp-rpg-spells) #element-memory-zone,.fp-rpg-layout:not(.fp-rpg-spells) #hemo-details{display:none}
+.fp-rpg-layout:not(.fp-rpg-spells) #play-talents .fp-magic-action,.fp-rpg-layout:not(.fp-rpg-spells) #element-memory-zone{display:none}
 .fp-rpg-layout.fp-rpg-spells #play-talents .fp-weapons-action{display:none}
 .fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;max-height:none}
 .fp-rpg-layout #play-talents .fp-magic-action .fp-gear-row{flex:1 1 110px;width:auto}
@@ -3495,3 +3495,10 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 #fp-concentration-integrity{max-width:100%;flex-wrap:wrap;justify-content:center;line-height:1.2}
 #fp-concentration-integrity .fp-arcane-integrity{display:inline-block;font-size:11px;font-weight:600;white-space:nowrap;color:var(--fp-gold)}
 .fp-concentration-integrity-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+
+/* Rolador compacto: escolhas e custos legíveis em desktop e celular. */
+.fp-rpg-layout #rpg-roll-panel .fp-form-field,.fp-rpg-layout #rpg-roll-panel .fp-caption,.fp-rpg-layout #rpg-roll-panel .fp-preview-hint{font-size:12px;line-height:1.45}
+.fp-rpg-layout #rpg-roll-panel select,.fp-weapon-effect-preparation select{width:100%;min-height:34px;font-size:13px;color:var(--fp-text);background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:6px;padding:5px 7px}
+.fp-weapon-effect-preparation{display:grid;gap:5px;margin:8px 0;font-size:13px}.fp-weapon-effect-preparation small{font-size:12px;color:var(--fp-muted)}
+.fp-rpg-layout .fp-roll-resource-summary>span>small{font-size:11px}.fp-rpg-layout .fp-rpg-weapon-head{font-size:11px}.fp-rpg-layout .fp-rpg-weapon-meta{font-size:12px}.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{font-size:10px}.fp-rpg-layout #attribute-list .fp-src-title{font-size:12px}
+.fp-blood-dialog{width:min(660px,calc(100vw - 28px))}.fp-blood-dialog .fp-hemo-panel{margin-top:10px}.fp-blood-dialog[hidden],.fp-blood-dialog [hidden]{display:none!important}.fp-blood-open{font-size:12px;white-space:normal}

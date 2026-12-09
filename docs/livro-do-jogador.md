@@ -3067,10 +3067,10 @@ Disciplina 2 + Inteligência 2; 2 XP. Consulte as manifestações e procedimento
 
 Disciplina 2 + Inteligência 2; 2 XP inclusive para Luckers de Sangue. Consulte o [verbete de Sangue](../pericias/pericia-em-elemento-sangue.html) e a seção Conjuração e elementos para as novas propriedades.
 
-**Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Para cada **3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
+**Transfusão Sanguinária** é uma Perícia de origem exclusiva dos Luckers de Sangue, concedida gratuitamente na criação (SRD v0.132). É uma **conjuração ativa**, não uma cura gratuita passiva. Ao gastar **1 Coragem e 3 marcas elegíveis de sangue decorrentes de Vida efetivamente perdida**, pode-se recuperar **1 Vida**, até o máximo. Não há mais uma ação de Extração de Sangue nem reserva de sangue extraído separada. As 3 marcas devem estar disponíveis na reserva de **sangue derramado de inimigos**, após qualquer gasto anterior; não contar duas vezes a mesma perda de Vida.
 
 
-**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. É uma habilidade inata: não exige Transfusão, Perícia em Elemento Sangue ou Domínio Mágico. Não concede essas Perícias nem altera as condições de consumo de marcas; procedimento, alcance e custos complementares permanecem em revisão.
+**Exclusividade racial [DEFINIDO — SRD v0.132]:** Transfusão Sanguinária é recebida por Luckers de Sangue na criação, por 0 XP. Lucker Puro que conhece Sangue não obtém essa permissão. É uma habilidade inata: não exige Transfusão, Perícia em Elemento Sangue ou Domínio Mágico. Não concede essas Perícias nem altera as condições de consumo de marcas; procedimento e alcance permanecem em revisão.
 
 A geração de novas marcas por dano direto da Hemomancia não é automática, conforme v0.186. A coleta e sua elegibilidade para Transfusão exigem validação. As demais regras específicas de Transfusão permanecem conforme o SRD v0.132.
 
