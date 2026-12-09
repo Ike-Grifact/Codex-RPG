@@ -682,3 +682,6 @@ IMPLEMENTADO NA BRANCH: maior dado no botão de retenção, indicador de gasto d
 
 ## 08/12/2026 — Ficha de conjuração
 IMPLEMENTADO NA BRANCH DE PRÉVIA: controles ambientais independentes, redutor fixo limitado a um turno, prioridade ambiental/foco/Mana, prévia de modificadores fixos compartilhando a resolução, condições da ação e reorganização dos recursos. Recuperação +1 em finalização marcada de turno próprio. Validação de navegador e persistência E2E ainda pendentes; não equivale a publicação na main.
+
+## 08/12/2026 — Correção de publicação e regressão da prévia
+Render permanecia no commit e275302 (PR #296), embora a branch tivesse f61ed5e. O run 48193361823 falhou procurando botão antigo de elevação removido pelo redesign. Atualizados os testes para o rolador por grupos de dados, compositor inline, resumo atual, condições e controles ambientais independentes. Cache de CSS e JS versionado como 20261208-conjuracao-ambiente-3. Incluídos testes isolados de conjuração no workflow. Sem alterações na main; validação completa depende do novo run e da implantação.

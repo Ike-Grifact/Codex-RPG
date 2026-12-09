@@ -26,6 +26,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Testar regras isoladas de conjuração e sintaxe
+        run: |
+          node --check prototipo-ficha/app.js
+          node --test prototipo-ficha/psique-mana-influencia.test.mjs
       - name: Instalar Chromium
         run: |
           npm install --no-save playwright@1.58.2
