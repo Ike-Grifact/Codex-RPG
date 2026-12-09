@@ -26,7 +26,14 @@ const AT_ELEVATED=[0,2,4,8,16,32,64];
 const TRAIN_COST=[0,2,4,8,16,32,64];
 const TRAIN_DISCOUNT=[0,1,3,6,9,18,32];
 const TRAIN_ELEVATED=[0,3,6,12,24,48,96];
+const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
+const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
+const costOrigin=s=>MIXED_ORIGINS[s?.race]?.[1]||s?.race;
 const RACES={
+ arcano_humano:["Arcano — racial humana / XP Lucker Puro","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda Perseverança Humana e Fuzileiro.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
+ arcano_lucker:["Arcano — racial Lucker Puro / XP humano","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda o pacote racial do Lucker Puro.","Custos humanos, sem modificadores raciais."],
+ hibrido_humano:["Híbrido — racial humana / XP Lucker de Sangue","Meio humano de sangue criado artificialmente por magia e modificação genética, com Pedra da Alma implantada no coração. Herda Perseverança Humana e Fuzileiro.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
+ hibrido_sangue:["Híbrido — racial Lucker de Sangue / XP humano","Meio humano de sangue criado artificialmente, com Pedra da Alma implantada no coração. Herda Transfusão Sanguinária.","Custos humanos, sem modificadores raciais."],
  humano:["Humano","Perseverança Humana e Fuzileiro gratuitos. Adquira Armas de Fogo normalmente para usar Fuzileiro.","Sem custos raciais adicionais."],
  lucker_sangue:["Lucker de Sangue","Transfusão Sanguinária exclusiva e gratuita; não exige outras Perícias. Elemento Sangue é adquirido normalmente.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
  lucker_puro:["Lucker Puro","Longevidade racial e Domínio Psíquico; Perícias comuns são adquiridas normalmente.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
@@ -45,29 +52,29 @@ function runeShieldBarrier(successes,pavores){
  return {E:E+pairs,P:P%2,de:E+pairs+P%2,integrity:E+pairs+P%2,convertedPairs:pairs};
 }
 function racialGrants(s=state){
- if(s.race==="humano")return ["maestria-armas-fogo"];
- if(s.race==="lucker_sangue")return ["transfusao-sanguinaria"];
- if(s.race==="lucker_puro")return ["dominio-psiquico"];
+ if(racialOrigin(s)==="humano")return ["maestria-armas-fogo"];
+ if(racialOrigin(s)==="lucker_sangue")return ["transfusao-sanguinaria"];
+ if(racialOrigin(s)==="lucker_puro")return ["dominio-psiquico"];
  if(s.race==="runa_espinhos")return ["explosao-runica"];
  return [];
 }
 function skillXpCost(id,baseCost,s=state){return racialGrants(s).includes(id)?0:baseCost;}
 function ownsSkill(id,s=state){
- if(id==="dominio-psiquico")return s.race==="lucker_puro";
+ if(id==="dominio-psiquico")return racialOrigin(s)==="lucker_puro";
  if(id==="explosao-runica")return s.race==="runa_espinhos";
- if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return false;
- if(id==="maestria-armas-fogo"&&s.race!=="humano")return false;
+ if(id==="transfusao-sanguinaria"&&racialOrigin(s)!=="lucker_sangue")return false;
+ if(id==="maestria-armas-fogo"&&racialOrigin(s)!=="humano")return false;
  return !!s.skills?.includes(id)||racialGrants(s).includes(id);
 }
-function allOwnedSkills(s=state){return [...new Set([...(s.skills||[]),...racialGrants(s)])];}
+function allOwnedSkills(s=state){return [...new Set([...(s.skills||[]).filter(id=>ownsSkill(id,s)),...racialGrants(s)])];}
 function racialCostTable(group,key,s=state){
  const normal=group==="attr"?AT_COST:TRAIN_COST;
  const discount=group==="attr"?AT_DISCOUNT:TRAIN_DISCOUNT;
  const elevated=group==="attr"?AT_ELEVATED:TRAIN_ELEVATED;
- if(s.race==="lucker_sangue"){
+ if(costOrigin(s)==="lucker_sangue"){
   if(group==="attr"&&["vigor","agilidade"].includes(key))return discount;
   if((group==="attr"&&key==="influencia")||(group==="practice"&&key==="apresentacao"))return elevated;
- }else if(s.race==="lucker_puro"){
+ }else if(costOrigin(s)==="lucker_puro"){
   if(group==="attr"&&["inteligencia","destreza"].includes(key))return discount;
   if((group==="attr"&&key==="forca")||(group==="practice"&&key==="atletismo"))return elevated;
  }else if(s.race==="runa_espinhos"&&group==="attr"){
@@ -100,6 +107,7 @@ function racialXpLegend(){
 // SRD v0.61: atributo favorecido da origem começa no Grau 1 (custo zero).
 // Atribuições raciais automáticas são distinguidas dos graus comprados manualmente.
 function racialStartingAttributes(race){
+ race=costOrigin({race});
  if(race==="lucker_sangue")return ["vigor","agilidade"];
  if(race==="lucker_puro")return ["inteligencia","destreza"];
  if(race==="runa_espinhos")return ["vigor","forca"];
@@ -2053,7 +2061,7 @@ function weaponMasteryCanActivate(item,s=state){
   const weightSkill={leve:"armas-leves",medio:"armas-medias",pesado:"armas-pesadas"}[equipmentWeight(item)];
   if(!weightSkill||!ownsSkill(weightSkill,s)||skillReq(weightSkill,s))return false;
  }
- return id!=="maestria-armas-fogo"||s.race==="humano";
+ return id!=="maestria-armas-fogo"||racialOrigin(s)==="humano";
 }
 function weaponMasteryOnHit(item,critical=false,payExtra=false,s=state){
  if(!weaponMasteryCanActivate(item,s))return {free:0,paid:0,courageCost:0,maxEffects:0};
@@ -2153,7 +2161,7 @@ function weaponCharacteristicCost(plan=draft,s=state){
  return weaponMasteryCanActivate(item,s)?0:1;
 }
 function canRegisterBloodTransfusion(s=state){
- return ownsSkill("transfusao-sanguinaria",s)&&s.race==="lucker_sangue"&&s.hemomancy.spilled>=3&&s.courage>=1&&s.life>0&&s.life<maxLife(s)&&!s.pending;
+ return ownsSkill("transfusao-sanguinaria",s)&&racialOrigin(s)==="lucker_sangue"&&s.hemomancy.spilled>=3&&s.courage>=1&&s.life>0&&s.life<maxLife(s)&&!s.pending;
 }
 const SOUND_KEY="codex-roll-sound-v1";
 let soundEnabled=true,audioContext=null,tradeDraft=null,tradeOwner=null;
@@ -2652,7 +2660,7 @@ function normalize(v){
   if(typeof v[id]==="string")s[id]=v[id].slice(0,id==="notes"?5000:100);
  }
  // Preservar escolha antiga da origem sem converter em Perícia paga ou retirar skills compradas.
- if(s.race==="lucker_puro"&&["sangue","trevas","veneno"].includes(v.pureElement)&&
+ if(racialOrigin(s)==="lucker_puro"&&["sangue","trevas","veneno"].includes(v.pureElement)&&
     !s.notes.includes("Elemento de origem Lucker Puro (legado):")){
   const legacyName=({sangue:"Sangue",trevas:"Trevas",veneno:"Veneno"})[v.pureElement];
   s.notes=(s.notes+"\nElemento de origem Lucker Puro (legado): "+legacyName+
@@ -2676,10 +2684,10 @@ function normalize(v){
  const legacyDifference=legacyCost-(shouldMigrateFocus?1:0);
  const removed=[...RETIRED_PROTOTYPES].filter(id=>rawSkills.includes(id));
  // v0.102: o ID anterior de Maças e Clavas é convertido em Martelos; o XP redundante é liberado pelo total de compras.
- s.skills=[...new Set(rawSkills.filter(x=>!RETIRED_PROTOTYPES.has(x)&&SKILLS.some(y=>y[0]===x&&Number.isInteger(y[3]))&&!(x==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")&&!(x==="dominio-psiquico"&&s.race!=="lucker_puro")))];
+ s.skills=[...new Set(rawSkills.filter(x=>!RETIRED_PROTOTYPES.has(x)&&SKILLS.some(y=>y[0]===x&&Number.isInteger(y[3]))&&!(x==="transfusao-sanguinaria"&&racialOrigin(s)!=="lucker_sangue")&&!(x==="dominio-psiquico"&&racialOrigin(s)!=="lucker_puro")))];
  // null = ficha legada ou seleção inicial ainda não confirmada; [] = nenhum elemento adicional memorizado.
  s.memorizedElements=Array.isArray(v.memorizedElements)?[...new Set(v.memorizedElements.filter(id=>ELEMENT_SKILLS.some(([key])=>key===id)&&ownsSkill(id,s)))]:null;
- if(s.race!=="lucker_sangue"&&rawSkills.includes("transfusao-sanguinaria")&&!s.notes.includes("Restrição racial de Transfusão Sanguinária:")){
+ if(racialOrigin(s)!=="lucker_sangue"&&rawSkills.includes("transfusao-sanguinaria")&&!s.notes.includes("Restrição racial de Transfusão Sanguinária:")){
   s.notes=(s.notes+"\nRestrição racial de Transfusão Sanguinária: compra histórica inválida nesta origem; Perícia retirada da ficha, XP investido liberado para redistribuição.").trim().slice(0,5000);
  }
  if(removed.length&&!s.notes.includes("Protótipos aposentados:")){
@@ -3023,11 +3031,11 @@ function xpStepCost(group,k,delta){
 }
 function canAfford(group,cost){return Number.isFinite(cost)&&cost>=0&&xpCosts().free>=cost;}
 function skillReq(id,s=state){
- if(id==="dominio-psiquico")return s.race==="lucker_puro"?null:"Perícia exclusiva dos Luckers Puros.";
+ if(id==="dominio-psiquico")return racialOrigin(s)==="lucker_puro"?null:"Perícia exclusiva dos Luckers Puros.";
  if(id==="explosao-runica")return s.race==="runa_espinhos"?null:"Perícia exclusiva de Runa Espinhos.";
  if(id==="saque-rapido"){if((s.attributes.agilidade||0)<2||(s.attributes.destreza||0)<1||(s.practices.armas_conjuracao||0)<2)return "Requer Agilidade 2, Destreza 1 e Disciplina 2.";return null;}
- if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";
- if(id==="maestria-armas-fogo"&&s.race!=="humano")return"Fuzileiro é exclusivo dos Humanos, concedida gratuitamente pela origem.";
+ if(id==="transfusao-sanguinaria"&&racialOrigin(s)!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";
+ if(id==="maestria-armas-fogo"&&racialOrigin(s)!=="humano")return"Fuzileiro é exclusivo dos Humanos, concedida gratuitamente pela origem.";
  if(id!=="maestria-armas-fogo"&&WEAPON_MASTERY_TYPES.some(x=>x.id===id)&&!APPROVED_WEAPON_MASTERY_PURCHASE[id])return"Preço definido em 1 XP; requisitos de aquisição ainda PENDENTES. Compra bloqueada até definição dos graus pelo autor.";
  if(racialGrants(s).includes(id))return null;
  const has=x=>ownsSkill(x,s);
@@ -3464,7 +3472,7 @@ function changeRace(id){
  if(wizardStarterPurchased&&(candidate.attributes[wizardStarterPurchased]||0)===1&&
     (candidate.attributes[wizardStarterPurchased]||0)===1)
   candidate.attributes[wizardStarterPurchased]=0;
- candidate.race=id;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
+ candidate.race=id;candidate.perseverancaUsed=false;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
  // Nunca preservar a escolha do assistente entre origens: esse era o vazamento
  // Runa→Sangue (Força) e Sangue→Puro (Agilidade).
  applyRacialStartingAttributes(candidate);
@@ -3480,7 +3488,7 @@ function changeRace(id){
  wizardStarterPhase="attr";wizardStep=0;wizardReached=0;
  if(ownsSkill("criar-item-foco-magia")){
   if(!state.elementalCrystal.quantity){state.elementalCrystal.quantity=1;state.elementalCrystal.element="";}
- }else if(old==="lucker_puro"||old==="runa_espinhos"){
+ }else if(racialOrigin({race:old})==="lucker_puro"||old==="runa_espinhos"){
   state.elementalCrystal.quantity=0;state.elementalCrystal.element="";
  }
  geneDraft.clear();genePendingSkills.clear();geneSelected="attr:"+(racialStartingAttributes(id)[0]||"forca");
@@ -3530,7 +3538,7 @@ function renderRacePanel(){
  (state.race==="runa_espinhos"&&state.creationLocked&&!state.runeElements[0]?'<label class="fp-wiz-field">Escolher essência corporal<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'')+
  (state.race==="runa_espinhos"?'<p><strong>Explosão Rúnica:</strong> 2 Coragens; raio mínimo 5 m; amplificação com a Coragem restante e dano integral no conjurador e nos alvos atingidos. <a href="../pericias/explosao-runica.html">Consultar regra</a>. Resolução manual.</p>'+
  (state.runeElements?.[1]?'<p><small>Ficha legada: o segundo elemento '+esc(RUNE_ELEMENTS.find(([id])=>id===state.runeElements[1])?.[1]||state.runeElements[1])+' foi preservado apenas como dado histórico; não é mais gratuito e pode ser comprado separadamente.</small></p>':''):'')+
- (state.race==="humano"?'<p>Perseverança Humana: <strong>'+(state.perseverancaUsed?'Usada':'Disponível')+'</strong> (1 rerrolagem/teste por descanso longo).</p>'+
+ (racialOrigin(state)==="humano"?'<p>Perseverança Humana: <strong>'+(state.perseverancaUsed?'Usada':'Disponível')+'</strong> (1 rerrolagem/teste por descanso longo).</p>'+
  '<button type="button" data-action="human-reroll-use"'+(state.perseverancaUsed?' disabled':'')+'>Marcar uso</button> '+
  '<button type="button" data-action="human-long-rest"'+(!state.perseverancaUsed?' disabled':'')+'>Descanso longo</button>'+
  '<p><small>Controle manual; esta interface ainda não refaz a rolagem automaticamente.</small></p>':'');
@@ -3611,7 +3619,7 @@ function baseMagicPreparationTurns(grade,charges,hasFocus=false,hasSecondFocus=f
 }
 function magicPreparationTurns(grade,charges,hasFocus=false,hasSecondFocus=false,element="",s=state){
  const base=baseMagicPreparationTurns(grade,charges,hasFocus,hasSecondFocus);
- return Math.max(1,base-Number(s.race==="lucker_puro"&&element==="psiquico"&&grade!==4));
+ return Math.max(1,base-Number(racialOrigin(s)==="lucker_puro"&&element==="psiquico"&&grade!==4));
 }
 function magicCourageCost(plan=draft){
  return Array.isArray(plan.magicComponents)?modularMagic(plan).courage:(plan.magicGrade===4?2:plan.magicGrade===3?1:0)+(plan.magicAmplify?1:0);
@@ -3729,7 +3737,7 @@ function renderConcentrationControls(){
  (pending?'<article><strong>Conjuração em curso</strong><p>DE alcançável: '+(pendingScore?pendingScore.reached:'—')+'</p><button type="button" class="fp-secondary" data-action="concentration-cancel-cast">Quebrar concentração</button></article>':'')+
  (rows.length?rows.map(x=>{const reached=concentrationReached(x),shield=x.skill==="escudo-arcano",effect=concentrationEffectText(x);return '<article><strong>'+esc(x.name)+'</strong><p>'+esc(x.elements.map(name).join(" + "))+' · DE '+(reached==null?'não registrada':reached)+'</p>'+(shield?'<p>'+ (concentrationHasPhysicalShield(x)?'Resistência física':'Não absorve dano físico')+'</p>':'')+(x.comparisonPending?'<p>Resultado sujeito à confirmação do Narrador.</p>':'')+(x.preparationTurns?'<p>Aplicável após '+(x.preparationTurns+1)+' turnos totais (Narrador).</p>':'')+(effect?'<p>'+esc(effect)+'</p>':'')+'<p>'+x.primordial+' Mana Primordial reservada'+x.foci.map(y=>' · '+esc(y.name)+' '+y.amount+' carga(s)').join("")+'</p>'+(x.integrity!==null?'<div class="fp-concentration-integrity-row"><strong>Integridade '+x.integrity+'/'+(x.integrityMax??x.integrity)+'</strong><button type="button" class="fp-secondary" data-action="concentration-integrity" data-id="'+esc(x.id)+'" aria-label="Reduzir Integridade de '+esc(x.name)+'"'+(x.integrity<=0?' disabled':'')+'>−1 Integridade</button></div>':'')+'<button type="button" class="fp-secondary" data-action="concentration-end" data-id="'+esc(x.id)+'">Quebrar concentração</button></article>';}).join(""):pending?'':'<p>Nenhuma concentração ativa.</p>');
 }
-function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(s.race==="lucker_puro"?2:1)+Number(Number(s.attributes?.inteligencia)>=6):0;}
+function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(racialOrigin(s)==="lucker_puro"?2:1)+Number(Number(s.attributes?.inteligencia)>=6):0;}
 function manaAvailable(s=state){
  const max=manaMaximum(s),previous=Number.isInteger(s.primordialManaCapacity)?s.primordialManaCapacity:max;
  return s.primordialMana==null?freeManaCeiling(s):clamp(Math.floor(Number(s.primordialMana)||0)+max-previous,0,freeManaCeiling(s));
@@ -4582,10 +4590,10 @@ function renderHemomancy(){
  transfusion.disabled=!canRegisterBloodTransfusion();
  const transfusionSection=transfusion.closest(".fp-hemo-transfusion");if(transfusionSection)transfusionSection.hidden=!ownsSkill("transfusao-sanguinaria");
  const amplification=panel.querySelector(".fp-hemo-actions");if(amplification)amplification.hidden=!ownsSkill("sangue");
- transfusion.title=state.race!=="lucker_sangue"?"Exclusiva de Lucker de Sangue; outras origens não podem utilizar Transfusão Sanguinária.":!ownsSkill("transfusao-sanguinaria")?
+ transfusion.title=racialOrigin(state)!=="lucker_sangue"?"Exclusiva de Lucker de Sangue; outras origens não podem utilizar Transfusão Sanguinária.":!ownsSkill("transfusao-sanguinaria")?
   "Exige Transfusão Sanguinária.":
   h.spilled<3?"Exige 3 marcas de sangue inimigo disponíveis.":state.courage<1?"Exige 1 Coragem.":"Registrar conjuração já resolvida com o Narrador.";
- $("hemo-transfusion-state").textContent=state.race!=="lucker_sangue"?"Transfusão Sanguinária é exclusiva dos Luckers de Sangue, não disponível para esta origem.":ownsSkill("transfusao-sanguinaria")?
+ $("hemo-transfusion-state").textContent=racialOrigin(state)!=="lucker_sangue"?"Transfusão Sanguinária é exclusiva dos Luckers de Sangue, não disponível para esta origem.":ownsSkill("transfusao-sanguinaria")?
   "1 Coragem + 3 marcas por 1 Vida. Registro após resolver a conjuração com o Narrador.":
   "Concessão racial gratuita; procedimento complementar permanece em revisão.";
 }
@@ -4917,7 +4925,7 @@ function geneVerbeteHTML(sid){
 }
 function geneDetailHTML(id,s=state){
  if(id==="perseveranca-humana"){
-  const human=s.race==="humano";
+  const human=racialOrigin(s)==="humano";
   return '<span class="fp-gene-detail-status is-'+(human?"owned":"locked")+'">'+(human?"Concedida pela origem":"Exclusiva de Humanos")+'</span><h4 class="fp-gene-detail-heading">'+codexIcon("status-coragem")+'<span>Perseverança Humana</span></h4><p>Você pode rolar novamente um teste uma vez por descanso longo.</p><dl><dt>Origem</dt><dd>Humano</dd><dt>Custo de aquisição</dt><dd>0 XP · benefício de origem</dd></dl>'+(human?'<p>'+(state.perseverancaUsed?"Já utilizada neste descanso.":"Disponível neste descanso.")+' Controle o uso no painel da linhagem.</p>':"");
  }
  const src=sourceGeneInfo(id,s);
@@ -4980,7 +4988,7 @@ function renderGenetic(){
   ...A.map(([k])=>({type:"attr",...sourceGeneInfo("attr:"+k,preview)})),
   ...K.map(([k])=>({type:"know",...sourceGeneInfo("know:"+k,preview)})),
   ...P.map(([k])=>({type:"practice",...sourceGeneInfo("practice:"+k,preview)})),
-  {type:"skill",id:"perseveranca-humana",name:"Perseverança Humana",state:preview.race==="humano"?"owned":"locked",label:"Benefício exclusivo de Humanos · 0 XP"},
+  {type:"skill",id:"perseveranca-humana",name:"Perseverança Humana",state:racialOrigin(preview)==="humano"?"owned":"locked",label:"Benefício exclusivo de Humanos · 0 XP"},
   ...SKILLS.filter(([id])=>!HIDDEN_CATALOG_SKILLS.has(id)).map(row=>({
    type:"skill",id:row[0],name:row[1],state:geneSkillStatus(row,preview),
    label:ownsSkill(row[0],preview)?"Adquirida":skillReq(row[0],preview)||"Requisitos e XP"
@@ -7489,11 +7497,11 @@ function onClick(event){
  case "wizard-finish":wizardFinalize();break;
  case "wizard-portrait":$("portrait-input").click();break;
  case "human-reroll-use":{
-  if(state.race!=="humano"||state.perseverancaUsed||state.pending)return;
+  if(racialOrigin(state)!=="humano"||state.perseverancaUsed||state.pending)return;
   state.perseverancaUsed=true;renderRacePanel();save();toast("Perseverança usada. Rerrole o teste manualmente.");break;
  }
  case "human-long-rest":{
-  if(state.race!=="humano"||!state.perseverancaUsed||state.pending)return;
+  if(racialOrigin(state)!=="humano"||!state.perseverancaUsed||state.pending)return;
   if(!confirm("Confirmar que o personagem concluiu um descanso longo?"))return;
   state.perseverancaUsed=false;renderRacePanel();save();toast("Perseverança Humana restaurada.");break;
  }
