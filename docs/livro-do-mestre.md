@@ -596,26 +596,25 @@ Ao preparar um encontro, escolha se os inimigos terão fichas individuais, atuar
 
 ### Atributos e progressão dos monstros
 
-Monstros extraordinários utilizam a escala própria abaixo. Para os cálculos de Vida e defesa natural, cada Grau adquirido de Força, Vigor, Agilidade e Destreza vale três pontos efetivos. Cada conversão permanente de um d12 já adquirido em d20 custa 60 XP e acrescenta um ponto efetivo ao Atributo correspondente. A conversão não aumenta o Grau comprado.
+Monstros extraordinários utilizam a escala própria abaixo. Cada conversão permanente de um d12 já adquirido em d20 custa 60 XP, acrescenta um ponto à contribuição do Atributo para os derivados, mas não altera o Grau adquirido.
 
-| Grau | Dados naturais | XP acumulado | Valor efetivo |
-|---|---|---:|---:|
-| G0 | 1d4 | 0 | 0 |
-| G1 | 1d10 | 2 | 3 |
-| G2 | 2d10 | 8 | 6 |
-| G3 | 3d10 | 20 | 9 |
-| G4 | 2d10 + 1d12 | 38 | 12 |
-| G5 | 1d10 + 2d12 | 66 | 15 |
-| G6 | 3d12 | 102 | 18 |
+| Grau | Dados naturais | XP acumulado |
+|---|---|---:|
+| G0 | 1d4 | 0 |
+| G1 | 1d10 | 2 |
+| G2 | 2d10 | 8 |
+| G3 | 3d10 | 20 |
+| G4 | 2d10 + 1d12 | 38 |
+| G5 | 1d10 + 2d12 | 66 |
+| G6 | 3d12 | 102 |
 
-**Valor efetivo = 3 × Grau + conversões permanentes em d20 daquele Atributo.** Use esse valor exclusivamente nas fórmulas abaixo, sem triplicar o bônus de conversão, a Vida base, a Carga ou os requisitos de compra.
+**DE progressiva:** DE = 2 + piso(S/2) + máximo(0, S−6), com S = Agilidade + Vigor + conversões permanentes em d20 nesses dois Atributos. Não há teto natural adicional.
 
-| Característica | Cálculo |
-|---|---|
-| Vida máxima | 4 + Vigor efetivo + metade da Força efetiva, arredondada para baixo |
-| DE natural bruta | Agilidade efetiva + metade da Destreza efetiva, arredondada para baixo |
+**Vida máxima (em playtest):** 4 + 2×Vigor + conversões de Vigor + piso((2×Força + conversões de Força)/2). A Vida base não é duplicada.
 
-**Exemplo:** Força G6 sem conversão (18), Vigor G6 com três conversões (21), Agilidade G6 com três conversões (21) e Destreza G5 (15) custam 732 XP. Vida = 4 + 21 + 9 = 34; DE = 21 + 7 = 28. Com os quatro Atributos G6 e três conversões em cada um, a Vida chega a 35 e a DE bruta a 31.
+**Exemplos:** Agilidade G3, Vigor G3, Força G1 e Destreza G1 custam 44 XP: DE 5, Vida 11. Com Agilidade e Vigor G6 e três conversões em cada, Força G6 e Destreza G6, o custo é 768 XP: DE 23 e Vida 25. Não duplicar o XP do encontro.
+
+Humanoides e Humanoides Monstros podem escolher qualquer linhagem, inclusive Arcano e Híbrido. O Humanoide Monstro conserva provisoriamente sua tabela extraordinária de XP, sem descontos/encarecimentos raciais automáticos; os benefícios raciais escolhidos são habilitados, mas ações específicas ainda exigem os recursos e requisitos próprios. Sua DE continua no modelo humanoide.
 
 ### Rolagem de um monstro G6
 
@@ -625,7 +624,7 @@ Role até nove dados de fontes pertinentes. O monstro G6 mantém dois dados natu
 
 Para um encontro Normal, utilize como referência o XP total do grupo: três jogadores de nível 20 correspondem a 780 XP e cinco, a 1.300 XP. A distribuição do XP, os recursos e as oportunidades de ação importam tanto quanto o orçamento. Um chefe deve poder apresentar uma defesa que torne a ação de uma dupla praticamente inviável, incentivando a convocação de um terceiro participante por Antecipar. Isso não proíbe duplas de tentar nem concede três ações automáticas ao chefe.
 
-**Em revisão:** Teto de DE natural monstruosa (30 em estudo), Integridade de Graus superiores, humanoides monstruosos e validação da duração dos encontros. A DE coordenada continua sujeita ao seu teto próprio de 30.
+**Em revisão:** Duração dos confrontos com DE progressiva, Integridade de Graus superiores, humanoides monstruosos e validação da duração dos encontros. A DE coordenada continua sujeita ao seu teto próprio de 30.
 
 Um chefe com três cabeças que dispara fogo três vezes representa contribuições distintas, resolvidas separadamente conforme os custos e turnos aplicáveis. Um único ataque monstruoso conserva seu dano integral. Ter três cabeças não concede ações gratuitas.
 

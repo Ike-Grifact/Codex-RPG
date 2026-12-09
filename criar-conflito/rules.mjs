@@ -1,8 +1,8 @@
 /* Criar Conflito — cálculos independentes da interface; SRD v0.44. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,XP_ATTRIBUTE,XP_TRAINING,SKILLS as BASE_SKILLS,
  sourceDice,lifeMax,naturalDE,keepLimit,monsterCap,narratorCap,loadCapacity,maxCourage,monsterConversions,monsterDefense,MONSTER_D20_XP}
- from "./codex-rules.mjs?v=20261202-tecnicas-independentes";
-import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261202-tecnicas-independentes";
+ from "./codex-rules.mjs?v=20261209-linhagens-mistas";
+import {PLAYER_SKILLS,playerSkillRequirement,isVisiblePlayerSkill,ADVANCED_SOURCE_DEFS} from "../prototipo-ficha/skills-catalog.mjs?v=20261209-linhagens-mistas";
 export {isVisiblePlayerSkill};
 // Sincronização pontual com os dois IDs de custo definido na Ficha do jogador.
 // Perícias com custo XP pendente não são habilitadas nem ganham custo inventado.
@@ -50,6 +50,11 @@ export {ATTRIBUTES,KNOWLEDGES,PRACTICES,sourceDice,narratorCap,maxCourage,ADVANC
 export const KINDS={humanoide:"Humanoide",monstro:"Criatura/Monstro","humanoide-monstro":"Humanoide Monstro"};
 export const LEGACY_KINDS={criatura:"Criatura comum (ficha antiga)"};
 export const isHumanoidKind=kind=>kind==="humanoide"||kind==="humanoide-monstro";
+const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
+const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
+const costOrigin=s=>MIXED_ORIGINS[s?.race]?.[1]||s?.race;
+export const RACE_LABELS=Object.freeze({"humano":"Humano","lucker_sangue":"Lucker de Sangue","lucker_puro":"Lucker Puro","runa_espinhos":"Runa Espinhos","arcano_humano":"Arcano — racial humana / XP Lucker Puro","arcano_lucker":"Arcano — racial Lucker Puro / XP humano","hibrido_humano":"Híbrido — racial humana / XP Lucker de Sangue","hibrido_sangue":"Híbrido — racial Lucker de Sangue / XP humano"});
+export {racialOrigin,costOrigin};
 export const monsterAttributeCost=kind=>kind==="monstro"||kind==="humanoide-monstro";
 // As tabelas de Aprendizes da ficha atual são aplicadas somente a humanoides comuns.
 // As escalas extraordinárias de monstros não são alteradas nesta sincronização.
@@ -61,10 +66,10 @@ const PLAYER_TRAINING_ELEVATED=[0,3,6,12,24,48,96];
 const PURE_ELEMENT_IDS=["fogo","agua","vento","terra"];
 const RUNE_ELEMENT_IDS=["vento","agua","terra","fogo"];
 export function humanoidRacialGrants(t){
- if(t.kind!=="humanoide")return [];
- if(t.race==="humano")return ["maestria-armas-fogo"];
- if(t.race==="lucker_sangue")return ["transfusao-sanguinaria"];
- if(t.race==="lucker_puro")return ["dominio-psiquico"];
+ if(!isHumanoidKind(t.kind))return [];
+ if(racialOrigin(t)==="humano")return ["maestria-armas-fogo"];
+ if(racialOrigin(t)==="lucker_sangue")return ["transfusao-sanguinaria"];
+ if(racialOrigin(t)==="lucker_puro")return ["dominio-psiquico"];
  if(t.race==="runa_espinhos")return ["explosao-runica"];
  return [];
 }
@@ -82,12 +87,12 @@ export function humanoidHasFocus(t){
 export function humanoidSourceCost(t,group,key){
  const attr=group==="attr",normal=attr?PLAYER_ATTRIBUTE_XP:PLAYER_TRAINING_XP;
  if(t.kind!=="humanoide")return attr?(monsterAttributeCost(t.kind)?XP_TRAINING:XP_ATTRIBUTE):XP_TRAINING;
- if(t.race==="lucker_sangue"){
+ if(costOrigin(t)==="lucker_sangue"){
   if(attr&&["vigor","agilidade"].includes(key))return PLAYER_ATTRIBUTE_DISCOUNT;
   if(attr&&key==="influencia"||group==="practice"&&key==="apresentacao")
    return attr?PLAYER_ATTRIBUTE_ELEVATED:PLAYER_TRAINING_ELEVATED;
  }
- if(t.race==="lucker_puro"){
+ if(costOrigin(t)==="lucker_puro"){
   if(attr&&["inteligencia","destreza"].includes(key))return PLAYER_ATTRIBUTE_DISCOUNT;
   if(attr&&key==="forca"||group==="practice"&&key==="atletismo")
    return attr?PLAYER_ATTRIBUTE_ELEVATED:PLAYER_TRAINING_ELEVATED;
@@ -169,7 +174,7 @@ export function ledger(t){
 export function dice(t,key){return sourceDice("attribute",key,toSystem(t));}
 export function stats(t){
  const s=toSystem(t),monster=t.kind==="monstro",human=isHumanoidKind(t.kind),grade=clamp(t.threatGrade,1,6);
- const life=lifeMax(s),baseDE=monster?monsterDefense(s):human?naturalDE(s):Math.min(9,Number(s.attributes?.agilidade||0)+Math.floor((Number(s.attributes?.vigor||0)+Number(s.attributes?.destreza||0))/2)+Math.floor(Number(s.practices?.atletismo||0)/3));
+ const life=lifeMax(s),baseDE=monster?monsterDefense(s):naturalDE(s);
  const armorDE=human?armorDeModifier(t):0;
  const shieldDE=human&&t.skills?.includes("maestria-escudos")&&Number(s.attributes?.destreza||0)>=2&&Number(s.attributes?.vigor||0)>=2&&Number(s.attributes?.forca||0)>=1&&Number(s.knowledges?.protecao||0)>=1&&t.items?.some(it=>it.kind==="shield"&&it.equipped)?1:0;
  const defense=human?Math.min(9,Math.max(0,baseDE+armorDE+shieldDE)):baseDE;
@@ -215,7 +220,7 @@ export function normalize(raw){
  if(!raw||typeof raw!=="object")return blank("monstro");
  const kind=Object.hasOwn(KINDS,raw.kind)||Object.hasOwn(LEGACY_KINDS,raw.kind)?raw.kind:"monstro",t=blank(kind);
  for(const k of ["name","concept","notes","abilities"])t[k]=String(raw[k]||"").slice(0,k==="notes"||k==="abilities"?4000:160);
- t.race=String(raw.race||"").slice(0,80);
+ t.race=Object.hasOwn(RACE_LABELS,raw.race)?raw.race:"";
  if(kind==="humanoide"&&t.race&&raw.racialRulesRevision!=="2026-12-02"&&!t.notes.includes("Revisão de linhagens (02/12/2026):"))t.notes=(t.notes+"\nRevisão de linhagens (02/12/2026): Perícias registradas preservadas e recalculadas pelo custo normal; antigas concessões comuns não são mais gratuitas. Revise saldo e requisitos.").trim().slice(0,4000);
  t.pureElement=PURE_ELEMENT_IDS.includes(raw.pureElement)?raw.pureElement:"";
  t.runeElements=Array.isArray(raw.runeElements)?
@@ -230,7 +235,7 @@ export function normalize(raw){
  for(const [group,defs] of [["attributes",ATTRIBUTES],["knowledges",KNOWLEDGES],["practices",PRACTICES]])
   for(const [key] of defs)t[group][key]=Math.floor(clamp(raw[group]?.[key],0,6));
  t.d20Conversions=kind==="monstro"?Object.fromEntries(ATTRIBUTES.map(([key])=>[key,monsterConversions({...t,d20Conversions:raw.d20Conversions},key)])):{};
- t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)):[]),
+ t.skills=[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(id=>!["maestria-armas-fogo","transfusao-sanguinaria","dominio-psiquico","explosao-runica"].includes(id)||humanoidRacialGrants(t).includes(id)).map(id=>id==="maestria-macas"?"maestria-martelos":id).filter(id=>SKILLS.some(s=>s.id===id)):[]),
   ...humanoidRacialGrants(t).filter(id=>SKILLS.some(s=>s.id===id))])];
  t.items=Array.isArray(raw.items)?raw.items.slice(0,70).map(original=>{
   const i=migrateArmorIntegrity(original);

@@ -1,9 +1,9 @@
 /* Codex RPG — Criar Conflito: editor local e independente de contas. */
-import {KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
+import {RACE_LABELS,KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
  PRACTICES,SKILLS,humanoidSourceCost,humanoidSkillCost,humanoidHasFocus,humanoidRacialGrants,humanoidSkillRequirement,isPlayerCatalogSkill,isVisiblePlayerSkill,canBuyDomarMedium,canBuyDomarGrande,encounterSummary,narratorCap,maxCourage,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP,equippedArmor,canEquipArmor,itemCategory,chargePerItem,itemLoadFor}
- from "./rules.mjs?v=20261202-tecnicas-independentes";
+ from "./rules.mjs?v=20261209-linhagens-mistas";
 import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,isCriticalFace,SITUATIONS}
- from "./roll-engine.mjs?v=20261202-tecnicas-independentes";
+ from "./roll-engine.mjs?v=20261209-linhagens-mistas";
 import {planSkillPurchase} from "../prototipo-ficha/skill-auto-plan.mjs?v=20261202-colossal-psiquico";
 const KEY="codex-rpg-criar-conflito-v1";
 const HUMANOID_INBOX_KEY="codex-rpg-conflito-humanoide-inbox-v1";
@@ -207,7 +207,7 @@ function renderRoster(){
  }).join(""):'<p class="cf-description">Nenhuma ficha neste conflito. Use “Criar ficha” para começar.</p>';
 }
 function field(label,key,options={}){
- const t=selected(),value=t[key]??"",type=options.type||"text";
+ const t=selected(),value=(key==="runeEssence"?t.runeElements?.[0]:t[key])??"",type=options.type||"text";
  const classes=options.wide?" cf-wide":options.full?" cf-full":"";
  const html=type==="textarea"?'<textarea data-field="'+key+'" maxlength="'+(options.max||4000)+'" rows="4">'+esc(value)+'</textarea>':
   type==="select"?'<select data-field="'+key+'">'+options.choices.map(([k,v])=>'<option value="'+esc(k)+'"'+(k===value?' selected':'')+'>'+esc(v)+'</option>').join("")+'</select>':
@@ -498,7 +498,7 @@ function armorPanel(t){
     (x.armorDE?' · armadura '+(x.armorDE>0?'+':'')+x.armorDE:'')+
     (x.shieldDE?' · Maestria em Escudos +1':'')+
     '. Apenas uma armadura equipada modifica a DE.</p>':
-   '<p class="cf-note">Integridade registrada manualmente; a DE natural da criatura mantém sua regra própria.</p>')+
+   '<p class="cf-note">Integridade registrada manualmente; a DE do monstro segue a progressão de Agilidade e Vigor.</p>')+
   (!items.length?'<p class="cf-note">Nenhuma armadura ou escudo cadastrado'+
    (human?'. Abra Edição → Equipamento e carga para adicionar uma armadura G1.':'.')+'</p>':
    '<div class="cf-armor-list">'+items.map(it=>{
@@ -793,8 +793,8 @@ function editorHTML(t){
   '<p class="cf-human-guide-note">Fluxo sugerido: identidade → graus e XP → Perícias → itens → combate. As mudanças são salvas aqui mesmo; XP livre: <strong>'+x.xp.remaining+'</strong>.</p>':'';
  return guide+'<div class="cf-edit-hero"><div><span class="eyebrow">FICHA DE AMEAÇA · '+esc(KINDS[t.kind]||LEGACY_KINDS[t.kind]||t.kind)+'</span>'+
   '<h2>'+esc(t.name||"Ameaça sem nome")+'</h2>'+
-  (t.kind==="humanoide"&&t.race?
-   '<p class="cf-identity-origin">Origem: <strong>'+esc(({humano:"Humano",lucker_sangue:"Lucker de Sangue",lucker_puro:"Lucker Puro",runa_espinhos:"Runa Espinhos"})[t.race]||t.race)+
+  (human&&t.race?
+   '<p class="cf-identity-origin">Origem: <strong>'+esc(RACE_LABELS[t.race]||t.race)+
    '</strong> · benefícios raciais gratuitos preservados do criador</p>':'')+
   '<p>Grau e orçamento de XP são independentes. Compre os graus usando os valores oficiais e confira requisitos especiais antes da sessão.</p></div>'+
   '<div class="cf-actions"><button type="button" data-open-roll class="cf-primary">Modo Rolagem</button><button type="button" data-copy="'+esc(t.id)+'">Duplicar ficha</button>'+
@@ -803,7 +803,7 @@ function editorHTML(t){
   field("Tipo de criatura","kind",{type:"select",choices:Object.entries({...KINDS,...(t.kind==="criatura"?LEGACY_KINDS:{})})})+
   field("Grau da ameaça","threatGrade",{type:"number",min:1,max:6})+
   field("Conceito / origem","concept",{wide:true})+
-  (human?field("Nível do humanoide","level",{type:"number",min:1,max:20}):"")+
+  (human?field("Raça / herança","race",{type:"select",choices:[["","Não definida"],...Object.entries(RACE_LABELS)]})+(t.race==="runa_espinhos"?field("Essência corporal","runeEssence",{type:"select",choices:[["","Escolha"],["vento","Ar"],["agua","Água"],["terra","Terra"],["fogo","Fogo"]]}):"")+field("Nível do humanoide","level",{type:"number",min:1,max:20}):"")+
   field(t.kind==="humanoide"?"XP adicional (15 iniciais)":"Orçamento de XP definido pelo Mestre","xp",{type:"number",min:0,max:50000})+
   '<label class="cf-check"><input type="checkbox" data-field="leader"'+(t.leader?' checked':'')+'> É Líder</label></div>'+
   (x.playerEquivalentLevel?'<p class="cf-note">Equivalência de ameaça: Grau 2 ≈ jogador de nível 5. O Grau define seu teto próprio de 4 dados mantidos; a equivalência não altera XP nem nível da ficha.</p>':'')+
@@ -841,7 +841,7 @@ function editorHTML(t){
 
   '<section class="cf-panel"'+(human?' id="cf-training"':'')+'><h3>Atributos · dados e graus</h3>'+
   '<p>'+(t.kind==="monstro"?'Criatura/Monstro: Atributos usam a tabela de Conhecimentos/Práticas, com a escala de dados de criaturas extraordinárias.':
-  t.kind==="humanoide-monstro"?'Humanoide Monstro: Atributos, Conhecimentos e Práticas usam a tabela de treinamento; Perícias mantêm os próprios custos. Sua rolagem permanece no modelo humanoide até definição específica.':
+  t.kind==="humanoide-monstro"?'Humanoide Monstro: Atributos, Conhecimentos e Práticas usam a tabela de treinamento; Perícias mantêm os próprios custos. Sua rolagem permanece no modelo humanoide; a origem concede benefícios raciais, sem alterar por enquanto a tabela extraordinária de XP.':
   'Humanoide: Atributo grau 1 custa 1 XP; Conhecimentos e Práticas seguem a tabela de treinamento.')+
   ' Fontes respeitam o máximo de nove dados rolados por ação.</p>'+
   gradeCards(t,"attr",ATTRIBUTES)+'</section>'+
@@ -875,7 +875,19 @@ function update(field,value){
   const previousKind=t.kind;if(previousKind==="monstro"&&Object.values(t.d20Conversions||{}).some(n=>n>0)&&!confirm("As conversões em d20 serão devolvidas ao mudar de tipo. Continuar?"))return render();t.kind=value;t.d20Conversions={};creatureRoll=null;
   if(!isHumanoidKind(value)){t.knowledges=blank().knowledges;t.practices=blank().practices;t.skills=[];}
   else if(!isHumanoidKind(previousKind))t.courage=0;
- }else if(field==="leader")t.leader=!!value;
+ }else if(field==="race"){
+  if(!isHumanoidKind(t.kind)||!(value===""||Object.hasOwn(RACE_LABELS,value)))return;
+  const previous=t.race,previousSkills=[...t.skills],oldGrants=humanoidRacialGrants(t),oldMax=stats(t).life;
+  t.race=value;t.skills=[...new Set([...t.skills.filter(id=>!oldGrants.includes(id)),...humanoidRacialGrants(t)])];
+  if(ledger(t).remaining<0||t.skills.some(id=>isPlayerCatalogSkill(id)&&!humanoidRacialGrants(t).includes(id)&&humanoidSkillRequirement(t,id))){
+   t.race=previous;t.skills=previousSkills;notice("A nova origem excede o XP ou invalida requisitos. Revise os graus e Perícias.");return render();
+  }
+  if(value!=="runa_espinhos")t.runeElements=["",""];
+  for(const it of t.items)if(it.kind==="armor"&&!canEquipArmor(t,it))it.equipped=false;
+  if(t.life===oldMax)t.life=stats(t).life;
+  rollDraft=null;creatureRoll=null;
+ }else if(field==="runeEssence"){if(t.race==="runa_espinhos"&&["","vento","agua","terra","fogo"].includes(value))t.runeElements=[value,""];}
+ else if(field==="leader")t.leader=!!value;
  else if(["name","concept","notes","abilities"].includes(field))t[field]=String(value).slice(0,field==="notes"||field==="abilities"?4000:160);
  else if(["threatGrade","level","xp","life","pavorLocal","keep"].includes(field)){
   const oldGrade=t.threatGrade;
@@ -895,7 +907,7 @@ function gradeChange(group,key,delta){
  const t=selected();if(!t)return;
  const prop={attr:"attributes",know:"knowledges",practice:"practices"}[group];
  if(!prop||(group!=="attr"&&!isHumanoidKind(t.kind))||!Object.hasOwn(t[prop],key))return;
- const prev=t[prop][key],next=Math.floor(clamp(prev+delta,0,6));
+ const oldMax=stats(t).life,prev=t[prop][key],next=Math.floor(clamp(prev+delta,0,6));
  if(t.kind==="monstro"&&group==="attr"&&Number(t.d20Conversions?.[key]||0)>Math.max(0,next-3))return notice("Devolva as conversões em d20 antes de reduzir este Grau.");
  if(prev===next)return;
  t[prop][key]=next;creatureRoll=null;
@@ -904,7 +916,7 @@ function gradeChange(group,key,delta){
   const affected=t.skills.find(id=>isPlayerCatalogSkill(id)&&!humanoidRacialGrants(t).includes(id)&&humanoidSkillRequirement(t,id));
   if(affected){t[prop][key]=prev;return notice("O grau é necessário para "+(SKILLS.find(s=>s.id===affected)?.name||affected)+".");}
  }
- t.life=Math.min(t.life,stats(t).life);
+ t.life=t.life===oldMax?stats(t).life:Math.min(t.life,stats(t).life);
  t.courage=0;
  save();render();
 }

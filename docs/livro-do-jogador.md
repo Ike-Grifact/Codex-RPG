@@ -942,7 +942,26 @@ Gigantes de pedra e espinhos cuja história remonta a milhões de anos, os Runa 
 
 **Desvantagens:** XP elevado em Agilidade e Destreza. Não pode equipar armaduras físicas, mas pode equipar escudos físicos normalmente.
 
-### Compare as quatro linhagens
+#### Arcanos — meios-humanos Luckers
+
+Os Arcanos, também conhecidos como meios-humanos Luckers, descendem das uniões entre casas humanas e Luckers Puros ao longo das eras. Seu nome vem de Arcanum, cidade onde essa linhagem surgiu. Sua herança reúne duas tradições, sem determinar a profissão ou a lealdade de cada indivíduo.
+
+#### Híbridos — meios-humanos de sangue
+
+Os Híbridos, ou meios-humanos de sangue, surgiram artificialmente por magia e modificação genética. Como os Luckers de Sangue não conseguem se reproduzir, seus experimentos foram a aproximação mais próxima da geração de descendentes. Facções extremistas humanas também desenvolveram Híbridos como armas de guerra: submetem dissidentes da ditadura a essa transformação punitiva para criar soldados de elite privados de vontade própria. Os Híbridos possuem uma Pedra da Alma implantada no coração. A finalidade militar de sua criação não determina o destino de todo personagem dessa linhagem.
+
+### Heranças mistas
+
+Ao criar um Arcano ou Híbrido, escolha os benefícios raciais de uma das duas origens e a tabela de custos de XP da outra, incluindo descontos e custos elevados. Não acumule dois pacotes raciais nem duas tabelas de XP. A escolha não concede Graus ou Perícias comuns automaticamente. Longevidade, reprodução e os efeitos mecânicos do implante da Pedra da Alma nas linhagens mistas estão em revisão; o implante não concede Mana, um item de foco utilizável, imunidades ou imortalidade automaticamente.
+
+| Linhagem | Benefícios raciais | Tabela de XP |
+|---|---|---|
+| Arcano | Humana: Perseverança e Fuzileiro | Lucker Puro: Inteligência/Destreza reduzidas; Força/Atletismo elevados |
+| Arcano | Lucker Puro: Domínio Psíquico e benefícios mágicos de origem | Humana: custos neutros |
+| Híbrido | Humana: Perseverança e Fuzileiro | Lucker de Sangue: Vigor/Agilidade reduzidos; Influência/Apresentação elevados |
+| Híbrido | Lucker de Sangue: Transfusão Sanguinária | Humana: custos neutros |
+
+### Compare as linhagens de origem
 
 Use este resumo para comparar as origens depois de conhecer cada povo. As colunas de XP indicam custos de evolução, e não modificadores de dados.
 

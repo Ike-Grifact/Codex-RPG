@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261202-tecnicas-independentes";
-import {blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261202-tecnicas-independentes";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261209-linhagens-mistas";
+import {racialOrigin,blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261209-linhagens-mistas";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -96,7 +96,7 @@ export function normalizeEquipment(original={}){
   die:Number(raw.die)||0,range:Number(raw.range)||0,properties:Array.isArray(raw.properties)?raw.properties:[],ammoRole,ammoFamily:raw.ammoFamily||"",ammoMix,ammoLotWeight:Number(raw.ammoLotWeight)||0,storageCapacity:ammoRole==="container"?20:Number(raw.storageCapacity)||0};
 }
 export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
- const kind=raw.kind==="criatura"?"monstro":(["humanoide","monstro","humanoide-monstro"].includes(raw.kind)?raw.kind:"humanoide");
+ const kind=raw.kind==="criatura"?"criatura":(["humanoide","monstro","humanoide-monstro"].includes(raw.kind)?raw.kind:"humanoide");
  const base=blank(kind),out={...base,
   id:String(raw.id||"").slice(0,110),name:String(raw.name||raw.nome||"Sem nome").slice(0,110),
   side,source,sourceId:String(raw.sourceId||raw.id||"").slice(0,110),
@@ -107,7 +107,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   attributes:{...base.attributes},knowledges:{...base.knowledges},practices:{...base.practices},
   // As Perícias compradas ficam no campo skills; concessões de origem são somadas
    // sem converter Perícias comuns em concessões gratuitas.
-   skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string"&&(x!=="dominio-psiquico"||raw.race==="lucker_puro")).map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
+   skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string"&&(!["maestria-armas-fogo","transfusao-sanguinaria","dominio-psiquico","explosao-runica"].includes(x)||humanoidRacialGrants({...raw,kind}).includes(x))).map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
     ...humanoidRacialGrants({...raw,kind})])],
   items:Array.isArray(raw.items)?raw.items.slice(0,70).map(normalizeEquipment):[],
   smallCompanion:{present:!!raw.smallCompanion?.present,name:String(raw.smallCompanion?.name||"").slice(0,70),
@@ -135,7 +135,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
 /** Os efeitos Psíquicos precisam de Foco no registro e, para Lucker Puro, requisitos cumpridos. */
 export function hasCombatFocus(c){return humanoidHasFocus(c);}
 export function focusCombatStatus(c){
- if(c?.race!=="lucker_puro"||!isHumanoidKind(c?.kind))return "";
+ if(racialOrigin(c)!=="lucker_puro"||!isHumanoidKind(c?.kind))return "";
  if(!c.skills?.includes("criar-item-foco-magia"))
   return "Não adquirido: compre Criar Item de Foco e Magia por 0 XP na ficha, após Disciplina 1, Inteligência 1 e Artesão 1, e importe uma nova cópia.";
  if(!hasCombatFocus(c))
@@ -297,7 +297,7 @@ export function weaponMasteryFor(weapon,{thrown=false}={}){
 export function canUseWeaponMastery(c,id){
  if(id==="maestria-macas")id="maestria-martelos";
  if(!id||(!(c?.skills||[]).includes(id)&&!(id==="maestria-martelos"&&(c?.skills||[]).includes("maestria-macas"))))return false;
- if(id==="maestria-armas-fogo")return c?.race==="humano";
+ if(id==="maestria-armas-fogo")return racialOrigin(c)==="humano";
  const requirements={
   "maestria-martelos":{forca:3,destreza:1,vigor:1},
   "maestria-adagas":{agilidade:2,destreza:2},
@@ -549,7 +549,7 @@ export function armorDefense(c){
 }
 export function individualDefense(c){
  if(!c)return 0;
- if(c.kind==="monstro")return stats(c).de;
+ if(c.kind==="monstro"||c.kind==="criatura")return stats(c).de;
  const attrs=c.attributes||{};
  const basic=c.kind==="monstro"?Math.min(9,Number(attrs.agilidade||0)+Math.floor(Number(attrs.destreza||0)/2)):c.kind==="criatura"?Math.min(9,Number(c.attributes?.agilidade||0)+Math.floor((Number(c.attributes?.vigor||0)+Number(c.attributes?.destreza||0))/2)+Math.floor(Number(c.practices?.atletismo||0)/3)):naturalDE(c);
  const sh=(c.skills||[]).includes("maestria-escudos")&&Number(attrs.destreza||0)>=2&&Number(attrs.vigor||0)>=2&&Number(attrs.forca||0)>=1&&Number(c.knowledges?.protecao||0)>=1&&(c.items||[]).some(it=>it.kind==="shield"&&it.equipped)?1:0;
