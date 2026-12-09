@@ -3561,7 +3561,7 @@ function applyElementalMemory(ids){
  // Preservar a composição em preparo quando a alteração não remove um elemento utilizado.
  if(draft.mode==="conjuracao"){
   const allowed=new Set(magicKnownElements().map(([id])=>id));
-  if((draft.magicElement&&!allowed.has(draft.magicElement))||(draft.magicComponents||[]).some(c=>!allowed.has(c.element))){const de=draft.de,situation=draft.situation;draft=freshDraft();draft.de=de;draft.situation=situation;}
+  if((draft.magicElement&&!allowed.has(draft.magicElement))||(draft.magicShield&&!allowed.has(draft.magicShieldElement))||(draft.magicInvocation&&!allowed.has(draft.magicInvocationElement))||(draft.magicComponents||[]).some(c=>!allowed.has(c.element))){const de=draft.de,situation=draft.situation;draft=freshDraft();draft.de=de;draft.situation=situation;}
  }
  return true;
 }
@@ -3672,7 +3672,7 @@ function registerMagicConcentration(p,result){
 function cancelMagicForDamage(damage,life){
  const old=concentrationRows();state.concentrations=old.filter(x=>!life&&damage<=x.force);
  const p=state.pending;
- if(p?.opts?.magicModular){const sc=score();if(life||(p.selected.length&&damage>sc.E+Math.floor(sc.P/2))){state.pending=null;toast("Conjuração interrompida; recursos já pagos não retornam.");}}
+ if(p?.opts?.magicModular){const sc=life?null:score();if(life||(p.selected.length&&damage>sc.E+Math.floor(sc.P/2))){state.pending=null;toast("Conjuração interrompida; recursos já pagos não retornam.");}}
  if(state.concentrations.length<old.length)toast("Concentração interrompida; Mana liberada fica consumida.");
 }
 function concentrationIcon(label="Concentração Mágica"){return '<button type="button" class="fp-concentration-icon" data-action="concentration-open" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+codexSkillIcon("psiquico")+'</button>';}
@@ -3684,7 +3684,7 @@ function renderConcentrationControls(){
  const it=$("armor-integrity-text");if(it){let host=$("fp-concentration-integrity");if(!host){host=document.createElement("span");host.id="fp-concentration-integrity";it.after(host);}host.innerHTML=rows.some(x=>x.skill==="escudo-arcano")?concentrationIcon("Escudo Arcano ativo")+(temp?' <small>+'+temp+' temporária</small>':""):"";}
  const name=el=>el==="psiquico"?"Psique":ELEMENT_SKILLS.find(([id])=>id===el)?.[1]||el;
  d.innerHTML='<div class="fp-concentration-heading"><h3>Concentração Mágica</h3><button type="button" class="fp-secondary" data-action="concentration-close">Fechar</button></div>'+
- (rows.length?rows.map(x=>'<article><strong>'+esc(x.name)+'</strong><p>'+esc(x.elements.map(name).join(" + "))+' · Força do cast '+x.force+'</p><p>'+esc(x.effects||(x.elements.includes("psiquico")?"Resistência física":"Proteção elemental"))+(x.skill&&x.effects?' · efeitos ao ser atacado (resolução manual)':'')+'</p><p>'+x.primordial+' Mana Primordial reservada'+x.foci.map(y=>' · '+esc(y.name)+' '+y.amount+' carga(s)').join("")+'</p>'+(x.integrity!==null?'<p>Integridade temporária: '+x.integrity+'/'+x.integrityMax+' <button class="fp-secondary" data-action="concentration-integrity" data-id="'+esc(x.id)+'">−1</button></p>':'')+'<button type="button" class="fp-secondary" data-action="concentration-end" data-id="'+esc(x.id)+'">Encerrar concentração</button></article>').join(""):'<p>Nenhuma concentração ativa.</p>')+
+ (rows.length?rows.map(x=>'<article><strong>'+esc(x.name)+'</strong><p>'+esc(x.elements.map(name).join(" + "))+' · Força do cast '+x.force+'</p><p>'+esc((x.skill==="escudo-arcano"&&x.elements.includes("psiquico")?"Resistência física"+(x.effects?" · ":""):"")+(x.effects||(!x.elements.includes("psiquico")?"Proteção elemental":"")))+(x.skill&&x.effects?' · efeitos ao ser atacado (resolução manual)':'')+'</p><p>'+x.primordial+' Mana Primordial reservada'+x.foci.map(y=>' · '+esc(y.name)+' '+y.amount+' carga(s)').join("")+'</p>'+(x.integrity!==null?'<p>Integridade temporária: '+x.integrity+'/'+x.integrityMax+' <button class="fp-secondary" data-action="concentration-integrity" data-id="'+esc(x.id)+'">−1</button></p>':'')+'<button type="button" class="fp-secondary" data-action="concentration-end" data-id="'+esc(x.id)+'">Encerrar concentração</button></article>').join(""):'<p>Nenhuma concentração ativa.</p>')+
  '<label>Dano recebido (valor confirmado pelo Narrador)<input id="fp-concentration-damage" type="number" min="0" value="0"></label><button type="button" class="fp-secondary" data-action="concentration-hit">Verificar ruptura</button><small>Dano maior que a força do cast ou dano à Vida interrompe. Encerrar não restaura Mana.</small>';
 }
 function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(s.race==="lucker_puro"?2:1)+Number(Number(s.attributes?.inteligencia)>=6):0;}
@@ -3934,7 +3934,7 @@ function renderMagicActions(){
 function manaRecoveryMarkup(){
  if(!manaMaximum())return "";
  const current=manaAvailable(),max=manaMaximum();
- return '<div class="fp-mana-bar"><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> <span>Mana</span></span>'+(concentrationRows().length||state.pending?.opts?.magicModular?concentrationIcon(heldMana()+" Mana em concentração"):"")+'<button type="button" class="fp-secondary" data-action="magic-recover-mana" aria-label="Recuperar 1 Mana Primordial no turno próprio"'+(state.pending||editMode||current>=freeManaCeiling()?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1</button></div>';
+ return '<div class="fp-mana-bar"><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> <span>Mana</span></span>'+(concentrationRows().length||state.pending?.opts?.magicModular?concentrationIcon("Concentração Mágica · "+heldMana()+" Mana Primordial reservada"):"")+'<button type="button" class="fp-secondary" data-action="magic-recover-mana" aria-label="Recuperar 1 Mana Primordial no turno próprio"'+(state.pending||editMode||current>=freeManaCeiling()?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1</button></div>';
 }
 function renderMagicZone(){
  const root=$("magic-composition-zone");if(!root)return;
@@ -4261,7 +4261,7 @@ function quickSkillMetadataType(id){
 }
 function quickSkillType(id){
  const type=quickSkillMetadataType(id);
- return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
+ return QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
 }
 function ownedSkillTypeLabel(id){
  const type=quickSkillMetadataType(id);
@@ -6753,8 +6753,8 @@ function renderInventory(){
   (it.type==="foco"?'<div class="fp-item-hint fp-focus-charge-editor"><strong>'+(isSoulStone(it)?"Pedra da Alma · Sangue/Psique":it.elementalStone?"Pedra Elemental":"Foco elemental")+'</strong> · <label>Elemento <select data-item-field="element" data-id="'+esc(it.id)+'"'+(it.elementalStone?' disabled':'')+'>'+
    [["psiquico","Psíquico"],["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],["sagrado","Sagrado"],["sangue","Sangue"],["trevas","Trevas"],["veneno","Veneno"]]
    .map(([id,name])=>'<option value="'+id+'"'+(magicElementId(it.element||"psiquico")===id?" selected":"")+'>'+name+'</option>').join("")+
-   '</select></label> · <label>Cargas atuais <input type="number" data-item-field="focusCharges" data-id="'+esc(it.id)+'" min="0" max="'+focusCapacity(it)+'" value="'+(it.focusCharges??focusCapacity(it))+'"></label>'+
-   ' / '+focusCapacity(it)+' <button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'"'+(isSoulStone(it)||(it.focusCharges??focusCapacity(it))>=focusCapacity(it)?" disabled":"")+'>Encerrar rodada: +1 carga</button>'+
+   '</select></label> · <label>Cargas atuais <input type="number" data-item-field="focusCharges" data-id="'+esc(it.id)+'" min="0" max="'+freeFocusCeiling(it)+'" value="'+Math.min(it.focusCharges??focusCapacity(it),freeFocusCeiling(it))+'"></label>'+
+   ' / '+focusCapacity(it)+' <button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'"'+(isSoulStone(it)||(it.focusCharges??focusCapacity(it))>=freeFocusCeiling(it)?" disabled":"")+'>Encerrar rodada: +1 carga</button>'+(heldFocus(it.id)?concentrationIcon(heldFocus(it.id)+" cargas em concentração"):"")+
    '<small>Recarga gradual manual no fim de cada rodada; Pedra da Alma não recarrega naturalmente.</small>'+
    (it.elementalStone?'<label>Suporte (registro opcional) <select data-item-field="focusSupportId" data-id="'+esc(it.id)+'"><option value="">Pedra avulsa</option>'+state.items.filter(x=>x.id!==it.id&&!x.elementalStone&&x.type!=="foco"&&!x.ammoRole).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===it.focusSupportId?' selected':'')+'>'+esc(x.name)+'</option>').join("")+'</select></label><small>Associação narrativa: a pedra mantém sua Carga e Mana próprias; não concede bônus nem fabrica um item.</small>':"")+'</div>':"")+
   (it.ammoRole?'<div class="fp-item-hint"><b>Projéteis: '+ammoCount(it.ammoMix)+' / 20</b> · consumo por disparo (ajuste manual disponível) '+ammoTypesFor(it.ammoFamily).map(k=>'<label>'+esc(k)+' <input type="number" data-item-field="ammoMix" data-ammo-type="'+esc(k)+'" data-id="'+esc(it.id)+'" min="0" max="'+(it.ammoMix?.[k]||0)+'" value="'+(it.ammoMix?.[k]||0)+'" style="width:60px"></label>').join(" ")+(it.ammoRole==="supply"?' <button type="button" class="fp-secondary" data-action="ammo-refill" data-id="'+esc(it.id)+'">Transferir para recipiente</button>':"")+'</div>':"")+
