@@ -90,9 +90,8 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(pending)throw Error("Publique a rolagem antes de resolver a conjuração.");
     const cast=castingFor(actor);
     if(!cast||cast.id!==request.id)return;
-    const combat=game.combats.get(cast.combatId);
-    if(!request.cancel&&combat?.started&&combat.round<cast.round+cast.turns-1)
-      throw Error("A conjuração ainda está em preparação.");
+    // O Narrador controla a passagem dos turnos e decide quando a preparação terminou.
+    // A publicação da rolagem e a autorização GM acima continuam obrigatórias.
     if(!request.cancel&&cast.impact)await applyAttackImpact(cast.impact,cast.id+"-efeito",game,resolveUuid);
     await actor.unsetFlag(NS,"casting");
     return;

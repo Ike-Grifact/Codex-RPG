@@ -95,7 +95,8 @@ export async function preparePendingRoll(actor, request, user, game) {
       companionSpecies:companionHelp?system.companion.species:"",
       stepPaid: step, activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
       attackWeight:armorWeight(item?.system.category),targetWeight:armorWeight(target?.armorCategory),
-      weightEnabled:input.weightEnabled===true&&actionType==="attack"&&Boolean(equipmentDie&&target?.armorCategory),
+      // Novas ações recebem a condição final declarada. Rolagens pendentes antigas conservam a afinidade registrada.
+      weightEnabled:false,
       noisy: Boolean(item?.system.properties?.includes("Barulhenta")),
       targetActorUuid: target?.actorUuid ?? null, targetTokenUuid: target?.tokenUuid ?? null, targetName: target?.name ?? "",
       cancelP: 0, convertPairs: 0, characteristic: "", secondCharacteristic: "", activationPayment: "courage",
