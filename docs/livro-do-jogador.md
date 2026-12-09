@@ -723,7 +723,7 @@ Disciplina e Inteligência permitem desenvolver a conjuração com as habilitaç
 | Trevas | Manipular Temor e enfraquecer adversários. |
 | Sangue | Consumir sangue para amplificar a si mesmo e atacar a Vida. |
 
-Leia Conjuração, elementos e possibilidades para os efeitos por Grau, custos, focos e procedimentos. A capacidade elemental de Inteligência continua em estudo. As descrições são exemplos das possibilidades habilitadas, não concessões gratuitas de efeitos.
+Leia Conjuração, elementos e possibilidades para os efeitos por Grau, custos, focos e procedimentos. A capacidade de elementos ativos é de um por dois Graus de Inteligência, mais um com Elementalista, além de Psique. As descrições são exemplos das possibilidades habilitadas, não concessões gratuitas de efeitos.
 
 
 
@@ -1378,7 +1378,7 @@ Estas sugestões utilizam 15 XP pagos, com custos normais de Humano, e 25 VT ini
 
 **Equipamentos:** Armadura Leve (5 VT); 20 VT restantes. Psique pode ser conjurada sem foco físico: Pulso custa 1 Mana Primordial; Mentalismo e Ilusão custam 2 cada.
 
-**Como jogar:** Disciplina + Inteligência; outras Perícias elementais podem ser aprendidas depois.
+**Como jogar:** Disciplina + Inteligência para Pulso Psíquico; Disciplina + Influência para Mentalismo e Ilusão. Outras Perícias elementais podem ser aprendidas depois.
 
 <a id="como-começar-a-montar-sua-ficha"></a>
 
@@ -2214,9 +2214,9 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); Luckers Puros reduzem mais um turno em conjurações exclusivamente de Psique pelo Domínio Psíquico, sem consumir Mana. Em composições mistas essa redução permanece em revisão. A elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, cujo custo em Mana Primordial é igual à soma dos níveis de suas manifestações, mesmo com Pedra da Alma. A redução racial de preparação não reduz esse custo. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental concede Vantagem (+1A) na conjuração do elemento correspondente. Separadamente, o Elemento Primordial confirmado pelo Narrador adianta 1 turno da conjuração (mínimo zero). Não confunda com Mana Primordial pessoal. O Elemento Primordial continua servindo como foco ambiental compatível; não registre cargas ambientais adicionais. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. O nível total de conjuração comum não pode exceder a soma dos Graus adquiridos de Inteligência e Destreza. A preparação natural é o nível final menos 1 turno (mínimo zero); Luckers Puros reduzem mais um turno em conjurações exclusivamente de Psique pelo Domínio Psíquico, sem consumir Mana. Em composições mistas essa redução permanece em revisão. A elevação temporária do Atributo de conjuração é igual ao nível final: Inteligência normalmente, Influência para Mentalismo e Ilusão, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, cujo custo em Mana Primordial é igual à soma dos níveis de suas manifestações, mesmo com Pedra da Alma. A redução racial de preparação não reduz esse custo. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental concede Vantagem (+1A) na conjuração do elemento correspondente. Separadamente, o Elemento Primordial confirmado pelo Narrador adianta 1 turno da conjuração (mínimo zero). Não confunda com Mana Primordial pessoal. O Elemento Primordial continua servindo como foco ambiental compatível; não registre cargas ambientais adicionais. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
-**Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
+**Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 do Atributo de conjuração, respeitando nove dados rolados e quatro mantidos.
 
 PROPOSTO — escala de dano em estudo: resistência −3E; antielemento/blindagem −6E; imunidade numérica −9E; Reação Elemental +3E contra natureza realmente elemental quando especificamente habilitada. Não alterar DE, símbolos originais, Temor transferido ou força de interrupção. Separar proteção geral física/psíquica/elemental de afinidade específica e impossibilidade de contato por intangibilidade. Exemplos autorais: Fogo resistente −3E; Fogo + Água ambos resistentes −6E; anti-Fogo e resistência a Água −9E quando ambos atingem a mesma manifestação; blindagem de pedra −6E físico/psíquico; fantasma −9E físico/psíquico e golpe físico incapaz de contato. PENDENTE: supressão do dano de Temor, acúmulo de categorias gerais e específicas, imunidade absoluta versus redução −9E, reação +3E por ataque ou elemento, interação com dano fixo, controle, armaduras, escudo, catástrofes, invocação e transformação. Não substituir as regras anteriores por esta proposta antes da homologação.
 
@@ -2304,7 +2304,7 @@ Em revisão: recuperação de Coragem, elevações temporárias herdadas, susten
 [Formas especiais da invocação](../pericias/invocacao-elemental.html).
 
 
-### Progressão temporária de Inteligência
+### Progressão temporária do Atributo de conjuração
 
 | Inteligência original | Magia G1/G2 | Magia G3 | Magia G4 | Magia G5 |
 |---|---|---|---|---|
@@ -2330,7 +2330,7 @@ Requisitos: Disciplina 3, Inteligência 3, Destreza 3, Domínio Mágico, Extraç
 
 ### Memorização e capacidade elemental
 
-Inteligência 1 representa o domínio da própria Psique, o elemento base, sem habilitar sua conjuração. As Perícias elementais aprendidas permanecem adquiridas, mas a disponibilidade para conjuração depende dos elementos memorizados. Ao concluir um descanso longo válido, você pode trocar a seleção dentre os elementos aprendidos e habilitados, sem gastar XP nem perder Perícias. Psique é o elemento base e não ocupa a seleção adicional. A capacidade por Grau de Inteligência permanece em revisão (a proposta considera até quatro elementos adicionais no Grau 6); enquanto não consolidada, combine a capacidade com o Narrador. Elementalista e Magus regulam quantos elementos distintos podem ser combinados em uma mesma conjuração, não a quantidade memorizada. Os requisitos vigentes permanecem aplicáveis.
+Inteligência 1 representa o domínio da própria Psique, o elemento base, sem habilitar sua conjuração. As Perícias elementais aprendidas permanecem adquiridas, mas a disponibilidade para conjuração depende dos elementos memorizados. Ao concluir um descanso longo válido, você pode trocar a seleção dentre os elementos aprendidos e habilitados, sem gastar XP nem perder Perícias. Psique é o elemento base e não ocupa a seleção adicional. A cada dois Graus adquiridos de Inteligência, você pode manter um elemento adicional ativo: G0–G1: 0; G2–G3: 1; G4–G5: 2; G6: 3. Elementalista acrescenta um espaço adicional, chegando a quatro no G6. Psique não ocupa espaço. Elementalista e Magus continuam regulando separadamente quantos elementos distintos podem ser combinados em uma conjuração. Os requisitos vigentes permanecem aplicáveis.
 
 
 
@@ -2354,7 +2354,7 @@ A classificação de peso acima de Muito Pesado, a distribuição de deslocament
 
 O dano psíquico básico é de contusão, de natureza psíquica; um objeto material arremessado por telecinese causa dano físico. Contusão não concede automaticamente manobras de Contundente.
 
-Mentalismo (Nv. 2) e Ilusão (Nv. 2) exigem Domínio Mágico, não Especialização em Disciplina. Role Disciplina + Inteligência; você pode acrescentar Influência como terceira Aptidão sem Especialização nessas manifestações. Com Especialização em Disciplina, pode escolher outro complemento pertinente: Destreza para investigar Perícias, Conhecimento para projetos, receitas e conjurações conhecidas pelo alvo, ou Apresentação para ilusões. Não concede domínio automático, memórias inexistentes ou controle absoluto. DE, acesso, duração e efeitos específicos estão em revisão.
+Mentalismo (Nv. 2) e Ilusão (Nv. 2) exigem Domínio Mágico, não Especialização em Disciplina. Role Disciplina + Influência; a elevação temporária do nível da conjuração aplica-se à Influência, não à Inteligência. A Inteligência pode ser acrescentada como complemento sem Especialização nessas manifestações. Com Especialização em Disciplina, pode escolher outro complemento pertinente: Destreza para investigar Perícias, Conhecimento para projetos, receitas e conjurações conhecidas pelo alvo, ou Apresentação para ilusões. Não concede domínio automático, memórias inexistentes ou controle absoluto. DE, acesso, duração e efeitos específicos estão em revisão.
 
 Com Perícia em Arremesso, habilitação da arma, Domínio Mágico e Ambidestria, combine arremesso e retorno psíquico em uma única rolagem, por exemplo Disciplina + Inteligência + Força ou Destreza; outras Aptidões pertinentes, inclusive Atletismo, são possíveis conforme Especialização em Disciplina e a ação. Puxe uma arma Leve de volta com 1 Mana Primordial livre. Se toda Mana estiver ocupada, arremesse sem retorno ou libere a sustentação e aguarde a recarga. Com reserva suficiente, preserve o escudo já ativo e realize o retorno; conjurar um novo escudo e atacar simultaneamente segue os custos e tempo da ação combinada. Não há segundo ataque gratuito. Alcance e retorno de arma alojada continuam em revisão.
 
@@ -3020,7 +3020,7 @@ Habilitação: Domínio Mágico.
 | G4 | Levitar objetos e produzir impacto físico Pesado. |
 | G5 | Com Maestria, aplicar mentalmente propriedades de outro elemento habilitado, ignorando resistência elemental. |
 
-Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Inteligência, com Influência como complemento opcional sem Especialização em Disciplina. Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
+Telecinese: Disciplina + Inteligência. Mentalismo: Disciplina + Influência, com Inteligência como complemento opcional sem Especialização em Disciplina. Um objeto lançado causa impacto físico; manifestação puramente mental é neutra. Exemplo: Psique + Água induz sensação de congelamento. Não presumir dano material, imunidade anulada ou controle absoluto. Dominação Mental fica em Perícia futura. DE mental, limites de levitação e efeitos mentais detalhados permanecem pendentes.
 
 
 ### Escudo Arcano [DEFINIDO / detalhes de aplicação PENDENTES]

@@ -7,19 +7,20 @@ const extract=name=>{
  assert.ok(start>=0&&end>start,name);
  return source.slice(start,end);
 };
-const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","psychicInfluencePair","modularMagic","magicAdditionIssue"];
+const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","magicCastingAttribute","psychicInfluencePair","magicLevelLimit","elementalMemoryCapacity","modularMagic","magicAdditionIssue"];
 const functions=names.map(extract).join("\n");
 function harness(race="lucker_puro"){
  return new Function("race",`
  const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
- let state={race,skills:["criar-item-foco-magia"],attributes:{inteligencia:1},primordialMana:null,items:[]};
+ let state={race,skills:["criar-item-foco-magia"],attributes:{inteligencia:3,destreza:3,influencia:1},primordialMana:null,items:[]};
+ const skillReq=()=>false;
  const magicKnownElements=()=>[["psiquico","Psique"],["fogo","Fogo"]];
  const magicElementLimit=()=>2;
  const MAGIC_MANIFESTATIONS={psiquico:[[1,"Pulso Psíquico"],[2,"Mentalismo"],[2,"Ilusão"]],fogo:[[1,"Queimar"]]};
  const focusMatches=()=>false;
  let draft={mode:"conjuracao",base:{group:"practice",key:"armas_conjuracao"},magicComponents:[{element:"psiquico",level:2,name:"Mentalismo"}],magicFocusUse:{},magicPredominance:{},magicPrimordial:0};
  ${functions}
- return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,recoverTurnMana,psychicInfluencePair,modularMagic,magicAdditionIssue};
+ return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,recoverTurnMana,psychicInfluencePair,magicCastingAttribute,magicLevelLimit,elementalMemoryCapacity,modularMagic,magicAdditionIssue};
  `)(race);
 }
 test("Mana racial, G6 e aumento de capacidade sem recarga indevida",()=>{
@@ -166,6 +167,8 @@ test("Alteração direta de elementos ativos preserva a composição quando poss
  let state={memorizedElements:null,pending:null},editMode=false;
  let draft={mode:"conjuracao",magicElement:"fogo",magicComponents:[{element:"fogo"}],de:3,situation:"vantagem"};
  const eligibleElementSkills=()=>[["fogo","Fogo"],["vento","Ar"]];
+ const elementalMemoryCapacity=()=>2;
+ const memorizedElementSkills=()=>eligibleElementSkills().filter(([id])=>state.memorizedElements===null||state.memorizedElements.includes(id));
  const magicKnownElements=()=>[["psiquico","Psique"],...eligibleElementSkills().filter(([id])=>state.memorizedElements===null||state.memorizedElements.includes(id))];
  const freshDraft=()=>({mode:"armas",magicComponents:[]});
  ${extract("applyElementalMemory")}
@@ -184,4 +187,23 @@ test("Alteração direta de elementos ativos preserva a composição quando poss
  assert.equal(fn.applyElementalMemory(["desconhecido"]),false);
  fn.state.pending={};
  assert.equal(fn.applyElementalMemory(["fogo"]),false);
+});
+
+test("Capacidade de elementos ativos cresce a cada dois Graus e Elementalista acrescenta um",()=>{
+ const h=harness();for(let g=0;g<=6;g++){h.state.attributes.inteligencia=g;assert.equal(h.elementalMemoryCapacity(),Math.floor(g/2));}
+ h.state.skills.push("mestre");assert.equal(h.elementalMemoryCapacity(),4);
+});
+test("Teto de composição usa INT + DES adquiridos e bloqueia adição",()=>{
+ const h=harness();h.state.attributes.inteligencia=2;h.state.attributes.destreza=1;
+ h.draft.magicComponents=Array.from({length:3},()=>({element:"fogo",level:1,name:"Queimar"}));
+ assert.equal(h.magicLevelLimit(),3);assert.equal(h.modularMagic().errors.length,0);
+ assert.match(h.magicAdditionIssue("fogo",0),/Limite de nível/);
+ h.draft.magicComponents.push({element:"fogo",level:1,name:"Queimar"});
+ assert.match(h.modularMagic().errors.join(" "),/excede INT/);
+});
+test("Mentalismo e Ilusão elevam Influência; Pulso e outros elementos elevam Inteligência",()=>{
+ const h=harness();assert.equal(h.magicCastingAttribute(),"influencia");assert.equal(h.modularMagic().castingAttribute,"influencia");
+ h.draft.magicComponents[0].name="Ilusão";assert.equal(h.magicCastingAttribute(),"influencia");
+ h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"}];assert.equal(h.magicCastingAttribute(),"inteligencia");
+ h.draft.magicComponents=[{element:"fogo",level:1,name:"Queimar"}];assert.equal(h.magicCastingAttribute(),"inteligencia");
 });

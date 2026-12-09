@@ -442,3 +442,6 @@ PENDENTE: distinção automática entre turno próprio, reação e múltiplas a�
 
 ## 08/12/2026 — Elementos ativos
 PENDENTE: escala de capacidade por Inteligência permanece não consolidada (proposta G6: quatro adicionais). Interface mostra Grau adquirido e contagem, sem bloquear capacidade por inferência. Narrador controla descanso e legalidade fora da ferramenta.
+
+## 08/12/2026 — Tetos definidos
+Resolvidos: capacidade de elementos ativos = piso(INT/2) + Elementalista; nível comum ≤ INT + DES. Pendência: misturas mentais e físicas (prévia usa Influência quando inclui Mentalismo/Ilusão), progressão extraordinária definitiva e magias secretas.

@@ -694,3 +694,6 @@ IMPLEMENTADO na branch: ícone de foco com classe base e limite físico de 19 px
 
 ## 08/12/2026 — Seleção direta e rastreabilidade
 IMPLEMENTADO na branch: Elementos ativos ao lado da Mana, botões imediatos, persistência no campo memorizedElements, conjuração filtrada e registro de elementos ativos nas novas rolagens modulares. Removido diálogo de confirmação, não a exigência de descanso na regra. Navegação de abas sem animação para evitar deslocamento residual observado pelo E2E 48201314713. Testes isolados e de interface atualizados; validação completa a conferir.
+
+## 08/12/2026 — Regras da conjuração
+IMPLEMENTADO na prévia: capacidade, teto de nível na adição e resolução, atributo mental automático e prévia da pilha, d20 no atributo de conjuração, fichas legadas acima do teto sem perda de seleção. Testes isolados e Chromium atualizados; implantação e validação visual a conferir.

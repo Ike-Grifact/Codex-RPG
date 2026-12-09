@@ -305,7 +305,7 @@ const SKILLS=[
  [
   "mestre",
   "Elementalista",
-  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
+  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
@@ -1431,7 +1431,7 @@ const CARD_EFFECTS={
  "escudo-arcano": "Barreira de 1 rodada, com DE e Integridade simbólicas dos Êxitos e Pavor mantidos; cobertura conforme sua forma.",
  "conjuracao-equilibrada": "Especialização de alcance de efeitos mágicos; distância e procedimento pendentes.",
  "improviso": "+1A e elemento disponível na cena sem efeito especial.",
- "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
+ "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
  "fogo": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Queimar: alvo único; Nv. 2 Incendiar: 3 × 3 m; Nv. 3 Incinerar: dano ampliado à Integridade, 3 × 3 m; Nv. 4 Derreter: propriedade destrutiva superior, 3 × 3 m. Resolução específica em revisão; consulte o verbete.",
  "agua": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 dano convencional; Nv. 2 Congelar ou Descongelar; Nv. 3 Cortar ou Derrubar; Nv. 4 Perfurar. Resolução específica em revisão; consulte o verbete.",
  "vento": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Disparo de Vácuo: empurrar ou puxar 4 m; Nv. 2 Elevação: corpo Médio até 4 m; Nv. 3 duas rajadas ou controle direcional; Nv. 4 Tornado: movimento circular e vácuo, empurrar ou puxar 8 m. Resolução específica em revisão; consulte o verbete.",
@@ -1520,7 +1520,7 @@ const CARD_BRIEFS={
  "escudo-arcano": "Barreira de 1 rodada, com DE e Integridade simbólicas dos Êxitos e Pavor mantidos; cobertura conforme sua forma.",
  "conjuracao-equilibrada": "Conjuração Refinada substituirá a mudança de peso por alcance ampliado de magias; números e custos ainda não reescritos pelo autor.",
  "improviso": "Adiciona +1 Antecipar e um elemento presente na cena. O elemento ajuda no impacto e afinidades, mas não ativa sua propriedade especial.",
- "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
+ "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
  "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
  "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
  "sangue": "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
@@ -1696,7 +1696,7 @@ const PLAYER_SKILL_COPY={
  "impacto-psiquico":{"type":"Ativa","intro":"Canalize energia psíquica em golpes marciais.","benefits":["Impacto. Realize golpes psíquicos capazes de aplicar efeitos de armas habilitados. Não concede dado nem dano adicional automaticamente."],"synergies":[["disparo-esferas-espirituais","Disparo de Esferas Espirituais","Combine os efeitos de Impacto com o disparo físico. Pague 1 Coragem de Impacto e consuma todas as esferas conforme o disparo."]],"note":"Efeitos de armas elegíveis, composição da rolagem e interação com proteções em revisão.","related":[["artista-marcial","Artista Marcial"]]},
  "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["Habilita conjuração e domínio de Psique: Pulso Psíquico Nv. 1, Mentalismo e Ilusão Nv. 2. Psique exige Mana Primordial igual ao nível de cada manifestação (Pulso 1; Mentalismo e Ilusão 2), sem Predominância ambiental e sem repetir a mesma manifestação.","Mana Primordial: 1 Mana de base; 2 Manas para Lucker Puro. Inteligência base G6 acrescenta 1 à capacidade (máximos 2/3).","Recupere 1 Mana consumida por turno próprio. Mana sustentada não recarrega enquanto ocupada.","Psique causa contusão psíquica; objetos materiais arremessados causam dano físico. Mentalismo e Ilusão não exigem Especialização em Disciplina; Influência pode complementar Disciplina + Inteligência sem essa Perícia."],"related":[["escudo-arcano","Escudo Arcano"],["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"],["pericia-em-elemento-sangue","Sangue"]],"table":{"headers":["Nível","Manifestação de Psique"],"rows":[["Nv. 1","Pulso Psíquico — peso Leve; +1 m por pulso. Intensidade acumulável: 2 Médio, 3 Pesado, 4 Muito Pesado."],["Nv. 2","Mentalismo — investigar informações, Perícias e conhecimentos."],["Nv. 2","Ilusão — alterar percepções."]]},"note":"Pulsos concentrados somam intensidade; 3 pulsos manipulam um objeto Pesado e deslocam até 3 m. Controle dura um turno; sustentação ocupa ação e Mana. Múltiplos alvos, custo e sustentação simultânea em revisão; preservar DEs acumuladas e distribuição anterior de dano até fechar o procedimento."},
  "recuperacao-elemental":{"type":"Ativa","intro":"Restaure Mana consumida dos focos.","benefits":["1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual."],"related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
- "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis das manifestações: preparação natural igual ao total menos 1 turno (mínimo zero); elevação temporária de Inteligência igual ao total. Manifestações do mesmo elemento podem ser repetidas; tetos em revisão.","Aplique aceleração por Mana, predominância elemental, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
+ "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis até INT + DES: preparação natural igual ao total menos 1 turno (mínimo zero); elevação temporária do Atributo de conjuração igual ao total. Manifestações do mesmo elemento podem ser repetidas conforme suas regras.","Aplique aceleração por Mana, predominância elemental, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
  "escudo-arcano":{"type":"Ativa","intro":"Conjure uma barreira mágica pessoal ou proteja uma área.","benefits":["Proteção. Por 1 Coragem, crie escudo pessoal, parede de 3 m ou círculo de 3×3 m por 1 rodada. Cada Coragem adicional amplia a proteção conforme sua forma.","Resistência. Role Disciplina + Atributo pertinente; Êxitos e Pavor válidos mantidos definem DE e Integridade simbólica. Resolva o desgaste pelas equivalências da barreira.","Cobertura. Escudo pessoal e circular protegem em todas as direções; parede protege conforme a geometria. O excedente segue para armadura e Vida.","Afinidade. A barreira preserva as imunidades elementais, exceções e combinações com Improviso e Maestria descritas no verbete."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Ruptura pertence a Terra G4; a antiga anulação de Ruptura física não é mais uma regra vigente."},
  "armas-fogo":{intro:"Você domina armas de fogo leves e médias.",type:"Passiva + impacto ativo",benefits:["Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica."],note:"Armas pesadas exigem a especialização correspondente. Na variante manual, consulte os perfis de equipamentos, a recarga e o Temor fixo no Livro do Jogador."},
  "armas-fogo-pesadas":{intro:"Você domina armas de fogo pesadas.",type:"Passiva",benefits:["Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem."]},
@@ -3358,7 +3358,7 @@ function magicIntelligenceDice(grade,level,raised=false){
 }
 function validD20Pool(pool,plan=draft){
  const high=pool.filter(d=>d.sides===20);
- return high.length<=1||(!NPC_MODE&&plan.mode==="conjuracao"&&!!plan.magicElement&&plan.magicComponents?.length>0&&high.length<=3&&high.every(d=>d.group==="attr"&&d.key==="inteligencia"));
+ return high.length<=1||(!NPC_MODE&&plan.mode==="conjuracao"&&!!plan.magicElement&&plan.magicComponents?.length>0&&high.length<=3&&high.every(d=>d.group==="attr"&&d.key===magicCastingAttribute(plan)));
 }
 function temporaryGradeDice(group,grade,raise=false){
  return dataDice(group,Math.min(6,Math.max(0,(Number(grade)||0)+(raise?1:0))));
@@ -3531,21 +3531,29 @@ function magicKnownElements(s=state){
  if(!ownsSkill("criar-item-foco-magia",s)||skillReq("criar-item-foco-magia",s))return [];
  return [["psiquico","Psique"],...memorizedElementSkills(s)];
 }
+function elementalMemoryCapacity(s=state){
+ return Math.floor(Math.max(0,Number(s.attributes?.inteligencia)||0)/2)+Number(ownsSkill("mestre",s)&&!skillReq("mestre",s));
+}
+function magicLevelLimit(s=state){
+ return Math.max(0,Number(s.attributes?.inteligencia)||0)+Math.max(0,Number(s.attributes?.destreza)||0);
+}
 function elementalMemoryMarkup(){
  const learned=learnedElementSkills(),eligible=eligibleElementSkills(),memorized=memorizedElementSkills(),ready=magicKnownElements();
  if(!learned.length&&!ready.length)return "";
- const selected=new Set(memorized.map(([id])=>id)),grade=Number(state.attributes?.inteligencia)||0;
+ const selected=new Set(memorized.map(([id])=>id)),grade=Number(state.attributes?.inteligencia)||0,capacity=elementalMemoryCapacity(),over=memorized.length>capacity;
  const rows=learned.map(([id,name])=>{
   const qualified=eligible.some(([key])=>key===id),active=selected.has(id);
-  return '<button type="button" class="fp-active-element-choice'+(active?' is-active':'')+'" data-action="toggle-active-element" data-id="'+esc(id)+'" aria-pressed="'+active+'" aria-label="'+esc(name+(active?' · desativar':' · ativar'))+'" title="'+esc(qualified?(active?'Desativar '+name:'Ativar '+name):'Requisitos não atendidos')+'"'+(!qualified||state.pending||editMode?' disabled':'')+'><span class="fp-active-element-icon">'+codexSkillIcon(id)+'</span><span>'+esc(name)+'</span></button>';
+  return '<button type="button" class="fp-active-element-choice'+(active?' is-active':'')+'" data-action="toggle-active-element" data-id="'+esc(id)+'" aria-pressed="'+active+'" aria-label="'+esc(name+(active?' · desativar':' · ativar'))+'" title="'+esc(qualified?(active?'Desativar '+name:'Ativar '+name):'Requisitos não atendidos')+'"'+(!qualified||state.pending||editMode||(!active&&selected.size>=capacity)?' disabled':'')+'><span class="fp-active-element-icon">'+codexSkillIcon(id)+'</span><span>'+esc(name)+'</span></button>';
  }).join("");
  const base=ready.some(([id])=>id==="psiquico")?'<span class="fp-active-element-choice is-base" title="Psique é o elemento base e não ocupa a capacidade adicional"><span class="fp-active-element-icon">'+codexSkillIcon("psiquico")+'</span><span>Psique</span><small>Base</small></span>':"";
- return '<summary aria-label="Elementos ativos · '+memorized.length+' de '+eligible.length+' adicionais habilitados"><span>Elementos ativos</span><small>'+memorized.length+'/'+eligible.length+' adicionais</small></summary><div class="fp-element-memory-body"><div class="fp-active-element-meta"><span>Inteligência G'+grade+'</span><span>Limite em revisão'+(grade===6?' · proposta: 4 adicionais':'')+'</span></div><div class="fp-element-memory-list">'+base+rows+'</div></div>';
+ return '<summary aria-label="Elementos ativos · '+memorized.length+' de '+capacity+' espaços adicionais"><span>Elementos ativos</span><small>'+memorized.length+'/'+capacity+' adicionais</small></summary><div class="fp-element-memory-body"><div class="fp-active-element-meta"><span>Inteligência G'+grade+'</span><span>'+eligible.length+' habilitados · '+capacity+' espaços</span></div>'+(over?'<small class="fp-alert invalid">Reduza os elementos ativos ao limite para conjurar.</small>':"")+'<div class="fp-element-memory-list">'+base+rows+'</div></div>';
 }
 function applyElementalMemory(ids){
  if(state.pending||editMode)return false;
  const eligible=eligibleElementSkills(),chosen=[...new Set(ids)];
  if(chosen.some(id=>!eligible.some(([key])=>key===id)))return false;
+ // Fichas antigas acima do novo limite podem reduzir a seleção gradualmente, nunca ampliá-la.
+ if(chosen.length>elementalMemoryCapacity()&&chosen.length>=memorizedElementSkills().length)return false;
  state.memorizedElements=chosen;
  // Preservar a composição em preparo quando a alteração não remove um elemento utilizado.
  if(draft.mode==="conjuracao"){
@@ -3670,6 +3678,7 @@ function recoverTurnMana(confirmed,s=state){
 function mentalPsychicComposition(plan=draft){
  return plan.mode==="conjuracao"&&plan.magicComponents?.some(c=>c.element==="psiquico"&&["Mentalismo","Ilusão"].includes(c.name)&&c.level===2);
 }
+function magicCastingAttribute(plan=draft){return mentalPsychicComposition(plan)?"influencia":"inteligencia";}
 function psychicInfluencePair(first,second,plan=draft){
  return plan.base?.group==="practice"&&plan.base.key==="armas_conjuracao"&&mentalPsychicComposition(plan)&&
  first?.group==="attr"&&second?.group==="attr"&&
@@ -3680,6 +3689,9 @@ function modularMagic(plan=draft){
  const components=plan.magicComponents||[],elements=[...new Set(components.map(c=>c.element))],known=magicKnownElements(),errors=[];
  const level=components.reduce((n,c)=>n+Number(c.level||0),0);
  if(!components.length)errors.push("Adicione pelo menos uma manifestação.");
+ const maxLevel=magicLevelLimit();
+ if(level>maxLevel)errors.push("Nível de conjuração "+level+" excede INT + DES ("+maxLevel+").");
+ if(known.filter(([id])=>id!=="psiquico").length>elementalMemoryCapacity())errors.push("Reduza os elementos ativos ao limite de Inteligência e Elementalista.");
  if(elements.length>magicElementLimit())errors.push("Elementalista habilita dois elementos; Magus até quatro.");
  for(const c of components){if(!known.some(([id])=>id===c.element)||!MAGIC_MANIFESTATIONS[c.element]?.some(([lv,name])=>lv===c.level&&name===c.name))errors.push("Manifestação não habilitada.");}
  const psychicNames=components.filter(c=>c.element==="psiquico").map(c=>c.name);
@@ -3714,7 +3726,7 @@ function modularMagic(plan=draft){
  const magicAnticipateBonus=Number(!!(predominanceBonus||primordialBonus));
  if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Recupere 1 por turno próprio ou reduza a composição.");
  const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
- return {components:components.map(c=>({...c})),elements,activeElements:known.map(([id])=>id),level,natural,turns,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
+ return {components:components.map(c=>({...c})),elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
 function magicPrimordialAccelerationLimit(m=modularMagic()){
  return Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment));
@@ -3738,6 +3750,14 @@ function alignMagicDraft(){
  const compatible=magicCompatibleFoci(draft.magicElement);
  if(compatible.length===1&&!Object.hasOwn(draft.magicFocusUse,compatible[0].id))draft.magicFocusUse[compatible[0].id]=Number(compatible[0].focusCharges??0);
  draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicFocusId="";draft.magicCharges=0;draft.magicAmplify=false;draft.trevas=false;draft.equipmentId="";
+ const casting=magicCastingAttribute(draft);
+ if(draft.attribute?.group!=="attr"||draft.attribute.key!==casting){
+  const previous=draft.attribute;
+  draft.attribute={group:"attr",key:casting};
+  if(draft.third?.group==="attr"&&draft.third.key===casting)draft.third=null;
+  // O atributo antigo não vira uma terceira fonte automaticamente.
+  if(draft.step&&draft.stepSourceId===key(previous)){draft.step=false;draft.stepSourceId="";}
+ }
  if(draft.third&&!mayThird())draft.third=null;
  // Ao retirar uma manifestação, não deixar aceleração primordial residual impedir a nova magia.
  const m=modularMagic();
@@ -3757,6 +3777,8 @@ function prepareMagic(element=""){
 function magicAdditionIssue(element,index,plan=draft){
  const row=MAGIC_MANIFESTATIONS[element]?.[index];if(!row)return "Manifestação inválida.";
  const components=plan.magicComponents||[];
+ if(components.reduce((n,c)=>n+Number(c.level||0),0)+row[0]>magicLevelLimit())return "Limite de nível atingido: INT + DES = "+magicLevelLimit()+".";
+ if(magicKnownElements().filter(([id])=>id!=="psiquico").length>elementalMemoryCapacity())return "Reduza os elementos ativos ao limite.";
  if(new Set([...components.map(c=>c.element),element]).size>magicElementLimit())return "Limite de elementos distintos atingido.";
  if(element==="psiquico"){
   if(components.some(c=>c.element===element&&c.name===row[1]))return "Manifestação já escolhida.";
@@ -3899,17 +3921,17 @@ function magicComposerFields(){
  const predominance=magicEnvironmentMarkup(chosen);
  const foci=magicFocusMarkup(chosen);
  const maxAccel=magicPrimordialAccelerationLimit(m);
- const grade=effectiveGrade("attr","inteligencia"),raised=Number(draft.step&&draft.stepSourceId==="attr.inteligencia");
+ const casting=magicCastingAttribute(draft),attributeName=casting==="influencia"?"Influência":"Inteligência",grade=effectiveGrade("attr",casting),raised=Number(draft.step&&draft.stepSourceId==="attr."+casting);
  const actualGrade=Math.min(NPC_MODE?6:15,grade+m.level+raised),intPool=magicIntelligenceDice(grade,m.level,!!raised);
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
  const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
- const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+[draft.attribute,draft.third].some(x=>x?.key==="influencia")+'">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'+ Influência')+'</button>':"";
+ const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+(draft.third?.key==="inteligencia")+'">'+(draft.third?.key==="inteligencia"?'Retirar Inteligência':'+ Inteligência complementar')+'</button>':"";
  return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
  (!docked&&predominance?'<div class="fp-magic-environment-line">'+predominance+'</div>':"")+
  (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis com '+esc(name(chosen))+'">'+foci+'</div>':"")+
  '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section>'+
  (docked?'<div id="magic-active-skills-slot" class="fp-magic-active-skills"></div>':"")+'</div>'+
- '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'</strong></div><div><small>Inteligência</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.level+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de Inteligência</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
+ '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'/'+m.maxLevel+'</strong></div><div><small>'+attributeName+'</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.level+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de '+attributeName+'</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
  (m.base?'<small>Obrigatória: '+m.base+(m.primordial?' · Aceleração: '+m.primordial:'')+'</small>':"")+
  (m.environment?'<small>Elemento Primordial: −1 turno</small>':"")+
  (m.elements.length>1&&selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
@@ -5468,6 +5490,8 @@ function selectSource(group,k){
  if(state.pending){toast("Finalize ou descarte a rolagem pendente primeiro.");return;}
  const source={group,key:k};
  if(group==="attr"){
+  if(draft.mode==="conjuracao"&&draft.magicElement&&draft.magicComponents?.length&&k===magicCastingAttribute(draft)){return;}
+  if(draft.mode==="conjuracao"&&draft.magicElement&&draft.magicComponents?.length&&!canSecondAttribute(source)){toast("A conjuração usa "+(magicCastingAttribute(draft)==="influencia"?"Influência":"Inteligência")+". Complementos exigem habilitação.");return;}
   if(same(source,draft.third)){draft.third=null;draft.contextOK=false;}
   else if(canSecondAttribute(source)&&draft.attribute&&!same(source,draft.attribute)){
    draft.third=same(source,draft.third)?null:source;
@@ -5528,7 +5552,8 @@ function buildPool(){
  if(draft.mode==="conjuracao"&&!draft.magicElement)errors.push("Selecione um elemento e adicione manifestações.");
  if(draft.mode==="conjuracao"&&draft.magicElement){
   const m=modularMagic();errors.push(...m.errors);
-  if(![draft.base,draft.attribute,draft.third].some(x=>x?.group==="attr"&&x.key==="inteligencia"))errors.push("Conjuração modular exige Inteligência na pilha para sua elevação.");
+  const casting=magicCastingAttribute(draft);
+  if(draft.attribute?.group!=="attr"||draft.attribute.key!==casting)errors.push("Conjuração exige "+(casting==="influencia"?"Influência":"Inteligência")+" como Atributo principal.");
  }
  const sources=[draft.base,draft.attribute,...(draft.third?[draft.third]:[])];
  const selectedStep=draft.step?draft.stepSourceId:"";
@@ -5539,7 +5564,7 @@ function buildPool(){
  for(const s of sources){
   const grade=effectiveGrade(s.group,s.key);
   const raised=!!draft.step&&key(s)===selectedStep&&grade<6;
-  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key==="inteligencia")?magicIntelligenceDice(grade,modularMagic().level,raised):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
+  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key===magicCastingAttribute(draft))?magicIntelligenceDice(grade,modularMagic().level,raised):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
    id:key(s)+":"+index,group:s.group,key:s.key,sides,baseSides:sides,temporaryStep:raised
   }));
  }
@@ -5596,7 +5621,7 @@ function buildPool(){
   if(force.length)force[force.length-1].asuraSpecial=true;
  }
  if(pool.length>9)errors.push("A pilha ultrapassa o limite de 9 dados rolados.");
-  if(!validD20Pool(pool))errors.push("Máximo de um d20 comum; conjurações extraordinárias admitem até três d20, exclusivamente de Inteligência.");
+  if(!validD20Pool(pool))errors.push("Máximo de um d20 comum; conjurações extraordinárias admitem até três d20, exclusivamente do Atributo de conjuração.");
  const shot=prepareShot();if(!shot.ok)errors.push(shot.error);
  const spellCost=draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0;
  const totalPreparationCost=Number(shot.cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+spellCost+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+
@@ -7008,9 +7033,9 @@ function onClick(event){
  case "magic-add":addMagicComponent(id,Number(button.dataset.index));break;
  case "magic-influence":{
   if(state.pending||editMode||!usingDiscipline()||!mentalPsychicComposition())break;
-  const included=[draft.attribute,draft.third].some(x=>x?.group==="attr"&&x.key==="influencia");
-  draft.attribute={group:"attr",key:"inteligencia"};
-  draft.third=included?null:{group:"attr",key:"influencia"};
+  const included=draft.third?.group==="attr"&&draft.third.key==="inteligencia";
+  draft.attribute={group:"attr",key:"influencia"};
+  draft.third=included?null:{group:"attr",key:"inteligencia"};
   draft.contextOK=false;renderSources();renderComposer();break;
  }
  case "magic-remove":if(!state.pending&&!editMode){const i=Number(button.dataset.index);if(Number.isSafeInteger(i)&&i>=0&&i<draft.magicComponents.length){draft.magicComponents.splice(i,1);alignMagicDraft();renderSources();renderComposer();}}break;
