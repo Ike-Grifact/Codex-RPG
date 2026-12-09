@@ -87,12 +87,12 @@ export function humanoidHasFocus(t){
 export function humanoidSourceCost(t,group,key){
  const attr=group==="attr",normal=attr?PLAYER_ATTRIBUTE_XP:PLAYER_TRAINING_XP;
  if(t.kind!=="humanoide")return attr?(monsterAttributeCost(t.kind)?XP_TRAINING:XP_ATTRIBUTE):XP_TRAINING;
- if(racialOrigin(t)==="lucker_sangue"){
+ if(costOrigin(t)==="lucker_sangue"){
   if(attr&&["vigor","agilidade"].includes(key))return PLAYER_ATTRIBUTE_DISCOUNT;
   if(attr&&key==="influencia"||group==="practice"&&key==="apresentacao")
    return attr?PLAYER_ATTRIBUTE_ELEVATED:PLAYER_TRAINING_ELEVATED;
  }
- if(racialOrigin(t)==="lucker_puro"){
+ if(costOrigin(t)==="lucker_puro"){
   if(attr&&["inteligencia","destreza"].includes(key))return PLAYER_ATTRIBUTE_DISCOUNT;
   if(attr&&key==="forca"||group==="practice"&&key==="atletismo")
    return attr?PLAYER_ATTRIBUTE_ELEVATED:PLAYER_TRAINING_ELEVATED;
