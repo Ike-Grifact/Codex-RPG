@@ -802,3 +802,6 @@ Preferência autoral de interface: clicar na Perícia de Armas correspondente à
 
 ## 09/12/2026 — Escolha direta por cards de herança
 **IMPLEMENTADO:** dois cards com opções completas, selecionáveis por toda a superfície (radio nativo), sem seletor suspenso. Mantém ambas as opções visíveis, destaque da escolhida, navegação por teclado e bloqueio de avanço pendente. Preserva IDs, custos e efeitos. **Validação isolada:** 31 verificações de HTML gerado, seleção exclusiva, conteúdo das quatro combinações, guardas, CSS responsivo, foco, cache e sintaxe. Interação visual/E2E em navegador e publicação não verificadas. Foundry não alterado.
+
+## 09/12/2026 — Nomes das heranças mistas
+**IMPLEMENTAÇÃO EDITORIAL:** nomes próprios dos quatro cards, resumo da escolha, identificação visual da ficha e Livro do Jogador; origens explícitas nos cards. Mantém IDs, custos, requisitos e efeitos. Validação visual em navegador e publicação ainda não verificadas. Foundry inalterado.
