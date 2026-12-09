@@ -6074,7 +6074,7 @@ function renderComposer(){
  const options=quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
  '<div class="fp-form-grid">'+(draft.maosLeves?"":contextualGear+(compactPlayer?"":shotFields))+
  (!compactPlayer||draft.cravarRemovalShieldId?'<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>':"")+
- ('<label class="fp-form-field full fp-action-situation-label">Vantagens e desvantagens '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>')+
+ (!compactPlayer?'<label class="fp-form-field full fp-action-situation-label">Vantagens e desvantagens '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>':"")+
  (compactPlayer&&state.personalSituation&&state.personalSituation!=="normal"?'<p class="fp-caption full">Estado pessoal: '+esc(SITUATIONS[state.personalSituation]?.[0]||"Normal")+' · registro separado; considere na resolução com o Narrador.</p>':"")+
  (!compactPlayer&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div>'+(!compactPlayer&&checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
@@ -6086,8 +6086,9 @@ function renderComposer(){
  const elevationGuide=viewMode==="sheet"&&!NPC_MODE?'<div class="fp-elevation-guide">'+(elevated?'<span><strong>'+esc(label(elevated.group,elevated.key))+' +1 Grau</strong> · 1 Coragem nesta rolagem</span><button type="button" class="fp-secondary" data-action="preview-elevate" data-id="'+esc(key(elevated))+'">Cancelar</button>':'<span><strong>Elevar +1G</strong> · selecione uma Aptidão da combinação e use ↑ +1G por 1 Coragem.</span>')+'</div>':"";
  const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong>'+(compactPlayer?compactCourageControls(pool):"")+'</div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide)+rollModifierMarkup();
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
+ const actionSituation=compactPlayer?'<div class="fp-roll-situation"><label for="fp-roll-action-situation"><strong>Condição da rolagem</strong></label><select id="fp-roll-action-situation" data-option="situation" data-situation="'+esc(draft.situation)+'" aria-label="Condição da rolagem">'+Object.entries(SITUATIONS).map(([k,v])=>'<option value="'+k+'"'+(draft.situation===k?' selected':'')+'>'+esc(v[0])+'</option>').join("")+'</select><small>Declare com o Narrador. A arma não determina esta condição automaticamente.</small></div>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
- options+weaponEffectMarkup+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
+ actionSituation+options+weaponEffectMarkup+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
 
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
@@ -6190,8 +6191,24 @@ function rollModifierMarkup(){
  const poisonOnly=draft.mode==="armas"&&item?.type==="arma"&&/^zarabatana(?:\\b|$)/i.test(item.name||"");
  const properties=item?.equipped?(poisonOnly?["À Distância","Envenenar"]:(item.properties||[])):[];
  const m=fixedRollModifiers(p,health,item,properties),shield=state.items.find(it=>it.type==="escudo"&&it.equipped);
- const mods=[[m.fixedE,"E"],[health.e-Number(!!(draft.shieldRaise&&shield?.embeddedWeapon))+Number(prepareShot().multiple||0),"E"],[m.fixedA,"A"],[m.fixedP,"T"]].filter(([v])=>v);
- return '<div class="fp-roll-modifier-preview"><strong>Modificadores fixos</strong>'+(mods.length?mods.map(([v,symbol])=>'<span class="fp-modifier '+(v>0?'positive':'negative')+'">'+(v>0?'+':'−')+Math.abs(v)+' '+symbol+'</span>').join(""):'<small>Nenhum</small>')+'<small>Antes de críticos e conversões.</small></div>';
+ const magic=p.opts.magicModular,shot=prepareShot();
+ const details=[
+  [m.situation[1],"E","Condição declarada"],[m.situation[2],"A","Condição declarada"],
+  [health.e,"E","Saúde: "+health.label],[health.a,"A","Saúde: "+health.label],[health.p,"T","Saúde: "+health.label],
+  [m.manejoPerfeitoActive?0:m.w,"A","Afinidade de peso"],
+  [Number(m.manejoPerfeitoActive&&p.opts.situation!=="extrema"),"E","Manejo Perfeito"],
+  [Number(!!p.opts.potionResearch),"E","Pesquisa Avançada em Poções"],
+  [Number(!!(magic?.magicAnticipateBonus??magic?.predominanceBonus)&&p.opts.situation!=="vantagem"),"A","Conjuração: bônus elemental/Mana"],
+  [-Number(!!magic?.environmentalPenalty&&p.opts.situation!=="desvantagem"),"A","Conjuração: oposição ambiental"],
+  [m.stealthBonus,"A","Furtividade"],[Number(!!p.opts.domarActivate),"A","Auxílio do companheiro"],
+  [Number(properties.includes("Barulhenta")),"T","Arma barulhenta"],
+  [magic?.shadowBonus??(p.opts.trevas?2:0),"T","Trevas"],
+  [-Number(!!(draft.shieldRaise&&shield?.embeddedWeapon)),"E","Cravar no escudo"],
+  [Number(shot.multiple||0),"E","Disparo Múltiplo"]
+ ].filter(([v])=>v);
+ const totals=[[m.fixedE+health.e-Number(!!(draft.shieldRaise&&shield?.embeddedWeapon))+Number(shot.multiple||0),"E"],[m.fixedA,"A"],[m.fixedP,"T"]].filter(([v])=>v);
+ const signed=v=>(v>0?"+":"−")+Math.abs(v);
+ return '<div class="fp-roll-modifier-preview"><strong>Modificadores fixos</strong>'+(totals.length?totals.map(([v,symbol])=>'<span class="fp-modifier '+(v>0?'positive':'negative')+'">'+signed(v)+' '+symbol+'</span>').join(""):'<small>Nenhum líquido</small>')+'<small>Antes de críticos e conversões.</small>'+(details.length?'<div class="fp-roll-modifier-sources">'+details.map(([v,symbol,origin])=>'<span><b class="'+(v>0?'positive':'negative')+'">'+signed(v)+' '+symbol+'</b> · '+esc(origin)+'</span>').join("")+'</div>':"")+'</div>';
 }
 function rollResolutionMode(p){
  if(p.opts.magicModular?.shield||p.opts.shieldRaise)return "symbolic";
@@ -7794,6 +7811,7 @@ function onChange(event){
  if(el.dataset.option){
   const k=el.dataset.option;
   if(!Object.hasOwn(draft,k)||state.pending||editMode)return;
+  if(k==="situation"&&!Object.hasOwn(SITUATIONS,el.value))return;
   if(k==="characteristic"&&el.value&&!weaponCharacteristicOptions().includes(el.value))return;
   draft[k]=el.type==="checkbox"?el.checked:el.type==="number"?clamp(Math.floor(el.value),0,30):el.value;
   if(k==="stepSourceId")draft.step=!!draft.stepSourceId;
