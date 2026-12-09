@@ -776,3 +776,7 @@ DEFINIDO — solicitação autoral: limitar ícone do foco; consulta de efeito p
 
 ## 09/12/2026 — Cards de herança racial e evolução
 **DEFINIDO — apresentação aprovada pelo autor:** seletor simples da origem do bônus racial, com cards separados de benefícios e evolução de XP, comparáveis antes da escolha e atualizados após ela. Resultado explícito e bloqueio de avanço enquanto pendente. Sem mudança de regra, custos, IDs, poderes raciais ou Foundry.
+
+
+## 09/12/2026 — Seleção direta da herança por cards
+**DEFINIDO — apresentação autoral:** substituir o seletor da herança por dois cards clicáveis, cada um contendo a combinação completa de bônus racial e evolução de XP da origem oposta. Ambas as opções permanecem visíveis, com indicação da selecionada; bloqueio de avanço e IDs persistidos preservados. Sem alteração de regras ou custos.
