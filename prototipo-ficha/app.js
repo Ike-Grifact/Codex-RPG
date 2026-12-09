@@ -27,6 +27,7 @@ const TRAIN_COST=[0,2,4,8,16,32,64];
 const TRAIN_DISCOUNT=[0,1,3,6,9,18,32];
 const TRAIN_ELEVATED=[0,3,6,12,24,48,96];
 const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
+const MIXED_HERITAGE_NAMES={"arcano_humano":"Aço Arcano","arcano_lucker":"Essência Primordial","hibrido_humano":"Aço Carmesim","hibrido_sangue":"Essência Sanguinária"};
 const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
 const costOrigin=s=>MIXED_ORIGINS[s?.race]?.[1]||s?.race;
 const MIXED_RACE_GROUPS={
@@ -35,7 +36,7 @@ const MIXED_RACE_GROUPS={
 };
 const raceGroup=id=>Object.keys(MIXED_RACE_GROUPS).find(key=>MIXED_RACE_GROUPS[key].variants.includes(id))||id;
 const raceGroupChoices=()=>[["humano","Humano"],["humano_arcano","Humano Arcano"],["humano_hibrido","Humano Híbrido"],["lucker_puro","Lucker Puro"],["lucker_sangue","Lucker de Sangue"],["runa_espinhos","Runa Espinhos"]];
-const heritageLabel=id=>MIXED_ORIGINS[id]?"Racial "+({humano:"humana",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"})[MIXED_ORIGINS[id][0]]+" / evolução "+({humano:"humana",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"})[MIXED_ORIGINS[id][1]]:"";
+const heritageLabel=id=>MIXED_ORIGINS[id]?MIXED_HERITAGE_NAMES[id]+" · Racial "+({humano:"humana",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"})[MIXED_ORIGINS[id][0]]+" / evolução "+({humano:"humana",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"})[MIXED_ORIGINS[id][1]]:"";
 const RACES={
  arcano_humano:["Humano Arcano","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda Perseverança Humana e Fuzileiro.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
  arcano_lucker:["Humano Arcano","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda o pacote racial do Lucker Puro.","Custos humanos, sem modificadores raciais."],
@@ -3481,18 +3482,18 @@ function mixedHeritageForm(){
  const cards=mixed.variants.map(id=>{
   const [origin,cost]=MIXED_ORIGINS[id],selected=chosen===id;
   return '<label class="fp-heritage-card fp-heritage-option'+(selected?' is-selected':'')+'">'+
-   '<span class="fp-heritage-option-head"><input type="radio" name="mixed-heritage" data-mixed-heritage value="'+id+'"'+(selected?' checked':'')+' aria-label="Racial '+names[origin]+' e evolução '+names[cost]+'"><span class="fp-heritage-option-state">'+(selected?'Selecionado':'Selecionar')+'</span></span>'+
-   '<span class="fp-heritage-origin">'+names[origin]+'</span>'+
-   '<span class="fp-heritage-package"><span class="fp-kicker">01 · BÔNUS RACIAL</span>'+
+   '<span class="fp-heritage-option-head"><input type="radio" name="mixed-heritage" data-mixed-heritage value="'+id+'"'+(selected?' checked':'')+' aria-label="'+MIXED_HERITAGE_NAMES[id]+' · Racial '+names[origin]+' e evolução '+names[cost]+'"'><span class="fp-heritage-option-state">'+(selected?'Selecionado':'Selecionar')+'</span></span>'+
+   '<span class="fp-heritage-origin">'+MIXED_HERITAGE_NAMES[id]+'</span>'+
+   '<span class="fp-heritage-package"><span class="fp-kicker">01 · BÔNUS RACIAL</span><strong class="fp-heritage-cost-origin">'+names[origin]+'</strong>'+
    racial[origin].map(([title,detail])=>'<span class="fp-heritage-benefit"><strong>'+title+'</strong><span class="fp-heritage-detail">'+detail+'</span></span>').join("")+'</span>'+
    '<span class="fp-heritage-package"><span class="fp-kicker">02 · EVOLUÇÃO DE XP</span><strong class="fp-heritage-cost-origin">'+names[cost]+'</strong>'+
    evolution[cost].map(([tone,title,detail])=>'<span class="fp-heritage-benefit"><strong class="fp-heritage-'+tone+'">'+title+'</strong><span class="fp-heritage-detail">'+detail+'</span></span>').join("")+'</span></label>';
  }).join("");
  const lore=group==="humano_arcano"?"Descendente da união de casas humanas e Luckers Puros em Arcanum.":"Criado artificialmente por magia e modificação genética, com Pedra da Alma implantada no coração.";
  return '<section class="fp-heritage-section" aria-label="Herança de '+mixed.label+'">'+
-  '<div class="fp-wiz-reminder fp-heritage-intro"><b>Herança de '+mixed.label+'</b><p>'+lore+'</p><p>Selecione um dos cards. Você recebe o bônus racial da origem escolhida e a evolução de XP da outra.</p></div>'+
+  '<div class="fp-wiz-reminder fp-heritage-intro"><b>Herança de '+mixed.label+'</b><p>'+lore+'</p><p>Selecione uma herança. Cada card reúne o bônus racial de uma origem e a evolução de XP da outra.</p></div>'+
   '<div class="fp-heritage-cards" role="radiogroup" aria-label="Escolha de herança">'+cards+'</div>'+
-  '<div class="fp-heritage-result" role="status">'+(chosen?'<strong>Herança selecionada</strong><p>'+mixed.label+' · Racial: '+names[MIXED_ORIGINS[chosen][0]]+' · Evolução: '+names[MIXED_ORIGINS[chosen][1]]+'</p>':'<strong>Herança pendente</strong><p>Selecione um card antes de avançar aos Atributos.</p>')+'</div>'+
+  '<div class="fp-heritage-result" role="status">'+(chosen?'<strong>Herança selecionada</strong><p>'+mixed.label+' — '+MIXED_HERITAGE_NAMES[chosen]+' · Racial: '+names[MIXED_ORIGINS[chosen][0]]+' · Evolução: '+names[MIXED_ORIGINS[chosen][1]]+'</p>':'<strong>Herança pendente</strong><p>Selecione um card antes de avançar aos Atributos.</p>')+'</div>'+
   '<p class="fp-heritage-note">Perícias comuns mantêm seus custos e requisitos. Descontos não concedem Graus automaticamente. Longevidade e efeitos mecânicos do implante nas linhagens mistas permanecem em revisão.</p></section>';
 }
 function chooseRaceGroup(id){
@@ -4362,7 +4363,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  for(const input of document.querySelectorAll("[data-rpg-status]"))input.value=state.statusNotes?.[input.dataset.rpgStatus]||"";
  $("rpg-passive-card").hidden=sheetPage!=="skills";
  document.body.classList.toggle("fp-rpg-skills",sheetPage==="skills");
- $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],state.concept].filter(Boolean).join(" · ");
+ $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],MIXED_HERITAGE_NAMES[state.race],state.concept].filter(Boolean).join(" · ");
  $("rpg-no-mana").hidden=!!manaMaximum();
 }
 function applySheetPage(){
