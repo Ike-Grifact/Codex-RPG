@@ -430,3 +430,6 @@ Continuam em revisão efeitos, DE/duração mental, sustentação, custos mistos
 
 ## 08/12/2026 — Conjuração: etapa de correções
 PARCIALMENTE IMPLEMENTADO: pilha extraordinária, prioridade de fontes, saldo e indicador de Coragem na ficha; validar no navegador consumo e persistência entre sorteio, finalização e troca de ficha. **EXPERIMENTAL:** extensão da tabela temporária de Inteligência G12–G15, confirmar com autor; não confundir com Graus compráveis. **PENDENTE:** sustentação, interrupção, efeitos combinados, custo-base misto e comparador.
+
+## 08/12/2026 — Correção ambiental
+DEFINIDO: +1A da Predominância, −1 turno do Elemento Primordial. Substitui o registro de 07/12. PENDENTE: empilhamento de benefícios em misturas, sustentação e validação da recuperação por turno próprio, sem automatizar contagem de turnos.

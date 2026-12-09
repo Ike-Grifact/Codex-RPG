@@ -104,3 +104,16 @@ test("Bloqueia segunda manifestação psíquica acima da reserva, antes de adici
  assert.match(h.magicAdditionIssue("psiquico",2),/Mana Primordial insuficiente/);
  assert.equal(h.magicAdditionIssue("psiquico",0),"");
 });
+
+test("Predominância e Elemento Primordial são independentes",()=>{
+ const h=harness();
+ h.draft.magicComponents=Array.from({length:4},()=>({element:"fogo",level:1,name:"Queimar"}));
+ h.draft.magicPredominance={fogo:0};
+ let m=h.modularMagic();assert.equal(m.predominanceBonus,1);assert.equal(m.environment,0);assert.equal(m.turns,3);
+ h.draft.magicPredominance={};h.draft.magicEnvironmental={fogo:true};
+ m=h.modularMagic();assert.equal(m.predominanceBonus,0);assert.equal(m.environment,1);assert.equal(m.turns,2);
+ h.draft.magicPredominance={fogo:0};
+ m=h.modularMagic();assert.equal(m.predominanceBonus,1);assert.equal(m.turns,2);
+ h.draft.magicComponents=h.draft.magicComponents.slice(0,1);
+ assert.equal(h.modularMagic().turns,0);
+});

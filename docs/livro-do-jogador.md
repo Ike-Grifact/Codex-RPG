@@ -1217,7 +1217,7 @@ Não existem pedras elementais independentes de Psique ou Veneno. A fonte de Tre
 
 #### Predominância Elemental — Elemento Primordial
 
-A Predominância Elemental indica que o Elemento Primordial está presente de forma favorável no ambiente. Serve como foco do elemento correspondente, disponibiliza cargas elementais e concede Vantagem (+1A) ao conjurá-lo. O Narrador confirma a predominância e as cargas disponíveis; não é uma redução fixa de preparação nem acrescenta Mana Primordial à reserva pessoal.
+Predominância Elemental e Elemento Primordial são benefícios distintos, confirmados pelo Narrador: a Predominância concede +1A na rolagem do elemento correspondente; o Elemento Primordial serve como foco ambiental compatível e adianta 1 turno da conjuração. Nenhum acrescenta Mana à reserva pessoal.
 
 #### Capacidade por peso
 
@@ -2214,7 +2214,7 @@ Montaria domesticada usa a mesma ficha, sem duplicar XP, Vida ou turnos. Montar 
 
 ### Composição e preparação de magias
 
-Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); Luckers Puros reduzem mais um turno em conjurações exclusivamente de Psique pelo Domínio Psíquico, sem consumir Mana. Em composições mistas essa redução permanece em revisão. A elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, cujo custo em Mana Primordial é igual à soma dos níveis de suas manifestações, mesmo com Pedra da Alma. A redução racial de preparação não reduz esse custo. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental permite usar o Elemento Primordial presente no ambiente como foco e fonte de cargas elementais compatíveis, e concede Vantagem (+1A) na conjuração do elemento. A quantidade disponível é confirmada pelo Narrador; não existe redução automática de um turno. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
+Some os níveis de todas as manifestações escolhidas, inclusive repetições permitidas de um mesmo elemento; cada manifestação de Psique só pode ser escolhida uma vez. Elementalista permite combinar dois elementos distintos; Magus, até quatro, por 1 Coragem na declaração. A quantidade de elementos distintos não é um limite de componentes. Tetos de nível total em revisão. A preparação natural é o nível final menos 1 turno (mínimo zero); Luckers Puros reduzem mais um turno em conjurações exclusivamente de Psique pelo Domínio Psíquico, sem consumir Mana. Em composições mistas essa redução permanece em revisão. A elevação temporária de Inteligência é igual ao nível final, respeitando os limites de dados. Sem foco compatível, consuma 1 Mana Primordial; com foco compatível, não há esse custo-base, exceto Psique, cujo custo em Mana Primordial é igual à soma dos níveis de suas manifestações, mesmo com Pedra da Alma. A redução racial de preparação não reduz esse custo. Não há Predominância ambiental de Psique. Cada Mana investida em aceleração reduz um turno. A Predominância Elemental concede Vantagem (+1A) na conjuração do elemento correspondente. Separadamente, o Elemento Primordial confirmado pelo Narrador adianta 1 turno da conjuração (mínimo zero). Não confunda com Mana Primordial pessoal. O Elemento Primordial continua servindo como foco ambiental compatível; não registre cargas ambientais adicionais. Mana de potência ou sustentação não pode ser reutilizada para acelerar. A interação da Mana obrigatória com a aceleração e os focos de composições mistas permanecem em revisão.
 
 **Limites da conjuração:** Múltiplos d20 são exclusivos das conjurações extraordinárias, não alteram técnicas marciais. Utilize até três d20 de Inteligência, respeitando nove dados rolados e quatro mantidos.
 
@@ -2252,7 +2252,7 @@ A tabela apresenta a correspondência de intensidades como referência de interp
 | G3 + G3 | 4 turnos |
 | G4 + G4 | 6 turnos |
 
-A regra antiga de aceleração ambiental fixa foi substituída pela Predominância Elemental. Para esta referência de transição, não aplique redução automática pelo ambiente; utilize o procedimento atual de composição e Mana.
+A Predominância Elemental concede +1A; o Elemento Primordial confirmado pelo Narrador reduz a preparação em 1 turno. São efeitos separados.
 
 **Exemplo — Tornado flamejante.** Eldric combina um tornado de Ar G4 com Derreter de Fogo G4. Ele produz um tornado flamejante capaz de derreter armaduras, respeitando as regras de ambos os efeitos. O tempo natural deste exemplo é de seis turnos. A combinação não duplica automaticamente o dano nem amplia o alcance ou a área além das propriedades habilitadas.
 

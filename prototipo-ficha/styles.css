@@ -3301,3 +3301,29 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 
 .fp-magic-summary>.fp-magic-resource-step:first-child{margin-top:0;padding-top:0;border-top:0}
 .fp-magic-summary>.fp-magic-zone-stats{margin-top:8px;padding-top:6px;border-top:1px solid var(--fp-stroke)}
+
+/* Conjuração: recursos primeiro, manifestações depois. */
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-play-talent-grid{display:flex;flex-direction:column;gap:7px}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements{display:contents}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements>h4{order:0}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-weapons-action{order:1}
+.fp-rpg-layout.fp-rpg-spells #rpg-mana-domain{order:2}
+.fp-rpg-layout.fp-rpg-spells #rpg-environment-resources{order:3}
+.fp-rpg-layout.fp-rpg-spells #rpg-focus-resources{order:4}
+.fp-rpg-layout.fp-rpg-spells #play-skill-panel{order:5}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-magic-action{order:6}
+.fp-rpg-layout.fp-rpg-spells #rpg-element-composition-slot{order:7}
+.fp-rpg-layout.fp-rpg-spells #rpg-contextual-roll{order:8}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-environment-resources{display:none!important}
+#rpg-environment-resources .fp-magic-predominance{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.fp-magic-preparation-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px;padding-top:7px;border-top:1px solid var(--fp-stroke)}
+.fp-magic-preparation-line>div,.fp-magic-preparation-line>label{display:grid;gap:3px;font-size:11px}
+.fp-magic-preparation-line input{width:75px;max-width:100%}
+.fp-roll-modifier-preview{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.fp-roll-modifier-preview .fp-modifier{padding:3px 7px;border:1px solid currentColor;border-radius:5px}
+.fp-roll-modifier-preview .positive{color:var(--fp-e)}
+.fp-roll-modifier-preview .negative{color:var(--fp-p)}
+.fp-roll-modifier-preview>small{color:var(--fp-muted)}
+#rpg-action-situation{width:100%;min-height:32px;box-sizing:border-box;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:inherit;padding:4px 6px;margin-bottom:5px}
+#rpg-action-situation:is([data-situation="vantagem"],[data-situation="absoluta"],[data-situation="extrema"]){color:var(--fp-e)}
+#rpg-action-situation:is([data-situation="desvantagem"],[data-situation="desv_absoluta"],[data-situation="sorte"]){color:var(--fp-p)}

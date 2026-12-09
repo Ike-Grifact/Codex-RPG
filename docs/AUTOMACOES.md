@@ -679,3 +679,6 @@ IMPLEMENTADO NA BRANCH: botão compacto Manter +1 usa ícone rúnico neutro de d
 
 ## 08/12/2026 — Correção de pilha e recursos da conjuração
 IMPLEMENTADO NA BRANCH: maior dado no botão de retenção, indicador de gasto de Coragem/5 e saldo de Mana, remoção do teto G6 na Inteligência mágica do jogador, exceção de até três d20 exclusivamente dessa fonte, progressão extraordinária provisória documentada. Predominância visível ao selecionar elemento e ordem ambiental→foco→Primordial entre cargas declaradas; custo obrigatório separado. Saldo explícito persistido inclusive zero; causa do relato de recarga não reproduzida no navegador. Coragem de preparação modular debitada na declaração sem novo débito na finalização. Validação isolada/sintaxe; E2E pendente. Comparador, Foundry, sustentação e efeitos específicos não revisados.
+
+## 08/12/2026 — Ficha de conjuração
+IMPLEMENTADO NA BRANCH DE PRÉVIA: controles ambientais independentes, redutor fixo limitado a um turno, prioridade ambiental/foco/Mana, prévia de modificadores fixos compartilhando a resolução, condições da ação e reorganização dos recursos. Recuperação +1 em finalização marcada de turno próprio. Validação de navegador e persistência E2E ainda pendentes; não equivale a publicação na main.
