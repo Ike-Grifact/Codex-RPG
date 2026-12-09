@@ -3425,3 +3425,11 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-magic-manifestations .fp-magic-focus-line{gap:4px}
 .fp-magic-manifestations .fp-magic-focus-name{flex:1 1 90px;font-size:11px}
 .fp-magic-manifestations .fp-magic-focus-line select{font-size:10px;max-width:100%}
+
+/* 09/12 — Cabeçalho e foco ficam na coluna de manifestações; Perícias começam na mesma altura. */
+.fp-magic-horizontal>.fp-magic-manifestations>.fp-magic-zone-heading{grid-column:1/-1;min-width:0;margin:0;padding:0 0 3px}
+.fp-magic-horizontal>.fp-magic-manifestations>.fp-magic-focus-list{grid-column:1/-1;margin:0 0 4px;min-width:0}
+.fp-magic-horizontal>.fp-magic-manifestations>.fp-magic-environment-line{grid-column:1/-1}
+.fp-magic-concentration-setup select{max-width:100%;min-width:0;color:var(--fp-text);background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:5px;padding:5px;font:inherit}
+.fp-shield-roll-shortcut{justify-self:start}
+@media(max-width:700px){.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal.fp-magic-with-skills{grid-template-columns:minmax(0,1fr)}}
