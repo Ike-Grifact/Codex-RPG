@@ -45,7 +45,7 @@
   </header>
 
   {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
-    <p>Conjuração G{{codex.castingPending.grade}} em preparação · {{codex.castingPending.turns}} turnos</p>
+    <p>Conjuração G{{codex.castingPending.grade}} em preparação · {{codex.castingPending.turns}} turnos · conclusão a critério do Narrador</p>
     {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Confirmar efeito</button>
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
@@ -398,7 +398,7 @@
        </select><small>5 esferas e 1 {{codex.resourceName}} ao finalizar.</small></label>
        {{/if}}
         {{#unless codex.prepare.hasTarget}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/unless}}
-        <label>Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}
+        <label>Condição final da ação<select data-roll-option="situation">{{#each codex.prepare.situations}}
           <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
         {{/each}}</select></label>
       </div>
@@ -424,19 +424,7 @@
          {{/if}}
          {{/unless}}
         {{#if codex.prepare.hasCombatSkill}}<label class="codex-check"><input type="checkbox" data-roll-option="combatBonus" {{#if codex.prepare.combatBonus}}checked{{/if}}> Perícia Combate: +1A (se pertinente)</label>{{/if}}
-        {{#unless codex.prepare.fixedSources}}<label class="codex-check"><input type="checkbox" data-roll-option="weightEnabled" {{#if codex.prepare.weightEnabled}}checked{{/if}}> Aplicar afinidade de peso e balanço (somente se pertinente)</label>{{/unless}}
-        {{#if codex.prepare.weightEnabled}}
-          <label>Peso do ataque<select data-roll-option="attackWeight">
-            <option value="leve" {{#if codex.prepare.attackWeightLeve}}selected{{/if}}>Leve</option>
-            <option value="medio" {{#if codex.prepare.attackWeightMedio}}selected{{/if}}>Médio</option>
-            <option value="pesado" {{#if codex.prepare.attackWeightPesado}}selected{{/if}}>Pesado</option>
-          </select></label>
-          <label>Balanço do alvo<select data-roll-option="targetWeight">
-            <option value="leve" {{#if codex.prepare.targetWeightLeve}}selected{{/if}}>Leve</option>
-            <option value="medio" {{#if codex.prepare.targetWeightMedio}}selected{{/if}}>Médio</option>
-            <option value="pesado" {{#if codex.prepare.targetWeightPesado}}selected{{/if}}>Pesado</option>
-          </select></label>
-        {{/if}}
+        {{#if codex.prepare.modeArmas}}<p class="codex-note">A condição final já deve considerar a afinidade de peso e as Perícias pertinentes, conforme adjudicação do Narrador. Não some a mesma vantagem novamente.</p>{{/if}}
       </div>
       </details>
       {{#if codex.prepare.canRepeatDisc}}<div class="codex-actions"><button type="button" data-action="repeatDiscipline" aria-pressed="{{#if codex.prepare.repeatedDiscipline}}true{{else}}false{{/if}}">{{#if codex.prepare.repeatedDiscipline}}Retirar segunda Disciplina{{else}}Adicionar segunda Disciplina{{/if}}</button></div>{{/if}}
