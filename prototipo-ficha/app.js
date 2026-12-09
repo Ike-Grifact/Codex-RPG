@@ -3482,7 +3482,7 @@ function mixedHeritageForm(){
  const cards=mixed.variants.map(id=>{
   const [origin,cost]=MIXED_ORIGINS[id],selected=chosen===id;
   return '<label class="fp-heritage-card fp-heritage-option'+(selected?' is-selected':'')+'">'+
-   '<span class="fp-heritage-option-head"><input type="radio" name="mixed-heritage" data-mixed-heritage value="'+id+'"'+(selected?' checked':'')+' aria-label="'+MIXED_HERITAGE_NAMES[id]+' · Racial '+names[origin]+' e evolução '+names[cost]+'"'><span class="fp-heritage-option-state">'+(selected?'Selecionado':'Selecionar')+'</span></span>'+
+   '<span class="fp-heritage-option-head"><input type="radio" name="mixed-heritage" data-mixed-heritage value="'+id+'"'+(selected?' checked':'')+' aria-label="'+MIXED_HERITAGE_NAMES[id]+' · Racial '+names[origin]+' e evolução '+names[cost]+'"><span class="fp-heritage-option-state">'+(selected?'Selecionado':'Selecionar')+'</span></span>'+
    '<span class="fp-heritage-origin">'+MIXED_HERITAGE_NAMES[id]+'</span>'+
    '<span class="fp-heritage-package"><span class="fp-kicker">01 · BÔNUS RACIAL</span><strong class="fp-heritage-cost-origin">'+names[origin]+'</strong>'+
    racial[origin].map(([title,detail])=>'<span class="fp-heritage-benefit"><strong>'+title+'</strong><span class="fp-heritage-detail">'+detail+'</span></span>').join("")+'</span>'+
