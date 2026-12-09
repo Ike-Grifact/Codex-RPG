@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
+import {magicMemory} from "../module/magic-interface.mjs";
 import {
  activeElementChoices,activeElements,arcaneShieldWear,concentrationDefense,concentrationPlan,concentrationStealthBonus,
  elementalMemoryCapacity,focusManaState,interruptsConcentration,magicIntelligenceDice,manaState,manifestationsFor,
@@ -184,4 +185,10 @@ test("Escudo de Psique absorve dano físico externo e conserva a integridade má
  assert.equal(interruptsConcentration(record,{damage:3}),false);
  assert.equal(interruptsConcentration(record,{damage:4}),true);
  assert.equal(interruptsConcentration(record,{life:1}),true);
+});
+
+test("a consulta de Hemomancia abre o verbete de Elemento Sangue",()=>{
+ const system=makeActor({skills:["sangue"]}).system;
+ const protocol=magicMemory(system).protocols.find(row=>row.label==="Hemomancia");
+ assert.equal(protocol?.id,"sangue");
 });

@@ -12,10 +12,12 @@ export function magicMemory(system){
   ["encantar-com-elemento","Encantar com Elemento","Declare elemento e equipamento. O Narrador valida alvo, custo e duração."],
   ["hemomancia","Hemomancia","Consulte o requisito do alvo, as marcas e o dano direto à Vida. O Narrador resolve a manobra."],
   ["transfusao-sanguinaria","Transfusão Sanguinária","Técnica de origem. Confira as marcas antes de resolver a transferência."],
- ].filter(([id])=>hasSkill(system,id==="hemomancia"?"sangue":id)).map(([id,label,note])=>({id,label,note}));
- return {protocols,capacity:elementalMemoryCapacity(system),used:elements.filter(row=>row.active&&!row.base).length,
+ ].filter(([id])=>hasSkill(system,id==="hemomancia"?"sangue":id))
+  .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
+ return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity:elementalMemoryCapacity(system),used:elements.filter(row=>row.active&&!row.base).length,
   choices:elements.filter(row=>row.eligible&&!row.base),mana:manaState(system),hasDomain:elements.some(row=>row.active),
-  records:(system.concentrations??[]).filter(record=>record.state!=="rolling")};
+  records:(system.concentrations??[]).filter(record=>record.state!=="rolling")
+   .map(record=>({...record,sustained:record.state==="active"}))};
 }
 
 export function composerView(actor,options,scene){

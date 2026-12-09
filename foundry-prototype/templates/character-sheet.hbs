@@ -43,11 +43,10 @@
     </div>
   </header>
 
-  {{#if codex.mana.max}}<p class="codex-mana"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""> Mana Primordial · {{codex.mana.available}} / {{codex.mana.max}}</p>{{/if}}
   {{#with codex.magicMemory}}
-  {{#if hasDomain}}
+  {{#if visible}}
     <details class="codex-block codex-magic-vault" data-sync="magic-vault">
-      <summary>Domínio Mágico · {{mana.available}}/{{mana.max}} Mana Primordial{{#if mana.held}} · {{mana.held}} comprometida{{/if}}</summary>
+      <summary>{{#if hasDomain}}Domínio Mágico · {{mana.available}}/{{mana.max}} Mana Primordial{{#if mana.held}} · {{mana.held}} comprometida{{/if}}{{else}}Técnicas elementais{{/if}}</summary>
       {{#if choices.length}}
       <p>Elementos ativos · {{used}}/{{capacity}} · Psique tem espaço próprio</p>
       <div class="codex-magic-elements">
@@ -55,26 +54,26 @@
       </div>
       {{#if @root.codex.isOwner}}<button type="button" data-action="applyMagicMemory">Salvar elementos ativos</button>{{/if}}
       {{/if}}
-      {{#if @root.codex.isGM}}<button type="button" data-action="editEnvironment">Ambiente da cena</button>{{/if}}
+      {{#if hasDomain}}{{#if @root.codex.isGM}}<button type="button" data-action="editEnvironment">Ambiente da cena</button>{{/if}}{{/if}}
       {{#each protocols}}<details data-sync="magic-protocol-{{id}}" class="codex-magic-record">
         <summary>{{label}}</summary><p>{{note}}</p>
         <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
       </details>{{/each}}
       {{#each records}}
-        <div class="codex-magic-record"><strong>{{name}}</strong>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
+        <div class="codex-magic-record"><strong>{{name}}</strong><span>{{#if sustained}}Sustentado{{else}}Aguardando efetivação{{/if}}</span>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
           {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
           {{#each foci}}<span>{{name}} · {{amount}} Mana Elemental comprometida</span>{{/each}}
           {{#if effects}}<small>{{effects}}</small>{{/if}}
-          {{#if @root.codex.isGM}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}
+          {{#if sustained}}{{#if @root.codex.isGM}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
         </div>
       {{/each}}
     </details>
   {{/if}}
   {{/with}}
   {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
-    <p>Conjuração · Nv. {{codex.castingPending.grade}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos</p>
+    <p>Conjuração · Nv. {{codex.castingPending.grade}}{{#if codex.castingPending.turns}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos{{else}} · Aguardando confirmação{{/if}}</p>
     {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
-    {{#if codex.castingPending.manualClock}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}
+    {{#if codex.castingPending.turns}}{{#if codex.castingPending.manualClock}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}{{/if}}
     {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" {{#if codex.castingPending.manualClock}}data-scene-time="true"{{/if}}>Confirmar efeito</button>
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}

@@ -17,7 +17,7 @@ import {confirmPurchase,formatLoad,loadCaption,renderPurchasePreview} from "./tr
 import {openSkillDefinition} from "./compendium-data.mjs";
 import {iconPath,skillIconId} from "./iconography.mjs";
 import {raceName,allOwnedSkills,hasSkill,racialBand,racialGrants,skillNameFor,isRuna} from "./races.mjs";
-import {magicIntelligenceDice,focusElement,manaState,castingProgress,castingUsesCombat,activeElements} from "./conjuration.mjs";
+import {magicIntelligenceDice,focusElement,castingProgress,castingUsesCombat,activeElements} from "./conjuration.mjs";
 import {prepareCombatAction,selectionOptions,changeRollSource} from "./combat-action.mjs";
 import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
 import {historicalBardNames} from "./bard.mjs";
@@ -206,7 +206,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
-    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,mana:manaState(s),magicMemory:!attributesOnly?magicMemory(s):null,resourceName,
+    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s):null,resourceName,
    courageSpent:spentInRound(actor,game.combat),inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,

@@ -27,4 +27,47 @@ A versão 0.2.1.36 partiu de `e15a7319`, a revisão mais recente da branch local
 - **Linhagens.** Aço Arcano, Essência Primordial, Aço Carmesim e Essência Sanguinária no criador e no Codex Genético. Fichas novas usam 15 XP e compras explícitas de Grau. Humanoides Monstros podem escolher os benefícios raciais e mantêm a tabela extraordinária.
 - **Resolução do Narrador.** A distribuição dos efeitos de Ambidestria continua manual. Encantar com Elemento, Hemomancia e Transfusão Sanguinária têm consulta no painel mágico, com os parâmetros em revisão indicados. Resistências elementais e manifestações especiais que dependem de geometria, condições narrativas, concentração concorrente ou regras de custo em revisão continuam sob adjudicação. O sistema não cria automaticamente uma ficha de invocação.
 
-Referências oficiais: [SRD atual](https://github.com/Ike-Grifact/Codex-RPG/blob/10ffc911ad8772d07dc07515587ae281762b44eb/docs/SRD-ATUAL.md) · [Criador do site](https://github.com/Ike-Grifact/Codex-RPG/blob/10ffc911ad8772d07dc07515587ae281762b44eb/prototipo-ficha/app.js) · [PR #305](https://github.com/Ike-Grifact/Codex-RPG/pull/305)
+### Referências oficiais
+
+[SRD atual](https://github.com/Ike-Grifact/Codex-RPG/blob/10ffc911ad8772d07dc07515587ae281762b44eb/docs/SRD-ATUAL.md) · [Criador do site](https://github.com/Ike-Grifact/Codex-RPG/blob/10ffc911ad8772d07dc07515587ae281762b44eb/prototipo-ficha/app.js) · [PR #305](https://github.com/Ike-Grifact/Codex-RPG/pull/305)
+
+## Verificação no Foundry v14
+
+Ambiente isolado `codex-qa`, Core 14.367, sistema 0.2.1.36, sem migração de mundos reais durante os testes.
+
+| Cenários do pedido | Resultado observado |
+| --- | --- |
+| 1, 3, 22–23 e 30 · criação, heranças e fichas | Criador concluiu um Arcano em 15 XP, com Inteligência G1 adquirida por 0 XP. As quatro heranças e os benefícios nos dois tipos humanoides foram verificados. O criador usou cartões empilhados e seleção por toque em 420 px. O aviso nativo de resolução do Foundry continua visível. |
+| 5–9 e 19–21 · machado, arco, arma de fogo, crítico e dano | O Machado Barbado consumiu o custo na declaração. Cortante, Integridade, Vida e Temor foram conferidos no token desvinculado. Arco Longo consumiu um único projétil do tipo escolhido, Revólver usou sua reserva e o crítico recuperou Coragem uma vez. A DE do alvo permaneceu reservada. |
+| 10–17 · conjuração | Pulso, Mentalismo e Ilusão passaram por rolagem e chat. O elemento ausente bloqueou a ação sem acesso; o foco permitiu executar. Predominância e Primordial produziram efeitos distintos. Foram conferidos Mana comprometida, Escudo Arcano, interrupção e confirmação depois de dois turnos reais do rastreador. |
+| 29 · documento sintético | Impacto e recibo persistiram no token desvinculado. A ficha-base conservou a Vida, Integridade, estado e Temor iniciais. |
+| Catálogo e pacote | 100 equipamentos e 118 Perícias nos compêndios. O mundo isolado abriu o pacote e carregou os ícones oficiais de Kit de Alquimia e Revólver. Seis templates do pacote final compilados pelo Handlebars instalado com o Foundry. |
+
+### Capturas do mundo de QA
+
+[Heranças](../../foundry-v14-qa/runner/v02136-herancas-humano-arcano.png) · [Tela de 420 px](../../foundry-v14-qa/runner/v02136-herancas-celular-420.png) · [Ataque](../../foundry-v14-qa/runner/v02136-martial-preparo-cortante.png) · [Crítico](../../foundry-v14-qa/runner/v02136-martial-cartas-critico.png) · [Compositor elemental](../../foundry-v14-qa/output/0.2.1.36-magic-qa/04-fogo-elemento-primordial.png) · [Turnos](../../foundry-v14-qa/runner/v02136-turnos.png)
+
+### Retomada, permissões e Ambidestria
+
+- Cenários 2, 4, 8, 18 e 22–30. Dois clientes reais de teste autenticados como Narrador e jogador. O jogador rolou desarmado, reteve um dado e recarregou seu cliente. As faces e a seleção persistiram. Enviar duas confirmações produziu uma mensagem. O cliente do jogador usou o modo nativo sem mapa para evitar uma espera do navegador de testes durante a preparação da cena.
+- O Narrador abriu uma ficha histórica após a migração da cópia. Humanoide e Humanoide Monstro rolaram com Disciplina e Atributo. O monstro extraordinário rolou só Atributos. O exemplo AGI3, VIG3 e FOR1 mostrou DE 5 e Vida 7.
+- Na simulação de falha de publicação dentro do Foundry, a ação ficou recuperável e a tentativa seguinte publicou uma vez. O teste também verificou o vínculo dos dois tipos de token e a recusa ao jogar por ficha de outro proprietário.
+- Uma Perícia de armas de peso diferente bloqueou a característica. A combinação de ataque e conjuração registrou uma única pilha e debitou a Mana uma vez. A distribuição dos efeitos ficou sob decisão do Narrador conforme a regra vigente.
+- A preparação de ataque renderizou em 490 px. O criador já havia sido verificado em 420 px. O Core do Foundry avisa que a janela está abaixo da sua resolução mínima.
+
+### Logs locais
+
+[multicliente](../../foundry-v14-qa/runner/v02136-multicliente-resultado.json) · [combate](../../foundry-v14-qa/runner/v02136-martial-resultado.json) · [conjuração](../../foundry-v14-qa/runner/v02136-magic-retest.log) · [criação](../../foundry-v14-qa/runner/v02136-herancas-resultado.json)
+
+## Instalação portátil
+
+O Foundry portátil foi encerrado e a User Data confirmada em `F:/FoundryVTT-WindowsPortable-14.364`. O instalador validou o ID `codex-rpg-foundry`, substituiu 0.2.1.35 por 0.2.1.36 e conferiu o pacote e as entradas pessoais. A auditoria de antes e depois comparou 1.918 entradas em `Data/worlds`, 4 em `Config` e o diretório `storage` usando SHA-256. Os dados de mundos só foram copiados para backup. O Foundry 14.367 reabriu no Setup e registrou 0.2.1.36.
+
+- [Backup do sistema 0.2.1.35](F:/FoundryVTT-WindowsPortable-14.364/Backups/codex-rpg-system-installer/2026-12-09T22-45-53-654Z-VQuvcb/codex-rpg-foundry)
+- [Backup dos mundos e da configuração](F:/FoundryVTT-WindowsPortable-14.364/Backups/codex-worlds-pre-v02136-20261209-194432)
+
+### Suíte final
+
+Node.js 24.16.0 executou todos os arquivos em `foundry-prototype/tests/*.test.mjs`. Foram 168 testes aprovados, sem falhas ou casos ignorados. A suíte cobre a composição, as tabelas de dados, os compêndios, a idempotência e a atualização do sistema com backup. [Saída da suíte](../../foundry-v14-qa/runner/v02136-unit-confirmed.txt)
+
+A revisão de interface reuniu o saldo de Mana no painel Domínio Mágico, distinguiu preparação de sustentação e encaminhou a consulta de Hemomancia ao verbete de Elemento Sangue. As capturas foram feitas no mundo isolado. Todas as verificações da revisão do site usam a main do repositório oficial fixada em `10ffc911`.
