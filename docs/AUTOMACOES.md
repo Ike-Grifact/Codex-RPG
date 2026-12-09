@@ -798,3 +798,7 @@ Preferência autoral de interface: clicar na Perícia de Armas correspondente à
 
 ## 09/12/2026 — Cards explicativos da herança
 **IMPLEMENTADO:** seletor por origem racial e dois cards independentes para benefícios e evolução. Antes da escolha, comparam as opções; após escolha, exibem somente a herança selecionada e a evolução oposta, com resultado explícito. IDs, custos e guardas preservados. CSS usa as variáveis do tema e empilha os cards em telas estreitas. **Validação isolada:** 30 verificações de HTML gerado pelas funções reais, seleção, benefícios, custos, resumo, guardas, sintaxe, cache e declaração responsiva. Sem teste visual/E2E em navegador; sem alterar Foundry.
+
+
+## 09/12/2026 — Escolha direta por cards de herança
+**IMPLEMENTADO:** dois cards com opções completas, selecionáveis por toda a superfície (radio nativo), sem seletor suspenso. Mantém ambas as opções visíveis, destaque da escolhida, navegação por teclado e bloqueio de avanço pendente. Preserva IDs, custos e efeitos. **Validação isolada:** 31 verificações de HTML gerado, seleção exclusiva, conteúdo das quatro combinações, guardas, CSS responsivo, foco, cache e sintaxe. Interação visual/E2E em navegador e publicação não verificadas. Foundry não alterado.
