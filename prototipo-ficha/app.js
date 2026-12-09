@@ -2135,13 +2135,17 @@ function weaponCharacteristicSkill(item){
  if(projectileFamily(item)||(item.properties||[]).includes("À Distância"))return "armas-longo-alcance";
  return {leve:"armas-leves",medio:"armas-medias",pesado:"armas-pesadas"}[equipmentWeight(item)]||"";
 }
+function weaponEffectCandidates(item){
+ if(!item||item.type!=="arma"||projectileFamily(item))return [];
+ return [...new Set(item.properties||[])].filter(x=>ACTIVE_PROPERTIES.has(x)&&x!=="Envenenar"&&!(item.firearm&&x==="Perfurante")&&(x!=="Cravar"||!item.firearm&&["medio","pesado"].includes(equipmentWeight(item))));
+}
 function weaponCharacteristicOptions(plan=draft,s=state){
  if(plan.mode!=="armas"||plan.shieldRaise||plan.shieldThrowId||plan.maosLeves||plan.asura||plan.sphereShot)return [];
  const item=s.items.find(x=>x.id===plan.equipmentId&&x.equipped&&x.type==="arma");
  if(!item||projectileFamily(item))return [];
  const skill=weaponCharacteristicSkill(item);
  if(!skill||!ownsSkill(skill,s)||skillReq(skill,s))return [];
- return [...new Set(item.properties||[])].filter(x=>ACTIVE_PROPERTIES.has(x)&&x!=="Envenenar"&&!(item.firearm&&x==="Perfurante")&&(x!=="Cravar"||!item.firearm&&["medio","pesado"].includes(equipmentWeight(item))));
+ return weaponEffectCandidates(item);
 }
 function weaponCharacteristicCost(plan=draft,s=state){
  if(!plan.characteristic||!weaponCharacteristicOptions(plan,s).includes(plan.characteristic))return 0;
@@ -5976,6 +5980,16 @@ function renderSourceRollControls(){
  const extra=!!draft.extraKeep,spiritual=isSpiritualStrike(draft);
  root.innerHTML='<button type="button" class="fp-secondary fp-roll-tool" data-action="source-extra-keep" aria-pressed="'+extra+'"'+(locked||spiritual||keepLimit(false)===keepLimit(true)||(!extra&&state.courage<1)?' disabled':'')+' title="Manter um dado adicional por 1 Coragem">'+codexIcon("status-coragem")+' <span>Manter +1</span><small>1</small></button>';
 }
+function weaponEffectButtons(item,plan=draft,s=state){
+ const options=weaponCharacteristicOptions(plan,s),candidates=weaponEffectCandidates(item),skill=weaponCharacteristicSkill(item),skillName=SKILLS.find(x=>x[0]===skill)?.[1]||"Perícia de Armas correspondente";
+ const cost=weaponMasteryCanActivate(item,s)?0:1;
+ const reason=!skill?"Sem habilitação de arma correspondente.":!ownsSkill(skill,s)?"Adquira "+skillName+" para ativar.":skillReq(skill,s)||"Indisponível nesta ação.";
+ return '<section class="fp-weapon-effect-preparation" aria-label="Ativar característica da arma"><strong>Ativar efeito da arma</strong>'+
+ (candidates.length?'<div class="fp-weapon-effect-buttons">'+candidates.map(x=>{
+  const active=plan.characteristic===x,enabled=options.includes(x);
+  return '<button type="button" class="fp-secondary fp-weapon-effect-button'+(active?' is-selected':'')+'" data-action="weapon-effect-toggle" data-id="'+esc(x)+'" aria-pressed="'+active+'"'+(!enabled?' disabled title="'+esc(reason)+'"':"")+'><span>'+esc(x)+'</span><small>'+ (active?'✓ · ':"")+cost+' '+(cost===1?'Coragem':'Coragem · Especialização')+'</small></button>';
+ }).join("")+'</div>'+(options.length?'<small>'+ (plan.characteristic?'Efeito declarado; toque novamente para desativar.':'Toque no efeito para declarar antes de rolar.')+' O efeito aplica-se no acerto.</small>':'<small>'+esc(reason)+'</small>'):'<small>Esta arma não possui característica ativa disponível neste rolador.</small>')+'</section>';
+}
 function renderComposer(){
  const box=$("composer-content"),stat=$("composer-status"),contextual=$("rpg-contextual-roll");
  if(contextual){contextual.hidden=true;contextual.innerHTML="";}
@@ -6079,14 +6093,14 @@ function renderComposer(){
  (!compactPlayer&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div>'+(!compactPlayer&&checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
  if(compactPlayer&&contextual){const content=shotFields+thrownControl+strengthBlessingControl;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
- const weaponEffects=weaponCharacteristicOptions(),weaponEffectMarkup=compactPlayer&&draft.mode==="armas"&&selectedItem?.type==="arma"&&!projectileFamily(selectedItem)&&!draft.shieldRaise&&!draft.shieldThrowId?'<div class="fp-weapon-effect-preparation"><strong>Característica da arma</strong>'+(weaponEffects.length?select("characteristic",[["","Não ativar"],...weaponEffects.map(x=>[x,x+" · "+(weaponMasteryCanActivate(selectedItem,state)?"0":"1")+" Coragem"])],draft.characteristic):'<small>Nenhuma característica ativa habilitada para esta arma.</small>')+(draft.characteristic?'<small>Declarada antes da rolagem; aplica-se no acerto.</small>':"")+'</div>':"";
+ const weaponEffectMarkup=compactPlayer&&draft.mode==="armas"&&selectedItem?.type==="arma"&&!projectileFamily(selectedItem)&&!draft.shieldRaise&&!draft.shieldThrowId?weaponEffectButtons(selectedItem):"";
 
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
  const elevationGuide=viewMode==="sheet"&&!NPC_MODE?'<div class="fp-elevation-guide">'+(elevated?'<span><strong>'+esc(label(elevated.group,elevated.key))+' +1 Grau</strong> · 1 Coragem nesta rolagem</span><button type="button" class="fp-secondary" data-action="preview-elevate" data-id="'+esc(key(elevated))+'">Cancelar</button>':'<span><strong>Elevar +1G</strong> · selecione uma Aptidão da combinação e use ↑ +1G por 1 Coragem.</span>')+'</div>':"";
  const poolHTML='<div class="fp-preview-heading"><strong>'+(compactPlayer?"Dados":"Prévia dos dados")+'</strong>'+(compactPlayer?compactCourageControls(pool):"")+'</div>'+(viewMode==="sheet"?"":'<p class="fp-preview-hint">Toque em um dado para elevar sua fonte em 1 Grau.</p>')+'<div class="fp-pill-row fp-preview-dice">'+previewDiceMarkup(pool)+'</div>'+(viewMode==="sheet"?"":elevationGuide)+rollModifierMarkup();
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
- const actionSituation=compactPlayer?'<div class="fp-roll-situation"><label for="fp-roll-action-situation"><strong>Condição da rolagem</strong></label><select id="fp-roll-action-situation" data-option="situation" data-situation="'+esc(draft.situation)+'" aria-label="Condição da rolagem">'+Object.entries(SITUATIONS).map(([k,v])=>'<option value="'+k+'"'+(draft.situation===k?' selected':'')+'>'+esc(v[0])+'</option>').join("")+'</select><small>Declare com o Narrador. A arma não determina esta condição automaticamente.</small></div>':"";
+ const actionSituation=compactPlayer?'<div class="fp-roll-situation"><label for="fp-roll-action-situation"><strong>Condição da rolagem</strong></label><select id="fp-roll-action-situation" data-option="situation" data-situation="'+esc(draft.situation)+'" aria-label="Condição da rolagem">'+Object.entries(SITUATIONS).map(([k,v])=>'<option value="'+k+'"'+(draft.situation===k?' selected':'')+'>'+esc(v[0])+'</option>').join("")+'</select><small>Declare a condição final com o Narrador, considerando a afinidade da arma com o alvo e as Perícias. Não é necessário informar o peso do alvo.</small></div>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
  actionSituation+options+weaponEffectMarkup+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
 
@@ -7574,6 +7588,11 @@ function onClick(event){
   break;
  }
  case "clear":draft=freshDraft();renderSources();renderComposer();break;
+ case "weapon-effect-toggle":{
+  if(state.pending||editMode||!weaponCharacteristicOptions().includes(id))break;
+  draft.characteristic=draft.characteristic===id?"":id;
+  renderComposer();break;
+ }
  case "roll":roll();break;
  case "wizard-vt-allocate":
  case "trade-allocate":{
