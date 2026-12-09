@@ -952,7 +952,7 @@ Os Híbridos, ou meios-humanos de sangue, surgiram artificialmente por magia e m
 
 ### Heranças mistas
 
-Ao criar um Humano Arcano ou Humano Híbrido, selecione primeiro a raça na etapa Identidade. Antes de desenvolver seus Atributos, escolha o bônus racial de uma das duas origens. O criador apresenta separadamente o bônus racial e a evolução de XP, herdada automaticamente da outra origem, incluindo descontos e custos elevados. Compare os dois cards antes de continuar. Não acumule dois pacotes raciais nem duas tabelas de XP. A escolha não concede Graus ou Perícias comuns automaticamente. Longevidade, reprodução e os efeitos mecânicos do implante da Pedra da Alma nas linhagens mistas estão em revisão; o implante não concede Mana, um item de foco utilizável, imunidades ou imortalidade automaticamente.
+Ao criar um Humano Arcano ou Humano Híbrido, selecione primeiro a raça na etapa Identidade. Antes de desenvolver seus Atributos, selecione um dos dois cards de herança no criador. Cada card apresenta uma combinação completa: o bônus racial de uma origem e a evolução de XP da outra, incluindo descontos e custos elevados. Compare as duas opções e clique no card desejado antes de continuar. Não acumule dois pacotes raciais nem duas tabelas de XP. A escolha não concede Graus ou Perícias comuns automaticamente. Longevidade, reprodução e os efeitos mecânicos do implante da Pedra da Alma nas linhagens mistas estão em revisão; o implante não concede Mana, um item de foco utilizável, imunidades ou imortalidade automaticamente.
 
 | Linhagem | Benefícios raciais | Tabela de XP |
 |---|---|---|
