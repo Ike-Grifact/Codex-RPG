@@ -53,7 +53,7 @@ export const isHumanoidKind=kind=>kind==="humanoide"||kind==="humanoide-monstro"
 const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
 const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
 const costOrigin=s=>MIXED_ORIGINS[s?.race]?.[1]||s?.race;
-export const RACE_LABELS=Object.freeze({"humano":"Humano","lucker_sangue":"Lucker de Sangue","lucker_puro":"Lucker Puro","runa_espinhos":"Runa Espinhos","arcano_humano":"Humano Arcano — racial humana / XP Lucker Puro","arcano_lucker":"Humano Arcano — racial Lucker Puro / XP humano","hibrido_humano":"Humano Híbrido — racial humana / XP Lucker de Sangue","hibrido_sangue":"Humano Híbrido — racial Lucker de Sangue / XP humano"});
+export const RACE_LABELS=Object.freeze({"humano":"Humano","lucker_sangue":"Lucker de Sangue","lucker_puro":"Lucker Puro","runa_espinhos":"Runa Espinhos","arcano_humano":"Humano Arcano — Aço Arcano · racial humana / XP Lucker Puro","arcano_lucker":"Humano Arcano — Essência Primordial · racial Lucker Puro / XP humano","hibrido_humano":"Humano Híbrido — Aço Carmesim · racial humana / XP Lucker de Sangue","hibrido_sangue":"Humano Híbrido — Essência Sanguinária · racial Lucker de Sangue / XP humano"});
 export {racialOrigin,costOrigin};
 export const monsterAttributeCost=kind=>kind==="monstro"||kind==="humanoide-monstro";
 // As tabelas de Aprendizes da ficha atual são aplicadas somente a humanoides comuns.
