@@ -3545,3 +3545,18 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-heritage-result{padding:12px 15px;border:1px solid var(--fp-stroke);border-left:3px solid var(--fp-gold);border-radius:8px;background:var(--fp-raised)}
 .fp-heritage-result strong{color:var(--fp-gold);font-size:13px}
 @media(max-width:700px){.fp-heritage-cards{grid-template-columns:1fr}.fp-heritage-card{padding:12px}}
+
+/* Cada opção de herança é uma combinação completa, selecionável em toda a superfície. */
+.fp-heritage-option{cursor:pointer;position:relative;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.fp-heritage-option:hover{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-heritage-option.is-selected,.fp-heritage-option:has(input:checked){border-color:var(--fp-gold);box-shadow:0 0 0 1px var(--fp-gold) inset;background:var(--fp-raised)}
+.fp-heritage-option:focus-within{outline:2px solid var(--fp-gold);outline-offset:3px}
+.fp-heritage-option-head{display:flex;align-items:center;gap:8px;color:var(--fp-muted);font-size:12px;font-weight:600}
+.fp-heritage-option-head input[type=radio]{flex:0 0 auto;width:17px;height:17px;margin:0;accent-color:var(--fp-gold);cursor:pointer}
+.fp-heritage-option.is-selected .fp-heritage-option-state{color:var(--fp-gold)}
+.fp-heritage-origin{font:normal 21px/1.25 Georgia,serif;color:var(--fp-gold)}
+.fp-heritage-option .fp-heritage-package{display:grid;gap:9px}
+.fp-heritage-option .fp-heritage-package+.fp-heritage-package{margin-top:auto;padding-top:12px;border-top:1px solid var(--fp-stroke)}
+.fp-heritage-detail{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:var(--fp-text)}
+.fp-heritage-cost-origin{font-size:14px;color:var(--fp-text)}
+@media(prefers-reduced-motion:reduce){.fp-heritage-option{transition:none}}
