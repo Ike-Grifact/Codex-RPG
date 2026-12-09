@@ -3502,3 +3502,12 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-weapon-effect-preparation{display:grid;gap:5px;margin:8px 0;font-size:13px}.fp-weapon-effect-preparation small{font-size:12px;color:var(--fp-muted)}
 .fp-rpg-layout .fp-roll-resource-summary>span>small{font-size:11px}.fp-rpg-layout .fp-rpg-weapon-head{font-size:11px}.fp-rpg-layout .fp-rpg-weapon-meta{font-size:12px}.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{font-size:10px}.fp-rpg-layout #attribute-list .fp-src-title{font-size:12px}
 .fp-blood-dialog{width:min(660px,calc(100vw - 28px))}.fp-blood-dialog .fp-hemo-panel{margin-top:10px}.fp-blood-dialog[hidden],.fp-blood-dialog [hidden]{display:none!important}.fp-blood-open{font-size:12px;white-space:normal}
+
+/* Condição da ação: sempre visível antes de rolar, inclusive no painel móvel. */
+.fp-rpg-layout #rpg-roll-panel .fp-roll-situation{display:grid;gap:5px;margin:8px 0 10px;padding:8px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep);font-size:13px}
+.fp-roll-situation label{color:var(--fp-gold)}
+.fp-rpg-layout #rpg-roll-panel #fp-roll-action-situation{min-height:40px;width:100%;font-size:14px}
+#fp-roll-action-situation:is([data-situation="vantagem"],[data-situation="absoluta"],[data-situation="extrema"]){color:var(--fp-e);border-color:var(--fp-e)}
+#fp-roll-action-situation:is([data-situation="desvantagem"],[data-situation="desv_absoluta"],[data-situation="sorte"]){color:var(--fp-p);border-color:var(--fp-p)}
+.fp-roll-situation small,.fp-roll-modifier-sources{color:var(--fp-muted);font-size:11px;line-height:1.45}
+.fp-roll-modifier-sources{display:grid;gap:2px;flex-basis:100%;padding-top:3px}
