@@ -3511,3 +3511,10 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 #fp-roll-action-situation:is([data-situation="desvantagem"],[data-situation="desv_absoluta"],[data-situation="sorte"]){color:var(--fp-p);border-color:var(--fp-p)}
 .fp-roll-situation small,.fp-roll-modifier-sources{color:var(--fp-muted);font-size:11px;line-height:1.45}
 .fp-roll-modifier-sources{display:grid;gap:2px;flex-basis:100%;padding-top:3px}
+
+/* Ativação de características antes dos dados, sem seletor de peso. */
+.fp-weapon-effect-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.fp-weapon-effect-buttons .fp-weapon-effect-button{display:grid;gap:2px;text-align:left;padding:7px 10px;min-height:42px;flex:1 1 120px;max-width:100%;font-size:13px;border:1px solid var(--fp-stroke);border-radius:7px}
+.fp-weapon-effect-buttons .fp-weapon-effect-button.is-selected{border-color:var(--fp-gold);color:var(--fp-gold);box-shadow:0 0 0 1px var(--fp-gold) inset}
+.fp-weapon-effect-buttons .fp-weapon-effect-button:disabled{opacity:.55;cursor:not-allowed}
+.fp-weapon-effect-buttons .fp-weapon-effect-button small{font-size:11px;line-height:1.25;color:var(--fp-muted)}
