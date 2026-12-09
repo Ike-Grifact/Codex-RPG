@@ -794,3 +794,7 @@ Preferência autoral de interface: clicar na Perícia de Armas correspondente à
 
 ## 09/12/2026 — Seletor de raça e herança em Identidade
 **IMPLEMENTADO:** menu do criador com seis raças, Humano Arcano/Humano Híbrido separados da escolha de herança. A escolha pendente é persistida no rascunho, sem alterar a raça efetiva até a confirmação. Bloqueio de avanço guiado/avançado e conclusão enquanto pendente. IDs antigos e compras preservados. Nomes de variantes atualizados no editor direto de conflitos. **Validação isolada:** 32 verificações das funções de seleção, troca, benefícios, custos, nomes, cancelamento e reabertura da herança; sintaxe e guardas de avanço conferidas. Teste visual e E2E de persistência no navegador não executados.
+
+
+## 09/12/2026 — Cards explicativos da herança
+**IMPLEMENTADO:** seletor por origem racial e dois cards independentes para benefícios e evolução. Antes da escolha, comparam as opções; após escolha, exibem somente a herança selecionada e a evolução oposta, com resultado explícito. IDs, custos e guardas preservados. CSS usa as variáveis do tema e empilha os cards em telas estreitas. **Validação isolada:** 30 verificações de HTML gerado pelas funções reais, seleção, benefícios, custos, resumo, guardas, sintaxe, cache e declaração responsiva. Sem teste visual/E2E em navegador; sem alterar Foundry.
