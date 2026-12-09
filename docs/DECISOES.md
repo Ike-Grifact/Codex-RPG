@@ -772,3 +772,7 @@ DEFINIDO — solicitação autoral: limitar ícone do foco; consulta de efeito p
 
 ## 09/12/2026 — Identidade e herança das linhagens humanas mistas
 **DEFINIDO — decisão autoral:** os nomes no seletor de raça e na ficha são Humano Arcano e Humano Híbrido. Escolher primeiro a raça e, ainda em Identidade, escolher benefícios raciais de uma origem e evolução (tabela de XP completa) da outra. Bloquear avanço aos Atributos enquanto a herança não for escolhida, tanto no modo guiado quanto no avançado. Os quatro IDs internos existentes (`arcano_humano`, `arcano_lucker`, `hibrido_humano`, `hibrido_sangue`) permanecem para compatibilidade; fichas antigas mantêm a herança escolhida. Não alterar efeitos, custos, regras monstruosas ou Foundry.
+
+
+## 09/12/2026 — Cards de herança racial e evolução
+**DEFINIDO — apresentação aprovada pelo autor:** seletor simples da origem do bônus racial, com cards separados de benefícios e evolução de XP, comparáveis antes da escolha e atualizados após ela. Resultado explícito e bloqueio de avanço enquanto pendente. Sem mudança de regra, custos, IDs, poderes raciais ou Foundry.
