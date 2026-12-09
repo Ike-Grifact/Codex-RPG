@@ -665,3 +665,6 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 09/12/2026 — Identidade e herança das linhagens humanas mistas
 **DEFINIDO — decisão autoral:** os nomes no seletor de raça e na ficha são Humano Arcano e Humano Híbrido. Escolher primeiro a raça e, ainda em Identidade, escolher benefícios raciais de uma origem e evolução (tabela de XP completa) da outra. Bloquear avanço aos Atributos enquanto a herança não for escolhida, tanto no modo guiado quanto no avançado. Os quatro IDs internos existentes (`arcano_humano`, `arcano_lucker`, `hibrido_humano`, `hibrido_sangue`) permanecem para compatibilidade; fichas antigas mantêm a herança escolhida. Não alterar efeitos, custos, regras monstruosas ou Foundry.
+
+## 09/12/2026 — Nomes das heranças mistas
+**DEFINIDO — nomenclatura aprovada pelo autor em 09/12/2026:** Humano Arcano: Aço Arcano (`arcano_humano`, racial humana e XP Lucker Puro) ou Essência Primordial (`arcano_lucker`, racial Lucker Puro e XP humano). Humano Híbrido: Aço Carmesim (`hibrido_humano`, racial humana e XP Lucker de Sangue) ou Essência Sanguinária (`hibrido_sangue`, racial Lucker de Sangue e XP humano). São nomes de heranças, não novas raças, classes ou profissões. Substituem os títulos genéricos dos cards; IDs, custos, efeitos e requisitos permanecem.
