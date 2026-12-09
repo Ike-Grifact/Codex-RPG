@@ -691,3 +691,6 @@ IMPLEMENTADO na branch de prévia: seletor ambiental, foco filtrado, Perícias a
 
 ## 08/12/2026 — Consulta e arranjo de sessão
 IMPLEMENTADO na branch: ícone de foco com classe base e limite físico de 19 px; consulta clicável por manifestação usando as tabelas de livro.html; ambiente abaixo da legenda; passivas em Minhas Perícias; condições e efeitos à esquerda; caixa de recuperação removida, automação existente preservada. E2E atualizado; validação visual e implantação a conferir.
+
+## 08/12/2026 — Seleção direta e rastreabilidade
+IMPLEMENTADO na branch: Elementos ativos ao lado da Mana, botões imediatos, persistência no campo memorizedElements, conjuração filtrada e registro de elementos ativos nas novas rolagens modulares. Removido diálogo de confirmação, não a exigência de descanso na regra. Navegação de abas sem animação para evitar deslocamento residual observado pelo E2E 48201314713. Testes isolados e de interface atualizados; validação completa a conferir.

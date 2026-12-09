@@ -3533,23 +3533,25 @@ function magicKnownElements(s=state){
 }
 function elementalMemoryMarkup(){
  const learned=learnedElementSkills(),eligible=eligibleElementSkills(),memorized=memorizedElementSkills(),ready=magicKnownElements();
- if(!learned.length)return "";
- const selected=new Set(memorized.map(([id])=>id)),legacy=state.memorizedElements==null;
+ if(!learned.length&&!ready.length)return "";
+ const selected=new Set(memorized.map(([id])=>id)),grade=Number(state.attributes?.inteligencia)||0;
  const rows=learned.map(([id,name])=>{
-  const qualified=eligible.some(([key])=>key===id);
-  return '<label class="fp-element-memory-choice">'+codexSkillIcon(id)+'<span><b>'+esc(name)+'</b><small>'+esc(qualified?(selected.has(id)?"Memorizado":"Aprendido · não memorizado"):"Requisitos não atendidos")+'</small></span><input type="checkbox" data-memory-element value="'+esc(id)+'"'+(selected.has(id)?' checked':'')+(!qualified||state.pending||editMode?' disabled':'')+'></label>';
+  const qualified=eligible.some(([key])=>key===id),active=selected.has(id);
+  return '<button type="button" class="fp-active-element-choice'+(active?' is-active':'')+'" data-action="toggle-active-element" data-id="'+esc(id)+'" aria-pressed="'+active+'" aria-label="'+esc(name+(active?' · desativar':' · ativar'))+'" title="'+esc(qualified?(active?'Desativar '+name:'Ativar '+name):'Requisitos não atendidos')+'"'+(!qualified||state.pending||editMode?' disabled':'')+'><span class="fp-active-element-icon">'+codexSkillIcon(id)+'</span><span>'+esc(name)+'</span></button>';
  }).join("");
- return '<summary><span>Memorização elemental</span><small>'+memorized.length+'/'+eligible.length+' habilitados memorizados</small></summary><div class="fp-element-memory-body"><p>Selecione dentre os elementos aprendidos e confirme somente após concluir um descanso longo válido. Psique é o elemento base e não ocupa a seleção adicional. A troca não altera as Perícias adquiridas, os requisitos nem o XP.</p>'+
- (legacy?'<p class="fp-caption">Seleção inicial ainda não registrada: os elementos habilitados existentes permanecem disponíveis até a primeira confirmação.</p>':'')+
- '<div class="fp-element-memory-list">'+rows+'</div><p class="fp-caption"><strong>Em revisão:</strong> capacidade de memorização por Inteligência (referência em estudo: até quatro adicionais no G6). Respeite a capacidade acordada com o Narrador. Não confundir com Elementalista/Magus, que limitam os elementos na mesma conjuração.</p>'+
- '<button type="button" class="fp-secondary" data-action="elemental-long-rest"'+(state.pending||editMode?' disabled':'')+'>Confirmar seleção após descanso longo</button><small>Este registro não recupera Vida, Coragem ou Mana automaticamente.</small></div>';
+ const base=ready.some(([id])=>id==="psiquico")?'<span class="fp-active-element-choice is-base" title="Psique é o elemento base e não ocupa a capacidade adicional"><span class="fp-active-element-icon">'+codexSkillIcon("psiquico")+'</span><span>Psique</span><small>Base</small></span>':"";
+ return '<summary aria-label="Elementos ativos · '+memorized.length+' de '+eligible.length+' adicionais habilitados"><span>Elementos ativos</span><small>'+memorized.length+'/'+eligible.length+' adicionais</small></summary><div class="fp-element-memory-body"><div class="fp-active-element-meta"><span>Inteligência G'+grade+'</span><span>Limite em revisão'+(grade===6?' · proposta: 4 adicionais':'')+'</span></div><div class="fp-element-memory-list">'+base+rows+'</div></div>';
 }
 function applyElementalMemory(ids){
  if(state.pending||editMode)return false;
  const eligible=eligibleElementSkills(),chosen=[...new Set(ids)];
  if(chosen.some(id=>!eligible.some(([key])=>key===id)))return false;
  state.memorizedElements=chosen;
- if(draft.mode==="conjuracao"){const de=draft.de;draft=freshDraft();draft.de=de;}
+ // Preservar a composição em preparo quando a alteração não remove um elemento utilizado.
+ if(draft.mode==="conjuracao"){
+  const allowed=new Set(magicKnownElements().map(([id])=>id));
+  if((draft.magicElement&&!allowed.has(draft.magicElement))||(draft.magicComponents||[]).some(c=>!allowed.has(c.element))){const de=draft.de,situation=draft.situation;draft=freshDraft();draft.de=de;draft.situation=situation;}
+ }
  return true;
 }
 function isSoulStone(item){return item?.type==="foco"&&/pedra da alma/i.test(item.catalogId||item.name||"");}
@@ -3712,7 +3714,7 @@ function modularMagic(plan=draft){
  const magicAnticipateBonus=Number(!!(predominanceBonus||primordialBonus));
  if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Recupere 1 por turno próprio ou reduza a composição.");
  const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
- return {components:components.map(c=>({...c})),elements,level,natural,turns,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
+ return {components:components.map(c=>({...c})),elements,activeElements:known.map(([id])=>id),level,natural,turns,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
 function magicPrimordialAccelerationLimit(m=modularMagic()){
  return Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment));
@@ -3829,7 +3831,7 @@ function gearInfoButton(name,effect,cost=""){
 function renderMagicActions(){
  const root=$("magic-actions"),elementsRoot=$("owned-elements"),memory=$("element-memory-zone");
  if(!root||!elementsRoot)return;
- const available=magicKnownElements(),learned=learnedElementSkills(),elements=[...(available.some(([id])=>id==="psiquico")?[["psiquico","Psique"]]:[]),...learned];
+ const available=magicKnownElements(),learned=learnedElementSkills(),elements=viewMode==="sheet"&&!NPC_MODE?available:[...(available.some(([id])=>id==="psiquico")?[["psiquico","Psique"]]:[]),...learned];
  const enabled=new Set(available.map(([id])=>id)),memorized=new Set(memorizedElementSkills().map(([id])=>id));
  root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhum elemento aprendido ou habilitado</span>';
  elementsRoot.innerHTML=elements.map(([id,name])=>{
@@ -3958,6 +3960,7 @@ function rpgHistoryMarkup(rows){
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+' / '+n(x.de)+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
+   (Array.isArray(x.magicModular?.activeElements)?'<p class="fp-history-active-elements">Elementos ativos: '+esc(x.magicModular.activeElements.map(id=>id==="psiquico"?"Psique":ELEMENT_SKILLS.find(([key])=>key===id)?.[1]||id).join(" · "))+'</p>':"")+
    (faces.length?'<details class="fp-history-faces"><summary>'+(complete?'Dados rolados · '+faces.filter(d=>d.kept===true).length+' mantidos de '+faces.length:'Dados mantidos · '+faces.length)+'</summary><div class="fp-history-dice">'+faces.map(d=>'<span class="fp-history-die'+(complete&&d.kept!==true?' is-discarded':'')+'" aria-label="d'+d.sides+', face '+d.face+(complete?(d.kept===true?', mantido':', descartado'):'')+'">'+dieIcon(d.sides)+'<b>'+d.face+'</b><span>'+faceRunesMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</span>'+(complete?'<small>'+(d.kept===true?'Mantido':'Descartado')+'</small>':'')+'</span>').join("")+'</div></details>':"")+
    '</article>';
  }).join(""):'<p class="fp-muted">Nenhuma ação concluída neste personagem.</p>';
@@ -4020,7 +4023,7 @@ function updateRpgLayout(active,spell,isPlay,management){
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
   [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
   [$("sheet-navigation"),management?"rpg-management-tabs-slot":"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
-  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],[$("element-memory-zone"),"rpg-memory-slot"],[$("rpg-passive-card"),"rpg-pericias-slot"],
+  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],[$("rpg-passive-card"),"rpg-pericias-slot"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
   [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
@@ -4745,7 +4748,7 @@ function openSheetPage(page,focusSkill="",openMarket=false){
  render();
  if(page==="genetic")renderGenetic();
  if(openEvolution){const panel=$("rpg-gene-evolution");panel.open=true;panel.scrollIntoView?.({behavior:"smooth",block:"nearest"});}
- else $("sheet-navigation")?.scrollIntoView?.({behavior:"smooth",block:"nearest"});
+ else $("sheet-navigation")?.scrollIntoView?.({behavior:"instant",block:"nearest"});
 }
 function prepareElementSkill(id){
  // Domínio Mágico habilita a conjuração; Perícia elemental habilita o elemento.
@@ -6979,13 +6982,13 @@ function onClick(event){
  case "rpg-close-history":setRpgPanel("history",false,true);break;
  case "prepare-element":prepareElementSkill(id);break;
  case "magic-prepare":prepareMagic();break;
- case "elemental-long-rest":{
-  if(state.pending||editMode)return;
-  const root=$("element-memory-zone");if(!root)return;
-  const ids=[...root.querySelectorAll("input[data-memory-element]:checked:not(:disabled)")].map(el=>el.value);
-  if(!confirm("Confirmar descanso longo válido e a seleção de "+ids.length+" elemento(s) adicional(is), conforme a capacidade acordada com o Narrador? Não altera XP, Perícias ou outros recursos."))return;
-  if(!applyElementalMemory(ids)){toast("Seleção inválida: confira os elementos aprendidos e seus requisitos.");return;}
-  root.open=false;save();render();toast("Memorização elemental registrada após descanso longo.");break;
+ case "toggle-active-element":{
+  if(state.pending||editMode||!eligibleElementSkills().some(([key])=>key===id))break;
+  const ids=memorizedElementSkills().map(([key])=>key),next=ids.includes(id)?ids.filter(key=>key!==id):[...ids,id];
+  if(!applyElementalMemory(next))break;
+  save();renderMagicActions();renderSources();renderComposer();
+  if(event.detail===0)document.querySelector('#element-memory-zone [data-action="toggle-active-element"][data-id="'+id+'"]')?.focus({preventScroll:true});
+  break;
  }
  case "magic-element":toggleGear("element",id);break;
  case "magic-manifestation-info":{

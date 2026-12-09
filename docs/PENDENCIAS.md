@@ -439,3 +439,6 @@ EXPERIMENTAL: +1A por conjuração quando Mana Primordial pessoal extra acelera 
 
 ## 08/12/2026 — Recuperação e consulta
 PENDENTE: distinção automática entre turno próprio, reação e múltiplas ações; checkbox removido por pedido do autor, recuperação automática preservada, sem rastreador de turnos/sustentação. Consulta de manifestação não automatiza seu efeito.
+
+## 08/12/2026 — Elementos ativos
+PENDENTE: escala de capacidade por Inteligência permanece não consolidada (proposta G6: quatro adicionais). Interface mostra Grau adquirido e contagem, sem bloquear capacidade por inferência. Narrador controla descanso e legalidade fora da ferramenta.

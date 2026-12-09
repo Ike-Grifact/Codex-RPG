@@ -160,3 +160,28 @@ test("Seletor de ambiente substitui a opção anterior no mesmo elemento",()=>{
  set(p,"fogo","none");assert.equal(Object.hasOwn(p.magicEnvironmental,"fogo"),false);
  set(p,"psiquico","primordial");assert.equal(Object.hasOwn(p.magicEnvironmental,"psiquico"),false);
 });
+
+test("Alteração direta de elementos ativos preserva a composição quando possível e a Psique base",()=>{
+ const fn=new Function(`
+ let state={memorizedElements:null,pending:null},editMode=false;
+ let draft={mode:"conjuracao",magicElement:"fogo",magicComponents:[{element:"fogo"}],de:3,situation:"vantagem"};
+ const eligibleElementSkills=()=>[["fogo","Fogo"],["vento","Ar"]];
+ const magicKnownElements=()=>[["psiquico","Psique"],...eligibleElementSkills().filter(([id])=>state.memorizedElements===null||state.memorizedElements.includes(id))];
+ const freshDraft=()=>({mode:"armas",magicComponents:[]});
+ ${extract("applyElementalMemory")}
+ return {state,applyElementalMemory,readDraft:()=>draft,magicKnownElements};
+ `)();
+ assert.equal(fn.applyElementalMemory(["fogo","vento"]),true);
+ assert.equal(fn.readDraft().magicElement,"fogo");
+ assert.equal(fn.applyElementalMemory(["fogo"]),true);
+ assert.equal(fn.readDraft().magicElement,"fogo");
+ assert.equal(fn.applyElementalMemory(["vento"]),true);
+ assert.equal(fn.readDraft().mode,"armas");
+ assert.equal(fn.readDraft().de,3);
+ assert.equal(fn.readDraft().situation,"vantagem");
+ assert.equal(fn.applyElementalMemory([]),true);
+ assert.deepEqual(fn.magicKnownElements(),[["psiquico","Psique"]]);
+ assert.equal(fn.applyElementalMemory(["desconhecido"]),false);
+ fn.state.pending={};
+ assert.equal(fn.applyElementalMemory(["fogo"]),false);
+});
