@@ -3469,6 +3469,7 @@ function mixedHeritageForm(){
  return '<div class="fp-wiz-reminder fp-wiz-race-info"><b>Herança de '+mixed.label+'</b><p>Escolha a racial de uma origem. A evolução de XP (descontos e custos elevados) virá da outra.</p>'+
   '<label class="fp-wiz-field">Benefícios raciais e evolução<select data-mixed-heritage aria-label="Escolher herança racial e evolução"><option value="" disabled'+(state.pendingMixedRace?' selected':'')+'>Escolha a herança</option>'+
   mixed.variants.map(id=>'<option value="'+id+'"'+(!state.pendingMixedRace&&state.race===id?' selected':'')+'>'+esc(heritageLabel(id))+'</option>').join("")+'</select></label>'+
+  (state.pendingMixedRace?mixed.variants.map(id=>'<p><strong>'+esc(heritageLabel(id))+'</strong>: '+esc(RACES[id][1])+' '+esc(RACES[id][2])+'</p>').join(""):"")+
   (state.pendingMixedRace?'<p>Confirme a herança antes de escolher seus Atributos.</p>':'')+'</div>';
 }
 function chooseRaceGroup(id){
@@ -5515,8 +5516,9 @@ function wizardReview(){
 }
 function wizardOverview(){
  const x=xpCosts();
+ const origin=state.pendingMixedRace?MIXED_RACE_GROUPS[state.pendingMixedRace].label+" · herança pendente":RACES[state.race]?.[0]||"Humano";
  return '<div class="fp-wiz-summary-top"><small>SEU PERSONAGEM</small><strong>'+esc(state.name||"Novo Aprendiz")+'</strong>'+
-  '<p>'+esc(state.concept||"Seu caminho ainda está por ser escrito")+' · '+esc(RACES[state.race]?.[0]||"Humano")+'</p></div>'+
+  '<p>'+esc(state.concept||"Seu caminho ainda está por ser escrito")+' · '+esc(origin)+'</p></div>'+
   '<div class="fp-wiz-sidebar-title">XP · CODIFICAÇÃO</div>'+
   '<div class="fp-wiz-summary-total"><span>INVESTIDOS</span><strong>'+x.total+' / '+initialXP()+' XP</strong></div>'+
   '<div class="fp-wiz-budget-row"><span>Atributos</span><b>'+x.attributes+' XP</b></div>'+
@@ -7296,6 +7298,7 @@ function sendNpcToConflict(){
  if(!NPC_MODE)return;
  if(state.pending){toast("Finalize ou descarte a rolagem pendente.");return;}
  if(!state.name.trim()){toast("Informe o nome do NPC.");return;}
+ if(!raceChoicesComplete()){toast("Escolha a herança racial ou essência corporal antes de enviar.");return;}
  if(!hasStarterSources(state)){toast("O NPC precisa de Atributo G1 e Conhecimento ou Prática G1.");return;}
  if(xpCosts().free<0){toast("A ficha excede o XP disponível.");return;}
  const blocking=dependentsValid(state);if(blocking){toast("Requisito pendente: "+blocking);return;}
