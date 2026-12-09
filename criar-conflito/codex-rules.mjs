@@ -52,14 +52,14 @@ export function sourceDice(group,key,system){
 // Conversões são compras permanentes; somente d12 existentes podem ser convertidos.
 export const MONSTER_D20_XP=60;
 export const monsterConversions=(s,key)=>Math.max(0,Math.min((MONSTER_DICE[Number(s?.attributes?.[key]||0)]||[]).filter(d=>d===12).length,Math.floor(Number(s?.d20Conversions?.[key])||0)));
-export const monsterEffective=(s,key)=>3*Number(s?.attributes?.[key]||0)+monsterConversions(s,key);
+export const monsterEffective=(s,key)=>Number(s?.attributes?.[key]||0)+monsterConversions(s,key);
 export const monsterDefense=s=>{
- const S=Number(s?.attributes?.agilidade||0)+Number(s?.attributes?.vigor||0)+monsterConversions(s,"agilidade")+monsterConversions(s,"vigor");
+ const S=monsterEffective(s,"agilidade")+monsterEffective(s,"vigor");
  return 2+Math.floor(S/2)+Math.max(0,S-6);
 };
 const monsterDerived=s=>s?.kind==="monstro"||s?.monsterRules===true;
-// Vida ×2 em playtest: conversões não são multiplicadas.
-const lifeExtra=s=>monsterDerived(s)?2*Number(s.attributes?.vigor||0)+monsterConversions(s,"vigor")+Math.floor((2*Number(s.attributes?.forca||0)+monsterConversions(s,"forca"))/2):Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
+// Vida monstruosa segue a progressão normal; conversões acrescentam 1 ao Atributo.
+const lifeExtra=s=>monsterDerived(s)?monsterEffective(s,"vigor")+Math.floor(monsterEffective(s,"forca")/2):Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
 // Vida: base 4 e contribuição dos Atributos.
 export const lifeMax=s=>4+2*Number(s.race==="runa_espinhos"&&!monsterDerived(s))+lifeExtra(s);
 export const healthBands=s=>{

@@ -610,9 +610,9 @@ Monstros extraordinários utilizam a escala própria abaixo. Cada conversão per
 
 **DE progressiva:** DE = 2 + piso(S/2) + máximo(0, S−6), com S = Agilidade + Vigor + conversões permanentes em d20 nesses dois Atributos. Não há teto natural adicional.
 
-**Vida máxima (em playtest):** 4 + 2×Vigor + conversões de Vigor + piso((2×Força + conversões de Força)/2). A Vida base não é duplicada.
+**Vida máxima:** 4 + Vigor efetivo + piso(Força efetiva/2), em que cada Atributo efetivo corresponde ao Grau adquirido mais as suas conversões permanentes em d20. Não há multiplicador de Vida.
 
-**Exemplos:** Agilidade G3, Vigor G3, Força G1 e Destreza G1 custam 44 XP: DE 5, Vida 11. Com Agilidade e Vigor G6 e três conversões em cada, Força G6 e Destreza G6, o custo é 768 XP: DE 23 e Vida 25. Não duplicar o XP do encontro.
+**Exemplos:** Agilidade G3, Vigor G3, Força G1 e Destreza G1 custam 44 XP: DE 5, Vida 7. Com Agilidade e Vigor G6 e três conversões em cada, Força G6 e Destreza G6, o custo é 768 XP: DE 23 e Vida 16. Não duplicar o XP do encontro.
 
 Humanoides e Humanoides Monstros podem escolher qualquer linhagem, inclusive Arcano e Híbrido. O Humanoide Monstro conserva provisoriamente sua tabela extraordinária de XP, sem descontos/encarecimentos raciais automáticos; os benefícios raciais escolhidos são habilitados, mas ações específicas ainda exigem os recursos e requisitos próprios. Sua DE continua no modelo humanoide.
 

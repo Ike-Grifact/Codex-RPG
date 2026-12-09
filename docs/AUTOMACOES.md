@@ -784,3 +784,9 @@ Preferência autoral de interface: clicar na Perícia de Armas correspondente à
 **Interpretação operacional:** Humanoides e Humanoides Monstros podem escolher qualquer linhagem, inclusive Arcano e Híbrido. O Humanoide Monstro conserva provisoriamente sua tabela extraordinária de XP, sem descontos/encarecimentos raciais automáticos; os benefícios raciais escolhidos são habilitados, mas ações específicas ainda exigem os recursos e requisitos próprios. Sua DE continua no modelo humanoide. Quatro IDs de herança são preservados na ficha e na exportação; não são quatro povos distintos. A aplicação automática do pacote completo em combate de NPC e a validação de navegador continuam pendentes. Branch de revisão `feat/linhagens-mistas-de-progressiva-20261209`; Foundry preservado. Não promover o playtest de Vida a regra consolidada.
 
 **Validação pontual em 09/12:** 8 arquivos JS/MJS analisados sintaticamente após remover declarações de import/export para execução isolada; 34 verificações das funções reais de DE, Vida, XP, concessões raciais e importação no comparador, mais 16 verificações extraídas das funções reais da ficha do jogador, todas aprovadas. Não substituem testes E2E ou a suíte completa. Publicação não confirmada; sem alteração do Foundry.
+
+
+## 09/12/2026 — Vida monstruosa sem multiplicador
+**IMPLEMENTADO:** Vida = 4 + Vigor efetivo + piso(Força efetiva/2); efetivo = Grau adquirido + conversões permanentes em d20. Sem duplicação; a mesma contribuição alimenta as faixas de Saúde. DE progressiva preservada. Substitui o playtest de Vida ×2. Atualizar cache do criador e comparador; validação pontual e revisão de navegador separadas. Foundry preservado.
+
+**Validação isolada:** 2.197 combinações legais de Graus de Força, Vigor e Agilidade e conversões em d20 verificadas nas funções reais: Vida, soma das faixas de Saúde e DE progressiva sem falhas. Exemplos humanoide e Runa Espinhos preservados. Suíte integral e navegador não executados.
