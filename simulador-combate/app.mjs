@@ -1,9 +1,9 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
 import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261207-coragem-rolagem";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261202-tecnicas-independentes";
-import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261202-tecnicas-independentes";
-import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261202-tecnicas-independentes";
+ from "./comparador-logic.mjs?v=20261209-linhagens-mistas";
+import {racialOrigin,ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261209-linhagens-mistas";
+import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261209-linhagens-mistas";
+import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261209-linhagens-mistas";
 
 const SAVE="codex-rpg-comparador-v1",MAX=36,$=key=>document.getElementById(key);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -64,7 +64,7 @@ function addSelected(side){
  if(!add(profile.raw,side,profile.source))return notice("Limite de "+MAX+" fichas.");
  log("importação",profile.name+" entrou do "+profile.source+".");persist();render();
   const imported=state.combatants.at(-1);
-  if(imported?.race==="lucker_puro"&&!hasCombatFocus(imported))notice(focusCombatStatus(imported));
+  if(racialOrigin(imported)==="lucker_puro"&&!hasCombatFocus(imported))notice(focusCombatStatus(imported));
  if(!previousTarget&&target())$("difficulty").value=String(defense(target()));
 }
 function selectOptions(rows,value){
@@ -489,7 +489,7 @@ function evaluate(a,rolled,kept,opts){
  const conf={...opts,drawMode:pending?.draw?.mode||"none",weight,bonusA:health.a+Number(stealth)+Number(companion)+pronePenalty+Number(pending?.martial?.bonusA||0),bonusP:health.p+Number(noisy),
   skillBonusE:health.e+manejo.bonusE+Number(pending?.colossal?.cost||0),stepDieId:pending?.boosted||""};
  let pre;
- if(a.kind==="monstro")pre=previewCreatureRoll(a,rolled,kept,conf);
+ if(!isHumanoidKind(a.kind))pre=previewCreatureRoll(a,rolled,kept,conf);
  else if(a.side==="inimigos"&&isHumanoidKind(a.kind))pre=previewHumanoidRoll(a,rolled,kept,conf);
  else {
   const r=resolveRoll(rolled,kept,{de:conf.de,situation:conf.situation,level:a.level,
@@ -725,7 +725,7 @@ function roll(){
  if(human&&mode==="conjuracao"){
   if(key!=="armas_conjuracao")return notice("Conjuração exige Disciplina como fonte base.");
   if(!hasCombatFocus(a))
-   return notice(a.race==="lucker_puro"?focusCombatStatus(a):
+   return notice(racialOrigin(a)==="lucker_puro"?focusCombatStatus(a):
     "Conjuração exige Criar Item de Foco e Magia adquirido.");
   grade=Number($("spell-grade").value);
   const bonus=MAGIC_GRADE_DICE[grade]||[];
