@@ -7,7 +7,7 @@ import {syncEquipmentCatalog} from './sync-equipment-catalog.mjs';
 export const systemId = "codex-rpg-foundry";
 export const source = fileURLToPath(new URL("../", import.meta.url));
 const github = "https://github.com/Ike-Grifact/Codex-RPG";
-const playtestManifest = "https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG/foundry-playtest-manifest/system.json";
+const manifestRoot = "https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG";
 const content = ["assets", "lang", "module", "styles", "templates", "packs"];
 const versionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.([1-9]\d*))?$/;
 
@@ -39,12 +39,14 @@ export function releaseFields(version) {
   if (!match) throw new Error(`Versão inválida: ${version}`);
   const playtest = Boolean(match[4]);
   const tag = `foundry-${playtest ? "playtest-" : ""}v${version}`;
+  const branch = playtest ? "foundry-playtest-manifest" : "foundry-stable-manifest";
   return {
     tag,
     playtest,
+    branch,
     fields: {
       version,
-      manifest: playtest ? playtestManifest : `${github}/releases/latest/download/system.json`,
+      manifest: `${manifestRoot}/${branch}/system.json`,
       download: `${github}/releases/download/${tag}/${systemId}.zip`,
     },
   };
@@ -54,9 +56,11 @@ export function validatePackage(root) {
   const file = join(root, "system.json");
   if (!lstat(file)?.isFile()) throw new Error(`Manifesto inválido: ${file}`);
   const manifest = readJson(file);
-  if (manifest.id !== systemId || manifest.compatibility?.minimum !== "14") {
+  const compatibility = manifest.compatibility;
+  if (manifest.id !== systemId || compatibility?.minimum !== "14" || compatibility.verified !== "14" || compatibility.maximum !== "14") {
     throw new Error(`Esperado ${systemId} para Foundry v14 em ${file}.`);
   }
+  if (manifest.persistentStorage !== true) throw new Error("O pacote precisa preservar o storage do Foundry.");
   const { fields } = releaseFields(manifest.version);
   if (manifest.manifest !== fields.manifest || manifest.download !== fields.download) {
     throw new Error(`URLs incompatíveis com a versão ${manifest.version} em ${file}.`);
@@ -76,10 +80,19 @@ export function validatePackage(root) {
       throw new Error(`Arquivo do manifesto inválido: ${entry}`);
     }
   }
-  for(const pack of manifest.packs??[]){
+  const packs = manifest.packs ?? [];
+  const packNames = new Set(packs.map(pack => pack.name));
+  if (packNames.size !== packs.length || !["equipamentos", "pericias"].every(name => packNames.has(name))) {
+    throw new Error("O pacote precisa incluir os compêndios de Equipamentos e Perícias com nomes únicos.");
+  }
+  for(const pack of packs){
     const path=resolve(root,pack.path),child=relative(root,path);
     if(isAbsolute(pack.path)||isAbsolute(child)||child.startsWith('..')||!lstat(join(path,'CURRENT'))?.isFile())throw Error('Compendium LevelDB inválido: '+pack.path);
-    if(pack.type!=='Item')throw Error('Tipo de Compendium não suportado: '+pack.type);
+    const pointer = readFileSync(join(path, "CURRENT"), "utf8").trim();
+    if (!/^MANIFEST-\d+$/.test(pointer) || !lstat(join(path, pointer))?.isFile()) {
+      throw new Error("Manifesto LevelDB inválido: " + pack.path);
+    }
+    if(pack.type!=='Item')throw Error('Tipo de Compendium não suportado: '+pack.path);
   }
   return manifest;
 }

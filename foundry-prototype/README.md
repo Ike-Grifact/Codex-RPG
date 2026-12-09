@@ -42,30 +42,33 @@ A instalação anterior é movida inteira para `<User Data>/Backups/codex-rpg-sy
 ## Instalação e atualização pela interface do Foundry
 
 1. Na tela **Setup**, abra **Game Systems → Install System**.
-2. Cole a URL do canal no campo **Manifest URL** e clique em **Install**.
-3. Para atualizações futuras, volte a **Game Systems** e use **Update** no Codex RPG. Uma cópia antiga instalada sem manifesto passa a receber atualizações após a instalação pela URL.
+2. Cole a URL do canal em **Manifest URL** e clique em **Install**.
+3. Para as versões seguintes, use **Update** no Codex RPG em **Game Systems**. O Foundry consulta o manifesto que veio com o sistema e instala versões compatíveis mais recentes.
 
-| Canal | URL do manifesto |
+| Canal | URL permanente |
 | --- | --- |
 | Playtest | `https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG/foundry-playtest-manifest/system.json` |
-| Estável | `https://github.com/Ike-Grifact/Codex-RPG/releases/latest/download/system.json` |
+| Estável | `https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG/foundry-stable-manifest/system.json` |
 
-Cada URL passa a responder com a primeira publicação do canal. Os canais usam o mesmo ID para manter a associação dos mundos existentes ao sistema. Para usar os dois ao mesmo tempo, configure duas User Data independentes. Para trocar de canal, faça backup do sistema e instale pelo manifesto desejado.
+O manifesto de cada canal anuncia a última versão publicada. As duas URLs usam o ID `codex-rpg-foundry`, para manter a associação com os mundos existentes. Para manter os dois canais lado a lado, use duas User Data ou contas de teste separadas. Faça backup do mundo antes de trocar de canal ou de abrir um mundo em uma nova versão.
 
-Se o atualizador no Windows mostrar `EBUSY` ao remover `Data/systems/codex-rpg-foundry`, feche completamente o Foundry e execute o comando de desenvolvimento local acima. Ele refaz a instalação com backup e prepara o diretório persistente para as próximas atualizações pelo gerenciador.
+No **The Forge**, abra **Bazaar → Install via Manifest URL** e cole a mesma URL. Se aparecer a opção de instalar pelo Bazaar, escolha a instalação personalizada para manter o canal do manifesto. Nas atualizações, use **Update** no pacote personalizado no Bazaar. O Forge gerencia os pacotes hospedados na conta. [Guia do Bazaar](https://forums.forge-vtt.com/t/what-is-the-bazaar/4877) · [Atualizações de pacotes personalizados](https://forums.forge-vtt.com/t/forge-server-changelog-archives/10721/7)
 
-## Publicação no GitHub
+Se o atualizador no Windows mostrar `EBUSY` ao remover `Data/systems/codex-rpg-foundry`, feche completamente o Foundry. O comando de desenvolvimento local acima pode atualizar a instalação com backup enquanto o aplicativo estiver fechado.
 
-- O PR testa o instalador nos três sistemas operacionais e gera o ZIP com o manifesto como artefato do workflow **Codex RPG - pacote instalável Foundry v14**.
-- Para publicar um playtest, aumente a versão de quatro partes em `system.json`, atualize `download` com a tag correspondente e crie a tag no commit revisado. Exemplo para a versão `0.2.1.1`:
+## Homologação e publicação no GitHub
 
-  ```sh
-  git tag foundry-playtest-v0.2.1.1
-  git push origin refs/tags/foundry-playtest-v0.2.1.1
-  ```
+1. Revise o commit do PR #4. O workflow testa com Node 24 em Windows, Ubuntu e macOS. O job **Pacote e manifesto** disponibiliza um artefato com o ZIP, o `system.json` e os SHA-256. Confira a versão, os compêndios e as migrações em um mundo de teste.
+2. Após aprovar o commit, o mantenedor de `Ike-Grifact/Codex-RPG` envia uma **tag de publicação** apontando exatamente para ele. Para o playtest 0.2.1.36, a tag de aprovação é `foundry-publish-playtest-v0.2.1.36`. O GitHub cria a release pública em `foundry-playtest-v0.2.1.36` depois dos testes. Tags comuns `foundry-playtest-v*` ou `foundry-v*` apenas geram artefatos.
+3. O job de publicação confere os arquivos anexados ao rascunho, publica a release e baixa os assets pelos próprios endereços públicos. Só então atualiza o manifesto permanente do canal. Uma versão inferior à publicada falha antes da criação da release. Repetir a mesma versão só é permitido com arquivos idênticos.
 
-  O workflow testa, publica a pré-release e atualiza a branch exclusiva do manifesto depois de verificar o ZIP publicado. A quarta parte numérica ordena as revisões de playtest no Foundry v14.
-- Para preparar (sem publicar) a versão estável correspondente, envie a tag `foundry-v0.2.1` no commit revisado. O workflow gera o manifesto de três partes e deixa a release em **rascunho**, com o ZIP e o manifesto anexados. Depois de aprovar a versão, o mantenedor deve abri-la em **Releases**, marcar **Set as the latest release** e clicar em **Publish release**. O fluxo de playtest nunca altera o lançamento estável.
+```sh
+# Execute apenas após aprovar a publicação e substitua <commit-homologado>.
+git tag foundry-publish-playtest-v0.2.1.36 <commit-homologado>
+git push origin refs/tags/foundry-publish-playtest-v0.2.1.36
+```
+
+O canal estável exige um commit com uma versão de três partes no `system.json`. `foundry-publish-v0.2.1`, por exemplo, exige que a versão do commit seja exatamente `0.2.1`. O canal estável ganha seu manifesto na primeira publicação estável aprovada. Nenhum dos canais depende de mesclar a branch na `main`.
 
 ## Fichas disponíveis
 
