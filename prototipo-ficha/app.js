@@ -2701,7 +2701,7 @@ function normalize(v){
  s.life=clamp(Math.floor(v.life),0,maxLife(s));
   s.courage=clamp(Math.floor(v.courage??10),0,maxCourage(s));
   s.courageRoundSpent=0;
-  s.concentrations=Array.isArray(v.concentrations)?v.concentrations.slice(0,30).filter(x=>x&&typeof x.id==="string").map(x=>({id:String(x.id).slice(0,80),skill:["escudo-arcano","invocacao-elemental"].includes(x.skill)?x.skill:"",name:String(x.name||"Concentração").slice(0,160),elements:Array.isArray(x.elements)?x.elements.filter(el=>typeof el==="string").slice(0,8):[],effects:String(x.effects||"").slice(0,500),preparationTurns:clamp(Math.floor(Number(x.preparationTurns)||0),0,30),primordial:clamp(Math.floor(Number(x.primordial)||0),0,4),foci:Array.isArray(x.foci)?x.foci.filter(y=>y&&typeof y.id==="string").slice(0,8).map(y=>({id:String(y.id).slice(0,80),name:String(y.name||"Foco").slice(0,90),amount:clamp(Math.floor(Number(y.amount)||0),0,3)})):[],force:clamp(Math.floor(Number(x.force)||0),0,999),integrity:x.integrity==null?null:clamp(Math.floor(Number(x.integrity)||0),0,999),integrityMax:x.integrityMax==null?null:clamp(Math.floor(Number(x.integrityMax)||0),0,999)})):[];
+  s.concentrations=Array.isArray(v.concentrations)?v.concentrations.slice(0,30).filter(x=>x&&typeof x.id==="string").map(x=>({id:String(x.id).slice(0,80),skill:["escudo-arcano","invocacao-elemental"].includes(x.skill)?x.skill:"",name:String(x.name||"Concentração").slice(0,160),elements:Array.isArray(x.elements)?x.elements.filter(el=>typeof el==="string").slice(0,8):[],effects:String(x.effects||"").slice(0,500),comparisonPending:!!x.comparisonPending,preparationTurns:clamp(Math.floor(Number(x.preparationTurns)||0),0,30),primordial:clamp(Math.floor(Number(x.primordial)||0),0,4),foci:Array.isArray(x.foci)?x.foci.filter(y=>y&&typeof y.id==="string").slice(0,8).map(y=>({id:String(y.id).slice(0,80),name:String(y.name||"Foco").slice(0,90),amount:clamp(Math.floor(Number(y.amount)||0),0,3)})):[],force:clamp(Math.floor(Number(x.force)||0),0,999),integrity:x.integrity==null?null:clamp(Math.floor(Number(x.integrity)||0),0,999),integrityMax:x.integrityMax==null?null:clamp(Math.floor(Number(x.integrityMax)||0),0,999)})):[];
  s.primordialMana=v.primordialMana==null?null:Math.max(0,Math.floor(Number(v.primordialMana)||0));
   // Fichas legadas com saldo explícito podem ter gasto Mana: não recarregar por migração.
   s.primordialManaCapacity=Number.isInteger(v.primordialManaCapacity)?clamp(v.primordialManaCapacity,0,4):manaMaximum(s);
@@ -3667,10 +3667,10 @@ function freeManaCeiling(s=state){return Math.max(0,manaMaximum(s)-heldMana(s));
 function freeFocusCeiling(it,s=state){return Math.max(0,focusCapacity(it)-heldFocus(it.id,s));}
 function arcaneShieldIntegrity(result){return Math.max(0,Number(result.E)||0)+Math.floor(Math.max(0,Number(result.P)||0)/2);}
 function registerMagicConcentration(p,result){
- const m=p.opts.magicModular;if(!m?.concentrate||!result.success)return;
+ const m=p.opts.magicModular;if(!m?.concentrate||!result.success&&!result.comparisonPending)return;
  const effects=m.components.map(x=>{const i=MAGIC_MANIFESTATIONS[x.element]?.findIndex(([lv,name])=>lv===x.level&&name===x.name);return x.name+(i>=0&&MAGIC_MANIFESTATION_EFFECTS[x.element]?.[i]?": "+MAGIC_MANIFESTATION_EFFECTS[x.element][i]:"");}).join(" · ").slice(0,500);
  const integrity=m.shield?arcaneShieldIntegrity(result):null;
- state.concentrations=[...concentrationRows(),{id:getId(),skill:m.shield?"escudo-arcano":m.invocation?"invocacao-elemental":"",name:m.shield?"Escudo Arcano":m.invocation?"Invocação Elemental":m.components.map(x=>x.name).join(" + ").slice(0,160)||"Manifestação",elements:m.elements,effects,preparationTurns:recordedMagicWait(m),primordial:m.heldPrimordial,foci:m.heldFoci,force:result.E+Math.floor(result.P/2),integrity,integrityMax:integrity}];
+ state.concentrations=[...concentrationRows(),{id:getId(),skill:m.shield?"escudo-arcano":m.invocation?"invocacao-elemental":"",name:m.shield?"Escudo Arcano":m.invocation?"Invocação Elemental":m.components.map(x=>x.name).join(" + ").slice(0,160)||"Manifestação",elements:m.elements,effects,comparisonPending:!!result.comparisonPending,preparationTurns:recordedMagicWait(m),primordial:m.heldPrimordial,foci:m.heldFoci,force:result.E+Math.floor(result.P/2),integrity,integrityMax:integrity}];
 }
 function cancelMagicForDamage(damage,life){
  const old=concentrationRows();state.concentrations=old.filter(x=>!life&&damage<=x.force);
@@ -3687,7 +3687,7 @@ function renderConcentrationControls(){
  const it=$("armor-integrity-text");if(it){let host=$("fp-concentration-integrity");if(!host){host=document.createElement("span");host.id="fp-concentration-integrity";it.after(host);}host.innerHTML=rows.some(x=>x.skill==="escudo-arcano")?concentrationIcon("Escudo Arcano · consulte o tempo e os efeitos")+(temp?' <small>+'+temp+' temporária</small>':"")+(deferredTemp?' <small>+'+deferredTemp+' após preparação (Narrador)</small>':""):"";}
  const name=el=>el==="psiquico"?"Psique":ELEMENT_SKILLS.find(([id])=>id===el)?.[1]||el;
  d.innerHTML='<div class="fp-concentration-heading"><h3>Concentração Mágica</h3><button type="button" class="fp-secondary" data-action="concentration-close">Fechar</button></div>'+
- (rows.length?rows.map(x=>'<article><strong>'+esc(x.name)+'</strong><p>'+esc(x.elements.map(name).join(" + "))+' · Força do cast '+x.force+'</p>'+(x.preparationTurns?'<p>Tempo registrado: '+(x.preparationTurns+1)+' turnos totais. Efeitos e proteção aplicáveis somente após o tempo controlado pelo Narrador.</p>':'')+'<p>'+esc((x.skill==="escudo-arcano"&&x.elements.includes("psiquico")?"Resistência física"+(x.effects?" · ":""):"")+(x.effects||(!x.elements.includes("psiquico")?"Proteção elemental":"")))+(x.skill&&x.effects?' · efeitos ao ser atacado (resolução manual)':'')+'</p><p>'+x.primordial+' Mana Primordial reservada'+x.foci.map(y=>' · '+esc(y.name)+' '+y.amount+' carga(s)').join("")+'</p>'+(x.integrity!==null?'<p>Integridade temporária: '+x.integrity+'/'+x.integrityMax+' <button class="fp-secondary" data-action="concentration-integrity" data-id="'+esc(x.id)+'">−1</button></p>':'')+'<button type="button" class="fp-secondary" data-action="concentration-end" data-id="'+esc(x.id)+'">Encerrar concentração</button></article>').join(""):'<p>Nenhuma concentração ativa.</p>')+
+ (rows.length?rows.map(x=>'<article><strong>'+esc(x.name)+'</strong><p>'+esc(x.elements.map(name).join(" + "))+' · Força do cast '+x.force+'</p>'+(x.comparisonPending?'<p>Energia comprometida · efeito sujeito à comparação do Narrador. Encerre a reserva se a magia não se concretizar.</p>':'')+(x.preparationTurns?'<p>Tempo registrado: '+(x.preparationTurns+1)+' turnos totais. Efeitos e proteção aplicáveis somente após o tempo controlado pelo Narrador.</p>':'')+'<p>'+esc((x.skill==="escudo-arcano"&&x.elements.includes("psiquico")?"Resistência física"+(x.effects?" · ":""):"")+(x.effects||(!x.elements.includes("psiquico")?"Proteção elemental":"")))+(x.skill&&x.effects?' · efeitos ao ser atacado (resolução manual)':'')+'</p><p>'+x.primordial+' Mana Primordial reservada'+x.foci.map(y=>' · '+esc(y.name)+' '+y.amount+' carga(s)').join("")+'</p>'+(x.integrity!==null?'<p>Integridade temporária: '+x.integrity+'/'+x.integrityMax+' <button class="fp-secondary" data-action="concentration-integrity" data-id="'+esc(x.id)+'">−1</button></p>':'')+'<button type="button" class="fp-secondary" data-action="concentration-end" data-id="'+esc(x.id)+'">Encerrar concentração</button></article>').join(""):'<p>Nenhuma concentração ativa.</p>')+
  '<label>Dano recebido (valor confirmado pelo Narrador)<input id="fp-concentration-damage" type="number" min="0" value="0"></label><button type="button" class="fp-secondary" data-action="concentration-hit">Verificar ruptura</button><small>Dano maior que a força do cast ou dano à Vida interrompe. Encerrar não restaura Mana.</small>';
 }
 function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(s.race==="lucker_puro"?2:1)+Number(Number(s.attributes?.inteligencia)>=6):0;}
@@ -4168,7 +4168,8 @@ function rpgHistoryMarkup(rows){
   const faces=Array.isArray(source)?source.filter(d=>d&&[4,6,10,12,20].includes(d.sides)&&Number.isInteger(d.face)&&d.face>=1&&d.face<=d.sides):[];
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
-   (n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+' / '+n(x.de)+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
+   (x.resolutionMode||n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+(x.resolutionMode&&x.resolutionMode!=="known"?" alcançável":" / "+n(x.de))+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
+   (x.comparisonPending?'<p class="fp-history-active-elements">Comparação posterior pelo Narrador.'+(x.damagePotential?' Dano potencial: '+n(x.damagePotential)+' (se acertar).':"")+'</p>':"")+
    (x.arcaneShieldIntegrity!=null?'<p class="fp-history-active-elements">Integridade temporária do Escudo Arcano: '+n(x.arcaneShieldIntegrity)+'</p>':"")+
    (x.magicModular?'<p class="fp-history-active-elements">Conjuração: '+n(x.magicTotalTurns??(n(x.magicModular.turns)+1))+' turno(s) no total · '+n(x.magicPreparationTurns??x.magicModular.turns)+' de espera · Narrador controla a conclusão.</p>':"")+
    (Array.isArray(x.magicModular?.activeElements)?'<p class="fp-history-active-elements">Elementos ativos: '+esc(x.magicModular.activeElements.map(id=>id==="psiquico"?"Psique":ELEMENT_SKILLS.find(([key])=>key===id)?.[1]||id).join(" · "))+'</p>':"")+
@@ -6148,6 +6149,11 @@ function rollModifierMarkup(){
  const mods=[[m.fixedE,"E"],[health.e-Number(!!(draft.shieldRaise&&shield?.embeddedWeapon))+Number(prepareShot().multiple||0),"E"],[m.fixedA,"A"],[m.fixedP,"T"]].filter(([v])=>v);
  return '<div class="fp-roll-modifier-preview"><strong>Modificadores fixos</strong>'+(mods.length?mods.map(([v,symbol])=>'<span class="fp-modifier '+(v>0?'positive':'negative')+'">'+(v>0?'+':'−')+Math.abs(v)+' '+symbol+'</span>').join(""):'<small>Nenhum</small>')+'<small>Antes de críticos e conversões.</small></div>';
 }
+function rollResolutionMode(p){
+ if(p.opts.magicModular?.shield||p.opts.shieldRaise)return "symbolic";
+ if(p.opts.deDeferred)return "comparison";
+ return "known";
+}
 function score(){
  const p=state.pending;if(!p)return null;
  const health=LIFE_STATES[p.opts.healthId]||lifeStage();
@@ -6226,9 +6232,9 @@ function score(){
   errs.push("Levantar Escudo consome uma ação: não é possível ativar simultaneamente Cravar, arma ou magia.");
  const shieldCravarPenalty=p.opts.shieldRaise&&raisedShield?.embeddedWeapon?1:0;
  const E=Math.max(0,eBase+pairs+health.e-shieldCravarPenalty+Number(p.multipleShotCost||0)),P=Math.max(0,pAvailable-cancel),remainingA=Math.max(0,aPool-cancel-2*pairs-pass-magicMixA);
- const reached=E+P,success=reached>=p.opts.de;
- const outcome=success?(P===0?"Acerto Limpo":P>E?"Acerto Pavoroso":"Acerto Misto"):(P===0?"Falha Limpa":P>E?"Falha Pavorosa":"Falha Mista");
- const shieldThrowOutcome=p.shieldThrowId?shieldBoomerangResult(success,P,raw[0],
+ const reached=E+P,resolutionMode=rollResolutionMode(p),comparisonPending=resolutionMode==="comparison",symbolic=resolutionMode==="symbolic",success=symbolic||!comparisonPending&&reached>=p.opts.de;
+ const outcome=symbolic?"Resultado rúnico registrado":comparisonPending?"Resultado registrado · comparação pelo Narrador":success?(P===0?"Acerto Limpo":P>E?"Acerto Pavoroso":"Acerto Misto"):(P===0?"Falha Limpa":P>E?"Falha Pavorosa":"Falha Mista");
+ const shieldThrowOutcome=p.shieldThrowId&&!comparisonPending?shieldBoomerangResult(success,P,raw[0],
   Math.max(0,raw[2]-criticalConverted-cancel),pairs):null;
  let courageCost=retentionCourage(p.opts)+Number(p.opts.step)+Number(!!p.opts.fulminante)+Number(!!p.opts.domarActivate)+health.coragem+Number(!!p.shieldThrowId)+Number(!!p.opts.asura);
  if(p.opts.magicModular){courageCost+=p.opts.magicModular.courage;}
@@ -6269,7 +6275,7 @@ function score(){
  courageCost+=Math.max(0,paidProperties.length-masteryFree);
  const active=success&&passivePiercing?["Perfurante"]:[];
  if(success&&p.shotEffect==="Envenenar")active.push("Envenenar");
- if(success&&p.characteristic){
+ if((success||comparisonPending)&&p.characteristic){
   // Crítico e gasto de Coragem não habilitam características sem Perícia do peso da arma.
   const weaponSkillId=weaponWeight==="leve"?"armas-leves":weaponWeight==="medio"?"armas-medias":
    weaponWeight==="pesado"?"armas-pesadas":null;
@@ -6333,7 +6339,7 @@ function score(){
  const fulminanteDamageBasic=poisonOnly?0:success&&p.opts.fulminante?E+P:damageBasic;
  // Perfurante NÃO atravessa armadura: P vale 1 dano apenas no cálculo de Integridade.
  // Se o alvo não tiver armadura, ou Perfurante for bloqueado por escudo, vale o dano básico.
- const damage=p.opts.maosLeves||p.cravarRemovalShieldId?0:fulminanteDamageBasic*(critTier===4?2:1); // Escudo Bumerangue: dano físico básico normal, incluindo crítico.
+ const damage=p.opts.maosLeves||p.cravarRemovalShieldId||symbolic?0:fulminanteDamageBasic*(critTier===4?2:1); // Escudo Bumerangue: dano físico básico normal, incluindo crítico.
  // v0.76: Queimar usa E+P na Integridade, inclusive o crítico de 4 mantidos;
  // Derreter acrescenta só +1 Vida FIXA, não multiplicada no crítico.
  const fireArmorDamage=fireValid?(success?(E+P)*(critTier===4?2:1):0):null;
@@ -6354,7 +6360,7 @@ function score(){
  // Quando o Escudo de Sangue neutraliza a propriedade, resolver dano convencional
  // contra a barreira e proteções pelo Narrador (sem dano integral direto automático).
  const armorDamage=poisonOnly||hemomancyLinked||fireValid?null:success&&active.includes("Perfurante")?(E+P)*(critTier===4?2:1):null;
- return{dice,raw,E,P,remainingA,reached,success,outcome,shieldThrowOutcome,health,shieldCravarPenalty,cravarApplied:cravarApplied&&errs.length===0,cravarTargetShield:cravarApplied&&errs.length===0?p.cravarTargetShield:null,damage,damageBasic:poisonOnly?0:damageBasic,poisonOnly,damageNature:p.opts.asura?"neutro":(elementSkill||""),armorDamage,fireMode:fireValid?fireMode:"",fireArmorDamage,fireDirectLifeDamage,directLifeDamage,mayHemomancyDirectLife,hemomancyLinked,bloodArcaneShieldNeutralized,passivePiercing,errors:errs,
+ return{dice,raw,E,P,remainingA,reached,success,outcome,resolutionMode,comparisonPending,symbolic,damagePotential:p.opts.maosLeves||p.cravarRemovalShieldId||poisonOnly||p.opts.magicModular?.shield||p.opts.shieldRaise?0:(p.opts.fulminante?E+P:E+Math.floor(P/2))*(critTier===4?2:1),shieldThrowOutcome,health,shieldCravarPenalty,cravarApplied:cravarApplied&&errs.length===0,cravarTargetShield:cravarApplied&&errs.length===0?p.cravarTargetShield:null,damage,damageBasic:poisonOnly?0:damageBasic,poisonOnly,damageNature:p.opts.asura?"neutro":(elementSkill||""),armorDamage,fireMode:fireValid?fireMode:"",fireArmorDamage,fireDirectLifeDamage,directLifeDamage,mayHemomancyDirectLife,hemomancyLinked,bloodArcaneShieldNeutralized,passivePiercing,errors:errs,
   aPool,courageCost,remainingCourageCost,prepaidCourage,active,range:p.shieldThrowId?8:item?.range?effectiveWeaponRange(item)+(success&&active.includes("Muito Leve")?4:0):0,pAvailable,critTier,critRecovery,criticalConverted,freeElementEffect,elementSkill,
    manejoPerfeitoActive:!!manejoPerfeitoActive,manejoPerfeitoGolpeCerto:!!manejoPerfeitoGolpeCerto,lightWeightIgnored,mediumWeightIgnored,heavyWeightIgnored,weightSpecialtyIgnored};
 }
@@ -6423,16 +6429,16 @@ function renderPending(){
    '<p class="fp-caption">Fogo G2 Queimar: 0 Coragem com Perícia e Grau habilitados, inclusive sem foco quando houver fonte elemental disponível. Fogo G3 Derreter: 1 Coragem. G4 plena (dois G3): 1 Coragem por elemento elevado + 1 Antecipar de mistura; a composição G4 ainda é manual.</p>'+
    '<p class="fp-caption">O dano de Derreter é à armadura + 1 Vida fixa, não o dano completo à Vida. Imunidades, área e excedente ficam sujeitos ao Narrador.</p>'
   :'')+'</div>':"";
- const controls=((p.opts.deInResolution||p.opts.deDeferred)?'<label class="fp-form-field">DE para resolução (informada pelo Narrador)<input type="number" min="0" max="30" data-pending="resolveDE" placeholder="Informe a DE" value="'+(p.opts.deDeferred?"":p.opts.de)+'"></label>':"")+(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(p.opts.deDeferred?" (aguarda DE)":s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":p.shotEffect==="Cravar"?"Narrador: confirme proteção física e ausência de Cravar ativo; escudo −2E em Levantar Escudo ou armadura −1A; sem dano ou Carga adicional":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
+ const controls=""+(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.comparisonPending?" (comparação posterior)":s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":p.shotEffect==="Cravar"?"Narrador: confirme proteção física e ausência de Cravar ativo; escudo −2E em Levantar Escudo ou armadura −1A; sem dano ou Carga adicional":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
  selectNumber("cancelP","Anular Pavor (1A por 1P)",Math.min(s.pAvailable,s.aPool),p.cancelP)+
  selectNumber("pairs","Converter 2A em 1E",Math.floor(s.aPool/2),p.pairs)+
- selectNumber("pass","Passar ação ao aliado (1A)",1,p.pass)+'</div>'+(p.opts.deDeferred?"":effects+trevasPayment+hemoControl+fireControl);
+ selectNumber("pass","Passar ação ao aliado (1A)",1,p.pass)+'</div>'+(s.symbolic?"":effects+trevasPayment+hemoControl+fireControl);
  const criticalNote=s.critTier?'<div class="fp-alert"><strong>Crítico de '+s.critTier+' dados mantidos!</strong> '+
   (s.criticalConverted?'1P convertido em 1E. ':'Sem Pavor próprio para converter. ')+
   (s.critTier>=3?'+1E e +1A. ':'')+
   'Recuperação de até '+s.critRecovery+' Coragem (respeitando o teto). '+
   (s.critTier===4?'Dano básico dobrado; interação com proteções ainda pendente. ':'')+'</div>':'';
- const stats=p.opts.deDeferred?'<div class="fp-outcome"><h4>Resultado rúnico</h4><div class="fp-outcome-stats"><div class="fp-outcome-stat">DE alcançada<b>'+s.reached+'</b></div><div class="fp-outcome-stat">Êxito<b>'+s.E+'</b></div><div class="fp-outcome-stat">Antecipar<b>'+s.remainingA+'</b></div><div class="fp-outcome-stat">Temor<b>'+s.P+'</b></div></div></div>':'<div class="fp-outcome"><h4>'+esc(s.outcome)+'</h4>'+criticalNote+'<div class="fp-outcome-stats">'+
+ const stats=s.resolutionMode!=="known"?'<div class="fp-outcome"><h4>Resultado rúnico</h4>'+criticalNote+'<div class="fp-outcome-stats"><div class="fp-outcome-stat">DE alcançável<b>'+s.reached+'</b></div><div class="fp-outcome-stat">Êxito<b>'+s.E+'</b></div><div class="fp-outcome-stat">Antecipar<b>'+s.remainingA+'</b></div><div class="fp-outcome-stat">Temor<b>'+s.P+'</b></div></div></div>':'<div class="fp-outcome"><h4>'+esc(s.outcome)+'</h4>'+criticalNote+'<div class="fp-outcome-stats">'+
  '<div class="fp-outcome-stat">DE alcançada<b>'+s.reached+' / '+de+'</b></div>'+
  '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-e">Êxito ᛋ</span><b>'+s.E+'</b></div>'+
  '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-a">Antecipar ᚨ</span><b>'+s.remainingA+'</b></div>'+
@@ -6461,16 +6467,16 @@ function renderPending(){
   ' ('+(s.health.e?s.health.e+'E ':'')+(s.health.a?s.health.a+'A ':'')+(s.health.p?'+'+s.health.p+'P':'')+
   '). Custo total: '+cost+' Coragem ('+s.prepaidCourage+' já pagas; '+s.remainingCourageCost+' restantes na ficha isolada).</p>'+dice+controls+
  (s.dice.length?stats:"<p class=\"fp-caption\" style=\"margin-top:10px\">Clique nos dados que deseja manter. Só eles geram símbolos.</p>")+
- (p.opts.magicModular?.shield&&s.dice.length?'<div class="fp-alert"><strong>Integridade temporária do Escudo Arcano: '+arcaneShieldIntegrity(s)+'</strong> · '+s.E+' Êxito(s) + '+Math.floor(s.P/2)+' por pares de Temor. '+(s.P%2?'A fração de ½ é descartada. ':"")+'O Temor residual mantém seus riscos. '+(p.opts.deDeferred?"Aguarda DE.":s.success?"Será registrada ao finalizar.":"Não aplicada em caso de falha.")+'</div>':"")+
+ (p.opts.magicModular?.shield&&s.dice.length?'<div class="fp-alert"><strong>Integridade temporária do Escudo Arcano: '+arcaneShieldIntegrity(s)+'</strong> · '+s.E+' Êxito(s) + '+Math.floor(s.P/2)+' por pares de Temor. '+(s.P%2?'A fração de ½ é descartada. ':"")+'O Temor residual mantém seus riscos. '+"Será registrada ao finalizar."+'</div>':"")+
  s.errors.filter(x=>x!=="Selecione os dados que deseja manter.").map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  (!s.dice.length?'<div class="fp-alert">Selecione os dados que deseja manter.</div>':"")+
- (p.opts.deDeferred?'<div class="fp-alert invalid">Informe a DE determinada pelo Narrador para finalizar a ação.</div>':"")+
+ (s.comparisonPending?'<p class="fp-caption">O resultado será registrado sem acerto ou falha. O Narrador compara a DE alcançável com a dificuldade quando necessário; efeitos condicionais ficam para resolução manual.</p>':"")+
  '<div class="fp-composer-actions"><button class="fp-secondary" data-action="discard" type="button">Descartar teste...</button>'+
- '<button class="fp-primary-btn" data-action="finalize" type="button"'+(s.errors.length||p.opts.deDeferred?" disabled":"")+'>Finalizar ação</button></div>';
+ '<button class="fp-primary-btn" data-action="finalize" type="button"'+(s.errors.length?" disabled":"")+'>Finalizar ação</button></div>';
 }
 function finalize(){
  const p=state.pending,s=score();
- if(!p||p.opts.deDeferred||s.errors.length){toast(p?.opts.deDeferred?"Informe a DE para resolver a ação.":s?.errors?.[0]||"Rolagem inválida.");return;}
+ if(!p||s.errors.length){toast(s?.errors?.[0]||"Rolagem inválida.");return;}
  consumeStrikeSpheres(state,p.opts);
  state.courage=clamp(state.courage-s.remainingCourageCost,0,maxCourage());
  
@@ -6493,7 +6499,7 @@ function finalize(){
   thrownShield.shieldFallCase=s.shieldThrowOutcome.where;
   thrownShield.shieldFallMeters=s.shieldThrowOutcome.distance;
  }
- state.history.unshift({date:new Date().toISOString(),name,outcome:s.outcome,de:p.opts.de,reached:s.reached,
+ state.history.unshift({date:new Date().toISOString(),name,outcome:s.outcome,de:s.resolutionMode==="known"?p.opts.de:null,resolutionMode:s.resolutionMode,comparisonPending:s.comparisonPending,damagePotential:s.damagePotential,declaredCharacteristics:[p.characteristic,p.secondCharacteristic].filter(Boolean),reached:s.reached,
   cravarRemovalAttempt:!!p.cravarRemovalShieldId,cravarRemovalSuccess:removalSuccess,cravarRemovalShieldName:removalShield?.name||"",
   shieldThrowId:p.shieldThrowId||"",shieldThrowMeters:p.opts.shieldThrowMeters||0,
   shieldThrowReturned:!!s.shieldThrowOutcome?.returned,shieldThrowFallCase:s.shieldThrowOutcome?.grounded?s.shieldThrowOutcome.where:"",shieldThrowFallMeters:s.shieldThrowOutcome?.distance??null,
@@ -6517,7 +6523,7 @@ function finalize(){
   "Escudo Bumerangue acertou e retornou no mesmo turno. Pavor mantém seus riscos.":
   "Escudo Bumerangue falhou e caiu "+(s.shieldThrowOutcome?.where==="caminho"?"no caminho":"próximo ao alvo")+". Recupere conforme Arremesso de Armas; ficou desequipado."):
   p.cravarRemovalShieldId?(removalSuccess?"Sucesso: arma retirada do escudo; carga e penalidade atualizadas.":"Falha: arma permanece cravada no escudo."):
-  (s.critTier?"Crítico de "+s.critTier+" dados! · ":"")+s.outcome+" · DE "+s.reached+"/"+p.opts.de);
+  (s.critTier?"Crítico de "+s.critTier+" dados! · ":"")+s.outcome+" · DE "+s.reached+(s.resolutionMode==="known"?"/"+p.opts.de:" alcançável"));
 }
 function updateGrade(group,id,delta){
  if(viewMode==="sheet"&&!editMode){toast("Evolua as Aptidões no Codex Genético.");return;}
