@@ -7,7 +7,7 @@ const extract=name=>{
  assert.ok(start>=0&&end>start,name);
  return source.slice(start,end);
 };
-const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","magicCastingAttribute","psychicInfluencePair","magicLevelLimit","elementalMemoryCapacity","modularMagic","magicAdditionIssue"];
+const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","magicCastingAttribute","psychicInfluencePair","magicLevelLimit","elementalMemoryCapacity","magicEnvironmentState","modularMagic","magicAdditionIssue"];
 const functions=names.map(extract).join("\n");
 function harness(race="lucker_puro"){
  return new Function("race",`
@@ -206,4 +206,19 @@ test("Mentalismo e Ilusão elevam Influência; Pulso e outros elementos elevam I
  h.draft.magicComponents[0].name="Ilusão";assert.equal(h.magicCastingAttribute(),"influencia");
  h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"}];assert.equal(h.magicCastingAttribute(),"inteligencia");
  h.draft.magicComponents=[{element:"fogo",level:1,name:"Queimar"}];assert.equal(h.magicCastingAttribute(),"inteligencia");
+});
+
+test("Ambientes elementais dispensam foco quando o elemento está presente",()=>{
+ const h=harness();
+ h.draft.magicComponents=Array.from({length:3},()=>({element:"fogo",level:1,name:"Queimar"}));
+ const set=new Function(extract("setMagicEnvironment")+";return setMagicEnvironment")();
+ for(const [state,base,turns,bonus,penalty] of [["none",1,2,0,0],["neutral",0,2,0,0],["predominance",0,2,1,0],["primordial",0,1,0,0],["rarefied",0,3,0,0],["adverse",0,2,0,1]]){
+  set(h.draft,"fogo",state);
+  const m=h.modularMagic();assert.equal(m.base,base);assert.equal(m.turns,turns);assert.equal(m.magicAnticipateBonus,bonus);assert.equal(m.environmentalPenalty,penalty);assert.equal(m.ambientStates[0].state,state);
+ }
+ set(h.draft,"fogo","rarefied");h.draft.magicComponents=h.draft.magicComponents.slice(0,1);
+ assert.equal(h.modularMagic().turns,1);
+ h.draft.magicPrimordial=1;assert.equal(h.modularMagic().turns,0);
+ h.draft.magicComponents=[{element:"psiquico",level:2,name:"Mentalismo"}];set(h.draft,"psiquico","neutral");
+ assert.equal(h.modularMagic().base,2);assert.equal(h.modularMagic().ambientStates.length,0);
 });

@@ -697,3 +697,6 @@ IMPLEMENTADO na branch: Elementos ativos ao lado da Mana, botões imediatos, per
 
 ## 08/12/2026 — Regras da conjuração
 IMPLEMENTADO na prévia: capacidade, teto de nível na adição e resolução, atributo mental automático e prévia da pilha, d20 no atributo de conjuração, fichas legadas acima do teto sem perda de seleção. Testes isolados e Chromium atualizados; implantação e validação visual a conferir.
+
+## 08/12/2026 — Estados ambientais
+IMPLEMENTADO em prévia: cobertura de fonte ambiental por elemento; seis opções, duas desfavoráveis experimentais, penalidade de preparação e de Antecipar compartilhadas pelo rolador, histórico de estado, troca sem confirmação preservada. Testes isolados e E2E atualizados; validar publicação e navegador.

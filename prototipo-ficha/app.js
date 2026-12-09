@@ -2411,7 +2411,7 @@ const freshDraft=()=>({base:null,attribute:null,third:null,mode:"normal",de:1,si
   extraKeep:false,step:false,stepSourceId:"",fulminante:"",attackThrown:false,domarActivate:false,combatBonus:false,weightEnabled:false,attackWeight:"leve",targetWeight:"medio",
   shieldRaise:false,contextOK:false,equipmentId:"",equipmentManual:false,shotChoice:"",shotActivate:false,multipleShotCost:0,trevas:false,cravarRemovalShieldId:"",cravarRemovalDEConfirmed:false,
   shieldThrowId:"",shieldThrowMeters:8,maosLeves:false,stealthAttack:false,potionResearch:false,asura:false,asuraDieId:"",sphereShot:false,strengthBlessing:0,
-  magicComponents:[],magicFocusUse:{},magicPrimordial:0,magicPredominance:{},magicEnvironmental:{},recoverManaOnFinalize:true,magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
+  magicComponents:[],magicFocusUse:{},magicPrimordial:0,magicPredominance:{},magicEnvironmental:{},magicAmbientStates:{},recoverManaOnFinalize:true,magicElement:"",magicSecondElement:"",magicGrade:1,magicFocusId:"",magicSecondFocusId:"",magicCharges:0,magicAmplify:false,magicGradeConfirmed:false,magicTimeConfirmed:false});
 // Múltiplas fichas de jogadores compartilham a lógica da ficha, nunca suas compras ou saldos.
 // O SAVE_KEY antigo não é apagado: é cópia de segurança da ficha anterior à migração.
 function playerSheetKey(id){return PLAYER_SHEET_PREFIX+id;}
@@ -3706,12 +3706,15 @@ function modularMagic(plan=draft){
  }
  const predominanceRows=elements.filter(el=>el!=="psiquico"&&Object.hasOwn(plan.magicPredominance||{},el)).map(element=>({element}));
  const environmentalRows=elements.filter(el=>el!=="psiquico"&&plan.magicEnvironmental?.[el]===true).map(element=>({element}));
- const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!environmentalRows.some(f=>f.element===el));
+ const ambientStates=elements.filter(el=>el!=="psiquico").map(element=>({element,state:magicEnvironmentState(plan,element)}));
+ const environmentalDelay=Number(ambientStates.some(x=>x.state==="rarefied"));
+ const environmentalPenalty=Number(ambientStates.some(x=>x.state==="adverse"));
+ const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!ambientStates.some(x=>x.element===el&&x.state!=="none"));
  const psychicBase=components.filter(c=>c.element==="psiquico").reduce((n,c)=>n+Number(c.level||0),0);
  const base=Math.max(psychicBase,uncovered.length?1:0);
  const natural=Math.max(0,level-1);
  const racialReduction=Number(ownsSkill("dominio-psiquico")&&elements.length===1&&elements[0]==="psiquico"&&natural>0);
- const accelerationLimit=Math.max(0,natural-racialReduction);
+ const accelerationLimit=Math.max(0,natural-racialReduction+environmentalDelay);
  let remaining=accelerationLimit;
  const environment=Number(environmentalRows.length>0&&remaining>0);
  remaining-=environment;
@@ -3726,17 +3729,25 @@ function modularMagic(plan=draft){
  const magicAnticipateBonus=Number(!!(predominanceBonus||primordialBonus));
  if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Recupere 1 por turno próprio ou reduza a composição.");
  const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
- return {components:components.map(c=>({...c})),elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
+ return {components:components.map(c=>({...c})),elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,ambientStates,environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,primordial,spent,focusRows,focusSpent,uncovered,courage:elements.length>2?1:0,shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
 }
 function magicPrimordialAccelerationLimit(m=modularMagic()){
  return Math.max(0,Math.min(manaAvailable()-m.base,m.accelerationLimit-m.focusSpent-m.environment));
 }
+function magicEnvironmentState(plan,element){
+ if(element==="psiquico")return "none";
+ if(plan.magicEnvironmental?.[element]===true)return "primordial";
+ if(Object.hasOwn(plan.magicPredominance||{},element))return "predominance";
+ const value=plan.magicAmbientStates?.[element];
+ return ["neutral","rarefied","adverse"].includes(value)?value:"none";
+}
 function setMagicEnvironment(plan,element,value){
- if(element==="psiquico"||!["none","predominance","primordial"].includes(value))return;
- plan.magicPredominance??={};plan.magicEnvironmental??={};
- delete plan.magicPredominance[element];delete plan.magicEnvironmental[element];
+ if(element==="psiquico"||!["none","neutral","predominance","primordial","rarefied","adverse"].includes(value))return;
+ plan.magicPredominance??={};plan.magicEnvironmental??={};plan.magicAmbientStates??={};
+ delete plan.magicPredominance[element];delete plan.magicEnvironmental[element];delete plan.magicAmbientStates[element];
  if(value==="predominance")plan.magicPredominance[element]=0;
- if(value==="primordial")plan.magicEnvironmental[element]=true;
+ else if(value==="primordial")plan.magicEnvironmental[element]=true;
+ else if(value!=="none")plan.magicAmbientStates[element]=value;
 }
 function alignMagicDraft(){
  if(draft.mode!=="conjuracao")return;
@@ -3747,6 +3758,7 @@ function alignMagicDraft(){
  draft.magicFocusUse=Object.fromEntries(Object.entries(draft.magicFocusUse||{}).filter(([id])=>state.items.some(it=>it.id===id&&it.type==="foco"&&[...elements].some(el=>focusMatches(it,el)))));
  draft.magicPredominance=Object.fromEntries(Object.entries(draft.magicPredominance||{}).filter(([el])=>el!=="psiquico"&&elements.has(el)));
  draft.magicEnvironmental=Object.fromEntries(Object.entries(draft.magicEnvironmental||{}).filter(([el])=>el!=="psiquico"&&elements.has(el)));
+ draft.magicAmbientStates=Object.fromEntries(Object.entries(draft.magicAmbientStates||{}).filter(([el])=>el!=="psiquico"&&elements.has(el)));
  const compatible=magicCompatibleFoci(draft.magicElement);
  if(compatible.length===1&&!Object.hasOwn(draft.magicFocusUse,compatible[0].id))draft.magicFocusUse[compatible[0].id]=Number(compatible[0].focusCharges??0);
  draft.magicSecondElement="";draft.magicSecondFocusId="";draft.magicFocusId="";draft.magicCharges=0;draft.magicAmplify=false;draft.trevas=false;draft.equipmentId="";
@@ -3889,15 +3901,15 @@ function renderMagicZone(){
   const display=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells"&&active&&draft.magicElement!=="psiquico";
   environment.hidden=!display;
   const name=magicKnownElements().find(([id])=>id===draft.magicElement)?.[1]||"";
-  environment.innerHTML=display?'<h3>Ambiente · '+esc(name)+'</h3>'+magicEnvironmentMarkup(draft.magicElement)+'<small>Predominância: +1A · Primordial: −1 turno. Confirme com o Narrador.</small>':"";
+  environment.innerHTML=display?'<h3>Ambiente · '+esc(name)+'</h3>'+magicEnvironmentMarkup(draft.magicElement)+'<small>Elemento presente dispensa foco. Predominância +1A; Primordial −1 turno. Rarefação e Oposição em teste.</small>':"";
  }
  const slot=$("magic-active-skills-slot");
  if(slot&&skillPanel&&sheetPage==="spells"&&viewMode==="sheet"&&!NPC_MODE)slot.append(skillPanel);
 }
 function magicEnvironmentMarkup(element){
  if(element==="psiquico")return "";
- const value=draft.magicEnvironmental?.[element]?"primordial":Object.hasOwn(draft.magicPredominance||{},element)?"predominance":"none";
- return '<select class="fp-magic-environment-select" data-magic-field="modularEnvironment" data-id="'+esc(element)+'" aria-label="Ambiente · confirmar com o Narrador" title="Ambiente confirmado pelo Narrador">'+[["none","Sem benefício ambiental"],["predominance","Predominância Elemental · +1A"],["primordial","Elemento Primordial · −1 turno"]].map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join("")+'</select>';
+ const value=magicEnvironmentState(draft,element);
+ return '<select class="fp-magic-environment-select" data-magic-field="modularEnvironment" data-id="'+esc(element)+'" aria-label="Ambiente · confirmar com o Narrador" title="Ambiente confirmado pelo Narrador">'+[["none","Elemento ausente · foco ou Mana"],["neutral","Ambiente Neutro · sem modificador"],["predominance","Predominância Elemental · +1A"],["primordial","Elemento Primordial · −1 turno"],["rarefied","Rarefação Elemental · +1 turno (teste)"],["adverse","Oposição Elemental · −1A (teste)"]].map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join("")+'</select>';
 }
 function magicFocusMarkup(element){
  return magicCompatibleFoci(element).map(it=>{
@@ -3934,6 +3946,8 @@ function magicComposerFields(){
  '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'/'+m.maxLevel+'</strong></div><div><small>'+attributeName+'</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.level+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de '+attributeName+'</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
  (m.base?'<small>Obrigatória: '+m.base+(m.primordial?' · Aceleração: '+m.primordial:'')+'</small>':"")+
  (m.environment?'<small>Elemento Primordial: −1 turno</small>':"")+
+ (m.environmentalDelay?'<small>Rarefação Elemental: +1 turno (experimental)</small>':"")+
+ (m.environmentalPenalty?'<small>Oposição Elemental: −1A (experimental)</small>':"")+
  (m.elements.length>1&&selected?'<p class="fp-magic-selected">'+selected+'</p>':"")+
  (m.racialReduction?'<small>Domínio Psíquico: −1 turno</small>':"")+
  (influence?'<div class="fp-magic-quick-actions">'+influence+'</div>':"")+
@@ -3983,6 +3997,7 @@ function rpgHistoryMarkup(rows){
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+' / '+n(x.de)+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
    (Array.isArray(x.magicModular?.activeElements)?'<p class="fp-history-active-elements">Elementos ativos: '+esc(x.magicModular.activeElements.map(id=>id==="psiquico"?"Psique":ELEMENT_SKILLS.find(([key])=>key===id)?.[1]||id).join(" · "))+'</p>':"")+
+   (Array.isArray(x.magicModular?.ambientStates)&&x.magicModular.ambientStates.length?'<p class="fp-history-active-elements">Ambiente: '+esc(x.magicModular.ambientStates.map(v=>(ELEMENT_SKILLS.find(([id])=>id===v.element)?.[1]||v.element)+' · '+({none:"Ausente",neutral:"Neutro",predominance:"Predominância",primordial:"Primordial",rarefied:"Rarefação (+1 turno)",adverse:"Oposição (−1A)"}[v.state]||v.state)).join(" / "))+'</p>':"")+
    (faces.length?'<details class="fp-history-faces"><summary>'+(complete?'Dados rolados · '+faces.filter(d=>d.kept===true).length+' mantidos de '+faces.length:'Dados mantidos · '+faces.length)+'</summary><div class="fp-history-dice">'+faces.map(d=>'<span class="fp-history-die'+(complete&&d.kept!==true?' is-discarded':'')+'" aria-label="d'+d.sides+', face '+d.face+(complete?(d.kept===true?', mantido':', descartado'):'')+'">'+dieIcon(d.sides)+'<b>'+d.face+'</b><span>'+faceRunesMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</span>'+(complete?'<small>'+(d.kept===true?'Mantido':'Descartado')+'</small>':'')+'</span>').join("")+'</div></details>':"")+
    '</article>';
  }).join(""):'<p class="fp-muted">Nenhuma ação concluída neste personagem.</p>';
@@ -5940,7 +5955,7 @@ function fixedRollModifiers(p,health,item,properties){
  const stealthUsed=[p.base,p.third].some(x=>x?.group==="practice"&&x.key==="furtividade");
  const stealthBonus=stealthUsed&&ownsSkill("furtividade")?1:0;
  const fixedE=situation[1]+Number(manejoPerfeitoActive&&p.opts.situation!=="extrema")+Number(!!p.opts.potionResearch);
- const fixedA=situation[2]+Number(!!(p.opts.magicModular?.magicAnticipateBonus??p.opts.magicModular?.predominanceBonus)&&p.opts.situation!=="vantagem")+(manejoPerfeitoActive?0:w)+stealthBonus+Number(!!p.opts.domarActivate)+health.a;
+ const fixedA=situation[2]+Number(!!(p.opts.magicModular?.magicAnticipateBonus??p.opts.magicModular?.predominanceBonus)&&p.opts.situation!=="vantagem")-Number(!!p.opts.magicModular?.environmentalPenalty&&p.opts.situation!=="desvantagem")+(manejoPerfeitoActive?0:w)+stealthBonus+Number(!!p.opts.domarActivate)+health.a;
  const fixedP=Number(properties.includes("Barulhenta"))+(p.opts.magicModular?.shadowBonus??(p.opts.trevas?2:0))+health.p;
  return {situation,w,weightSpecialtyIgnored,lightWeightIgnored,mediumWeightIgnored,heavyWeightIgnored,manejoPerfeitoActive,manejoPerfeitoGolpeCerto,stealthBonus,fixedE,fixedA,fixedP};
 }
@@ -6175,7 +6190,7 @@ function renderPending(){
  const magicWait=p.opts.magicElement&&!p.opts.magicTimeConfirmed?
    '<div class="fp-alert"><strong>Conjuração em preparação.</strong> Os dados já foram rolados e os símbolos são conhecidos. Pavor mantido oferece ao inimigo oportunidade de revidar, fugir ou tentar interromper, conforme o Narrador; não é cancelamento automático.</div>'+
    '<button type="button" class="fp-secondary" data-action="magic-preparation-complete">'+(p.opts.magicModular?'Avançar 1 turno resolvido · '+p.opts.magicRemainingTurns+' restante(s)':'Preparação concluída')+'</button>':"";
- const magicSummary=p.opts.magicModular?'<div class="fp-alert"><strong>Conjuração modular · Nv. '+p.opts.magicModular.level+'</strong><p>'+p.opts.magicModular.components.map(c=>esc(c.element+' · '+c.name+' Nv. '+c.level)).join(' + ')+'</p><p>Preparação restante: '+p.opts.magicRemainingTurns+' turno(s). Mana Primordial consumida: '+p.opts.magicModular.spent+' · Mana Elemental consumida: '+p.opts.magicModular.focusSpent+(p.opts.magicModular.predominanceBonus?' · Predominância (+1A)':'')+(p.opts.magicModular.primordialBonus?' · Aceleração com Mana (+1A experimental, sem acumular com Predominância)':'')+(p.opts.magicModular.environment?' · Aceleração ambiental: −'+p.opts.magicModular.environment+' turno(s)':'')+'. Efeitos específicos em revisão: resolução manual.</p></div>':p.opts.magicElement?
+ const magicSummary=p.opts.magicModular?'<div class="fp-alert"><strong>Conjuração modular · Nv. '+p.opts.magicModular.level+'</strong><p>'+p.opts.magicModular.components.map(c=>esc(c.element+' · '+c.name+' Nv. '+c.level)).join(' + ')+'</p><p>Preparação restante: '+p.opts.magicRemainingTurns+' turno(s). Mana Primordial consumida: '+p.opts.magicModular.spent+' · Mana Elemental consumida: '+p.opts.magicModular.focusSpent+(p.opts.magicModular.predominanceBonus?' · Predominância (+1A)':'')+(p.opts.magicModular.primordialBonus?' · Aceleração com Mana (+1A experimental, sem acumular com Predominância)':'')+(p.opts.magicModular.environment?' · Aceleração ambiental: −'+p.opts.magicModular.environment+' turno(s)':'')+(p.opts.magicModular.environmentalDelay?' · Rarefação (+1 turno experimental)':'')+(p.opts.magicModular.environmentalPenalty?' · Oposição (−1A experimental)':'')+'. Efeitos específicos em revisão: resolução manual.</p></div>':p.opts.magicElement?
   '<div class="fp-alert"><strong>Conjuração: '+esc(magicKnownElements().find(([id])=>id===p.opts.magicElement)?.[1]||p.opts.magicElement)+' G'+p.opts.magicGrade+
   '</strong> '+(p.opts.magicSecondElement?" + "+esc(magicKnownElements().find(([id])=>id===p.opts.magicSecondElement)?.[1]||p.opts.magicSecondElement):"")+
   ' · '+magicPreparationTurns(p.opts.magicGrade,p.opts.magicCharges||0,!!p.opts.magicFocusId,!!p.opts.magicSecondFocusId,p.opts.magicElement)+' turno(s) · '+(p.opts.magicCharges||0)+

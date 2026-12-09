@@ -445,3 +445,6 @@ PENDENTE: escala de capacidade por Inteligência permanece não consolidada (pro
 
 ## 08/12/2026 — Tetos definidos
 Resolvidos: capacidade de elementos ativos = piso(INT/2) + Elementalista; nível comum ≤ INT + DES. Pendência: misturas mentais e físicas (prévia usa Influência quando inclui Mentalismo/Ilusão), progressão extraordinária definitiva e magias secretas.
+
+## 08/12/2026 — Ambiente
+PENDENTE: homologar nomes Rarefação/Oposição, +1 turno/−1A, acúmulos e casos de indisponibilidade extrema. DEFINIDO: dispensa de foco em Predominância/Primordial, presença neutra e troca em descanso curto.
