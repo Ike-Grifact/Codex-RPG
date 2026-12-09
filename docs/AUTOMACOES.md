@@ -805,3 +805,6 @@ Preferência autoral de interface: clicar na Perícia de Armas correspondente à
 
 ## 09/12/2026 — Nomes das heranças mistas
 **IMPLEMENTAÇÃO EDITORIAL:** nomes próprios dos quatro cards, resumo da escolha, identificação visual da ficha e Livro do Jogador; origens explícitas nos cards. Mantém IDs, custos, requisitos e efeitos. Validação visual em navegador e publicação ainda não verificadas. Foundry inalterado.
+
+## 09/12/2026 — Legenda mobile e revisão de heranças no Criar Conflito
+**IMPLEMENTAÇÃO EDITORIAL:** legenda ao final da faixa de Aptidões na ficha de uma coluna (até 520 px), sem alteração de dados, regras, desktop ou rolador flutuante. Sincronização dos nomes das quatro heranças na seleção e resumo de origem do Criar Conflito, mantendo IDs. Auditoria: ambos os tipos humanoides aceitam as oito opções de raça/herança; Humanoide comum aplica a tabela racial, Humanoide Monstro mantém provisoriamente a tabela extraordinária de treinamento em todas as Aptidões, com concessões raciais gratuitas. O pacote completo de efeitos em combate continua sem validação integral; não estender a tabela de jogador ao monstro sem decisão autoral. Validação visual em navegador e publicação pendentes. Foundry inalterado.
