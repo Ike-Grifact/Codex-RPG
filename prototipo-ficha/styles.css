@@ -3478,3 +3478,15 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-scene-element summary img,.fp-scene-element summary svg{width:17px;height:17px;object-fit:contain}
 .fp-scene-element .fp-magic-environment-select{width:100%;max-width:100%;min-width:0}
 @media(max-width:759px){#fp-magic-technique-dialog[open]{right:12px;left:12px;width:calc(100vw - 24px);max-height:calc(100dvh - 90px)}}
+
+/* 09/12 — navegação por ícones nas Perícias mágicas */
+#fp-magic-technique-dialog .fp-technique-elements{display:grid;gap:4px;min-width:0}
+#fp-magic-technique-dialog .fp-technique-element-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#fp-magic-technique-dialog .fp-technique-element{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep);color:var(--fp-gold);cursor:pointer;padding:6px}
+#fp-magic-technique-dialog .fp-technique-element img,#fp-magic-technique-dialog .fp-technique-element svg{width:24px;height:24px;max-width:24px;max-height:24px;object-fit:contain}
+#fp-magic-technique-dialog .fp-technique-element.is-included{border-color:var(--fp-gold)}
+#fp-magic-technique-dialog .fp-technique-element.is-browsing{background:var(--fp-raised);box-shadow:0 0 0 1px var(--fp-gold) inset}
+#fp-magic-technique-dialog .fp-technique-element:focus-visible{outline:2px solid var(--fp-gold);outline-offset:2px}
+#fp-magic-technique-dialog .fp-technique-element-mark{position:absolute;right:2px;bottom:1px;font-size:10px;line-height:1;color:var(--fp-gold)}
+#fp-magic-technique-dialog .fp-technique-elements>small{font-size:11px;color:var(--fp-muted)}
+#fp-magic-technique-dialog .fp-technique-focus{padding-top:5px}
