@@ -2,9 +2,12 @@
    Origem: prototipo-ficha/app.js, branch main em 23/11/2026.
    TESTE de sincronização compara integralmente IDs, nomes, descrições, custos e requisito.
    Não introduz custos, compras gratuitas ou Perícias novas. */
+const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
+const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
+const costOrigin=s=>MIXED_ORIGINS[s?.race]?.[1]||s?.race;
 const SOURCE_PROPS={attr:"attributes",know:"knowledges",practice:"practices"};
 function racialGrants(s){
- switch(s.race){
+ switch(racialOrigin(s)){
   case "humano":return ["maestria-armas-fogo"];
   case "lucker_sangue":return ["transfusao-sanguinaria"];
   case "lucker_puro":return ["dominio-psiquico"];
@@ -12,7 +15,7 @@ function racialGrants(s){
   default:return [];
  }
 }
-function ownsSkill(id,s){if(id==="dominio-psiquico")return s.race==="lucker_puro";return (s.skills||[]).includes(id)||racialGrants(s).includes(id);}
+function ownsSkill(id,s){if(id==="dominio-psiquico")return racialOrigin(s)==="lucker_puro";return (s.skills||[]).includes(id)||racialGrants(s).includes(id);}
 
 export const ADVANCED_SOURCE_DEFS=[{"id":"disciplina-avancada","group":"practice","key":"armas_conjuracao","label":"Disciplina"},{"id":"furtividade-avancada","group":"practice","key":"furtividade","label":"Furtividade"},{"id":"medicina-avancada","group":"know","key":"medicina","label":"Medicina"},{"id":"protecao-avancada","name":"Proteção Avançada","group":"know","key":"protecao","label":"Proteção","ref":"k:protecao:3"},{"id":"astronomia-avancada","name":"Astronomia Avançada","group":"know","key":"astronomia","label":"Astronomia","ref":"k:astronomia:3"},{"id":"alquimia-avancada","name":"Alquimia Avançada","group":"know","key":"alquimia","label":"Alquimia","ref":"k:alquimia:3"},{"id":"engenharia-avancada","name":"Engenharia Avançada","group":"know","key":"engenharia","label":"Engenharia","ref":"k:engenharia:3"},{"id":"erudicao-avancada","name":"Erudição Avançada","group":"know","key":"erudicao","label":"Erudição","ref":"k:erudicao:3"},{"id":"atletismo-avancado","name":"Atletismo Avançado","group":"practice","key":"atletismo","label":"Atletismo","ref":"p:atletismo:3"},{"id":"artesao-avancado","name":"Artesão Avançado","group":"practice","key":"artesao","label":"Artesão","ref":"p:artesao:3"},{"id":"apresentacao-avancada","name":"Apresentação Avançada","group":"practice","key":"apresentacao","label":"Apresentação","ref":"p:apresentacao:3"},{"id":"coleta-avancada","name":"Coleta Avançada","group":"practice","key":"coleta","label":"Coleta","ref":"p:coleta:3"}];
 
@@ -595,11 +598,11 @@ const SKILLS=[
 ];
 
 function skillReq(id,s){
- if(id==="dominio-psiquico")return s.race==="lucker_puro"?null:"Perícia exclusiva dos Luckers Puros.";
+ if(id==="dominio-psiquico")return racialOrigin(s)==="lucker_puro"?null:"Perícia exclusiva dos Luckers Puros.";
  if(id==="explosao-runica")return s.race==="runa_espinhos"?null:"Perícia exclusiva de Runa Espinhos.";
  if(id==="saque-rapido"){if((s.attributes.agilidade||0)<2||(s.attributes.destreza||0)<1||(s.practices.armas_conjuracao||0)<2)return "Requer Agilidade 2, Destreza 1 e Disciplina 2.";return null;}
- if(id==="transfusao-sanguinaria"&&s.race!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";
- if(id==="maestria-armas-fogo"&&s.race!=="humano")return"Especialização em Armas de Fogo é exclusiva dos Humanos, concedida gratuitamente pela origem.";
+ if(id==="transfusao-sanguinaria"&&racialOrigin(s)!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";
+ if(id==="maestria-armas-fogo"&&racialOrigin(s)!=="humano")return"Especialização em Armas de Fogo é exclusiva dos Humanos, concedida gratuitamente pela origem.";
  if(id!=="maestria-armas-fogo"&&WEAPON_MASTERY_TYPES.some(x=>x.id===id)&&!APPROVED_WEAPON_MASTERY_PURCHASE[id])return"Preço definido em 1 XP; requisitos de aquisição ainda PENDENTES. Compra bloqueada até definição dos graus pelo autor.";
  if(racialGrants(s).includes(id))return null;
  const has=x=>ownsSkill(x,s);
