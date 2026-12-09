@@ -3525,3 +3525,23 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-weapon-skill-picker .fp-weapon-effect-preparation{margin:4px 0}
 .fp-weapon-effect-summary{display:grid;gap:3px;margin:6px 0;padding:7px 9px;border:1px solid var(--fp-gold);border-radius:7px;color:var(--fp-gold);font-size:13px}
 .fp-weapon-effect-summary small{font-size:11px;color:var(--fp-muted)}
+
+/* Herança cruzada — decisão e consequências separadas na Identidade. */
+.fp-heritage-section{grid-column:1/-1;display:grid;gap:12px;min-width:0}
+.fp-heritage-intro{margin-top:0}
+.fp-heritage-intro .fp-wiz-field{margin-top:12px}
+.fp-heritage-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.fp-heritage-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:15px;border:1px solid var(--fp-stroke);border-radius:9px;background:var(--fp-deep);color:var(--fp-text);overflow-wrap:anywhere}
+.fp-heritage-card h4{margin:0;font:normal 19px/1.2 Georgia,serif;color:var(--fp-gold)}
+.fp-heritage-card h5{margin:0 0 4px;font-size:14px;color:var(--fp-text)}
+.fp-heritage-package{display:grid;gap:9px}
+.fp-heritage-package+.fp-heritage-package{padding-top:12px;border-top:1px solid var(--fp-stroke)}
+.fp-heritage-package small,.fp-heritage-note{font-size:12px;line-height:1.5;color:var(--fp-muted)}
+.fp-heritage-benefit strong{display:block;font-size:13px;color:var(--fp-text)}
+.fp-heritage-benefit p,.fp-heritage-result p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--fp-text)}
+.fp-heritage-card .fp-heritage-note{margin-top:auto;padding-top:8px;border-top:1px solid var(--fp-stroke)}
+.fp-heritage-benefit strong.fp-heritage-discount{color:var(--fp-gold)}
+.fp-heritage-benefit strong.fp-heritage-elevated{color:var(--fp-text)}
+.fp-heritage-result{padding:12px 15px;border:1px solid var(--fp-stroke);border-left:3px solid var(--fp-gold);border-radius:8px;background:var(--fp-raised)}
+.fp-heritage-result strong{color:var(--fp-gold);font-size:13px}
+@media(max-width:700px){.fp-heritage-cards{grid-template-columns:1fr}.fp-heritage-card{padding:12px}}

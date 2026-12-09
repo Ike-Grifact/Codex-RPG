@@ -3466,11 +3466,40 @@ function raceForm(){
 function mixedHeritageForm(){
  const group=state.pendingMixedRace||raceGroup(state.race),mixed=MIXED_RACE_GROUPS[group];
  if(!mixed)return "";
- return '<div class="fp-wiz-reminder fp-wiz-race-info"><b>Herança de '+mixed.label+'</b><p>Escolha a racial de uma origem. A evolução de XP (descontos e custos elevados) virá da outra.</p>'+
-  '<label class="fp-wiz-field">Benefícios raciais e evolução<select data-mixed-heritage aria-label="Escolher herança racial e evolução"><option value="" disabled'+(state.pendingMixedRace?' selected':'')+'>Escolha a herança</option>'+
-  mixed.variants.map(id=>'<option value="'+id+'"'+(!state.pendingMixedRace&&state.race===id?' selected':'')+'>'+esc(heritageLabel(id))+'</option>').join("")+'</select></label>'+
-  (state.pendingMixedRace?mixed.variants.map(id=>'<p><strong>'+esc(heritageLabel(id))+'</strong>: '+esc(RACES[id][1])+' '+esc(RACES[id][2])+'</p>').join(""):"")+
-  (state.pendingMixedRace?'<p>Confirme a herança antes de escolher seus Atributos.</p>':'')+'</div>';
+ const chosen=!state.pendingMixedRace&&mixed.variants.includes(state.race)?state.race:"";
+ const names={humano:"Humano",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"};
+ const racial={
+  humano:[["Perseverança Humana · 0 XP","Rerrole um teste uma vez por descanso longo."],["Fuzileiro · 0 XP","Com a Perícia em Armas de Fogo habilitada, eleve o primeiro dado em mais um Grau. Uma característica própria da arma é gratuita no acerto comum; efeitos de impacto da munição não são gratuitos."]],
+  lucker_puro:[["Domínio Psíquico · 0 XP","Reduz em 1 turno a preparação de conjurações exclusivamente de Psique, até o mínimo de zero. Custos e requisitos da magia permanecem."],["Mana Primordial","Com Domínio Mágico adquirido, a capacidade base é 2 Manas em vez de 1. Inteligência base G6 acrescenta mais 1, como na regra geral."]],
+  lucker_sangue:[["Transfusão Sanguinária · 0 XP","Gaste 1 Coragem e consuma 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida. Não exige comprar Elemento Sangue nem Domínio Mágico."]]
+ };
+ const evolution={
+  humano:[["normal","XP normal","Todos os custos seguem a tabela humana, sem descontos ou custos elevados."]],
+  lucker_puro:[["discount","XP reduzido","Inteligência e Destreza. G1 de cada Atributo disponível por 0 XP."],["elevated","XP elevado","Força e Atletismo."]],
+  lucker_sangue:[["discount","XP reduzido","Vigor e Agilidade. G1 de cada Atributo disponível por 0 XP."],["elevated","XP elevado","Influência e Apresentação."]]
+ };
+ const ids=chosen?[chosen]:mixed.variants;
+ const racialDetails=ids.map(id=>{
+  const [origin]=MIXED_ORIGINS[id];
+  return '<div class="fp-heritage-package"><h5>'+names[origin]+'</h5>'+
+   racial[origin].map(([title,detail])=>'<div class="fp-heritage-benefit"><strong>'+title+'</strong><p>'+detail+'</p></div>').join("")+'</div>';
+ }).join("");
+ const evolutionDetails=ids.map(id=>{
+  const [origin,cost]=MIXED_ORIGINS[id];
+  return '<div class="fp-heritage-package"><h5>'+names[cost]+'</h5>'+
+   (!chosen?'<small>Ao escolher a racial de '+names[origin]+'.</small>':'')+
+   evolution[cost].map(([tone,title,detail])=>'<div class="fp-heritage-benefit"><strong class="fp-heritage-'+tone+'">'+title+'</strong><p>'+detail+'</p></div>').join("")+'</div>';
+ }).join("");
+ const lore=group==="humano_arcano"?"Descendente da união de casas humanas e Luckers Puros em Arcanum.":"Criado artificialmente por magia e modificação genética, com Pedra da Alma implantada no coração.";
+ return '<section class="fp-heritage-section" aria-label="Herança de '+mixed.label+'">'+
+  '<div class="fp-wiz-reminder fp-heritage-intro"><b>Herança de '+mixed.label+'</b><p>'+lore+'</p><p>Escolha o bônus racial de uma origem. A evolução de XP será herdada automaticamente da outra.</p>'+
+  '<label class="fp-wiz-field">Escolha o bônus racial<select data-mixed-heritage aria-label="Escolher bônus racial"><option value="" disabled'+(!chosen?' selected':'')+'>Escolha a origem racial</option>'+
+  mixed.variants.map(id=>'<option value="'+id+'"'+(chosen===id?' selected':'')+'>'+names[MIXED_ORIGINS[id][0]]+'</option>').join("")+'</select></label></div>'+
+  '<div class="fp-heritage-cards" aria-live="polite">'+
+   '<article class="fp-heritage-card"><span class="fp-kicker">01 · BENEFÍCIOS</span><h4>Bônus racial'+(chosen?' recebido':' · opções')+'</h4>'+racialDetails+'<p class="fp-heritage-note">Perícias comuns continuam com seus custos e requisitos.</p></article>'+
+   '<article class="fp-heritage-card"><span class="fp-kicker">02 · PROGRESSÃO</span><h4>Evolução de XP'+(chosen?' herdada':' · opções')+'</h4>'+evolutionDetails+'<p class="fp-heritage-note">Os descontos alteram o custo de compra, não concedem Graus automaticamente.</p></article></div>'+
+  '<div class="fp-heritage-result">'+(chosen?'<strong>Resultado da herança</strong><p>'+mixed.label+' · Racial: '+names[MIXED_ORIGINS[chosen][0]]+' · Evolução: '+names[MIXED_ORIGINS[chosen][1]]+'</p>':'<strong>Herança pendente</strong><p>Escolha o bônus racial antes de avançar aos Atributos.</p>')+'</div>'+
+  '<p class="fp-heritage-note">Longevidade e efeitos mecânicos do implante nas linhagens mistas permanecem em revisão.</p></section>';
 }
 function chooseRaceGroup(id){
  if(state.creationLocked||state.pending||!raceGroupChoices().some(([key])=>key===id))return;
@@ -3489,7 +3518,7 @@ function chooseMixedHeritage(id){
 }
 function raceBenefitsForm(){
  const heritage=mixedHeritageForm();
- if(state.pendingMixedRace)return heritage;
+ if(heritage)return heritage;
  const c=RACES[state.race]||RACES.humano;
  const free=racialStartingAttributes(state.race).map(id=>A.find(([k])=>k===id)?.[1]||id);
  const sources=free.length?'<p><strong>Grau 1 disponível por 0 XP: '+esc(free.join(" + "))+'</strong>. Escolha os graus que deseja adquirir; nenhum é automático.</p>':'<p>Nenhum Atributo concedido automaticamente nesta raça.</p>';
