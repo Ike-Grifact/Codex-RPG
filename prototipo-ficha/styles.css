@@ -3518,3 +3518,10 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-weapon-effect-buttons .fp-weapon-effect-button.is-selected{border-color:var(--fp-gold);color:var(--fp-gold);box-shadow:0 0 0 1px var(--fp-gold) inset}
 .fp-weapon-effect-buttons .fp-weapon-effect-button:disabled{opacity:.55;cursor:not-allowed}
 .fp-weapon-effect-buttons .fp-weapon-effect-button small{font-size:11px;line-height:1.25;color:var(--fp-muted)}
+
+/* Característica de arma declarada pela Perícia ativa. */
+.fp-weapon-skill-picker{grid-column:1/-1;flex-basis:100%;min-width:0;padding:0 4px 4px}
+.fp-weapon-skill-picker[hidden]{display:none!important}
+.fp-weapon-skill-picker .fp-weapon-effect-preparation{margin:4px 0}
+.fp-weapon-effect-summary{display:grid;gap:3px;margin:6px 0;padding:7px 9px;border:1px solid var(--fp-gold);border-radius:7px;color:var(--fp-gold);font-size:13px}
+.fp-weapon-effect-summary small{font-size:11px;color:var(--fp-muted)}
