@@ -460,3 +460,6 @@ PENDENTE: homologar nomes Rarefação/Oposição, +1 turno/−1A, acúmulos e ca
 
 
 09/12/2026 — Perícias mágicas: preservar regra de Ambidestria (uma rolagem, duas técnicas compatíveis, sem duplicar dano/crítico); motor conjunto, divisão de resultados, invocação de armas independente, porte/ficha de invocação e encantamento de inventário ainda pendentes de recuperação/validação. Não inferir custo da arma, DE ou unidade de duração de Encantar com Elemento. Escudo Nv. 1 + Pulso Nv. 1 imediato, 2 Mana total, definido. Validar painel e persistência no navegador.
+
+
+09/12/2026 — Resolvida a pendência da fórmula de Integridade do Escudo Arcano: E + piso(T/2), separada da armadura. Nível sem acréscimo da Perícia. Restam precedência/desgaste no comparador, gatilhos elementais e validação de navegador; não reabrir a fórmula. Registros antigos preservados.
