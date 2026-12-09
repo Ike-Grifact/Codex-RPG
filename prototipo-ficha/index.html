@@ -7,14 +7,14 @@
   <title>Ficha de personagem — Codex RPG</title>
   <meta name="codex-build" content="20261208-ambientes-elementais-8">
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261209-weapon-skill">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261209-concentracao-integridade-9">
+  <link rel="stylesheet" href="./styles.css?v=20261209-weapon-skill">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261209-concentracao-integridade-9" defer></script>
+  <script src="./app.js?v=20261209-weapon-skill" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -212,7 +212,7 @@
           <span id="rpg-no-active-skills" class="fp-owned-empty" hidden>Nenhuma Perícia ativa nesta área.</span><div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
         </details></div>
             </div>
-            <details class="fp-actions-hemo" id="hemo-details" hidden><summary>Hemomancia · marcas e amplificação</summary>
+            <dialog class="fp-concentration-dialog fp-blood-dialog" id="hemo-details" hidden><div class="fp-concentration-heading"><h3>Sangue · Marcas e Transfusão</h3><button type="button" class="fp-secondary" data-action="hemo-close">Fechar</button></div>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
               <div class="fp-hemo-heading">
                 <div><span class="fp-overline">HEMOMANCIA · SRD v0.75</span><h4>Reservas e amplificação de Sangue</h4></div>
@@ -261,14 +261,14 @@
               <div class="fp-hemo-transfusion">
                 <div>
                   <strong>Transfusão Sanguinária</strong>
-                  <small id="hemo-transfusion-state">Protótipo · 1 XP · exige Transfusão e Elemento Sangue</small>
-                  <p>Potencial: <strong id="hemo-transfusion-potential">0</strong> de Vida recuperável (3 marcas inimigas disponíveis por 1 Vida). Sangue já gasto não pode ser reutilizado.</p>
+                  <small id="hemo-transfusion-state">0 XP · Perícia racial · 1 Coragem + 3 marcas</small>
+                  <p>Potencial: <strong id="hemo-transfusion-potential">0</strong> de Vida recuperável (1 Coragem + 3 marcas inimigas por 1 Vida). Sangue já gasto não pode ser reutilizado.</p>
                 </div>
-                <button type="button" id="hemo-transfusion-record" data-action="hemo-transfusion" disabled>Registrar conjuração: −3 marcas / +1 Vida</button>
+                <button type="button" id="hemo-transfusion-record" data-action="hemo-transfusion" disabled>Transfundir: −1 Coragem · −3 marcas · +1 Vida</button>
               </div>
               <p class="fp-hemo-footnote">Magia de Sangue puro causa dano convencional contra proteção. Com amplificação de dano direto já paga, se acertar, <strong>TODO o dano calculado atinge a Vida, sem gastar Integridade da armadura</strong> — exclusivo da Hemomancia. Vincule o pagamento a UMA rolagem de Sangue no compositor. Escudos físicos e arcanos de outros elementos não anulam esse dano direto; somente Escudo Arcano de Sangue ativo e aplicável anula a propriedade, voltando à defesa convencional. O Narrador verifica a natureza da magia e o escudo do alvo. Não há bônus numérico gratuito nem dano automático em fichas adversárias. Marcas legadas da antiga reserva de extração são unificadas uma única vez; confira sua procedência.</p>
             </section>
-            </details>
+            </dialog>
           </section>
           <div class="fp-source-workbench">
             <section id="small-companion-panel" class="fp-companion-panel fp-wiz-reminder" aria-label="Companheiro domado Pequeno">

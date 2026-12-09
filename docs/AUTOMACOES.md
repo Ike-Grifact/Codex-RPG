@@ -757,3 +757,20 @@ IMPLEMENTADO NA PRÉVIA: modos simbólico, comparação posterior e DE conhecida
 
 ## 09/12/2026 — Integração da revisão de Psique e ficha na main
 Autorizada explicitamente pelo autor após revisão da Integridade, DE e Ocultação. Preservar os registros das duas branches. Testes isolados da correção e sintaxe aprovados; validação de navegador e automação dos efeitos no simulador ainda pendentes. Foundry fora do escopo.
+
+
+## 09/12/2026 — Rolador de armas e Transfusão Sanguinária
+**DEFINIDO — decisão autoral:** Transfusão Sanguinária custa 1 Coragem e consome 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida; aquisição racial 0 XP preservada. Registro em painel único de Sangue acessível pela Perícia racial e pelo elemento, sem duplicar reservas. Demais procedimentos ainda em revisão. No rolador compacto, declarar Vantagem/Desvantagem e característica habilitada da arma antes dos dados; remover seletor manual de afinidade de peso da ficha do jogador (não revogar regra de afinidade). Custos e requisitos existentes preservados.
+**IMPLEMENTADO:** seleção de característica primária antes da rolagem, desconto antecipado de Coragem, validação da Perícia por tipo/peso e correção de variável fora de escopo no cálculo de efeitos. Munições mantêm fluxo próprio. A afinidade deverá ser resolvida com o alvo no comparador; validação de navegador e automação dos efeitos no alvo pendentes.
+
+
+### 09/12/2026 — Condição explícita no rolador
+Correção de interface na prévia: seletor de sete condições diretamente no rolador compacto antes dos dados, sincronizado com a condição da ação na ficha; discriminação das origens dos modificadores e total líquido. Afinidade automática de peso continua desativada no rolador do jogador; não foi revogada no comparador. Saúde e demais modificadores válidos preservados. O −1A exibido em Normal pode decorrer de Ferido, não da arma; causa concreta depende da ficha. Nenhuma alteração de regra. Sintaxe conferida; validação visual em navegador pendente.
+
+
+### 09/12/2026 — Características de arma e afinidade declarada
+Correção na branch de prévia: condição única da rolagem representa a condição final em relação ao alvo, após considerar afinidade e Perícias com o Narrador; sem seletor adicional de peso no rolador do jogador e sem duplicar bônus. Características ativas de arma física não projetil são botões selecionáveis, com custo e motivo de bloqueio quando a habilitação de peso ou seus requisitos não forem satisfeitos; tocar novamente cancela. Preservados os requisitos e custos vigentes, os procedimentos de projéteis e a afinidade no comparador. A origem dos modificadores permanece visível. Publicação depende da atualização do serviço Render; sem validação visual confirmada.
+
+
+### 09/12/2026 — Ativação de característica pela Perícia
+Preferência autoral de interface: clicar na Perícia de Armas correspondente à arma selecionada, como Golpe Fulminante. Com uma característica ativa elegível, clique alterna declaração; com várias, abre seleção na própria Perícia; clique na Perícia selecionada cancela. Rolador conserva condição declarada e exibe resumo do efeito/custo. Não altera requisitos, efeitos, pagamentos ou afinidade. Atalhos de projéteis mantidos no fluxo próprio. Sem alterações em Foundry ou comparador.
