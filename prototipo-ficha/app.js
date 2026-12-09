@@ -3997,13 +3997,16 @@ function magicComposerFields(){
  const casting=magicCastingAttribute(draft),attributeName=casting==="influencia"?"Influência":"Inteligência",grade=effectiveGrade("attr",casting),raised=Number(draft.step&&draft.stepSourceId==="attr."+casting);
  const actualGrade=Math.min(NPC_MODE?6:15,grade+m.elevation+raised),intPool=magicIntelligenceDice(grade,m.elevation,!!raised);
  const selected=m.components.map(c=>esc(c.name)).join(" + ");
- const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
+ const issues=m.errors.filter(e=>m.shield||m.invocation||m.components.length||e!=="Adicione pelo menos uma manifestação.");
+ const shieldSelector=m.shield?'<label class="fp-shield-element-choice">Elemento do Escudo <select data-magic-field="modularShieldElement" aria-label="Elemento do Escudo Arcano">'+known.map(([id,title])=>'<option value="'+esc(id)+'"'+(id===draft.magicShieldElement?' selected':'')+'>'+esc(title)+'</option>').join("")+'</select></label><small>'+(m.physicalShield?'Resistência física · 2 Manas Primordiais reservadas.':'Escolha uma carga de foco para sustentar o escudo, ou comprometa Mana Primordial.')+'</small>':"";
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+(draft.third?.key==="inteligencia")+'">'+(draft.third?.key==="inteligencia"?'Retirar Inteligência':'+ Inteligência complementar')+'</button>':"";
- return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
+ const heading='<div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>';
+ return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact">'+
+ '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+heading+
  (!docked&&predominance?'<div class="fp-magic-environment-line">'+predominance+'</div>':"")+
- '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+(foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis">'+foci+'</div>':'')+magicConversionMarkup(chosen)+'</section>'+
+ (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis">'+foci+'</div>':'')+manifestations+magicConversionMarkup(chosen)+'</section>'+
  (docked?'<div id="magic-active-skills-slot" class="fp-magic-active-skills"></div>':"")+'</div>'+
- '<div class="fp-magic-concentration-setup">'+(m.shield?'<strong>Escudo Arcano · '+esc(name(draft.magicShieldElement))+' · 1 Coragem</strong>':m.invocation?'<strong>Invocação Elemental · '+esc(name(draft.magicInvocationElement))+' · 1 Coragem de ativação</strong><small>Confirme porte, habilitações e demais custos da invocação com o Narrador; ficha da criatura ainda manual.</small>':'<label><input type="checkbox" data-magic-field="modularConcentrate"'+(draft.magicConcentrate?' checked':'')+'> Concentrar manifestação</label>')+
+ '<div class="fp-magic-concentration-setup">'+(m.shield?'<strong>Escudo Arcano · '+esc(name(draft.magicShieldElement))+' · 1 Coragem</strong>'+shieldSelector:m.invocation?'<strong>Invocação Elemental · '+esc(name(draft.magicInvocationElement))+' · 1 Coragem de ativação</strong><small>Confirme porte, habilitações e demais custos da invocação com o Narrador; ficha da criatura ainda manual.</small>':'<label><input type="checkbox" data-magic-field="modularConcentrate"'+(draft.magicConcentrate?' checked':'')+'> Concentrar manifestação</label>')+
  (m.concentrate?'<label>Mana Primordial adicional para concentração <select data-magic-field="modularConcentrationMana">'+Array.from({length:manaAvailable()+1},(_,i)=>'<option value="'+i+'"'+(i===draft.magicConcentrationMana?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Reservadas ao concluir: '+m.heldPrimordial+' Mana Primordial · '+m.heldFoci.reduce((n,x)=>n+x.amount,0)+' cargas de foco. As cargas de aceleração são consumidas, não reservadas.</small>':"")+'</div>'+
  '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'/'+m.maxLevel+'</strong></div><div><small>'+attributeName+'</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.elevation+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de '+attributeName+'</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
  ((m.base||m.conversion||m.primordial)?'<small>Mana obrigatória: '+m.base+' · Convertida: '+m.conversion+' · Aceleração: '+m.primordial+'</small>':"")+
@@ -4017,6 +4020,7 @@ function magicComposerFields(){
  '</section>'+
  '<div class="fp-magic-preparation-line"><div><small>Tempo total · preparação restante</small><strong>'+(m.level?m.turns+1:0)+' turno(s) · '+m.turns+' espera</strong></div><div><small>Acelerar com Mana</small><div class="fp-magic-counter fp-magic-mana-counter"><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="-1" aria-label="Reduzir Mana de aceleração"'+(!m.primordial?' disabled':'')+'>−</button><output class="fp-mana-inline" aria-label="Mana de aceleração">'+codexIcon("status-mana")+' '+m.primordial+'</output><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="1" aria-label="Aumentar Mana de aceleração"'+(m.primordial>=maxAccel?' disabled':'')+'>＋</button></div></div></div>'+
  (issues.length?'<p class="fp-alert invalid">'+issues.map(esc).join(" · ")+'</p>':"")+
+ (docked&&m.shield?'<button type="button" class="fp-secondary fp-shield-roll-shortcut" data-action="magic-shield-open-roll">Abrir rolador · Escudo Arcano</button>':"")+
  '<details class="fp-context-help"><summary>Regras da composição</summary><p>Psique custa a soma dos níveis em Mana Primordial e não possui ambiente elemental. Pedra da Alma pode acelerar, mas não substitui esse custo. A redução racial afeta apenas a preparação. Em teste: Mana Primordial adicional usada para acelerar concede +1A por conjuração, sem acumular com Predominância ou Vantagem comum. Confirme presença, manipulação e preparação com o Narrador. Foco e Mana convertida são investimentos explícitos; somente a parcela destinada à aceleração reduz turnos. Ative Escudo Arcano ou Invocação Elemental junto à composição ou marque Concentrar manifestação; efeitos específicos e custos ainda em revisão. <a href="../pericias/criar-item-de-foco-e-magia.html">Consultar Domínio Mágico</a>.</p></details></div>';
 }
 
@@ -4217,7 +4221,15 @@ function syncQuickSkillSelections(){
 function quickSkillToggle(id){
  if(state.pending||editMode)return;
  if(id==="invocacao-elemental"){if(!ownsSkill(id)||skillReq(id))return;if(draft.mode!=="conjuracao")prepareMagic("psiquico");if(draft.mode!=="conjuracao")return;draft.magicInvocation=!draft.magicInvocation;draft.magicInvocationElement=draft.magicInvocation?draft.magicElement:"";alignMagicDraft();render();return;}
- if(id==="escudo-arcano"){if(!ownsSkill(id)||skillReq(id))return;if(draft.mode!=="conjuracao")prepareMagic("psiquico");if(draft.mode!=="conjuracao")return;draft.magicShield=!draft.magicShield;draft.magicShieldElement=draft.magicShield?draft.magicElement:"";alignMagicDraft();render();return;}
+ if(id==="escudo-arcano"){
+  const issue=skillReq(id);if(!ownsSkill(id)||issue){toast(issue||"Adquira Escudo Arcano primeiro.");return;}
+  if(draft.mode!=="conjuracao"||!usingDiscipline()||!draft.magicElement)prepareMagic(draft.magicElement||"psiquico");
+  if(draft.mode!=="conjuracao"||!draft.magicElement)return;
+  draft.magicShield=!draft.magicShield;draft.magicShieldElement=draft.magicShield?draft.magicElement:"";
+  alignMagicDraft();render();
+  if(draft.magicShield)toast("Escudo Arcano preparado. Escolha o elemento e a sustentação; depois abra o rolador.");
+  return;
+ }
  if(quickSkillSelected(id)){
   const field=QUICK_SKILL_FIELDS[id];
   if(field){
@@ -7104,6 +7116,7 @@ function onClick(event){
  case "concentration-hit":{const n=Number($("fp-concentration-damage")?.value);if(!Number.isFinite(n)||n<0)break;cancelMagicForDamage(n,false);save();render();break;}
  case "concentration-integrity":{const x=concentrationRows().find(x=>x.id===id);if(x&&x.integrity!==null){x.integrity=Math.max(0,x.integrity-1);if(!x.integrity)state.concentrations=concentrationRows().filter(y=>y.id!==id);save();render();}break;}
  case "magic-element":toggleGear("element",id);break;
+ case "magic-shield-open-roll":if(!state.pending&&!editMode&&draft.magicShield)setRpgPanel("roll",true);break;
  case "magic-manifestation-info":{
   const index=Number(button.dataset.index),row=MAGIC_MANIFESTATIONS[id]?.[index],effect=MAGIC_MANIFESTATION_EFFECTS[id]?.[index];
   if(!row||!effect)break;
@@ -7539,6 +7552,13 @@ function onChange(event){
   const field=el.dataset.magicField;
   if(field==="modularFocus"){const n=Number(el.value);draft.magicFocusUse[el.dataset.id]=n;draft.magicFocusAcceleration[el.dataset.id]=Math.max(0,Math.min(n,Number(draft.magicFocusAcceleration[el.dataset.id])||0));}
   else if(field==="modularFocusAcceleration"){draft.magicFocusAcceleration[el.dataset.id]=Math.max(0,Math.floor(Number(el.value)||0));}
+  else if(field==="modularShieldElement"){
+   const chosen=el.value;
+   if(!draft.magicShield||!magicKnownElements().some(([id])=>id===chosen)){renderComposer();return;}
+   const combined=new Set([...draft.magicComponents.map(c=>c.element),...(draft.magicInvocation?[draft.magicInvocationElement]:[]),chosen].filter(Boolean));
+   if(combined.size>magicElementLimit()){toast("Retire as manifestações incompatíveis ou habilite Elementalista/Magus antes de trocar o elemento do escudo.");renderComposer();return;}
+   draft.magicShieldElement=chosen;draft.magicElement=chosen;
+  }
   else if(field==="modularConcentrate"){draft.magicConcentrate=!!el.checked;if(!el.checked)draft.magicConcentrationMana=0;}
   else if(field==="modularConcentrationMana"){draft.magicConcentrationMana=Math.max(0,Math.floor(Number(el.value)||0));}
   else if(field==="modularConversion"){draft.magicConversion[el.dataset.id]=Math.max(0,Math.floor(Number(el.value)||0));}
