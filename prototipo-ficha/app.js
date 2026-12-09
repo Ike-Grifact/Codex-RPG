@@ -3674,6 +3674,18 @@ function cancelMagicForDamage(damage,life){
  if(p?.opts?.magicModular&&!p.opts.magicTimeConfirmed){const sc=score();if(life||(p.selected.length&&damage>sc.E+Math.floor(sc.P/2))){state.pending=null;toast("Conjuração interrompida; recursos já pagos não retornam.");}}
  if(state.concentrations.length<old.length)toast("Concentração interrompida; Mana liberada fica consumida.");
 }
+function concentrationIcon(label="Concentração Mágica"){return '<button type="button" class="fp-concentration-icon" data-action="concentration-open" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+codexSkillIcon("psiquico")+'</button>';}
+function renderConcentrationControls(){
+ let d=$("fp-concentration-dialog");
+ if(!d){d=document.createElement("dialog");d.id="fp-concentration-dialog";d.className="fp-concentration-dialog";document.body.append(d);}
+ const rows=concentrationRows();
+ const temp=rows.filter(x=>x.integrity!==null).reduce((n,x)=>n+x.integrity,0);
+ const it=$("armor-integrity-text");if(it){let host=$("fp-concentration-integrity");if(!host){host=document.createElement("span");host.id="fp-concentration-integrity";it.after(host);}host.innerHTML=rows.some(x=>x.skill==="escudo-arcano")?concentrationIcon("Escudo Arcano ativo")+(temp?' <small>+'+temp+' temporária</small>':""):"";}
+ const name=el=>el==="psiquico"?"Psique":ELEMENT_SKILLS.find(([id])=>id===el)?.[1]||el;
+ d.innerHTML='<div class="fp-concentration-heading"><h3>Concentração Mágica</h3><button type="button" class="fp-secondary" data-action="concentration-close">Fechar</button></div>'+
+ (rows.length?rows.map(x=>'<article><strong>'+esc(x.name)+'</strong><p>'+esc(x.elements.map(name).join(" + "))+' · Força do cast '+x.force+'</p><p>'+esc(x.effects||(x.elements.includes("psiquico")?"Resistência física":"Proteção elemental"))+(x.skill&&x.effects?' · efeitos ao ser atacado (resolução manual)':'')+'</p><p>'+x.primordial+' Mana Primordial reservada'+x.foci.map(y=>' · '+esc(y.name)+' '+y.amount+' carga(s)').join("")+'</p>'+(x.integrity!==null?'<p>Integridade temporária: '+x.integrity+'/'+x.integrityMax+' <button class="fp-secondary" data-action="concentration-integrity" data-id="'+esc(x.id)+'">−1</button></p>':'')+'<button type="button" class="fp-secondary" data-action="concentration-end" data-id="'+esc(x.id)+'">Encerrar concentração</button></article>').join(""):'<p>Nenhuma concentração ativa.</p>')+
+ '<label>Dano recebido (valor confirmado pelo Narrador)<input id="fp-concentration-damage" type="number" min="0" value="0"></label><button type="button" class="fp-secondary" data-action="concentration-hit">Verificar ruptura</button><small>Dano maior que a força do cast ou dano à Vida interrompe. Encerrar não restaura Mana.</small>';
+}
 function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(s.race==="lucker_puro"?2:1)+Number(Number(s.attributes?.inteligencia)>=6):0;}
 function manaAvailable(s=state){
  const max=manaMaximum(s),previous=Number.isInteger(s.primordialManaCapacity)?s.primordialManaCapacity:max;
@@ -3918,7 +3930,7 @@ function renderMagicActions(){
 function manaRecoveryMarkup(){
  if(!manaMaximum())return "";
  const current=manaAvailable(),max=manaMaximum();
- return '<div class="fp-mana-bar"><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> <span>Mana</span></span><button type="button" class="fp-secondary" data-action="magic-recover-mana" aria-label="Recuperar 1 Mana Primordial no turno próprio"'+(state.pending||editMode||current>=max?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1</button></div>';
+ return '<div class="fp-mana-bar"><span class="fp-mana-inline" title="Mana Primordial disponível">'+codexIcon("status-mana")+' <strong>'+current+'/'+max+'</strong> <span>Mana</span></span>'+(concentrationRows().length||state.pending?.opts?.magicModular?concentrationIcon(heldMana()+" Mana em concentração"):"")+'<button type="button" class="fp-secondary" data-action="magic-recover-mana" aria-label="Recuperar 1 Mana Primordial no turno próprio"'+(state.pending||editMode||current>=freeManaCeiling()?' disabled':'')+' title="Recuperar 1 Mana por turno próprio">+1</button></div>';
 }
 function renderMagicZone(){
  const root=$("magic-composition-zone");if(!root)return;
@@ -3955,7 +3967,7 @@ function magicFocusMarkup(element){
   const cap=Number(it.focusCharges??0),max=focusCapacity(it),n=Math.max(-1,Math.min(cap,draft.magicFocusUse[it.id]??-1));
   const accel=Math.max(0,Math.min(n,Number(draft.magicFocusAcceleration?.[it.id])||0));
   const icon=codexSkillIcon(element);
-  return '<div class="fp-magic-focus-line" style="flex-wrap:wrap"><span class="fp-magic-focus-name"><span class="fp-focus-element-icon">'+icon+'</span><strong>'+esc(it.name)+' · '+cap+'/'+max+' cargas</strong></span><select data-magic-field="modularFocus" data-id="'+esc(it.id)+'" aria-label="Cargas investidas de '+esc(it.name)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Só fonte (0 carga)':x+' carga(s) investida(s)')+'</option>').join("")+'</select><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" aria-label="Recuperar uma carga de '+esc(it.name)+'" title="Registre apenas após cumprir o intervalo de recuperação"'+(isSoulStone(it)||cap>=max?' disabled':'')+'>+1</button>'+
+  return '<div class="fp-magic-focus-line" style="flex-wrap:wrap"><span class="fp-magic-focus-name"><span class="fp-focus-element-icon">'+icon+'</span><strong>'+esc(it.name)+' · '+cap+'/'+max+' cargas</strong></span>'+(heldFocus(it.id)?concentrationIcon(heldFocus(it.id)+" cargas em concentração"):"")+'<select data-magic-field="modularFocus" data-id="'+esc(it.id)+'" aria-label="Cargas investidas de '+esc(it.name)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Só fonte (0 carga)':x+' carga(s) investida(s)')+'</option>').join("")+'</select><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" aria-label="Recuperar uma carga de '+esc(it.name)+'" title="Registre apenas após cumprir o intervalo de recuperação"'+(isSoulStone(it)||cap>=freeFocusCeiling(it)?' disabled':'')+'>+1</button>'+
   (n>0?'<label><small>Das cargas investidas, acelerar com </small><select data-magic-field="modularFocusAcceleration" data-id="'+esc(it.id)+'" aria-label="Cargas para acelerar">'+Array.from({length:n+1},(_,i)=>'<option value="'+i+'"'+(i===accel?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Amplificação / aplicação elemental: '+(n-accel)+' (efeitos específicos sob arbitragem)</small>':"")+'</div>';
  }).join("");
 }
@@ -3985,11 +3997,10 @@ function magicComposerFields(){
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+(draft.third?.key==="inteligencia")+'">'+(draft.third?.key==="inteligencia"?'Retirar Inteligência':'+ Inteligência complementar')+'</button>':"";
  return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
  (!docked&&predominance?'<div class="fp-magic-environment-line">'+predominance+'</div>':"")+
- '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section>'+
+ '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+(foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis">'+foci+'</div>':'')+magicConversionMarkup(chosen)+'</section>'+
  (docked?'<div id="magic-active-skills-slot" class="fp-magic-active-skills"></div>':"")+'</div>'+
-  (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis com '+esc(name(chosen))+'">'+foci+'</div>':"")+
- magicConversionMarkup(chosen)+
- '<small>Para invocações, escudos e efeitos de concentração, registre a Mana comprometida separadamente. Sustentação ainda é manual.</small>'+
+ '<div class="fp-magic-concentration-setup">'+(m.shield?'<strong>Escudo Arcano · '+esc(name(draft.magicShieldElement))+' · 1 Coragem</strong>':'<label><input type="checkbox" data-magic-field="modularConcentrate"'+(draft.magicConcentrate?' checked':'')+'> Concentrar manifestação</label>')+
+ (m.concentrate?'<label>Mana Primordial adicional para concentração <select data-magic-field="modularConcentrationMana">'+Array.from({length:manaAvailable()+1},(_,i)=>'<option value="'+i+'"'+(i===draft.magicConcentrationMana?' selected':'')+'>'+i+'</option>').join("")+'</select></label><small>Reservadas ao concluir: '+m.heldPrimordial+' Mana Primordial · '+m.heldFoci.reduce((n,x)=>n+x.amount,0)+' cargas de foco. As cargas de aceleração são consumidas, não reservadas.</small>':"")+'</div>'+
  '<section class="fp-magic-summary" aria-label="Resumo da composição"><div class="fp-magic-zone-stats"><div><small>Nível</small><strong>'+m.level+'/'+m.maxLevel+'</strong></div><div><small>'+attributeName+'</small><strong>G'+grade+' → G'+actualGrade+' (+'+m.elevation+'G magia)</strong></div><div><small>Mana Primordial</small><strong class="fp-mana-inline">'+codexIcon("status-mana")+' '+m.spent+'/'+manaAvailable()+'</strong></div><div class="fp-magic-int-preview"><small>Dados de '+attributeName+'</small><div class="fp-compact-dice">'+compactSourceDice(intPool)+'</div></div></div>'+
  ((m.base||m.conversion||m.primordial)?'<small>Mana obrigatória: '+m.base+' · Convertida: '+m.conversion+' · Aceleração: '+m.primordial+'</small>':"")+
  (m.environment?'<small>Elemento Primordial: −1 turno</small>':"")+
@@ -4319,7 +4330,7 @@ function renderOwnedPanel(){
    const details='<details class="fp-quick-skill'+(direct?' fp-quick-info':'')+'" data-quick-skill="'+esc(id)+'"><summary'+tipAttrs+(direct?' aria-label="Consultar '+esc(name)+'"':'')+'>'+ (direct?'<span aria-hidden="true">ⓘ</span>':codexSkillIcon(id)+'<strong>'+esc(name)+'</strong>')+'</summary><p>'+esc(description)+'</p>'+
     (action&&!action[0].endsWith("-prepare")?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(action[1])+'</button>':!action&&!prep?'<small>Consulte o efeito e aplique conforme a regra; sem atalho automático.</small>':"")+
     asura+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>';
-   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'" data-skill-context="'+(RPG_MAGIC_ACTIVE.has(id)?"magic":"general")+'">'+button+details+'</div>';
+   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'" data-skill-context="'+(RPG_MAGIC_ACTIVE.has(id)?"magic":"general")+'">'+button+details+(id==='escudo-arcano'&&concentrationRows().some(x=>x.skill===id)?concentrationIcon('Escudo Arcano ativo'):'')+'</div>';
   };
   const rpg=viewMode==="sheet"&&!NPC_MODE;
   const groups=rpg?[["ativa","Técnicas disponíveis"]]:[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
@@ -5373,6 +5384,7 @@ function renderVitals(){
  const integrity=$("armor-integrity-text"),integrityCaption=$("armor-integrity-caption");
  if(integrity)integrity.textContent=protection?(protection.max>0?protection.hp+" / "+protection.max:"0 / 0"):"—";
  if(integrityCaption)integrityCaption.textContent=protection?protection.name:"Sem armadura";
+ renderConcentrationControls();
  for(const b of document.querySelectorAll(".fp-vitals button[data-resource=life],.fp-vitals button[data-resource=courage]")){const resource=b.dataset.resource,max=resource==="life"?lifeMaxValue:maxCourage();b.disabled=Number(b.dataset.delta)<0?state[resource]<=0:state[resource]>=max;}
  $("de-caption").textContent="Base "+deNatural()+(protection?" · armadura "+(armorDodgeBonus()-armorDePenalty()>=0?"+":"")+(armorDodgeBonus()-armorDePenalty()):"")+(masteredShield()?" · Maestria em Escudos +1 DE":"");
  $("load-text").textContent=pad(loadUsed())+" / "+capacity();
@@ -7080,6 +7092,11 @@ function onClick(event){
   if(event.detail===0)document.querySelector('#element-memory-zone [data-action="toggle-active-element"][data-id="'+id+'"]')?.focus({preventScroll:true});
   break;
  }
+ case "concentration-open":{renderConcentrationControls();const d=$("fp-concentration-dialog");if(d&&!d.open)d.showModal();break;}
+ case "concentration-close":$("fp-concentration-dialog")?.close();break;
+ case "concentration-end":{state.concentrations=concentrationRows().filter(x=>x.id!==id);save();render();break;}
+ case "concentration-hit":{const n=Number($("fp-concentration-damage")?.value);if(!Number.isFinite(n)||n<0)break;cancelMagicForDamage(n,false);save();render();break;}
+ case "concentration-integrity":{const x=concentrationRows().find(x=>x.id===id);if(x&&x.integrity!==null){x.integrity=Math.max(0,x.integrity-1);if(!x.integrity)state.concentrations=concentrationRows().filter(y=>y.id!==id);save();render();}break;}
  case "magic-element":toggleGear("element",id);break;
  case "magic-manifestation-info":{
   const index=Number(button.dataset.index),row=MAGIC_MANIFESTATIONS[id]?.[index],effect=MAGIC_MANIFESTATION_EFFECTS[id]?.[index];
