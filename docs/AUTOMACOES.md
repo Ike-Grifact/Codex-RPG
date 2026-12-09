@@ -766,3 +766,7 @@ Autorizada explicitamente pelo autor após revisão da Integridade, DE e Oculta�
 
 ### 09/12/2026 — Condição explícita no rolador
 Correção de interface na prévia: seletor de sete condições diretamente no rolador compacto antes dos dados, sincronizado com a condição da ação na ficha; discriminação das origens dos modificadores e total líquido. Afinidade automática de peso continua desativada no rolador do jogador; não foi revogada no comparador. Saúde e demais modificadores válidos preservados. O −1A exibido em Normal pode decorrer de Ferido, não da arma; causa concreta depende da ficha. Nenhuma alteração de regra. Sintaxe conferida; validação visual em navegador pendente.
+
+
+### 09/12/2026 — Características de arma e afinidade declarada
+Correção na branch de prévia: condição única da rolagem representa a condição final em relação ao alvo, após considerar afinidade e Perícias com o Narrador; sem seletor adicional de peso no rolador do jogador e sem duplicar bônus. Características ativas de arma física não projetil são botões selecionáveis, com custo e motivo de bloqueio quando a habilitação de peso ou seus requisitos não forem satisfeitos; tocar novamente cancela. Preservados os requisitos e custos vigentes, os procedimentos de projéteis e a afinidade no comparador. A origem dos modificadores permanece visível. Publicação depende da atualização do serviço Render; sem validação visual confirmada.
