@@ -2359,7 +2359,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:[],concentrations:[],elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},personalSituation:"normal",tempEffects:normalizeTempEffects(),pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:[],sceneMagicConditions:{},concentrations:[],elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},personalSituation:"normal",tempEffects:normalizeTempEffects(),pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2482,6 +2482,7 @@ function renderPlayerSheets(){
  if(note)note.textContent=playerSheets.length+" "+(playerSheets.length===1?"ficha salva":"fichas salvas")+" neste navegador";
 }
 function resetPlayerView(wizard={}){
+ const technique=$("fp-magic-technique-dialog");if(technique?.open)technique.close();magicTechniqueBefore=null;magicTechniqueKind="";
  rpgRollOpen=false;rpgHistoryOpen=false;rpgPendingSeen=null;rpgHistorySignature="";
  draft=freshDraft();editMode=false;viewMode=state.creationLocked?"sheet":"builder";sheetPage="play";
  tradeDraft=null;tradeOwner=null;merchantView=merchantDefaults();
@@ -2612,6 +2613,7 @@ function normalize(v){
  s.statusNotes=Object.fromEntries(["disadvantages","blessing","affliction","trauma","debuffs"].map(k=>[k,typeof v.statusNotes?.[k]==="string"?v.statusNotes[k].slice(0,240):""]));
  s.personalSituation=Object.hasOwn(SITUATIONS,v.personalSituation)?v.personalSituation:"normal";
  s.tempEffects=normalizeTempEffects(v.tempEffects);
+ s.sceneMagicConditions=normalizeSceneMagicConditions(v.sceneMagicConditions);
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
@@ -3783,9 +3785,16 @@ function modularMagic(plan=draft){
 function magicPrimordialAccelerationLimit(m=modularMagic()){
  return Math.max(0,Math.min(manaAvailable()-m.base-m.conversion-m.concentrationExtra,m.accelerationLimit-m.focusAcceleration-m.environment));
 }
+function normalizeSceneMagicConditions(value){
+ if(!value||typeof value!=="object")return {};
+ return Object.fromEntries(ELEMENT_SKILLS.flatMap(([id])=>{
+  const v=value[id];if(!v||typeof v!=="object")return [];
+  return [[id,{present:v.present!==false,roll:["neutral","predominance","adverse"].includes(v.roll)?v.roll:"neutral",time:["normal","primordial","rarefied"].includes(v.time)?v.time:"normal"}]];
+ }));
+}
 function magicConditionsFor(plan,element){
  if(element==="psiquico")return {present:false,roll:"neutral",time:"normal",state:"none"};
- const old=plan.magicConditions?.[element];
+ const old=state.sceneMagicConditions?.[element]||plan.magicConditions?.[element];
  if(old)return {present:old.present!==false,roll:old.roll||"neutral",time:old.time||"normal",state:old.present===false?"none":"neutral"};
  const value=plan.magicAmbientStates?.[element];
  const roll=Object.hasOwn(plan.magicPredominance||{},element)?"predominance":value==="adverse"?"adverse":"neutral";
@@ -3799,7 +3808,7 @@ function setMagicCondition(plan,element,field,value){
  else if(field==="roll"&&["neutral","predominance","adverse"].includes(value))current.roll=value;
  else if(field==="time"&&["normal","primordial","rarefied"].includes(value))current.time=value;
  else return;
- plan.magicConditions??={};plan.magicConditions[element]=current;
+ state.sceneMagicConditions??={};state.sceneMagicConditions[element]={present:current.present,roll:current.roll,time:current.time};
 }
 function alignMagicDraft(){
  if(draft.mode!=="conjuracao")return;
@@ -3953,10 +3962,16 @@ function renderMagicZone(){
  root.innerHTML=active?((draft.magicShield||draft.magicInvocation)?magicTechniqueSummary():magicComposerFields()):"";
  const environment=$("rpg-environment-slot");
  if(environment){
-  const display=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells"&&active&&draft.magicElement!=="psiquico";
+  const known=magicKnownElements().filter(([id])=>id!=="psiquico"),display=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells"&&known.length>0;
   environment.hidden=!display;
-  const name=magicKnownElements().find(([id])=>id===draft.magicElement)?.[1]||"";
-  environment.innerHTML=display?'<h3>Ambiente · '+esc(name)+'</h3>'+magicEnvironmentMarkup(draft.magicElement)+'<small>Elemento presente dispensa foco. Predominância +1A; Primordial −1 turno. Rarefação e Oposição em teste.</small>':"";
+  const wasRendered=!!environment.querySelector("[data-scene-element]"),opened=new Set([...environment.querySelectorAll("[data-scene-element][open]")].map(el=>el.dataset.sceneElement));
+  const prior=environment.dataset.currentElement||"",current=draft.magicElement||"";
+  if(current!==prior&&known.some(([id])=>id===current))opened.add(current);
+  environment.dataset.currentElement=current;
+  environment.innerHTML=display?'<div class="fp-scene-heading"><h3>Elementos na cena</h3><button type="button" class="fp-secondary" data-action="magic-scene-reset"'+(state.pending||editMode?' disabled':'')+'>Redefinir cena</button></div>'+known.map(([id,name],i)=>{
+   const v=magicConditionsFor(draft,id),summary=[v.present?"Presente":"Ausente",v.roll==="predominance"?"+1A":v.roll==="adverse"?"−1A":"",v.time==="primordial"?"−1 turno":v.time==="rarefied"?"+1 turno":""].filter(Boolean).join(" · ");
+   return '<details class="fp-scene-element" data-scene-element="'+esc(id)+'"'+((opened.has(id)||!wasRendered&&(id===current||!known.some(([key])=>key===current)&&i===0))?' open':'')+'><summary>'+codexSkillIcon(id)+' <strong>'+esc(name)+'</strong><small>'+esc(summary)+'</small></summary>'+magicEnvironmentMarkup(id)+'</details>';
+  }).join("")+'<small>Configuração independente por elemento, confirmada pelo Narrador. Mantida entre conjurações até redefinir a cena. Psique não depende do ambiente.</small>':"";
  }
  const slot=$("magic-active-skills-slot");
  if(slot&&skillPanel&&sheetPage==="spells"&&viewMode==="sheet"&&!NPC_MODE)slot.append(skillPanel);
@@ -3965,7 +3980,7 @@ function renderMagicZone(){
 function magicEnvironmentMarkup(element){
  if(element==="psiquico")return "";
  const v=magicConditionsFor(draft,element);
- const select=(field,label,options,current)=>'<label style="display:block;margin:4px 0"><small>'+label+'</small><select class="fp-magic-environment-select" data-magic-field="'+field+'" data-id="'+esc(element)+'" aria-label="'+label+'">'+options.map(([id,name])=>'<option value="'+id+'"'+(id===current?' selected':'')+'>'+name+'</option>').join("")+'</select></label>';
+ const select=(field,label,options,current)=>'<label style="display:block;margin:4px 0"><small>'+label+'</small><select class="fp-magic-environment-select" data-magic-field="'+field+'" data-id="'+esc(element)+'" aria-label="'+esc(label+' · '+element)+'"'+(state.pending||editMode?' disabled':'')+'>'+options.map(([id,name])=>'<option value="'+id+'"'+(id===current?' selected':'')+'>'+name+'</option>').join("")+'</select></label>';
  return select("modularPresence","Fonte na cena",[["present","Elemento presente"],["absent","Elemento ausente"]],v.present?"present":"absent")+
  select("modularRoll","Manipulação · Narrador",[["neutral","Neutra"],["predominance","Predominância · +1A"],["adverse","Oposição · −1A (teste)"]],v.roll)+
  select("modularTime","Preparação · Narrador",[["normal","Normal"],["primordial","Elemento Primordial · −1 turno"],["rarefied","Rarefação · +1 turno (teste)"]],v.time);
@@ -4034,6 +4049,21 @@ function magicTechniqueSummary(){
  const m=modularMagic(),title=m.shield?"Escudo Arcano":"Invocação Elemental",kind=m.shield?"escudo-arcano":"invocacao-elemental";
  return '<div class="fp-magic-horizontal fp-magic-with-skills"><section class="fp-magic-technique-preview"><strong>'+title+' · Nv. '+m.level+'</strong><p>'+esc(m.components.map(c=>c.name+' Nv. '+c.level).join(" + ")||"Sem manifestações adicionais")+'</p><small>'+m.spent+' Mana Primordial · '+m.focusSpent+' cargas · '+m.courage+' Coragem · '+(m.turns+1)+' turno(s)</small><button type="button" class="fp-secondary" data-action="quick-skill-toggle" data-id="'+kind+'">Configurar '+title+'</button><button type="button" class="fp-secondary" data-action="magic-technique-clear">Retirar Perícia da composição</button></section><div id="magic-active-skills-slot" class="fp-magic-active-skills"></div></div>';
 }
+function magicTechniqueControls(m,known){
+ const chosen=draft.magicElement,chosenName=known.find(([id])=>id===chosen)?.[1]||chosen;
+ const manifestations=(MAGIC_MANIFESTATIONS[chosen]||[]).map(([lv,title],i)=>{
+  const count=m.components.filter(c=>c.element===chosen&&c.level===lv&&c.name===title).length,issue=magicAdditionIssue(chosen,i),removeIndex=m.components.findIndex(c=>c.element===chosen&&c.level===lv&&c.name===title);
+  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><button type="button" class="fp-magic-manifestation-name fp-manifestation-info" data-action="magic-manifestation-info" data-id="'+esc(chosen)+'" data-index="'+i+'">'+esc(title)+' <span aria-hidden="true">ⓘ</span></button><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output>'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(issue?' disabled title="'+esc(issue)+'"':'')+'>＋</button></div></div>';
+ }).join("");
+ const foci=magicFocusMarkup(chosen),extra=Math.max(0,manaAvailable()-m.base-m.conversion),maxAccel=magicPrimordialAccelerationLimit(m);
+ return '<section class="fp-technique-section"><strong>Efeitos · '+esc(chosenName)+'</strong><div class="fp-technique-manifestations">'+manifestations+'</div></section>'+
+ '<section class="fp-technique-section"><strong>Sustentação</strong>'+ (foci?'<div class="fp-magic-focus-list">'+foci+'</div>':'')+magicConversionMarkup(chosen)+
+ (extra>0?'<label>Mana Primordial adicional <select data-magic-field="modularConcentrationMana">'+Array.from({length:extra+1},(_,i)=>'<option value="'+i+'"'+(i===draft.magicConcentrationMana?' selected':'')+'>'+i+'</option>').join("")+'</select></label>':'')+
+ '<small>'+m.heldPrimordial+' Mana Primordial e '+m.heldFoci.reduce((n,x)=>n+x.amount,0)+' carga(s) de foco reservadas.</small>'+
+ (m.physicalShield?'<small>Proteção física / Integridade temporária de Psique (referência em revisão).</small>':'')+'</section>'+
+ (m.natural||m.turns||m.primordial||m.focusAcceleration?'<section class="fp-technique-section"><div class="fp-technique-inline"><strong>Acelerar com Mana</strong><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="-1"'+(!m.primordial?' disabled':'')+'>−</button><output>'+m.primordial+'</output><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="1"'+(m.primordial>=maxAccel?' disabled':'')+'>＋</button></div></div></section>':'')+
+ (m.errors.length?'<p class="fp-alert invalid">'+m.errors.map(esc).join(" · ")+'</p>':'');
+}
 function refreshMagicTechniqueDialog(){
  const d=$("fp-magic-technique-dialog");if(!d||magicTechniqueKind==="encantar-com-elemento")return;
  if(state.pending||editMode||!draft.magicElement||(!draft.magicShield&&!draft.magicInvocation)){if(d.open)d.close();magicTechniqueBefore=null;magicTechniqueKind="";return;}
@@ -4041,23 +4071,29 @@ function refreshMagicTechniqueDialog(){
  const options=current=>known.map(([id,n])=>'<option value="'+esc(id)+'"'+(current===id?' selected':'')+'>'+esc(n)+'</option>').join("");
  const effects=m.components.map((c,i)=>'<li><span>'+esc(c.name)+' · Nv. '+c.level+' ('+esc(known.find(([id])=>id===c.element)?.[1]||c.element)+')</span><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+i+'" aria-label="Remover '+esc(c.name)+'">−</button></li>').join("");
  const ambi=ownsSkill("maestria-manejo-duplo")&&!skillReq("maestria-manejo-duplo");
- const scroll=d.scrollTop;
- d.innerHTML='<div class="fp-concentration-heading"><h3>'+title+'</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Cancelar</button></div><div class="fp-technique-selects"><label>Elemento principal <select data-magic-field="modularTechniqueElement">'+options(main)+'</select></label><label>Consultar / adicionar efeitos de <select data-magic-field="modularTechniqueBrowse">'+options(draft.magicElement)+'</select></label></div><section class="fp-technique-effects"><strong>Efeitos incorporados</strong><ul>'+(effects||'<li>Nenhum efeito adicional.</li>')+'</ul><small>'+(m.shield?'As manifestações selecionadas integram o escudo; resolução ao ser atacado permanece manual.':'Porte, habilitações e ficha da criatura: confirmar com Narrador.')+'</small></section>'+magicComposerFields(true)+(m.shield?'<section class="fp-technique-effects"><strong>Ambidestria</strong><small>'+(ambi?'Habilitada: pode declarar ataque compatível junto ao escudo. Resolução conjunta ainda manual.':'Requer Ambidestria para combinar ataque e escudo na mesma ação.')+'</small></section>':'')+'<div class="fp-technique-footer"><button type="button" class="fp-primary-btn" data-action="magic-technique-confirm"'+(m.errors.length?' disabled':'')+'>Confirmar composição e abrir rolador</button></div>';d.scrollTop=scroll;
+ const scroll=d.querySelector(".fp-technique-body")?.scrollTop||0;
+ d.innerHTML='<header class="fp-session-float-heading"><div><h2 id="fp-magic-technique-title">'+title+'</h2><small>Disciplina · '+(m.castingAttribute==="influencia"?"Influência":"Inteligência")+'</small></div><button type="button" class="fp-secondary fp-session-close" data-action="magic-technique-cancel" aria-label="Cancelar configuração">×</button></header><div class="fp-session-float-body fp-technique-body"><div class="fp-technique-selects"><label>Elemento principal <select data-magic-field="modularTechniqueElement">'+options(main)+'</select></label><label>Efeitos de <select data-magic-field="modularTechniqueBrowse">'+options(draft.magicElement)+'</select></label></div>'+
+ '<section class="fp-technique-effects"><strong>Efeitos incorporados</strong><ul>'+(effects||'<li>Nenhum efeito adicional.</li>')+'</ul></section>'+
+ magicTechniqueControls(m,known)+
+ (m.shield&&ambi?'<small>Ambidestria habilitada · resolução de ataque simultâneo manual.</small>':m.invocation?'<small>Porte e ficha da criatura: resolução manual.</small>':'')+
+ '<div class="fp-technique-totals"><span>Nv. <b>'+m.level+'/'+m.maxLevel+'</b></span><span>'+codexIcon("status-mana")+' <b>'+m.spent+'/'+manaAvailable()+'</b></span><span>'+codexIcon("status-coragem")+' <b>'+m.courage+'</b></span><span><b>'+(m.turns+1)+'</b> turno(s)</span></div></div>'+
+ '<footer class="fp-technique-footer"><button type="button" class="fp-primary-btn" data-action="magic-technique-confirm"'+(m.errors.length?' disabled':'')+'>Confirmar e abrir rolador</button></footer>';
+ const body=d.querySelector(".fp-technique-body");if(body)body.scrollTop=scroll;
 }
 function openMagicTechnique(id){
  const issue=skillReq(id);if(state.pending||editMode||!ownsSkill(id)||issue){if(issue)toast(issue);return;}
- let d=$("fp-magic-technique-dialog");if(!d){d=document.createElement("dialog");d.id="fp-magic-technique-dialog";d.className="fp-concentration-dialog fp-magic-technique-dialog";d.addEventListener("cancel",event=>{event.preventDefault();cancelMagicTechnique();});document.body.append(d);}
+ let d=$("fp-magic-technique-dialog");if(!d){d=document.createElement("dialog");d.id="fp-magic-technique-dialog";d.className="fp-session-float fp-magic-technique-dialog";d.setAttribute("aria-label","Configuração da Perícia mágica");d.addEventListener("cancel",event=>{event.preventDefault();cancelMagicTechnique();});document.body.append(d);}
  if(d.open)return;
  magicTechniqueKind=id;magicTechniqueBefore=JSON.parse(JSON.stringify(draft));
  if(id==="encantar-com-elemento"){
   const known=magicKnownElements().filter(([el])=>el!=="psiquico");
-  d.innerHTML='<div class="fp-concentration-heading"><h3>Encantar com Elemento</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Fechar</button></div><label>Elemento habilitado <select>'+known.map(([el,n])=>'<option value="'+esc(el)+'">'+esc(n)+'</option>').join("")+'</select></label><label>Equipamento <select><option>Arma</option><option>Armadura</option><option>Escudo</option></select></label><p>Armadura/escudo: 1 Coragem para resistência elemental. Arma: mudança temporária de elemento, custo em revisão. Duração E − T positiva; unidade e DE em revisão. Consulta manual, sem débito de recursos.</p><a href="../pericias/encantar-com-elemento.html" target="_blank" rel="noopener">Consultar regra completa</a>';d.showModal();return;
+  d.innerHTML='<div class="fp-concentration-heading"><h3>Encantar com Elemento</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Fechar</button></div><label>Elemento habilitado <select>'+known.map(([el,n])=>'<option value="'+esc(el)+'">'+esc(n)+'</option>').join("")+'</select></label><label>Equipamento <select><option>Arma</option><option>Armadura</option><option>Escudo</option></select></label><p>Armadura/escudo: 1 Coragem para resistência elemental. Arma: mudança temporária de elemento, custo em revisão. Duração E − T positiva; unidade e DE em revisão. Consulta manual, sem débito de recursos.</p><a href="../pericias/encantar-com-elemento.html" target="_blank" rel="noopener">Consultar regra completa</a>';d.show();return;
  }
  if(draft.mode!=="conjuracao"||!usingDiscipline()||!draft.magicElement)prepareMagic(draft.magicElement||"psiquico");
  if(draft.mode!=="conjuracao"||!draft.magicElement){magicTechniqueBefore=null;magicTechniqueKind="";return;}
  if(id==="escudo-arcano"){if(!draft.magicShield){draft.magicShield=true;draft.magicShieldElement=draft.magicElement;}draft.magicInvocation=false;draft.magicInvocationElement="";}
  else{if(!draft.magicInvocation){draft.magicInvocation=true;draft.magicInvocationElement=draft.magicElement;}draft.magicShield=false;draft.magicShieldElement="";}
- alignMagicDraft();render();refreshMagicTechniqueDialog();d.showModal();
+ alignMagicDraft();render();refreshMagicTechniqueDialog();if(window.innerWidth<760)setRpgPanel("roll",false);d.show();
 }
 function cancelMagicTechnique(){const d=$("fp-magic-technique-dialog");if(d?.open)d.close();if(magicTechniqueBefore&&magicTechniqueKind!=="encantar-com-elemento")draft=magicTechniqueBefore;magicTechniqueBefore=null;magicTechniqueKind="";render();}
 function confirmMagicTechnique(){if(state.pending||editMode||modularMagic().errors.length)return;$("fp-magic-technique-dialog")?.close();magicTechniqueBefore=null;magicTechniqueKind="";renderComposer();setRpgPanel("roll",true);}
@@ -4185,6 +4221,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  $("rpg-no-mana").hidden=!!manaMaximum();
 }
 function applySheetPage(){
+ if((viewMode!=="sheet"||sheetPage!=="spells")&&$("fp-magic-technique-dialog")?.open){$("fp-magic-technique-dialog").close();magicTechniqueBefore=null;magicTechniqueKind="";}
  const show=viewMode==="sheet"&&!!state.creationLocked;
  const nav=$("sheet-navigation");if(!nav)return;
  nav.hidden=!show;
@@ -7147,6 +7184,7 @@ function onClick(event){
  case "magic-element":toggleGear("element",id);break;
  case "magic-shield-open-roll":if(!state.pending&&!editMode&&draft.magicShield)openMagicTechnique("escudo-arcano");break;
  case "magic-technique-cancel":cancelMagicTechnique();break;
+ case "magic-scene-reset":if(!state.pending&&!editMode&&confirm("Redefinir os elementos na cena para presente e neutro?")){state.sceneMagicConditions={};draft.magicConditions={};draft.magicAmbientStates={};draft.magicPredominance={};draft.magicEnvironmental={};alignMagicDraft();save();renderComposer();}break;
  case "magic-technique-confirm":confirmMagicTechnique();break;
  case "magic-technique-clear":if(!state.pending&&!editMode){draft.magicShield=false;draft.magicShieldElement="";draft.magicInvocation=false;draft.magicInvocationElement="";draft.magicConcentrationMana=0;alignMagicDraft();render();}break;
  case "magic-manifestation-info":{
@@ -7598,7 +7636,7 @@ function onChange(event){
   else if(field==="modularConversion"){draft.magicConversion[el.dataset.id]=Math.max(0,Math.floor(Number(el.value)||0));}
   else if(field==="modularPrimordial")draft.magicPrimordial=Math.max(0,Math.floor(Number(el.value)||0));
   else if(["modularPresence","modularRoll","modularTime"].includes(field)){
-   const id=el.dataset.id;if(id!=="psiquico"&&(draft.magicElement===id||draft.magicComponents.some(c=>c.element===id)))setMagicCondition(draft,id,{modularPresence:"present",modularRoll:"roll",modularTime:"time"}[field],el.value);
+   const id=el.dataset.id;if(id!=="psiquico"&&magicKnownElements().some(([key])=>key===id)){setMagicCondition(draft,id,{modularPresence:"present",modularRoll:"roll",modularTime:"time"}[field],el.value);save();}if(draft.mode!=="conjuracao"){renderComposer();return;}
   }
   else if(field==="magicGrade"){draft.magicGrade=Number(el.value);draft.magicGradeConfirmed=false;draft.magicTimeConfirmed=false;draft.magicCharges=0;}
   else if(field==="magicFocusId"){draft.magicFocusId=String(el.value);draft.magicCharges=0;draft.magicTimeConfirmed=false;}
