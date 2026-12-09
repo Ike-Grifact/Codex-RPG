@@ -29,11 +29,18 @@ const TRAIN_ELEVATED=[0,3,6,12,24,48,96];
 const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
 const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
 const costOrigin=s=>MIXED_ORIGINS[s?.race]?.[1]||s?.race;
+const MIXED_RACE_GROUPS={
+ humano_arcano:{label:"Humano Arcano",variants:["arcano_humano","arcano_lucker"]},
+ humano_hibrido:{label:"Humano Híbrido",variants:["hibrido_humano","hibrido_sangue"]}
+};
+const raceGroup=id=>Object.keys(MIXED_RACE_GROUPS).find(key=>MIXED_RACE_GROUPS[key].variants.includes(id))||id;
+const raceGroupChoices=()=>[["humano","Humano"],["humano_arcano","Humano Arcano"],["humano_hibrido","Humano Híbrido"],["lucker_puro","Lucker Puro"],["lucker_sangue","Lucker de Sangue"],["runa_espinhos","Runa Espinhos"]];
+const heritageLabel=id=>MIXED_ORIGINS[id]?"Racial "+({humano:"humana",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"})[MIXED_ORIGINS[id][0]]+" / evolução "+({humano:"humana",lucker_puro:"Lucker Puro",lucker_sangue:"Lucker de Sangue"})[MIXED_ORIGINS[id][1]]:"";
 const RACES={
- arcano_humano:["Arcano — racial humana / XP Lucker Puro","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda Perseverança Humana e Fuzileiro.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
- arcano_lucker:["Arcano — racial Lucker Puro / XP humano","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda o pacote racial do Lucker Puro.","Custos humanos, sem modificadores raciais."],
- hibrido_humano:["Híbrido — racial humana / XP Lucker de Sangue","Meio humano de sangue criado artificialmente por magia e modificação genética, com Pedra da Alma implantada no coração. Herda Perseverança Humana e Fuzileiro.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
- hibrido_sangue:["Híbrido — racial Lucker de Sangue / XP humano","Meio humano de sangue criado artificialmente, com Pedra da Alma implantada no coração. Herda Transfusão Sanguinária.","Custos humanos, sem modificadores raciais."],
+ arcano_humano:["Humano Arcano","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda Perseverança Humana e Fuzileiro.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
+ arcano_lucker:["Humano Arcano","Descendente da união de casas humanas e Luckers Puros em Arcanum. Herda o pacote racial do Lucker Puro.","Custos humanos, sem modificadores raciais."],
+ hibrido_humano:["Humano Híbrido","Meio humano de sangue criado artificialmente por magia e modificação genética, com Pedra da Alma implantada no coração. Herda Perseverança Humana e Fuzileiro.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
+ hibrido_sangue:["Humano Híbrido","Meio humano de sangue criado artificialmente, com Pedra da Alma implantada no coração. Herda Transfusão Sanguinária.","Custos humanos, sem modificadores raciais."],
  humano:["Humano","Perseverança Humana e Fuzileiro gratuitos. Adquira Armas de Fogo normalmente para usar Fuzileiro.","Sem custos raciais adicionais."],
  lucker_sangue:["Lucker de Sangue","Transfusão Sanguinária exclusiva e gratuita; não exige outras Perícias. Elemento Sangue é adquirido normalmente.","Vigor/Agilidade: desconto; Influência/Apresentação: faixa elevada."],
  lucker_puro:["Lucker Puro","Longevidade racial e Domínio Psíquico; Perícias comuns são adquiridas normalmente.","Inteligência/Destreza: desconto; Força/Atletismo: faixa elevada."],
@@ -120,7 +127,7 @@ function applyRacialStartingAttributes(s){
 }
 function isRacialGradeOne(group,key,s=state){return false;}
 function raceChoicesComplete(s=state){
- return s.race!=="runa_espinhos"||RUNE_ELEMENTS.some(([id])=>id===s.runeElements?.[0]);
+ return !s.pendingMixedRace&&(s.race!=="runa_espinhos"||RUNE_ELEMENTS.some(([id])=>id===s.runeElements?.[0]));
 }
 function raceCaution(s=state){return "";} // Nenhum multiplicador racial pendente na v0.56.
 
@@ -2389,7 +2396,7 @@ function renderTempEffects(){
  root.innerHTML=selector+(rows?'<div class="fp-active-effects">'+rows+'</div>':'<p class="fp-effects-empty">Nenhum efeito ativo.</p>');
 }
 function defaultState(){return{
- schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
+ schema:"codex-html-playtest-v1",racialRulesRevision:"2026-12-02",name:"",concept:"",origin:"",race:"humano",pendingMixedRace:"",pureElement:"",runeElements:["",""],racialInitialAttributes:[],perseverancaUsed:false,runeShieldFreeUsed:false,virtue:"",personality:"",portrait:"",
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
@@ -2649,6 +2656,7 @@ function normalize(v){
  s.tempEffects=normalizeTempEffects(v.tempEffects);
  s.sceneMagicConditions=normalizeSceneMagicConditions(v.sceneMagicConditions);
  s.race=Object.hasOwn(RACES,v.race)?v.race:"humano";
+ s.pendingMixedRace=!v.creationLocked&&Object.hasOwn(MIXED_RACE_GROUPS,v.pendingMixedRace)?v.pendingMixedRace:"";
  s.pureElement=PURE_ELEMENTS.some(([id])=>id===v.pureElement)?v.pureElement:"";
  s.runeElements=Array.isArray(v.runeElements)&&v.runeElements.length===2?
   v.runeElements.map(id=>RUNE_ELEMENTS.some(([k])=>k===id)?id:""):["",""];
@@ -3439,7 +3447,7 @@ function symbolMarkup(symbols,criticalFace=false){
   '<span'+(criticalFace?' class="fp-critical-glyph"':'')+'>'+['ᛋ','ᚨ','ᚦ'][i]+'</span></span>':"").join("");
 }
 function syncFields(){
- const race=$("char-race");if(race)race.value=state.race;
+ const race=$("char-race");if(race)race.value=raceGroup(state.race);
  for(const [id,key] of [["char-name","name"],["char-concept","concept"],["char-virtue","virtue"],["char-personality","personality"],["char-notes","notes"]]){
   $(id).value=state[key];
  }
@@ -3450,11 +3458,38 @@ function syncFields(){
 
 function raceOptions(list,value){return '<option value="">Escolha o elemento</option>'+list.map(([id,n])=>'<option value="'+id+'"'+(id===value?' selected':'')+'>'+n+'</option>').join("");}
 function raceForm(){
+ const group=state.pendingMixedRace||raceGroup(state.race);
  return '<label class="fp-wiz-field">Origem / Raça<select data-race-select aria-label="Origem / Raça">'+
-  Object.entries(RACES).map(([id,v])=>'<option value="'+id+'"'+(id===state.race?' selected':'')+'>'+v[0]+'</option>').join("")+
+  raceGroupChoices().map(([id,label])=>'<option value="'+id+'"'+(id===group?' selected':'')+'>'+label+'</option>').join("")+
   '</select></label>';
 }
+function mixedHeritageForm(){
+ const group=state.pendingMixedRace||raceGroup(state.race),mixed=MIXED_RACE_GROUPS[group];
+ if(!mixed)return "";
+ return '<div class="fp-wiz-reminder fp-wiz-race-info"><b>Herança de '+mixed.label+'</b><p>Escolha a racial de uma origem. A evolução de XP (descontos e custos elevados) virá da outra.</p>'+
+  '<label class="fp-wiz-field">Benefícios raciais e evolução<select data-mixed-heritage aria-label="Escolher herança racial e evolução"><option value="" disabled'+(state.pendingMixedRace?' selected':'')+'>Escolha a herança</option>'+
+  mixed.variants.map(id=>'<option value="'+id+'"'+(!state.pendingMixedRace&&state.race===id?' selected':'')+'>'+esc(heritageLabel(id))+'</option>').join("")+'</select></label>'+
+  (state.pendingMixedRace?mixed.variants.map(id=>'<p><strong>'+esc(heritageLabel(id))+'</strong>: '+esc(RACES[id][1])+' '+esc(RACES[id][2])+'</p>').join(""):"")+
+  (state.pendingMixedRace?'<p>Confirme a herança antes de escolher seus Atributos.</p>':'')+'</div>';
+}
+function chooseRaceGroup(id){
+ if(state.creationLocked||state.pending||!raceGroupChoices().some(([key])=>key===id))return;
+ if(Object.hasOwn(MIXED_RACE_GROUPS,id)&&raceGroup(state.race)!==id){
+  state.pendingMixedRace=id;wizardStep=0;wizardReached=0;render();wizardPersist();save();return;
+ }
+ if(Object.hasOwn(MIXED_RACE_GROUPS,id)){
+  state.pendingMixedRace="";render();wizardPersist();save();return;
+ }
+ changeRace(id);
+}
+function chooseMixedHeritage(id){
+ const group=state.pendingMixedRace||raceGroup(state.race);
+ if(!MIXED_RACE_GROUPS[group]?.variants.includes(id))return;
+ changeRace(id);
+}
 function raceBenefitsForm(){
+ const heritage=mixedHeritageForm();
+ if(state.pendingMixedRace)return heritage;
  const c=RACES[state.race]||RACES.humano;
  const free=racialStartingAttributes(state.race).map(id=>A.find(([k])=>k===id)?.[1]||id);
  const sources=free.length?'<p><strong>Grau 1 disponível por 0 XP: '+esc(free.join(" + "))+'</strong>. Escolha os graus que deseja adquirir; nenhum é automático.</p>':'<p>Nenhum Atributo concedido automaticamente nesta raça.</p>';
@@ -3462,17 +3497,18 @@ function raceBenefitsForm(){
   '<div><p>Há '+extras.length+' Atributo(s) extra(s) em G1. Eles não são benefícios automáticos desta raça; podem ser compras ou resíduos de fichas anteriores.</p><button type="button" class="fp-secondary" data-action="wizard-racial-repair">Revisar graus extras</button></div>':"";
  const pure="";
  const rune=state.race==="runa_espinhos"?'<label class="fp-wiz-field">Essência corporal (não concede Perícia)<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'';
- return pure+rune+'<div class="fp-wiz-reminder fp-wiz-race-info"><b>'+c[0]+'</b><p>'+c[1]+'</p><p>'+c[2]+'</p>'+sources+'<p>Benefícios raciais em Perícias não concedem outros Graus; graus superiores seguem a tabela.</p>'+repair+'</div>';
+ return heritage+pure+rune+'<div class="fp-wiz-reminder fp-wiz-race-info"><b>'+c[0]+'</b><p>'+c[1]+'</p><p>'+c[2]+'</p>'+sources+'<p>Benefícios raciais em Perícias não concedem outros Graus; graus superiores seguem a tabela.</p>'+repair+'</div>';
 }
 function changeRace(id){
- if(!Object.hasOwn(RACES,id)||state.creationLocked||state.pending||id===state.race)return;
+ if(!Object.hasOwn(RACES,id)||state.creationLocked||state.pending)return;
+ if(id===state.race){state.pendingMixedRace="";render();wizardPersist();save();return;}
  const old=state.race,candidate=structuredClone(state);
  // A seleção "Começar com" é específica da origem em que foi escolhida.
  // Desfazer somente esse investimento G1 registrado pelo assistente.
  if(wizardStarterPurchased&&(candidate.attributes[wizardStarterPurchased]||0)===1&&
     (candidate.attributes[wizardStarterPurchased]||0)===1)
   candidate.attributes[wizardStarterPurchased]=0;
- candidate.race=id;candidate.perseverancaUsed=false;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
+ candidate.race=id;candidate.pendingMixedRace="";candidate.perseverancaUsed=false;candidate.pureElement="";candidate.runeElements=["",""];candidate.runeShieldFreeUsed=false;
  // Nunca preservar a escolha do assistente entre origens: esse era o vazamento
  // Runa→Sangue (Força) e Sangue→Puro (Agilidade).
  applyRacialStartingAttributes(candidate);
@@ -3530,11 +3566,11 @@ function changeRaceElement(key,value){
 }
 function renderRacePanel(){
  const select=$("char-race"),info=$("race-description"),panel=$("race-benefit-panel"),c=RACES[state.race]||RACES.humano;
- if(select)select.value=state.race;
+ if(select)select.value=raceGroup(state.race);
  if(info)info.textContent=c[1]+" "+c[2]+" "+raceCaution();
  if(!panel)return;
  const names=racialGrants(state).map(id=>SKILLS.find(row=>row[0]===id)?.[1]||id);
- panel.innerHTML='<strong>'+c[0]+'</strong><p>'+c[1]+'</p>'+(names.length?'<p>Perícias raciais gratuitas: '+esc(names.join(", "))+'.</p>':'')+
+ panel.innerHTML='<strong>'+c[0]+'</strong><p>'+c[1]+'</p><p>'+esc(heritageLabel(state.race)||c[2])+'</p>'+(names.length?'<p>Perícias raciais gratuitas: '+esc(names.join(", "))+'.</p>':'')+
  (state.race==="runa_espinhos"&&state.creationLocked&&!state.runeElements[0]?'<label class="fp-wiz-field">Escolher essência corporal<select data-race-element="rune-0">'+raceOptions(RUNE_ELEMENTS,state.runeElements[0])+'</select></label>':'')+
  (state.race==="runa_espinhos"?'<p><strong>Explosão Rúnica:</strong> 2 Coragens; raio mínimo 5 m; amplificação com a Coragem restante e dano integral no conjurador e nos alvos atingidos. <a href="../pericias/explosao-runica.html">Consultar regra</a>. Resolução manual.</p>'+
  (state.runeElements?.[1]?'<p><small>Ficha legada: o segundo elemento '+esc(RUNE_ELEMENTS.find(([id])=>id===state.runeElements[1])?.[1]||state.runeElements[1])+' foi preservado apenas como dado histórico; não é mais gratuito e pode ser comprado separadamente.</small></p>':''):'')+
@@ -5065,6 +5101,7 @@ function wizardAdjacent(delta){const steps=wizardSequence();return steps[steps.i
 function wizardSelectStep(next){
  if(viewMode!=="builder"||state.creationLocked||!wizardSequence().includes(next)||(!wizardAdvanced&&next>wizardReached+1))return;
  if(wizardStep===3&&next!==3&&genePendingCount()){toast("Confirme ou descarte os ajustes de XP antes de sair do mapa.");return;}
+ if(next>0&&state.pendingMixedRace){toast("Escolha a herança racial e a evolução antes de continuar.");return;}
  if(next>0&&!state.name.trim()){
   toast("Escolha um nome para o Aprendiz antes de continuar.");$("wizard-content").querySelector?.('[data-wizard-field="name"]')?.focus?.();return;
  }
@@ -5182,7 +5219,7 @@ function wizardFinalize(){
  if(genePendingCount()){toast("Confirme ou descarte os ajustes do Codex Genético antes de concluir.");wizardStep=3;renderWizard();return;}
  if(!state.name.trim()){toast("O personagem precisa de um nome.");wizardStep=0;renderWizard();return;}
  if(!hasStarterSources()){toast("Desenvolva um Atributo e um Conhecimento ou Prática.");wizardStep=3;renderWizard();return;}
-  if(!raceChoicesComplete()){toast("Escolha a essência corporal dos Runa Espinhos para concluir.");wizardStep=0;renderWizard();return;}
+  if(!raceChoicesComplete()){toast("Escolha a herança racial ou a essência corporal antes de concluir.");wizardStep=0;renderWizard();return;}
  const invalidBuild=dependentsValid(state);if(invalidBuild){toast("Revise os requisitos das Perícias registradas: "+invalidBuild);return;}
  const xp=xpCosts();
  if(xp.free<0){toast("O investimento ultrapassa "+initialXP()+" XP.");return;}
@@ -5479,8 +5516,9 @@ function wizardReview(){
 }
 function wizardOverview(){
  const x=xpCosts();
+ const origin=state.pendingMixedRace?MIXED_RACE_GROUPS[state.pendingMixedRace].label+" · herança pendente":RACES[state.race]?.[0]||"Humano";
  return '<div class="fp-wiz-summary-top"><small>SEU PERSONAGEM</small><strong>'+esc(state.name||"Novo Aprendiz")+'</strong>'+
-  '<p>'+esc(state.concept||"Seu caminho ainda está por ser escrito")+' · '+esc(RACES[state.race]?.[0]||"Humano")+'</p></div>'+
+  '<p>'+esc(state.concept||"Seu caminho ainda está por ser escrito")+' · '+esc(origin)+'</p></div>'+
   '<div class="fp-wiz-sidebar-title">XP · CODIFICAÇÃO</div>'+
   '<div class="fp-wiz-summary-total"><span>INVESTIDOS</span><strong>'+x.total+' / '+initialXP()+' XP</strong></div>'+
   '<div class="fp-wiz-budget-row"><span>Atributos</span><b>'+x.attributes+' XP</b></div>'+
@@ -5514,11 +5552,12 @@ function renderWizard(){
  $("wizard-intro-guided").hidden=wizardAdvanced;
  $("wizard-intro-advanced").hidden=!wizardAdvanced;
  if(!show)return;
+ if(state.pendingMixedRace){wizardStep=0;wizardReached=0;}
  const sequence=wizardSequence(),stepIndex=sequence.indexOf(wizardStep);
  $("wizard-steps").innerHTML=sequence.map((i,index)=>{
   const [title,,desc]=WIZARD_STEPS[i];
   const canConfirmStarter=wizardStep===1&&wizardStarterPhase==="confirm"&&!!wizardStarterAttribute&&!!wizardStarterTraining;
-  const clickable=(wizardAdvanced||i<=wizardReached||(i===2&&canConfirmStarter))&&(i===0||!!state.name.trim());
+  const clickable=(wizardAdvanced||i<=wizardReached||(i===2&&canConfirmStarter))&&(i===0||!!state.name.trim()&&!state.pendingMixedRace);
   const active=i===wizardStep;
   return '<button type="button" data-action="wizard-go" data-step="'+i+'" class="fp-wiz-nav-item'+(active?' active':'')+(index<stepIndex?' complete':'')+'"'+
    (clickable?'':' disabled')+(active?' aria-current="step"':'')+'>'+
@@ -5553,7 +5592,7 @@ function renderWizard(){
  if(stage===3&&wizardMode==="genetic")renderGenetic();
  $("wizard-controls").innerHTML='<div class="fp-wiz-footer-left"><span>ETAPA '+(stepIndex+1)+' DE '+sequence.length+'</span><small>'+esc(WIZARD_STEPS[stage][1])+'</small></div>'+
   '<div class="fp-wiz-footer-buttons"><button type="button" class="fp-secondary" data-action="wizard-back"'+(stage===0?' disabled':'')+'>← Voltar</button>'+
-  '<button type="button" class="fp-primary-btn" data-action="'+(stage===4?'wizard-finish':'wizard-next')+'"'+(stage===1&&wizardStarterPhase!=="confirm"?' disabled':'')+'>'+
+  '<button type="button" class="fp-primary-btn" data-action="'+(stage===4?'wizard-finish':'wizard-next')+'"'+(stage===0&&state.pendingMixedRace||stage===1&&wizardStarterPhase!=="confirm"?' disabled':'')+'>'+
   (stage===4?'Concluir e abrir a ficha →':stage===1?(wizardStarterPhase==='confirm'?'Confirmar escolhas e abrir etapa 3 →':wizardStarterPhase==='training'?'Selecione um Conhecimento ou Prática':'Selecione um Atributo'):'Continuar →')+'</button></div>';
 }
 
@@ -7259,6 +7298,7 @@ function sendNpcToConflict(){
  if(!NPC_MODE)return;
  if(state.pending){toast("Finalize ou descarte a rolagem pendente.");return;}
  if(!state.name.trim()){toast("Informe o nome do NPC.");return;}
+ if(!raceChoicesComplete()){toast("Escolha a herança racial ou essência corporal antes de enviar.");return;}
  if(!hasStarterSources(state)){toast("O NPC precisa de Atributo G1 e Conhecimento ou Prática G1.");return;}
  if(xpCosts().free<0){toast("A ficha excede o XP disponível.");return;}
  const blocking=dependentsValid(state);if(blocking){toast("Requisito pendente: "+blocking);return;}
@@ -8024,7 +8064,8 @@ function bind(){
  document.addEventListener("change",onChange);
  document.addEventListener("change",event=>{
   const el=event.target;
-  if(el.matches?.("[data-race-select]"))changeRace(el.value);
+  if(el.matches?.("[data-race-select]"))chooseRaceGroup(el.value);
+   else if(el.matches?.("[data-mixed-heritage]"))chooseMixedHeritage(el.value);
   else if(el.matches?.("[data-race-element]"))changeRaceElement(el.dataset.raceElement,el.value);
  });
  document.addEventListener("input",event=>{
