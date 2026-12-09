@@ -954,12 +954,12 @@ Os Híbridos, ou meios-humanos de sangue, surgiram artificialmente por magia e m
 
 Ao criar um Humano Arcano ou Humano Híbrido, selecione primeiro a raça na etapa Identidade. Antes de desenvolver seus Atributos, selecione um dos dois cards de herança no criador. Cada card apresenta uma combinação completa: o bônus racial de uma origem e a evolução de XP da outra, incluindo descontos e custos elevados. Compare as duas opções e clique no card desejado antes de continuar. Não acumule dois pacotes raciais nem duas tabelas de XP. A escolha não concede Graus ou Perícias comuns automaticamente. Longevidade, reprodução e os efeitos mecânicos do implante da Pedra da Alma nas linhagens mistas estão em revisão; o implante não concede Mana, um item de foco utilizável, imunidades ou imortalidade automaticamente.
 
-| Linhagem | Benefícios raciais | Tabela de XP |
+| Linhagem / herança | Benefícios raciais | Tabela de XP |
 |---|---|---|
-| Humano Arcano | Humana: Perseverança e Fuzileiro | Lucker Puro: Inteligência/Destreza reduzidas; Força/Atletismo elevados |
-| Humano Arcano | Lucker Puro: Domínio Psíquico e benefícios mágicos de origem | Humana: custos neutros |
-| Humano Híbrido | Humana: Perseverança e Fuzileiro | Lucker de Sangue: Vigor/Agilidade reduzidos; Influência/Apresentação elevados |
-| Humano Híbrido | Lucker de Sangue: Transfusão Sanguinária | Humana: custos neutros |
+| Humano Arcano — **Aço Arcano** | Humana: Perseverança e Fuzileiro | Lucker Puro: Inteligência/Destreza reduzidas; Força/Atletismo elevados |
+| Humano Arcano — **Essência Primordial** | Lucker Puro: Domínio Psíquico e benefícios mágicos de origem | Humana: custos neutros |
+| Humano Híbrido — **Aço Carmesim** | Humana: Perseverança e Fuzileiro | Lucker de Sangue: Vigor/Agilidade reduzidos; Influência/Apresentação elevados |
+| Humano Híbrido — **Essência Sanguinária** | Lucker de Sangue: Transfusão Sanguinária | Humana: custos neutros |
 
 ### Compare as linhagens de origem
 

@@ -780,3 +780,6 @@ DEFINIDO — solicitação autoral: limitar ícone do foco; consulta de efeito p
 
 ## 09/12/2026 — Seleção direta da herança por cards
 **DEFINIDO — apresentação autoral:** substituir o seletor da herança por dois cards clicáveis, cada um contendo a combinação completa de bônus racial e evolução de XP da origem oposta. Ambas as opções permanecem visíveis, com indicação da selecionada; bloqueio de avanço e IDs persistidos preservados. Sem alteração de regras ou custos.
+
+## 09/12/2026 — Nomes das heranças mistas
+**DEFINIDO — nomenclatura aprovada pelo autor em 09/12/2026:** Humano Arcano: Aço Arcano (`arcano_humano`, racial humana e XP Lucker Puro) ou Essência Primordial (`arcano_lucker`, racial Lucker Puro e XP humano). Humano Híbrido: Aço Carmesim (`hibrido_humano`, racial humana e XP Lucker de Sangue) ou Essência Sanguinária (`hibrido_sangue`, racial Lucker de Sangue e XP humano). São nomes de heranças, não novas raças, classes ou profissões. Substituem os títulos genéricos dos cards; IDs, custos, efeitos e requisitos permanecem.
