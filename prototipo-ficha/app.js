@@ -4351,8 +4351,28 @@ const QUICK_SKILL_ACTIONS={
 const QUICK_SKILL_FIELDS={"golpe-fulminante":"fulminante","disparo-fulminante":"fulminante","golpe-furtivo":"stealthAttack","pesquisa-avancada-pocoes":"potionResearch","domar-criatura-pequena":"domarActivate","disparo-esferas-espirituais":"sphereShot","punho-supremo-de-asura":"asura"};
 // Indicador de intenção, não de gasto efetuado. Usa os campos atuais da preparação.
 const QUICK_COURAGE_SKILLS=new Set(["golpe-fulminante","disparo-fulminante","domar-criatura-pequena","escudo-bumerangue","punho-supremo-de-asura"]);
+const WEAPON_EFFECT_SKILLS=new Set(["armas-leves","armas-medias","armas-pesadas","armas-fogo"]);
+let weaponSkillPicker=null;
+function weaponSkillItem(id,plan=draft,s=state){
+ const it=s.items.find(x=>x.id===plan.equipmentId&&x.equipped&&x.type==="arma");
+ return it&&plan.mode==="armas"&&weaponCharacteristicSkill(it)===id&&!projectileFamily(it)?it:null;
+}
+function toggleWeaponSkill(id){
+ if(state.pending||editMode||!ownsSkill(id)||skillReq(id))return;
+ const item=weaponSkillItem(id),options=weaponCharacteristicOptions();
+ if(!item||!options.length){toast("Selecione uma arma equipada compatível com esta Perícia e com característica ativa.");return;}
+ if(draft.characteristic&&options.includes(draft.characteristic)){
+  draft.characteristic="";weaponSkillPicker=null;
+ }else if(options.length===1){
+  draft.characteristic=options[0];weaponSkillPicker=null;
+ }else{
+  weaponSkillPicker=weaponSkillPicker?.id===id&&weaponSkillPicker?.itemId===item.id?null:{id,itemId:item.id};
+ }
+ renderComposer();
+}
 function quickSkillSelected(id){
  if(state.pending||editMode)return false;
+ if(WEAPON_EFFECT_SKILLS.has(id))return !!weaponSkillItem(id)&&weaponCharacteristicOptions().includes(draft.characteristic);
  if(id==="escudo-arcano")return !!draft.magicShield;
  if(id==="invocacao-elemental")return !!draft.magicInvocation;
  if(id==="maos-leves")return !!draft.maosLeves;
@@ -4368,11 +4388,17 @@ function syncQuickSkillSelections(){
   button.setAttribute("aria-pressed",String(selected));
   button.classList.toggle("is-prepared",selected);
   const marker=button.querySelector(".fp-quick-selected-mark");
-  if(marker)marker.hidden=!selected;
+  if(marker){if(WEAPON_EFFECT_SKILLS.has(button.dataset.id))marker.outerHTML=quickSkillMarker(button.dataset.id);else marker.hidden=!selected;}
+ }
+ if(weaponSkillPicker&&(!weaponSkillItem(weaponSkillPicker.id)||weaponSkillItem(weaponSkillPicker.id).id!==weaponSkillPicker.itemId||state.pending||editMode||!weaponCharacteristicOptions().length))weaponSkillPicker=null;
+ for(const host of root.querySelectorAll("[data-weapon-skill-picker]")){
+  const id=host.dataset.weaponSkillPicker,item=weaponSkillItem(id),open=!!item&&weaponSkillPicker?.id===id&&weaponSkillPicker?.itemId===item.id;
+  host.hidden=!open;host.innerHTML=open?weaponEffectButtons(item):"";
  }
 }
 function quickSkillToggle(id){
  if(state.pending||editMode)return;
+ if(WEAPON_EFFECT_SKILLS.has(id)){toggleWeaponSkill(id);return;}
  if(["escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)){openMagicTechnique(id);return;}
  if(quickSkillSelected(id)){
   const field=QUICK_SKILL_FIELDS[id];
@@ -4392,9 +4418,10 @@ function quickSkillToggle(id){
  prepareQuickSkill(id);
 }
 function quickSkillMarker(id){
- const cost=QUICK_COURAGE_SKILLS.has(id);
+ const weapon=WEAPON_EFFECT_SKILLS.has(id),cost=QUICK_COURAGE_SKILLS.has(id)||weapon;
+ const amount=weapon?weaponCharacteristicCost():1;
  return '<span class="fp-quick-selected-mark" aria-hidden="true"'+(quickSkillSelected(id)?"":" hidden")+'>'+
-  (cost?'<img src="../assets/icons/codex/status-coragem.svg" alt="" width="20" height="20"><b>1</b>':'<span class="fp-quick-check">✓</span>')+'</span>';
+  (cost?'<img src="../assets/icons/codex/status-coragem.svg" alt="" width="20" height="20"><b>'+amount+'</b>':'<span class="fp-quick-check">✓</span>')+'</span>';
 }
 function hideQuickSkillTooltip(){
  const tip=$("fp-quick-skill-tooltip");if(tip){tip.hidden=true;delete tip.dataset.gearInfo;}
@@ -4417,7 +4444,7 @@ function quickSkillMetadataType(id){
 }
 function quickSkillType(id){
  const type=quickSkillMetadataType(id);
- return id==="transfusao-sanguinaria"||QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
+ return WEAPON_EFFECT_SKILLS.has(id)||id==="transfusao-sanguinaria"||QUICK_SKILL_ACTIONS[id]||QUICK_SKILL_FIELDS[id]||["escudo-bumerangue","escudo-arcano","invocacao-elemental","encantar-com-elemento"].includes(id)||/^Ativa/i.test(type)?"ativa":/^Passiva/i.test(type)?"passiva":"consulta";
 }
 function ownedSkillTypeLabel(id){
  const type=quickSkillMetadataType(id);
@@ -4482,7 +4509,7 @@ function renderOwnedPanel(){
   hideQuickSkillTooltip();
   const markup=([id,name,detail])=>{
    name=ownedSkillDisplayName(id,name);
-   const action=id==="transfusao-sanguinaria"?["hemo-open","Abrir Transfusão Sanguinária"]:QUICK_SKILL_ACTIONS[id],prep=QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
+   const action=id==="transfusao-sanguinaria"?["hemo-open","Abrir Transfusão Sanguinária"]:QUICK_SKILL_ACTIONS[id],prep=WEAPON_EFFECT_SKILLS.has(id)||QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
    const tooltipCost=QUICK_COURAGE_SKILLS.has(id)?(id==="domar-criatura-pequena"?"Auxílio do companheiro: 1 Coragem":"1 Coragem prevista"):(!direct?(window.CODEX_SKILL_PRESENTATION?.byId[id]?.cost||""):"");
@@ -4492,7 +4519,7 @@ function renderOwnedPanel(){
    const details='<details class="fp-quick-skill'+(direct?' fp-quick-info':'')+'" data-quick-skill="'+esc(id)+'"><summary'+tipAttrs+(direct?' aria-label="Consultar '+esc(name)+'"':'')+'>'+ (direct?'<span aria-hidden="true">ⓘ</span>':codexSkillIcon(id)+'<strong>'+esc(name)+'</strong>')+'</summary><p>'+esc(description)+'</p>'+
     (action&&!action[0].endsWith("-prepare")?'<button type="button" class="fp-secondary" data-action="'+action[0]+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(action[1])+'</button>':!action&&!prep?'<small>Consulte o efeito e aplique conforme a regra; sem atalho automático.</small>':"")+
     asura+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':"")+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></details>';
-   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'" data-skill-context="'+(RPG_MAGIC_ACTIVE.has(id)?"magic":"general")+'">'+button+details+(concentrationRows().some(x=>x.skill===id)?concentrationIcon(name+' · concentração ativa'):'')+'</div>';
+   return '<div class="fp-spellbook-row'+(direct?' fp-spellbook-toggle-row':'')+'" data-skill-context="'+(RPG_MAGIC_ACTIVE.has(id)?"magic":"general")+'">'+button+details+(WEAPON_EFFECT_SKILLS.has(id)?'<div class="fp-weapon-skill-picker" data-weapon-skill-picker="'+esc(id)+'" hidden></div>':'')+(concentrationRows().some(x=>x.skill===id)?concentrationIcon(name+' · concentração ativa'):'')+'</div>';
   };
   const rpg=viewMode==="sheet"&&!NPC_MODE;
   const groups=rpg?[["ativa","Técnicas disponíveis"]]:[["ativa","Ativas e técnicas"],["passiva","Passivas"],["consulta","Outras · consulta"]];
@@ -6093,7 +6120,7 @@ function renderComposer(){
  (!compactPlayer&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div>'+(!compactPlayer&&checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
  if(compactPlayer&&contextual){const content=shotFields+thrownControl+strengthBlessingControl;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
- const weaponEffectMarkup=compactPlayer&&draft.mode==="armas"&&selectedItem?.type==="arma"&&!projectileFamily(selectedItem)&&!draft.shieldRaise&&!draft.shieldThrowId?weaponEffectButtons(selectedItem):"";
+ const weaponEffectMarkup=compactPlayer&&draft.mode==="armas"&&selectedItem?.type==="arma"&&!projectileFamily(selectedItem)&&!draft.shieldRaise&&!draft.shieldThrowId&&draft.characteristic?'<div class="fp-weapon-effect-summary"><strong>Efeito declarado: '+esc(draft.characteristic)+'</strong><small>'+weaponCharacteristicCost()+' Coragem · ativado em Perícias ativas</small></div>':"";
 
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
  const extraDice=pool.filter(d=>![draft.base,draft.attribute,draft.third].some(src=>src&&src.group===d.group&&src.key===d.key));
@@ -7591,7 +7618,7 @@ function onClick(event){
  case "weapon-effect-toggle":{
   if(state.pending||editMode||!weaponCharacteristicOptions().includes(id))break;
   draft.characteristic=draft.characteristic===id?"":id;
-  renderComposer();break;
+  weaponSkillPicker=null;renderComposer();break;
  }
  case "roll":roll();break;
  case "wizard-vt-allocate":
