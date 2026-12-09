@@ -688,3 +688,6 @@ Render permanecia no commit e275302 (PR #296), embora a branch tivesse f61ed5e. 
 
 ## 08/12/2026 — Compositor compacto
 IMPLEMENTADO na branch de prévia: seletor ambiental, foco filtrado, Perícias ativas reais movidas para o compositor, resumo e preparação abaixo, contador de Mana, Condições simplificado (notas preservadas), hipótese de +1A de aceleração. Testes isolados e E2E atualizados, aguardando execução completa e publicação.
+
+## 08/12/2026 — Consulta e arranjo de sessão
+IMPLEMENTADO na branch: ícone de foco com classe base e limite físico de 19 px; consulta clicável por manifestação usando as tabelas de livro.html; ambiente abaixo da legenda; passivas em Minhas Perícias; condições e efeitos à esquerda; caixa de recuperação removida, automação existente preservada. E2E atualizado; validação visual e implantação a conferir.

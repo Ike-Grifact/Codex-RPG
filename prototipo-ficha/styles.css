@@ -3357,3 +3357,33 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-magic-mana-counter output{min-width:40px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .fp-condition-notes{margin-top:12px;display:grid;gap:6px}
 @media(max-width:700px){.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal.fp-magic-with-skills{grid-template-columns:minmax(0,1fr)}}
+
+/* Consulta e recursos contextuais: ficha de sessão, 08/12/2026. */
+.fp-magic-focus-name{min-width:0;flex:1 1 105px;overflow-wrap:break-word}
+.fp-magic-focus-name strong{min-width:0;overflow-wrap:anywhere}
+.fp-focus-element-icon{display:inline-flex;flex:0 0 19px;width:19px;height:19px;align-items:center;justify-content:center;overflow:hidden}
+.fp-focus-element-icon img,.fp-focus-element-icon svg,.fp-magic-focus-name .fp-codex-icon{width:19px!important;height:19px!important;max-width:19px!important;max-height:19px!important;flex:none;object-fit:contain;filter:brightness(0) saturate(100%) invert(69%) sepia(39%) saturate(780%) hue-rotate(125deg)}
+.fp-magic-focus-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.fp-magic-manifestation .fp-manifestation-info{background:transparent;border:0;box-shadow:none;color:var(--fp-text);text-align:left;justify-content:flex-start;font:inherit;padding:0;min-height:26px;min-width:0;cursor:pointer;gap:4px;overflow-wrap:anywhere}
+.fp-manifestation-info-mark{color:var(--fp-muted);font-size:11px}
+.fp-manifestation-info:hover,.fp-manifestation-info:focus-visible{color:var(--fp-gold)}
+.fp-manifestation-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--fp-gold);border-radius:9px;background:var(--fp-raised);color:var(--fp-text);padding:18px;box-shadow:0 12px 38px #0008}
+.fp-manifestation-dialog::backdrop{background:#0008}
+.fp-manifestation-dialog h3{color:var(--fp-gold);font:normal 20px Georgia,serif;margin:0 36px 12px 0}
+.fp-manifestation-dialog p{line-height:1.5;margin:8px 0}
+.fp-manifestation-dialog small{color:var(--fp-muted);font-size:11px}
+.fp-manifestation-dialog form{float:right}
+.fp-rpg-layout #rpg-passive-card[hidden],#rpg-environment-slot[hidden],#rpg-memory-slot:empty{display:none!important}
+.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:minmax(0,1fr);gap:7px}
+.fp-rpg-layout .fp-rpg-environment{padding:8px;min-width:0;display:grid;gap:5px}
+.fp-rpg-environment h3{font:normal 16px Georgia,serif;color:var(--fp-gold);margin:0}
+.fp-rpg-environment small{font-size:10px;line-height:1.4;color:var(--fp-muted)}
+.fp-rpg-layout #rpg-memory-slot #element-memory-zone:not([hidden]){margin:0}
+.fp-rpg-layout #rpg-memory-slot #element-memory-zone[hidden]{display:none!important}
+@media(min-width:1100px){
+ .fp-rpg-layout .fp-rpg-aptitude-lane,.fp-rpg-layout .fp-rpg-aptitude-lane:not(:has(#rpg-magic-dock-slot>#magic-composition-zone:not([hidden]))),.fp-rpg-layout:not(.fp-rpg-spells) .fp-rpg-aptitude-lane{grid-template-areas:"know practice" "status legend" "status environment" "status memory" "status companion"}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-status{grid-area:status;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-environment-slot{grid-area:environment;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-memory-slot{grid-area:memory;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-magic-dock{display:none!important}
+}

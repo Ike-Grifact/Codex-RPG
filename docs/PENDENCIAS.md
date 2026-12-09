@@ -436,3 +436,6 @@ DEFINIDO: +1A da Predominância, −1 turno do Elemento Primordial. Substitui o 
 
 ## 08/12/2026 — Antecipar de aceleração
 EXPERIMENTAL: +1A por conjuração quando Mana Primordial pessoal extra acelera efetivamente, sem duplicar Vantagem/Predominância. Seletor ambiental exclusivo por elemento em teste. PENDENTE: confirmar se autor também deseja +1A do Elemento Primordial ambiental e se o bônus deve escalar por Mana. Preservado custo-base de Psique.
+
+## 08/12/2026 — Recuperação e consulta
+PENDENTE: distinção automática entre turno próprio, reação e múltiplas ações; checkbox removido por pedido do autor, recuperação automática preservada, sem rastreador de turnos/sustentação. Consulta de manifestação não automatiza seu efeito.

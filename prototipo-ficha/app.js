@@ -3586,6 +3586,64 @@ const MAGIC_MANIFESTATIONS={
  trevas:[[1,"Ocultação"],[2,"Amplificação Sinistra"],[3,"Divisão das Sombras"],[4,"Aflição"]],
  sangue:[[1,"Catalisador"],[2,"Coagulação"],[3,"Hemomancia"],[3,"Colapso Sanguíneo"],[4,"Marionete"]]
 };
+// Aplicações transcritas das tabelas de manifestações de livro.html (08/12/2026).
+const MAGIC_MANIFESTATION_EFFECTS={
+ "psiquico": [
+  "Atrair, repelir, levitar, arremessar e manipular matéria. Peso Leve; ampliação da intensidade em revisão.",
+  "Investigar informações, Perícias e conhecimentos de outra criatura.",
+  "Alterar a percepção de outra criatura."
+ ],
+ "vento": [
+  "Empurrar ou puxar até 4 m.",
+  "Levantar um corpo Médio até 4 m.",
+  "Duas rajadas ou uma com controle preciso de direção, como em L.",
+  "Manifestação circular e vácuo; empurrar ou puxar até 8 m, sem levantar automaticamente."
+ ],
+ "fogo": [
+  "Alvo único; manifestação ofensiva convencional.",
+  "Área de 3 × 3 m.",
+  "Área de 3 × 3 m; dano ampliado à Integridade.",
+  "Área de 3 × 3 m; propriedade destrutiva superior."
+ ],
+ "agua": [
+  "Dano convencional.",
+  "Congelar para conter ou remover congelamento.",
+  "Congelar para conter ou remover congelamento.",
+  "Aplicar a propriedade escolhida.",
+  "Aplicar a propriedade escolhida.",
+  "Aplicar perfuração."
+ ],
+ "terra": [
+  "Restringir pelo terreno ou derrubar.",
+  "Restringir pelo terreno ou derrubar.",
+  "Cravar, deslocar ou ampliar dano à Integridade.",
+  "Cravar, deslocar ou ampliar dano à Integridade.",
+  "Cravar, deslocar ou ampliar dano à Integridade.",
+  "Perceber vibrações do terreno."
+ ],
+ "veneno": [
+  "Manipular substância venenosa disponível.",
+  "Alterar propriedades do veneno; parâmetros em revisão."
+ ],
+ "sagrado": [
+  "Converter 1 Temor em 1 Êxito.",
+  "Auxiliar recuperação de Coragem.",
+  "Elevar Atributos."
+ ],
+ "trevas": [
+  "Ocultar ou aplicar sombra.",
+  "+1T antes da DE.",
+  "+2T e dois alvos.",
+  "Reduzir Atributos."
+ ],
+ "sangue": [
+  "Elevar outra magia ou atrasar em 1 turno a conjuração de alvo Sangrando ao superar sua DE base.",
+  "Interromper Sangrando, sem recuperar Vida ou tratar Trauma.",
+  "Dano direto reduzido à Vida de alvo Sangrando; não afeta Integridade nem gera marcas.",
+  "Acrescentar Trauma à perda efetiva de Vida da manifestação associada.",
+  "Controlar fisicamente criatura Sangrando, usando sua ficha para executar uma ação física."
+ ]
+};
 function focusCapacity(item){return item.category==="pesado"||item.weight==="alto"?3:item.category==="medio"||item.weight==="medio"?2:1;}
 function manaMaximum(s=state){return ownsSkill("criar-item-foco-magia",s)?(s.race==="lucker_puro"?2:1)+Number(Number(s.attributes?.inteligencia)>=6):0;}
 function manaAvailable(s=state){
@@ -3802,19 +3860,26 @@ function renderMagicZone(){
  if(skillPanel&&home&&skillPanel.parentElement!==home)home.append(skillPanel);
  root.hidden=!active;
  root.innerHTML=active?magicComposerFields():"";
+ const environment=$("rpg-environment-slot");
+ if(environment){
+  const display=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells"&&active&&draft.magicElement!=="psiquico";
+  environment.hidden=!display;
+  const name=magicKnownElements().find(([id])=>id===draft.magicElement)?.[1]||"";
+  environment.innerHTML=display?'<h3>Ambiente · '+esc(name)+'</h3>'+magicEnvironmentMarkup(draft.magicElement)+'<small>Predominância: +1A · Primordial: −1 turno. Confirme com o Narrador.</small>':"";
+ }
  const slot=$("magic-active-skills-slot");
  if(slot&&skillPanel&&sheetPage==="spells"&&viewMode==="sheet"&&!NPC_MODE)slot.append(skillPanel);
 }
 function magicEnvironmentMarkup(element){
  if(element==="psiquico")return "";
  const value=draft.magicEnvironmental?.[element]?"primordial":Object.hasOwn(draft.magicPredominance||{},element)?"predominance":"none";
- return '<select class="fp-magic-environment-select" data-magic-field="modularEnvironment" data-id="'+esc(element)+'" aria-label="Ambiente · confirmar com o Narrador" title="Ambiente confirmado pelo Narrador">'+[["none","Nenhum"],["predominance","Predominância Elemental · +1A"],["primordial","Elemento Primordial · −1 turno"]].map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join("")+'</select>';
+ return '<select class="fp-magic-environment-select" data-magic-field="modularEnvironment" data-id="'+esc(element)+'" aria-label="Ambiente · confirmar com o Narrador" title="Ambiente confirmado pelo Narrador">'+[["none","Sem benefício ambiental"],["predominance","Predominância Elemental · +1A"],["primordial","Elemento Primordial · −1 turno"]].map(([id,label])=>'<option value="'+id+'"'+(value===id?' selected':'')+'>'+label+'</option>').join("")+'</select>';
 }
 function magicFocusMarkup(element){
  return magicCompatibleFoci(element).map(it=>{
   const n=draft.magicFocusUse[it.id]??-1,cap=Number(it.focusCharges??0),max=focusCapacity(it);
-  const icon=codexSkillIcon(element,"fp-magic-focus-icon");
-  return '<div class="fp-magic-focus-line"><span class="fp-magic-focus-name">'+icon+' <strong>'+esc(it.name)+'</strong></span><span class="fp-mana-inline" title="Mana Elemental disponível">'+codexIcon("status-mana")+' <b>'+cap+'/'+max+'</b></span><select data-magic-field="modularFocus" data-id="'+esc(it.id)+'" aria-label="Cargas de '+esc(it.name)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco':x+' carga(s)')+'</option>').join("")+'</select><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" aria-label="Recuperar uma carga de '+esc(it.name)+'" title="Registre apenas após cumprir o intervalo de recuperação"'+(isSoulStone(it)||cap>=max?' disabled':'')+'>+1</button></div>';
+  const icon=codexSkillIcon(element);
+  return '<div class="fp-magic-focus-line"><span class="fp-magic-focus-name"><span class="fp-focus-element-icon">'+icon+'</span><strong>'+esc(it.name)+'</strong></span><span class="fp-mana-inline" title="Mana Elemental disponível">'+codexIcon("status-mana")+' <b>'+cap+'/'+max+'</b></span><select data-magic-field="modularFocus" data-id="'+esc(it.id)+'" aria-label="Cargas de '+esc(it.name)+'">'+[-1,...Array.from({length:cap+1},(_,i)=>i)].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x===-1?'Não usar':x===0?'Usar foco':x+' carga(s)')+'</option>').join("")+'</select><button type="button" class="fp-secondary" data-action="focus-round" data-id="'+esc(it.id)+'" aria-label="Recuperar uma carga de '+esc(it.name)+'" title="Registre apenas após cumprir o intervalo de recuperação"'+(isSoulStone(it)||cap>=max?' disabled':'')+'>+1</button></div>';
  }).join("");
 }
 
@@ -3826,7 +3891,7 @@ function magicComposerFields(){
   const count=m.components.filter(c=>c.element===chosen&&c.level===lv&&c.name===title).length;
   const issue=magicAdditionIssue(chosen,i),locked=!!issue;
   const removeIndex=m.components.findIndex(c=>c.element===chosen&&c.level===lv&&c.name===title);
-  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><span class="fp-magic-manifestation-name">'+esc(title)+(chosen==="psiquico"?'<small class="fp-mana-inline">'+codexIcon("status-mana")+' '+lv+'</small>':"")+'</span><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(issue)+'"':'')+'>＋</button></div></div>';
+  return '<div class="fp-magic-manifestation'+(count?' fp-magic-chosen':'')+'"><span class="fp-magic-level">Nv. '+lv+'</span><button type="button" class="fp-magic-manifestation-name fp-manifestation-info" data-action="magic-manifestation-info" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Consultar efeito de '+esc(title)+'">'+esc(title)+(chosen==="psiquico"?'<small class="fp-mana-inline">'+codexIcon("status-mana")+' '+lv+'</small>':"")+'<span class="fp-manifestation-info-mark" aria-hidden="true">ⓘ</span></button><div class="fp-magic-counter"><button type="button" class="fp-secondary" data-action="magic-remove" data-index="'+removeIndex+'" aria-label="Remover '+esc(title)+'"'+(count?'':' disabled')+'>−</button><output aria-label="Quantidade de '+esc(title)+'">'+count+'×</output><button type="button" class="fp-secondary" data-action="magic-add" data-id="'+esc(chosen)+'" data-index="'+i+'" aria-label="Adicionar '+esc(title)+'"'+(locked?' disabled title="'+esc(issue)+'"':'')+'>＋</button></div></div>';
  }).join("");
  const docked=viewMode==="sheet"&&!NPC_MODE&&sheetPage==="spells";
  const predominance=magicEnvironmentMarkup(chosen);
@@ -3838,7 +3903,7 @@ function magicComposerFields(){
  const issues=m.errors.filter(e=>m.components.length||e!=="Adicione pelo menos uma manifestação.");
  const influence=mentalPsychicComposition()?'<button type="button" class="fp-secondary" data-action="magic-influence" aria-pressed="'+[draft.attribute,draft.third].some(x=>x?.key==="influencia")+'">'+([draft.attribute,draft.third].some(x=>x?.key==="influencia")?'Retirar Influência':'+ Influência')+'</button>':"";
  return '<div class="fp-magic-composer fp-magic-zoned fp-magic-compact"><div class="fp-magic-zone-heading"><strong>'+codexSkillIcon(chosen)+' '+esc(name(chosen))+'</strong><small>'+m.elements.length+'/'+limit+' elementos</small></div>'+
- (predominance?'<div class="fp-magic-environment-line">'+predominance+'</div>':"")+
+ (!docked&&predominance?'<div class="fp-magic-environment-line">'+predominance+'</div>':"")+
  (foci?'<div class="fp-magic-focus-list" aria-label="Focos compatíveis com '+esc(name(chosen))+'">'+foci+'</div>':"")+
  '<div class="fp-magic-horizontal'+(docked?' fp-magic-with-skills':'')+'"><section class="fp-magic-manifestations" aria-label="Manifestações">'+manifestations+'</section>'+
  (docked?'<div id="magic-active-skills-slot" class="fp-magic-active-skills"></div>':"")+'</div>'+
@@ -3955,7 +4020,7 @@ function updateRpgLayout(active,spell,isPlay,management){
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
   [document.querySelector(".fp-vitals"),"rpg-vitals-slot"],
   [$("sheet-navigation"),management?"rpg-management-tabs-slot":"rpg-tabs-slot"],[$("play-talents"),"rpg-talents-slot"],
-  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],[$("element-memory-zone"),"rpg-memory-slot"],[$("rpg-passive-card"),sheetPage==="skills"?"rpg-pericias-slot":"rpg-knowledge-lane"],
+  [$("magic-composition-zone"),rpgMagicDockTarget()],[$("mana-resource-zone"),"rpg-mana-slot"],[$("element-memory-zone"),"rpg-memory-slot"],[$("rpg-passive-card"),"rpg-pericias-slot"],
   [$("source-roll-controls"),"rpg-roll-tools-slot"],[$("composer-panel"),"rpg-composer-slot"],
   [document.querySelector(".fp-bottom-note"),"rpg-legend-slot"],[$("small-companion-panel"),"rpg-companion-slot"],
   [$("equipamentos"),"rpg-page-slot"],[$("rpg-lore-panel"),"rpg-page-slot"],[document.querySelector(".fp-notes-panel"),"rpg-page-slot"],
@@ -3970,6 +4035,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  renderTempEffects();
  const personal=$("rpg-personal-status");if(personal){personal.innerHTML=["normal","extrema","absoluta","vantagem","desvantagem","desv_absoluta","sorte"].map(k=>'<option value="'+k+'">'+esc(SITUATIONS[k][0])+'</option>').join("");personal.value=state.personalSituation||"normal";personal.dataset.situation=personal.value;}
  for(const input of document.querySelectorAll("[data-rpg-status]"))input.value=state.statusNotes?.[input.dataset.rpgStatus]||"";
+ $("rpg-passive-card").hidden=sheetPage!=="skills";
  document.body.classList.toggle("fp-rpg-skills",sheetPage==="skills");
  $("rpg-identity-caption").textContent=[RACES[state.race]?.[0],state.concept].filter(Boolean).join(" · ");
  $("rpg-no-mana").hidden=!!manaMaximum();
@@ -5754,7 +5820,7 @@ function renderComposer(){
  const tabHint=!NPC_MODE&&viewMode==="sheet"&&sheetPage==="play"&&draft.mode==="conjuracao"&&draft.magicElement?'<p class="fp-caption">Conjuração preparada. <button type="button" class="fp-secondary" data-sheet-page="spells">Abrir composição</button></p>':!NPC_MODE&&viewMode==="sheet"&&sheetPage==="spells"&&draft.mode==="armas"&&draft.equipmentId?'<p class="fp-caption">Ataque preparado. <button type="button" class="fp-secondary" data-sheet-page="play">Abrir ações</button></p>':"";
  box.innerHTML=(viewMode==="sheet"?"":step)+'<div class="fp-prepare-title">'+esc(usage)+'</div>'+tabHint+
  options+(!compactPlayer&&ownsSkill("manejo-perfeito")?'<p class="fp-caption"><strong>Manejo Perfeito:</strong> com arma equipada, declare a afinidade de peso contra o alvo para aplicar Vantagem Absoluta (substitui +1A natural). Se a condição já for Vantagem Absoluta, aplica Vantagem Extrema: +2 Êxitos no total (não +3E).</p>':"")+'<p class="fp-caption" style="margin-top:10px">Pilha: '+pool.length+'/9 dados · Retenção: '+(viewMode==="sheet"?strikeKeepLimit(draft):draft.asura||draft.sphereShot?keepLimit(true)+' (retenção espiritual gratuita)':keepLimit(false)+' ou '+keepLimit(true)+' com Coragem')+'</p>'+(compactPlayer?'<div class="fp-roll-resource-summary"><span>'+codexIcon("status-coragem")+' <strong>'+cost+'/5 Coragem</strong><small>Reserva: '+state.courage+'</small></span>'+(spellSelection?'<span>'+codexIcon("status-mana")+' <strong>'+modularMagic().spent+' Mana Primordial</strong><small>Disponível: '+manaAvailable()+'</small></span>':"")+'</div>':'<p class="fp-caption">Custo: '+cost+' Coragem.</p>')+poolHTML+
- (compactPlayer&&manaMaximum()?'<label class="fp-checkline"><input type="checkbox" data-option="recoverManaOnFinalize"'+(draft.recoverManaOnFinalize?' checked':'')+'> Turno próprio · recuperar 1 Mana ao finalizar</label>':"")+
+
  errors.map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  '<div class="fp-composer-actions"><button class="fp-secondary" type="button" data-action="clear">Limpar</button>'+
  '<button class="fp-primary-btn" type="button" data-action="roll"'+(errors.length?" disabled":"")+'>Rolar dados →</button></div>';
@@ -6922,6 +6988,15 @@ function onClick(event){
   root.open=false;save();render();toast("Memorização elemental registrada após descanso longo.");break;
  }
  case "magic-element":toggleGear("element",id);break;
+ case "magic-manifestation-info":{
+  const index=Number(button.dataset.index),row=MAGIC_MANIFESTATIONS[id]?.[index],effect=MAGIC_MANIFESTATION_EFFECTS[id]?.[index];
+  if(!row||!effect)break;
+  const detail=$("magic-manifestation-dialog");if(!detail)break;
+  $("magic-manifestation-title").textContent="Nv. "+row[0]+" · "+row[1];
+  $("magic-manifestation-effect").textContent=effect;
+  if(!detail.open)detail.showModal();
+  break;
+ }
  case "magic-primordial-step":{
   if(state.pending||editMode||draft.mode!=="conjuracao"||!draft.magicElement)break;
   const delta=Number(button.dataset.delta);if(![-1,1].includes(delta))break;

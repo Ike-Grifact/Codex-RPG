@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Codex RPG: ficha unificada para personagens, XP, Perícias, equipamentos e rolagens.">
   <title>Ficha de personagem — Codex RPG</title>
-  <meta name="codex-build" content="20261208-conjuracao-compacta-4">
+  <meta name="codex-build" content="20261208-conjuracao-consulta-5">
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261208-conjuracao-compacta-4">
+  <link rel="stylesheet" href="./styles.css?v=20261208-conjuracao-consulta-5">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261208-conjuracao-compacta-4" defer></script>
+  <script src="./app.js?v=20261208-conjuracao-consulta-5" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -186,12 +186,12 @@
           <section class="fp-panel fp-rpg-market-panel" id="rpg-market-panel" hidden><div class="fp-panel-heading"><div><h3>Mercado</h3><small>Compras e serviços</small></div></div><div id="rpg-market-slot"></div></section>
         </div>
         <div class="fp-rpg-aptitude-lane">
-          <aside class="fp-rpg-knowledge" id="rpg-knowledge-lane"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-passives" id="rpg-passive-card"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div><div id="rpg-memory-slot"></div></section></aside>
-          <aside class="fp-rpg-practice"><div id="rpg-practice-slot"></div><div id="rpg-legend-slot"></div><div id="rpg-companion-slot"></div></aside>
+          <aside class="fp-rpg-knowledge" id="rpg-knowledge-lane"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Buffs e Debuffs</h3><div id="rpg-temp-effects" class="fp-temp-effects" aria-label="Efeitos temporários do personagem"></div></div><div><h3>Condições</h3><select id="rpg-action-situation" data-option="situation" aria-label="Vantagens e desvantagens da ação"></select></div></section><section class="fp-panel fp-rpg-passives" id="rpg-passive-card"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div></section></aside>
+          <aside class="fp-rpg-practice"><div id="rpg-practice-slot"></div><div id="rpg-legend-slot"></div><section class="fp-panel fp-rpg-environment" id="rpg-environment-slot" hidden></section><div id="rpg-memory-slot"></div><div id="rpg-companion-slot"></div></aside>
           <section class="fp-panel fp-rpg-magic-dock" id="rpg-magic-dock" aria-label="Composição elemental"><h3>Composição elemental</h3><div id="rpg-magic-dock-slot"></div></section>
         </div>
         <div class="fp-rpg-main-area">
-          <section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Buffs e Debuffs</h3><div id="rpg-temp-effects" class="fp-temp-effects" aria-label="Efeitos temporários do personagem"></div></div><div><h3>Condições</h3><select id="rpg-action-situation" data-option="situation" aria-label="Vantagens e desvantagens da ação"></select></div></section>
+          
           <div class="fp-rpg-session-nav"><div id="rpg-tabs-slot"></div></div>
           <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div><div id="rpg-pericias-slot"></div></div>
           <div id="rpg-page-slot" class="fp-rpg-page-slot" hidden></div>
@@ -551,6 +551,7 @@
   </main>
   <footer class="fp-footer">CODEX RPG · Ficha jogável unificados · Regras experimentais e pendentes identificadas</footer>
 </div>
+<dialog class="fp-manifestation-dialog" id="magic-manifestation-dialog" aria-labelledby="magic-manifestation-title"><form method="dialog"><button class="fp-secondary fp-manifestation-close" aria-label="Fechar consulta">×</button></form><h3 id="magic-manifestation-title"></h3><p id="magic-manifestation-effect"></p><small>Aplicação conforme a tabela do Livro do Jogador; detalhes de resolução em revisão.</small><p><a href="../livro.html#conjuracao" target="_blank" rel="noopener">Consultar Conjuração e elementos</a></p></dialog>
 <dialog class="fp-creation-dialog" id="creation-mode-dialog" aria-labelledby="creation-mode-title" aria-describedby="creation-mode-description">
   <span class="fp-kicker">CODEX RPG · APRENDIZ</span>
   <h2 id="creation-mode-title">Criar personagem</h2>
