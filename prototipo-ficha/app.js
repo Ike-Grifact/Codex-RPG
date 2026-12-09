@@ -6454,7 +6454,8 @@ function renderPending(){
   '). Custo total: '+cost+' Coragem ('+s.prepaidCourage+' já pagas; '+s.remainingCourageCost+' restantes na ficha isolada).</p>'+dice+controls+
  (s.dice.length?stats:"<p class=\"fp-caption\" style=\"margin-top:10px\">Clique nos dados que deseja manter. Só eles geram símbolos.</p>")+
  s.errors.filter(x=>x!=="Selecione os dados que deseja manter.").map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
- (s.dice.length&&!s.errors.length?"":'<div class="fp-alert">A finalização só fica disponível após uma retenção válida.</div>')+
+ (!s.dice.length?'<div class="fp-alert">Selecione os dados que deseja manter.</div>':"")+
+ (p.opts.deDeferred?'<div class="fp-alert invalid">Informe a DE determinada pelo Narrador para finalizar a ação.</div>':"")+
  '<div class="fp-composer-actions"><button class="fp-secondary" data-action="discard" type="button">Descartar teste...</button>'+
  '<button class="fp-primary-btn" data-action="finalize" type="button"'+(s.errors.length||p.opts.deDeferred?" disabled":"")+'>Finalizar ação</button></div>';
 }
