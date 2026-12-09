@@ -4221,7 +4221,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  $("rpg-no-mana").hidden=!!manaMaximum();
 }
 function applySheetPage(){
- if((viewMode!=="sheet"||sheetPage!=="spells")&&$("fp-magic-technique-dialog")?.open){$("fp-magic-technique-dialog").close();magicTechniqueBefore=null;magicTechniqueKind="";}
+ if((viewMode!=="sheet"||!NPC_MODE&&sheetPage!=="spells")&&$("fp-magic-technique-dialog")?.open){$("fp-magic-technique-dialog").close();magicTechniqueBefore=null;magicTechniqueKind="";}
  const show=viewMode==="sheet"&&!!state.creationLocked;
  const nav=$("sheet-navigation");if(!nav)return;
  nav.hidden=!show;
