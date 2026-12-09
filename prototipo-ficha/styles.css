@@ -2363,3 +2363,1135 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 
 /* Listas internas dos kits de ferramentas, sem nova linha de compra. */
 .fp-kit-components-block{margin:8px 0;min-width:0;font-size:12px}.fp-kit-components{margin:5px 0 8px;padding-left:18px;line-height:1.5;list-style:disc}.fp-kit-components-block>small{display:block;color:var(--fp-muted);line-height:1.5}.fp-pack-items .fp-kit-components>li{padding:0;border:0;display:list-item}
+
+/* Ficha de jogo compacta: ferramentas da ação separadas da evolução. */
+.fp-sheet-navigation{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fp-playing .fp-source-workbench{min-width:0}
+.fp-playing .fp-source-item{min-height:57px}
+.fp-source-grade{display:grid;place-items:center;align-self:stretch;padding:0 8px;color:var(--fp-muted);font-size:11px;font-variant-numeric:tabular-nums;background:var(--fp-raised);border-left:1px solid var(--fp-stroke)}
+.fp-source-roll-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fp-source-roll-controls .fp-codex-icon,.fp-mana-inline .fp-codex-icon,.fp-magic-quick-actions .fp-codex-icon,.fp-magic-zone-heading>strong .fp-codex-icon{width:18px;height:18px;object-fit:contain;flex:none}
+.fp-source-roll-controls button,.fp-source-elevation{display:inline-flex;align-items:center;gap:5px;min-height:34px;font-size:11px}
+.fp-source-roll-controls button[aria-pressed="true"],.fp-magic-quick-actions button[aria-pressed="true"]{border-color:var(--fp-gold);color:var(--fp-gold)}
+.fp-source-elevation{padding:4px 7px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-raised);min-width:0}
+.fp-source-elevation select{background:var(--fp-raised);color:var(--fp-text);border:0;font-size:11px;max-width:100%}
+.fp-playing #play-talents .fp-play-talent-grid> .fp-magic-composition-zone{grid-column:1/-1}
+.fp-playing #play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.fp-magic-horizontal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:start}
+.fp-magic-manifestations,.fp-magic-summary{display:grid;gap:5px;min-width:0}
+.fp-magic-summary .fp-magic-zone-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fp-magic-zone-heading>strong,.fp-mana-inline,.fp-magic-quick-actions button{display:inline-flex;align-items:center;gap:4px}
+.fp-mana-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-top:1px solid var(--fp-stroke);font-size:12px}
+.fp-mana-bar button,.fp-magic-quick-actions button{font-size:11px;padding:5px 8px;min-height:32px}
+.fp-magic-quick-actions{display:flex;flex-wrap:wrap;gap:5px}
+.fp-context-help{font-size:10px;color:var(--fp-muted)}
+.fp-context-help summary{cursor:pointer;color:var(--fp-muted);font-size:10px}
+.fp-context-help p{margin:5px 0}
+.fp-playing .fp-bottom-note{margin-top:8px}
+.fp-playing .fp-preview-static.is-elevated{border-color:var(--fp-gold);color:var(--fp-gold)}
+@media(min-width:981px){
+ .fp-playing .fp-workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,29vw,405px);grid-template-rows:auto auto;gap:12px;align-items:start}
+ .fp-playing .fp-workspace>.fp-primary-column{display:contents}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1/-1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{grid-column:2;grid-row:2;position:sticky;top:12px;align-self:start}
+}
+@media(max-width:980px){.fp-playing .fp-workspace>.fp-primary-column{display:block}}
+@media(max-width:600px){
+ .fp-sheet-navigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .fp-sheet-navigation button{padding:9px 5px;font-size:12px}
+ .fp-sheet-navigation button small{display:none}
+ .fp-playing #play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr)}
+ .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+ .fp-source-roll-controls{width:100%}
+ .fp-source-elevation{flex:1}
+ .fp-magic-summary .fp-magic-zone-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Sobrescreve a regra legada de última coluna, inclusive em larguras intermediárias. */
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid>.fp-magic-composition-zone:last-child{grid-column:1/-1}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+@media(max-width:600px){.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Aptidões de jogo: uma linha por fonte, dados agregados, elevação na própria fonte. */
+.fp-playing .fp-source-grid{gap:5px}
+.fp-playing .fp-source-panel{padding:5px}
+.fp-playing .fp-source-panel .fp-panel-heading{padding:3px 1px 5px;margin:0 0 4px;gap:5px}
+.fp-playing .fp-source-panel .fp-panel-heading small,.fp-playing .fp-source-panel .fp-count{display:none}
+.fp-playing .fp-source-panel .fp-panel-heading h3{font-size:14px}
+.fp-playing .fp-source-panel .fp-panel-icon{width:24px;height:24px;font-size:12px}
+.fp-playing .fp-source-panel .fp-sources{gap:4px}
+.fp-playing .fp-source-item{min-height:36px;border-radius:6px}
+.fp-playing .fp-source-pick{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;min-width:0}
+.fp-playing .fp-src-title{font-size:11px;min-width:0;overflow-wrap:anywhere}
+.fp-playing .fp-compact-dice{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap;min-width:0}
+.fp-compact-die{font-size:11px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fp-compact-die.fp-die-d4{color:#b59ae7}.fp-compact-die.fp-die-d6{color:var(--fp-a)}.fp-compact-die.fp-die-d10{color:var(--fp-e)}.fp-compact-die.fp-die-d12{color:var(--fp-text)}.fp-compact-die.fp-die-d20{color:var(--fp-gold)}
+.fp-playing .fp-source-grade{padding:0 5px;font-size:10px}
+.fp-source-elevate{min-width:28px;border:0;border-left:1px solid var(--fp-stroke);background:var(--fp-raised);color:var(--fp-gold);font-size:14px;font-weight:750;cursor:pointer;padding:0 4px}
+.fp-source-elevate.is-elevated{background:var(--fp-gold);color:var(--fp-deep)}
+.fp-source-elevate:focus-visible{outline:2px solid var(--fp-gold);outline-offset:-2px}
+.fp-source-elevate:disabled{opacity:.4;cursor:not-allowed}
+.fp-playing .fp-section-intro{align-items:center;margin-bottom:7px;gap:8px}
+.fp-playing .fp-section-intro h2{font-size:22px;margin-top:2px}
+.fp-playing .fp-bottom-note{padding:6px 8px;gap:4px}
+.fp-playing .fp-bottom-note .fp-dice-legend{gap:4px}
+.fp-playing .fp-bottom-note .fp-dice-legend>*{padding:3px 5px;min-height:24px}
+.fp-extra-dice{font-size:11px;color:var(--fp-muted);margin:4px 0}
+/* Atalhos compactos e composição sem cartões gigantes. */
+.fp-playing .fp-primary-column>#play-talents{padding:7px}
+.fp-playing #play-talents .fp-play-talent-grid{gap:6px}
+.fp-playing #play-talents .fp-gear-elements{gap:4px}
+.fp-playing #play-talents .fp-gear-elements .fp-magic-action{padding-top:4px;border-top:0}
+.fp-playing #play-talents .fp-spellbook{padding:5px 7px}
+.fp-playing #play-talents .fp-spellbook-scroll{margin-top:3px;gap:3px;max-height:160px}
+.fp-playing #play-talents .fp-spellbook-row{margin:2px 0}
+.fp-playing #play-talents .fp-element-memory-zone{padding:4px 6px}
+.fp-playing #play-talents .fp-action-inventory{padding:4px 7px;min-height:26px}
+.fp-playing #play-talents .fp-magic-element{min-height:29px;padding:3px 6px}
+#play-talents .fp-magic-zoned{padding:5px 7px;gap:4px}
+.fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:7px}
+.fp-magic-manifestations,.fp-magic-summary{gap:4px}
+.fp-magic-manifestation{padding:2px 4px;gap:4px}
+.fp-magic-manifestation-name{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+.fp-magic-manifestation-name .fp-mana-inline{white-space:nowrap}
+.fp-magic-manifestation button{min-height:25px;min-width:25px;padding:2px 4px}
+.fp-magic-counter{gap:2px}.fp-magic-counter output{min-width:1.7em}
+.fp-magic-summary .fp-magic-zone-stats{display:flex;flex-wrap:wrap;gap:3px 9px}
+.fp-magic-zone-stats>div{display:flex;align-items:baseline;gap:4px;border:0;background:none;padding:2px 0}
+.fp-magic-zone-stats strong{font-size:11px;white-space:nowrap}
+.fp-magic-zone-stats small{font-size:10px}
+.fp-magic-quick-actions button{min-height:25px;padding:3px 6px}
+.fp-magic-zone-heading .fp-mana-inline .fp-codex-icon,.fp-magic-manifestation-name .fp-mana-inline .fp-codex-icon{width:14px;height:14px}
+@media(min-width:1050px){
+ .fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ .fp-playing #play-talents .fp-gear-elements{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px}
+ .fp-playing #play-talents .fp-gear-elements h4,.fp-playing #play-talents .fp-gear-elements .fp-element-memory-zone{grid-column:1/-1}
+ .fp-playing #play-talents .fp-gear-elements .fp-magic-action{padding:0}
+ .fp-playing #play-talents .fp-spellbook-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));align-items:start}
+ .fp-magic-manifestations{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+}
+@media(max-width:600px){
+ .fp-playing .fp-source-grid{grid-template-columns:minmax(0,1fr)}
+ .fp-playing .fp-source-item{min-height:42px}
+ .fp-source-elevate{min-width:40px}
+ .fp-playing .fp-source-pick{padding:8px}
+ .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+ .fp-magic-manifestation button{min-height:32px;min-width:32px}
+ .fp-playing .fp-section-intro{flex-direction:row;flex-wrap:wrap}
+ .fp-playing .fp-source-roll-controls{width:auto}
+}
+
+/* Dados agrupados por símbolo original, sem repetir dN visivelmente. */
+.fp-compact-die{display:inline-flex;align-items:center;gap:1px;font-size:11px;line-height:1;flex:none;white-space:nowrap}
+.fp-compact-die svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55;flex:none}
+.fp-compact-die.fp-die-d4{color:var(--fp-d4)}
+.fp-compact-die.fp-die-d6{color:var(--fp-d6)}
+.fp-compact-die.fp-die-d10{color:var(--fp-d10)}
+.fp-compact-die.fp-die-d12{color:var(--fp-d12)}
+.fp-compact-die.fp-die-d20{color:var(--fp-d20)}
+.fp-playing .fp-compact-dice{gap:3px}
+.fp-playing .fp-source-pick{padding:4px 5px;gap:3px}
+.fp-playing .fp-source-grade{padding-inline:4px}
+.fp-playing .fp-source-elevate{min-width:24px}
+.fp-extra-dice .fp-compact-die{vertical-align:middle;margin-inline-start:4px}
+@media(min-width:981px){
+ .fp-playing .fp-workspace{max-width:1020px;margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(300px,340px);column-gap:8px}
+ .fp-playing .fp-workspace .fp-source-grid{grid-template-columns:minmax(0,.83fr) minmax(0,1fr) minmax(0,1fr);gap:4px}
+ .fp-playing .fp-source-panel{padding:4px}
+ .fp-playing .fp-source-panel .fp-panel-heading h3{font-size:13px}
+}
+@media(max-width:600px){
+ .fp-playing .fp-source-pick{padding:7px}
+ .fp-playing .fp-source-elevate{min-width:40px}
+ .fp-compact-die svg{width:19px;height:19px}
+}
+
+/* Bancada estreita: as 18 siglas permitem colunas com largura realmente limitada. */
+.fp-playing .fp-source-workbench{width:100%;max-width:432px}
+.fp-playing .fp-source-pick .fp-src-title{font-size:11px;flex:0 0 auto;white-space:nowrap}
+.fp-playing .fp-source-item{min-height:31px}
+.fp-playing .fp-source-pick{padding:3px 4px;gap:2px}
+.fp-playing .fp-source-grade{padding-inline:3px;font-size:10px}
+.fp-playing .fp-compact-dice{gap:2px}
+.fp-playing .fp-compact-die{font-size:10px}
+.fp-playing .fp-compact-die svg{width:15px;height:15px}
+.fp-playing .fp-source-panel .fp-panel-heading{gap:3px}
+.fp-playing .fp-source-panel .fp-panel-heading h3{font-size:12px}
+.fp-playing .fp-source-panel .fp-panel-icon{width:20px;height:20px}
+.fp-playing .fp-source-panel .fp-sources{gap:3px}
+.fp-playing .fp-source-grid{gap:4px}
+.fp-playing .fp-section-intro h2{font-size:19px}
+.fp-playing .fp-section-intro{gap:4px}
+.fp-playing .fp-bottom-note .fp-dice-legend{padding:1px 0 5px;margin:0;gap:3px}
+.fp-playing .fp-bottom-note .fp-dice-legend>*{padding:2px 4px;min-height:22px;gap:3px}
+.fp-playing .fp-bottom-note .fp-dice-legend svg{width:18px;height:18px}
+@media(min-width:981px){
+ .fp-playing .fp-workspace{max-width:760px;grid-template-columns:minmax(0,432px) minmax(0,320px);column-gap:8px}
+ .fp-playing .fp-workspace .fp-source-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .fp-playing .fp-source-workbench{justify-self:start}
+}
+@media(min-width:601px) and (max-width:980px){
+ .fp-playing .fp-source-workbench{margin-inline:auto}
+ .fp-playing .fp-source-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .fp-playing .fp-source-workbench{max-width:432px;margin-inline:auto}
+ .fp-playing .fp-source-item{min-height:40px}
+ .fp-playing .fp-source-pick{padding:6px 8px}
+ .fp-playing .fp-compact-die svg{width:19px;height:19px}
+}
+
+/* 08/12 — bancada de jogo em três áreas. As fontes não voltam a se esticar. */
+.fp-playing .fp-workspace{max-width:1180px;margin-inline:auto;gap:12px;align-items:start}
+.fp-playing .fp-workspace>.fp-primary-column{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:start;min-width:0}
+.fp-playing .fp-primary-column>#play-talents{grid-column:auto;grid-row:auto;align-self:start;margin:0;padding:8px}
+.fp-playing .fp-primary-column>.fp-source-workbench{grid-column:auto;grid-row:auto;justify-self:stretch;max-width:432px;min-width:0;margin:0}
+.fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1/-1;grid-row:auto;margin:0;min-width:0}
+.fp-playing .fp-primary-column>#play-talents .fp-play-talent-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+.fp-playing #play-talents .fp-gear-elements{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.fp-playing #play-talents .fp-gear-elements h4{font-size:11px;line-height:1.4}
+.fp-playing #play-talents .fp-weapons-action,.fp-playing #play-talents .fp-magic-action{width:100%;min-width:0}
+.fp-playing #play-talents .fp-magic-action .fp-owned-elements{display:flex;flex-direction:column;align-items:stretch;gap:4px;max-height:210px}
+.fp-playing #play-talents .fp-magic-action .fp-gear-row{width:100%}
+.fp-playing #play-talents .fp-magic-action .fp-magic-element{width:100%}
+.fp-playing #play-talents .fp-spellbook-scroll{display:flex;flex-direction:column;gap:4px;max-height:300px}
+.fp-playing #play-talents .fp-spellbook-group>summary{font-size:10px}
+.fp-playing .fp-mana-resource-zone[hidden]{display:none!important}
+.fp-playing .fp-mana-bar{border:1px solid var(--fp-stroke);border-radius:6px;padding:4px 6px;font-size:11px;gap:5px;flex-wrap:nowrap}
+.fp-playing .fp-mana-bar button{min-height:24px;min-width:28px;padding:2px 6px}
+.fp-playing .fp-mana-bar .fp-codex-icon{width:16px;height:16px}
+.fp-playing #magic-composition-zone .fp-magic-zoned{margin:0;padding:7px;gap:5px}
+.fp-playing #magic-composition-zone .fp-magic-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:5px;min-width:0}
+.fp-playing #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.fp-playing #magic-composition-zone .fp-magic-manifestations{grid-template-columns:minmax(0,1fr)}
+.fp-playing .fp-workspace>.fp-side-column{min-width:0;grid-row:auto;grid-column:auto}
+.fp-playing #composer-panel{position:relative;padding:11px}
+.fp-playing #composer-panel>.fp-panel-heading{padding-right:24px;margin-bottom:6px}
+.fp-playing #composer-panel .fp-composer-help{position:absolute;top:14px;right:12px;z-index:3}
+.fp-playing #composer-panel .fp-composer-help summary{list-style:none;font-size:16px;text-align:right}
+.fp-playing #composer-panel .fp-composer-help summary::-webkit-details-marker{display:none}
+.fp-playing #composer-panel .fp-composer-help[open] p{position:absolute;right:0;top:20px;width:min(220px,70vw);padding:9px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:7px;box-shadow:0 6px 16px #0005}
+.fp-playing .fp-prepare-title{font-size:19px;margin:8px 0}
+.fp-playing #composer-content .fp-form-grid{gap:6px}
+.fp-playing #composer-content .fp-form-field{gap:3px;font-size:10px}
+.fp-playing #composer-content .fp-form-field input,.fp-playing #composer-content .fp-form-field select{min-height:31px;padding:5px 6px}
+.fp-playing #composer-content .fp-roll-extras-visible{margin:7px 0;padding:6px 8px;font-size:11px;background:var(--fp-deep)}
+.fp-playing #composer-content .fp-roll-extras-visible summary{color:var(--fp-gold);font-size:11px}
+.fp-playing #composer-content .fp-roll-extras[open]>.fp-form-grid{margin-top:6px}
+.fp-playing #composer-content .fp-roll-extras-visible .fp-checkline{min-height:28px;padding:4px 5px}
+@media(min-width:1050px){
+ .fp-playing .fp-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:12px}
+ .fp-playing .fp-workspace>.fp-primary-column{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,432px);gap:10px}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:2;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1/-1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{grid-column:2;grid-row:1;position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media(min-width:701px) and (max-width:1049px){
+ .fp-playing .fp-workspace{display:grid;grid-template-columns:minmax(0,1fr);max-width:820px}
+ .fp-playing .fp-workspace>.fp-primary-column{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,432px);gap:10px}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:2;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1/-1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible}
+ .fp-playing .fp-source-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .fp-playing .fp-workspace{display:flex;flex-direction:column;max-width:100%;gap:8px}
+ .fp-playing .fp-workspace>.fp-primary-column{display:grid;width:100%;grid-template-columns:minmax(0,1fr)}
+ .fp-playing .fp-primary-column>#play-talents{grid-column:1;grid-row:1}
+ .fp-playing .fp-primary-column>.fp-source-workbench{grid-column:1;grid-row:3;margin-inline:auto}
+ .fp-playing .fp-primary-column>.fp-magic-composition-zone{grid-column:1;grid-row:2}
+ .fp-playing .fp-workspace>.fp-side-column{width:100%;position:static;max-height:none;overflow:visible}
+ .fp-playing #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+ .fp-playing #play-talents .fp-magic-action .fp-owned-elements{flex-direction:row;flex-wrap:wrap}
+ .fp-playing #play-talents .fp-magic-action .fp-gear-row{width:auto;flex:1 1 100px}
+}
+
+/* Ficha RPG — composição de dados integrada aos componentes originais. */
+#rpg-sheet-layout[hidden],#rpg-lore-panel[hidden],.fp-notes-panel[hidden]{display:none!important}
+.fp-rpg-character .fp-sheet-navigation{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 10px}
+.fp-rpg-character .fp-sheet-navigation button{flex:1 0 auto;font-size:13px;padding:9px 12px;min-height:36px;border-radius:5px}
+.fp-rpg-character .fp-sheet-navigation button[hidden]{display:none}
+.fp-rpg-layout .fp-main{max-width:1440px;margin-inline:auto}
+.fp-rpg-layout .fp-workspace{display:block;max-width:1280px;width:100%;margin-inline:auto}
+.fp-rpg-layout .fp-workspace>.fp-primary-column,.fp-rpg-layout .fp-workspace>.fp-side-column{display:none!important}
+.fp-rpg-sheet-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(205px,1.15fr) minmax(380px,2.5fr);grid-template-areas:"attr attr vitals" "know practice main";gap:14px;align-items:start}
+.fp-rpg-attribute-slot{grid-area:attr;min-width:0}
+.fp-rpg-vitals-slot{grid-area:vitals;min-width:0}
+.fp-rpg-knowledge{grid-area:know;display:grid;gap:12px;min-width:0}
+.fp-rpg-practice{grid-area:practice;display:grid;gap:12px;min-width:0}
+.fp-rpg-main-area{grid-area:main;display:grid;gap:10px;min-width:0}
+.fp-rpg-layout .fp-source-panel{padding:10px;min-width:0;border-color:var(--fp-stroke);border-radius:9px}
+.fp-rpg-layout .fp-source-panel .fp-panel-heading{margin:0 0 9px;padding:0 0 5px;border-bottom:1px solid var(--fp-stroke)}
+.fp-rpg-layout .fp-source-panel .fp-panel-heading h3,.fp-rpg-passives h3,.fp-rpg-status h3{font:normal 17px/1.3 Georgia,serif;color:var(--fp-gold);margin:0 0 4px}
+.fp-rpg-layout .fp-source-panel .fp-panel-heading small,.fp-rpg-layout .fp-source-panel .fp-count{display:none}
+.fp-rpg-layout .fp-attribute-slot .fp-panel-heading{display:none}
+.fp-rpg-layout .fp-rpg-attribute-slot .fp-source-panel{padding:0;background:none;border:0}
+.fp-rpg-layout .fp-rpg-attribute-slot .fp-panel-heading{display:none}
+.fp-rpg-layout #attribute-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.fp-rpg-layout #attribute-list .fp-source-item{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:1fr auto;min-height:105px;background:linear-gradient(155deg,var(--fp-raised),var(--fp-deep));border:1px solid var(--fp-gold);border-radius:12px 4px 12px 4px;overflow:visible}
+.fp-rpg-layout #attribute-list .fp-source-pick{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px 2px;min-height:76px}
+.fp-rpg-layout #attribute-list .fp-src-title{white-space:normal;text-align:center;overflow-wrap:anywhere;font-size:11px;text-transform:uppercase;color:var(--fp-text)}
+.fp-rpg-layout #attribute-list .fp-compact-dice{justify-content:center;gap:4px}
+.fp-rpg-layout #attribute-list .fp-compact-die{font:600 22px/1 Georgia,serif}
+.fp-rpg-layout #attribute-list .fp-compact-die svg{width:26px;height:26px}
+.fp-rpg-layout #attribute-list .fp-source-grade{justify-self:center;min-width:34px;margin-bottom:-5px;border:1px solid var(--fp-gold);border-radius:12px;background:var(--fp-deep);font-size:12px;padding:3px 8px}
+.fp-rpg-layout #attribute-list .fp-source-elevate{position:absolute;right:2px;bottom:2px;min-width:24px;min-height:24px;border-radius:5px;border:1px solid var(--fp-stroke)}
+.fp-rpg-layout #attribute-list .fp-is-attr,.fp-rpg-layout #attribute-list .fp-is-third{box-shadow:0 0 0 2px var(--fp-a);border-color:var(--fp-a)}
+.fp-rpg-layout #practice-list,.fp-rpg-layout #knowledge-list{display:grid;gap:0}
+.fp-rpg-layout #practice-list .fp-source-item,.fp-rpg-layout #knowledge-list .fp-source-item{min-height:42px;border-radius:0;border:0;border-bottom:1px solid var(--fp-stroke);background:transparent}
+.fp-rpg-layout #practice-list .fp-source-pick,.fp-rpg-layout #knowledge-list .fp-source-pick{padding:8px 4px;gap:5px}
+.fp-rpg-layout .fp-src-title{font-size:13px;white-space:normal;overflow-wrap:normal;flex:1 1 auto}
+.fp-rpg-layout .fp-compact-die{font-size:13px}
+.fp-rpg-layout .fp-compact-die svg{width:19px;height:19px}
+.fp-rpg-layout .fp-source-grade{font-size:11px;background:transparent;border:0}
+.fp-rpg-layout .fp-source-elevate{border-radius:5px;min-width:26px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals{display:flex;flex-direction:column;gap:6px;margin:0}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals-primary,.fp-rpg-layout #rpg-vitals-slot .fp-vitals-secondary{display:flex;flex-wrap:wrap;gap:5px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital{flex:1 1 auto;min-width:58px;max-width:none;min-height:44px;padding:5px 8px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-label{font-size:10px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:20px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-inventory{display:none}
+.fp-rpg-layout .fp-rpg-status{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:10px}
+.fp-rpg-layout .fp-rpg-status input{width:100%;min-height:36px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;padding:7px;font-size:13px}
+.fp-rpg-layout .fp-rpg-status .fp-mana-bar{border:0;padding:0;min-height:34px;font-size:14px;justify-content:flex-start}
+.fp-rpg-layout .fp-rpg-status .fp-mana-bar button{margin-left:auto}
+.fp-rpg-layout .fp-rpg-passives{padding:10px}
+.fp-rpg-layout #rpg-passive-skills .fp-quick-skill{border:0;border-bottom:1px solid var(--fp-stroke);background:transparent;border-radius:0;padding:6px 0;font-size:13px}
+.fp-rpg-layout #rpg-passive-skills summary{cursor:pointer;display:flex;align-items:center;gap:5px;min-height:28px}
+.fp-rpg-layout #rpg-passive-skills .fp-codex-icon{width:20px;height:20px}
+.fp-rpg-layout #rpg-passive-skills p{font-size:12px;line-height:1.5}
+.fp-rpg-layout .fp-rpg-action-area{padding:12px;min-width:0}
+.fp-rpg-layout #sheet-navigation{border-bottom:1px solid var(--fp-stroke);padding-bottom:6px}
+.fp-rpg-layout #sheet-navigation button{border:0;background:transparent;font-weight:650;padding:7px 8px;font-size:12px;box-shadow:none}
+.fp-rpg-layout #sheet-navigation button.active{border-bottom:2px solid var(--fp-gold);color:var(--fp-gold)}
+.fp-rpg-layout #play-talents{padding:0;border:0;background:transparent;margin:0}
+.fp-rpg-layout #play-talents .fp-play-talent-grid{display:block}
+.fp-rpg-layout #play-talents .fp-gear-elements{display:grid;gap:8px}
+.fp-rpg-layout #play-talents .fp-gear-elements>h4{font:normal 17px Georgia,serif;font-size:0}
+.fp-rpg-layout #play-talents .fp-gear-elements>h4:after{content:"Armas e ataques";font:normal 17px Georgia,serif;color:var(--fp-gold)}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements>h4:after{content:"Elementos e conjurações"}
+.fp-rpg-layout:not(.fp-rpg-spells) #play-talents .fp-magic-action,.fp-rpg-layout:not(.fp-rpg-spells) #element-memory-zone,.fp-rpg-layout:not(.fp-rpg-spells) #hemo-details{display:none}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-weapons-action{display:none}
+.fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;max-height:none}
+.fp-rpg-layout #play-talents .fp-magic-action .fp-gear-row{flex:1 1 110px;width:auto}
+.fp-rpg-layout #play-talents .fp-gear-row>.fp-magic-element{min-height:36px;font-size:13px}
+.fp-rpg-layout #equipped-shortcuts{display:grid;gap:3px}
+.fp-rpg-layout .fp-rpg-weapon-head,.fp-rpg-layout #equipped-shortcuts .fp-action-weapon{display:grid;grid-template-columns:minmax(100px,1.3fr) minmax(0,2.2fr);gap:6px;align-items:center}
+.fp-rpg-layout .fp-rpg-weapon-head{grid-template-columns:minmax(100px,1.3fr) repeat(3,minmax(40px,.5fr)) minmax(55px,.7fr);font-size:10px;color:var(--fp-muted);padding:5px 28px 5px 6px}
+.fp-rpg-layout .fp-rpg-weapon-meta{display:grid;grid-template-columns:repeat(3,minmax(40px,.5fr)) minmax(55px,.7fr);gap:4px;align-items:center;font-size:12px}
+.fp-rpg-layout .fp-rpg-weapon-meta svg{width:19px;height:19px}
+.fp-rpg-layout #equipped-shortcuts .fp-action-weapon{min-height:43px;font-size:13px;padding:6px;position:relative}
+.fp-rpg-layout #equipped-shortcuts .fp-gear-mark{position:absolute;right:0;bottom:0}
+.fp-rpg-layout .fp-rpg-weapon-properties{overflow-wrap:anywhere;font-size:11px}
+.fp-rpg-layout #play-skill-panel{padding:8px 0;margin:8px 0 0;border:0;border-top:1px solid var(--fp-stroke);background:transparent}
+.fp-rpg-layout #play-skill-panel>summary{font-size:0}
+.fp-rpg-layout #play-skill-panel>summary:before{content:"Perícias ativas";font:normal 17px Georgia,serif;color:var(--fp-gold)}
+.fp-rpg-layout #play-skill-panel .fp-tiny-tag{font-size:11px}
+.fp-rpg-layout #play-skills{max-height:none;overflow:visible}
+.fp-rpg-layout #play-skills .fp-spellbook-group{display:block}
+.fp-rpg-layout #play-skills .fp-spellbook-row{margin:5px 0}
+.fp-rpg-layout #play-skills .fp-spellbook-row strong{font-size:13px}
+.fp-rpg-layout:not(.fp-rpg-spells) #play-skills [data-skill-context="magic"],.fp-rpg-layout.fp-rpg-spells #play-skills [data-skill-context="general"]{display:none}
+.fp-rpg-layout #rpg-magic-slot{margin-top:7px}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-magic-slot{display:none}
+.fp-rpg-layout #magic-composition-zone .fp-magic-zoned{padding:9px;font-size:13px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:1fr 1fr;gap:8px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-manifestations{grid-template-columns:1fr}
+.fp-rpg-layout #magic-composition-zone .fp-magic-manifestation{min-height:34px}
+.fp-rpg-layout #rpg-roll-tools-slot{border-top:1px solid var(--fp-stroke);margin-top:10px;padding:9px 0 5px;display:flex;justify-content:flex-end}
+.fp-rpg-layout #rpg-roll-tools-slot:before{content:"Preparação da rolagem";font:normal 16px Georgia,serif;color:var(--fp-gold);margin-right:auto;align-self:center}
+.fp-rpg-layout #composer-panel{border:0;background:transparent;padding:6px 0 0;box-shadow:none}
+.fp-rpg-layout #composer-panel .fp-panel-heading{display:none}
+.fp-rpg-layout #composer-panel .fp-prepare-title{font-size:21px}
+.fp-rpg-layout #composer-panel .fp-form-field{font-size:12px}
+.fp-rpg-layout #composer-panel .fp-form-field input,.fp-rpg-layout #composer-panel .fp-form-field select{min-height:35px;font-size:13px}
+.fp-rpg-layout .fp-bottom-note{padding:8px;font-size:12px}
+.fp-rpg-layout .fp-roll-jump{display:none}
+.fp-rpg-character:not(.fp-rpg-lore) .fp-identity .fp-fields-identity,.fp-rpg-character:not(.fp-rpg-lore) .fp-identity #race-benefit-panel{display:none}
+.fp-rpg-character #rpg-lore-panel textarea{width:100%;padding:10px;min-height:200px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:8px;resize:vertical}
+@media(max-width:1100px){
+ .fp-rpg-sheet-layout{grid-template-columns:minmax(155px,1fr) minmax(175px,1.1fr) minmax(330px,2.1fr);gap:9px}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:10px}
+ .fp-rpg-layout #attribute-list .fp-compact-die{font-size:19px}
+}
+@media(max-width:900px){
+ .fp-rpg-sheet-layout{grid-template-columns:1fr 1fr;grid-template-areas:"attr attr" "vitals vitals" "know practice" "main main"}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:12px}
+}
+@media(max-width:520px){
+ .fp-rpg-sheet-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"attr" "vitals" "practice" "know" "main";gap:8px}
+ .fp-rpg-layout #attribute-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .fp-rpg-layout #attribute-list .fp-source-item{min-height:94px}
+ .fp-rpg-layout #attribute-list .fp-source-pick{min-height:65px}
+ .fp-rpg-layout #practice-list .fp-source-item,.fp-rpg-layout #knowledge-list .fp-source-item{min-height:42px}
+ .fp-rpg-layout .fp-rpg-status{grid-template-columns:1fr 1fr}
+ .fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:1fr}
+ .fp-rpg-layout .fp-rpg-weapon-head{display:none}
+ .fp-rpg-layout #equipped-shortcuts .fp-action-weapon{grid-template-columns:1fr}
+ .fp-rpg-layout .fp-rpg-weapon-meta{grid-template-columns:repeat(3,auto) 1fr}
+}
+
+.fp-rpg-identity-caption{display:none}
+.fp-rpg-layout .fp-rpg-identity-caption{display:block;color:var(--fp-muted);font-size:13px;padding-top:4px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:4px;min-height:69px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{display:flex;justify-content:center;align-items:center;min-height:18px;height:auto;width:auto;flex:auto;font-size:10px;line-height:1.3;letter-spacing:.03em;color:var(--fp-gold);background-position:left center;background-size:16px 16px;padding-left:19px;overflow:visible;white-space:normal;text-align:center}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital small{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-life-vital #life-boxes{display:flex;width:100%;max-width:100px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-inventory{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-main{justify-content:center}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-open{position:absolute}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:19px;white-space:normal;text-align:center}
+.fp-rpg-layout .fp-rpg-action-area #rpg-roll-tools-slot .fp-roll-tool{font-size:13px;min-height:34px}
+
+
+/* 08/12/2026 — shell de sessão: HUD contínuo, atalhos rúnicos e painéis reais. */
+.fp-rpg-layout .fp-main{max-width:1440px;margin-inline:auto}
+.fp-rpg-layout .fp-identity{max-width:1280px;margin:0 auto 12px;min-height:0;padding:12px;gap:14px;align-items:center}
+.fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:84px;flex-basis:84px}
+.fp-rpg-layout .fp-portrait{height:88px;border-radius:9px}
+.fp-rpg-layout .fp-identity-top{margin-bottom:3px}
+.fp-rpg-layout .fp-name-row{gap:8px}
+.fp-rpg-layout .fp-rpg-sheet-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,2.4fr);grid-template-areas:"attr attr vitals" "know practice main";gap:12px;align-items:start}
+.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr attr vitals" "page page page"}
+.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-practice,.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-main-area{display:none}
+.fp-rpg-layout .fp-rpg-page-slot{grid-area:page;min-width:0;width:100%}
+.fp-rpg-layout .fp-rpg-page-slot[hidden],.fp-rpg-layout .fp-rpg-page-slot>[hidden],.fp-rpg-layout #rpg-no-active-skills[hidden]{display:none!important}
+.fp-rpg-layout .fp-rpg-page-slot>.fp-panel{width:100%;max-width:none;margin:0;box-sizing:border-box;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot #equipamentos{grid-column:auto}
+.fp-rpg-layout .fp-rpg-session-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:5px 8px;background:var(--fp-raised);border:1px solid var(--fp-stroke);border-radius:9px}
+.fp-rpg-layout #rpg-tabs-slot{flex:1 1 360px;min-width:0}
+.fp-rpg-layout #sheet-navigation{margin:0;padding:0;border:0;gap:3px}
+.fp-rpg-layout #sheet-navigation button{flex:1 1 auto;min-height:38px;padding:6px 9px;white-space:nowrap}
+.fp-rpg-layout #sheet-navigation .fp-legacy-genetic{display:none}
+.fp-rpg-layout .fp-rpg-utilities{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px}
+.fp-rpg-layout .fp-rpg-utilities button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:5px 9px;border:1px solid var(--fp-stroke);border-radius:6px;background:var(--fp-deep);color:var(--fp-gold);font:inherit;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer}
+.fp-rpg-layout .fp-rpg-utilities button svg{flex:none}
+.fp-rpg-layout .fp-rpg-utilities button:hover,.fp-rpg-layout .fp-rpg-utilities button.active{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-rpg-layout .fp-rpg-utilities button:focus-visible,.fp-rpg-layout #play-talents button:focus-visible{outline:2px solid var(--fp-a);outline-offset:2px}
+.fp-rpg-layout #attribute-list{gap:6px}
+.fp-rpg-layout #attribute-list .fp-source-item{min-height:146px;align-content:center}
+.fp-rpg-layout #attribute-list .fp-source-pick{gap:10px;padding:8px 3px;min-height:108px}
+.fp-rpg-layout #attribute-list .fp-src-title{font-size:clamp(10px,1vw,12px);overflow-wrap:normal;hyphens:none}
+.fp-rpg-layout #attribute-list .fp-source-grade{margin-bottom:3px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;width:100%}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals-primary,.fp-rpg-layout #rpg-vitals-slot .fp-vitals-secondary{display:contents}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital{position:relative;width:auto;min-width:0;min-height:70px;padding:5px 4px;box-sizing:border-box;border-radius:8px;gap:3px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-inventory{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{font-size:10px;line-height:1.25;padding-left:17px;background-size:14px 14px;white-space:nowrap}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:clamp(15px,1.45vw,20px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:normal}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-main{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) 26px;align-items:center;gap:3px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-main .fp-counter{display:inline-grid;place-items:center;position:relative;z-index:2;width:26px;height:28px;min-width:0;padding:0;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:600 16px/1 Georgia,serif}
+.fp-rpg-layout #rpg-vitals-slot .fp-counter:hover:not(:disabled){border-color:var(--fp-gold);color:var(--fp-gold)}
+.fp-rpg-layout #rpg-vitals-slot .fp-counter:disabled{opacity:.35;cursor:not-allowed}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-open{z-index:1}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-open:focus-visible{outline:2px solid var(--fp-a)}
+.fp-rpg-layout #rpg-vitals-slot #life-boxes{max-width:74px}
+.fp-rpg-layout #play-talents .fp-gear-elements{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.fp-rpg-layout #play-talents .fp-magic-action{min-width:0;padding:0}
+.fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:6px;max-height:none;overflow:visible}
+.fp-rpg-layout #play-talents .fp-magic-action .fp-gear-row{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:3px;width:auto;min-width:0}
+.fp-rpg-layout #play-talents .fp-gear-row>.fp-magic-element,.fp-rpg-layout #play-talents .fp-gear-row>.fp-action-weapon,.fp-rpg-layout #play-talents .fp-action-inventory,.fp-rpg-layout #play-skills .fp-spellbook-pick{background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:7px;box-shadow:none}
+.fp-rpg-layout #play-talents .fp-gear-row>.fp-magic-element{display:flex;align-items:center;justify-content:flex-start;gap:6px;padding:7px 6px;min-height:42px;min-width:0;text-align:left;font-size:12px}
+.fp-rpg-layout #play-talents .fp-magic-element .fp-element-icon{display:inline-flex;flex:0 0 23px;align-items:center;justify-content:center}
+.fp-rpg-layout #play-talents .fp-magic-element .fp-element-icon .fp-codex-icon,.fp-rpg-layout #play-talents .fp-magic-element .fp-element-icon svg,.fp-rpg-layout #play-talents .fp-magic-element .fp-element-icon img{width:23px;height:23px;object-fit:contain}
+.fp-rpg-layout #play-talents .fp-magic-element .fp-element-label{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:1;min-width:0}
+.fp-rpg-layout #play-talents .fp-magic-element .fp-element-status{display:block;white-space:normal;font-size:10px;line-height:1.2}
+.fp-rpg-layout #play-talents .fp-gear-row>.is-prepared,.fp-rpg-layout #play-talents .fp-gear-row>[aria-pressed="true"],.fp-rpg-layout #play-talents .fp-gear-row>.is-element-active,.fp-rpg-layout #play-skills .fp-spellbook-pick[aria-pressed="true"]{border-color:var(--fp-gold);background:color-mix(in srgb,var(--fp-gold) 12%,var(--fp-deep));box-shadow:inset 2px 0 var(--fp-gold);outline:0}
+.fp-rpg-layout #play-talents .fp-gear-row>button:hover:not(:disabled),.fp-rpg-layout #play-talents .fp-action-inventory:hover{border-color:var(--fp-gold)}
+.fp-rpg-layout #play-talents .fp-gear-row>.is-element-unavailable,.fp-rpg-layout #play-talents .fp-gear-row>.is-unavailable{opacity:.65;border-style:dashed}
+.fp-rpg-layout #play-talents #equipped-shortcuts .fp-gear-row>.fp-action-weapon{display:grid;grid-template-columns:minmax(95px,1.1fr) minmax(0,2fr);gap:7px;padding:7px 9px;min-height:46px}
+.fp-rpg-layout #play-talents #equipped-shortcuts .fp-owned-heading{overflow-wrap:normal;word-break:normal}
+.fp-rpg-layout #play-talents .fp-action-inventory{padding:8px 12px;min-height:36px;color:var(--fp-gold);justify-self:start}
+.fp-rpg-layout #play-skill-panel .fp-spellbook-group>summary{display:none}
+.fp-rpg-layout #play-skill-panel .fp-spellbook-group:not([open])>summary{display:block}
+.fp-rpg-layout #rpg-no-active-skills{display:block;font-size:12px;padding:6px 0;color:var(--fp-muted)}
+.fp-rpg-layout #composer-panel .fp-roll-idle{padding:4px 8px 8px;text-align:left;display:grid;gap:3px}
+.fp-rpg-layout #composer-panel .fp-roll-idle h4{font:600 14px/1.3 Georgia,serif;margin:0}
+.fp-rpg-layout #composer-panel .fp-roll-idle p{margin:0;font-size:12px}
+.fp-rpg-layout #rpg-magic-slot:empty,.fp-rpg-layout #rpg-magic-slot:has(> [hidden]){display:none}
+@media(max-width:1000px){
+ .fp-rpg-layout .fp-rpg-sheet-layout{grid-template-columns:1fr 1fr;grid-template-areas:"attr attr" "vitals vitals" "know practice" "main main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr attr" "vitals vitals" "page page"}
+ .fp-rpg-layout #attribute-list .fp-source-item{min-height:96px}
+ .fp-rpg-layout #attribute-list .fp-source-pick{min-height:65px;gap:6px}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:11px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:16px}
+ .fp-rpg-layout .fp-rpg-utilities{justify-content:flex-start}
+}
+@media(max-width:680px){
+ .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fp-rpg-layout .fp-rpg-utilities{width:100%}
+ .fp-rpg-layout .fp-rpg-utilities button{flex:1 1 auto}
+ .fp-rpg-layout #rpg-tabs-slot{flex-basis:100%}
+ .fp-rpg-layout #sheet-navigation button{font-size:11px;min-height:38px;padding:5px}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:10px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-main{grid-template-columns:28px minmax(0,1fr) 28px;gap:2px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital-main .fp-counter{width:28px;height:32px}
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-rpg-sheet-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"attr" "vitals" "practice" "know" "main";gap:9px}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr" "vitals" "page"}
+ .fp-rpg-layout #attribute-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:11px}
+ .fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:65px;flex-basis:65px}
+ .fp-rpg-layout .fp-portrait{height:74px}
+ .fp-rpg-layout .fp-identity{padding:8px;gap:8px}
+ .fp-rpg-layout #play-talents #equipped-shortcuts .fp-gear-row>.fp-action-weapon{grid-template-columns:minmax(0,1fr)}
+ .fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{font-size:9px}
+}
+
+/* Ajustes manuais não aparecem na criação/NPC e conservam indicação explícita no HUD. */
+.fp-manual-vital [data-session-adjust],.fp-session-adjust-caption{display:none}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-session-adjust-caption:not([hidden]){display:block;font-size:10px;color:var(--fp-gold);line-height:1.2;text-align:center;overflow-wrap:normal}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-session-adjust-caption[hidden]{display:none!important}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{max-width:100%;white-space:normal}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital:has(.fp-session-adjust-caption:not([hidden])){border-color:var(--fp-gold)}
+.fp-vital-tooltip-actions [data-session-reset]{font-size:11px;min-height:32px}
+@media(max-width:375px){
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-main{grid-template-columns:22px minmax(0,1fr) 22px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital-main .fp-counter{width:22px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:14px}
+ .fp-rpg-layout .fp-rpg-utilities button{font-size:11px;padding:5px 6px}
+}
+
+/* Composição imediatamente abaixo dos elementos, preservando a zona original. */
+.fp-rpg-layout:not(.fp-rpg-spells) #magic-composition-zone,.fp-rpg-layout #magic-composition-zone[hidden]{display:none!important}
+.fp-rpg-layout #magic-composition-zone{min-width:0;margin-top:2px}
+.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:700px){.fp-rpg-layout #magic-composition-zone .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}}
+.fp-rpg-layout #equipped-shortcuts .fp-action-weapon>.fp-gear-mark{position:static;grid-column:1/-1;justify-self:end}
+
+/* 08/12/2026 — ficha de sessão: coluna de consulta contínua e gestão no cabeçalho. */
+.fp-rpg-layout .fp-rpg-identity-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-identity-caption{padding-top:0;flex:1 1 120px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{width:auto;flex:0 1 auto;justify-content:flex-end;gap:6px;margin-left:auto}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{flex:none;min-height:36px}
+#rpg-identity-utilities[hidden],#rpg-action-area[hidden],#rpg-management-slot[hidden],#rpg-gene-evolution[hidden]{display:none!important}
+.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr attr vitals" "know practice main"}
+.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-practice,.fp-rpg-layout .fp-rpg-secondary>.fp-rpg-main-area{display:grid}
+.fp-rpg-layout .fp-rpg-page-slot{grid-area:auto;container-type:inline-size;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot>.fp-panel{padding:12px;min-width:0;max-width:100%;overflow-wrap:break-word}
+.fp-rpg-layout .fp-rpg-page-slot input,.fp-rpg-layout .fp-rpg-page-slot select,.fp-rpg-layout .fp-rpg-page-slot textarea{max-width:100%;min-width:0;box-sizing:border-box}
+.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr attr vitals" "management management management"}
+.fp-rpg-layout .fp-rpg-management>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-management>.fp-rpg-practice,.fp-rpg-layout .fp-rpg-management>.fp-rpg-main-area{display:none}
+.fp-rpg-layout .fp-rpg-management-slot{grid-area:management;min-width:0;width:100%}
+.fp-rpg-layout .fp-rpg-management-slot>.fp-genetic-panel{max-width:100%;margin:0;box-sizing:border-box;min-width:0}
+.fp-rpg-layout .fp-rpg-management-slot .fp-gene-evolution{margin-top:14px;border:1px solid var(--fp-stroke);border-radius:9px;padding:12px;background:var(--fp-deep)}
+.fp-rpg-layout .fp-gene-evolution>summary{cursor:pointer;color:var(--fp-gold);font-weight:700;padding:5px 0}
+.fp-rpg-layout #rpg-gene-evolution-slot>#progressao{margin:10px 0 0;box-shadow:none;width:100%;box-sizing:border-box;min-width:0}
+.fp-rpg-layout #rpg-gene-review-slot{display:flex;justify-content:flex-end;margin-top:8px}
+.fp-rpg-layout #rpg-gene-review-slot #edit-sheet{font-size:12px;min-height:36px}
+.fp-rpg-layout #rpg-gene-review-slot #edit-sheet[aria-pressed="true"]{border-color:var(--fp-gold)}
+.fp-rpg-layout #rpg-element-composition-slot{min-width:0;grid-column:1/-1}
+.fp-rpg-layout #rpg-element-composition-slot:has(> [hidden]){display:none}
+.fp-rpg-layout #rpg-element-composition-slot #magic-composition-zone{width:100%;min-width:0}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-manifestations,.fp-rpg-layout #rpg-element-composition-slot .fp-magic-summary{min-width:0}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-counter button{min-height:30px}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-manifestation-name{overflow-wrap:normal;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-owned .fp-item-compact .fp-item-summary{grid-template-columns:26px minmax(0,1fr) auto;gap:7px}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-owned .fp-item-compact .fp-item-summary small{grid-column:2/-1}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-tabs button{flex:1 1 120px;justify-content:center;padding:7px 8px;white-space:normal}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-stats>div{flex:1 1 90px;min-width:0}
+.fp-rpg-layout .fp-rpg-page-slot .fp-merchant-layout{grid-template-columns:minmax(0,1fr)}
+.fp-rpg-layout .fp-rpg-page-slot .fp-merchant-list{max-height:330px}
+.fp-rpg-layout .fp-rpg-page-slot .fp-trade-shop-grid{grid-template-columns:minmax(0,1fr)}
+.fp-rpg-layout .fp-rpg-page-slot .fp-merchant-categories{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-heading{flex-wrap:wrap}
+.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-owned,.fp-rpg-layout .fp-rpg-page-slot .fp-inventory-pane{min-width:0}
+@container (max-width:500px){
+ .fp-rpg-page-slot .fp-inventory-tabs{display:flex;flex-wrap:wrap;gap:5px}
+ .fp-rpg-page-slot .fp-inventory-tabs button{font-size:11px}
+ .fp-rpg-page-slot .fp-merchant{padding:8px}
+ .fp-rpg-page-slot .fp-merchant-categories button{min-height:56px}
+}
+@media(max-width:1000px){
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr attr" "vitals vitals" "know practice" "main main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr attr" "vitals vitals" "management management"}
+}
+@media(max-width:700px){
+ .fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"attr" "vitals" "practice" "know" "main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr" "vitals" "management"}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{justify-content:flex-end;flex-wrap:wrap}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{font-size:11px;padding:5px 6px}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button svg{width:20px;height:20px}
+}
+
+.fp-rpg-layout #rpg-lore-identity-slot{display:grid;gap:8px;margin:0 0 12px;min-width:0}
+.fp-rpg-layout #rpg-lore-identity-slot .fp-fields-identity{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* Abas pertencem à bancada direita, não ao grid geral da ficha. */
+.fp-rpg-layout .fp-rpg-main-area>.fp-rpg-session-nav{width:100%;box-sizing:border-box;min-width:0;padding:4px 6px}
+.fp-rpg-layout .fp-rpg-session-nav>div{flex:1 1 0;min-width:0}
+.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;box-sizing:border-box}
+.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation button{padding:6px 3px;min-width:0;text-align:center;min-height:38px;font-size:clamp(10px,1vw,12px)}
+.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation .fp-legacy-genetic{display:none}
+.fp-rpg-layout .fp-rpg-management-nav{width:min(100%,640px);box-sizing:border-box;margin:0 0 10px auto}
+@media(max-width:380px){
+ .fp-rpg-layout .fp-rpg-session-nav #sheet-navigation{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fp-rpg-layout .fp-rpg-session-nav #sheet-navigation button{font-size:11px;min-height:38px}
+}
+
+/* Sessão compacta — dados derivados somente leitura, gestão separada e seleção explícita. */
+.fp-rpg-layout .fp-page-label{padding:10px 0 8px;gap:8px;align-items:center}
+.fp-rpg-layout .fp-page-label h1{font-size:clamp(19px,2vw,28px);margin:2px 0;letter-spacing:-.025em}
+.fp-rpg-layout .fp-page-label p{display:none}
+.fp-rpg-layout .fp-page-label .fp-kicker{font-size:9px}
+.fp-rpg-layout .fp-page-tools{gap:4px;max-width:none}
+.fp-rpg-layout .fp-page-tools .fp-secondary{padding:5px 9px;min-height:30px;font-size:11px}
+.fp-rpg-layout .fp-page-tools .fp-status-pill{font-size:10px;padding:4px 7px}
+.fp-rpg-layout .fp-player-sheets{padding:6px 10px;gap:3px 9px;margin-bottom:8px;align-items:center}
+.fp-rpg-layout .fp-player-sheets-picker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;flex:1 1 240px}
+.fp-rpg-layout .fp-player-sheets-picker label{font-size:9px}
+.fp-rpg-layout .fp-player-sheets-picker select{min-height:32px;padding:4px 8px}
+.fp-rpg-layout .fp-player-sheets-picker small{grid-column:2;font-size:10px}
+.fp-rpg-layout .fp-player-sheets-help{font-size:10px;line-height:1.2}
+.fp-rpg-layout .fp-player-sheets-actions{gap:4px}
+.fp-rpg-layout .fp-player-sheets-actions button{padding:5px 9px;min-height:32px;font-size:11px}
+.fp-rpg-layout .fp-identity{max-width:none;margin:0 0 8px;padding:7px 9px;gap:9px}
+.fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:62px;flex-basis:62px}
+.fp-rpg-layout .fp-portrait{height:65px}
+.fp-rpg-layout .fp-identity-top{margin:0 0 2px}
+.fp-rpg-layout .fp-identity-top .fp-overline{font-size:9px}
+.fp-rpg-layout .fp-name-row{margin-bottom:2px;gap:5px;grid-template-columns:minmax(0,1fr) 72px}
+.fp-rpg-layout .fp-name-row input{min-height:28px;height:32px;padding:4px 7px;font-size:17px}
+.fp-rpg-layout .fp-name-row .fp-field{gap:2px;font-size:9px}
+.fp-rpg-layout .fp-rpg-identity-bottom{margin-top:2px;gap:3px}
+.fp-rpg-layout .fp-rpg-identity-caption{font-size:11px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{min-height:28px;padding:3px 7px;font-size:11px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities svg{width:19px;height:19px}
+.fp-rpg-layout .fp-rpg-sheet-layout{gap:8px}
+.fp-rpg-layout #attribute-list .fp-source-item{min-height:100px;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);align-content:stretch}
+.fp-rpg-layout #attribute-list .fp-source-pick{grid-column:1/-1;min-height:56px;gap:4px;padding:4px 2px}
+.fp-rpg-layout #attribute-list .fp-src-title{font-size:clamp(9px,.9vw,11px);flex:0 0 auto;justify-content:center;display:grid;gap:1px;white-space:normal;overflow-wrap:normal}
+.fp-rpg-layout #attribute-list .fp-compact-die{font-size:19px}
+.fp-rpg-layout #attribute-list .fp-compact-die svg{width:21px;height:21px}
+.fp-rpg-layout #attribute-list .fp-source-grade{grid-column:1;grid-row:2;align-self:center;margin:0 0 4px;padding:2px 5px;min-width:0;font-size:10px}
+.fp-rpg-layout #attribute-list .fp-source-item:has(.fp-source-elevate){grid-template-columns:minmax(0,1fr) auto}
+.fp-rpg-layout #attribute-list .fp-source-item:has(.fp-source-elevate) .fp-source-grade{justify-self:start;margin-left:3px}
+.fp-rpg-layout #attribute-list .fp-source-elevate{position:static;grid-row:2;grid-column:2;align-self:end;margin:0 3px 3px 0;padding:3px 4px;min-height:25px;min-width:0;font-size:10px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals{gap:4px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital{min-height:48px;padding:3px;gap:2px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-label{min-height:13px;font-size:9px;background-size:12px 12px;padding-left:14px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital strong{font-size:clamp(14px,1.3vw,18px)}
+.fp-rpg-layout #rpg-vitals-slot .fp-vital-main .fp-counter{height:24px;width:24px}
+.fp-rpg-layout #rpg-vitals-slot #life-boxes{gap:3px;margin:0}
+.fp-rpg-layout #practice-list .fp-session-source,.fp-rpg-layout #knowledge-list .fp-session-source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:42px;padding:0 3px;gap:3px}
+.fp-rpg-layout #practice-list .fp-session-source:has(.fp-source-elevate),.fp-rpg-layout #knowledge-list .fp-session-source:has(.fp-source-elevate){grid-template-columns:minmax(0,1fr) auto auto}
+.fp-rpg-layout #practice-list .fp-session-source>.fp-source-pick,.fp-rpg-layout #knowledge-list .fp-session-source>.fp-source-pick{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:5px;padding:6px 2px;min-width:0}
+.fp-rpg-layout #practice-list .fp-session-source .fp-src-title,.fp-rpg-layout #knowledge-list .fp-session-source .fp-src-title{display:grid;justify-content:start;gap:2px;min-width:0;flex:1 1 auto;font-size:12px;white-space:normal;overflow-wrap:normal}
+.fp-rpg-layout #practice-list .fp-session-source .fp-compact-dice,.fp-rpg-layout #knowledge-list .fp-session-source .fp-compact-dice{display:flex;justify-content:flex-end;flex:none;min-width:0}
+.fp-rpg-layout .fp-session-source .fp-flag{font-size:8px;line-height:1.2;letter-spacing:.04em}
+.fp-rpg-layout #practice-list .fp-session-source.fp-is-base,.fp-rpg-layout #knowledge-list .fp-session-source.fp-is-base{background:color-mix(in srgb,var(--fp-gold) 16%,var(--fp-deep));border:1px solid var(--fp-gold);border-radius:6px;box-shadow:inset 3px 0 var(--fp-gold)}
+.fp-rpg-layout #practice-list .fp-session-source.fp-is-third,.fp-rpg-layout #knowledge-list .fp-session-source.fp-is-third{background:color-mix(in srgb,var(--fp-e) 16%,var(--fp-deep));border:1px solid var(--fp-e);border-radius:6px;box-shadow:inset 3px 0 var(--fp-e)}
+.fp-rpg-layout #attribute-list .fp-session-source.fp-is-attr{background:color-mix(in srgb,var(--fp-a) 15%,var(--fp-deep))}
+.fp-rpg-layout #attribute-list .fp-session-source.fp-is-third{background:color-mix(in srgb,var(--fp-e) 15%,var(--fp-deep));border-color:var(--fp-e);box-shadow:0 0 0 1px var(--fp-e)}
+.fp-rpg-layout .fp-session-source .fp-source-elevate{background:var(--fp-deep);color:var(--fp-gold);border:1px solid var(--fp-gold);border-radius:5px;min-height:30px;padding:3px 5px;font-size:11px;white-space:nowrap;line-height:1.1}
+.fp-rpg-layout .fp-session-source .fp-source-elevate:hover:not(:disabled),.fp-rpg-layout .fp-session-source .fp-source-elevate.is-elevated{background:var(--fp-gold);color:var(--fp-deep)}
+.fp-rpg-layout .fp-source-grade.is-temporary{color:var(--fp-gold);display:flex;flex-wrap:wrap;justify-content:center;gap:2px;align-content:center;line-height:1.1;max-width:46px}
+.fp-rpg-layout .fp-temp-grade{font-weight:700}
+.fp-rpg-layout .fp-source-elevated .fp-compact-dice{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--fp-gold) 40%,transparent))}
+.fp-rpg-layout .fp-elevation-guide{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;line-height:1.4;padding:7px 8px;margin:6px 0;border:1px solid var(--fp-stroke);border-radius:6px;color:var(--fp-muted)}
+.fp-rpg-layout .fp-elevation-guide strong{color:var(--fp-gold)}
+.fp-rpg-layout .fp-elevation-guide button{padding:4px 8px;font-size:11px}
+.fp-rpg-layout #equipamentos [data-inventory-view="shop"],#rpg-market-panel[hidden]{display:none!important}
+.fp-rpg-layout #equipamentos .fp-inventory-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fp-rpg-layout #rpg-market-panel{padding:12px;margin:0;min-width:0;width:100%;box-sizing:border-box}
+.fp-rpg-layout #rpg-market-slot{min-width:0}
+.fp-rpg-layout #rpg-market-slot #inventory-shop-details>summary{display:none}
+.fp-rpg-layout #rpg-market-slot #inventory-shop-details{margin:0;border:0;padding:0;background:transparent}
+.fp-rpg-layout #rpg-market-slot .fp-merchant-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:700px){
+ .fp-rpg-layout .fp-page-label{flex-wrap:wrap}
+ .fp-rpg-layout .fp-page-tools{justify-content:flex-start}
+ .fp-rpg-layout .fp-player-sheets-picker{flex-basis:100%}
+ .fp-rpg-layout .fp-player-sheets-actions{width:100%}
+ .fp-rpg-layout #rpg-market-slot .fp-merchant-layout{grid-template-columns:minmax(0,1fr)}
+ .fp-rpg-layout #attribute-list .fp-source-item{min-height:88px}
+ .fp-rpg-layout #attribute-list .fp-source-pick{min-height:50px}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:10px}
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-page-label .fp-status-pill{width:auto}
+ .fp-rpg-layout .fp-player-sheets-picker{grid-template-columns:minmax(0,1fr)}
+ .fp-rpg-layout .fp-player-sheets-picker small{grid-column:1}
+ .fp-rpg-layout .fp-player-sheets-actions button{min-height:36px;flex:1 1 100px}
+ .fp-rpg-layout #attribute-list .fp-source-elevate{min-height:32px}
+ .fp-rpg-layout .fp-session-source .fp-source-elevate{min-height:36px}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{margin-left:0}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital{min-height:56px}
+}
+
+/* Sessão: gerenciador em uma faixa, identidade em duas linhas curtas. */
+.fp-rpg-layout .fp-player-sheets{display:grid;grid-template-columns:minmax(0,1fr) auto;position:relative;align-items:center;gap:4px 8px;padding:4px 8px;margin:0 0 6px;border-radius:9px}
+.fp-rpg-layout .fp-player-sheets-picker{grid-template-columns:auto minmax(0,1fr);gap:6px;min-width:0;align-items:center}
+.fp-rpg-layout .fp-player-sheets-picker label{white-space:nowrap;line-height:1.1}
+.fp-rpg-layout .fp-player-sheets-picker select{height:32px;min-height:32px;box-sizing:border-box;padding:3px 7px;font-size:12px}
+.fp-rpg-layout .fp-player-sheets-picker #player-sheets-count,.fp-rpg-layout .fp-player-sheets-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+.fp-rpg-layout .fp-player-sheets-actions{width:auto;gap:4px;flex-wrap:nowrap}
+.fp-rpg-layout .fp-player-sheets-actions button{flex:none;min-height:32px;padding:4px 8px;white-space:nowrap;font-size:11px}
+.fp-rpg-layout .fp-identity{padding:4px 8px;gap:8px;margin:0 0 6px;border-radius:9px;min-height:0}
+.fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:54px;flex-basis:54px}
+.fp-rpg-layout .fp-portrait{height:54px;border-radius:7px}
+.fp-rpg-layout .fp-portrait:not(.fp-has-portrait) img{padding:5px}
+.fp-rpg-layout .fp-portrait-overlay{font-size:8px;padding:3px}
+.fp-rpg-layout .fp-identity-top{display:none}
+.fp-rpg-layout .fp-identity-main{min-width:0;display:grid;gap:2px}
+.fp-rpg-layout .fp-name-row{grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:6px;margin:0}
+.fp-rpg-layout .fp-name-row .fp-field{display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap;line-height:1.1;margin:0}
+.fp-rpg-layout .fp-name-row .fp-field>span{flex:none}
+.fp-rpg-layout .fp-name-row input{flex:1;min-width:0;min-height:28px;height:30px;box-sizing:border-box;font-size:16px;padding:3px 6px}
+.fp-rpg-layout .fp-name-row .fp-level-field input{font-size:13px}
+.fp-rpg-layout .fp-rpg-identity-bottom{margin:0;gap:4px;flex-wrap:nowrap;min-width:0}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-identity-caption{flex:1 1 auto;min-width:0;line-height:1.2;overflow-wrap:anywhere;font-size:11px}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{flex:none;margin-left:auto;gap:4px;flex-wrap:nowrap}
+.fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{min-height:28px;padding:3px 6px}
+@media(max-width:850px){
+ .fp-rpg-layout .fp-player-sheets{grid-template-columns:minmax(0,1fr)}
+ .fp-rpg-layout .fp-player-sheets-actions{flex-wrap:wrap}
+ .fp-rpg-layout .fp-player-sheets-actions button{flex:1 1 auto;min-height:34px}
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-player-sheets-picker{grid-template-columns:auto minmax(0,1fr)}
+ .fp-rpg-layout .fp-player-sheets-picker select{height:38px}
+ .fp-rpg-layout .fp-player-sheets-actions button{flex:1 1 calc(50% - 4px);min-height:38px}
+ .fp-rpg-layout .fp-identity{align-items:flex-start;padding:6px;gap:6px}
+ .fp-rpg-layout .fp-portrait-wrap,.fp-rpg-layout .fp-portrait{width:46px;flex-basis:46px}
+ .fp-rpg-layout .fp-portrait{height:46px}
+ .fp-rpg-layout .fp-name-row{grid-template-columns:minmax(0,1fr) 65px;gap:4px}
+ .fp-rpg-layout .fp-name-row .fp-field{flex-direction:column;align-items:stretch;gap:2px;white-space:normal}
+ .fp-rpg-layout .fp-name-row input{height:34px}
+ .fp-rpg-layout .fp-rpg-identity-bottom{flex-wrap:wrap}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-identity-caption{flex-basis:100%}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities{margin-left:0;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start}
+ .fp-rpg-layout .fp-rpg-identity-bottom .fp-rpg-utilities button{min-height:36px;flex:1 1 auto}
+}
+
+/* Bancada de sessão: a largura disponível é usada antes de empilhar conteúdo. */
+.fp-body.fp-rpg-layout .fp-shell{max-width:2160px;width:100%;box-sizing:border-box;padding-inline:clamp(12px,1.8vw,32px)}
+.fp-body.fp-rpg-layout #full-sheet,.fp-body.fp-rpg-layout .fp-workspace,.fp-body.fp-rpg-layout .fp-identity{width:100%;max-width:none;box-sizing:border-box;margin-inline:0}
+.fp-rpg-layout .fp-rpg-main-area{container-type:inline-size;gap:8px}
+.fp-rpg-layout .fp-rpg-action-area{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.fp-rpg-layout .fp-rpg-action-area[hidden]{display:none!important}
+.fp-rpg-layout .fp-rpg-action-area>#rpg-talents-slot,.fp-rpg-layout .fp-rpg-roll-lane,.fp-rpg-layout #rpg-composer-slot{min-width:0;width:100%;box-sizing:border-box}
+.fp-rpg-layout .fp-rpg-roll-lane{align-self:start}
+.fp-rpg-layout #rpg-composer-slot #composer-panel{width:100%;max-width:none;min-width:0;box-sizing:border-box;margin:0}
+.fp-rpg-layout .fp-rpg-status{padding:7px 10px;gap:8px}
+.fp-rpg-layout .fp-rpg-status h3{margin-bottom:2px}
+.fp-rpg-layout .fp-rpg-status input{min-height:32px;padding:5px 7px}
+.fp-rpg-layout .fp-rpg-status .fp-mana-bar{min-height:30px}
+@media(min-width:1150px){
+ .fp-rpg-layout .fp-rpg-sheet-layout{grid-template-columns:minmax(200px,clamp(220px,16vw,300px)) minmax(220px,clamp(240px,17vw,320px)) minmax(0,1fr)}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital{min-height:48px}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vital .fp-vital-main{grid-template-columns:24px minmax(0,1fr) 24px}
+}
+@media(min-width:1150px) and (max-width:1499px){
+ .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (min-width:780px){
+ .fp-rpg-layout .fp-rpg-action-area{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px;padding:10px}
+ .fp-rpg-layout .fp-rpg-roll-lane{border-inline-start:1px solid var(--fp-stroke);padding-inline-start:12px}
+ .fp-rpg-layout .fp-rpg-roll-lane #rpg-roll-tools-slot{border-top:0;margin-top:0;padding-top:0;gap:6px;align-items:center;flex-wrap:wrap}
+ .fp-rpg-layout #rpg-composer-slot #composer-panel{padding-top:5px}
+ .fp-rpg-layout #composer-panel .fp-prepare-title{font-size:19px}
+ .fp-rpg-layout #composer-panel .fp-form-grid{gap:6px}
+ .fp-rpg-layout #play-talents .fp-magic-action .fp-owned-elements{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+ .fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1fr)}
+ .fp-rpg-layout #rpg-element-composition-slot .fp-magic-zone-stats{flex-wrap:wrap}
+ .fp-rpg-layout #play-talents .fp-gear-elements{gap:6px}
+ .fp-rpg-layout #play-skill-panel{margin-top:6px}
+}
+@container (min-width:1100px){
+ .fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+
+/* Composição em bancada própria: não desloca o rolador ao abrir um elemento. */
+.fp-rpg-layout .fp-rpg-aptitude-lane{display:contents}
+.fp-rpg-layout .fp-rpg-magic-dock{display:none}
+.fp-rpg-layout .fp-rpg-management .fp-rpg-aptitude-lane{display:none}
+.fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-practice{min-width:0}
+.fp-rpg-layout .fp-rpg-sheet-layout #rpg-element-composition-slot:empty{display:none}
+@media(min-width:1100px){
+ .fp-rpg-layout .fp-rpg-sheet-layout,.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-columns:minmax(0,clamp(500px,47%,780px)) minmax(0,1fr);grid-template-areas:"attr vitals" "left main";align-items:start}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"attr vitals" "management management"}
+ .fp-rpg-layout .fp-rpg-aptitude-lane{grid-area:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"know practice" "magic magic" "passive legend" "passive companion";gap:8px;align-items:start;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane:not(:has(#rpg-magic-dock-slot>#magic-composition-zone:not([hidden]))),.fp-rpg-layout:not(.fp-rpg-spells) .fp-rpg-aptitude-lane{grid-template-areas:"know practice" "passive legend" "passive companion"}
+ .fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-practice{display:contents}
+ .fp-rpg-layout .fp-rpg-management .fp-rpg-aptitude-lane{display:none}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-knowledge-slot{grid-area:know;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-practice-slot{grid-area:practice;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-passives{grid-area:passive;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-legend-slot{grid-area:legend;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-companion-slot{grid-area:companion;min-width:0}
+ .fp-rpg-layout.fp-rpg-spells #rpg-magic-dock:has(#magic-composition-zone:not([hidden])){grid-area:magic;display:grid;gap:5px;min-width:0;padding:8px;border-color:var(--fp-gold);border-radius:9px}
+ .fp-rpg-layout #rpg-magic-dock h3{font:normal 16px/1.2 Georgia,serif;color:var(--fp-gold);margin:0}
+ .fp-rpg-layout #rpg-magic-dock-slot,#rpg-magic-dock-slot #magic-composition-zone{min-width:0;width:100%;box-sizing:border-box}
+ .fp-rpg-layout #rpg-magic-dock-slot .fp-magic-zoned{margin:0;padding:6px;gap:5px}
+ .fp-rpg-layout #rpg-magic-dock-slot .fp-magic-horizontal{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px}
+ .fp-rpg-layout #rpg-magic-dock-slot .fp-magic-zone-stats{flex-wrap:wrap;gap:4px}
+ .fp-rpg-layout #rpg-magic-dock-slot .fp-magic-manifestations,.fp-rpg-layout #rpg-magic-dock-slot .fp-magic-summary{min-width:0}
+ .fp-rpg-layout #rpg-magic-dock-slot .fp-magic-manifestation-name{min-width:0;overflow-wrap:normal}
+ .fp-rpg-layout #attribute-list .fp-source-item{min-height:100px}
+ .fp-rpg-layout #attribute-list .fp-src-title{font-size:clamp(10px,.85vw,12px)}
+ .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1700px){
+ .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* Rolador e histórico fora do fluxo da ficha; os componentes originais são realocados. */
+#rpg-session-tools[hidden],#rpg-session-tools [hidden]{display:none!important}
+.fp-rpg-layout #rpg-action-area{display:block}
+.fp-rpg-layout #rpg-action-area[hidden]{display:none!important}
+.fp-rpg-layout .fp-session-launch{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));z-index:510;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid var(--fp-gold);background:var(--fp-raised);color:var(--fp-gold);box-shadow:0 4px 18px #0006;cursor:pointer;text-align:left}
+.fp-rpg-layout .fp-session-launch>span{display:grid;gap:2px}
+.fp-rpg-layout .fp-session-launch strong{font-size:13px}
+.fp-rpg-layout .fp-session-launch small{color:var(--fp-muted);font-size:10px;line-height:1.2}
+.fp-rpg-layout .fp-session-launch svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.4;flex:none}
+.fp-rpg-layout .fp-roll-launch{left:12px}
+.fp-rpg-layout .fp-history-launch{right:12px}
+.fp-rpg-layout .fp-roll-launch.is-ready{border-width:2px}
+.fp-rpg-layout .fp-session-launch[aria-expanded="true"]{background:var(--fp-deep)}
+.fp-rpg-layout .fp-session-float{position:fixed;z-index:520;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px);display:flex;flex-direction:column;box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 92px);min-width:0;background:var(--fp-surface);color:var(--fp-text);border:1px solid var(--fp-gold);border-radius:12px;box-shadow:0 14px 48px #0008;overflow:hidden}
+.fp-rpg-layout #rpg-roll-panel{left:12px;padding:0;border-inline-start:1px solid var(--fp-gold)}
+.fp-rpg-layout #rpg-history-panel{right:12px;width:min(350px,calc(100vw - 24px));top:12px}
+.fp-rpg-layout .fp-session-float-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--fp-stroke);background:var(--fp-raised);flex:none}
+.fp-rpg-layout .fp-session-float-heading h2{font:normal 19px/1.2 Georgia,serif;color:var(--fp-gold);margin:0}
+.fp-rpg-layout .fp-session-float-heading small{font-size:11px;color:var(--fp-muted)}
+.fp-rpg-layout .fp-session-close{font-size:21px;line-height:1;min-width:32px;min-height:32px;padding:3px}
+.fp-rpg-layout .fp-session-float-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px;scrollbar-width:thin}
+.fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot{margin:0;padding:0 0 6px;border:0;align-items:center}
+.fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot:before{content:none}
+.fp-rpg-layout #rpg-roll-panel #composer-panel{padding:0;min-width:0;max-width:none;width:100%;box-shadow:none}
+.fp-rpg-layout #rpg-roll-panel .fp-prepare-title{font-size:19px}
+.fp-rpg-layout #rpg-roll-panel .fp-composer-help{top:2px;right:0}
+.fp-rpg-layout .fp-history-list{display:grid;gap:8px;align-content:start}
+.fp-rpg-layout .fp-history-entry{padding:10px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.fp-rpg-layout .fp-history-entry-top{display:grid;gap:3px}
+.fp-rpg-layout .fp-history-entry-top strong{font-size:13px;color:var(--fp-gold)}
+.fp-rpg-layout .fp-history-entry-top small{font-size:10px;color:var(--fp-muted)}
+.fp-rpg-layout .fp-history-entry p{font-size:12px;margin:5px 0}
+.fp-rpg-layout .fp-history-totals{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:650}
+.fp-rpg-layout .fp-history-faces{font-size:11px;margin-top:6px}
+.fp-rpg-layout .fp-history-faces summary{cursor:pointer;color:var(--fp-muted)}
+.fp-rpg-layout .fp-history-dice{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.fp-rpg-layout .fp-history-die{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px;padding:4px;border:1px solid var(--fp-stroke);border-radius:5px;font-size:11px}
+.fp-rpg-layout .fp-history-die svg{width:17px;height:17px;stroke:var(--fp-gold);stroke-width:1.5;fill:none}
+.fp-rpg-layout .fp-history-die>span{grid-column:1/-1;text-align:center}
+.fp-rpg-layout .fp-footer{padding-bottom:76px}
+@media(max-width:759px){
+ .fp-rpg-layout .fp-session-float{width:calc(100vw - 24px);max-height:calc(100dvh - 90px)}
+ .fp-rpg-layout #rpg-history-panel{width:calc(100vw - 24px);top:auto}
+ .fp-rpg-layout .fp-session-launch{min-height:46px;padding:6px 9px}
+}
+
+.fp-rpg-layout .fp-history-die.is-discarded{opacity:.65;border-style:dashed}.fp-rpg-layout .fp-history-die small{grid-column:1/-1;font-size:9px;text-align:center;color:var(--fp-muted)}
+
+/* 08/12/2026 — ficha: feedback e recursos contextuais */
+.fp-rpg-layout #rpg-memory-slot #element-memory-zone:not([hidden]){display:block!important;margin-top:8px}
+.fp-rpg-layout #rpg-mana-domain:not([hidden]){margin-top:8px;border-top:1px solid var(--fp-stroke);padding-top:8px}
+#rpg-mana-domain h4,.fp-rpg-focus-resources h4{color:var(--fp-gold);margin:0 0 5px;font-size:13px}
+.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr 1.4fr;align-items:start}
+.fp-rpg-status-expanded>div:first-child input+input{margin-top:5px}
+.fp-rpg-effects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+.fp-rpg-effects-grid label{font-size:11px;color:var(--fp-muted);min-width:0}
+.fp-rpg-effects-grid label input{display:block;box-sizing:border-box;margin-top:2px}
+.fp-rpg-layout.fp-rpg-skills #play-talents .fp-gear-elements{display:none}
+.fp-rpg-layout.fp-rpg-skills #play-skills [data-skill-context]{display:flex}
+#rpg-pericias-slot:empty{display:none}
+#rpg-pericias-slot:not(:empty){margin-top:8px}
+.fp-rpg-focus-resources,.fp-rpg-contextual-roll{padding:8px;border:1px solid var(--fp-stroke);border-radius:7px;margin-top:6px}
+.fp-rpg-focus-resources[hidden],.fp-rpg-contextual-roll[hidden],#rpg-mana-domain[hidden]{display:none!important}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-focus-resources{display:none!important}
+.fp-focus-resource{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;padding:4px 0}
+.fp-focus-resource>span:first-child{flex:1;min-width:0}
+.fp-pool-die.fp-die-d4{color:var(--fp-d4)}.fp-pool-die.fp-die-d6{color:var(--fp-d6)}.fp-pool-die.fp-die-d10{color:var(--fp-d10)}.fp-pool-die.fp-die-d12{color:var(--fp-d12)}.fp-pool-die.fp-die-d20{color:var(--fp-d20)}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice{display:flex!important;flex-wrap:wrap;gap:5px}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-heading{display:flex!important}
+@media(max-width:600px){.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr}.fp-rpg-layout #rpg-tabs-slot button{flex:1 1 auto}}
+
+@media(min-width:761px){.fp-rpg-layout .fp-rpg-session-nav #sheet-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Ficha jogável — pilha compacta, sem rótulos de origem antes da rolagem. */
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 9px}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice .fp-compact-die{gap:5px;font-size:17px;padding:5px 9px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:7px;line-height:1}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice .fp-compact-die svg{width:27px;height:27px}
+
+/* Roll & Keep: ampliar apenas com dados sorteados, sem ocupar a página. */
+.fp-rpg-layout #rpg-roll-panel.is-retaining .fp-rolled-dice{grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:8px}
+.fp-rpg-layout #rpg-roll-panel.is-retaining .fp-roll-die{min-height:104px}
+@media(min-width:760px){
+ .fp-rpg-layout #rpg-roll-panel.is-retaining{width:min(880px,calc(100vw - 24px))}
+ .fp-rpg-layout #rpg-roll-panel.is-retaining .fp-rolled-dice{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+ .fp-rpg-layout #rpg-roll-panel.is-retaining .fp-outcome .fp-outcome-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .fp-rpg-layout #rpg-roll-panel.is-retaining #composer-content>.fp-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Mana continua com o mesmo contador de Domínio Mágico, agora acima dos elementos. */
+.fp-rpg-layout #play-talents #rpg-mana-domain:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0;padding:5px 8px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep)}
+.fp-rpg-layout #play-talents #rpg-mana-domain h4{margin:0;flex:1;font-size:13px}
+.fp-rpg-layout #play-talents #rpg-mana-slot .fp-mana-bar{border:0;margin:0;padding:0;min-height:28px;gap:10px}
+.fp-rpg-layout:not(.fp-rpg-spells) #play-talents #rpg-mana-domain{display:none!important}
+.fp-rpg-layout .fp-rpg-personal-status-label{display:block;font-size:11px;color:var(--fp-muted);margin:0 0 3px}
+.fp-rpg-layout #rpg-personal-status{box-sizing:border-box;width:100%;min-height:32px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;padding:5px 7px;font:inherit;font-size:13px}
+.fp-rpg-layout #rpg-personal-status:is([data-situation="vantagem"],[data-situation="absoluta"],[data-situation="extrema"]){color:var(--fp-e);border-color:var(--fp-e)}
+.fp-rpg-layout #rpg-personal-status:is([data-situation="desvantagem"],[data-situation="desv_absoluta"],[data-situation="sorte"]){color:var(--fp-p);border-color:var(--fp-p)}
+.fp-rpg-status-details{margin-top:5px;font-size:11px;color:var(--fp-muted)}
+.fp-rpg-status-details summary{cursor:pointer;padding:3px 0}
+.fp-rpg-status-details[open] .fp-rpg-effects-grid{margin-top:4px}
+
+/* Estado temporário: dados efetivos sem alterar Graus adquiridos. */
+.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1.6fr 1fr;align-items:start}
+.fp-temp-effects{display:grid;gap:6px;min-width:0}
+.fp-rpg-layout #rpg-effect-select{box-sizing:border-box;width:100%;min-height:32px;padding:5px 7px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:inherit;font-size:13px}
+.fp-active-effects{display:grid;gap:4px}
+.fp-temp-effect.is-active{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-inline-start:2px solid var(--fp-p);border-radius:5px;min-width:0}
+.fp-temp-effect[data-effect-kind="blessing"].is-active{border-inline-start-color:var(--fp-e)}
+.fp-effect-info{display:grid;gap:2px;flex:1;min-width:0}
+.fp-effect-info strong{font-size:12px;color:var(--fp-p);overflow-wrap:anywhere}
+.fp-temp-effect[data-effect-kind="blessing"] .fp-effect-info strong{color:var(--fp-e)}
+.fp-effect-info small,.fp-effect-count small,.fp-effects-empty{font-size:10px;color:var(--fp-muted)}
+.fp-effects-empty{margin:1px 0}
+.fp-effect-stepper{display:flex;gap:4px;align-items:center;flex:none}
+.fp-effect-stepper button{width:28px;min-height:30px;padding:0;font-size:16px;line-height:1}
+.fp-effect-count{display:grid;justify-items:center;min-width:29px;color:var(--fp-text);line-height:1.1;font-variant-numeric:tabular-nums}
+.fp-effect-count b{font-size:14px}
+@media(max-width:600px){.fp-effect-stepper button{width:36px;min-height:36px}}
+.fp-rpg-layout .fp-source-grade.is-buffed{color:var(--fp-e)}
+.fp-rpg-layout .fp-source-grade.is-debuffed{color:var(--fp-p)}
+.fp-rpg-layout #rpg-roll-panel #rpg-roll-tools-slot:has(#source-roll-controls:empty){display:none}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-heading{flex-wrap:wrap;align-items:center}
+.fp-rpg-layout #rpg-roll-panel .fp-compact-courage-controls{display:flex;flex:1;justify-content:flex-end;width:auto;gap:5px}
+.fp-compact-courage-controls .fp-roll-tool{font-size:11px;min-height:29px;padding:4px 7px;white-space:nowrap}
+.fp-auto-elevation-note{flex:0 0 100%;text-align:right;font-size:10px;color:var(--fp-gold)}
+@media(max-width:600px){.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:1fr}}
+
+/* Elevação diretamente nos grupos de dados do rolador. */
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice button.fp-dice-elevation{cursor:pointer;position:relative;padding-right:16px;font-family:inherit;transition:border-color .12s,background .12s}
+.fp-rpg-layout #rpg-roll-panel .fp-preview-dice button.fp-dice-elevation:hover,.fp-rpg-layout #rpg-roll-panel .fp-preview-dice button.fp-dice-elevation:focus-visible,.fp-rpg-layout #rpg-roll-panel .fp-preview-dice button.fp-dice-elevation.is-elevated{border-color:var(--fp-gold);background:var(--fp-raised)}
+.fp-dice-elevation-mark{position:absolute;top:3px;right:4px;color:var(--fp-gold);font-size:10px;font-weight:700;line-height:1}
+.fp-dice-elevation-hint{flex:0 0 100%;font-size:10px;color:var(--fp-muted);line-height:1.25}
+.fp-dice-elevation-hint.is-selected{color:var(--fp-gold)}
+
+/* Benefício de retenção e custo de Coragem visualmente distintos. */
+.fp-compact-courage-controls .fp-keep-benefit,.fp-compact-courage-controls .fp-keep-cost{display:inline-flex;align-items:center;gap:4px}
+.fp-compact-courage-controls .fp-keep-die{display:inline-flex;color:inherit}
+.fp-compact-courage-controls .fp-keep-die svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.fp-compact-courage-controls .fp-keep-cost{border-inline-start:1px solid var(--fp-stroke);padding-inline-start:6px;margin-inline-start:2px;color:var(--fp-gold)}
+.fp-compact-courage-controls .fp-keep-cost .fp-codex-icon{width:15px;height:15px}
+
+/* Ordem explícita de recursos e custos da conjuração. */
+.fp-magic-resource-step{display:grid;gap:5px;border-top:1px solid var(--fp-stroke);padding-top:7px;margin-top:7px;min-width:0}
+.fp-magic-resource-step>strong{font-size:12px;color:var(--fp-gold)}
+.fp-magic-resource-step>small,.fp-magic-int-preview>small{font-size:10px;color:var(--fp-muted)}
+.fp-magic-resource-step>label{display:grid;gap:3px;font-size:11px;min-width:0}
+.fp-magic-int-preview{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0}
+.fp-roll-resource-summary{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 8px}
+.fp-roll-resource-summary>span{display:flex;align-items:center;gap:5px;flex-wrap:wrap;border:1px solid var(--fp-stroke);border-radius:6px;padding:5px 7px;background:var(--fp-deep);font-size:12px;color:var(--fp-gold)}
+.fp-roll-resource-summary>span>small{font-size:10px;color:var(--fp-muted)}
+.fp-roll-resource-summary .fp-codex-icon{width:17px;height:17px;flex:none}
+
+.fp-magic-summary>.fp-magic-resource-step:first-child{margin-top:0;padding-top:0;border-top:0}
+.fp-magic-summary>.fp-magic-zone-stats{margin-top:8px;padding-top:6px;border-top:1px solid var(--fp-stroke)}
+
+/* Conjuração: recursos primeiro, manifestações depois. */
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-play-talent-grid{display:flex;flex-direction:column;gap:7px}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements{display:contents}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-gear-elements>h4{order:0}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-weapons-action{order:1}
+.fp-rpg-layout.fp-rpg-spells #rpg-mana-domain{order:2}
+.fp-rpg-layout.fp-rpg-spells #rpg-environment-resources{order:3}
+.fp-rpg-layout.fp-rpg-spells #rpg-focus-resources{order:4}
+.fp-rpg-layout.fp-rpg-spells #play-skill-panel{order:5}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-magic-action{order:6}
+.fp-rpg-layout.fp-rpg-spells #rpg-element-composition-slot{order:7}
+.fp-rpg-layout.fp-rpg-spells #rpg-contextual-roll{order:8}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-environment-resources{display:none!important}
+#rpg-environment-resources .fp-magic-predominance{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.fp-magic-preparation-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px;padding-top:7px;border-top:1px solid var(--fp-stroke)}
+.fp-magic-preparation-line>div,.fp-magic-preparation-line>label{display:grid;gap:3px;font-size:11px}
+.fp-magic-preparation-line input{width:75px;max-width:100%}
+.fp-roll-modifier-preview{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.fp-roll-modifier-preview .fp-modifier{padding:3px 7px;border:1px solid currentColor;border-radius:5px}
+.fp-roll-modifier-preview .positive{color:var(--fp-e)}
+.fp-roll-modifier-preview .negative{color:var(--fp-p)}
+.fp-roll-modifier-preview>small{color:var(--fp-muted)}
+#rpg-action-situation{width:100%;min-height:32px;box-sizing:border-box;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:inherit;padding:4px 6px;margin-bottom:5px}
+#rpg-action-situation:is([data-situation="vantagem"],[data-situation="absoluta"],[data-situation="extrema"]){color:var(--fp-e)}
+#rpg-action-situation:is([data-situation="desvantagem"],[data-situation="desv_absoluta"],[data-situation="sorte"]){color:var(--fp-p)}
+
+#rpg-environment-resources[hidden]{display:none!important}
+
+/* Compositor compacto: um único elemento, foco próprio, Perícias lado a lado, resumo e preparação abaixo. */
+#rpg-active-skills-home{display:contents}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-play-talent-grid{align-items:stretch}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-magic-action,.fp-rpg-layout.fp-rpg-spells #rpg-element-composition-slot{width:100%;min-width:0;align-self:stretch}
+.fp-rpg-layout.fp-rpg-spells #rpg-active-skills-home:empty{display:none}
+.fp-rpg-layout.fp-rpg-spells #rpg-mana-domain{align-self:flex-start}
+.fp-rpg-layout.fp-rpg-spells #play-talents .fp-play-talent-grid>#rpg-active-skills-home{order:8}
+.fp-magic-compact .fp-magic-horizontal:not(.fp-magic-with-skills){grid-template-columns:minmax(0,1fr)!important}
+.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal.fp-magic-with-skills{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:10px}
+.fp-magic-environment-line,.fp-magic-focus-list{min-width:0}
+.fp-magic-environment-select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:5px 7px;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px;font:inherit;font-size:12px;min-height:32px}
+.fp-magic-focus-list{display:grid;gap:4px}
+.fp-magic-focus-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;min-width:0;padding:4px 0;border-bottom:1px solid var(--fp-stroke);font-size:11px}
+.fp-magic-focus-name{display:flex;align-items:center;gap:5px;flex:1;min-width:85px;overflow-wrap:anywhere}
+.fp-magic-focus-name .fp-codex-icon{width:19px;height:19px;filter:brightness(0) saturate(100%) invert(69%) sepia(39%) saturate(780%) hue-rotate(125deg)}
+.fp-magic-focus-line select{max-width:100%;min-width:0;padding:4px;font:inherit;background:var(--fp-deep);color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:5px}
+.fp-magic-focus-line button,.fp-magic-mana-counter button{min-width:30px;min-height:30px;padding:3px 6px}
+.fp-magic-active-skills{min-width:0}
+.fp-rpg-layout #magic-active-skills-slot #play-skill-panel{margin:0;padding:0;border:0;background:none;box-shadow:none;min-width:0}
+.fp-rpg-layout #magic-active-skills-slot #play-skill-panel>summary:before{font-size:13px}
+.fp-rpg-layout #magic-active-skills-slot #play-skills{max-height:none}
+.fp-magic-compact>.fp-magic-summary{border-top:1px solid var(--fp-stroke);padding-top:5px;margin-top:2px}
+.fp-magic-compact>.fp-magic-summary>.fp-magic-zone-stats{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.fp-magic-compact .fp-magic-int-preview{margin:0}
+.fp-magic-mana-counter output{min-width:40px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.fp-condition-notes{margin-top:12px;display:grid;gap:6px}
+@media(max-width:700px){.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal.fp-magic-with-skills{grid-template-columns:minmax(0,1fr)}}
+
+/* Consulta e recursos contextuais: ficha de sessão, 08/12/2026. */
+.fp-magic-focus-name{min-width:0;flex:1 1 105px;overflow-wrap:break-word}
+.fp-magic-focus-name strong{min-width:0;overflow-wrap:anywhere}
+.fp-focus-element-icon{display:inline-flex;flex:0 0 19px;width:19px;height:19px;align-items:center;justify-content:center;overflow:hidden}
+.fp-focus-element-icon img,.fp-focus-element-icon svg,.fp-magic-focus-name .fp-codex-icon{width:19px!important;height:19px!important;max-width:19px!important;max-height:19px!important;flex:none;object-fit:contain;filter:brightness(0) saturate(100%) invert(69%) sepia(39%) saturate(780%) hue-rotate(125deg)}
+.fp-magic-focus-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.fp-magic-manifestation .fp-manifestation-info{background:transparent;border:0;box-shadow:none;color:var(--fp-text);text-align:left;justify-content:flex-start;font:inherit;padding:0;min-height:26px;min-width:0;cursor:pointer;gap:4px;overflow-wrap:anywhere}
+.fp-manifestation-info-mark{color:var(--fp-muted);font-size:11px}
+.fp-manifestation-info:hover,.fp-manifestation-info:focus-visible{color:var(--fp-gold)}
+.fp-manifestation-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--fp-gold);border-radius:9px;background:var(--fp-raised);color:var(--fp-text);padding:18px;box-shadow:0 12px 38px #0008}
+.fp-manifestation-dialog::backdrop{background:#0008}
+.fp-manifestation-dialog h3{color:var(--fp-gold);font:normal 20px Georgia,serif;margin:0 36px 12px 0}
+.fp-manifestation-dialog p{line-height:1.5;margin:8px 0}
+.fp-manifestation-dialog small{color:var(--fp-muted);font-size:11px}
+.fp-manifestation-dialog form{float:right}
+.fp-rpg-layout #rpg-passive-card[hidden],#rpg-environment-slot[hidden],#rpg-memory-slot:empty{display:none!important}
+.fp-rpg-layout .fp-rpg-status-expanded{grid-template-columns:minmax(0,1fr);gap:7px}
+.fp-rpg-layout .fp-rpg-environment{padding:8px;min-width:0;display:grid;gap:5px}
+.fp-rpg-environment h3{font:normal 16px Georgia,serif;color:var(--fp-gold);margin:0}
+.fp-rpg-environment small{font-size:10px;line-height:1.4;color:var(--fp-muted)}
+.fp-rpg-layout #rpg-memory-slot #element-memory-zone:not([hidden]){margin:0}
+.fp-rpg-layout #rpg-memory-slot #element-memory-zone[hidden]{display:none!important}
+@media(min-width:1100px){
+ .fp-rpg-layout .fp-rpg-aptitude-lane,.fp-rpg-layout .fp-rpg-aptitude-lane:not(:has(#rpg-magic-dock-slot>#magic-composition-zone:not([hidden]))),.fp-rpg-layout:not(.fp-rpg-spells) .fp-rpg-aptitude-lane{grid-template-areas:"know practice" "status legend" "status environment" "status companion"}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-status{grid-area:status;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-environment-slot{grid-area:environment;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane #rpg-memory-slot{grid-area:memory;min-width:0}
+ .fp-rpg-layout .fp-rpg-aptitude-lane .fp-rpg-magic-dock{display:none!important}
+}
+
+/* Elementos ativos: seleção imediata, ao lado de Mana, sem confirmação de descanso. */
+.fp-magic-resources{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 8px;min-width:0;width:100%}
+.fp-rpg-layout.fp-rpg-spells #play-talents #rpg-magic-resources{order:2;align-self:stretch}
+.fp-rpg-layout:not(.fp-rpg-spells) #rpg-magic-resources{display:none!important}
+.fp-magic-resources:has(>#rpg-mana-domain[hidden]):has(>#element-memory-zone[hidden]){display:none}
+.fp-rpg-layout #play-talents #rpg-magic-resources #rpg-mana-domain:not([hidden]){flex:0 1 auto;min-width:0}
+.fp-rpg-layout #play-talents #rpg-magic-resources #element-memory-zone:not([hidden]){flex:1 1 150px;align-self:flex-start;margin:0;padding:8px;box-sizing:border-box;min-width:0}
+.fp-active-element-meta{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;font-size:10px;color:var(--fp-muted)}
+.fp-element-memory-zone .fp-element-memory-body{gap:5px;padding-top:5px}
+.fp-element-memory-zone .fp-element-memory-list{display:flex;flex-wrap:wrap;gap:5px}
+.fp-active-element-choice{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:30px;border:1px solid var(--fp-stroke);border-radius:5px;background:var(--fp-raised);color:var(--fp-muted);font:inherit;font-size:11px;padding:4px 7px;cursor:pointer}
+.fp-active-element-choice.is-active,.fp-active-element-choice.is-base{border-color:var(--fp-gold);color:var(--fp-text);background:var(--fp-deep)}
+.fp-active-element-choice.is-base{cursor:default}
+.fp-active-element-choice:disabled{opacity:.45;cursor:not-allowed}
+.fp-active-element-choice .fp-active-element-icon{display:inline-flex;flex:0 0 16px;width:16px;height:16px;overflow:hidden}
+.fp-active-element-choice .fp-active-element-icon img,.fp-active-element-choice .fp-active-element-icon svg{width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;object-fit:contain}
+.fp-active-element-choice small{font-size:9px;color:var(--fp-muted)}
+.fp-history-active-elements{font-size:11px;color:var(--fp-muted)}
+@media(max-width:420px){.fp-rpg-layout #play-talents #rpg-magic-resources #element-memory-zone:not([hidden]){flex-basis:100%}}
+
+/* Concentração Mágica — ficha */
+.fp-concentration-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;padding:3px;border:1px solid var(--fp-stroke);border-radius:6px;color:var(--fp-gold);background:var(--fp-deep);cursor:pointer;min-width:25px;min-height:25px;position:relative;z-index:2}
+.fp-concentration-icon img,.fp-concentration-icon svg{width:18px!important;height:18px!important;object-fit:contain}
+#fp-concentration-integrity{display:inline-flex;align-items:center;gap:3px;color:var(--fp-gold);position:relative;z-index:2}
+.fp-concentration-dialog{background:var(--fp-deep,#181818);color:var(--fp-text,#eee);border:1px solid var(--fp-gold,#bda16f);border-radius:12px;width:min(440px,calc(100vw - 28px));max-height:85vh;padding:16px;overflow:auto}
+.fp-concentration-dialog::backdrop{background:#0008}
+.fp-concentration-dialog article{border:1px solid var(--fp-stroke,#555);border-radius:8px;padding:10px;margin:10px 0}
+.fp-concentration-dialog p,.fp-concentration-dialog small{font-size:.85rem;line-height:1.4;margin:5px 0;display:block}
+.fp-concentration-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fp-concentration-heading h3{margin:0;color:var(--fp-gold)}
+.fp-concentration-dialog input{width:5rem;margin:6px}
+.fp-magic-concentration-setup{display:grid;gap:5px;padding:6px 0;border-top:1px solid var(--fp-stroke)}
+.fp-magic-concentration-setup label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.fp-magic-manifestations .fp-magic-focus-list{margin-top:6px}
+.fp-magic-manifestations .fp-magic-focus-line{gap:4px}
+.fp-magic-manifestations .fp-magic-focus-name{flex:1 1 90px;font-size:11px}
+.fp-magic-manifestations .fp-magic-focus-line select{font-size:10px;max-width:100%}
+
+/* 09/12 — Cabeçalho e foco ficam na coluna de manifestações; Perícias começam na mesma altura. */
+.fp-magic-horizontal>.fp-magic-manifestations>.fp-magic-zone-heading{grid-column:1/-1;min-width:0;margin:0;padding:0 0 3px}
+.fp-magic-horizontal>.fp-magic-manifestations>.fp-magic-focus-list{grid-column:1/-1;margin:0 0 4px;min-width:0}
+.fp-magic-horizontal>.fp-magic-manifestations>.fp-magic-environment-line{grid-column:1/-1}
+.fp-magic-concentration-setup select{max-width:100%;min-width:0;color:var(--fp-text);background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:5px;padding:5px;font:inherit}
+.fp-shield-roll-shortcut{justify-self:start}
+@media(max-width:700px){.fp-rpg-layout #rpg-element-composition-slot .fp-magic-horizontal.fp-magic-with-skills{grid-template-columns:minmax(0,1fr)}}
+
+/* 09/12 — declaração das Perícias de conjuração em janela própria */
+.fp-magic-technique-dialog{width:min(720px,calc(100vw - 28px));max-height:90vh;box-sizing:border-box;overscroll-behavior:contain}
+.fp-magic-technique-dialog .fp-technique-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.fp-magic-technique-dialog label{display:grid;gap:4px;font-size:12px;min-width:0}
+.fp-magic-technique-dialog select{max-width:100%;min-width:0;color:var(--fp-text);background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:5px;padding:5px;font:inherit}
+.fp-magic-technique-dialog .fp-magic-composer{margin:8px 0;min-width:0}
+.fp-technique-effects,.fp-magic-technique-preview{display:grid;gap:5px;padding:8px;border:1px solid var(--fp-stroke);border-radius:7px;min-width:0}
+.fp-technique-effects ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.fp-technique-effects li{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px}
+.fp-technique-footer{position:sticky;bottom:0;background:var(--fp-deep);padding:8px 0 0;display:grid}
+.fp-magic-technique-preview small{font-size:11px;color:var(--fp-muted)}
+@media(max-width:560px){.fp-magic-technique-dialog .fp-technique-selects{grid-template-columns:1fr}}
+
+/* 09/12 — Perícias mágicas: janela de sessão não modal, mesma linguagem do rolador */
+#fp-magic-technique-dialog[open]{position:fixed;inset:auto 12px calc(max(12px,env(safe-area-inset-bottom)) + 60px) auto;margin:0;padding:0;z-index:525;display:flex;flex-direction:column;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 92px);min-width:0;box-sizing:border-box;overflow:hidden;background:var(--fp-surface,#181818);color:var(--fp-text,#eee);border:1px solid var(--fp-gold,#bda16f);border-radius:12px;box-shadow:0 14px 48px #0008}
+#fp-magic-technique-dialog:not([open]){display:none!important}
+#fp-magic-technique-dialog .fp-session-float-heading{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--fp-raised);border-bottom:1px solid var(--fp-stroke)}
+#fp-magic-technique-dialog .fp-session-float-heading h2{margin:0;font:normal 19px/1.2 Georgia,serif;color:var(--fp-gold)}
+#fp-magic-technique-dialog .fp-session-float-heading small{font-size:11px;color:var(--fp-muted)}
+#fp-magic-technique-dialog .fp-technique-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:10px 12px;display:grid;gap:9px}
+#fp-magic-technique-dialog .fp-technique-selects{grid-template-columns:1fr 1fr;gap:6px;margin:0}
+#fp-magic-technique-dialog .fp-technique-effects{padding:6px;gap:4px;font-size:12px}
+#fp-magic-technique-dialog .fp-technique-section{display:grid;gap:5px;padding-top:7px;border-top:1px solid var(--fp-stroke);min-width:0;font-size:12px}
+#fp-magic-technique-dialog .fp-technique-manifestations{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#fp-magic-technique-dialog .fp-magic-manifestation{min-width:0;margin:0;gap:5px}
+#fp-magic-technique-dialog .fp-technique-section label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#fp-magic-technique-dialog .fp-technique-section small{font-size:11px;color:var(--fp-muted)}
+#fp-magic-technique-dialog .fp-technique-inline{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#fp-magic-technique-dialog .fp-technique-totals{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px}
+#fp-magic-technique-dialog .fp-technique-totals>span{display:inline-flex;align-items:center;gap:3px;padding:4px 6px;background:var(--fp-deep);border:1px solid var(--fp-stroke);border-radius:5px}
+#fp-magic-technique-dialog .fp-technique-totals img,#fp-magic-technique-dialog .fp-technique-totals svg{width:15px;height:15px;object-fit:contain}
+#fp-magic-technique-dialog .fp-technique-footer{position:static;flex:none;padding:9px 12px;border-top:1px solid var(--fp-stroke);background:var(--fp-surface);display:grid}
+#fp-magic-technique-dialog:has(>.fp-concentration-heading){padding:12px;overflow:auto;gap:8px}
+.fp-scene-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.fp-scene-heading h3{margin:0}
+.fp-scene-heading button{font-size:10px;min-height:26px;padding:3px 6px}
+.fp-scene-element{padding:4px 6px;margin:4px 0;border:1px solid var(--fp-stroke);border-radius:6px;min-width:0;background:var(--fp-deep)}
+.fp-scene-element summary{display:flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-size:12px}
+.fp-scene-element summary::-webkit-details-marker{display:none}
+.fp-scene-element summary::after{content:"▸";color:var(--fp-gold);font-size:10px}.fp-scene-element[open] summary::after{content:"▾"}
+.fp-scene-element summary small{margin-left:auto;color:var(--fp-muted);font-size:10px;text-align:right}
+.fp-scene-element summary img,.fp-scene-element summary svg{width:17px;height:17px;object-fit:contain}
+.fp-scene-element .fp-magic-environment-select{width:100%;max-width:100%;min-width:0}
+@media(max-width:759px){#fp-magic-technique-dialog[open]{right:12px;left:12px;width:calc(100vw - 24px);max-height:calc(100dvh - 90px)}}
+
+/* 09/12 — navegação por ícones nas Perícias mágicas */
+#fp-magic-technique-dialog .fp-technique-elements{display:grid;gap:4px;min-width:0}
+#fp-magic-technique-dialog .fp-technique-element-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#fp-magic-technique-dialog .fp-technique-element{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep);color:var(--fp-gold);cursor:pointer;padding:6px}
+#fp-magic-technique-dialog .fp-technique-element img,#fp-magic-technique-dialog .fp-technique-element svg{width:24px;height:24px;max-width:24px;max-height:24px;object-fit:contain}
+#fp-magic-technique-dialog .fp-technique-element.is-included{border-color:var(--fp-gold)}
+#fp-magic-technique-dialog .fp-technique-element.is-browsing{background:var(--fp-raised);box-shadow:0 0 0 1px var(--fp-gold) inset}
+#fp-magic-technique-dialog .fp-technique-element:focus-visible{outline:2px solid var(--fp-gold);outline-offset:2px}
+#fp-magic-technique-dialog .fp-technique-element-mark{position:absolute;right:2px;bottom:1px;font-size:10px;line-height:1;color:var(--fp-gold)}
+#fp-magic-technique-dialog .fp-technique-elements>small{font-size:11px;color:var(--fp-muted)}
+#fp-magic-technique-dialog .fp-technique-focus{padding-top:5px}
+
+/* Indicador de Escudo Arcano: não usar small, ocultado no HUD compacto. */
+#fp-concentration-integrity{max-width:100%;flex-wrap:wrap;justify-content:center;line-height:1.2}
+#fp-concentration-integrity .fp-arcane-integrity{display:inline-block;font-size:11px;font-weight:600;white-space:nowrap;color:var(--fp-gold)}
+.fp-concentration-integrity-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}

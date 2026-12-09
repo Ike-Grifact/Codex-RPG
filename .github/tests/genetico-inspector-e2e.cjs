@@ -133,7 +133,7 @@ async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
    page.once("dialog",d=>d.accept());await page.locator('#wizard-controls [data-action="wizard-finish"]').click();
    await page.waitForSelector('#full-sheet:not([hidden])');
-   await page.locator('#sheet-navigation button[data-sheet-page="genetic"]').click();
+   await page.locator('.fp-rpg-utilities button[data-sheet-page="genetic"]').click();
    await check(page,"gene-map","gene-detail",cfg.width+" evolução");
    await checkFullscreen(page,"gene-map","gene-detail","gene-sheet-actions",cfg);
    assert.deepEqual(errors,[]);

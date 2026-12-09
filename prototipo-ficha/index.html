@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Codex RPG: ficha unificada para personagens, XP, Perícias, equipamentos e rolagens.">
   <title>Ficha de personagem — Codex RPG</title>
+  <meta name="codex-build" content="20261208-ambientes-elementais-8">
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=0.50-1">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261207-kits-profissoes">
+  <link rel="stylesheet" href="./styles.css?v=20261209-concentracao-integridade-9">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261207-psique-n2" defer></script>
+  <script src="./app.js?v=20261209-concentracao-integridade-9" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -31,7 +32,7 @@
   </nav>
   <button class="theme-toggle" type="button" id="theme-toggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">☾ Escuro</button>
   <button class="mobile-toggle" type="button" data-menu aria-label="Abrir menu" aria-expanded="false">☰</button>
- </header><aside role="note" style="max-width:1100px;margin:1rem auto;padding:.75rem;border:1px solid currentColor;border-radius:6px">Atenção: Domínio Mágico já não exige Artesão. A automação de conjuração ainda usa o modelo anterior de Graus e Coragem; a nova Mana e a composição de magias devem ser resolvidas manualmente. Consulte <a href="../livro.html#composicao-magica-mana">Conjuração e elementos</a>.</aside>
+ </header>
 <div class="fp-shell" id="ficha">
   <div class="fp-npc-embed-toolbar" id="npc-embed-toolbar" hidden>
     <div><strong>Criador de humanoide · Codex Genético</strong><small>Uma ficha independente. Escolha a identidade, distribua XP e, depois, envie ao encontro sem trocar de página.</small></div>
@@ -60,7 +61,7 @@
   <section class="fp-player-sheets fp-panel" id="player-sheets" aria-label="Meus personagens">
     <div class="fp-player-sheets-picker">
       <label for="player-sheet-select">MEUS PERSONAGENS</label>
-      <select id="player-sheet-select" aria-label="Selecionar ficha de jogador"></select>
+      <select id="player-sheet-select" aria-label="Selecionar ficha de jogador" aria-describedby="player-sheets-count player-sheets-help" title="Fichas salvas neste navegador. Use Exportar ficha para guardar cópias."></select>
       <small id="player-sheets-count">Carregando fichas locais...</small>
     </div>
     <div class="fp-player-sheets-actions">
@@ -69,7 +70,7 @@
       <button type="button" class="fp-secondary" id="player-sheet-duplicate">Duplicar</button>
       <button type="button" class="fp-secondary fp-danger-button" id="player-sheet-delete" disabled>Excluir ficha</button>
     </div>
-    <p class="fp-player-sheets-help">Cada personagem tem XP, raça, inventário, rolagens e progresso próprios. O salvamento é local neste navegador; use <strong>Exportar ficha</strong> para guardar cópias.</p>
+    <p class="fp-player-sheets-help" id="player-sheets-help">Cada personagem tem XP, raça, inventário, rolagens e progresso próprios. O salvamento é local neste navegador; use <strong>Exportar ficha</strong> para guardar cópias.</p>
   </section>
 
   <section class="fp-wizard fp-panel" id="builder-root" aria-label="Construtor de personagem por etapas">
@@ -94,7 +95,7 @@
   <main class="fp-main" id="full-sheet" hidden>
     <section class="fp-identity fp-panel" aria-label="Identidade do personagem">
       <div class="fp-portrait-wrap">
-        <button type="button" id="portrait-trigger" class="fp-portrait" aria-label="Alterar retrato do personagem">
+        <button type="button" id="portrait-trigger" class="fp-portrait" aria-label="Alterar retrato do personagem" title="Alterar retrato · a imagem é salva apenas neste navegador">
           <img id="portrait-image" src="../assets/codex-logo.svg" alt="Retrato ou emblema do personagem">
           <span class="fp-portrait-overlay">Alterar retrato</span>
         </button>
@@ -103,8 +104,8 @@
       <div class="fp-identity-main">
         <div class="fp-identity-top"><span class="fp-overline">REGISTRO DE PERSONAGEM</span><span class="fp-portrait-hint">A imagem é salva apenas neste navegador</span></div>
         <div class="fp-name-row">
-          <label class="fp-field fp-field-hero">Nome do personagem<input id="char-name" type="text" maxlength="70" placeholder="Seu Aprendiz"></label>
-          <label class="fp-field fp-level-field">Nível <input id="char-level" type="number" min="1" max="20" value="1" readonly title="Alterar nível na área Evolução"></label>
+          <label class="fp-field fp-field-hero"><span class="fp-session-name-label">Nome do personagem</span><input id="char-name" type="text" maxlength="70" placeholder="Seu Aprendiz"></label>
+          <label class="fp-field fp-level-field"><span>Nível</span><input id="char-level" type="number" min="1" max="20" value="1" readonly title="Alterar nível na área Evolução"></label>
         </div>
         <div class="fp-fields fp-fields-identity">
           <label class="fp-field">Conceito / profissão emergente<input id="char-concept" type="text" maxlength="100" placeholder="Quem pretende se tornar?"></label>
@@ -112,7 +113,12 @@
           <label class="fp-field">Virtude<input id="char-virtue" type="text" maxlength="60" placeholder="Sua virtude"></label>
           <label class="fp-field">Personalidade<input id="char-personality" type="text" maxlength="100" placeholder="Um traço marcante"></label>
         </div>
-        <div id="race-benefit-panel" class="fp-wiz-reminder" aria-live="polite"></div>
+        <div class="fp-rpg-identity-bottom"><div id="rpg-identity-caption" class="fp-rpg-identity-caption"></div>
+          <nav class="fp-rpg-utilities" id="rpg-identity-utilities" aria-label="Gestão do personagem" hidden>
+            <button type="button" data-sheet-page="genetic" title="Abrir o Codex Genético"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 3 5 10 8 24 16 29 26 23 27 9 16 3M5 10l21 13M27 9 8 24M16 3v26M12 12l4 4-4 4m4-4 4-4m-4 4 4 4"/><g fill="currentColor"><circle cx="16" cy="3" r="1.8"/><circle cx="5" cy="10" r="1.8"/><circle cx="8" cy="24" r="1.8"/><circle cx="16" cy="29" r="1.8"/><circle cx="26" cy="23" r="1.8"/><circle cx="27" cy="9" r="1.8"/></g></svg><span>Codex Genético</span></button>
+            <button type="button" data-sheet-page="market" data-open-market title="Abrir o Mercador"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18l-2-5H5L3 9v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 15v6h14v-6M10 21v-5h4v5"/></svg><span>Mercado</span></button>
+          </nav>
+        </div><div id="race-benefit-panel" class="fp-wiz-reminder" aria-live="polite"></div>
       </div>
     </section>
 
@@ -163,26 +169,48 @@
 
 
     <nav class="fp-sheet-navigation" id="sheet-navigation" aria-label="Páginas da ficha">
-      <button type="button" data-sheet-page="play" aria-current="page">Jogar <small>Rolagens e habilidades</small></button>
-      <button type="button" data-sheet-page="evolution">Evolução <small>XP e investimentos</small></button>
-      <button type="button" data-sheet-page="genetic">Codex Genético <small>Mapa de perícias</small></button>
-      <button type="button" data-sheet-page="inventory">Inventário <small>Equipamentos e VT</small></button>
+      <button type="button" data-sheet-page="play" aria-current="page">Ações</button>
+      <button type="button" data-sheet-page="spells">Conjurações</button>
+      <button type="button" data-sheet-page="skills">Minhas Perícias</button>
+      <button type="button" data-sheet-page="inventory">Inventário</button>
+      <button type="button" data-sheet-page="genetic" class="fp-legacy-genetic">Codex Genético</button>
+      <button type="button" data-sheet-page="lore">Lore</button>
+      <button type="button" data-sheet-page="notes">Notas</button>
     </nav>
     <div class="fp-workspace">
+      <div id="rpg-sheet-layout" class="fp-rpg-sheet-layout" hidden>
+        <div id="rpg-attribute-slot" class="fp-rpg-attribute-slot"></div>
+        <div id="rpg-vitals-slot" class="fp-rpg-vitals-slot"></div>
+        <div id="rpg-management-slot" class="fp-rpg-management-slot" hidden>
+          <div class="fp-rpg-session-nav fp-rpg-management-nav"><div id="rpg-management-tabs-slot"></div></div>
+          <section class="fp-panel fp-rpg-market-panel" id="rpg-market-panel" hidden><div class="fp-panel-heading"><div><h3>Mercado</h3><small>Compras e serviços</small></div></div><div id="rpg-market-slot"></div></section>
+        </div>
+        <div class="fp-rpg-aptitude-lane">
+          <aside class="fp-rpg-knowledge" id="rpg-knowledge-lane"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Buffs e Debuffs</h3><div id="rpg-temp-effects" class="fp-temp-effects" aria-label="Efeitos temporários do personagem"></div></div><div><h3>Condições</h3><select id="rpg-action-situation" data-option="situation" aria-label="Vantagens e desvantagens da ação"></select></div></section><section class="fp-panel fp-rpg-passives" id="rpg-passive-card"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div></section></aside>
+          <aside class="fp-rpg-practice"><div id="rpg-practice-slot"></div><div id="rpg-legend-slot"></div><section class="fp-panel fp-rpg-environment" id="rpg-environment-slot" hidden></section><div id="rpg-companion-slot"></div></aside>
+          <section class="fp-panel fp-rpg-magic-dock" id="rpg-magic-dock" aria-label="Composição elemental"><h3>Composição elemental</h3><div id="rpg-magic-dock-slot"></div></section>
+        </div>
+        <div class="fp-rpg-main-area">
+          
+          <div class="fp-rpg-session-nav"><div id="rpg-tabs-slot"></div></div>
+          <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div><div id="rpg-pericias-slot"></div></div>
+          <div id="rpg-page-slot" class="fp-rpg-page-slot" hidden></div>
+        </div>
+      </div>
       <div class="fp-primary-column">
       <section class="fp-panel fp-active-panel" id="play-talents" aria-label="Atalhos de equipamento, elementos e Perícias">
             <div class="fp-play-talent-grid">
               <div class="fp-gear-elements">
                 <h4>Equipamentos e elementos</h4>
                 <div class="fp-weapons-action"><div id="equipped-shortcuts" class="fp-owned-list" aria-label="Equipamentos equipados"></div></div>
-                <div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
-                <div id="magic-composition-zone" class="fp-magic-composition-zone" aria-label="Composição elemental, Mana e preparação" hidden></div>
-                <details id="element-memory-zone" class="fp-element-memory-zone" hidden></details>
+                <div id="rpg-magic-resources" class="fp-magic-resources"><div id="rpg-mana-domain" hidden><h4>Mana Primordial</h4><div id="rpg-mana-slot"></div><span id="rpg-no-mana" hidden></span></div><details id="element-memory-zone" class="fp-element-memory-zone" hidden></details></div><div class="fp-magic-action"><div id="magic-actions" class="fp-magic-actions"></div><div id="owned-elements" class="fp-owned-elements" aria-label="Elementos habilitados para conjuração"></div></div>
+                <div id="rpg-element-composition-slot"></div><div id="rpg-contextual-roll" class="fp-rpg-contextual-roll" hidden></div>
+                <div id="mana-resource-zone" class="fp-mana-resource-zone" hidden></div>
               </div>
-              <details class="fp-spellbook" id="play-skill-panel" open>
+              <div id="rpg-active-skills-home"><details class="fp-spellbook" id="play-skill-panel" open>
           <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
-          <div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
-        </details>
+          <span id="rpg-no-active-skills" class="fp-owned-empty" hidden>Nenhuma Perícia ativa nesta área.</span><div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
+        </details></div>
             </div>
             <details class="fp-actions-hemo" id="hemo-details" hidden><summary>Hemomancia · marcas e amplificação</summary>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
@@ -242,6 +270,7 @@
             </section>
             </details>
           </section>
+          <div class="fp-source-workbench">
             <section id="small-companion-panel" class="fp-companion-panel fp-wiz-reminder" aria-label="Companheiro domado Pequeno">
               <strong>Companheiro Pequeno · Domar Criatura Pequena</strong>
               <label><input id="small-companion-present" type="checkbox"> Possuo uma criatura Pequena domesticada presente (+1 Vida à ficha)</label>
@@ -251,7 +280,7 @@
             </section>
         <section class="fp-section-intro">
           <div><span class="fp-kicker">MONTAGEM DA AÇÃO</span><h2>Suas fontes de dados</h2></div>
-          <p>Escolha seu <strong>Atributo</strong> e a <strong>Base</strong> em Práticas ou Conhecimentos, em qualquer ordem. Um complemento exige Perícia pertinente.</p>
+          <div id="source-roll-controls" class="fp-source-roll-controls" aria-label="Coragem para preparar a rolagem"></div>
         </section>
         <div id="edit-sheet-help" class="fp-edit-help" role="status" hidden><strong>Modo edição ativo.</strong> Ajuste os Graus usando <strong>+</strong> e <strong>−</strong> ao lado de Atributos, Conhecimentos e Práticas. O XP é recalculado. Para preparar rolagens, clique em <strong>Concluir edição</strong>.</div>
         <div class="fp-source-grid" id="source-grid">
@@ -274,15 +303,17 @@
           <span class="fp-rune fp-rune-e">ᛋ Êxito</span>
           <span class="fp-rune fp-rune-a">ᚨ Antecipar</span>
           <span class="fp-rune fp-rune-p">ᚦ Pavor</span>
-          <p>A fonte <strong>Base</strong> determina o tipo de teste. <strong>Disciplina</strong> é a Prática compartilhada para armas ou conjuração: <em>Disciplina + Força</em> já permite a rolagem básica de armas. <strong>Perícias Avançadas de Conhecimentos e Práticas</strong> exigem Grau 2 na fonte correspondente e custam 1 XP. Permitem até três fontes (a especializada como predominante + duas fontes pertinentes). Especializações existentes podem manter requisitos adicionais, como Furtividade Avançada.</p>
+          <p><a href="../livro.html#rolagem">Regras de rolagem e combinação de Aptidões</a></p>
         </section>
+        </div>
+                <div id="magic-composition-zone" class="fp-magic-composition-zone" aria-label="Composição elemental, Mana e preparação" hidden></div>
       </div>
 
       <aside class="fp-side-column" aria-label="Preparação e resolução de rolagens">
         <section class="fp-panel fp-composer" id="composer-panel">
           <div class="fp-panel-heading"><span class="fp-panel-icon fp-icon-dice">ᚨ</span><div><h3>Preparar ação</h3><small id="composer-status">Escolha uma Base</small></div></div>
           <a class="fp-roll-jump" href="#source-grid">↑ Escolher aptidões</a>
-          <p class="fp-caption"><strong>Em revisão:</strong> Cravar e Ruptura ainda usam rotinas antigas no rolador. Resolva pela <a href="../mecanicas/caracteristicas-de-combate.html#cravar">regra atual de Cravar</a> e <a href="../pericias/pericia-em-elemento-terra.html">Terra G4</a>, manualmente.</p>
+          <details class="fp-context-help fp-composer-help"><summary title="Regras em revisão" aria-label="Consultar regras em revisão">ⓘ</summary><p class="fp-caption">Cravar e Ruptura ainda usam rotinas antigas. Consulte <a href="../mecanicas/caracteristicas-de-combate.html#cravar">Cravar</a> e <a href="../pericias/pericia-em-elemento-terra.html">Terra G4</a>.</p></details>
           <div id="composer-content"></div>
         </section>
       </aside>
@@ -309,7 +340,8 @@
           <option value="available">Disponíveis</option><option value="owned">Adquiridas</option>
         </select></label>
       </div>
-      <div class="fp-gene-view-options" role="group" aria-label="Visualização de Perícias">
+      <div class="fp-gene-view-options" role="group" aria-label="Visualização de Perícias e evolução">
+        <button type="button" class="fp-secondary" data-sheet-page="evolution">Evolução · XP e nível</button>
         <button type="button" class="fp-secondary" id="gene-owned-toggle" aria-pressed="false">Minhas Perícias</button>
         <button type="button" class="fp-secondary" id="gene-list-toggle" aria-pressed="false">Catálogo em lista</button>
       </div>
@@ -325,6 +357,7 @@
       <div id="gene-sheet-actions"></div>
       </div>
       <p class="fp-footnote">Mapa e catálogo compartilham os mesmos requisitos e saldo de XP.</p>
+      <details class="fp-gene-evolution" id="rpg-gene-evolution" hidden><summary>Gestão de XP, nível e Perícias</summary><div id="rpg-gene-evolution-slot"></div><div id="rpg-gene-review-slot"></div></details>
     </section>
 
     <section class="fp-panel fp-progression" id="progressao">
@@ -353,7 +386,7 @@
         <button id="lock-creation" type="button" class="fp-secondary">Concluir criação</button>
       </div>
       <div id="xp-feedback" class="fp-xp-feedback" role="status" aria-live="polite"></div>
-      <button type="button" class="fp-secondary fp-evolve-genetic" data-sheet-page="genetic">Distribuir XP no Codex Genético</button>
+      <button type="button" class="fp-secondary fp-evolve-genetic" data-sheet-page="genetic">← Voltar ao Codex Genético</button>
       <section class="fp-evolution-skills" id="evolution-skills" aria-label="Perícias adquiridas">
         <h4>Perícias adquiridas <span id="owned-skills-count" class="fp-tiny-tag">0</span></h4>
         <div id="owned-skills" class="fp-owned-list" aria-label="Perícias já adquiridas"></div>
@@ -505,9 +538,10 @@
       </section>
     </section>
 
+    <section id="rpg-lore-panel" class="fp-panel" hidden><div class="fp-panel-heading"><div><h3>História e vínculos</h3><small>Origem, passado, relações e objetivos</small></div></div><div id="rpg-lore-identity-slot"></div><textarea id="rpg-lore-text" rows="9" maxlength="5000" placeholder="Conte a história do personagem..."></textarea></section>
     <section class="fp-panel fp-notes-panel">
       <div class="fp-panel-heading"><span class="fp-panel-icon">✎</span><div><h3>Anotações do personagem</h3><small>Salvamento automático e compatível com o criador anterior</small></div></div>
-      <textarea id="char-notes" rows="4" maxlength="5000" placeholder="Objetivos, contatos, descobertas, condições e lembretes de sessão..."></textarea>
+      <textarea id="char-notes" rows="4" maxlength="5000" placeholder="Objetivos, contatos, descobertas, condições e lembretes de sessão..."></textarea><div class="fp-condition-notes"><input id="rpg-conditions" maxlength="240" placeholder="Nenhuma condição" aria-label="Condições atuais, registro manual" title="Registro manual"><details class="fp-rpg-status-details"><summary>Outras condições e anotações</summary><label class="fp-rpg-personal-status-label" for="rpg-personal-status">Estado pessoal (registro manual)</label><select id="rpg-personal-status" aria-label="Estado pessoal do personagem"></select><input data-rpg-status="disadvantages" maxlength="240" placeholder="Desvantagens" aria-label="Desvantagens vigentes"><div class="fp-rpg-effects-grid"><label>Bênção<input data-rpg-status="blessing" maxlength="240" placeholder="—"></label><label>Aflição<input data-rpg-status="affliction" maxlength="240" placeholder="—"></label><label>Trauma<input data-rpg-status="trauma" maxlength="240" placeholder="—"></label><label>Outros debuffs<input data-rpg-status="debuffs" maxlength="240" placeholder="—"></label></div></details></div>
       <div class="fp-bottom-actions">
         <span class="fp-muted" id="save-indicator">Salvamento automático neste navegador</span>
         <button class="fp-secondary" id="reset-sheet" type="button">Reiniciar ficha</button>
@@ -516,6 +550,7 @@
   </main>
   <footer class="fp-footer">CODEX RPG · Ficha jogável unificados · Regras experimentais e pendentes identificadas</footer>
 </div>
+<dialog class="fp-manifestation-dialog" id="magic-manifestation-dialog" aria-labelledby="magic-manifestation-title"><form method="dialog"><button class="fp-secondary fp-manifestation-close" aria-label="Fechar consulta">×</button></form><h3 id="magic-manifestation-title"></h3><p id="magic-manifestation-effect"></p><small>Aplicação conforme a tabela do Livro do Jogador; detalhes de resolução em revisão.</small><p><a href="../livro.html#conjuracao" target="_blank" rel="noopener">Consultar Conjuração e elementos</a></p></dialog>
 <dialog class="fp-creation-dialog" id="creation-mode-dialog" aria-labelledby="creation-mode-title" aria-describedby="creation-mode-description">
   <span class="fp-kicker">CODEX RPG · APRENDIZ</span>
   <h2 id="creation-mode-title">Criar personagem</h2>
@@ -533,6 +568,22 @@
   <button type="button" class="fp-secondary" id="creation-mode-cancel" autofocus>Cancelar</button>
 </dialog>
 <div id="fp-quick-skill-tooltip" class="fp-quick-skill-tooltip" role="tooltip" hidden></div>
+<div id="rpg-session-tools" class="fp-rpg-session-tools" hidden>
+  <button type="button" class="fp-session-launch fp-roll-launch" id="rpg-roll-toggle" data-action="rpg-toggle-roll" aria-controls="rpg-roll-panel" aria-expanded="false" title="Abrir configuração da rolagem">
+    <span id="rpg-roll-icon" aria-hidden="true"></span><span><strong>Rolador</strong><small id="rpg-roll-launch-status">Selecione Aptidões</small></span>
+  </button>
+  <button type="button" class="fp-session-launch fp-history-launch" id="rpg-history-toggle" data-action="rpg-toggle-history" aria-controls="rpg-history-panel" aria-expanded="false" title="Histórico de ações">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></svg><span><strong>Histórico</strong><small id="rpg-history-count">0 registros</small></span>
+  </button>
+  <section class="fp-session-float fp-rpg-roll-lane" id="rpg-roll-panel" role="region" aria-labelledby="rpg-roll-heading" hidden>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading">Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
+    <div class="fp-session-float-body" id="rpg-roll-body"><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div>
+  </section>
+  <section class="fp-session-float fp-history-panel" id="rpg-history-panel" role="region" aria-labelledby="rpg-history-heading" hidden>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-history-heading">Histórico de ações</h2><small>Personagem atual · últimos 20 registros locais</small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-history" aria-label="Fechar histórico">×</button></header>
+    <div id="rpg-history-list" class="fp-session-float-body fp-history-list"></div>
+  </section>
+</div>
 <div id="toast" role="status" aria-live="polite" class="fp-toast"></div>
 </body>
 </html>
