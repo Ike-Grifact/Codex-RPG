@@ -1,362 +1,909 @@
-/* Codex RPG — ficha e criação de Actor para Foundry v14. Protótipo não validado no cliente. */
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,XP_ATTRIBUTE,XP_TRAINING,
- sourceDice,sourceLabel,buildPool,resolveRoll,lifeMax,healthBands,healthByLife,naturalDE,balance,maxCourage,keepLimit,
- loadCapacity,equipmentCharge,mayComplement,affinity,xpLedger,monsterCap,isCriticalFace} from "./rules.mjs";
-import {rollPool,dieSvg,escapeHTML} from "./roll-engine.mjs";
-import {equippedDie,skillPrerequisite,canSpendXP,defenseDE,characteristicActivationPayment,fireActivationCourage} from "./equipment-logic.mjs";
+/* Codex RPG — ficha de Actor para Foundry v14. */
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
+ sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
+ loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
+import {requestRoll} from "./roll-workflow.mjs";
+import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
+import {dieSvg,faceIcons} from "./dice-icons.mjs";
+import {equippedDie,equippedArmor,defenseDisplay,effectiveWeaponRange,carriedWeight,armorWeightLabel,loadStatus,itemLoad,firearmPlan} from "./equipment-logic.mjs";
+import {actorKinds} from "./creation.mjs";
+import {createCodexActor,createCodexItem} from "./creation-ui.mjs";
+import {escapeHTML} from "./roll-engine.mjs";
+import {showCodexDice} from "./dice-so-nice.mjs";
 import {G1_CATALOG} from "./catalog.mjs";
-import {CodexPavorPanel} from "./pavor-panel.mjs";
+import {equipmentView} from './equipment-view.mjs';
+import {purchasePlan} from "./equipment-workflow.mjs";
+import {confirmPurchase,formatLoad,loadCaption,renderPurchasePreview} from "./trade-ui.mjs";
+import {openSkillDefinition} from "./compendium-data.mjs";
+import {iconPath,skillIconId} from "./iconography.mjs";
+import {raceName,allOwnedSkills,hasSkill,racialBand,racialGrants,skillNameFor,isRuna} from "./races.mjs";
+import {magicIntelligenceDice,focusElement,castingProgress,castingUsesCombat,activeElements} from "./conjuration.mjs";
+import {prepareCombatAction,selectionOptions,changeRollSource} from "./combat-action.mjs";
+import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
+import {historicalBardNames} from "./bard.mjs";
+import {standardMovement} from "./movement.mjs";
+import {actionResource,healthCost,spendActionResource,spentInRound} from "./combat-resources.mjs";
+import {composerView,magicMemory} from "./magic-interface.mjs";
+import {configureMagicEnvironment} from "./magic-environment.mjs";
+import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor} from "./martial-plan.mjs";
+import {combinedAction} from "./combined-action.mjs";
 const NS="codex-rpg-foundry";
-const draft=()=>({base:null,attribute:null,complement:null});
-const defaults=()=>({mode:"normal",de:1,situation:"neutral",extraKeep:false,step:false,contextApproved:false,
- weightEnabled:false,attackWeight:"leve",targetWeight:"medio",combatBonus:false,
- cancelP:0,convertPairs:0,equipmentId:"",characteristic:"",secondCharacteristic:"",fireGrade:0,fireGradeConfirmed:false});
+const draft=()=>({base:null,second:null,complement:null});
+const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
+ cancelP:0,convertPairs:0,equipmentId:"",pairedItemId:"",projectileId:"",projectileType:"",activateProjectile:false,magicElement:"",magicComponents:[],magicPrimordial:0,
+ magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicConcentrate:false,magicConcentrationMana:0,
+ magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicControlIntegrity:"",
+ fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
+const desktopRollMedia="(min-width: 851px) and (hover: hover) and (pointer: fine)";
+const sheetTabs=[
+ ["play","Jogar","Rolagens e ações"],["evolution","Evolução","XP e investimentos"],
+ ["genetic","Codex Genético","Mapa de Perícias"],["inventory","Inventário","Equipamentos e VT"]
+];
+const inventoryTabs=[
+ ["bag","Mochila e equipamentos","▣"],["wallet","Bolsa · VT","◈"],
+ ["shop","Mercado e compras","✧"]
+];
 function cards(list,group,s,d){
- return list.map(([key,label])=>({key,group,label:sourceLabel(group,key,s),
+ return list.map(([key])=>({key,group,label:sourceLabel(group,key,s),
+ xpLabel:{discount:"↓ XP reduzido",elevated:"↑ XP aumentado"}[racialBand(s,group,key)],
  grade:Number(s[{attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group]]?.[key]||0),
  dice:sourceDice(group,key,s).map(sides=>({sides,icon:dieSvg(sides)})),
- isBase:eq(d.base,{group,key}),isAttribute:eq(d.attribute,{group,key}),isComplement:eq(d.complement,{group,key})}));
+ isSelected:[d.base,d.second,d.complement].some(source=>eq(source,{group,key})),
+ isBase:eq(d.base,{group,key}),isSecond:eq(d.second,{group,key}),isComplement:eq(d.complement,{group,key})&&!isRepeat(d)}));
 }
 const markerText=v=>(v[0]?v[0]+"ᛋ ":"")+(v[1]?v[1]+"ᚨ ":"")+(v[2]?v[2]+"ᚦ":"")||"Vazio";
-const markerHTML=v=>[["e","ᛋ",v[0]],["a","ᚨ",v[1]],["p","ᚦ",v[2]]].filter(x=>x[2]>0)
- .map(x=>'<b class="codex-rune codex-rune-'+x[0]+'">'+x[2]+x[1]+'</b>').join(" ")||"Vazio";
-const isCrit=(dice,selected)=>{const k=dice.filter(d=>selected.includes(d.id));return k.length>=2&&k.every(d=>isCriticalFace(d.sides,d.face));};
-const situate=(opts)=>opts.weightEnabled?affinity(opts.attackWeight,opts.targetWeight):0;
-const bonusP=(dice,selected,opts)=>opts.noisy?(isCrit(dice,selected)?2:1):0;
+function acquiredSkills(actor){
+ const system=actor.system;
+ const owned=new Set(allOwnedSkills(system)),grants=new Set(racialGrants(system));
+ const martialSkills=new Set(actor.items.filter(item=>item.system.kind==="weapon"||item.system.kind==="firearm").flatMap(item=>{
+  const plan=martialPlan(actor,item);
+  return plan.trained?[plan.skill,weaponMastery(item)].filter(Boolean):[];
+ }));
+ return SKILLS.filter(skill=>owned.has(skill.id)).map(skill=>({
+  id:skill.id,name:skillNameFor(system,skill),racial:grants.has(skill.id),
+  icon:iconPath(skillIconId(skill.id,skill.family)),
+  detail:skill.detail,weaponAction:martialSkills.has(skill.id)
+ })).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+}
 function selectedItem(actor,opts){return actor.items.get(opts.equipmentId)||null;}
-function modeFor(s,b){return b?.key==="armas_conjuracao"?((s.skills||[]).includes("criar-item-foco-magia")?"conjuracao":"armas"):"normal";}
+const isRepeat=d=>isDiscipline(d.complement)&&[d.base,d.second].some(isDiscipline);
 export class CodexCharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2){
  static DEFAULT_OPTIONS={classes:["codex-rpg","codex-character-sheet"],position:{width:1120,height:820},
  window:{resizable:true},actions:{
- chooseSource:CodexCharacterSheet.chooseSource,adjustGrade:CodexCharacterSheet.adjustGrade,
- adjustResource:CodexCharacterSheet.adjustResource,toggleSkill:CodexCharacterSheet.toggleSkill,
+ sheetPage(_event,target){return this._selectSheetPage(target.dataset.page);},
+ inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
+ resourceDetails(_event,target){this._selectResource(target.dataset.vital);},
+ createCharacter(){return createCodexActor();},
+ resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
+ endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
+ async editEnvironment(){await configureMagicEnvironment(canvas.scene);return this.render();},
+ applyMagicMemory(){
+  const ids=[...this.element.querySelectorAll("[data-memorize-element]:checked")].map(input=>input.value);
+  return this._request({action:"activeElements",ids});
+ },
+ chooseMagicElement(_event,target){this._opts.magicElement=target.dataset.element;return this.render();},
+ addManifestation(_event,target){
+  this._opts.magicComponents.push({element:this._opts.magicElement,id:target.dataset.id});
+  return this.render();
+ },
+ removeManifestation(_event,target){
+  this._opts.magicComponents.splice(Number(target.dataset.index),1);
+  const retained=new Set(this._opts.magicComponents.map(row=>row.element));
+  for(const id of Object.keys(this._opts.magicConversion))if(!retained.has(id))delete this._opts.magicConversion[id];
+  return this.render();
+ },
+ toggleMagicTechnique(_event,target){
+  const shield=target.dataset.kind==="shield",key=shield?"magicShield":"magicInvocation";
+  const active=!this._opts[key];
+  this._opts.magicShield=shield&&active;
+  this._opts.magicInvocation=!shield&&active;
+  this._opts.magicShieldElement=this._opts.magicShield?this._opts.magicElement:"";
+  this._opts.magicInvocationElement=this._opts.magicInvocation?this._opts.magicElement:"";
+  if(this._opts.magicShield)this._opts.actionType="";
+  return this.render();
+ },
+ saveCompanion(){
+  const form=this.element.querySelector("[data-small-companion]");
+  return this._request({action:"companion",name:form.querySelector("[data-companion-name]").value,
+   species:form.querySelector("[data-companion-species]").value,present:form.querySelector("[data-companion-present]").checked});
+ },
+ lightHands:CodexCharacterSheet.lightHands,
+ sphere(_event,target){return this._request({action:"sphere",kind:target.dataset.kind});},
+ chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
+ adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
- toggleKept:CodexCharacterSheet.toggleKept,finalizeRoll:CodexCharacterSheet.finalizeRoll,
+ toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,applyComparison:CodexCharacterSheet.applyComparison,
+ purchaseStarter:CodexCharacterSheet.purchaseStarter,finalizeRoll:CodexCharacterSheet.finalizeRoll,
  addEquipment:CodexCharacterSheet.addEquipment,openEquipment:CodexCharacterSheet.openEquipment,
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
  removeEquipment:CodexCharacterSheet.removeEquipment,addCatalogEquipment:CodexCharacterSheet.addCatalogEquipment,
- openPavorPanel:CodexCharacterSheet.openPavorPanel,adjustPavor:CodexCharacterSheet.adjustPavor
+ editPortrait:CodexCharacterSheet.editPortrait,adjustPavor:CodexCharacterSheet.adjustPavor
+ ,rest(_event,target){return this._request({action:'rest',kind:target.dataset.kind});},transform:CodexCharacterSheet.transform
+ ,buyEquipment:CodexCharacterSheet.buyEquipment,
+ grantVT(_event,target){
+  const group=target.closest("[data-vt-grant]");
+  const quantity=group.querySelector("[data-vt-quantity]");
+  if(!quantity.reportValidity())return;
+  return this._request({action:"grantVT",id:crypto.randomUUID(),resource:group.querySelector("[data-vt-resource]").value,quantity:quantity.valueAsNumber});
+ },
+ convertMonsterDie(_event,target){
+  return this._request({action:"advance",advance:{kind:"monsterD20",key:target.dataset.key,
+   delta:Number(target.dataset.delta),expected:Number(target.dataset.expected)}});
+ },
+ consultOwnedSkill(_event,target){return openSkillDefinition(target.dataset.id);},
+ async prepareMartialSkill(_event,target){
+  const id=target.dataset.id;
+  const weapons=this.actor.items.filter(item=>{
+   const plan=martialPlan(this.actor,item);
+   return plan.trained&&(plan.skill===id||weaponMastery(item)===id);
+  });
+  if(!weapons.length)return;
+  const data=weapons.length===1?{weapon:weapons[0].id}:await foundry.applications.api.DialogV2.input({
+   window:{title:"Escolher arma equipada"},rejectClose:false,
+   content:'<label>Arma<select name="weapon">'+weapons.map(item=>'<option value="'+item.id+'">'+escapeHTML(item.name)+'</option>').join("")+'</select></label>',
+  });
+  if(data?.weapon)return this._prepareCombat("attack",target,data.weapon);
+ },prepareAction:CodexCharacterSheet.prepareAction,
+ prepareEquipment:CodexCharacterSheet.prepareEquipment,cravarEquipment:CodexCharacterSheet.cravarEquipment,
+ attackShortcut(_event,target){
+  return this._request({action:"attackShortcut",itemId:target.dataset.id,enabled:target.dataset.enabled==="true"});
+ }
  }};
- static PARTS={body:{template:"systems/codex-rpg-foundry/templates/character-sheet.hbs"}};
- constructor(options={}){super(options);this._draft=draft();this._opts=defaults();this._pending=null;this._busy=false;}
+ static PARTS={body:{template:"systems/codex-rpg-foundry/templates/character-sheet.hbs",scrollable:[""]}};
+ constructor(options={}){
+  super(options);
+  this._draft=draft();this._opts=defaults();this._pending=null;
+  this._rollOpen=false;this._busy=false;this._editing=false;
+  this._equipmentFilters={family:'all',weight:'all',shopFamily:'all',shopWeight:'all'};
+  this._sheetPage="play";
+  this._inventoryPage="bag";
+  this._scrollPositions=new Map();
+ }
+ get title(){return [actorKinds[this.actor?.type],this.actor?.name].filter(Boolean).join(" · ")||super.title;}
  async _prepareContext(options){
-  const ctx=await super._prepareContext(options),actor=this.actor,s=actor.system,d=this._draft,monster=actor.type==="creature",ledger=xpLedger(s);
-  this._pending=actor.getFlag(NS,"pendingRoll")||null;
-  const health=healthByLife(s,Math.max(0,Math.min(lifeMax(s),Number(s.life.value)||0)));
-  const healthLabels={saudavel:"Saudável",ferido:"Ferido",incapacitado:"Incapacitado",inconsciente:"Inconsciente",morto:"Morto"};
-  const healthEffect=health.id==="ferido"?"−1A":health.id==="incapacitado"?"−1E +1P":health.id==="inconsciente"?"−2E +2P":health.id==="morto"?"Não pode agir":"Sem penalidade";
-  const healthCost=actor.type==="character"&&health.coragem?health.coragem:0;
+  const ctx=await super._prepareContext(options),actor=this.actor,s=actor.system,d=this._draft,monster=!!s.monsterRules,animal=!!s.animalRules,attributesOnly=monster||animal||s.transformation?.kind==='animal',ledger=xpLedger(s),
+   load=loadStatus(s,carriedWeight(actor)),
+   hasFirstAttribute=ATTRIBUTES.some(([key])=>Number(s.attributes?.[key]||0)>=1),
+   hasTraining=[...KNOWLEDGES.map(([k])=>s.knowledges?.[k]),...PRACTICES.map(([k])=>s.practices?.[k])].some(n=>Number(n||0)>=1);
+  this._pending=pendingRollFor(actor);
+  const canPrepare=actor.isOwner&&!this._editing&&!this._pending&&!actor.getFlag(NS,"creationPending");
+  const elements=activeElements(s),round=sphereRound(game.combat),spheres=sphereState(s,round);
+  const available=s[actionResource(actor)]??0,resourceName=usesLocal(actor)?"Pavor local":"Coragem";
+  const companion=hasSkill(s,"domar-criatura-pequena")?{...s.companion,serpente:s.companion?.species==="serpente",active:hasSmallCompanion(s)}:null;
+  const castingPending=castingFor(actor);
+  const castingCombat=castingPending?game.combats.get(castingPending.combatId):null;
+  if(this._pending)this._editing=false;
+  const canOpenDNA=actor.isOwner&&!attributesOnly;
+  if(!canOpenDNA&&this._sheetPage==="genetic")this._sheetPage="play";
+  const defense=defenseDisplay(actor);
+  const wornArmor=equippedArmor(actor);
+  const armorSys=wornArmor?.system,armorMax=Math.max(0,Number(armorSys?.integrity?.max)||0);
+  const armorCurrent=Math.min(armorMax,Math.max(0,Number(armorSys?.integrity?.value)||0));
+  const armorCard=wornArmor?{
+   id:wornArmor.id,name:wornArmor.name,integrity:armorCurrent,maximum:armorMax,
+   hasMaximum:armorMax>0
+  }:null;
   ctx.codex={
-   actorName:actor.name,portrait:actor.img,logo:"systems/codex-rpg-foundry/assets/codex-logo.svg",
-   concept:s.concept,origin:s.origin,virtue:s.virtue,personality:s.personality,
-   level:s.level,life:s.life.value,lifeMax:lifeMax(s),medical:s.life.medical,
-   healthLabel:healthLabels[health.id],healthEffect:healthEffect+(actor.type==="character"&&healthCost?" · "+healthCost+" Coragem/ação":""),
-   lifeBandsText:healthBands(s).join(" / "),
-   courage:s.courage,courageMax:maxCourage(s.level),de:monster?defenseDE(actor):defenseDE(actor),
-   balance:balance(s),capacity:loadCapacity(s),loadUsed:actor.items.filter(i=>i.type==="equipment").reduce((n,i)=>n+(monster?Number(i.system.weight||0):equipmentCharge(i.system))*Number(i.system.quantity||1),0),loadUnit:monster?"Alto":"Cargas",xp:s.xp,xpLedger:ledger,
-   isMonster:monster,isHumanoid:actor.type==="humanoid",isGM:game.user.isGM,
+   sphere:canPrepare&&!attributesOnly&&canUseTechnique(s,"invocar-esfera-espiritual")?{
+    ...spheres,ready:canAsura(s,round),manualRound:game.user.isGM&&!round,
+    canCreate:spheres.createdThisRound<5&&spheres.count<5&&s.courage>0,
+    absorb:canUseTechnique(s,"absorver-esferas"),step:canUseTechnique(s,"passo-etereo"),
+    ranged:canUseTechnique(s,"disparo-esferas-espirituais")
+   }:null,
+   lightHands:canPrepare&&!attributesOnly&&canUseTechnique(s,"maos-leves"),
+   equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),transformed:!!s.transformation?.kind,
+   movement:standardMovement(s,actor.items),canAttack:canPrepare,canCast:canPrepare&&!attributesOnly&&elements.length>0,
+   actorName:actor.name,portrait:actor.img,defaultPortrait:actor.img==="icons/svg/mystery-man.svg",editing:this._editing&&actor.isOwner,
+   canOpenDNA,canCreateCharacter:Actor.implementation.canUserCreate(game.user),appId:this.id,isGM:game.user.isGM,
+   pages:sheetTabs.filter(([id])=>id!=="genetic"||canOpenDNA).map(([id,label,description])=>({id,label,description})),
+   inventoryPages:inventoryTabs.map(([id,label,icon])=>({id,label,icon})),
+   identityOpen:this.element?.querySelector(".codex-identity-details")?.open,
+   progressOpen:this.element?.querySelector(".codex-creation-panel")?.open ?? (!attributesOnly&&!s.monsterHumanoidRules&&!(hasFirstAttribute&&hasTraining)),
+   actorTypeLabel:actorKinds[actor.type],
+   sheetLocation:actor.isToken?"Token na cena":actor.prototypeToken?.actorLink===false?"Ficha-base":"",
+   concept:s.concept,race:raceName(s.race),virtue:s.virtue,personality:s.personality,
+   notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
+   level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
+   health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
+    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s):null,resourceName,
+   courageSpent:spentInRound(actor,game.combat),inCombat:!!game.combat?.started,
+   sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
+   courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
+   armorWeight:armorWeightLabel(actor),capacity:load.capacity,loadUsed:formatLoad(load.used),
+   loadFree:formatLoad(Math.max(0,load.capacity-load.used)),loadText:loadCaption(load),
+   standardLoad:!monster&&!animal,bodyCapacity:load.capacity-3,overloaded:load.overloaded,
+   loadPercent:Math.min(100,load.percent),loadMeter:Math.min(load.used,load.capacity),
+   ownedSkills:acquiredSkills(actor),
+    historicalBard:historicalBardNames(actor),
+    xp:s.xp,canAdjustXP:game.user.isGM&&!this._pending,xpLedger:ledger,hasCreationMinimum:s.monsterHumanoidRules||(hasFirstAttribute&&hasTraining),
+    starterAttributes:ATTRIBUTES.map(([id,name])=>({id,name})),
+    starterTraining:[
+     ...KNOWLEDGES.map(([id,name])=>({value:"knowledge:"+id,name:"Conhecimento · "+name})),
+     ...PRACTICES.map(([id,name])=>({value:"practice:"+id,name:"Prática · "+name}))
+    ],
+   isMonster:monster,isAnimal:animal,attributesOnly,isHumanoid:["humanoid","monsterHumanoid"].includes(actor.type),
    threatGrade:s.threatGrade,pavorLocal:s.pavorLocal,pavorCap:monsterCap(s.threatGrade),
-   catalog:G1_CATALOG.map((row,i)=>({id:String(i),name:row.name,status:row.status,legacy:row.legacy})).filter(row=>row.status!=="PENDENTE"&&!row.legacy),
-   attributes:cards(ATTRIBUTES,"attribute",s,d),
-   knowledges:monster?[]:cards(KNOWLEDGES,"knowledge",s,d),
-   practices:monster?[]:cards(PRACTICES,"practice",s,d),
-   skills:monster?[]:SKILLS.map(k=>({...k,detail:k.detail.slice(0,190),owned:s.skills.includes(k.id)})),
+   catalog:G1_CATALOG.map((row,i)=>({id:String(i),name:row.name})),
+   attributes:cards(ATTRIBUTES,"attribute",s,d).map(row=>({...row,
+    upgrades:s.monsterD20?.[row.key]??0,canUpgrade:monster&&row.dice.some(die=>die.sides===12)&&ledger.left>=60
+   })),
+   knowledges:attributesOnly?[]:cards(KNOWLEDGES,"knowledge",s,d),
+   practices:attributesOnly?[]:cards(PRACTICES,"practice",s,d),
    gear:actor.items.filter(i=>i.type==="equipment").map(i=>({
-    id:i.id,name:i.name,kind:i.system.kind,grade:i.system.grade,weight:monster?i.system.weight:equipmentCharge(i.system),loadUnit:monster?"Alto":"Cargas",
-    quantity:i.system.quantity,equipped:i.system.equipped,
-    integrity:i.system.integrity.value,integrityMax:i.system.integrity.max,die:i.system.die,priceVT:i.system.priceVT
+    id:i.id,name:i.name,kind:i.system.kind,grade:i.system.grade,weight:i.system.weight,
+    quantity:i.system.quantity,equipped:i.system.equipped,range:effectiveWeaponRange(s,i.system),
+    integrity:i.system.integrity.value,integrityMax:i.system.integrity.max,die:i.system.die,dieIcon:dieSvg(i.system.die),priceVT:i.system.priceVT
    })),
    selectedBase:d.base?sourceLabel(d.base.group,d.base.key,s):"",
-   selectedAttribute:d.attribute?sourceLabel(d.attribute.group,d.attribute.key,s):"",
+   selectedSecond:d.second?sourceLabel(d.second.group,d.second.key,s):"",
    selectedComplement:d.complement?sourceLabel(d.complement.group,d.complement.key,s):"",
-   selecting:!!d.base&&!d.attribute,preparing:!!d.base&&!!d.attribute&&!this._pending,
+   selecting:!!d.base&&!d.second,preparing:!!d.base&&!!d.second&&!this._editing&&!this._pending,
    hasPending:!!this._pending,isOwner:actor.isOwner,canKeep:!this._busy
   };
   if(ctx.codex.preparing){
-   const item=selectedItem(actor,this._opts),die=item?equippedDie(actor,item,this._opts.mode):0;
-   const plan=buildPool(s,d,{mode:this._opts.mode,contextApproved:this._opts.contextApproved,step:this._opts.step,equipmentDie:die});
-   if(item&&!die){plan.errors.push("Item sem Perícia pertinente, não equipado ou elemento não habilitado.");plan.ok=false;}
-   if(Number(this._opts.fireGrade)>0){
-    if(actor.type!=="character"||this._opts.mode!=="conjuracao"||!s.skills.includes("fogo")){
-     plan.errors.push("Fogo exige a Perícia em Elemento Fogo e conjuração de personagem.");plan.ok=false;
-    }
-    if(!this._opts.fireGradeConfirmed){plan.errors.push("Confirme com o Narrador o Grau e a fonte de Fogo disponíveis.");plan.ok=false;}
-    if(item?.system.kind==="focus"&&String(item.system.element||"").trim()&&!/fogo/i.test(String(item.system.element))){
-     plan.errors.push("Foco de outro elemento não é fonte válida de Fogo; selecione sem foco e valide a fonte ambiental.");plan.ok=false;
-    }
+   const {mode,actionType}=this._opts;
+   const casting=mode==="conjuracao";
+   const item=casting?null:selectedItem(actor,this._opts);
+   const weapon=actionType==="attack"?martialPlan(actor,item,null,this._opts):null;
+   const die=weapon?.die??(item?equippedDie(actor,item,mode):0);
+   const fulminante=actionType==="attack"?martialFulminanteFor(actor,item):"";
+   let firearm,firearmError;
+   if(mode==="armas"&&item?.system.kind==="firearm")try{firearm=firearmPlan(actor,item);}catch(error){firearmError=error.message;}
+   const companionHelp=Boolean(actionType&&companion?.active);
+   const magic=casting?composerView(actor,this._opts,canvas.scene):null;
+   if(magic&&d.second.key!==magic.castingAttribute){
+    d.second={group:"attribute",key:magic.castingAttribute};
+    if(d.complement?.key===d.second.key&&d.complement.group==="attribute")d.complement=null;
    }
-   if(actor.type==="character"&&(health.id==="morto"||s.courage<healthCost+Number(this._opts.extraKeep)+Number(this._opts.step))){
-    plan.errors.push(health.id==="morto"?"Vida zero: não pode agir.":"Coragem insuficiente para atuar em "+healthLabels[health.id]+".");plan.ok=false;
+   if(magic)magic.castingName=sourceLabel("attribute",magic.castingAttribute,s);
+   const stealthAvailable=actionType==="attack"&&item?.system.kind==="weapon"&&die&&canUseTechnique(s,"golpe-furtivo");
+   const potionAvailable=mode==="normal"&&!this._opts.lightHands&&canUseTechnique(s,"pesquisa-avancada-pocoes");
+   const asuraAvailable=actionType==="attack"&&canAsura(s,round,item,available);
+   const buildOptions={mode,actionType,contextApproved:true,equipmentDie:die,firearmDice:firearm?.dice,magicAttribute:magic?.castingAttribute,magicDice:magic&&this._opts.step?magicIntelligenceDice(magic.castingGrade,magic.elevation,true,{npc:s.monsterHumanoidRules}):magic?.castingDice,kineticPair:magic?.castingAttribute==="influencia",currentFulminante:true,ambidextrous:Boolean(this._opts.pairedItemId),fulminante:this._opts.fulminante?fulminante:"",lightHands:this._opts.lightHands,
+    stealthAttack:this._opts.stealthAttack&&stealthAvailable};
+   const rawPlan=buildPool(s,d,buildOptions);
+   const plan=buildPool(s,d,{...buildOptions,step:this._opts.step,stepDieId:this._opts.stepDieId,asuraDieId:this._opts.asuraDieId});
+   if(ctx.codex.health.id==="morto")plan.errors.push("Vida zero: a ficha não pode agir.");
+   const cost=healthCost(actor,ctx.codex.health)+Number(this._opts.step)+(magic?.courage??0)+
+    Number(Boolean(this._opts.asuraDieId))+Number(this._opts.fulminante)+Number(this._opts.companionHelp)+(this._opts.asuraDieId?0:Number(this._opts.extraKeep));
+   try{spendActionResource(actor,cost,game.combat);}catch(error){plan.errors.push(error.message);}
+   if(casting&&castingPending)plan.errors.push("Resolva primeiro a conjuração em preparação.");
+   if(this._opts.equipmentId&&!die){plan.errors.push("Equipamento indisponível para esta ação.");plan.ok=false;}
+   if(firearmError)plan.errors.push(firearmError);
+   if(magic?.errors.length)plan.errors.push(...magic.errors);
+   if(this._opts.asuraDieId&&!asuraAvailable){plan.errors.push("Asura precisa de arma corpo a corpo ou mãos vazias.");plan.ok=false;}
+   const targets=casting&&!actionType?[]:[...game.user.targets];
+   let target=null,targetError="";
+   if(targets.length===1){
+    this._lastTargetId=targets[0].document?.uuid;
+    try{
+     target=await requestRoll(actor,{action:"target",sceneId:canvas.scene?.id,targetIds:targets.map(token=>token.id)});
+    }catch(error){targetError=error.message;}
+   }else if(targets.length>1)targetError="Selecione apenas um alvo para esta ação.";
+   else if(this._targetLost&&(!casting||actionType))targetError="O alvo saiu do mapa. Selecione outro Token.";
+   const martial=actionType==="attack"?martialPlan(actor,item,target,this._opts):null;
+   const projectiles=martial?projectileOptions(actor,item):[];
+   const projectile=martial?projectilePlan(actor,item,this._opts):null;
+   if(martial){
+    plan.errors.push(...martial.errors,...projectile.errors);
+    try{spendActionResource(actor,cost+(martial.declaration.prepaidCost??0)+projectile.prepaidCost,game.combat);}catch(error){plan.errors.push(error.message);}
    }
-   const isShared=d.base.group==="practice"&&d.base.key==="armas_conjuracao",targets=[...game.user.targets];
+   const combined=combinedAction(actor,{options:this._opts,primary:item,magic,selection:d,diceCount:plan.pool.length,spent:cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0)});
+   if(combined?.errors.length)plan.errors.push(...combined.errors);
+   if(targetError)plan.errors.push(targetError);
+   plan.ok=plan.errors.length===0;
    ctx.codex.prepare={
-    isShared,mode:this._opts.mode,modeArmas:this._opts.mode==="armas",modeConjuracao:this._opts.mode==="conjuracao",
-    contextApproved:this._opts.contextApproved,de:this._opts.de,
+    fixedSources:this._opts.lightHands,baseName:sourceLabel(d.base.group,d.base.key,s),secondName:sourceLabel(d.second.group,d.second.key,s),stealthAvailable,stealthAttack:this._opts.stealthAttack,potionAvailable,potionResearch:this._opts.potionResearch,
+    asuraAvailable,asuraOptions:rawPlan.pool.map(x=>({id:x.id,label:sourceLabel(x.group,x.key,s)+" · d"+x.sides,selected:x.id===this._opts.asuraDieId})),
+    actionLabel:this._opts.lightHands?"Mãos Leves":actionType==="spell"?"Conjurar":actionType==="attack"?"Atacar":"Preparar teste",
+    offensive:Boolean(actionType),lockedDiscipline:Boolean((actionType||casting)&&!attributesOnly),
+    repeatedDiscipline:isRepeat(d),canRepeatDisc:(mode==="armas"||Boolean(this._opts.pairedItemId))&&canRepeatDiscipline(s,d.base,d.second)&&(!d.complement||isRepeat(d)),
+    modeArmas:mode==="armas",casting,fulminante,fulminanteActive:this._opts.fulminante,companionHelp,companionActive:this._opts.companionHelp,
+    lockedIntelligence:casting,magic,martial:martial?{...martial,
+     finalLabel:SITUATIONS[martial.condition.situation]?.label,
+     characteristics:martial.characteristics.map(row=>({...row,selected:row.name===this._opts.characteristic}))}:null,
+    combined,canPair:(Boolean(martial)||casting)&&canUseTechnique(s,"maestria-manejo-duplo"),
+    pairedItems:actor.items.filter(owned=>owned.id!==item?.id&&owned.system.equipped&&["weapon","shield"].includes(owned.system.kind))
+     .map(owned=>({id:owned.id,name:owned.name,selected:owned.id===this._opts.pairedItemId})),
+    projectile:projectile?.family?{options:projectiles.map(row=>({...row,
+     value:JSON.stringify([row.id,row.type]),selected:projectile.shot?.itemId===row.id&&projectile.shot?.type===row.type})),
+     canActivate:projectiles.some(row=>row.id===projectile.shot?.itemId&&row.type===projectile.shot?.type&&row.canActivate),
+     activated:this._opts.activateProjectile}:null,
+    de:this._opts.de,manualDamage:this._opts.manualDamage,
+    baseOptions:selectionOptions(s,d,"base",Boolean(actionType)),secondOptions:selectionOptions(s,d,"second",Boolean(actionType)),
+    complementOptions:this._opts.lightHands?[]:selectionOptions(s,d,"complement",Boolean(actionType)),
     situations:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
-    weightEnabled:this._opts.weightEnabled,attackWeight:this._opts.attackWeight,targetWeight:this._opts.targetWeight,
-    attackWeightLeve:this._opts.attackWeight==="leve",attackWeightMedio:this._opts.attackWeight==="medio",attackWeightPesado:this._opts.attackWeight==="pesado",
-    targetWeightLeve:this._opts.targetWeight==="leve",targetWeightMedio:this._opts.targetWeight==="medio",targetWeightPesado:this._opts.targetWeight==="pesado",
-    extraKeep:this._opts.extraKeep,extraZero:Number(this._opts.extraKeep)===0,extraOne:Number(this._opts.extraKeep)===1,extraTwo:Number(this._opts.extraKeep)===2,
-    step:this._opts.step,combatBonus:false,hasCombatSkill:false,
-    fireCanChoose:actor.type==="character"&&this._opts.mode==="conjuracao"&&s.skills.includes("fogo"),
-    fireGrade0:Number(this._opts.fireGrade)===0,fireGrade1:Number(this._opts.fireGrade)===1,fireGrade2:Number(this._opts.fireGrade)===2,
-    fireGrade3:Number(this._opts.fireGrade)===3,fireGradeConfirmed:!!this._opts.fireGradeConfirmed,
-    equipmentOptions:actor.items.filter(i=>i.type==="equipment"&&i.system.equipped&&["weapon","firearm","focus"].includes(i.system.kind))
+    extraKeep:this._opts.extraKeep,extraZero:Number(this._opts.extraKeep)===0,extraOne:Number(this._opts.extraKeep)===1,extraTwo:Number(this._opts.extraKeep)===2,extraThree:Number(this._opts.extraKeep)===3,extraFour:Number(this._opts.extraKeep)===4,extendedKeep:s.threatGrade===6,
+    canReinforce:!casting||canElevateSource(s,d.second),step:this._opts.step,combatBonus:false,hasCombatSkill:false,
+    stepOptions:[d.base,d.second,d.complement].filter(source=>source&&canElevateSource(s,source)&&(!casting||source===d.second))
+     .map(source=>({id:source.group+"."+source.key,label:sourceLabel(source.group,source.key,s)}))
+     .filter((source,index,all)=>all.findIndex(other=>source.id===other.id)===index)
+     .map(source=>({...source,selected:source.id===this._opts.stepDieId})),
+    equipmentOptions:actor.items.filter(i=>i.type==="equipment"&&equippedDie(actor,i,mode))
       .map(i=>({id:i.id,name:i.name,selected:i.id===this._opts.equipmentId})),
-    targetName:targets.length===1?targets[0].actor?.name:"",hasTarget:targets.length===1,inCombat:!!game.combat?.started,
-    canExecute:plan.ok&&actor.isOwner,errors:plan.errors,
-    pool:plan.pool.map(x=>({sides:x.sides,label:sourceLabel(x.group,x.key,s),icon:dieSvg(x.sides)})),
-    poolCount:plan.pool.length,keepNatural:keepLimit(monster?s.threatGrade:s.level,false,monster),
-    keepWithCourage:keepLimit(monster?s.threatGrade:s.level,true,monster)
+    targetName:target?.name??"",targetDE:target?.de??"Reservada",hasTarget:Boolean(target),inCombat:!!game.combat?.started,
+    canExecute:plan.ok&&!targetError&&actor.isOwner&&!actor.getFlag(NS,"creationPending"),errors:plan.errors,
+    pool:plan.pool.map(x=>({sides:x.sides,label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),icon:dieSvg(x.sides)})),
+    effectiveRange:die&&this._opts.mode==="armas"?effectiveWeaponRange(s,item.system):0,
+    poolCount:plan.pool.length,keepNatural:keepForActor(actor,0)
    };
   }
   if(this._pending){
    const p=this._pending,item=selectedItem(actor,p.options);
-   let summary=null;
-   if(p.selected.length)try{
-    summary=resolveRoll(p.dice,p.selected,{...p.options,courage:s.courage,monster,
-     threatGrade:s.threatGrade,weight:situate(p.options),
-     bonusP:bonusP(p.dice,p.selected,p.options)+Number(p.options.health?.p||0),
-     bonusA:Number(p.options.bonusA||0)+Number(p.options.health?.a||0),
-     skillBonusE:Number(p.options.skillBonusE||0)+Number(p.options.health?.e||0),
-     hostile:actor.type==="humanoid"});
+   const symbolsFor=die=>die.symbols??faceSymbols(die.sides,die.face,p.version<4,p.version??7);
+   const markerHTML=die=>faceIcons(symbolsFor(die),isMaximumFace(die,p.version??7));
+   let summary=null,comparisons=[];
+   if(!p.publication)try{
+    if(p.options.privateDefense){
+     const preview=await requestRoll(actor,{action:"preview",id:p.id});
+     summary=preview?.summary;
+     comparisons=preview?.comparisons??[];
+    }else{
+     if(p.selected.length)summary=rollResult(actor,p);
+     comparisons=alternativesFor(actor,p);
+    }
    }catch(e){summary={ok:false,errors:[e.message]};}
+   this._comparisonIds=comparisons.map(option=>option.ids);
+   ctx.codex.comparisons=comparisons
+     .map((x,i)=>({...x,position:i+1,keptDice:x.ids.map(id=>p.dice.find(d=>d.id===id))
+      .filter(Boolean).map(d=>({sides:d.sides,face:d.face,symbolsHTML:markerHTML(d),icon:dieSvg(d.sides)}))}));
+   const declaration=p.options.martial;
+   const propertyNames=declaration?declaration.candidates.filter(name=>name!==declaration.primary):
+    (item?.system.properties??[]).filter(name=>name!=="Barulhenta");
+   const additional=declaration?martialCharacteristicLimit(declaration,summary??{}):2;
+   const mastery=canUseTechnique(s,weaponMastery(item));
+   const extra=p.options.freeExtraKeep?0:Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7));
+   const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.modern?0:p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
+    Number(Boolean(p.options.fulminante))+Number(Boolean(p.options.companionHelp))+extra;
    ctx.codex.pending={
-    dice:p.dice.map(x=>({...x,icon:dieSvg(x.sides),label:sourceLabel(x.group,x.key,s),
-      selected:p.selected.includes(x.id),symbolsText:markerText(x.symbols),symbolsHTML:markerHTML(x.symbols)})),
-    selectedCount:p.selected.length,canFinalize:summary?.ok&&actor.isOwner,summary,errors:summary?.errors||[],
-    de:p.options.de,formula:p.formula,targetName:p.options.targetName||"",hasTarget:!!p.options.targetActorUuid,
+    dice:p.dice.map(x=>({...x,icon:dieSvg(x.sides),label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),
+      selected:p.selected.includes(x.id),symbolsText:markerText(symbolsFor(x)),symbolsHTML:markerHTML(x),maximum:isMaximumFace(x,p.version??7)})),
+    selectedCount:p.selected.length,canFinalize:!this._busy&&actor.isOwner&&(p.publication||summary?.ok),summary,errors:summary?.errors||[],
+    publishing:!!p.publication,targetOptions:(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id}))??[],
+    de:p.options.privateDefense?"Reservada":p.options.de,formula:p.formula,targetName:p.options.targetName||"",hasTarget:!!p.options.targetName,
     critical:summary?.critical||0,
-    fireGrade:Number(p.options.fireGrade||0),
-    properties:(item?.system.properties||[]).map(name=>({name,selected:p.options.characteristic===name,selectedSecond:p.options.secondCharacteristic===name})),
-    hasProperties:!!item?.system.properties?.length,
-    limit:keepLimit(monster?s.threatGrade:s.level,p.options.extraKeep,monster),extraKeep:p.options.extraKeep,
+    properties:propertyNames.map(name=>({name,selected:p.options.characteristic===name,selectedSecond:p.options.secondCharacteristic===name,selectedThird:p.options.thirdCharacteristic===name})),
+    declaration:declaration?.primary,canPickPrimary:!declaration,
+    hasProperties:Boolean(propertyNames.length||declaration?.primary),canSecond:!declaration||additional>=1,
+    canThird:declaration?additional>=2:p.version>=7&&mastery&&summary?.critical,
+    canBlockPiercing:game.user.isGM&&[p.options.characteristic,p.options.secondCharacteristic,p.options.thirdCharacteristic].includes("Perfurante"),
+    piercingBlocked:p.options.piercingBlocked,
+    limit:keepForActor(actor,p.options.extraKeep,p.version??7),extraKeep:p.options.extraKeep,
     cancelP:p.options.cancelP,convertPairs:p.options.convertPairs,
     rawP:summary?.raw?.p||0,rawA:summary?.raw?.a||0,
-    cost:Number(p.options.extraKeep)+Number(p.options.step)+(monster&&game.combat?.started?1:0)+Number(p.options.health?.coragem||0)
+    localCost:usesLocal(actor)?pendingCost:0,courageCost:usesLocal(actor)?0:pendingCost
    };
   }
   return ctx;
  }
- async _onRender(ctx,options){await super._onRender(ctx,options);this.element?.querySelector(".codex-foundry-root")?.addEventListener("change",e=>this._change(e));}
+ _preSyncPartState(partId,newElement,priorElement,state){
+  super._preSyncPartState(partId,newElement,priorElement,state);
+  state.contentScroll=priorElement.closest(".window-content")?.scrollTop;
+  state.openDetails=[...priorElement.querySelectorAll('details[data-sync][open]')].map(el=>el.dataset.sync);
+  this._rollScroll=priorElement.querySelector(".codex-roll-surface")?.scrollTop??0;
+ }
+ _syncPartState(partId,newElement,priorElement,state){
+  super._syncPartState(partId,newElement,priorElement,state);
+  for(const detail of newElement.querySelectorAll('details[data-sync]'))detail.open=state.openDetails?.includes(detail.dataset.sync)??false;
+  this._showSheetState(newElement);
+  const content=newElement.closest(".window-content");
+  if(content&&state.contentScroll!=null)content.scrollTop=state.contentScroll;
+ }
+ async _onRender(ctx,options){
+  await super._onRender(ctx,options);
+  const root=this.element.querySelector(".codex-sheet");
+  root.addEventListener("change",event=>this._change(event));
+  root.addEventListener("input",event=>{
+   if(event.target.matches("[data-shop-quantity]"))this._previewPurchase(event.target.closest("[data-shop-row]"));
+  });
+  root.addEventListener("toggle",event=>{
+   if(event.target.matches?.("[data-shop-row][open]"))this._previewPurchase(event.target);
+  },true);
+  root.addEventListener("keydown",event=>{
+   if(event.key==="Escape"&&this._resource&&event.target.closest(".codex-vitals")){
+    event.stopPropagation();
+    const button=root.querySelector('[data-vital="'+this._resource+'"]');
+    this._selectResource();
+    button?.focus({preventScroll:true});
+   }
+  });
+  this._showSheetState(root);
+  for(const row of root.querySelectorAll("[data-shop-row][open]"))this._previewPurchase(row);
+  if(!this._rollMedia){
+   this._rollMedia=window.matchMedia(desktopRollMedia);
+   this._rollMediaChanged=()=>this._configureRollSurface();
+   this._rollMedia.addEventListener("change",this._rollMediaChanged);
+   this._rollEscape=event=>{
+    if(event.key!=="Escape"||!this.element?.querySelector(".codex-roll-surface:popover-open"))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    CodexCharacterSheet.closeRoll.call(this);
+    this.element.querySelector('[data-action="showRoll"]')?.focus({preventScroll:true});
+   };
+   window.addEventListener("keydown",this._rollEscape,{capture:true});
+   this._rollResize=()=>{
+    const panel=this.element?.querySelector(".codex-roll-surface:popover-open");
+    if(panel)this._positionRollSurface(panel);
+   };
+   window.addEventListener("resize",this._rollResize);
+  }
+  this._configureRollSurface();
+  if(this._sheetPage==="genetic")await this._showGeneticMap();
+  this._targetHooks??=[
+   ["targetToken",Hooks.on("targetToken",(user,token,targeted)=>{
+    if(user.id!==game.user.id||this._pending)return;
+    if(targeted){this._targetLost=false;this._lastTargetId=token.document?.uuid;}
+    else if(token.document?.parent?.tokens.has(token.id)&&this._lastTargetId===token.document.uuid)this._lastTargetId=null;
+    if(this._draft.second)void this.render();
+   })],
+   ["deleteToken",Hooks.on("deleteToken",token=>{
+    if(this._pending||token.uuid!==this._lastTargetId)return;
+    this._targetLost=true;
+    if(this._draft.second)void this.render();
+   })],
+   ["updateCombat",Hooks.on("updateCombat",(combat,changes)=>{
+    if(changes&&castingFor(this.actor)?.combatId===combat.id&&("turn" in changes||"round" in changes))void this.render();
+   })],
+   ["canvasReady",Hooks.on("canvasReady",()=>{
+    this._lastTargetId=null;
+    this._targetLost=false;
+    if(this._draft.second&&!this._pending)void this.render();
+   })],
+  ];
+ }
  async _change(event){
   const el=event.target;
+  if(el.dataset.equipmentFilter){
+   this._equipmentFilters[el.dataset.equipmentFilter]=el.value;
+   this.render();return;
+  }
+  if(el.dataset.itemField){
+   const value=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.dataset.itemField==='properties'?el.value.split(',').map(x=>x.trim()).filter(Boolean):el.value;
+   return this._request({action:'equipment',itemId:el.dataset.id,path:el.dataset.itemField,value});
+  }
   if(el.dataset.field){
-   if(!this.actor.isOwner)return;
-   const fields=["name","system.concept","system.origin","system.virtue","system.personality","system.level","system.xp","system.threatGrade"];
+   if(!this.actor.isOwner||!this._editing)return;
+   const fields=["name","system.concept","system.virtue","system.personality","system.notes","system.abilities","system.leader","system.level","system.xp","system.threatGrade"];
    if(!fields.includes(el.dataset.field))return;
-   let value=el.value;
+   let value=el.type==="checkbox"?el.checked:el.value;
    if(el.dataset.field==="system.level")value=Math.max(1,Math.min(20,Math.floor(Number(value)||1)));
-   if(el.dataset.field==="system.xp")value=Math.max(0,Math.floor(Number(value)||0));
-   if(el.dataset.field==="system.threatGrade")value=Math.max(1,Math.min(6,Math.floor(Number(value)||1)));
+   if(el.dataset.field==="system.xp"){
+    if(!game.user.isGM||this._pending)return;
+    const expectedXP=this.actor.system.xp,delta=el.value!==""?Number(el.value)-expectedXP:NaN;
+    if(delta===0)return;
+    return this._request({action:"adjustXP",delta,expectedXP});
+   }
+   if(el.dataset.field==="system.threatGrade"){
+    value=Math.max(1,Math.min(6,Math.floor(Number(value)||1)));
+    return this._request({action:"grade",value});
+   }
    await this.actor.update({[el.dataset.field]:value});return;
+  }
+  if(el.dataset.magicFocusToggle){
+   const id=el.dataset.magicFocusToggle;
+   if(el.checked)this._opts.magicFocusUse[id]=0;
+   else{
+    delete this._opts.magicFocusUse[id];
+    delete this._opts.magicFocusAcceleration[id];
+   }
+   return this.render();
+  }
+  if(el.dataset.magicMap){
+   const key=el.dataset.magicMap;
+   if(!["magicFocusUse","magicFocusAcceleration","magicConversion"].includes(key))return;
+   this._opts[key][el.dataset.id]=Math.max(0,Math.trunc(el.valueAsNumber)||0);
+   return this.render();
+  }
+  if(el.dataset.magicOffense!==undefined){
+   this._opts.actionType=el.checked?"spell":"";
+   this._opts.de=el.checked?1:0;
+   return this.render();
+  }
+  if(el.hasAttribute("data-projectile-choice")){
+   const [id,type]=el.value?JSON.parse(el.value):["",""];
+   Object.assign(this._opts,{projectileId:id,projectileType:type,activateProjectile:false});
+   return this.render();
   }
   if(el.dataset.rollOption){
    const key=el.dataset.rollOption;if(!Object.hasOwn(this._opts,key))return;
-   this._opts[key]=el.type==="checkbox"?el.checked:el.type==="number"?Number(el.value):key==="extraKeep"?Number(el.value):el.value;
+   this._opts[key]=el.type==="checkbox"?el.checked:el.type==="number"||key==="extraKeep"?Number(el.value):el.value;
+   if(key==="step"&&this._opts.step&&this._opts.mode==="conjuracao")this._opts.stepDieId="attribute."+this._draft.second.key;
    if(key==="de")this._opts.de=Math.max(0,Math.min(30,Number(this._opts.de)||0));
-   if(key==="mode"){this._draft.complement=null;this._opts.contextApproved=false;this._opts.equipmentId="";this._opts.fireGrade=0;this._opts.fireGradeConfirmed=false;}
-   if(key==="fireGrade"){this._opts.fireGrade=Math.max(0,Math.min(3,Number(this._opts.fireGrade)||0));this._opts.fireGradeConfirmed=false;}
+   if(key==="equipmentId"||(key==="step"&&!this._opts.step))this._opts.stepDieId="";
+   if(["equipmentId","stealthAttack"].includes(key))this._opts.asuraDieId="";
+   if(key==="equipmentId"){this._opts.stealthAttack=false;this._opts.fulminante=false;this._opts.characteristic="";this._opts.pairedItemId="";this._opts.projectileId="";this._opts.projectileType="";this._opts.activateProjectile=false;}
    this.render();return;
+  }
+  if(el.dataset.rollSource&&this._draft.second&&!this._pending&&!this._editing&&!this._opts.lightHands){
+   if(this._opts.mode==="conjuracao"&&el.dataset.rollSource==="second")return;
+   const selection=changeRollSource(this.actor.system,this._draft,el.dataset.rollSource,el.value,Boolean(this._opts.actionType));
+   if(selection){this._draft=selection;this._opts.stepDieId="";this._opts.asuraDieId="";await this.render();}
+   return;
   }
   if(el.dataset.pendingOption&&this._pending){
    const key=el.dataset.pendingOption;
-   if(!["cancelP","convertPairs","characteristic","secondCharacteristic"].includes(key))return;
-   this._pending.options[key]=["cancelP","convertPairs"].includes(key)?Math.max(0,Math.floor(Number(el.value)||0)):String(el.value);
-   await this.actor.setFlag(NS,"pendingRoll",this._pending);this.render();
+   const value=key==="piercingBlocked"?el.checked:["cancelP","convertPairs"].includes(key)?Math.max(0,Math.floor(Number(el.value)||0)):String(el.value);
+   await this._request({action:"option",key,value,id:this._pending.id});
   }
  }
- static async chooseSource(event,target){
-  if(this._busy||this._pending)return;
-  const group=target.dataset.group,key=target.dataset.key,valid={attribute:ATTRIBUTES,knowledge:KNOWLEDGES,practice:PRACTICES}[group];
-  if(!valid?.some(x=>x[0]===key))return;
-  const s=this.actor.system,d=this._draft,candidate={group,key};
-  if(s.monsterRules){
-   if(group!=="attribute")return;
-   if(!d.base){this._draft={base:candidate,attribute:null,complement:null};this._opts=defaults();}
-   else if(eq(d.base,candidate)){this._draft=draft();this._opts=defaults();}
-   else if(!d.attribute)d.attribute=candidate;
-   else if(mayComplement(s,d.base,"normal")){d.complement=eq(d.complement,candidate)?null:candidate;this._opts.contextApproved=false;}
-   else {d.attribute=candidate;d.complement=null;}
-   this.render();return;
-  }
-  if(group==="attribute"){
-   if(!d.base){ui.notifications.info("Selecione a Prática ou Conhecimento de base.");return;}
-   d.attribute=eq(d.attribute,candidate)?null:candidate;
-   if(!d.attribute)d.complement=null;
-  }else if(!d.base||!d.attribute){
-   if(eq(d.base,candidate)){this._draft=draft();this._opts=defaults();}
-   else {this._draft={base:candidate,attribute:null,complement:null};this._opts=defaults();this._opts.mode=modeFor(s,candidate);}
-  }else if(eq(d.base,candidate)){this._draft=draft();this._opts=defaults();}
-  else {
-   if(!mayComplement(s,d.base,this._opts.mode)){ui.notifications.warn("Terceira fonte exige habilitação pertinente.");return;}
-   d.complement=eq(d.complement,candidate)?null:candidate;this._opts.contextApproved=false;
-  }
-  this.render();
+ static async purchaseStarter(){
+  if(!this._editing||!this.actor.isOwner||this._pending||this.actor.system.monsterRules||this.actor.system.animalRules)return;
+  const attr=this.element?.querySelector("[data-starter-attr]")?.value;
+  const picked=this.element?.querySelector("[data-starter-training]")?.value||"";
+  const [group,key]=picked.split(":");
+  const plan=starterPurchasePlan(this.actor.system,attr,group,key);
+  if(!plan.ok){ui.notifications.warn(plan.error);return;}
+  if(plan.complete){ui.notifications.info("Compras mínimas atendidas. XP restante livre.");return;}
+  const message="Comprar as capacidades iniciais em falta por "+plan.cost+" XP?\n"+
+   "Um Atributo G1 e um Conhecimento ou Prática G1.\n"+
+   "XP disponível: "+plan.available+" → "+plan.remaining+".";
+  if(!confirm(message))return;
+  await this._request({action:"advance",advance:{kind:"starter",attribute:attr,group,key}});
  }
- static async adjustGrade(event,target){
-  if(!this.actor.isOwner||this._pending)return;
-  const group=target.dataset.group,key=target.dataset.key,delta=Number(target.dataset.delta),valid={attribute:ATTRIBUTES,knowledge:KNOWLEDGES,practice:PRACTICES}[group];
-  if(!valid?.some(x=>x[0]===key)||![-1,1].includes(delta))return;
-  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group],current=Number(this.actor.system[field][key]||0),next=Math.min(6,Math.max(0,current+delta));
-  if(next>current){
-   const scale=group==="attribute"&&!this.actor.system.monsterRules?XP_ATTRIBUTE:XP_TRAINING;
-   if(!canSpendXP(this.actor.system,scale[next]-scale[current])){ui.notifications.warn("XP disponível insuficiente.");return;}
+ _showSheetState(root){
+  for(const panel of root.querySelectorAll("[data-sheet-panel]"))panel.hidden=panel.dataset.sheetPanel!==this._sheetPage;
+  for(const button of root.querySelectorAll(".codex-sheet-tabs [data-page]")){
+   if(button.dataset.page===this._sheetPage)button.setAttribute("aria-current","page");
+   else button.removeAttribute("aria-current");
   }
-  await this.actor.update({["system."+field+"."+key]:next});
+  for(const panel of root.querySelectorAll("[data-inventory-panel]"))panel.hidden=panel.dataset.inventoryPanel!==this._inventoryPage;
+  for(const button of root.querySelectorAll(".codex-inventory-tabs [data-pane]")){
+   if(button.dataset.pane===this._inventoryPage)button.setAttribute("aria-current","page");
+   else button.removeAttribute("aria-current");
+  }
+  this._showResource(root);
+  const host=root.querySelector("[data-genetic-host]");
+  if(host&&this._embeddedDNA?.element&&!host.contains(this._embeddedDNA.element))host.append(this._embeddedDNA.element);
+ }
+ _showResource(root){
+  for(const panel of root.querySelectorAll("[data-vital-panel]"))panel.hidden=panel.dataset.vitalPanel!==this._resource;
+  for(const button of root.querySelectorAll("[data-vital]"))button.setAttribute("aria-expanded",String(button.dataset.vital===this._resource));
+ }
+ _selectResource(vital){
+  this._resource=this._resource===vital?null:vital;
+  this._showResource(this.element.querySelector(".codex-sheet"));
+ }
+ async _selectSheetPage(page){
+  if(!sheetTabs.some(([id])=>id===page)||page==="genetic"&&(!this.actor.isOwner||attributesOnly(this.actor.system)))return;
+  const content=this.element.querySelector(".window-content");
+  if(this._sheetPage!==page){
+   this._scrollPositions.set(this._sheetPage,content.scrollTop);
+   this._sheetPage=page;
+   this._selectResource();
+   this._showSheetState(content);
+   this._configureRollSurface();
+   content.scrollTop=this._scrollPositions.get(page)??0;
+  }
+  if(page==="genetic")await this._showGeneticMap();
+ }
+ async _showGeneticMap(){
+  if(this._embeddedDNA){
+   this._embeddedDNA.refresh();
+   return;
+  }
+  this._embeddingDNA??=import("./dna.mjs").then(({embedCodexDNA})=>
+   embedCodexDNA(this.actor,()=>this.element?.querySelector("[data-genetic-host]")));
+  try{this._embeddedDNA=await this._embeddingDNA;}
+  catch(error){ui.notifications.error("Codex Genético: "+error.message);}
+  finally{this._embeddingDNA=null;}
+ }
+ static async toggleEditing(){
+  if(!this.actor.isOwner||this._busy||this._pending)return;
+  this._editing=!this._editing;
+  this._draft=draft();this._opts=defaults();
+  if(!this._editing&&this._sheetPage==="evolution")await this._selectSheetPage("play");
+  return this.render();
+ }
+ _configureRollSurface(){
+  const panel=this.element?.querySelector(".codex-roll-surface");
+  if(!panel?.querySelector(".codex-roll-prep,.codex-roll-results"))return;
+  if(this._sheetPage!=="play"){
+   // Preserve a posição do rolador quando a ficha mudar de aba.
+   if(panel.matches(":popover-open")){panel.rollIntent=null;panel.hidePopover();}
+   return;
+  }
+  if(!this._rollMedia.matches||typeof panel.showPopover!=="function"){
+   panel.removeAttribute("popover");
+   panel.removeAttribute("role");
+   return;
+  }
+  if(!panel.hasAttribute("popover")){
+   panel.setAttribute("popover","auto");
+   panel.setAttribute("role","dialog");
+   panel.addEventListener("toggle",event=>{
+    if(event.newState==="closed"&&panel.isConnected&&panel.hasAttribute("popover")&&panel.rollIntent===this._rollIntent)this._rollOpen=false;
+   });
+   this._bindRollDrag(panel);
+  }
+  if(this._rollOpen){
+   panel.rollIntent=this._rollIntent;
+   if(!panel.matches(":popover-open"))panel.showPopover();
+   this._positionRollSurface(panel);
+   panel.scrollTop=this._rollScroll??0;
+  }
+ }
+ _positionRollSurface(panel,position=this._rollPosition){
+  const {width,height}=panel.getBoundingClientRect();
+  const anchor=this._rollAnchor;
+  const margin=12,gap=8;
+  const below=anchor&&anchor.bottom+gap+height+margin<=window.innerHeight;
+  const above=anchor&&anchor.top-gap-height>=margin;
+  const left=position?.left??anchor?.left??(window.innerWidth-width)/2;
+  const top=position?.top??(below?anchor.bottom+gap:above?anchor.top-gap-height:(window.innerHeight-height)/2);
+  const clamp=(value,space)=>Math.max(margin,Math.min(value,space-margin));
+  const point={left:clamp(left,window.innerWidth-width),top:clamp(top,window.innerHeight-height)};
+  panel.style.left=point.left+"px";
+  panel.style.top=point.top+"px";
+  if(position)this._rollPosition=point;
+ }
+ _bindRollDrag(panel){
+  const handle=panel.querySelector("[data-roll-drag]");
+  if(!handle||handle.dataset.dragReady)return;
+  handle.dataset.dragReady="true";
+  let drag;
+  handle.addEventListener("pointerdown",event=>{
+   if(event.button!==0||!event.isPrimary||!panel.matches(":popover-open"))return;
+   const bounds=panel.getBoundingClientRect();
+   drag={id:event.pointerId,offsetX:event.clientX-bounds.left,offsetY:event.clientY-bounds.top};
+   handle.setPointerCapture(event.pointerId);
+   handle.classList.add("is-dragging");
+   event.preventDefault();
+  });
+  handle.addEventListener("pointermove",event=>{
+   if(drag?.id!==event.pointerId)return;
+   this._positionRollSurface(panel,{left:event.clientX-drag.offsetX,top:event.clientY-drag.offsetY});
+  });
+  handle.addEventListener("lostpointercapture",()=>{
+   drag=null;
+   handle.classList.remove("is-dragging");
+  });
+  handle.addEventListener("keydown",event=>{
+   const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
+   if(!direction||!panel.matches(":popover-open"))return;
+   event.preventDefault();
+   event.stopPropagation();
+   const {left,top}=panel.getBoundingClientRect();
+   const step=event.shiftKey?40:10;
+   this._positionRollSurface(panel,{left:left+step*direction[0],top:top+step*direction[1]});
+  });
+ }
+ _openRollNear(target){
+  this._rollOpen=true;
+  this._rollIntent=(this._rollIntent??0)+1;
+  this._rollAnchor=target?.getBoundingClientRect()??null;
+  this._rollScroll=0;
+ }
+ static async showRoll(event,target){
+  const near=this._sheetPage==="play"?target:null;
+  if(this._sheetPage!=="play")await this._selectSheetPage("play");
+  this._openRollNear(near);
+  this._configureRollSurface();
+  const panel=this.element?.querySelector(".codex-roll-surface");
+  if(panel?.matches(":popover-open")){
+   if(event?.detail===0)panel.querySelector('[data-action="closeRoll"]')?.focus({preventScroll:true});
+  }else panel?.scrollIntoView({block:"start"});
+ }
+ static closeRoll(){
+  this._rollOpen=false;
+  this.element?.querySelector(".codex-roll-surface:popover-open")?.hidePopover();
+ }
+ static async chooseSource(_event,target){
+  if(this._busy||this._editing)return;
+  if(this._pending){ui.notifications.info("Finalize ou descarte a rolagem pendente antes de escolher novas fontes.");return;}
+  const {group,key}=target.dataset;
+  const list={attribute:ATTRIBUTES,knowledge:KNOWLEDGES,practice:PRACTICES};
+  if(!Object.hasOwn(list,group)||!list[group].some(([id])=>id===key))return;
+  if(this._opts.lightHands){this._opts=defaults();this._draft=draft();}
+  const system=this.actor.system,d=this._draft,candidate={group,key};
+  if(this._opts.actionType){
+   const slot=group==="attribute"?"second":"complement";
+   const next=changeRollSource(system,d,slot,eq(d.complement,candidate)?"":group+":"+key,true);
+   if(next){this._draft=next;this._opts.stepDieId="";this._opts.asuraDieId="";this._openRollNear(target);return this.render();}
+   return;
+  }
+  const present=[d.base,d.second,d.complement].filter(Boolean);
+  const index=present.findIndex(source=>eq(source,candidate));
+  if(index>=0){
+   const rest=present.filter((source,i)=>i!==index&&(!isRepeat(d)||!isDiscipline(candidate)||i!==2));
+   const [base=null,second=null,complement=null]=rest;
+   d.base=base;
+   d.second=second&&!sourcePairError(system,base,second)?second:null;
+   d.complement=d.second?complement:null;
+  }else if(!d.base){
+   if(attributesOnly(system)&&group!=="attribute")return;
+   d.base=candidate;
+  }else if(!d.second){
+   const error=sourcePairError(system,d.base,candidate);
+   if(error){ui.notifications.info(error);return;}
+   d.second=candidate;
+  }else if(!d.complement&&mayComplement(system,d.base,d.second)){
+   if(disciplineNeedsAttribute([d.base,d.second,candidate])){
+    ui.notifications.info("Disciplina deve ser combinada com um Atributo.");
+    return;
+   }
+   d.complement=candidate;
+  }else{
+   ui.notifications.info(d.complement?"Retire uma fonte para escolher outra.":"As duas fontes desta ação estão selecionadas.");
+   return;
+  }
+  this._opts.stepDieId="";
+  if(d.second)this._openRollNear(target);
+  else this._rollOpen=false;
+  return this.render();
+ }
+ static async repeatDiscipline(){
+  if(this._busy||this._pending||this._editing)return;
+  const d=this._draft;
+  if(!d.second||!canRepeatDiscipline(this.actor.system,d.base,d.second))return;
+  if(d.complement&&!isRepeat(d))return;
+  d.complement=isRepeat(d)?null:[d.base,d.second].find(isDiscipline);
+  if(d.complement&&this._opts.mode!=="armas"&&!this._opts.pairedItemId){
+   this._opts.mode="armas";
+   this._opts.equipmentId="";
+  }
+  this._opts.stepDieId="";
+  return this.render();
+ }
+ static adjustGrade(_event,target){
+  if(!this._editing||!this.actor.isOwner||this._pending)return;
+  const {group,key,delta,grade}=target.dataset;
+  return this._request({action:"advance",advance:{kind:"grade",group,key,delta:Number(delta),expectedGrade:Number(grade)}});
  }
  static async adjustResource(event,target){
   if(!this.actor.isOwner)return;
   const field=target.dataset.resource,delta=Number(target.dataset.delta),s=this.actor.system;
   const caps={"system.life.value":lifeMax(s),"system.courage":maxCourage(s.level)};
   if(!(field in caps)||![-1,1].includes(delta))return;
-  const current=field==="system.life.value"?s.life.value:s.courage;
-  await this.actor.update({[field]:Math.max(0,Math.min(caps[field],current+delta))});
+  return this._request({action:'resource',field,delta});
  }
- static async toggleSkill(event,target){
-  if(!this.actor.isOwner||this._pending||this.actor.system.monsterRules)return;
-  const id=target.dataset.key,entry=SKILLS.find(x=>x.id===id);if(!entry)return;
-  const list=[...this.actor.system.skills],index=list.indexOf(id);
-  if(index>=0)list.splice(index,1);
-  else{
-   if(!skillPrerequisite(this.actor.system,id)){ui.notifications.warn("Pré-requisito da Perícia não atendido.");return;}
-   if(!canSpendXP(this.actor.system,entry.cost)){ui.notifications.warn("XP insuficiente.");return;}
-   list.push(id);
-  }
-  await this.actor.update({"system.skills":list});
- }
- static clearDraft(){if(this._pending)return;this._draft=draft();this._opts=defaults();this.render();}
- static async executeRoll(){
-  if(this._busy||this._pending||!this.actor.isOwner)return;
+ static clearDraft(){if(this._pending)return;this._draft=draft();this._opts=defaults();this._rollOpen=false;this.render();}
+ async _request(request){
+  if(this._busy||!this.actor.isOwner)return;
   this._busy=true;
   try{
-   const s=this.actor.system,opts={...this._opts},item=selectedItem(this.actor,opts),die=item?equippedDie(this.actor,item,opts.mode):0;
-   if(item&&!die)throw Error("Equipamento não habilitado por Perícia/elemento.");
-   opts.health=this.actor.type==="character"?healthByLife(s,Math.max(0,Math.min(lifeMax(s),Number(s.life.value)||0))):null;
-   if(opts.health?.id==="morto")throw Error("Vida zero: personagem não pode agir.");
-   const fireGrade=Number(opts.fireGrade||0);
-   if(fireGrade){
-    if(this.actor.type!=="character"||opts.mode!=="conjuracao"||!s.skills.includes("fogo")||fireActivationCourage(fireGrade,true)===null)
-     throw Error("Fogo exige Perícia, modo Conjuração e Grau G1, G2 ou G3 válido.");
-    if(!opts.fireGradeConfirmed)throw Error("Confirme o Grau e a fonte elemental de Fogo com o Narrador.");
-    if(item?.system.kind==="focus"&&String(item.system.element||"").trim()&&!/fogo/i.test(String(item.system.element)))
-     throw Error("Foco equipado de outro elemento não é foco de Fogo. Declare conjuração sem foco e confirme a fonte ambiental.");
+   const response=await requestRoll(this.actor,request);
+   if(request.action==='transform'){this._draft=draft();this._opts={...defaults(),de:this._opts.de};}
+   if(request.action==="start"&&response?.started){
+    this._draft=draft();
+    this._opts=defaults();
+    this._rollScroll=0;
+    void showCodexDice(foundry.dice.Roll.fromData(response.roll));
    }
-   const cost=Number(opts.extraKeep)+Number(opts.step)+(this.actor.type!=="character"&&game.combat?.started?1:0)+Number(opts.health?.coragem||0);
-   if((this.actor.type!=="character"?s.pavorLocal:s.courage)<cost)throw Error(this.actor.type!=="character"?"Pavor local insuficiente.":"Coragem insuficiente.");
-   const targets=[...game.user.targets];if(targets.length>1)throw Error("Selecione no máximo um alvo.");
-   if(game.combat?.started&&targets.length&&targets[0].actor){
-    const target=targets[0].actor;opts.targetActorUuid=target.uuid;opts.targetName=target.name;opts.targetType=target.type;
-    opts.de=defenseDE(target);
-   }
-   opts.noisy=!!item?.system.properties?.includes("Barulhenta");
-   const plan=buildPool(s,this._draft,{mode:opts.mode,contextApproved:opts.contextApproved,step:opts.step,equipmentDie:die});
-   if(!plan.ok)throw Error(plan.errors.join(" "));
-   const result=await rollPool(plan.pool),pending={version:2,id:crypto.randomUUID(),created:Date.now(),
-    base:this._draft.base,attribute:this._draft.attribute,complement:this._draft.complement,
-    formula:result.formula,dice:result.dice,selected:[],options:opts};
-   await this.actor.setFlag(NS,"pendingRoll",pending);
-   this._pending=pending;this._draft=draft();this._opts=defaults();this.render();
   }catch(e){ui.notifications.error("Codex: "+e.message);}
-  finally{this._busy=false;}
- }
- static async toggleKept(event,target){
-  if(!this.actor.isOwner||!this._pending||this._busy)return;
-  const id=target.dataset.id,p=this._pending,s=this.actor.system;
-  if(!p.dice.some(x=>x.id===id))return;
-  const chosen=new Set(p.selected);
-  if(chosen.has(id))chosen.delete(id);
-  else{
-   if(chosen.size>=keepLimit(s.monsterRules?s.threatGrade:s.level,p.options.extraKeep,s.monsterRules)){ui.notifications.warn("Limite de retenção.");return;}
-   chosen.add(id);
+  finally{
+   this._busy=false;
+   this.render();
   }
-  p.selected=[...chosen];p.options.cancelP=0;p.options.convertPairs=0;
-  await this.actor.setFlag(NS,"pendingRoll",p);this.render();
  }
- static async finalizeRoll(){
-  if(this._busy||!this._pending||!this.actor.isOwner)return;
-  this._busy=true;
-  try{
-   const p=this._pending,s=this.actor.system,item=selectedItem(this.actor,p.options);
-   const result=resolveRoll(p.dice,p.selected,{...p.options,courage:s.courage,monster:s.monsterRules,threatGrade:s.threatGrade,
-    weight:situate(p.options),
-    bonusP:bonusP(p.dice,p.selected,p.options)+Number(p.options.health?.p||0),
-    bonusA:Number(p.options.bonusA||0)+Number(p.options.health?.a||0),
-    skillBonusE:Number(p.options.skillBonusE||0)+Number(p.options.health?.e||0),
-    hostile:this.actor.type==="humanoid"});
-   if(!result.ok)throw Error(result.errors.join(" "));
-   let cost=Number(p.options.extraKeep)+Number(p.options.step)+(this.actor.type!=="character"&&game.combat?.started?1:0)+Number(p.options.health?.coragem||0);
-   const fireGrade=Number(p.options.fireGrade||0),fireCost=fireGrade?fireActivationCourage(fireGrade,s.skills.includes("fogo")):null;
-   if(fireGrade&&(this.actor.type!=="character"||p.options.mode!=="conjuracao"||!p.options.fireGradeConfirmed||fireCost===null))
-    throw Error("Conjuração de Fogo pendente não possui confirmação válida de Grau e fonte.");
-   if(fireGrade&&item?.system.kind==="focus"&&String(item.system.element||"").trim()&&!/fogo/i.test(String(item.system.element)))
-    throw Error("Foco de outro elemento não habilita Fogo.");
-   if(result.success&&fireGrade)cost+=fireCost;
-   const available=item?.system.properties||[],first=p.options.characteristic||"",second=p.options.secondCharacteristic||"",active=[];
-   if(result.success&&first){
-    if(!available.includes(first))throw Error("Característica não pertence à arma.");
-    active.push(first);
-    if(second){
-     if(!result.critical||!available.includes(second)||first===second)throw Error("Segunda característica exige crítico e opção distinta.");
-     active.push(second);
-    }
-    const activations=result.critical?(second?1:0):1;
-    // O custo da propriedade Elemental de Fogo é o do Grau declarado,
-    // não uma segunda Coragem de característica paga.
-    const paidFeature=result.critical?second:first;
-    const fireElemental=paidFeature==="Elemental"&&fireGrade>0&&p.options.mode==="conjuracao"&&
-     item?.system.kind==="focus"&&/fogo/i.test(String(item.system.element||""))&&s.skills.includes("fogo");
-    if(activations&&!fireElemental){
-     if(this.actor.type!=="character")throw Error("Custo de característica paga por adversários ainda PENDENTE; execute a característica manualmente.");
-     cost+=characteristicActivationPayment().courage;
-    }
-   }
-   if(item?.system.kind==="focus"&&/fogo/i.test(String(item.system.element||""))&&s.skills.includes("fogo")&&
-    p.options.mode==="conjuracao"&&[first,second].includes("Elemental")&&!fireGrade)
-    throw Error("Selecione o Grau de Fogo para aplicar o custo correto da propriedade Elemental.");
-   if(cost>(this.actor.type!=="character"?s.pavorLocal:s.courage))throw Error("Recurso insuficiente após ativação.");
-   const kept=p.dice.filter(x=>p.selected.includes(x.id));
-   const detail=kept.map(x=>'<li>d'+x.sides+': face '+x.face+' → '+escapeHTML(markerText(x.symbols))+'</li>').join("");
-   const mode=p.options.mode==="conjuracao"?"Conjuração":p.options.mode==="armas"?"Armas":sourceLabel(p.base.group,p.base.key,s);
-   const text='<div class="codex-chat-result"><h3>Codex RPG · '+escapeHTML(mode)+' · '+escapeHTML(result.outcome)+'</h3>'+
-    '<p><strong>Composição:</strong> '+escapeHTML(sourceLabel(p.base.group,p.base.key,s))+' + '+escapeHTML(sourceLabel(p.attribute.group,p.attribute.key,s))+'</p>'+
-    (item?'<p><strong>Equipamento:</strong> '+escapeHTML(item.name)+'</p>':'')+
-    (p.options.targetName?'<p><strong>Alvo:</strong> '+escapeHTML(p.options.targetName)+'</p>':'')+
-    '<p><strong>DE:</strong> '+result.reached+' / '+result.de+'</p>'+
-    '<p>ᛋ '+result.e+' · ᚨ '+result.aRemaining+' · ᚦ '+result.p+'</p>'+
-    (result.critical?'<p><strong>CRÍTICO:</strong> '+result.critical+' dados mantidos na face crítica (automático).</p>':'')+
-    (fireGrade?'<p><strong>Fogo G'+fireGrade+':</strong> '+(fireCost===0?'ativação-base gratuita':'1 Coragem por elevação a G3')+' (grau e fonte confirmados com Narrador).</p>':'')+
-    (active.length?'<p><strong>Características escolhidas:</strong> '+active.map(escapeHTML).join(" + ")+'</p>':'')+
-    '<p><strong>Dano básico:</strong> '+result.damage+' (proteção e aplicação de condições: adjudicação)</p>'+
-    '<p><small>Custo bruto '+cost+(this.actor.type!=='character'?' Pavor local':' Coragem')+'. Crítico recupera Coragem até o teto atual.</small></p><ul>'+detail+'</ul></div>';
-   if(this.actor.type!=="character")await this.actor.update({"system.pavorLocal":s.pavorLocal-cost});
-   else await this.actor.update({"system.courage":Math.max(0,Math.min(maxCourage(s.level),s.courage-cost+result.criticalRefundCourage))});
-   await ChatMessage.create({user:game.user.id,speaker:ChatMessage.getSpeaker({actor:this.actor}),content:text,
-    flags:{[NS]:{rollId:p.id,result:{...result,selected:undefined},dice:p.dice,kept:p.selected,
-     transfer:game.combat?.started&&(p.options.targetActorUuid||result.monsterCriticalPavor)?{
-      actorId:this.actor.id,targetUuid:p.options.targetActorUuid,targetType:p.options.targetType,
-      p:result.p,monsterCriticalPavor:result.monsterCriticalPavor
-     }:null}}});
-   await this.actor.unsetFlag(NS,"pendingRoll");this._pending=null;this.render();
-  }catch(e){ui.notifications.error("Codex: "+e.message);}
-  finally{this._busy=false;}
+ static executeRoll(){
+  if(this._pending||this._editing||(this._targetLost&&!game.user.targets.size&&(this._opts.mode!=="conjuracao"||this._opts.actionType)))return;
+  return this._request({
+   action:"start",selection:this._draft,options:{...this._opts,contextApproved:true},
+   sceneId:canvas.scene?.id,targetIds:this._opts.mode==="conjuracao"&&!this._opts.actionType?[]:[...game.user.targets].map(token=>token.id)
+  });
+ }
+ static async discardRoll(){
+  const pending=this._pending;
+  if(!this.actor.isOwner||!pending||pending.publication||this._busy)return;
+  const accepted=await foundry.applications.api.DialogV2.confirm({
+   window:{title:"Descartar rolagem"},content:"As faces serão descartadas. A Coragem já paga pelo reforço permanece gasta.",rejectClose:false
+  });
+  if(accepted)await this._request({action:"discard",id:pending.id});
+ }
+ static toggleKept(_event,target){
+  const p=this._pending;
+  if(!p||p.publication)return;
+  const id=target.dataset.id;
+  const ids=p.selected.includes(id)?p.selected.filter(kept=>kept!==id):[...p.selected,id];
+  return this._request({action:"keep",id:p.id,ids});
+ }
+ static applyComparison(_event,target){
+  const p=this._pending;
+  if(!p||p.publication)return;
+  const ids=this._comparisonIds?.[Number(target.dataset.index)];
+  if(ids)return this._request({action:"keep",id:p.id,ids});
+ }
+ static finalizeRoll(){
+  if(this._pending)return this._request({action:"finish",id:this._pending.id});
  }
  static async addEquipment(){
-  if(!this.actor.isOwner)return;
-  await this.actor.createEmbeddedDocuments("Item",[{name:"Novo Equipamento",type:"equipment",system:{kind:"weapon",category:"leve",grade:1}}]);
+  if(!this._editing||!this.actor.isOwner)return;
+  return createCodexItem(this.actor);
+ }
+ static async transform(){
+  if(this._busy||this._pending||this._editing)return;
+  if(this.actor.system.transformation?.kind)return this._request({action:'transform',revert:true});
+  const chosen=await foundry.applications.api.DialogV2.prompt({window:{title:'Transformação Druídica'},
+   content:'<label>Forma<select name="size"><option value="pequena">Pequena · 0 Coragem · 1 Atributo</option><option value="media">Média · 1 Coragem · 2 Atributos</option><option value="grande">Grande · 1 Coragem · 3 Atributos</option></select></label><p>Aprimoramento aprovado: 2d6+1d10 → 2d10+1d12. Outras composições e o ganho de Vida por Vigor exigem adjudicação.</p>'+ATTRIBUTES.map(([id,name])=>'<label><input type="checkbox" name="attributes" value="'+id+'">'+name+'</label>').join(''),
+   ok:{label:'Transformar',callback:(_event,button)=>({size:button.form.elements.size.value,attributes:[...button.form.querySelectorAll('[name="attributes"]:checked')].map(input=>input.value)})},rejectClose:false});
+  if(chosen)return this._request({action:'transform',...chosen});
+ }
+ _previewPurchase(row){
+  const output=row.querySelector("[data-shop-preview]");
+  if(!output)return;
+  try{
+   const button=row.querySelector('[data-action="buyEquipment"]');
+   const quantity=row.querySelector("[data-shop-quantity]").valueAsNumber;
+   const {load}=purchasePlan(this.actor,{id:"preview-purchase",name:button.dataset.name,quantity});
+   renderPurchasePreview(output,load);
+  }catch(error){renderPurchasePreview(output,null,error.message);}
+ }
+ static async buyEquipment(_event,target){
+  if(this._buying||this._busy||this._pending||!this.actor.isOwner)return;
+  this._buying=true;
+  try{
+   const quantity=target.closest("[data-shop-row]").querySelector("[data-shop-quantity]").valueAsNumber;
+   const request={action:"purchase",id:crypto.randomUUID(),name:target.dataset.name,quantity};
+   const quote=purchasePlan(this.actor,request);
+   if(await confirmPurchase(quote))await this._request({...request,expectedLoad:JSON.stringify(quote.load)});
+  }catch(error){ui.notifications.warn(error.message);}
+  finally{this._buying=false;}
+ }
+ static lightHands(_event,target){
+  if(!this.actor.isOwner||this._editing||this._pending||!canUseTechnique(this.actor.system,"maos-leves"))return;
+  this._draft={base:{group:"practice",key:"armas_conjuracao"},second:{group:"practice",key:"furtividade"},complement:null};
+  this._opts={...defaults(),de:this._opts.de,lightHands:true};
+  this._openRollNear(target);return this.render();
+ }
+ static prepareAction(_event,target){return this._prepareCombat(target.dataset.kind,target);}
+ static prepareEquipment(_event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  return this._prepareCombat(item?.system.kind==="focus"?"spell":"attack",target,target.dataset.id);
+ }
+ async _prepareCombat(actionType,target,equipmentId=""){
+  if(!this.actor.isOwner||!["attack","spell"].includes(actionType))return;
+  if(this._editing){ui.notifications.warn('Conclua a edição antes de rolar.');return;}
+  if(this._busy||this._pending||pendingRollFor(this.actor)){ui.notifications.warn('Finalize a rolagem pendente.');return;}
+  try{
+   const near=this._sheetPage==="play"?target:null;
+   if(this._sheetPage!=="play")await this._selectSheetPage("play");
+   this._draft=prepareCombatAction(this.actor,actionType,this._draft,equipmentId);
+   this._opts={...defaults(),de:this._opts.de,actionType,mode:actionType==="spell"?"conjuracao":"armas",equipmentId};
+   if(actionType==="spell"){
+    const item=this.actor.items.get(equipmentId);
+    const active=activeElements(this.actor.system);
+    this._opts.magicElement=active.some(([id])=>id===focusElement(item))?focusElement(item):active[0]?.[0]??"";
+    if(item)this._opts.magicFocusUse[equipmentId]=0;
+    this._opts.equipmentId="";
+    this._opts.actionType="";
+    this._opts.de=0;
+   }
+   this._openRollNear(near);
+   await this.render();
+   if(!this._rollMedia.matches)this.element?.querySelector(".codex-roll-prep")?.scrollIntoView({block:"start"});
+  }catch(error){ui.notifications.warn(error.message);}
+ }
+ static async cravarEquipment(_event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  if(item?.system.kind!=='shield'||this._busy||this._pending)return;
+  const hits=Number(target.closest('details').querySelector('[data-cravar-hits]').value);
+  if(!Number.isInteger(hits)||hits<1)return;
+  const accepted=await foundry.applications.api.DialogV2.confirm({window:{title:'Cravar no escudo'},content:'Aplicar −'+hits+' Integridade após acerto e ativação de Cravar? A consequência de Integridade zero exige adjudicação.',rejectClose:false});
+  if(accepted)return this._request({action:'equipment',itemId:item.id,path:'integrity.value',value:Math.max(0,item.system.integrity.value-hits)});
  }
  static async addCatalogEquipment(){
-  if(!this.actor.isOwner)return;
+  if(!this._editing||!this.actor.isOwner)return;
   const n=Number(this.element?.querySelector("[data-catalog-choice]")?.value),row=G1_CATALOG[n];
-  if(!row||row.status==="PENDENTE")return;
+  if(!row)return;
   const {name,...system}=structuredClone(row);
+  const projected=carriedWeight(this.actor)+itemLoad({name,type:'equipment',system},this.actor.system),
+    capacity=loadCapacity(this.actor.system);
+  if(loadStatus(this.actor.system,projected).overloaded)
+   ui.notifications.warn("ATENÇÃO: "+name+" excederá a capacidade de carga ("+projected.toFixed(3)+" / "+capacity+
+    " Carga).");
   await this.actor.createEmbeddedDocuments("Item",[{name,type:"equipment",system}]);
  }
- static async openEquipment(event,target){this.actor.items.get(target.dataset.id)?.sheet.render({force:true});}
+ static async openEquipment(event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  if(item&&this.actor.isOwner&&(this._editing||target.dataset.projectiles==="true")){
+   item.sheet.render({force:true});
+  }
+ }
  static async toggleEquip(event,target){
   const item=this.actor.items.get(target.dataset.id);
-  if(item&&this.actor.isOwner)await item.update({"system.equipped":!item.system.equipped});
+  if(!item||!this.actor.isOwner)return;
+  return this._request({action:"equipment",itemId:item.id,path:"equipped",value:!item.system.equipped});
  }
  static async adjustIntegrity(event,target){
   const item=this.actor.items.get(target.dataset.id),delta=Number(target.dataset.delta);
@@ -365,14 +912,43 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  }
  static async removeEquipment(event,target){
   const item=this.actor.items.get(target.dataset.id);
-  if(item&&this.actor.isOwner&&confirm('Excluir "'+item.name+'"?'))await item.delete();
+  if(item&&this._editing&&this.actor.isOwner&&confirm('Excluir "'+item.name+'"?'))await item.delete();
  }
- static openPavorPanel(){if(game.user.isGM)new CodexPavorPanel().render({force:true});}
+ static async editPortrait(){
+  if(!this._editing||!this.actor.isOwner)return;
+  const picker=new foundry.applications.apps.FilePicker.implementation({
+   type:"image",current:this.actor.img,document:this.actor,
+   callback:img=>this.actor.update({img})
+  });
+  await picker.browse();
+ }
  static async adjustPavor(event,target){
   if(!game.user.isGM)return;
   const delta=Number(target.dataset.delta),s=this.actor.system;
   if(Math.abs(delta)!==1)return;
   await this.actor.update({"system.pavorLocal":Math.max(0,Math.min(monsterCap(s.threatGrade),s.pavorLocal+delta))});
  }
- async close(options={}){this._draft=draft();this._opts=defaults();return super.close(options);}
+ async close(options={}){
+  await (this._embeddedDNA??await this._embeddingDNA?.catch(()=>null))?.close();
+  this._embeddedDNA=null;
+  this._sheetPage="play";
+  this._inventoryPage="bag";
+  this._resource=null;
+  this._scrollPositions.clear();
+  this._draft=draft();
+  this._opts=defaults();
+  this._editing=false;
+  this._lastTargetId=null;
+  this._targetLost=false;
+  this._rollMedia?.removeEventListener("change",this._rollMediaChanged);
+  window.removeEventListener("keydown",this._rollEscape,{capture:true});
+  window.removeEventListener("resize",this._rollResize);
+  this._rollMedia=null;
+  this._rollOpen=false;
+  this._rollAnchor=null;
+  this._rollPosition=null;
+  for(const [event,id] of this._targetHooks??[])Hooks.off(event,id);
+  this._targetHooks=null;
+  return super.close(options);
+ }
 }

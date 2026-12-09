@@ -3,6 +3,7 @@
    <img class="codex-logo" src="systems/codex-rpg-foundry/assets/codex-logo.svg" alt="">
    <div><span class="codex-overline">CODEX RPG · EQUIPAMENTO</span><strong>Equipar não altera as regras sem habilitação.</strong></div>
  </div>
+ {{#if equipment.canMigrateArmor}}<button type="button" data-action="migrateArmor">Atualizar Integridade G1 (SRD v0.44)</button>{{/if}}
  <div class="codex-item-form">
   <label>Nome<input type="text" value="{{equipment.name}}" data-field="name"></label>
   <label>Tipo<select data-field="system.kind">{{#each equipment.types}}
@@ -13,26 +14,49 @@
 <option value="medio" {{#if equipment.categoryMedio}}selected{{/if}}>Média</option>
 <option value="pesado" {{#if equipment.categoryPesado}}selected{{/if}}>Pesada</option>
 <option value="muito-leve" {{#if equipment.categoryMuitoLeve}}selected{{/if}}>Muito Leve</option>
-<option value="muito-pesado" {{#if equipment.categoryMuitoPesado}}selected{{/if}}>Muito Pesado</option>
+<option value="muito-pesado" {{#if equipment.categoryMuitoPesado}}selected{{/if}}>Muito Pesada</option>
+<option value="pendente" {{#if equipment.categoryPending}}selected{{/if}}>Pendente</option>
 </select></label>
-<label>Dado adicional (0/6/10/12)<input type="number" min="0" step="1" value="{{equipment.die}}" data-field="system.die"></label>
+<label>Dado adicional (0/6/10/12) {{#if equipment.dieIcon}}<span class="codex-small-die">{{{equipment.dieIcon}}}<b>d{{equipment.die}}</b></span>{{/if}}<input type="number" min="0" step="1" value="{{equipment.die}}" data-field="system.die"></label>
 <label>Alcance normal (m)<input type="number" min="0" value="{{equipment.range}}" data-field="system.range"></label>
-<label>Preço (VT)<input type="number" min="0" value="{{equipment.priceVT}}" data-field="system.priceVT"></label>
+{{#if equipment.pricePending}}<p>Preço pendente no catálogo.</p>{{else}}<label>Preço (VT)<input type="number" min="0" value="{{equipment.priceVT}}" data-field="system.priceVT"></label>{{/if}}
 <label>Grau<input type="number" min="0" max="7" step="1" value="{{equipment.grade}}" data-field="system.grade"></label>
-  <label>Carga por unidade (humanoides)<input type="number" value="{{equipment.charge}}" readonly></label>
-  <label>Peso legado (criaturas)<input type="number" min="0" step="0.125" value="{{equipment.weight}}" data-field="system.weight"></label>
+  <label>Peso (unidades Alto)<input type="number" min="0" step="0.125" value="{{equipment.weight}}" data-field="system.weight"></label>
   <label>Quantidade<input type="number" min="1" step="1" value="{{equipment.quantity}}" data-field="system.quantity"></label>
   <label class="codex-check"><input type="checkbox" data-field="system.equipped" {{#if equipment.equipped}}checked{{/if}}> Equipado</label>
   <label>Integridade atual<input type="number" min="0" step="1" value="{{equipment.integrity}}" data-field="system.integrity.value"></label>
   <label>Integridade máxima<input type="number" min="0" step="1" value="{{equipment.integrityMax}}" data-field="system.integrity.max"></label>
   <label>Durabilidade atual<input type="number" min="0" value="{{equipment.durability}}" data-field="system.durability.value"></label>
 <label>Durabilidade máxima<input type="number" min="0" value="{{equipment.durabilityMax}}" data-field="system.durability.max"></label>
+{{#if equipment.isFocus}}
+<label>Mana Elemental disponível ({{equipment.focus.available}}/{{equipment.focus.max}})
+  <input type="number" min="0" max="{{equipment.focus.ceiling}}" step="1" value="{{equipment.focus.available}}" data-field="system.focusCharges">
+  {{#if equipment.focus.held}}<small>{{equipment.focus.held}} em concentração</small>{{/if}}
+</label>
+{{/if}}
 <label>Elemento (foco/magia)<input type="text" value="{{equipment.element}}" data-field="system.element"></label>
 <label>Características (separadas por vírgula)<input type="text" value="{{equipment.properties}}" data-field="system.properties"></label>
+{{#if equipment.projectiles}}
+<fieldset class="codex-wide">
+ <legend>Projéteis · {{equipment.projectiles.count}}/{{equipment.projectiles.capacity}}</legend>
+ {{#if equipment.projectiles.container}}<label class="codex-check"><input type="checkbox" data-field="system.position" {{#if equipment.projectiles.quick}}checked{{/if}}> Acesso rápido</label>{{/if}}
+ {{#if equipment.projectiles.needsTypes}}<p>Distribua o saldo registrado entre os tipos de projétil.</p>{{/if}}
+ {{#each equipment.projectiles.types}}
+  <label>{{this.type}}<input type="number" min="0" max="{{@root.equipment.projectiles.capacity}}" step="1" value="{{this.count}}" data-projectile-type="{{this.type}}"></label>
+ {{/each}}
+ <button type="button" data-projectile-task="save">Registrar quantidades</button>
+ {{#if equipment.projectiles.loads}}
+  <label>Transferir do lote<select data-projectile-source>{{#each equipment.projectiles.loads}}<option value="{{this.value}}">{{this.label}}</option>{{/each}}</select></label>
+  <label>Quantidade a transferir<input type="number" min="1" step="1" value="1" data-projectile-count></label>
+  <button type="button" data-projectile-task="load">Transferir projéteis</button>
+ {{/if}}
+</fieldset>
+{{else}}
 <label>Munição atual<input type="number" min="0" value="{{equipment.ammo.value}}" data-field="system.ammo.value"></label>
 <label>Capacidade de munição<input type="number" min="0" value="{{equipment.ammo.max}}" data-field="system.ammo.max"></label>
 <label>Tempo de Recarga (a definir)<input type="number" min="0" value="{{equipment.ammo.reload}}" data-field="system.ammo.reload"></label>
 <label>Cartucho / calibre<input type="text" value="{{equipment.ammo.cartucho}}" data-field="system.ammo.cartucho"></label>
+{{/if}}
 <label class="codex-wide">Descrição / propriedades<textarea rows="5" data-field="system.description">{{equipment.description}}</textarea></label>
  </div>
  <p class="codex-tip">Catálogo G1 possui hipóteses de preço, alcance e Integridade para playtest; não equivale a aprovação definitiva. Ajustes são registrados no documento Item; não há bônus automático por equipar.</p>

@@ -1,0 +1,4128 @@
+{
+  "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+  "active": "SRD Playtest Nível 1 v1.0",
+  "skills": [
+    {
+      "id": "dominio-psiquico",
+      "name": "Domínio Psíquico",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 0,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "",
+      "currentDescription": "Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",
+      "automation": "manual"
+    },
+    {
+      "id": "explosao-runica",
+      "name": "Explosão Rúnica",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 0,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "",
+      "currentDescription": "Ativa racial gratuita. Pague 2 Coragens ao declarar; invista toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do teto de 5 por turno, respeitando os limites de dados. Focos aceleram conforme as regras normais. Ignore Desvantagens externas, exceto as do estado de Vida. Raio mínimo 5 m centrado no conjurador, ampliável pela magia. DE acumulada progressiva, principal prioritário, cada formação contada uma vez. Dano integral dos Êxitos e metade do Temor válido em todos os atingidos e no conjurador (sem comparar a própria DE). Proteções e Vida resolvidas individualmente; se não instantânea, alvos podem Antecipar com escudos. Resolução manual.",
+      "automation": "manual"
+    },
+    {
+      "id": "saque-rapido",
+      "name": "Saque Rápido",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "a:agilidade:2",
+          "a:destreza:1",
+          "p:armas_conjuracao:2"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Desvantagem Extrema (−2E). A carga física permanece.",
+      "automation": "manual"
+    },
+    {
+      "id": "pericia-em-instrumentos",
+      "name": "Perícia em Instrumentos",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "Meio instrumental para habilidades do Bardo. Efeitos próprios e XP pendentes.",
+      "currentDescription": "Meio instrumental para habilidades do Bardo. Efeitos próprios e XP pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-em-apresentacao",
+      "name": "Maestria em Apresentação",
+      "state": "EXPERIMENTAL",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:apresentacao:4",
+          "a:influencia:4",
+          "a:destreza:4",
+          "s:apresentacao-avancada",
+          "s:pericia-em-instrumentos"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:apresentacao:4",
+          "a:influencia:4",
+          "a:destreza:4",
+          "s:apresentacao-avancada",
+          "s:pericia-em-instrumentos"
+        ]
+      ],
+      "previousDescription": "EXPERIMENTAL — Perícia ÚNICA do Bardo. Requer Apresentação 4, Influência 4, Destreza 4, Apresentação Avançada e Perícia em Instrumentos. Gera até 3A musicais totais de apoio, distribuídos conforme a DE de cada aliado. Repertório interno: Inspiração 3A→1 Coragem, Ressonância Arcana 3A→1 carga de foco, Acorde de Proteção 1A→anula 1P, Acorde Triunfal 2A→1E, passagem de protagonismo, Ritmo Acelerado e Harmonia Musical. Desarmonia após falha com Pavor. Melodia Psíquica é opção condicional com Disciplina 4 + Criar Item de Foco e Magia e instrumento para até dois alvos; procedimentos de alvos pendentes. Custo de aquisição XP PENDENTE.",
+      "currentDescription": "EXPERIMENTAL — Perícia ÚNICA do Bardo. Requer Apresentação 4, Influência 4, Destreza 4, Apresentação Avançada e Perícia em Instrumentos. Gera até 3A musicais totais de apoio, distribuídos conforme a DE de cada aliado. Repertório interno: Inspiração 3A→1 Coragem, Ressonância Arcana 3A→1 carga de foco, Acorde de Proteção 1A→anula 1P, Acorde Triunfal 2A→1E, passagem de protagonismo, Ritmo Acelerado e Harmonia Musical. Desarmonia após falha com Pavor. Melodia Psíquica é opção condicional com Disciplina 4 + Domínio Mágico e instrumento para até dois alvos; procedimentos de alvos pendentes. Custo de aquisição XP PENDENTE.",
+      "automation": "manual"
+    },
+    {
+      "id": "voz-encantadora",
+      "name": "Voz Encantadora",
+      "state": "EXPERIMENTAL",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:influencia:4",
+          "p:apresentacao:4",
+          "a:vigor:3"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:4",
+          "p:apresentacao:4",
+          "a:vigor:3"
+        ]
+      ],
+      "previousDescription": "EXPERIMENTAL: Influência 4 + Apresentação 4 + Vigor 3. Voz substitui instrumento para apresentações comuns, sem substituir instrumentos específicos da Melodia Psíquica. XP pendente.",
+      "currentDescription": "EXPERIMENTAL: Influência 4 + Apresentação 4 + Vigor 3. Voz substitui instrumento para apresentações comuns, sem substituir instrumentos específicos da Melodia Psíquica. XP pendente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maos-leves",
+      "name": "Mãos Leves",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:furtividade:3",
+          "p:armas_conjuracao:3",
+          "k:protecao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:furtividade:3",
+          "p:armas_conjuracao:3",
+          "k:protecao:2"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Furtividade 3 + Disciplina 3 + Proteção 2. Em combate, remove itens de inventário inimigo (armas, escudos ou armaduras), rolando Disciplina + Furtividade. DE = DE inimiga + Grau do item + peso, somente se equipado. Ex.: DE 3 + item G1 equipado Leve = DE 5; Médio = DE 6. A combinação de duas Práticas é exceção específica desta Perícia e não é habilitada genericamente.",
+      "currentDescription": "1 XP. Requisitos: Furtividade 3 + Disciplina 3 + Proteção 2. Em combate, remove itens de inventário inimigo (armas, escudos ou armaduras), rolando Disciplina + Furtividade. DE = DE inimiga + Grau do item + peso, somente se equipado. Ex.: DE 3 + item G1 equipado Leve = DE 5; Médio = DE 6. A combinação de duas Práticas é exceção específica desta Perícia e não é habilitada genericamente.",
+      "automation": "parcial"
+    },
+    {
+      "id": "pericia-armadilha",
+      "name": "Perícia em Armadilha",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:artesao:1",
+          "p:armas_conjuracao:1",
+          "k:engenharia:1",
+          "a:destreza:1",
+          "a:inteligencia:1",
+          "k:protecao:2",
+          "p:furtividade:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:artesao:1",
+          "p:armas_conjuracao:1",
+          "k:engenharia:1",
+          "a:destreza:1",
+          "a:inteligencia:1",
+          "k:protecao:2",
+          "p:furtividade:1"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Artesão 1 + Disciplina 1 + Engenharia 1 + Destreza 1 + Inteligência 1 + Proteção 2 + Furtividade 1. Concede Vantagem ao armar ou desarmar armadilhas; os testes utilizam Proteção. Vantagem segue a regra geral de +1A e não concede dado extra.",
+      "currentDescription": "1 XP. Requisitos: Artesão 1 + Disciplina 1 + Engenharia 1 + Destreza 1 + Inteligência 1 + Proteção 2 + Furtividade 1. Concede Vantagem ao armar ou desarmar armadilhas; os testes utilizam Proteção. Vantagem segue a regra geral de +1A e não concede dado extra.",
+      "automation": "manual"
+    },
+    {
+      "id": "golpe-furtivo",
+      "name": "Golpe Furtivo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "p:furtividade:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "p:furtividade:2"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Disciplina 2 + Furtividade 2. Ao atacar furtivamente, adiciona mais um dado da arma à pilha, respeitando o limite geral de dados e a habilitação da arma. Não adiciona dado ao ataque que não seja furtivo nem converte dado em dano automático.",
+      "currentDescription": "1 XP. Requisitos: Disciplina 2 + Furtividade 2. Ao atacar furtivamente, adiciona mais um dado da arma à pilha, respeitando o limite geral de dados e a habilitação da arma. Não adiciona dado ao ataque que não seja furtivo nem converte dado em dano automático.",
+      "automation": "parcial"
+    },
+    {
+      "id": "bioetica",
+      "name": "Bioética",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:vento",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:agua",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:terra",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:fogo",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:sagrado",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:trevas",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:veneno",
+          "s:domar-criatura-media"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:vento",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:agua",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:terra",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:fogo",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:sagrado",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:trevas",
+          "s:domar-criatura-media"
+        ],
+        [
+          "k:alquimia:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:sangue",
+          "s:criar-item-foco-magia",
+          "s:veneno",
+          "s:domar-criatura-media"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Alquimia 3 + Inteligência 3 + Destreza 3 + Perícia em Sangue + Criar Item de Foco e Magia + outra Perícia Elemental + Domar Criatura Média. Permite criar homúnculos: criaturas elementais de carne formadas pela mistura do DNA de duas outras criaturas. Destreza 3 confirmada. O homúnculo usa ficha própria, separada da ficha do criador, com XP próprio igual ao XP total atual do criador, seguindo as regras e tabelas de Atributos das criaturas domadas conforme porte. A criação exige sangue e tecidos vivos. Porte e quantidades de materiais permanecem pendentes.",
+      "currentDescription": "1 XP. Requisitos: Alquimia 3 + Inteligência 3 + Destreza 3 + Perícia em Sangue + Domínio Mágico + outra Perícia Elemental + Domar Criatura Média. Permite criar homúnculos: criaturas elementais de carne formadas pela mistura do DNA de duas outras criaturas. Destreza 3 confirmada. O homúnculo usa ficha própria, separada da ficha do criador, com XP próprio igual ao XP total atual do criador, seguindo as regras e tabelas de Atributos das criaturas domadas conforme porte. A criação exige sangue e tecidos vivos. Porte e quantidades de materiais permanecem pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "pesquisa-avancada-pocoes",
+      "name": "Pesquisa Avançada em Poções",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:alquimia:3",
+          "s:improviso",
+          "p:artesao:3",
+          "a:destreza:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:alquimia:3",
+          "s:improviso",
+          "p:artesao:3",
+          "a:destreza:2"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Alquimia 3 + Improviso Elemental + Artesão 3 + Destreza 2. Concede +1 Êxito (E) aos testes de criação de poções e habilita a criação de poções elementais. Receitas, custo de materiais, graus e efeitos específicos não foram definidos.",
+      "currentDescription": "1 XP. Requisitos: Alquimia 3 + Extração Elemental + Artesão 3 + Destreza 2. Concede +1 Êxito (E) aos testes de criação de poções e habilita a criação de poções elementais. Receitas, custo de materiais, graus e efeitos específicos não foram definidos.",
+      "automation": "parcial"
+    },
+    {
+      "id": "corpo-fechado",
+      "name": "Corpo Fechado",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:vigor:4",
+          "s:artista-marcial"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:4",
+          "s:artista-marcial"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Vigor 4 + Artista Marcial. Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",
+      "currentDescription": "1 XP. Requisitos: Vigor 4 + Artista Marcial. Gasta 1 Coragem para não sofrer efeitos nem dano de golpes de armas físicas em sua Vitalidade por 1 rodada. Não protege automaticamente Integridade da armadura nem concede imunidade a magia; resolução do tempo de rodada pelo Narrador.",
+      "automation": "parcial"
+    },
+    {
+      "id": "invocar-esfera-espiritual",
+      "name": "Invocar Esfera Espiritual",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "a:destreza:4",
+          "a:inteligencia:3",
+          "a:vigor:3"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:disciplina-avancada",
+          "a:destreza:4",
+          "a:inteligencia:3",
+          "a:vigor:3",
+          "p:armas_conjuracao:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Criar Item de Foco e Magia + Destreza 4 + Inteligência 3 + Vigor 3. Converte Coragem em Esferas Espirituais, com limite de 5 criações por rodada e teto de 5 esferas armazenadas. Ao reunir 5 esferas permite transformar um dado em d20 para o golpe corpo a corpo de Disciplina conhecido como Punho Supremo de Asura. Cada esfera custa 1 Coragem; até 5 podem ser criadas na rodada, com teto de 5 armazenadas. Punho Supremo de Asura consome 5 esferas e 1 Coragem ao finalizar um golpe corpo a corpo com Disciplina, substituindo um dado escolhido por d20; o d20 contribui para atingir a DE e calcular o dano básico por seus símbolos mantidos; esse dano é sempre neutro e não tem parcela extra.",
+      "currentDescription": "1 XP. Requisitos: Especialização em Disciplina + Destreza 4 + Inteligência 3 + Vigor 3 + Domínio Mágico. Cada esfera disponível eleva temporariamente os dados de Força em 1 Grau; 1 Coragem por esfera, até 5 criações por rodada e 5 armazenadas. Asura: golpe corpo a corpo com Disciplina e Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Dano neutro, sem d20 automático.",
+      "automation": "parcial"
+    },
+    {
+      "id": "absorver-esferas",
+      "name": "Absorver Esferas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:invocar-esfera-espiritual"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:invocar-esfera-espiritual"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Invocar Esfera Espiritual. Recupera Coragem em quantidade igual ao total de Esferas Espirituais; consome TODAS as esferas disponíveis. Recupera 1 Coragem por esfera consumida, limitada ao teto; esferas ficam em zero após a absorção.",
+      "currentDescription": "1 XP. Consome todas as esferas, recupera 1 Coragem por esfera até o teto; perde toda elevação espiritual.",
+      "automation": "parcial"
+    },
+    {
+      "id": "impacto-psiquico",
+      "name": "Impacto Psíquico",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:artista-marcial"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:artista-marcial"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Criar Item de Foco e Magia + Artista Marcial. Por 1 Coragem permite golpes psíquicos que aplicam efeitos de armas. Dados, classificação de efeitos elegíveis e interação com proteção física requerem decisão; não supor dano extra.",
+      "currentDescription": "1 XP. 1 Coragem; golpe psíquico com efeitos de armas, combinável com Disparo de Esferas Espirituais.",
+      "automation": "parcial"
+    },
+    {
+      "id": "disparo-esferas-espirituais",
+      "name": "Disparo de Esferas Espirituais",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:invocar-esfera-espiritual"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:invocar-esfera-espiritual"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Invocar Esfera Espiritual. Permite ataques físicos à distância por disparo de Esferas Espirituais, gastando 1 esfera por golpe. Alcance, dados, DE e cálculo de dano não informados; não presumir ataque de magia.",
+      "currentDescription": "1 XP. Golpe físico de longo alcance, como Asura: utiliza Força elevada, consome todas as esferas e eleva automaticamente a retenção em 1 dado, sem custo de Coragem (máximo 4). Pode aplicar Artista Marcial e combinar Impacto Psíquico, respeitando habilitações e custos próprios. Alcance numérico em revisão.",
+      "automation": "parcial"
+    },
+    {
+      "id": "dilema",
+      "name": "Dilema",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:vigor:4",
+          "s:artista-marcial"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:4",
+          "s:artista-marcial"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Vigor 4 + Artista Marcial. Desafia um inimigo para pacto de combate que impede ambos de se moverem até que um dos dois fique inconsciente. Procedimentos de resistência, interrupção, distância e condição em caso de fuga não foram especificados.",
+      "currentDescription": "1 XP. Requisitos: Vigor 4 + Artista Marcial. Desafia um inimigo para pacto de combate que impede ambos de se moverem até que um dos dois fique inconsciente. Procedimentos de resistência, interrupção, distância e condição em caso de fuga não foram especificados.",
+      "automation": "manual"
+    },
+    {
+      "id": "passo-etereo",
+      "name": "Passo Etéreo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:invocar-esfera-espiritual"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:invocar-esfera-espiritual"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Invocar Esfera Espiritual. Arremessa uma Esfera Espiritual e se projeta em deslocamento rápido de até 8 metros, consumindo 1 esfera. Movimento e obstáculos dependem do mapa do combate.",
+      "currentDescription": "1 XP. 1 esfera; até 8 m em linha reta em qualquer direção, ignorando esquiva de DE.",
+      "automation": "parcial"
+    },
+    {
+      "id": "maestria-adagas",
+      "name": "Especialização em Adagas e Facas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:agilidade:2",
+          "a:destreza:2",
+          "s:armas-leves"
+        ],
+        [
+          "a:agilidade:2",
+          "a:destreza:2",
+          "s:armas-medias"
+        ],
+        [
+          "a:agilidade:2",
+          "a:destreza:2",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Agilidade 2 + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-espadas",
+      "name": "Especialização em Espadas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:forca:2",
+          "a:destreza:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos de aquisição: Força 2 + Destreza 2. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Força 2 + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-machados",
+      "name": "Especialização em Machados",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:2",
+          "a:destreza:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Força 2 + Destreza 1 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-hastes",
+      "name": "Especialização em Lanças e Hastes",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:forca:2",
+          "a:agilidade:1",
+          "a:destreza:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:2",
+          "a:agilidade:1",
+          "a:destreza:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:2",
+          "a:agilidade:1",
+          "a:destreza:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:2",
+          "a:agilidade:1",
+          "a:destreza:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos de aquisição: Força 2 + Agilidade 1 + Destreza 1. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Força 2 + Agilidade 1 + Destreza 1 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-cajados",
+      "name": "Especialização em Bastões",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:2",
+          "s:armas-leves"
+        ],
+        [
+          "a:destreza:2",
+          "s:armas-medias"
+        ],
+        [
+          "a:destreza:2",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-chicotes",
+      "name": "Especialização em Chicotes",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "a:destreza:3",
+          "a:agilidade:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:destreza:3",
+          "a:agilidade:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:destreza:3",
+          "a:agilidade:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "1 XP. Requisitos de compra: Destreza 3 + Agilidade 1 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Perícia em Armas do peso do chicote para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-arcos",
+      "name": "Especialização em Arcos",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:4",
+          "a:forca:2",
+          "s:armas-longo-alcance"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Perícia em Armas de Longo Alcance para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Destreza 4 + Força 2 + Perícia em Armas de Longo Alcance. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Perícia em Armas de Longo Alcance para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-bestas",
+      "name": "Especialização em Bestas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:1",
+          "a:destreza:2",
+          "s:armas-longo-alcance"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Perícia em Armas de Longo Alcance para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Perícia em Armas de Longo Alcance para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-arremessos",
+      "name": "Especialização em Arremesso de Armas",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Maestria em Arremesso de Armas e Perícia de Armas do peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra ainda PENDENTES. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Perícia em Arremesso e Perícia de Armas do peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-punhos",
+      "name": "Especialização em Soqueiras",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:1",
+          "a:agilidade:1",
+          "a:destreza:1",
+          "a:vigor:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:1",
+          "a:agilidade:1",
+          "a:destreza:1",
+          "a:vigor:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:1",
+          "a:agilidade:1",
+          "a:destreza:1",
+          "a:vigor:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Pugilismo para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Força 1 + Agilidade 1 + Destreza 1 + Vigor 1 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Pugilismo e Perícia em Armas do peso da soqueira para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-longo-alcance",
+      "name": "Especialização em Fundas e Zarabatanas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "a:inteligencia:1",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:armas-longo-alcance"
+        ]
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Perícia em Armas de Longo Alcance para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "1 XP. Requisitos de compra: Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance. Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige Perícia em Armas de Longo Alcance para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-armas-fogo",
+      "name": "Fuzileiro",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 0,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:armas-fogo"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:armas-fogo"
+        ]
+      ],
+      "previousDescription": "Exclusiva de Humanos: gratuita desde a criação. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Perícia em Armas de Fogo para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "Fuzileiro: eleva o primeiro dado em mais um Grau com habilitação correspondente; gratuidade de características próprias da arma, nunca de efeitos de impacto da munição.",
+      "automation": "manual"
+    },
+    {
+      "id": "combate",
+      "name": "Combate",
+      "state": "DEFINIDO",
+      "legacy": true,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "+1A em combate pertinente.",
+      "currentDescription": "+1A em combate pertinente.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas",
+      "name": "Armas 1",
+      "state": "DEFINIDO",
+      "legacy": true,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "Habilita uma categoria de arma, inclusive Punhos.",
+      "currentDescription": "Habilita uma categoria de arma, inclusive Punhos.",
+      "automation": "manual"
+    },
+    {
+      "id": "montar",
+      "name": "Montar Animal",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:influencia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:2"
+        ]
+      ],
+      "previousDescription": "2 XP. Requer Influência 2. Nos testes com montaria concede Vantagem, não +1A. Vantagem e Antecipar são benefícios distintos.",
+      "currentDescription": "2 XP. Requer Influência 2. Nos testes com montaria concede Vantagem, não +1A. Vantagem e Antecipar são benefícios distintos.",
+      "automation": "manual"
+    },
+    {
+      "id": "pericia-montaria",
+      "name": "Perícia em Montaria",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:influencia:1",
+          "a:destreza:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:1",
+          "a:destreza:2"
+        ]
+      ],
+      "previousDescription": "Requisitos: Influência 1 + Destreza 2. Concede +1A (um símbolo Antecipar) nos testes com montaria, não Vantagem nem dado extra. Custo de XP PENDENTE; compra bloqueada até decisão autoral.",
+      "currentDescription": "Requisitos: Influência 1 + Destreza 2. Concede +1A (um símbolo Antecipar) nos testes com montaria, não Vantagem nem dado extra. Custo de XP PENDENTE; compra bloqueada até decisão autoral.",
+      "automation": "manual"
+    },
+    {
+      "id": "montaria-epica",
+      "name": "Montaria Épica",
+      "state": "PROPOSTO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "PROPOSTO / PENDENTE: Cavalaria para montarias gigantes, aladas ou exóticas. Requisitos, custo de XP e efeitos ainda não definidos; não concede montaria, voo ou bônus automaticamente.",
+      "currentDescription": "PROPOSTO / PENDENTE: Cavalaria para montarias gigantes, aladas ou exóticas. Requisitos, custo de XP e efeitos ainda não definidos; não concede montaria, voo ou bônus automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "provocacao-sofisticada",
+      "name": "Provocação Planejada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:influencia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:2"
+        ]
+      ],
+      "previousDescription": "Influência 2; 1 XP. O texto atual repete Provocar básico. Benefício adicional PENDENTE; não acumula Vantagens ou Desvantagens.",
+      "currentDescription": "Influência 2; 1 XP. Durante a provocação, elimina a Vantagem do inimigo ao atacar você e concede +1A ao atacar o alvo provocado. Renove com sucesso a cada rodada para manter o efeito; o bônus não acumula.",
+      "automation": "manual"
+    },
+    {
+      "id": "criar-item-foco-magia",
+      "name": "Domínio Mágico",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1",
+          "p:artesao:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "previousDescription": "1 XP · Disciplina 1 + Inteligência 1 + Artesão 1. SUBSTITUI Aprendiz de Conjurador e Magia Única. Ativação-base G1/G2 Psíquica gratuita com a Perícia e o Grau habilitados; foco por Artesão recarrega em N rodadas no Grau N. Magias são criadas e narradas livremente na própria ação, conforme conceitos dos elementos, Perícias adquiridas, Graus, fontes e combinações habilitadas. Não há magias memorizadas, spellslots, peso mental, desconto de −1 por Criar Magia nem custo de 2 Coragens por criação fora de combate. Preparação G2/G3/G4 é tempo de conjuração em cena, não memorização, mantendo custos, DE, Pavor, focos e outros requisitos publicados.",
+      "currentDescription": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
+      "automation": "manual"
+    },
+    {
+      "id": "recuperacao-elemental",
+      "name": "Recuperação Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",
+      "automation": "manual"
+    },
+    {
+      "id": "magus",
+      "name": "Magus",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "s:mestre",
+          "p:armas_conjuracao:6",
+          "a:inteligencia:6",
+          "a:destreza:6",
+          "a:vigor:6",
+          "p:artesao:6"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",
+      "automation": "manual"
+    },
+    {
+      "id": "escudo-arcano",
+      "name": "Escudo Arcano",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:inteligencia:2",
+          "a:vigor:1",
+          "s:criar-item-foco-magia"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:inteligencia:2",
+          "a:vigor:1",
+          "s:criar-item-foco-magia"
+        ]
+      ],
+      "previousDescription": "Requisitos Inteligência 2, Vigor 1, Criar Item de Foco e Magia. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Disciplina Avançada); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. NOVA regra v0.54: Escudo Arcano Psíquico ATIVO anula Perfurante de armas físicas, sem anular acerto ou dano; Perfurar da magia de Água não é anulado. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+      "currentDescription": "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+      "automation": "parcial"
+    },
+    {
+      "id": "conjuracao-equilibrada",
+      "name": "Conjuração Refinada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2",
+          "a:destreza:2",
+          "s:criar-item-foco-magia"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2",
+          "a:destreza:2",
+          "s:criar-item-foco-magia"
+        ]
+      ],
+      "previousDescription": "1 XP · Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2. Destinada a aumentar a distância de disparos e efeitos mágicos. PENDENTE: alcance adicional, custo e procedimento até a reescrita pelo autor. NÃO altera peso/dados automaticamente. ID de compra preservado.",
+      "currentDescription": "1 XP · Disciplina 2 + Domínio Mágico + Inteligência 2 + Destreza 2. Destinada a aumentar a distância de disparos e efeitos mágicos. PENDENTE: alcance adicional, custo e procedimento até a reescrita pelo autor. NÃO altera peso/dados automaticamente. ID de compra preservado.",
+      "automation": "manual"
+    },
+    {
+      "id": "improviso",
+      "name": "Extração Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1",
+          "a:destreza:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1",
+          "a:destreza:1"
+        ]
+      ],
+      "previousDescription": "Requisitos Disciplina 1, Inteligência 1 e Destreza 1, sem Criar Item de Foco e Magia. Passiva: +1A em Disciplina e Conjuração, adicionando um elemento realmente presente na cena para vantagens elementais e dano de impacto, sem ativar sua propriedade especial. Acumula com Maestria Elemental.",
+      "currentDescription": "Requisitos Disciplina 1, Inteligência 1 e Destreza 1, sem Domínio Mágico. Passiva: +1A em Disciplina e Conjuração, adicionando um elemento realmente presente na cena para vantagens elementais e dano de impacto, sem ativar sua propriedade especial. Acumula com Elementalista.",
+      "automation": "parcial"
+    },
+    {
+      "id": "cancelar-magia",
+      "name": "Cancelar Magia",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "a:inteligencia:4",
+          "a:agilidade:4",
+          "a:destreza:4"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "a:inteligencia:4",
+          "a:agilidade:4",
+          "a:destreza:4"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Criar Item de Foco e Magia, Improviso Elemental, Inteligência 4, Agilidade 4 e Destreza 4. Ao perceber magia em conjuração até 8 m cuja rolagem manteve Pavor, pode gastar 1 Coragem para tentar cancelá-la; o resultado de cancelamento deve IGUALAR OU SUPERAR (≥) a DE da magia lançada, considerando todos os valores mantidos conforme a declaração do Narrador. Empate cancela a magia. Exige possuir a Perícia do elemento que pretende cancelar. Sem resolução automática do lançamento inimigo.",
+      "currentDescription": "1 XP. Requer Domínio Mágico, Extração Elemental, Inteligência 4, Agilidade 4 e Destreza 4. Ao perceber magia em conjuração até 8 m cuja rolagem manteve Pavor, pode gastar 1 Coragem para tentar cancelá-la; o resultado de cancelamento deve IGUALAR OU SUPERAR (≥) a DE da magia lançada, considerando todos os valores mantidos conforme a declaração do Narrador. Empate cancela a magia. Exige possuir a Perícia do elemento que pretende cancelar. Sem resolução automática do lançamento inimigo.",
+      "automation": "manual"
+    },
+    {
+      "id": "desencantar",
+      "name": "Desencantar",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "s:cancelar-magia"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:cancelar-magia"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Cancelar Magia. Remove elementos ou imunidades até 8 m. Pode remover elementos ou imunidades a até 8 m (inclusive em alvos encantados), exceto o elemento natural constituinte de criatura realmente feita daquele elemento. Custo, teste e duração pendentes; não destruir automaticamente objeto ou criatura.",
+      "currentDescription": "1 XP. Requer Cancelar Magia. Remove elementos ou imunidades até 8 m. Pode remover elementos ou imunidades a até 8 m (inclusive em alvos encantados), exceto o elemento natural constituinte de criatura realmente feita daquele elemento. Custo, teste e duração pendentes; não destruir automaticamente objeto ou criatura.",
+      "automation": "manual"
+    },
+    {
+      "id": "espelho-magico",
+      "name": "Espelho Mágico",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "s:cancelar-magia"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:cancelar-magia"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Cancelar Magia. Passivo: permite refletir contra o conjurador a parcela do dano mágico causada pelos Pavor(es) mantidos por ele na rolagem. Reflete a parcela mágica de dano de Pavor calculada ANTES de a armadura do alvo absorver ou anular o dano; mesmo quando a armadura bloqueia tudo. Não reflete ataques físicos nem Pavor que não causaria dano antes da proteção. Proteção do conjurador e cumulação com Escudo Refletor pendentes.",
+      "currentDescription": "1 XP. Requer Cancelar Magia. Passivo: permite refletir contra o conjurador a parcela do dano mágico causada pelos Pavor(es) mantidos por ele na rolagem. Reflete a parcela mágica de dano de Pavor calculada ANTES de a armadura do alvo absorver ou anular o dano; mesmo quando a armadura bloqueia tudo. Não reflete ataques físicos nem Pavor que não causaria dano antes da proteção. Proteção do conjurador e cumulação com Escudo Refletor pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "encantar-com-elemento",
+      "name": "Encantar com Elemento",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:vento"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:agua"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:terra"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:fogo"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sagrado"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sangue"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:trevas"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:veneno"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:vento"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:agua"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:terra"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:fogo"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sagrado"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sangue"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:trevas"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:veneno"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: uma Perícia Elemental adquirida + Criar Item de Foco e Magia. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
+      "currentDescription": "1 XP. Requisitos: uma Perícia Elemental adquirida + Domínio Mágico. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
+      "automation": "manual"
+    },
+    {
+      "id": "mestre",
+      "name": "Elementalista",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:vento"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:sangue"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:agua"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:fogo"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:terra"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:veneno"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:sagrado"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:trevas"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:vento"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:sangue"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:agua"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:fogo"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:terra"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:veneno"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:sagrado"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:inteligencia:3",
+          "a:destreza:3",
+          "s:criar-item-foco-magia",
+          "s:improviso",
+          "s:trevas"
+        ]
+      ],
+      "previousDescription": "Requisitos Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Improviso Elemental e pelo menos uma Perícia em Ar, Sangue, Água, Fogo, Terra, Veneno, Sagrado ou Trevas. +1A cumulativo ao Improviso em Disciplina e Conjuração. A mistura consciente do segundo elemento custa 1A; o custo próprio histórico da Maestria para ativar duas propriedades especiais está PENDENTE de reconciliação, exigindo adquirir a Perícia de ambos. ID legado mestre preservado.",
+      "currentDescription": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Habilita combinação de dois elementos dominados até Nv. 12. Níveis somados determinam preparação e elevação de Inteligência (nível − 1). Custos próprios e +1A anterior em revisão; resolução manual. ID mestre preservado.",
+      "automation": "parcial"
+    },
+    {
+      "id": "fogo",
+      "name": "Perícia em Elemento Fogo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "previousDescription": "1 XP · Disciplina 1 + Inteligência 1. G1: disparo de Fogo, iluminação e conduzir chamas existentes, sem dano direto extra à Vida. G2 QUEIMAR: em acerto, E válidos + 1 dano por Pavor não anulado à Integridade da armadura, substituindo a parcela padrão de Pavor, área 4×4 em cone/linha/círculo, sem dano direto adicional à Vida. G1/G2 com Perícia e Grau habilitados: ativação-base gratuita, inclusive sem foco se a fonte elemental estiver disponível no ambiente; não há adicional de Coragem em G2. G3: 1 Coragem para elevar o efeito. Na G4 conjunta: 1 Coragem pela elevação de Fogo a G3, respeitando o custo separado do outro elemento e 1 Antecipar da mistura. G3 DERRETER: mesmo dano de Queimar à armadura + exatamente 1 Vida direta fixa (não dobrada por crítico); área 8×8, conjurar ao final do turno dos aliados. Graus superiores e procedimento contra imunidade/barreiras exigem confirmação do Narrador.",
+      "currentDescription": "1 XP · Disciplina 1 + Inteligência 1. G1: disparo de Fogo, iluminação e conduzir chamas existentes, sem dano direto extra à Vida. G2 QUEIMAR: em acerto, E válidos + 1 dano por Pavor não anulado à Integridade da armadura, substituindo a parcela padrão de Pavor, área 4×4 em cone/linha/círculo, sem dano direto adicional à Vida. G1/G2 com Perícia e Grau habilitados: ativação-base gratuita, inclusive sem foco se a fonte elemental estiver disponível no ambiente; não há adicional de Coragem em G2. G3: 1 Coragem para elevar o efeito. Na G4 conjunta: 1 Coragem pela elevação de Fogo a G3, respeitando o custo separado do outro elemento e 1 Antecipar da mistura. G3 DERRETER: mesmo dano de Queimar à armadura + exatamente 1 Vida direta fixa (não dobrada por crítico); área 8×8, conjurar ao final do turno dos aliados. Graus superiores e procedimento contra imunidade/barreiras exigem confirmação do Narrador.",
+      "automation": "manual"
+    },
+    {
+      "id": "agua",
+      "name": "Perícia em Elemento Água",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "previousDescription": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+      "currentDescription": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, a ativação-base de um efeito G1/G2 habilitado é gratuita. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.",
+      "automation": "manual"
+    },
+    {
+      "id": "vento",
+      "name": "Perícia em Elemento Ar",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "previousDescription": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: autoempurrão +4 m de deslocamento; puxar/empurrar objetos; linha, círculo, cone, X. G2: sufocar com dano à Vida ou armadura, puxar, empurrar + derrubar com dano, deslocamento até +8 m. G3: conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada, possíveis danos por queda (16 m ainda sem interpretação geométrica). Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.",
+      "currentDescription": "1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: até 4 m para empurrar, puxar, elevar ou autoempurrar; linha, círculo, cone, X. G2: até 8 m para esses deslocamentos; sufocar com dano à Vida ou armadura, empurrar + derrubar com dano. G3: até 12 m para esses deslocamentos; conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada. Elevação por ataque segue a altura efetiva do resultado válido e as regras de queda; trajetórias curvas somam seus trechos dentro do limite do Grau. Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.",
+      "automation": "manual"
+    },
+    {
+      "id": "terra",
+      "name": "Perícia em Elemento Terra",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:inteligencia:1"
+        ]
+      ],
+      "previousDescription": "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+      "currentDescription": "1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, escolha gratuitamente UM efeito G1/G2 habilitado. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.",
+      "automation": "manual"
+    },
+    {
+      "id": "sagrado",
+      "name": "Perícia em Elemento Sagrado",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "previousDescription": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base gratuita em G1/G2 quando habilitada. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.",
+      "currentDescription": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base gratuita em G1/G2 quando habilitada. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.",
+      "automation": "manual"
+    },
+    {
+      "id": "veneno",
+      "name": "Perícia em Elemento Veneno",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2",
+          "k:alquimia:2",
+          "k:medicina:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2",
+          "k:alquimia:2",
+          "k:medicina:2"
+        ]
+      ],
+      "previousDescription": "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, aplica gratuitamente 1 acúmulo G1/G2 habilitado por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.",
+      "currentDescription": "Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, aplica gratuitamente 1 acúmulo G1/G2 habilitado por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.",
+      "automation": "manual"
+    },
+    {
+      "id": "sangue",
+      "name": "Perícia em Elemento Sangue",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "previousDescription": "Rework v0.74: Sangue puro atinge proteção normalmente. Quando uma magia de Sangue acerta e foi amplificada para dano direto, TODO o dano calculado atinge a Vida sem passar pela Integridade da armadura; não soma bônus nem desgasta a armadura em paralelo. Custo: 1 Vida própria OU 3 marcas inimigas, uma vez por turno, em alternativa a manter ou elevar dado. O Pavor continua gerando risco. Extração como técnica segue revogada. Cada Vida de inimigo realmente perdida gera 1 marca.",
+      "currentDescription": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia, marcas de Sangue e Seir em revisão para Nv. 1–6. Regra definida: 3 marcas = 1 Mana Primordial para Psique. Regra anterior: 1 marca por Vida inimiga realmente perdida por dano convencional, Hemomancia redireciona dano à Vida de alvo Sangrando ou ferido; não gera marcas automaticamente. Consulte verbete; não presumir novo custo nem nível.",
+      "automation": "manual"
+    },
+    {
+      "id": "trevas",
+      "name": "Perícia em Elemento Trevas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 3,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": true,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:inteligencia:2"
+        ]
+      ],
+      "previousDescription": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
+      "currentDescription": "Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação-base G1/G2 gratuita com Perícia e Grau habilitados, respeitando gatilhos. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra um ou dois alvos e soma +2P ANTES da DE, contando para acerto, dano e risco. Pavor não anulado é dividido entre os dois alvos de modo equilibrado ou focado em um, sem duplicar; um só alvo é permitido. G2/G3 exigem mescla.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas-leves",
+      "name": "Perícia em Armas Leves",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1"
+        ]
+      ],
+      "previousDescription": "Disciplina 1; 2 XP. Crítico ativa UMA característica; acerto sem crítico exige 1 Coragem. Ignora Desvantagem de peso contra pesados. Efeito não automatizado.",
+      "currentDescription": "Disciplina 1; 2 XP. Antes de rolar um ataque com arma Leve, gaste 1 Coragem para tentar ativar UMA característica própria; o gasto é mantido mesmo na falha e o efeito só ocorre no acerto. Em crítico com acerto, o personagem recupera 1 Coragem já paga, usando a recuperação normal do crítico (sem bônus duplicado); assim, essa característica fica gratuita no saldo final. Outra característica distinta, quando permitida, exige Coragem declarada antes da rolagem. Ignora somente −1A da Desvantagem natural de peso contra armadura Pesada/Muito Pesada; demais penalidades permanecem.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas-medias",
+      "name": "Perícia em Armas Médias",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:forca:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:forca:1"
+        ]
+      ],
+      "previousDescription": "Disciplina 1 + Força 1; 2 XP. Crítico ativa UMA característica; acerto não crítico 1 Coragem. Ignora Desvantagem de peso contra médios. Não automatizado.",
+      "currentDescription": "Disciplina 1 + Força 1; 2 XP. Antes de rolar um ataque com arma Média, gaste 1 Coragem para tentar ativar UMA característica própria; o gasto é mantido mesmo na falha e o efeito só ocorre no acerto. Em crítico com acerto, o personagem recupera 1 Coragem já paga, usando a recuperação normal do crítico (sem bônus duplicado); assim, essa característica fica gratuita no saldo final. Outra característica distinta, quando permitida, exige Coragem declarada antes da rolagem. Ignora somente −1A da Desvantagem natural de peso contra armadura Média; demais penalidades permanecem.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas-pesadas",
+      "name": "Perícia em Armas Pesadas",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2"
+        ]
+      ],
+      "previousDescription": "Disciplina 2 + Força 2; 2 XP. Crítico ativa UMA característica; acerto não crítico 1 Coragem. Ignora Desvantagem de peso contra leves. Não automatizado.",
+      "currentDescription": "Disciplina 2 + Força 2; 2 XP. Antes de rolar um ataque com arma Pesada, gaste 1 Coragem para tentar ativar UMA característica própria; o gasto é mantido mesmo na falha e o efeito só ocorre no acerto. Em crítico com acerto, o personagem recupera 1 Coragem já paga, usando a recuperação normal do crítico (sem bônus duplicado); assim, essa característica fica gratuita no saldo final. Outra característica distinta, quando permitida, exige Coragem declarada antes da rolagem. Ignora somente −1A da Desvantagem natural de peso contra armadura Leve/Muito Leve; demais penalidades permanecem.",
+      "automation": "manual"
+    },
+    {
+      "id": "disciplina-avancada",
+      "name": "Especialização em Disciplina",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:3"
+        ]
+      ],
+      "previousDescription": "Disciplina 2; ao realizar uma ação com Disciplina, pode acrescentar mais 1 Atributo, Conhecimento ou Prática pertinente. Na rolagem, selecione a fonte e confirme a pertinência; respeite o limite de dados.",
+      "currentDescription": "Perícia passiva — sem custo de ativação. Disciplina 3; ao realizar uma ação com Disciplina como fonte principal, pode acrescentar mais 1 Atributo, Conhecimento ou Prática pertinente. Na rolagem, selecione a fonte e confirme a pertinência; respeite o limite de dados.",
+      "automation": "parcial"
+    },
+    {
+      "id": "concentracao-refinada",
+      "name": "Concentração Refinada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Disciplina 2. Ao usar a mecânica Antecipação para guardar 1A de uma rolagem com Disciplina para a próxima rolagem, o A reservado converte-se em 1E e você recebe a condição Vantagem. Não pode usar Concentração Refinada com inimigo a 8 m ou menos. O 1A é convertido em 1E guardado ao se concentrar; o 1E e a Vantagem duram até uso, próxima ação ou descanso longo. A compra é automatizada; a reserva ainda é anotada manualmente.",
+      "currentDescription": "1 XP. Requisito: Disciplina 2. Ao usar a mecânica Antecipação para guardar 1A de uma rolagem com Disciplina para a próxima rolagem, o A reservado converte-se em 1E e você recebe a condição Vantagem. Não pode usar Concentração Refinada com inimigo a 8 m ou menos. O 1A é convertido em 1E guardado ao se concentrar; o 1E e a Vantagem duram até uso, próxima ação ou descanso longo. A compra é automatizada; a reserva ainda é anotada manualmente.",
+      "automation": "manual"
+    },
+    {
+      "id": "manejo-perfeito",
+      "name": "Manejo Perfeito",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:destreza:2",
+          "s:disciplina-avancada"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-punhos"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-adagas"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-espadas"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-martelos"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-machados"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-hastes"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-cajados"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "s:maestria-chicotes"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-punhos"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-adagas"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-espadas"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-martelos"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-machados"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-hastes"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-cajados"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "s:maestria-chicotes"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-punhos"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-adagas"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-espadas"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-martelos"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-machados"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-hastes"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-cajados"
+        ],
+        [
+          "p:armas_conjuracao:3",
+          "a:destreza:2",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "s:maestria-chicotes"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Disciplina Avançada + Destreza 2. Ao usar a arma correta contra oponente que possui Desvantagem contra ela, concede Vantagem Absoluta (+1E substituindo o +1A natural); se a ação já estiver em Vantagem Absoluta, aplica Golpe Certo. Procedimento de Golpe Certo PENDENTE, sem bônus numérico adicional.",
+      "currentDescription": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Vantagem Extrema (+2E no total).",
+      "automation": "manual"
+    },
+    {
+      "id": "golpe-fulminante",
+      "name": "Golpe Fulminante",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:armas-leves"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:armas-medias"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:armas-pesadas"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:maestria-manejo-duplo"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:pugilismo"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:armas-leves"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:armas-medias"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:armas-pesadas"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:forca:2",
+          "s:pugilismo"
+        ]
+      ],
+      "previousDescription": "Ativação custa 1 Coragem, inclusive no crítico: eleva temporariamente UM dado da arma antes de rolar (d6→d10; d10→d12; d12→2d12). Se acertar, cada Pavor mantido não anulado vale 1 dano, conservando risco e Pressão. Requer especialização corpo a corpo; Arremesso não satisfaz Golpe Fulminante. Máximo 9 dados.",
+      "currentDescription": "Ativa: 1 Coragem antes de rolar. Eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma habilitada, se houver; com Pugilismo funciona desarmado. Máximo 9 dados. No acerto, cada Temor mantido não anulado causa 1 dano e mantém a transferência. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por turno.",
+      "automation": "manual"
+    },
+    {
+      "id": "espalhar-golpe",
+      "name": "Golpe Colossal",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:1",
+          "a:agilidade:1",
+          "s:golpe-fulminante",
+          "s:armas-leves"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:1",
+          "a:agilidade:1",
+          "s:golpe-fulminante",
+          "s:armas-medias"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:1",
+          "a:agilidade:1",
+          "s:golpe-fulminante",
+          "s:armas-pesadas"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:1",
+          "a:agilidade:1",
+          "s:golpe-fulminante",
+          "s:maestria-manejo-duplo"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:1",
+          "a:agilidade:1",
+          "s:golpe-fulminante",
+          "s:pugilismo"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:1",
+          "a:agilidade:1"
+        ]
+      ],
+      "previousDescription": "Substitui Espalhar Golpe. Alvo principal recebe dano integral. Cada gasto permite atacar até 2 inimigos adicionais a 3 m, usando a mesma rolagem contra DE individual, e aplica metade do dano de Êxitos arredondada para baixo. O custo é consumido mesmo se a DE adicional não for alcançada. SEM bônus de +1E. Não espalha automaticamente o dano de Pavor de Golpe Fulminante. Arremesso não é especialização aceita. Centro da área PENDENTE.",
+      "currentDescription": "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
+      "automation": "manual"
+    },
+    {
+      "id": "pugilismo",
+      "name": "Pugilismo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:forca:2",
+          "a:destreza:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:forca:2",
+          "a:destreza:1"
+        ]
+      ],
+      "previousDescription": "Disciplina 1 + Força 2 + Destreza 1. Desarmado: 1 Coragem para mudar peso do soco. Pesos disponíveis PENDENTES.",
+      "currentDescription": "Combate desarmado: socos de peso Médio por padrão. Por 1 Coragem, altere o peso para Leve ou Pesado antes da rolagem.",
+      "automation": "manual"
+    },
+    {
+      "id": "artista-marcial",
+      "name": "Artista Marcial",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "s:pugilismo"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "p:atletismo:1",
+          "s:pugilismo"
+        ]
+      ],
+      "previousDescription": "Disciplina 2 + Pugilismo + Destreza 2. 1 Coragem por manobra ou crítico ativando Pugilismo; só uma por vez: Empurrar, Agarrar, Derrubar, Desarmar.",
+      "currentDescription": "Combate desarmado: 1 Coragem por tentativa de manobra, ou sem custo adicional ao ativar Pugilismo. No acerto, aplica uma manobra: Empurrar, Agarrar, Derrubar ou Desarmar. No acerto crítico, escolha uma manobra gratuitamente mesmo sem declaração prévia; se ativou Pugilismo, a recuperação normal do crítico compensa a Coragem investida, sem devolução duplicada. Limite de uma manobra por ataque. Ao realizar um teste para agarrar um alvo ou objeto, recebe +1 A (Antecipar).",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-escudos",
+      "name": "Maestria em Escudos",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:destreza:2",
+          "a:vigor:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:2",
+          "a:vigor:2",
+          "a:forca:1",
+          "k:protecao:1"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Destreza 2 + Vigor 2. Ao usar escudo físico equipado, ganha +1 à DE defensiva (teto 12, sem acumular por vários escudos) e +1 de Integridade material nesse escudo. O ponto adicional não altera Integridade-base nem E+P de Levantar Escudo.",
+      "currentDescription": "1 XP. Requisitos: Destreza 2 + Vigor 2 + Força 1 + Proteção 1. Ao usar escudo físico equipado, ganha +1 à DE defensiva (teto 9, sem acumular por vários escudos) e +1 de Integridade material nesse escudo. O ponto adicional não altera Integridade-base nem E+P de Levantar Escudo.",
+      "automation": "manual"
+    },
+    {
+      "id": "sacrificio-heroico",
+      "name": "Sacrifício Heroico",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:vigor:4"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:4"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Vigor 4. Permite se colocar à frente de alguém a até 8 m e receber o dano no lugar da pessoa, mesmo sem antecipação do próprio turno. Dano vai à armadura ou Vida do protetor conforme as defesas aplicáveis. Sem custo de Coragem informado; posição e dano exigem confirmação do Narrador.",
+      "currentDescription": "1 XP. Requer Vigor 4. Permite se colocar à frente de alguém a até 8 m e receber o dano no lugar da pessoa, mesmo sem antecipação do próprio turno. Dano vai à armadura ou Vida do protetor conforme as defesas aplicáveis. Sem custo de Coragem informado; posição e dano exigem confirmação do Narrador.",
+      "automation": "manual"
+    },
+    {
+      "id": "escudo-refletor",
+      "name": "Escudo Refletor",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "s:maestria-escudos"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:maestria-escudos"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Maestria em Escudos. Com escudo físico equipado, ao receber dano reflete ao inimigo atacante os pontos de dano efetivamente causados por Pavor. Não reflete dano de Êxitos ou Pavor que não causou dano; dano original permanece. Aplicação manual conforme Narrador.",
+      "currentDescription": "1 XP. Requer Maestria em Escudos. Com escudo físico equipado, ao receber dano reflete ao inimigo atacante os pontos de dano efetivamente causados por Pavor. Não reflete dano de Êxitos ou Pavor que não causou dano; dano original permanece. Aplicação manual conforme Narrador.",
+      "automation": "manual"
+    },
+    {
+      "id": "escudo-bumerangue",
+      "name": "Escudo Bumerangue",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:destreza:2",
+          "a:forca:3",
+          "s:maestria-arremesso-armas",
+          "s:maestria-escudos"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:2",
+          "a:forca:3",
+          "s:maestria-arremesso-armas",
+          "s:maestria-escudos"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Destreza 2 + Força 3 + Perícia em Arremesso de Armas + Maestria em Escudos. Permite ataque com escudo a até 8 m, rolando Disciplina (Armas) + Atributo(s) escolhido(s). Se alcançar a DE, escudo retorna no MESMO TURNO, com ou sem Pavor; se falhar, cai no chão conforme Arremesso de Armas: falha limpa no caminho (1A pode permitir correr e recuperar); com Pavor próximo ao alvo, podendo atingir aliado próximo se alcançar sua DE. Queda em metros: E mantidos + P não anulado + E convertido de 2A. Lançar custa 1 Coragem; no acerto, causa dano físico normal da rolagem (E válidos + piso(P/2), com crítico) e permite características da peça conforme gatilhos e custos normais. Obstáculos e economia de ação permanecem PENDENTES.",
+      "currentDescription": "1 XP. Requisitos: Destreza 2 + Força 3 + Perícia em Arremesso + Maestria em Escudos. Permite ataque com escudo a até 8 m, rolando Disciplina (Armas) + Atributo(s) escolhido(s). Se alcançar a DE, escudo retorna no MESMO TURNO, com ou sem Pavor; se falhar, cai no chão conforme Arremesso de Armas: falha limpa no caminho (1A pode permitir correr e recuperar); com Pavor próximo ao alvo, podendo atingir aliado próximo se alcançar sua DE. Queda em metros: E mantidos + P não anulado + E convertido de 2A. Lançar custa 1 Coragem; no acerto, causa dano físico normal da rolagem (E válidos + piso(P/2), com crítico) e permite características da peça conforme gatilhos e custos normais. Obstáculos e economia de ação permanecem PENDENTES.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-arremesso-armas",
+      "name": "Perícia em Arremesso",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "p:atletismo:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "p:atletismo:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "p:atletismo:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Alcances efetivos: leve 12 m; média 8 m; pesada 4 m. Cada metro além impõe um patamar: +1 m −1A, +2 m −1E, +3 m −2E (Acerto de Sorte); além do terceiro metro excedido, resolução PENDENTE; não sofre Desvantagem por proximidade. Aliados próximos ao alvo podem impor Desvantagem. A arma acerta e aloja, com penalidade pertinente. Acerto sem Pavor permite nova jogada, avançar, recuperar a arma e atacar novamente; acerto com Pavor pode permitir ao inimigo usar a arma. Falha sem Pavor: cai no caminho e 1A permite correr para recuperá-la; falha com Pavor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Em falha a distância de queda é E mantido + P mantido não anulado + E convertido de 2A, em metros. Retirar arma alojada usa Armas + Força + Atletismo contra resistência de Força + Vigor + Atletismo do inimigo, com cálculo da DE PENDENTE. Habilita Disparo Fulminante/Múltiplo/Tático; Disparo Violento só com arremesso MÉDIO ou PESADO.",
+      "currentDescription": "Arremessar armas é ação básica e o arremesso ofensivo segue o dano normal à distância. A Perícia habilita objetos e corpos manejáveis, exceto Gigantes, e características de armas com a Perícia do peso exato: 1 Coragem no acerto por efeito, uma característica gratuita no acerto crítico. Alcance de armas/objetos 12/8/4 m; corpos 6/4/2 m conforme armadura; sem armadura Leve, Muito Pesada equivale a Pesada. Não exige Agarrado. Alcance excedente segue a regra comum; resistência adicional apenas diante de perigo. Arma presa exige Cravar; retirada contra DE igual ao Grau. Consulte Deslocamento Forçado e Quedas.",
+      "automation": "manual"
+    },
+    {
+      "id": "disparo-elemental",
+      "name": "Disparo Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "s:encantar-com-elemento",
+          "s:criar-item-foco-magia",
+          "s:olhos-de-aguia"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "Por 1 Coragem antes de rolar, focalize uma magia em um projétil ou ponto reduzido. A magia afeta um único alvo, mesmo em Graus superiores: perde os efeitos em área e preserva os demais efeitos. Seu alcance mágico aumenta em 8 m. Com uma arma de longo alcance habilitada, exceto arma de fogo, pode combinar Disparo Fulminante e Disparo Violento, pagando suas ativações separadamente e respeitando as condições de cada técnica. Não funciona com projéteis de armas de fogo. A falha não devolve a Coragem.",
+      "automation": "manual"
+    },
+    {
+      "id": "disparo-fulminante",
+      "name": "Disparo Fulminante",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "s:maestria-arremesso-armas"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "s:maestria-arremesso-armas"
+        ]
+      ],
+      "previousDescription": "Técnica somática de arco, besta ou arremesso, exceto armas de fogo. Ativação 1 Coragem (inclusive no crítico): eleva UM dado da arma antes da rolagem (d6→d10, d10→d12 ou d12→2d12); no acerto, cada Pavor não anulado causa 1 dano, preservando risco. Combina com outras técnicas pagas, respeitando 9 dados e 5 Coragens por rodada.",
+      "currentDescription": "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.",
+      "automation": "manual"
+    },
+    {
+      "id": "disparo-multiplo",
+      "name": "Disparo Múltiplo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:agilidade:2",
+          "s:armas-longo-alcance",
+          "s:disparo-fulminante"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:agilidade:2",
+          "s:maestria-arremesso-armas",
+          "s:disparo-fulminante"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:agilidade:2",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:agilidade:2",
+          "s:maestria-arremesso-armas"
+        ]
+      ],
+      "previousDescription": "A mesma rolagem é comparada à DE de cada alvo. O raio de 3 m é centrado no ALVO PRINCIPAL; cada 1 Coragem permite até dois alvos adicionais, e o custo é consumido mesmo que não se alcance a DE de um deles. O adicional recebe metade do dano de Êxitos, arredondada para baixo, e somente 0,5 de dano por Pavor válido mesmo se Disparo Fulminante for ativado no principal. Cada técnica é paga separadamente; crítico não dispensa custo. Armas de fogo usam apenas a modalidade especial Descarregar Tambor, nunca o efeito de Disparo Fulminante.",
+      "currentDescription": "Por 1 Coragem antes de rolar, receba +1 Êxito e declare até dois alvos adicionais num raio de 3 m do alvo principal. Some as DEs, contando cada formação coordenada uma única vez; acerte progressivamente na ordem declarada, com prioridade ao principal. O principal recebe dano integral; adicionais recebem metade do dano dos Êxitos, arredondada para baixo, e, somente com Disparo Fulminante ativo, metade do dano de Pavor, arredondada para baixo. Cada Coragem adicional concede +1 Êxito e até dois alvos adicionais na mesma área. Consome 3 munições com a primeira Coragem e +2 por Coragem adicional, mesmo na falha. Descarregar Tambor pertence às armas de fogo e está em revisão.",
+      "automation": "manual"
+    },
+    {
+      "id": "recuperacao-vigorosa",
+      "name": "Recuperação Vigorosa",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:vigor:3"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:3"
+        ]
+      ],
+      "previousDescription": "Vigor 3; adaptação da recuperação à nova Saúde em quatro estados PENDENTE. Custo XP PENDENTE.",
+      "currentDescription": "Vigor 3; passiva: recupera 2 Vida por descanso longo válido somente em Saudável ou Ferido. Não concede bônus em Incapacitado ou Inconsciente, nem substitui tratamento médico. Custo XP PENDENTE.",
+      "automation": "manual"
+    },
+    {
+      "id": "recuperacao-movimento",
+      "name": "Maestria em Recuperação Vigorosa em Movimento",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:vigor:6",
+          "s:recuperacao-vigorosa"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:6",
+          "s:recuperacao-vigorosa"
+        ]
+      ],
+      "previousDescription": "Recuperação Vigorosa e Vigor 6; cura natural em viagem após 8h sem dano. Custo XP PENDENTE.",
+      "currentDescription": "Recuperação Vigorosa e Vigor 6; cura natural em viagem após 8h sem dano. Custo XP PENDENTE.",
+      "automation": "manual"
+    },
+    {
+      "id": "recobrar-coragem",
+      "name": "Recobrar Coragem",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "1 XP. Após descanso curto ou longo e cena narrativa, recupera 2 Coragens. Recuperação anotada manualmente.",
+      "currentDescription": "1 XP. Após descanso curto ou longo e cena narrativa, recupera 2 Coragens. Recuperação anotada manualmente.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-manejo-duplo",
+      "name": "Ambidestria",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-pesadas"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:maestria-arremesso-armas"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-fogo"
+        ],
+        [
+          "a:forca:2",
+          "a:destreza:2",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-longo-alcance"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-leves",
+          "p:armas_conjuracao:3"
+        ],
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-medias",
+          "p:armas_conjuracao:3"
+        ],
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-pesadas",
+          "p:armas_conjuracao:3"
+        ],
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:maestria-arremesso-armas",
+          "p:armas_conjuracao:3"
+        ],
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-fogo",
+          "p:armas_conjuracao:3"
+        ],
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:armas-longo-alcance",
+          "p:armas_conjuracao:3"
+        ],
+        [
+          "a:destreza:4",
+          "a:agilidade:1",
+          "s:disciplina-avancada",
+          "s:criar-item-foco-magia",
+          "p:armas_conjuracao:3"
+        ]
+      ],
+      "previousDescription": "Permite equipar e utilizar duas armas simultaneamente e realizar um único ataque. Rola Armas + Armas + Atributo, respeitando limites da pilha. Dano básico é aplicado UMA vez: empunhar duas armas não soma dano gratuito. Crítico ativa UMA característica escolhida do golpe combinado sem custo e pode pagar 1 Coragem para ativar mais uma; acerto comum ativa UMA característica escolhida por 1 Coragem. Efeitos próprios, como perfurar, sangrar ou envenenar, continuam condicionados às propriedades e ao alvo. O simulador registra a compra mas não automatiza duas armas na mesma pilha.",
+      "currentDescription": "Duas técnicas compatíveis em uma ação e rolagem, sem ocupar ambas as mãos em uma só técnica. Disciplina + Disciplina + Atributo ou até três fontes pertinentes com Especialização em Disciplina. Ataque, retorno psíquico e escudo podem ser combinados; pague os custos próprios, respeite 9 dados e 5 Coragens. A técnica mais demorada determina a espera; use a elevação pertinente compartilhada, sem duplicar dano. Resolução manual.",
+      "automation": "manual"
+    },
+    {
+      "id": "instinto-sobrevivencia",
+      "name": "Instinto de Sobrevivência",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:vigor:3"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:3"
+        ]
+      ],
+      "previousDescription": "Vigor 3; antigo efeito de remover −1A em Incapacitado está incompatível com −1E/+1P. Novo efeito PENDENTE, sem aplicar bônus automático.",
+      "currentDescription": "Vigor 3; antigo efeito de remover −1A em Incapacitado está incompatível com −1E/+1P. Novo efeito PENDENTE, sem aplicar bônus automático.",
+      "automation": "manual"
+    },
+    {
+      "id": "criar-veneno",
+      "name": "Criar Veneno",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:artesao:1",
+          "a:inteligencia:2",
+          "k:alquimia:2",
+          "k:medicina:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:artesao:1",
+          "a:inteligencia:2",
+          "k:alquimia:2",
+          "k:medicina:2"
+        ]
+      ],
+      "previousDescription": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se os efeitos de ambas forem ativados, um de cada arma. Veneno usa VIDA ATUAL: a partir de 2/3 da Vida atual o alvo fica Ferido; ao atingir total de Vida atual em acúmulos, fica Incapacitado. Fica INCONSCIENTE caso esteja Envenenado com exatamente 2 de Vida atual OU ao atingir 12 acúmulos ativos, independentemente da Vida. Cada acúmulo dura 2 rodadas individualmente. Amplificar Veneno será futura Perícia PENDENTE. Graus 2/3 exigem combinação elemental (sem tornar a alquimia magia).",
+      "currentDescription": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se os efeitos de ambas forem ativados, um de cada arma. Veneno usa VIDA ATUAL: a partir de 2/3 da Vida atual o alvo fica Ferido; ao atingir total de Vida atual em acúmulos, fica Incapacitado. Fica INCONSCIENTE caso esteja Envenenado com exatamente 2 de Vida atual OU ao atingir 12 acúmulos ativos, independentemente da Vida. Cada acúmulo dura 2 rodadas individualmente. Amplificar Veneno será futura Perícia PENDENTE. Graus 2/3 exigem combinação elemental (sem tornar a alquimia magia).",
+      "automation": "manual"
+    },
+    {
+      "id": "criar-antidoto",
+      "name": "Criar Antídoto",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:artesao:1",
+          "a:inteligencia:2",
+          "k:alquimia:2",
+          "k:medicina:2",
+          "s:criar-veneno"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:artesao:1",
+          "a:inteligencia:2",
+          "k:alquimia:2",
+          "k:medicina:2",
+          "s:criar-veneno"
+        ]
+      ],
+      "previousDescription": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos forem atendidos; aquisição de Transfusão ainda pendente.",
+      "currentDescription": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos forem atendidos; aquisição de Transfusão ainda pendente.",
+      "automation": "manual"
+    },
+    {
+      "id": "transfusao",
+      "name": "Transfusão",
+      "state": "PENDENTE",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "Perícia separada de Elemento Sangue, compra e requisitos próprios ainda pendentes. Pode agir em combate se conjurador e alvo estiverem em Sangramento: transfere 1 Vida própria, recuperando 1 Vida do beneficiário. Pode levar Antídoto à distância ao custo de 1 Vida e das doses usadas, sem duplicação. Não gera Vida adicional.",
+      "currentDescription": "Perícia separada de Elemento Sangue, compra e requisitos próprios ainda pendentes. Pode agir em combate se conjurador e alvo estiverem em Sangramento: transfere 1 Vida própria, recuperando 1 Vida do beneficiário. Pode levar Antídoto à distância ao custo de 1 Vida e das doses usadas, sem duplicação. Não gera Vida adicional.",
+      "automation": "manual"
+    },
+    {
+      "id": "transfusao-sanguinaria",
+      "name": "Transfusão Sanguinária (exclusiva Lucker de Sangue)",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 0,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:transfusao",
+          "s:sangue"
+        ]
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "Exclusiva de Lucker de Sangue; compra 1 XP, exige Transfusão e Perícia em Elemento Sangue. Não é concedida pela origem. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+      "currentDescription": "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Domínio Mágico. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas-longo-alcance",
+      "name": "Perícia em Armas de Longo Alcance",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:destreza:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1",
+          "a:destreza:2"
+        ]
+      ],
+      "previousDescription": "Arco curto: contra alvo leve −1A, médio +1A, pesado neutro. Arco longo (2 mãos): leve −1A, médio neutro, pesado +1A. Besta pequena: neutro para todos os pesos. Besta de duas mãos: leve −1A, médio neutro, pesado +1A. Os valores são naturais inclusive para quem não possui a Perícia. O especialista elimina somente Desvantagem por peso e mantém Vantagens. Crítico ativa UMA característica escolhida da arma sem custo; pagamento adicional de 1 Coragem ativa uma segunda; acerto normal exige 1 Coragem.",
+      "currentDescription": "Benefício passivo. Ao atacar com uma arma de longo alcance, ignore sua Desvantagem natural de peso, mantendo as Vantagens. Não há custo de ativação para este benefício. Benefício ativo. Antes de rolar, declare o projétil compatível que será disparado (flecha ou virote) e gaste 1 Coragem para tentar ativar a característica que ele possui. O efeito só acontece se acertar; a falha não devolve a Coragem. Zarabatana. Com dardo envenenado, declare Envenenar por 1 Coragem antes de rolar. No acerto, aplica 1 acúmulo de Envenenamento por 2 rodadas, sem Sangramento prévio e sem dano à Vida ou à armadura, inclusive no crítico.",
+      "automation": "manual"
+    },
+    {
+      "id": "disparo-violento",
+      "name": "Disparo Violento",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:2",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "p:atletismo:1",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:2",
+          "s:maestria-arremesso-armas"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "p:atletismo:1",
+          "s:maestria-arremesso-armas"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:2",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "p:atletismo:1",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:2",
+          "s:maestria-arremesso-armas"
+        ],
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "a:forca:1",
+          "p:atletismo:1",
+          "s:maestria-arremesso-armas"
+        ]
+      ],
+      "previousDescription": "Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso de Armas. Não aceita arremesso leve. Ativação própria é paga inclusive em crítico.",
+      "currentDescription": "Perícia ativa. Antes de rolar, gaste 1 Coragem; ao acertar, derrube o adversário e empurre-o 4 m. Use com arcos longos, bestas de duas mãos (incluindo bestas pesadas), fundas ou armas médias e pesadas arremessadas com a Perícia em Arremesso. Não se aplica a zarabatanas. A falha não devolve a Coragem; o crítico não dispensa a ativação.",
+      "automation": "manual"
+    },
+    {
+      "id": "disparo-tatico",
+      "name": "Disparo Tático",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        [
+          "s:disparo-fulminante",
+          "s:olhos-de-aguia",
+          "s:disciplina-avancada",
+          "s:armas-fogo"
+        ],
+        [
+          "s:disparo-fulminante",
+          "s:olhos-de-aguia",
+          "s:disciplina-avancada",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "s:disparo-fulminante",
+          "s:olhos-de-aguia",
+          "s:disciplina-avancada",
+          "s:maestria-arremesso-armas"
+        ]
+      ],
+      "previousDescription": "O autor confirmou compatibilidade com Perícia em Arremesso de Armas. Requisitos completos, custo, efeitos e ativação ainda PENDENTES. Não habilitar compra nem automatizar efeitos.",
+      "currentDescription": "Perícia ativa de ataque à distância, incluindo armas de fogo e arremessos habilitados. Requisitos: Disparo Fulminante + Olhos de Águia + Especialização em Disciplina + (Perícia em Armas de Fogo OU Perícia em Armas de Longo Alcance OU Perícia em Arremesso de Armas). Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau todas as Práticas do adversário para cada ponto de Vida perdido. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados. Não concede dano adicional nem ignora proteções.",
+      "automation": "manual"
+    },
+    {
+      "id": "golpe-traumatico",
+      "name": "Golpe Traumático",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "a:forca:4",
+          "s:golpe-fulminante",
+          "s:manejo-perfeito",
+          "s:disciplina-avancada"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "Perícia ativa de corpo a corpo. Requisitos: Golpe Fulminante + Manejo Perfeito + Especialização em Disciplina + Força 4. Ativação: 1 Coragem antes de rolar. Ao causar dano efetivo à Vida, reduza em 1 Grau todas as Práticas do adversário para cada ponto de Vida perdido. Nenhuma Prática pode ser reduzida abaixo do Grau 0 (1d6). Após tratamento com Medicina, cada ponto de Vida efetivamente recuperado restaura simultaneamente 1 Grau perdido de todas as Práticas, até os respectivos Graus adquiridos. Sem tratamento médico, a recuperação de Vida não restaura os Graus debilitados. Não concede dano adicional nem ignora proteções.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas-fogo",
+      "name": "Perícia em Armas de Fogo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 3,
+      "currentCost": 3,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:2",
+          "a:destreza:2",
+          "k:engenharia:1"
+        ]
+      ],
+      "previousDescription": "Perfurante, quando presente na arma de fogo, ativa passivamente no acerto, sem custo de ativação; Barulhenta concede +1P passivo até mesmo no crítico. Crítico ativa UMA OUTRA característica escolhida gratuitamente; acerto normal custa 1 Coragem para outras características. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escopeta) +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Descarregar Tambor: modalidade especial de Disparo Múltiplo para armas automáticas/semiautomáticas, alvo ÚNICO, rolagem única, consome TODAS as munições disponíveis, custa 1 Coragem POR TIRO. Primeiro tiro recebe dano integral de Êxitos; cada tiro adicional recebe metade do dano dos Êxitos arredondada para baixo. Pavor NÃO causa dano. Se há 1 ou mais Pavor mantidos e NÃO anulados, a arma sujeita trava; P anulado com A ou descartado não trava por essa condição. O revólver não trava e não é arma automática. Disparo Fulminante NÃO se aplica a armas de fogo. A ligação de aquisição entre esta modalidade e os pré-requisitos de Disparo Múltiplo permanece PENDENTE de exceção, não inventar.",
+      "currentDescription": "Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica.",
+      "automation": "manual"
+    },
+    {
+      "id": "armas-fogo-pesadas",
+      "name": "Especialização em Armas de Fogo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": null,
+      "currentCost": 1,
+      "added": true,
+      "nameChanged": true,
+      "costChanged": true,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:3",
+          "k:engenharia:3",
+          "s:disciplina-avancada",
+          "a:destreza:4",
+          "a:forca:2"
+        ]
+      ],
+      "previousDescription": "",
+      "currentDescription": "Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem.",
+      "automation": "manual"
+    },
+    {
+      "id": "olhos-de-aguia",
+      "name": "Olhos de Águia",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:destreza:3",
+          "p:armas_conjuracao:3",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "a:destreza:3",
+          "p:armas_conjuracao:3",
+          "s:armas-fogo"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:3",
+          "p:armas_conjuracao:3",
+          "s:armas-longo-alcance"
+        ],
+        [
+          "a:destreza:3",
+          "p:armas_conjuracao:3",
+          "s:armas-fogo"
+        ]
+      ],
+      "previousDescription": "1 XP. Destreza 3 + Disciplina 3 + (Perícia em Armas de Longo Alcance OU Perícia em Armas de Fogo). Aumenta em 8 m o alcance efetivo de armas à distância e armas de fogo habilitadas, sem alterar alcance de arremessos comuns ou magia. Benefício passivo, sem custo adicional de ativação.",
+      "currentDescription": "1 XP. Destreza 3 + Disciplina 3 + (Perícia em Armas de Longo Alcance OU Perícia em Armas de Fogo). Aumenta em 8 m o alcance efetivo de armas à distância e armas de fogo habilitadas, sem alterar alcance de arremessos comuns ou magia. Benefício passivo, sem custo adicional de ativação.",
+      "automation": "parcial"
+    },
+    {
+      "id": "golpe-baixo",
+      "name": "Golpe Baixo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:destreza:2",
+          "a:forca:1",
+          "a:agilidade:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:destreza:2",
+          "a:forca:1",
+          "a:agilidade:1"
+        ]
+      ],
+      "previousDescription": "Técnica somática: chutar ponto vulnerável, jogar terra nos olhos e outros golpes desleais. Ao acertar aplica Desvantagem (−1A) por 1 rodada. Contra inimigos com Inteligência grau ZERO, o inimigo ignora Provocar e fixa quem aplicou Golpe Baixo como alvo até que um dos dois seja eliminado, mesmo após terminar a rodada de Desvantagem. Não concede movimentação ou turno gratuito.",
+      "currentDescription": "Técnica somática: chutar ponto vulnerável, jogar terra nos olhos e outros golpes desleais. Ao acertar aplica Desvantagem (−1A) por 1 rodada. Contra inimigos com Inteligência grau ZERO, o inimigo ignora Provocar e fixa quem aplicou Golpe Baixo como alvo até que um dos dois seja eliminado, mesmo após terminar a rodada de Desvantagem. Não concede movimentação ou turno gratuito.",
+      "automation": "manual"
+    },
+    {
+      "id": "furtividade",
+      "name": "Perícia em Furtividade",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:furtividade:2",
+          "a:destreza:2",
+          "a:agilidade:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:furtividade:2",
+          "a:destreza:2",
+          "a:agilidade:1"
+        ]
+      ],
+      "previousDescription": "Ao usar Furtividade como fonte do teste, recebe +1A automaticamente e sem custo. Cumulativa com outras Vantagens legítimas como Concentrado, mas cada símbolo A só pode ser gasto uma vez. Alguns inimigos são IMUNES a Furtividade; vantagens não anulam essa imunidade nem garantem ocultação.",
+      "currentDescription": "Ao usar Furtividade como fonte do teste, recebe +1A automaticamente e sem custo. Cumulativa com outras Vantagens legítimas como Concentrado, mas cada símbolo A só pode ser gasto uma vez. Alguns inimigos são IMUNES a Furtividade; vantagens não anulam essa imunidade nem garantem ocultação.",
+      "automation": "parcial"
+    },
+    {
+      "id": "protecao-avancada",
+      "name": "Proteção Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:protecao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:protecao:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Proteção 2. Com Proteção como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Proteção 3. Com Proteção como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "astronomia-avancada",
+      "name": "Astronomia Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:astronomia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:astronomia:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Astronomia 2. Com Astronomia como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Astronomia 3. Com Astronomia como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "alquimia-avancada",
+      "name": "Alquimia Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:alquimia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:alquimia:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Alquimia 2. Com Alquimia como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Alquimia 3. Com Alquimia como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "engenharia-avancada",
+      "name": "Engenharia Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:engenharia:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:engenharia:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Engenharia 2. Com Engenharia como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Engenharia 3. Com Engenharia como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "erudicao-avancada",
+      "name": "Erudição Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:erudicao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:erudicao:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Erudição 2. Com Erudição como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Erudição 3. Com Erudição como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "atletismo-avancado",
+      "name": "Atletismo Avançado",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:atletismo:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:atletismo:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Atletismo 2. Com Atletismo como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Atletismo 3. Com Atletismo como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "artesao-avancado",
+      "name": "Artesão Avançado",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:artesao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:artesao:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Artesão 2. Com Artesão como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Artesão 3. Com Artesão como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "maestria-martelos",
+      "name": "Especialização em Maças",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": true,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:forca:3",
+          "a:destreza:1",
+          "a:vigor:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:forca:3",
+          "a:destreza:1",
+          "a:vigor:1",
+          "s:armas-leves"
+        ],
+        [
+          "a:forca:3",
+          "a:destreza:1",
+          "a:vigor:1",
+          "s:armas-medias"
+        ],
+        [
+          "a:forca:3",
+          "a:destreza:1",
+          "a:vigor:1",
+          "s:armas-pesadas"
+        ]
+      ],
+      "previousDescription": "1 XP. Compra: Força 3 + Destreza 1 + Vigor 1. Ataque com martelo e Perícia em Armas do peso: acerto comum ativa 1 característica gratuitamente; crítico ativa 2 características diferentes gratuitamente e pode gastar 1 Coragem para uma terceira, se a arma possuir três. A Perícia do peso é requisito da ativação, não da compra. Sem acerto, sem gratuidade; não cria características ou dano extra.",
+      "currentDescription": "1 XP. Compra: Força 3 + Destreza 1 + Vigor 1 + uma Perícia em Armas Leves, Médias ou Pesadas. Especialização passiva, sem custo próprio de ativação. Ataque com martelo, maça ou clava e Perícia em Armas do peso: acerto comum ativa 1 característica gratuitamente; crítico ativa 2 características diferentes gratuitamente e pode gastar 1 Coragem para uma terceira, se a arma possuir três. A Perícia do peso é requisito da ativação, não da compra. Sem acerto, sem gratuidade; não cria características ou dano extra.",
+      "automation": "manual"
+    },
+    {
+      "id": "ferreiro",
+      "name": "Ferreiro",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:artesao:1",
+          "a:forca:1",
+          "a:destreza:1",
+          "a:inteligencia:1",
+          "s:artesao-avancado"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:artesao:1",
+          "a:forca:1",
+          "a:destreza:1",
+          "a:inteligencia:1",
+          "s:artesao-avancado"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (que exige Artesão 2). Habilita criar armas, armaduras Médias e Pesadas de Grau 1, consertar e modificar armas e preparar minérios e metais. +1 Êxito (E) apenas em testes de Forja; demais procedimentos de fabricação pendentes.",
+      "currentDescription": "1 XP. Requisitos: Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (que exige Artesão 3). Habilita criar armas, armaduras Médias e Pesadas de Grau 1, consertar e modificar armas e preparar minérios e metais. +1 Êxito (E) apenas em testes de Forja; demais procedimentos de fabricação pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "ferreiro-elemental",
+      "name": "Ferreiro Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:inteligencia:2",
+          "a:destreza:2",
+          "s:ferreiro",
+          "s:improviso",
+          "s:criar-item-foco-magia",
+          "s:encantar-com-elemento"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:inteligencia:2",
+          "a:destreza:2",
+          "s:ferreiro",
+          "s:improviso",
+          "s:criar-item-foco-magia",
+          "s:encantar-com-elemento"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Improviso Elemental + Criar Item de Foco e Magia + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Encantar com Elemento ainda não possui aquisição definida: compra bloqueada até existir a Perícia. Receitas e efeitos dos itens pendentes.",
+      "currentDescription": "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Encantar com Elemento ainda não possui aquisição definida: compra bloqueada até existir a Perícia. Receitas e efeitos dos itens pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "resistencia-a-fogo",
+      "name": "Resistência a Fogo",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:vigor:2",
+          "s:ferreiro-elemental",
+          "s:fogo"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:vigor:2",
+          "s:ferreiro-elemental",
+          "s:fogo"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisitos: Ferreiro Elemental + Perícia em Elemento Fogo + Vigor 2. Somente o próprio personagem reduz pela metade o dano de Fogo que atingiria a Vida. O +1 direto à Vida de Derreter G3 é anulado (0), sem reduzir E+P de dano à Integridade de armadura. Não é imunidade. Frações e interação com outras resistências pendentes.",
+      "currentDescription": "1 XP. Requisitos: Ferreiro Elemental + Perícia em Elemento Fogo + Vigor 2. Somente o próprio personagem reduz pela metade o dano de Fogo que atingiria a Vida. O +1 direto à Vida de Derreter G3 é anulado (0), sem reduzir E+P de dano à Integridade de armadura. Não é imunidade. Frações e interação com outras resistências pendentes.",
+      "automation": "manual"
+    },
+    {
+      "id": "apresentacao-avancada",
+      "name": "Apresentação Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:apresentacao:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:apresentacao:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Apresentação 2. Com Apresentação como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Apresentação 3. Com Apresentação como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "coleta-avancada",
+      "name": "Coleta Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:coleta:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:coleta:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito: Coleta 2. Com Coleta como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "currentDescription": "1 XP. Requisito: Coleta 3. Com Coleta como fonte predominante, permite até duas fontes adicionais pertinentes (três no total), incluindo ao menos um Atributo na pilha. Não concede efeitos automáticos, bônus ou nova técnica exclusiva.",
+      "automation": "parcial"
+    },
+    {
+      "id": "medicina-avancada",
+      "name": "Medicina Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "k:medicina:2"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "k:medicina:3"
+        ]
+      ],
+      "previousDescription": "1 XP. Requisito Medicina 2. Em teste com Medicina como Base, acrescenta até duas fontes pertinentes (total de três), incluindo Atributo na pilha. Para tratar Sangrando, testa contra a DE defensiva do alvo com Desvantagem (−1A); sucesso remove o estado, falha mantém. Não dispensa rolagem nem concede cura automática.",
+      "currentDescription": "1 XP. Requisito Medicina 3. Em teste com Medicina como Base, acrescenta até duas fontes pertinentes (total de três), incluindo Atributo na pilha. Para tratar Sangrando, testa contra a DE defensiva do alvo com Desvantagem (−1A); sucesso remove o estado, falha mantém. Não dispensa rolagem nem concede cura automática.",
+      "automation": "parcial"
+    },
+    {
+      "id": "furtividade-avancada",
+      "name": "Furtividade Avançada",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": true,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "p:furtividade:2",
+          "s:furtividade"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:furtividade:3",
+          "s:furtividade"
+        ]
+      ],
+      "previousDescription": "Em teste com Furtividade habilita terceira fonte pertinente com seus dados comprados, respeitando teto de dados rolados e mantidos e confirmação do Narrador. Não concede +1E automático nem modifica fonte sem pertinência. Funciona em combinação Furtividade + Atributo + complemento e permite segundo Atributo pertinente no simulador, sem custo de ativação.",
+      "currentDescription": "1 XP. Requisitos: Furtividade 3 + Perícia em Furtividade. Em teste com Furtividade habilita terceira fonte pertinente com seus dados comprados, respeitando teto de dados rolados e mantidos e confirmação do Narrador. Não concede +1E automático nem modifica fonte sem pertinência. Funciona em combinação Furtividade + Atributo + complemento e permite segundo Atributo pertinente no simulador, sem custo de ativação.",
+      "automation": "parcial"
+    },
+    {
+      "id": "domar-criatura-pequena",
+      "name": "Domar Criatura Pequena",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:influencia:2",
+          "a:inteligencia:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:2",
+          "a:inteligencia:1"
+        ]
+      ],
+      "previousDescription": "1 XP · Influência 2, Inteligência 1 (Apresentação não é requisito de compra). Domar por 1 Coragem e teste de Influência + Apresentação contra a DE defensiva atual do domador. A Perícia não domestica automaticamente. Uma Pequena começa com 1 Vida própria quando exposta a risco direto; com ficha independente opcional de mesmo XP total atual do jogador, pode ganhar Vida própria por Vigor e Força (base 1 + Vigor + piso(Força/2)), pagando 2x XP para esses Atributos desde G1. Uma Pequena aliada por personagem, concedendo +1A em combate e +1 ponto de Vida (integração às quatro caixas PENDENTE). Atacar a criatura cancela a domesticação; pacificação durante combate tem procedimento PENDENTE. Pode sacrificar-se contra dano letal, ou o personagem pode protegê-la, receber o golpe fatal e fazê-la fugir. Criar Item de Foco e Magia permite domar criaturas pequenas mágicas. XP da pequena sem ficha PENDENTE; companheiros contam no XP do grupo em Criar Conflito.",
+      "currentDescription": "1 XP · Influência 2, Inteligência 1 (Apresentação não é requisito de compra). Domar por 1 Coragem e teste de Influência + Apresentação contra a DE defensiva atual do domador. A Perícia não domestica automaticamente. Uma Pequena começa com 1 Vida própria quando exposta a risco direto; com ficha independente opcional de mesmo XP total atual do jogador, pode ganhar Vida própria por Vigor e Força (base 1 + Vigor + piso(Força/2)), pagando 2x XP para esses Atributos desde G1. Uma Pequena aliada por personagem, concedendo +1A em combate e +1 ponto de Vida (integração às quatro caixas PENDENTE). Atacar a criatura cancela a domesticação; pacificação durante combate tem procedimento PENDENTE. Pode sacrificar-se contra dano letal, ou o personagem pode protegê-la, receber o golpe fatal e fazê-la fugir. Domínio Mágico permite domar criaturas pequenas mágicas. XP da pequena sem ficha PENDENTE; companheiros contam no XP do grupo em Criar Conflito.",
+      "automation": "manual"
+    },
+    {
+      "id": "domar-criatura-media",
+      "name": "Domar Criatura Média",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:influencia:3",
+          "a:inteligencia:1",
+          "p:apresentacao:1",
+          "s:domar-criatura-pequena"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:3",
+          "a:inteligencia:1",
+          "p:apresentacao:1",
+          "s:domar-criatura-pequena"
+        ]
+      ],
+      "previousDescription": "1 XP. Influência 3, Apresentação 1, Inteligência 1 e Domar Criatura Pequena. Tentativa 1 Coragem; teste Influência + Apresentação contra DE defensiva do domador. Ficha independente; +1 Vida ao domador.",
+      "currentDescription": "1 XP. Influência 3, Apresentação 1, Inteligência 1 e Domar Criatura Pequena. Tentativa 1 Coragem; teste Influência + Apresentação contra DE defensiva do domador. Ficha independente; +1 Vida ao domador.",
+      "automation": "manual"
+    },
+    {
+      "id": "domar-criatura-grande",
+      "name": "Domar Criatura Grande",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "a:influencia:4",
+          "a:inteligencia:1",
+          "p:apresentacao:2",
+          "s:domar-criatura-pequena",
+          "s:domar-criatura-media"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:influencia:4",
+          "a:inteligencia:1",
+          "p:apresentacao:2",
+          "s:domar-criatura-pequena",
+          "s:domar-criatura-media"
+        ]
+      ],
+      "previousDescription": "1 XP. Influência 4, Apresentação 2, Inteligência 1, Domar Criatura Pequena e Domar Criatura Média. Tentativa 1 Coragem; teste Influência + Apresentação contra DE defensiva do domador. Ficha independente; +1 Vida ao domador.",
+      "currentDescription": "1 XP. Influência 4, Apresentação 2, Inteligência 1, Domar Criatura Pequena e Domar Criatura Média. Tentativa 1 Coragem; teste Influência + Apresentação contra DE defensiva do domador. Ficha independente; +1 Vida ao domador.",
+      "automation": "manual"
+    },
+    {
+      "id": "invocacao-elemental",
+      "name": "Invocação Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:domar-criatura-pequena"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:domar-criatura-pequena"
+        ]
+      ],
+      "previousDescription": "1 XP; exige Criar Item de Foco e Magia, Domar Criatura Pequena e elemento habilitado. Criar Item de Foco e Magia já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Improviso Elemental + Maestria Elemental adquiridos, além das habilitações de ambos os elementos; Maestria Elemental na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Criar Item de Foco e Magia; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
+      "currentDescription": "1 XP; exige Domínio Mágico, Domar Criatura Pequena e elemento habilitado. Domínio Mágico já habilita Psique; outros elementos exigem Perícia própria. Invoca por 1 Coragem; tamanho Pequeno/Médio/Grande limitado às Perícias Domar adquiridas; elemento precisa estar habilitado. Uma ficha de invocação pode conter várias criaturas reais; três zumbis Médios podem compartilhar uma ficha Grande sem multiplicar Vida mecânica, ações ou XP. Dados da invocação: Pequena rola um dado de Atributo e mantém até 1; Média rola dois dados, um por parte, mantém até 2; Grande rola três dados, um por parte, mantém até 3. Registrar resultados das partes separadamente, sem conceder turnos extras. O jogador escolhe os dados de Atributo e quais manter. A invocação age sozinha ou ajuda um ÚNICO personagem (o conjurador ou um aliado) em ação conjunta normal, passando TODOS os dados mantidos para esse mesmo personagem (até 3 dados na Grande). Não distribuir entre dois personagens nem multiplicar ações, dados, Pavor ou símbolos. Uma única ficha e um único turno antecipável; limites individuais e regras normais da ação conjunta aplicam-se. Em Psique, a mente é projetada e o corpo do conjurador permanece parado. Ficha da invocação com XP total do conjurador, imunidade ao elemento e dano elemental; dissipa quando conjurador fica Incapacitado ou Inconsciente. Imbuir criatura domada concede resistência elemental. Dois elementos custam +1 Coragem e exigem Extração Elemental + Elementalista adquiridos, além das habilitações de ambos os elementos; Elementalista na invocação custa +1 Coragem para habilitar efeitos especiais. Necromancia Sangue/Trevas: Vida não regenera, imune a Trevas, corpo reinvocável até destruição por Fogo/Sagrado à Vida zero. Psique: fantasmas imunes a neutro e sem dano neutro, Maestria permite assombrar/possuir com Desvantagem Absoluta; Psique+Trevas assombrações, Psique+Sagrado seres angelicais/fantásticos. Psique é habilitada por Domínio Mágico; pode projetar a mente com corpo parado. Separar tokens divide XP/Vida e mantém a DE da invocação. Dano de área é normal. Apenas um turno antecipável para uma ficha, mesmo com vários tokens: agir sozinho ou ajudar conjurador/aliado em ação conjunta. Não automatizar possessão e divisões inexatas.",
+      "automation": "manual"
+    },
+    {
+      "id": "pericia-druidica",
+      "name": "Perícia Druídica",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:terra"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:terra"
+        ]
+      ],
+      "previousDescription": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+      "currentDescription": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+      "automation": "manual"
+    },
+    {
+      "id": "sentido-elemental",
+      "name": "Sentido Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "a:inteligencia:3",
+          "s:improviso"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "a:inteligencia:3",
+          "s:improviso"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Inteligência 3 e Improviso Elemental. Gasta 1 Coragem para analisar um alvo e descobrir sua afinidade elemental, informada pelo Narrador. Não cria bônus de combate, dados ou DE novos.",
+      "currentDescription": "1 XP. Requer Inteligência 3 e Extração Elemental. Gasta 1 Coragem para analisar um alvo e descobrir sua afinidade elemental, informada pelo Narrador. Não cria bônus de combate, dados ou DE novos.",
+      "automation": "parcial"
+    },
+    {
+      "id": "mudanca-elemental",
+      "name": "Mudança Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "s:transformacao-elemental",
+          "a:destreza:4",
+          "a:inteligencia:4"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:transformacao-elemental",
+          "a:destreza:4",
+          "a:inteligencia:4"
+        ]
+      ],
+      "previousDescription": "1 XP. Requer Transformação Elemental, Destreza 4 e Inteligência 4. Permite mudar o elemento de criatura, armadura ou ambiente a até 8 m para um elemento cuja Perícia o personagem possua. Duração E − P, válida apenas quando E − P > 0. Unidade temporal, resistência e custo de ativação pendentes; aplicar manualmente, sem conceder outras imunidades automaticamente.",
+      "currentDescription": "1 XP. Requer Transformação Elemental, Destreza 4 e Inteligência 4. Permite mudar o elemento de criatura, armadura ou ambiente a até 8 m para um elemento cuja Perícia o personagem possua. Duração E − P, válida apenas quando E − P > 0. Unidade temporal, resistência e custo de ativação pendentes; aplicar manualmente, sem conceder outras imunidades automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "transformacao-elemental",
+      "name": "Transformação Elemental",
+      "state": "DEFINIDO",
+      "legacy": false,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": true,
+      "previousRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:vento"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:agua"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:terra"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:fogo"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sagrado"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sangue"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:trevas"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:veneno"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "s:criar-item-foco-magia",
+          "s:vento"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:agua"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:terra"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:fogo"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sagrado"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:sangue"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:trevas"
+        ],
+        [
+          "s:criar-item-foco-magia",
+          "s:veneno"
+        ]
+      ],
+      "previousDescription": "1 XP; requer Criar Item de Foco e Magia e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
+      "currentDescription": "1 XP; requer Domínio Mágico e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
+      "automation": "manual"
+    },
+    {
+      "id": "maestria-macas",
+      "name": "Maestria em Maças e Clavas",
+      "state": "LEGADO",
+      "legacy": true,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        []
+      ],
+      "currentRequirements": [
+        []
+      ],
+      "previousDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "currentDescription": "Custo de XP e atributos de compra PENDENTES. Maestria por tipo de arma: acerto comum ativa um efeito próprio da arma grátis; crítico ativa dois diferentes grátis e um terceiro diferente por 1 Coragem. Exige Armas Leves/Médias/Pesadas conforme peso para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+      "automation": "manual"
+    },
+    {
+      "id": "arma-certa",
+      "name": "Maestria Arma Certa",
+      "state": "LEGADO",
+      "legacy": true,
+      "previousCost": null,
+      "currentCost": null,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [],
+      "currentRequirements": [],
+      "previousDescription": "+1E com peso favorável. Custo de XP pendente.",
+      "currentDescription": "+1E com peso favorável. Custo de XP pendente.",
+      "automation": "manual"
+    },
+    {
+      "id": "marciais",
+      "name": "Artes Marciais",
+      "state": "LEGADO",
+      "legacy": true,
+      "previousCost": 1,
+      "currentCost": 1,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [
+        [
+          "p:armas_conjuracao:1"
+        ]
+      ],
+      "currentRequirements": [
+        [
+          "p:armas_conjuracao:1"
+        ]
+      ],
+      "previousDescription": "Especialização desarmada. Exige Disciplina 1; outras regras em playtest.",
+      "currentDescription": "Especialização desarmada. Exige Disciplina 1; outras regras em playtest.",
+      "automation": "manual"
+    },
+    {
+      "id": "combinacao",
+      "name": "Combinação de Fontes",
+      "state": "LEGADO",
+      "legacy": true,
+      "previousCost": 2,
+      "currentCost": 2,
+      "added": false,
+      "nameChanged": false,
+      "costChanged": false,
+      "requirementsChanged": false,
+      "descriptionChanged": false,
+      "previousRequirements": [],
+      "currentRequirements": [],
+      "previousDescription": "Habilita propor a terceira fonte pertinente.",
+      "currentDescription": "Habilita propor a terceira fonte pertinente.",
+      "automation": "manual"
+    }
+  ]
+}

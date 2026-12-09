@@ -1,0 +1,130 @@
+name: Codex RPG - pacote instalável Foundry v14
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'foundry-prototype/**'
+      - 'assets/icons/codex/**'
+      - 'prototipo-ficha/catalog.js'
+      - 'prototipo-ficha/gene-graph.js'
+      - 'prototipo-ficha/elemental-summoning.mjs'
+      - '.github/workflows/foundry-package.yml'
+  push:
+    branches: [feat/criar-conflito-foundry-carga-20261113]
+    paths:
+      - 'foundry-prototype/**'
+      - 'assets/icons/codex/**'
+      - 'prototipo-ficha/catalog.js'
+      - 'prototipo-ficha/gene-graph.js'
+      - 'prototipo-ficha/elemental-summoning.mjs'
+      - '.github/workflows/foundry-package.yml'
+    tags:
+      - 'foundry-v*'
+      - 'foundry-playtest-v*'
+      - 'foundry-publish-v*'
+      - 'foundry-publish-playtest-v*'
+
+permissions:
+  contents: read
+
+jobs:
+  installer-tests:
+    name: Testes (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar ferramentas de Compendium
+        run: npm ci --prefix foundry-prototype --ignore-scripts
+      - name: Testar regras, compêndios, migrações e instalador
+        run: node --test 'foundry-prototype/tests/*.test.mjs'
+
+  foundry-package:
+    name: Pacote e manifesto
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      publish: ${{ steps.plan.outputs.publish }}
+      channel: ${{ steps.plan.outputs.channel }}
+      playtest: ${{ steps.plan.outputs.playtest }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Conferir canal e versão
+        id: plan
+        run: node foundry-prototype/scripts/release.mjs plan
+      - name: Montar e verificar o ZIP
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          node foundry-prototype/scripts/build.mjs --out dist/codex-rpg-foundry --tag "$RELEASE_TAG"
+          cp dist/codex-rpg-foundry/system.json dist/system.json
+          cd dist
+          export LC_ALL=C TZ=UTC
+          find codex-rpg-foundry -type f -exec touch -t 200001010000.00 {} +
+          find codex-rpg-foundry -type f -print | sort | zip -X -q codex-rpg-foundry.zip -@
+          unzip -tq codex-rpg-foundry.zip
+          unzip -q codex-rpg-foundry.zip -d "$RUNNER_TEMP/codex-extracted"
+          diff -r codex-rpg-foundry "$RUNNER_TEMP/codex-extracted/codex-rpg-foundry"
+          cmp system.json "$RUNNER_TEMP/codex-extracted/codex-rpg-foundry/system.json"
+          sha256sum system.json codex-rpg-foundry.zip > SHA256SUMS
+      - name: Guardar artefatos para revisão
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-rpg-foundry-v14
+          path: |
+            dist/codex-rpg-foundry.zip
+            dist/system.json
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publicação aprovada
+    if: >-
+      github.repository == 'Ike-Grifact/Codex-RPG' && github.event_name == 'push' &&
+      github.ref_type == 'tag' && github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner && needs.foundry-package.outputs.publish == 'true'
+    needs: [installer-tests, foundry-package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    concurrency:
+      group: ${{ needs.foundry-package.outputs.channel }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: codex-rpg-foundry-v14
+          path: dist
+      - name: Publicar release verificada e avançar o manifesto
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.foundry-package.outputs.tag }}
+          MANIFEST_CHANNEL: ${{ needs.foundry-package.outputs.channel }}
+          PLAYTEST: ${{ needs.foundry-package.outputs.playtest }}
+          RELEASE_VERSION: ${{ needs.foundry-package.outputs.version }}
+        run: bash foundry-prototype/scripts/publish.sh

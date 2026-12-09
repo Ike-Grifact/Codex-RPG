@@ -2,16 +2,27 @@
 export const ATTRIBUTES=[["forca","Força"],["agilidade","Agilidade"],["destreza","Destreza"],["inteligencia","Inteligência"],["influencia","Influência"],["vigor","Vigor"]];
 export const KNOWLEDGES=[["protecao","Proteção"],["astronomia","Astronomia"],["medicina","Medicina"],["alquimia","Alquimia"],["engenharia","Engenharia"],["erudicao","Erudição"]];
 export const PRACTICES=[["armas_conjuracao","Disciplina"],["atletismo","Atletismo"],["furtividade","Furtividade"],["artesao","Artesão"],["apresentacao","Apresentação"],["coleta","Coleta"]];
-export const SKILLS=[{"id":"maestria-escudos","name":"Maestria em Escudos","detail":"1 XP; Vigor 2, Destreza 2, Força 1, Proteção 1; +1 DE passiva e +1 Integridade material com escudo físico equipado.","cost":1},{"id":"marciais","name":"Artes Marciais","detail":"Especialização desarmada. Exige Disciplina 1; outras regras em playtest.","cost":1},{"id":"montar","name":"Montar Animal","detail":"Requer Influência grau 2.","cost":2},{"id":"provocacao-sofisticada","name":"Provocação Sofisticada","detail":"Influência 2; 1 XP. O texto atual repete Provocar básico. Benefício adicional PENDENTE; não acumula Vantagens ou Desvantagens.","cost":1},{"id":"combinacao","name":"Combinação de Fontes","detail":"Habilita propor a terceira fonte pertinente.","cost":2},{"id":"criar-item-foco-magia","name":"Criar Item de Foco e Magia","detail":"1 XP · Disciplina 1 + Inteligência 1 + Artesão 1. Substitui Aprendiz de Conjurador e Magia Única, habilita Psique e fabricação de focos por Artesão. Efeitos Psíquicos G1/G2 habilitados têm ativação-base gratuita; Graus superiores respeitam os custos e a preparação vigentes. O personagem concebe e narra as magias livremente na hora, conforme elementos, Perícias, Graus e combinações habilitados, sem memorização, slots, peso mental, desconto de peso ou 2 Coragens por criação. O foco continua sendo um item físico com suas cargas, requisitos e recarga.","cost":1},{"id":"escudo-arcano","name":"Escudo Arcano","detail":"Requisitos Inteligência 2, Vigor 1, Criar Item de Foco e Magia. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa.","cost":1},{"id":"conjuracao-equilibrada","name":"Conjuração Equilibrada","detail":"1 XP · Disciplina 2 + Criar Item de Foco e Magia + Inteligência 2 + Destreza 2. Conjuração Refinada: amplia o alcance de magias, com metros, custo e procedimento ainda PENDENTES. Alteração de peso tático antiga REVOGADA.","cost":1},{"id":"improviso","name":"Improviso Elemental","detail":"Requisitos Disciplina 1, Inteligência 1 e Destreza 1, sem Criar Item de Foco e Magia. Passiva: +1A em Disciplina e Conjuração, adicionando um elemento realmente presente na cena para vantagens elementais e dano de impacto, sem ativar sua propriedade especial. Acumula com Maestria Elemental.","cost":1},{"id":"mestre","name":"Maestria Elemental","detail":"Requisitos Disciplina 3, Inteligência 3, Destreza 3, Criar Item de Foco e Magia, Improviso Elemental e pelo menos uma Perícia em Ar, Sangue, Água, Fogo, Terra, Veneno, Sagrado ou Trevas. +1A cumulativo ao Improviso em Disciplina e Conjuração. Custo 1 Coragem para mesclar dois elementos e ativar simultaneamente as propriedades especiais dos dois, exigindo adquirir a Perícia de ambos. ID legado mestre preservado.","cost":1},{"id":"fogo","name":"Perícia em Elemento Fogo","detail":"1 XP · Disciplina 1 + Inteligência 1. Perícia em Fogo habilita G1/G2 sem custo de Coragem (G2 Queimar: E+P não anulado à Integridade), inclusive sem foco quando existir fonte de Fogo válida. G3 Derreter: custa 1 Coragem pela elevação de Fogo, preservando E+P à Integridade e 1 Vida direta fixa. Em G4 conjunta, Fogo elevado a G3 custa 1 Coragem; a G4 plena de dois G3 exige 1 Antecipar de mistura + 2 Coragens no total. Sem Perícia, Grau e fonte elemental, não ativa efeitos. Graus e efeitos exigem aprovação do Narrador; não automatizar composição G4.","cost":1},{"id":"agua","name":"Perícia em Elemento Água","detail":"1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Água. Em ataque acertado, mesmo sem crítico, 1 Coragem ativa UM efeito especial. G1: Congelar por 1 rodada sem dano no estado Leve; extrair água do ar, mover, molhar e limpar. G2: Perfurar no CRÍTICO ou por ativação paga; dano à Vida e à armadura. G3: conjurar no final do turno dos aliados; Empurrar, Perfurar, Congelar e dano à Vida e à armadura, mantendo propriedades menores pertinentes. Resolução e efeitos exatos não automatizados.","cost":1},{"id":"vento","name":"Perícia em Elemento Ar","detail":"1 XP · Disciplina 1 + Inteligência 1. Habilita magias Leves de Ar. No acerto, mesmo sem crítico, escolha gratuitamente UM efeito G1/G2 habilitado; elevar a G3 custa 1 Coragem. G1: até 4 m para empurrar, puxar, elevar ou autoempurrar; linha, círculo, cone, X. G2: até 8 m para esses deslocamentos; sufocar com dano à Vida ou armadura, empurrar + derrubar com dano. G3: até 12 m para esses deslocamentos; conjurar no final do turno dos aliados, área grande e múltiplos alvos, tornado/rajada. Elevação por ataque segue a altura efetiva do resultado válido e as regras de queda; trajetórias curvas somam seus trechos dentro do limite do Grau. Formas: linha, círculo, cone, X. TAMBÉM pode recuperar Fôlego (Grau, quantidade e gatilho pendentes). Efeitos não automatizados.","cost":1},{"id":"terra","name":"Perícia em Elemento Terra","detail":"1 XP · Disciplina 1 + Inteligência 1. Conjuração elemental Leve de Terra. Ao acertar ataque, inclusive não crítico, 1 Coragem ativa UM efeito escolhido. G1: Desvantagem 2 RODADAS (terra nos olhos), emaranhar pés, derrubar, lançar pequenas pedras, criar plataformas de deslocamento, sentido sísmico 18×18 m para detectar furtivos e armadilhas. G2: enredar e imobilizar, Desvantagem 2 TURNOS, espinhos danificam armadura/proteção, sentido sísmico 32×32. G3: conjurar ao final do turno dos aliados, área 5×5, linha/cone/círculo A PARTIR DO ALVO, dano, empurrão e derrubada, sentido sísmico 64×64. Unidades não informadas e efeitos adicionais não automatizados.","cost":1},{"id":"sagrado","name":"Perícia em Elemento Sagrado","detail":"Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação especial 1 Coragem. Suporte em si ou aliado próximo exige alcançar a DE do beneficiário. Cada E excedente recupera 1 Coragem, cada P não anulado cancela um E destinado a recuperação (não reaproveitado como dano). Em área, todos os aliados beneficiados recuperam igualmente; E excedentes podem causar dano aos inimigos cujas DEs foram alcançadas. Conjurador escolhe enfoque em dano, suporte ou combinação. Aliados não sofrem dano sagrado de suporte. G2/G3 por combinação elemental.","cost":2},{"id":"veneno","name":"Perícia em Elemento Veneno","detail":"Conjuração distinta da alquimia Criar Veneno. No acerto em alvo com Sangramento, gasta 1 Coragem para aplicar 1 acúmulo por 2 rodadas sem renovar os anteriores. A partir de 2/3 da Vida atual, Ferido; se acúmulos alcançam Vida atual, Incapacitado. Se estiver Envenenado com exatamente 2 de Vida atual OU atingir 12 acúmulos ativos, Inconsciente. Não causa dano direto à Vida; criaturas biologicamente incompatíveis podem ser imunes. Graus 2 e 3 exigem combinação elemental.","cost":2},{"id":"sangue","name":"Perícia em Elemento Sangue","detail":"Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação especial 1 Coragem. Conjurar sem Sangramento próprio custa inicialmente 2 Vida mesmo em falha; autoaplicar Sangramento na conjuração reduz esse custo para 1 Vida; se já estava em Sangramento, o custo inicial é zero. +1P comum na conjuração. Ao acertar alvo em Sangramento ou já danificado na Vida, escolher 2 Vida diretos (não comba com colossal) OU dano convencional de Integridade com sangue coagulado, consumido no uso. Sangue fluido pode ser remanipulado sem aumento de dano, mas alvo único sem mescla. Transfusão é outra Perícia. G2/G3 por combinação.","cost":2},{"id":"trevas","name":"Perícia em Elemento Trevas","detail":"Requisitos Disciplina 2 e Inteligência 2; magias Leves. Ativação especial 1 Coragem após acerto mesmo sem crítico. Escurecimento, Pavor e maldições. Técnica especializada usa uma única rolagem contra até dois alvos distintos, comparada à DE de cada alvo; depois de acertar soma +2P só ao cálculo do dano, nunca à DE, sem gerar Pavor ou intervenção extras. G2/G3 por combinação.","cost":2},{"id":"armas-leves","name":"Perícia em Armas Leves","detail":"Disciplina 1; 2 XP. Crítico ativa UMA característica; acerto sem crítico exige 1 Coragem. Ignora Desvantagem de peso contra pesados. Efeito não automatizado.","cost":2},{"id":"armas-medias","name":"Perícia em Armas Médias","detail":"Disciplina 1 + Força 1; 2 XP. Crítico ativa UMA característica; acerto não crítico 1 Coragem. Ignora Desvantagem de peso contra médios. Não automatizado.","cost":2},{"id":"armas-pesadas","name":"Perícia em Armas Pesadas","detail":"Disciplina 2 + Força 2; 2 XP. Crítico ativa UMA característica; acerto não crítico 1 Coragem. Ignora Desvantagem de peso contra leves. Não automatizado.","cost":2},{"id":"disciplina-avancada","name":"Especialização em Disciplina","detail":"Disciplina 3; ao realizar uma ação com Disciplina, pode acrescentar mais 1 Atributo, Conhecimento ou Prática pertinente. Na rolagem, selecione a fonte e confirme a pertinência; respeite o limite de dados.","cost":1},{"id":"golpe-fulminante","name":"Golpe Fulminante","detail":"Após acerto, pagar a ativação transforma cada Pavor mantido não anulado em 1 dano. Pavor continua gerando risco e Pressão. Especializações: Armas Leves, Médias, Pesadas, Manejo Duplo ou Pugilismo. Arremesso não satisfaz esse requisito. Crítico NÃO isenta o custo da técnica.","cost":1},{"id":"espalhar-golpe","name":"Golpe Colossal","detail":"Substitui Espalhar Golpe. Alvo principal recebe dano integral. Cada gasto permite atacar até 2 inimigos adicionais a 3 m, usando a mesma rolagem contra DE individual, e aplica metade do dano de Êxitos arredondada para baixo. O custo é consumido mesmo se a DE adicional não for alcançada. SEM bônus de +1E. Não espalha automaticamente o dano de Pavor de Golpe Fulminante. Arremesso não é especialização aceita. Centro da área PENDENTE.","cost":1},{"id":"pugilismo","name":"Pugilismo","detail":"Disciplina 1 + Força 2 + Destreza 1. Desarmado: 1 Coragem para mudar peso do soco. Pesos disponíveis PENDENTES.","cost":1},{"id":"artista-marcial","name":"Artista Marcial","detail":"Disciplina 2 + Pugilismo + Destreza 2. 1 Coragem por manobra ou crítico ativando Pugilismo; só uma por vez: Empurrar, Agarrar, Derrubar, Desarmar.","cost":1},{"id":"maestria-arremesso-armas","name":"Perícia em Arremesso de Armas","detail":"Qualquer personagem pode arremessar uma arma sem esta Perícia, causar dano básico, passar a um aliado ou afastar uma arma de inimigo. A Perícia permite ativar os efeitos próprios da arma ao acertar pagando 1 Coragem, e exige possuir a especialização corpo a corpo do peso usado. Alcances efetivos: leve 12 m; média 8 m; pesada 4 m. Cada metro além impõe um patamar: +1 m −1A, +2 m −1E, +3 m −2E (Acerto de Sorte); além do terceiro metro excedido, resolução PENDENTE; não sofre Desvantagem por proximidade. Aliados próximos ao alvo podem impor Desvantagem. A arma acerta e aloja, com penalidade pertinente. Acerto sem Pavor permite nova jogada, avançar, recuperar a arma e atacar novamente; acerto com Pavor pode permitir ao inimigo usar a arma. Falha sem Pavor: cai no caminho e 1A permite correr para recuperá-la; falha com Pavor: cai próxima ao inimigo ou pode atingir aliado próximo se alcançar sua DE. Em falha a distância de queda é E mantido + P mantido não anulado + E convertido de 2A, em metros. Retirar arma alojada usa Armas + Força + Atletismo contra resistência de Força + Vigor + Atletismo do inimigo, com cálculo da DE PENDENTE. Habilita Disparo Fulminante/Múltiplo/Tático; Disparo Violento só com arremesso MÉDIO ou PESADO.","cost":1},{"id":"disparo-fulminante","name":"Disparo Fulminante","detail":"Técnica somática de arco, besta ou arremesso. No acerto, cada Pavor mantido não anulado provoca 1 dano, sem retirar suas consequências. A ativação não é gratuita no crítico. NÃO se aplica a armas de fogo. Pode combinar com outras técnicas somáticas pagando custos separados.","cost":1},{"id":"disparo-multiplo","name":"Disparo Múltiplo","detail":"A mesma rolagem é comparada à DE de cada alvo. O raio de 3 m é centrado no ALVO PRINCIPAL; cada 1 Coragem permite até dois alvos adicionais, e o custo é consumido mesmo que não se alcance a DE de um deles. O adicional recebe metade do dano de Êxitos, arredondada para baixo, e somente 0,5 de dano por Pavor válido mesmo se Disparo Fulminante for ativado no principal. Cada técnica é paga separadamente; crítico não dispensa custo. Armas de fogo usam apenas a modalidade especial Descarregar Tambor, nunca o efeito de Disparo Fulminante.","cost":1},{"id":"recobrar-coragem","name":"Recobrar Coragem","detail":"1 XP. Após descanso curto ou longo e cena narrativa, recupera 2 Coragens. Recuperação anotada manualmente.","cost":1},{"id":"maestria-manejo-duplo","name":"Perícia em Manejo Duplo","detail":"Permite equipar e utilizar duas armas simultaneamente e realizar um único ataque. Rola Armas + Armas + Atributo, respeitando limites da pilha. Dano básico é aplicado UMA vez: empunhar duas armas não soma dano gratuito. Crítico ativa UMA característica escolhida do golpe combinado sem custo e pode pagar 1 Coragem para ativar mais uma; acerto comum ativa UMA característica escolhida por 1 Coragem. Efeitos próprios, como perfurar, sangrar ou envenenar, continuam condicionados às propriedades e ao alvo. O simulador registra a compra mas não automatiza duas armas na mesma pilha.","cost":1},{"id":"criar-veneno","name":"Criar Veneno","detail":"Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se os efeitos de ambas forem ativados, um de cada arma. Veneno usa VIDA ATUAL: a partir de 2/3 da Vida atual o alvo fica Ferido; ao atingir total de Vida atual em acúmulos, fica Incapacitado. Fica INCONSCIENTE caso esteja Envenenado com exatamente 2 de Vida atual OU ao atingir 12 acúmulos ativos, independentemente da Vida. Cada acúmulo dura 2 rodadas individualmente. Amplificar Veneno será futura Perícia PENDENTE. Graus 2/3 exigem combinação elemental (sem tornar a alquimia magia).","cost":1},{"id":"criar-antidoto","name":"Criar Antídoto","detail":"Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos forem atendidos; aquisição de Transfusão ainda pendente.","cost":1},{"id":"armas-longo-alcance","name":"Perícia em Armas de Longo Alcance","detail":"Arco curto: contra alvo leve −1A, médio +1A, pesado neutro. Arco longo (2 mãos): leve −1A, médio neutro, pesado +1A. Besta pequena: neutro para todos os pesos. Besta de duas mãos: leve −1A, médio neutro, pesado +1A. Os valores são naturais inclusive para quem não possui a Perícia. O especialista elimina somente Desvantagem por peso e mantém Vantagens. Crítico ativa UMA característica escolhida da arma sem custo; pagamento adicional de 1 Coragem ativa uma segunda; acerto normal exige 1 Coragem.","cost":2},{"id":"disparo-violento","name":"Disparo Violento","detail":"Técnica somática independente de Disparo Fulminante e Múltiplo. Ao acertar, derruba e empurra o inimigo 4 m. Aceita arco longo, besta de duas mãos ou arma arremessada MÉDIA ou PESADA com a Perícia em Arremesso de Armas. Não aceita arremesso leve. Ativação própria é paga inclusive em crítico.","cost":1},{"id":"armas-fogo","name":"Perícia em Armas de Fogo","detail":"Crítico ativa UMA característica escolhida gratuitamente; acerto normal custa 1 Coragem. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escopeta) +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Descarregar Tambor: modalidade especial de Disparo Múltiplo para armas automáticas/semiautomáticas, alvo ÚNICO, rolagem única, consome TODAS as munições disponíveis, custa 1 Coragem POR TIRO. Primeiro tiro recebe dano integral de Êxitos; cada tiro adicional recebe metade do dano dos Êxitos arredondada para baixo. Pavor NÃO causa dano. Se há 1 ou mais Pavor mantidos e NÃO anulados, a arma sujeita trava; P anulado com A ou descartado não trava por essa condição. O revólver não trava e não é arma automática. Disparo Fulminante NÃO se aplica a armas de fogo. A ligação de aquisição entre esta modalidade e os pré-requisitos de Disparo Múltiplo permanece PENDENTE de exceção, não inventar.","cost":3},{"id":"golpe-baixo","name":"Golpe Baixo","detail":"Técnica somática: chutar ponto vulnerável, jogar terra nos olhos e outros golpes desleais. Ao acertar aplica Desvantagem (−1A) por 1 rodada. Contra inimigos com Inteligência grau ZERO, o inimigo ignora Provocar e fixa quem aplicou Golpe Baixo como alvo até que um dos dois seja eliminado, mesmo após terminar a rodada de Desvantagem. Não concede movimentação ou turno gratuito.","cost":1},{"id":"furtividade","name":"Perícia em Furtividade","detail":"Ao usar Furtividade como fonte do teste, recebe +1A automaticamente e sem custo. Cumulativa com outras Vantagens legítimas como Concentrado, mas cada símbolo A só pode ser gasto uma vez. Alguns inimigos são IMUNES a Furtividade; vantagens não anulam essa imunidade nem garantem ocultação.","cost":1},{"id":"furtividade-avancada","name":"Furtividade Avançada","detail":"Em teste com Furtividade habilita terceira fonte pertinente com seus dados comprados, respeitando teto de dados rolados e mantidos e confirmação do Narrador. Não concede +1E automático nem modifica fonte sem pertinência. Funciona em combinação Furtividade + Atributo + complemento e permite segundo Atributo pertinente no simulador, sem custo de ativação.","cost":1}];
+import {SKILLS,ADVANCED_SOURCES} from "./skill-catalog.mjs";
+import {XP_ATTRIBUTE,XP_TRAINING,allOwnedSkills,gradeXPTable,isRuna} from "./races.mjs";
+export {SKILLS};
+export {XP_ATTRIBUTE,XP_TRAINING};
 export const ATTRIBUTE_DICE=[[4],[6],[6,6],[6,6,6],[6,6,10],[6,10,10],[10,10,10]];
 export const TRAINING_DICE=[[6],[10],[10,10],[10,10,10],[10,10,12],[10,12,12],[12,12,12]];
+export const MONSTER_D20_XP=60;
 export const MONSTER_DICE=[[4],[10],[10,10],[10,10,10],[10,10,12],[10,12,12],[12,12,12]];
+const previousFaces={
+4:[[1,0,0],[0,1,0],[0,0,1],[0,0,0]],
+6:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0]],
+10:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,1,0]],
+12:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[1,2,1],[0,0,2]],
+20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,1,0],[2,1,0],[2,1,1],[2,2,1],[2,2,1],[0,0,2],[2,2,0],[3,2,0],[4,2,0],[0,0,4],[4,2,0],[5,2,1],[6,2,1],[8,0,0]]
+};
 export const FACES={
  4:[[0,0,0],[0,1,0],[0,0,1],[1,0,0]],
  6:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0]],
  10:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1]],
  12:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0]],
- 20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0],[2,1,1],[2,0,2],[0,2,3],[0,0,4],[3,1,1],[4,1,2],[5,2,1],[6,2,0]]
+ 20:[[0,0,0],[0,0,0],[0,0,1],[0,0,1],[0,1,1],[1,0,0],[2,0,0],[1,1,0],[1,1,1],[2,0,1],[0,0,3],[3,0,0],[2,1,1],[0,1,4],[1,1,3],[0,0,4],[3,1,1],[4,1,0],[4,0,0],[4,2,0]]
 };
 export const GROUPS={attribute:ATTRIBUTES,knowledge:KNOWLEDGES,practice:PRACTICES};
 export const SITUATIONS={
@@ -22,150 +33,277 @@ export const SITUATIONS={
  inferior:{label:"Desvantagem Absoluta",e:-1,a:0},
  luck:{label:"Ação de Sorte",e:-2,a:0}
 };
-export const XP_ATTRIBUTE=[0,1,3,7,15,31,55];
-export const XP_TRAINING=[0,2,8,20,38,66,102];
-export const MAGIC_GRADE_DIE={1:6,2:10,3:12}; // Compatibilidade com G1-G3.
-export const MAGIC_GRADE_DICE={1:[6],2:[10],3:[12],4:[12,12]}; // SRD v0.89: G4 com dois d12.
-export const CREATION_REFERENCE={attributes:15,training:15,skills:15,total:15}; // SRD v0.89: 15 XP compartilhados, sem reservas por categoria.
-export const CRITICAL_FACES=Object.freeze({4:4,6:6,10:7,12:12,20:20});
-export function isCriticalFace(sides,face){return CRITICAL_FACES[sides]===face&&Number.isInteger(face);}
-export function faceSymbols(sides,face){
+export const CREATION_REFERENCE={attributes:15,training:15,skills:15,total:15}; // SRD Playtest Nível 1 v1.0.
+const legacyD4=[[0,0,0],[0,0,0],[0,0,1],[0,1,1]];
+export function faceSymbols(sides,face,legacyD4Faces=false,version=8){
  if(!FACES[sides]||!Number.isInteger(face)||face<1||face>sides)throw Error("Face inválida.");
- return [...FACES[sides][face-1]];
+ return [...(sides===4&&legacyD4Faces?legacyD4:(version<8?previousFaces:FACES)[sides])[face-1]];
 }
+export const CRITICAL_FACES=Object.freeze({4:4,6:6,10:7,12:12,20:20});
+export const isMaximumFace=(die,version=8)=>Object.hasOwn(FACES,die.sides)&&die.face===(version<8?die.sides:CRITICAL_FACES[die.sides]);
+export const criticalCount=(kept,version=8)=>kept.length>=2&&kept.every(die=>isMaximumFace(die,version))?
+ (version<8?kept.length:Math.min(4,kept.length)):0;
 export function sourceLabel(group,key){
- return (GROUPS[group]||[]).find(x=>x[0]===key)?.[1]|| (group==="equipment"?"Equipamento":"");
+ return (GROUPS[group]||[]).find(x=>x[0]===key)?.[1]|| (group==="equipment"?(key==="golpe-furtivo"?"Golpe Furtivo":key==="equipment"?"Equipamento":key):group==="magic"?key:"");
 }
 export function sourceDice(group,key,system){
  if(!(GROUPS[group]||[]).some(x=>x[0]===key))throw Error("Fonte inválida.");
  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group];
  const grade=Number(system?.[field]?.[key]||0);
  if(!Number.isInteger(grade)||grade<0||grade>6)throw Error("Grau inválido.");
- return [...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
-}
-// Vida: base 4, +Vigor e +piso(Força/2), preservando a contribuição de Força.
-export const lifeMax=s=>4+Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
-export const healthBands=s=>{
- const extra=Number(s.attributes?.vigor||0)+Math.floor(Number(s.attributes?.forca||0)/2);
- return [1+Math.ceil(extra/2),1+Math.floor(extra/2),1,1];
-};
-// A aplicação automática de bônus/malus depende do fluxo de rolagem de cada interface.
-export const healthByLife=(s,currentLife)=>{
- const bands=healthBands(s),max=bands.reduce((n,k)=>n+k,0);
- if(!Number.isInteger(currentLife)||currentLife<0||currentLife>max)throw Error("Vida atual inválida.");
- if(currentLife===0)return {id:"morto",e:0,a:0,p:0,coragem:null};
- if(currentLife===1)return {id:"inconsciente",e:-2,a:0,p:2,coragem:2};
- if(currentLife===2)return {id:"incapacitado",e:-1,a:0,p:1,coragem:1};
- if(currentLife<=2+bands[1])return {id:"ferido",e:0,a:-1,p:0,coragem:0};
- return {id:"saudavel",e:0,a:0,p:0,coragem:0};
-};
-// SRD v0.89: Agilidade integral, somar Vigor+Destreza antes de dividir; Atletismo/3.
-export const naturalDE=s=>Math.min(8,2+Math.floor((Number(s.attributes?.agilidade||0)+Number(s.attributes?.vigor||0))/2));
-export const balance=s=>Number(s.attributes?.agilidade||0)>Number(s.attributes?.vigor||0)?"Leve":Number(s.attributes?.agilidade||0)<Number(s.attributes?.vigor||0)?"Pesado":"Médio";
-export const maxCourage=level=>Math.min(15,10+Number(level>=5)+Number(level>=10)+Number(level>=20));
-export const keepLimit=(level,extra=false,monster=false)=>monster?Math.min(Number(level)>=5?4:3,2+Math.max(0,Math.min(2,Number(extra)||0))):Math.min(4,(level>=10?3:2)+(extra?1:0));
-export const narratorCap=players=>2+Math.max(0,Math.floor(Number(players)||0));
-export const monsterCap=grade=>Math.max(1,Math.min(6,Math.floor(Number(grade)||1)));
-export const loadCapacity=s=>s.monsterRules?1+Math.floor(Number(s.attributes?.forca||0)/3)+Math.floor(Number(s.attributes?.vigor||0)/3)+Math.floor(Number(s.practices?.atletismo||0)/3):8+Number(s.attributes?.forca||0)+Math.floor(Number(s.attributes?.vigor||0)/2); // humanoides: inclui mochila inicial
-export const affinity=(attack,target)=>({leve:{leve:0,medio:1,pesado:-1},medio:{leve:1,medio:-1,pesado:0},pesado:{leve:-1,medio:0,pesado:1}})[attack]?.[target]??0;
-export function xpLedger(s){
- const attr=ATTRIBUTES.reduce((n,[k])=>n+XP_ATTRIBUTE[Number(s.attributes?.[k]||0)],0);
- const knowledge=KNOWLEDGES.reduce((n,[k])=>n+XP_TRAINING[Number(s.knowledges?.[k]||0)],0);
- const practices=PRACTICES.reduce((n,[k])=>n+XP_TRAINING[Number(s.practices?.[k]||0)],0);
- const perks=(s.skills||[]).reduce((n,id)=>n+(SKILLS.find(x=>x.id===id)?.cost||0),0);
- const spent=attr+knowledge+practices+perks,grant=Number(s.xp||0)+(s.monsterRules?0:15);
- return {attributes:attr,training:knowledge+practices,skills:perks,spent,grant,left:grant-spent,
-  state:s.monsterRules?"XP monstruoso: definir orçamento por Grau.":"15 XP iniciais compartilhados, sem reservas obrigatórias; excedentes não são autorizados."};
-}
-export function mayComplement(system,base,mode){
- const sk=system.skills||[];
- if(system.monsterRules)return Number(system.threatGrade||1)>=5;
- if(sk.includes("combinacao"))return true;
- if(base?.group==="practice"&&base.key==="furtividade")return sk.includes("furtividade-avancada");
- if(base?.group==="practice"&&base.key==="armas_conjuracao")
-  return sk.includes("disciplina-avancada");
- return false;
-}
-export function buildPool(system,selection,{mode="normal",contextApproved=false,step=false,equipmentDie=0,magicGrade=1,magicElement="",magicSecondElement=""}={}){
- const errors=[],pool=[],b=selection?.base,a=selection?.attribute,c=selection?.complement,monster=!!system.monsterRules;
- if(!b||!(GROUPS[b.group]||[]).some(x=>x[0]===b.key)||(monster&&b.group!=="attribute")||(!monster&&b.group==="attribute"))
-  errors.push(monster?"Monstro: selecione primeiro um Atributo.":"Selecione primeiro Conhecimento ou Prática.");
- if(!a||a.group!=="attribute"||!ATTRIBUTES.some(x=>x[0]===a.key))
-  errors.push("Inclua um Atributo pertinente.");
- if(b&&a&&b.group===a.group&&b.key===a.key)errors.push("Fontes duplicadas.");
- if(c){
-  if(!(GROUPS[c.group]||[]).some(x=>x[0]===c.key)||(monster&&c.group!=="attribute"))errors.push("Complemento inválido.");
-  if((b&&b.group===c.group&&b.key===c.key)||(a&&a.group===c.group&&a.key===c.key))errors.push("Complemento duplicado.");
-  if(!mayComplement(system,b,mode))errors.push("Complemento exige Perícia ou capacidade de monstro.");
-  if(!contextApproved)errors.push("Confirme pertinência do complemento.");
+ const dice=[...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
+ if(group==="attribute"&&system.monsterRules){
+  const upgrades=Math.min(Number(system.monsterD20?.[key])||0,dice.filter(sides=>sides===12).length);
+  for(let index=0;index<upgrades;index++)dice[dice.length-1-index]=20;
  }
- if(b?.key==="armas_conjuracao"&&!monster){
-  const skills=system.skills||[];
-  const armed=["armas-leves","armas-medias","armas-pesadas","armas-longo-alcance","armas-fogo","pugilismo","arremesso","manejo-duplo"];
-  if(mode==="armas"&&!armed.some(id=>skills.includes(id)))errors.push("Disciplina armada exige Perícia correspondente.");
-  if(mode==="conjuracao"&&!skills.includes("criar-item-foco-magia")&&!["fogo","agua","vento","terra","sagrado","veneno","sangue","trevas"].some(id=>skills.includes(id)))errors.push("Conjuração exige Perícia elemental ou Criar Item de Foco e Magia (Psique).");
-  if(mode!=="armas"&&mode!=="conjuracao")errors.push("Escolha Armas ou Conjuração.");
+ if(group==='attribute'&&system.transformation?.kind==='animal'&&(system.transformation.enhancedAttributes??system.transformation.attributes??[]).includes(key))return [10,10,12];
+ return dice;
+}
+export const hasSmallCompanion=s=>Boolean(s.companion?.present&&s.companion.name&&s.companion.species&&allOwnedSkills(s).includes("domar-criatura-pequena"));
+export const effectiveAttribute=(s,key)=>Number(s.attributes?.[key]??0)+(s.monsterRules?Number(s.monsterD20?.[key]??0):0);
+export const lifeMax=s=>{
+ const vigor=effectiveAttribute(s,"vigor"),forca=effectiveAttribute(s,"forca");
+ return 4+vigor+Math.floor(forca/2)+Number(hasSmallCompanion(s))+2*Number(isRuna(s));
+};
+export function healthByLife(s,currentLife){
+ const companion=Number(hasSmallCompanion(s));
+ const rune=Number(isRuna(s)),extra=lifeMax(s)-4-companion-2*rune;
+ const bands=[1+Math.ceil(extra/2)+companion,1+Math.floor(extra/2),1+rune,1+rune];
+ const life=Math.min(lifeMax(s),Math.max(0,Math.trunc(currentLife)||0));
+ if(life===0)return {id:"morto",label:"Morto",e:0,a:0,p:0,coragem:0,bands};
+ if(life<=bands[3])return {id:"inconsciente",label:"Inconsciente",e:-2,a:0,p:2,coragem:2,bands};
+ if(life<=bands[3]+bands[2])return {id:"incapacitado",label:"Incapacitado",e:-1,a:0,p:1,coragem:1,bands};
+ if(life<=bands[3]+bands[2]+bands[1])return {id:"ferido",label:"Ferido",e:0,a:-1,p:0,coragem:0,bands};
+ return {id:"saudavel",label:"Saudável",e:0,a:0,p:0,coragem:0,bands};
+}
+export const naturalDE=s=>{
+ const sum=effectiveAttribute(s,"agilidade")+effectiveAttribute(s,"vigor");
+ const base=2+Math.floor(sum/2);
+ return s.monsterRules?base+Math.max(0,sum-6):Math.min(8,base);
+};
+export const maxPP=()=>0; // Saldo histórico preservado, recurso operacional revogado.
+export const maxCourage=level=>10+Number(level>=5)+Number(level>=10)+Number(level>=20);
+export const keepLimit=(level,extra=false,monster=false,version=8)=>monster?
+ Math.min(version>=8&&Number(level)>=6?6:Number(level)>=2?4:3,2+Math.max(0,Number(extra)||0)):
+ Math.min(4,(level>=(version<8?6:10)?3:2)+(extra?1:0));
+export const narratorCap=players=>2+Math.max(0,Math.floor(Number(players)||0));
+export const monsterCap=grade=>Math.min(8,Math.max(1,Math.min(6,Math.floor(Number(grade)||1)))+3);
+export const loadCapacity=s=>{
+ const forca=Number(s.attributes?.forca||0),vigor=Number(s.attributes?.vigor||0);
+ return s.monsterRules||s.animalRules?1+Math.floor((forca+vigor+Number(s.practices?.atletismo||0))/3):
+  8+forca+Math.floor(vigor/2);
+};
+export const affinity=(attack,target)=>({leve:{leve:0,medio:1,pesado:-1},medio:{leve:1,medio:-1,pesado:0},pesado:{leve:-1,medio:0,pesado:1}})[attack]?.[target]??0;
+const skillCosts=new Map(SKILLS.map(row=>[row.id,row.legacyCost??row.cost]));
+export function xpLedger(s){
+ const attr=ATTRIBUTES.reduce((n,[k])=>n+gradeXPTable(s,"attribute",k)[Number(s.attributes?.[k]||0)]+
+  (s.monsterRules?(s.monsterD20?.[k]??0)*MONSTER_D20_XP:0),0);
+ const knowledge=KNOWLEDGES.reduce((n,[k])=>n+gradeXPTable(s,"knowledge",k)[Number(s.knowledges?.[k]||0)],0);
+ const practices=PRACTICES.reduce((n,[k])=>n+gradeXPTable(s,"practice",k)[Number(s.practices?.[k]||0)],0);
+ const perks=(s.skills||[]).reduce((n,id)=>n+(skillCosts.get(id)??0),0);
+ const formation=s.monsterRules||s.animalRules||s.monsterHumanoidRules?0:(s.creationBudget??CREATION_REFERENCE.total);
+ const additional=Number(s.xp||0),spent=attr+knowledge+practices+perks,grant=formation+additional;
+ return {attributes:attr,training:knowledge+practices,skills:perks,formation,additional,spent,grant,left:grant-spent,
+  state:s.monsterRules||s.animalRules||s.monsterHumanoidRules?"Orçamento definido pelo Narrador.":formation+" XP iniciais compartilhados; orçamento registrado na ficha."};
+}
+export const isDiscipline = source => source?.group === "practice" && source.key === "armas_conjuracao";
+export const attributesOnly = system => Boolean(system.monsterRules || system.animalRules||system.transformation?.kind==='animal');
+export const disciplineNeedsAttribute = sources => sources.some(isDiscipline) && !sources.some(source=>source?.group==="attribute");
+
+function validSource(source) {
+ return source && Object.hasOwn(GROUPS,source.group) && GROUPS[source.group].some(([key])=>key===source.key);
+}
+
+export function sourcePairError(system,base,second){
+ if(!validSource(base)||!validSource(second))return "Selecione duas fontes válidas.";
+ if(attributesOnly(system)){
+  if(base.group!=="attribute"||second.group!=="attribute"||base.key===second.key)return "Escolha dois Atributos diferentes.";
+ }else if(base.group===second.group)return "As duas primeiras fontes devem ser de categorias diferentes.";
+ if(disciplineNeedsAttribute([base,second]))return "Disciplina deve ser combinada com um Atributo.";
+ return "";
+}
+
+export function canRepeatDiscipline(system,base,second){
+ const skills=allOwnedSkills(system);
+ return !attributesOnly(system) && [base,second].some(isDiscipline)
+  && (skills.includes("maestria-manejo-duplo") || skills.includes("manejo-duplo"));
+}
+
+export function mayComplement(system,base,second){
+ if(attributesOnly(system))return system.transformation?.size==='grande'||system.bodySize==='grande';
+ const skills=allOwnedSkills(system);
+ return skills.includes("combinacao")||ADVANCED_SOURCES.some(row=>skills.includes(row.id)&&
+  [base,second].some(source=>source?.group===(row.group==='know'?'knowledge':row.group)&&source.key===row.key));
+}
+
+const sourceField={attribute:"attributes",knowledge:"knowledges",practice:"practices"};
+export const canElevateSource=(system,source)=>Object.hasOwn(sourceField,source?.group)&&
+ !(source.group==="attribute"&&system.transformation?.kind==="animal")&&
+ Number(system[sourceField[source.group]]?.[source.key]??0)<6;
+export const MAGIC_GRADE_DICE=Object.freeze({1:[6],2:[10],3:[12],4:[12,12]});
+export function passiveAnticipar(system,selection){
+ const sources=[selection.base,selection.second??selection.attribute,selection.complement].filter(Boolean);
+ const skills=allOwnedSkills(system);
+ return Number(skills.includes("furtividade")&&sources.some(s=>s.group==="practice"&&s.key==="furtividade"));
+}
+
+export function buildPool(system,selection,{mode="normal",actionType="",contextApproved=false,step=false,stepDieId="",equipmentDie=0,firearmDice=[],magicGrade=1,magicIntelligence=null,magicAttribute="inteligencia",magicDice=null,kineticPair=false,currentFulminante=false,ambidextrous=false,fulminante="",stealthAttack=false,asuraDieId="",lightHands=false}={}){
+ const errors=[],pool=[],b=selection?.base,a=selection?.second??selection?.attribute,c=selection?.complement;
+ const lightHandsPair=lightHands&&isDiscipline(b)&&a?.group==="practice"&&a.key==="furtividade"&&!c&&!equipmentDie&&mode==="normal";
+ const pairError=lightHandsPair?"":sourcePairError(system,b,a);
+ if(lightHands&&!lightHandsPair)errors.push("Mãos Leves exige somente Disciplina e Furtividade.");
+ if(pairError)errors.push(pairError);
+ const sources=[b,a,c].filter(Boolean);
+ if(actionType&&!attributesOnly(system)&&(!isDiscipline(b)||a?.group!=="attribute"))errors.push("Atacar e conjurar exigem Disciplina e um Atributo.");
+ if(!lightHandsPair&&!attributesOnly(system)&&!sources.some(source=>source.group==='attribute'))errors.push('A pilha exige um Atributo.');
+ if(c){
+  const duplicate=[b,a].some(source=>source?.group===c.group&&source.key===c.key);
+  const repeatedDiscipline=duplicate&&isDiscipline(c);
+  if(attributesOnly(system)){
+   if(!mayComplement(system,b,a)||c.group!=='attribute'||[b,a].some(s=>s.key===c.key))errors.push('A terceira fonte exige porte Grande e três Atributos distintos.');
+  }
+  else if(!validSource(c)||attributesOnly(system))errors.push("Complemento inválido para esta ficha.");
+  else if(!pairError&&disciplineNeedsAttribute(sources))errors.push("Disciplina deve ser combinada com um Atributo.");
+  else if(repeatedDiscipline&&(!canRepeatDiscipline(system,b,a)||mode!=="armas"&&!ambidextrous))errors.push("Repetir Disciplina exige habilitação e técnica compatível.");
+  else if(duplicate&&!repeatedDiscipline)errors.push("O complemento deve ser uma fonte diferente.");
+  else if(!repeatedDiscipline&&!(kineticPair&&a?.key==="influencia"&&c.group==="attribute"&&c.key==="inteligencia")&&!mayComplement(system,b,a))errors.push("O complemento exige uma Perícia que o habilite.");
+  else if(!repeatedDiscipline&&!contextApproved)errors.push("Confirme pertinência do complemento.");
+ }
+ if(sources.some(isDiscipline)){
+  const skills=allOwnedSkills(system);
+  const armed=["armas-leves","armas-medias","armas-pesadas","armas-longo-alcance","armas-fogo","pugilismo","arremesso","maestria-arremesso-armas","manejo-duplo","maestria-manejo-duplo"];
+  if(mode==="armas"&&actionType!=="attack"&&!armed.some(id=>skills.includes(id)))errors.push("Disciplina armada exige Perícia correspondente.");
+  if(mode==="conjuracao"&&!['criar-item-foco-magia','dominio-psiquico','vento','agua','terra','fogo','sagrado','sangue','trevas','veneno'].some(id=>skills.includes(id)))errors.push("Conjuração exige habilitação Psíquica ou elemental.");
  }
  if(!errors.length){
-  for(const src of [b,a,...(c?[c]:[])])for(const [i,sides] of sourceDice(src.group,src.key,system).entries())
-    pool.push({id:src.group+"."+src.key+"."+i,group:src.group,key:src.key,sides});
-  if(step){
-   const d=pool.find(x=>x.group==="attribute"),next={4:6,6:10,10:12}[d?.sides];
-   if(!next)errors.push("Não é possível elevar o dado.");
-   else d.sides=next;
-  }
-  if(mode==="conjuracao"){
-   const dice=MAGIC_GRADE_DICE[Number(magicGrade)]||[];
-   if(!dice.length)errors.push("Grau mágico inválido ou sem dado definido.");
-   else if(Number(magicGrade)===4){
-    const learned=system.skills||[];
-    const habilitado=(id)=>id==="psiquico"?learned.includes("criar-item-foco-magia"):learned.includes(id);
-    if(!magicElement||!magicSecondElement||magicElement===magicSecondElement||
-       !habilitado(magicElement)||!habilitado(magicSecondElement))
-     errors.push("G4 exige dois elementos diferentes, cada qual com Perícia G3 habilitada, e confirmação do Narrador.");
+  const occurrences=new Map();
+  const elevation=step&&sources.find(src=>src.group+"."+src.key===stepDieId||stepDieId.startsWith(src.group+"."+src.key+"."));
+  if(step&&!canElevateSource(system,elevation))errors.push("Escolha uma fonte presente na pilha e abaixo do Grau 6.");
+  for(const src of sources){
+   const sourceId=src.group+"."+src.key;
+   const occurrence=occurrences.get(sourceId)??0;
+   occurrences.set(sourceId,occurrence+1);
+   const raised=src===elevation&&canElevateSource(system,src);
+   const field=sourceField[src.group];
+   const magical=mode==="conjuracao"&&(magicDice!=null||magicIntelligence!=null)&&src.group==="attribute"&&src.key===magicAttribute;
+   const extraDisc=Number(Boolean(currentFulminante&&fulminante&&isDiscipline(src)));
+   const grade=magical&&magicIntelligence!=null?magicIntelligence:Math.min(6,(system[field]?.[src.key]??0)+Number(raised)+extraDisc+Number(magical));
+   const build=magical||raised||extraDisc?{...system,[field]:{...system[field],[src.key]:grade}}:system;
+   const dice=magical&&magicDice!=null?magicDice:sourceDice(src.group,src.key,build);
+   for(const [i,sides] of dice.entries()){
+    const id=sourceId+"."+i+(occurrence?"."+occurrence:"");
+    pool.push({id,group:src.group,key:src.key,sides,...(raised||extraDisc||magical&&(!magicDice||dice.join()!==sourceDice(src.group,src.key,system).join())?{elevated:true}:{})});
    }
-   dice.forEach((sides,i)=>pool.push({id:"magic.grade."+magicGrade+"."+i,group:"magic",
-    key:"Grau "+magicGrade+" · dado "+(i+1),sides,baseSides:sides}));
   }
-  if(equipmentDie&&mode!=="conjuracao"){
-   if(![4,6,10,12].includes(Number(equipmentDie)))errors.push("Dado de equipamento inválido.");
-   else pool.push({id:"equipment.0",group:"equipment",key:"equipment",sides:Number(equipmentDie)});
+  if(mode==="conjuracao"&&magicDice==null&&magicIntelligence==null){
+   const dice=MAGIC_GRADE_DICE[magicGrade];
+   if(!dice)errors.push("Grau mágico inválido.");
+   else dice.forEach((sides,i)=>pool.push({id:"magic."+i,group:"magic",key:"Magia G"+magicGrade,sides}));
+  }
+  if(firearmDice.length){
+   const used=new Set();
+   for(const [index,sides] of firearmDice.entries()){
+    const die={id:"equipment.firearm."+index,group:"equipment",key:"equipment",sides};
+    if(pool.length<9)pool.push(die);
+    else{
+     const lower=pool.filter(source=>source.group==="attribute"&&source.sides<sides&&!used.has(source.id)).sort((a,b)=>a.sides-b.sides)[0];
+     if(!lower)continue;
+     used.add(lower.id);
+     pool[pool.indexOf(lower)]=die;
+    }
+   }
+  }else if(equipmentDie&&mode!=="conjuracao"){
+   if(![4,6,10,12].includes(equipmentDie))errors.push("Dado de equipamento inválido.");
+   else {
+    const oldFulminante=fulminante&&!currentFulminante;
+    const sides=oldFulminante?({4:6,6:10,10:12,12:12})[equipmentDie]:equipmentDie;
+    pool.push({id:"equipment.0",group:"equipment",key:"equipment",sides});
+    if(oldFulminante&&equipmentDie===12)pool.push({id:"equipment.fulminante",group:"equipment",key:fulminante,sides});
+    if(stealthAttack)pool.push({id:"equipment.stealth",group:"equipment",key:"golpe-furtivo",sides:equipmentDie});
+   }
+  }
+  if(asuraDieId){
+   const die=pool.find(d=>d.id===asuraDieId&&d.sides!==20);
+   if(!die)errors.push("Escolha um dado válido para o Punho Supremo de Asura.");
+   else{die.sides=20;die.asura=true;}
   }
  }
  if(pool.length>9)errors.push("Máximo absoluto de nove dados rolados.");
- if(pool.filter(x=>x.sides===20).length>2)errors.push("Máximo regular de dois d20.");
+ if(!system.monsterRules&&pool.filter(x=>x.sides===20&&(!magicDice||x.group!=="attribute"||x.key!==magicAttribute)).length>(magicDice?.includes(20)?0:1))errors.push("Máximo de um d20 por rolagem comum.");
  return {ok:errors.length===0,errors,pool};
+}
+// Comparador determinístico das faces já roladas. Não rerrola dados nem
+// consome recursos: apenas apresenta alternativas legais de manutenção.
+// Compra inicial orientada: os únicos gastos obrigatórios são Atributo G1
+// e Conhecimento OU Prática G1. O saldo continua livre, sem reservas por categoria.
+export function starterPurchasePlan(system,attributeId,trainingGroup,trainingKey,{specificAttribute=false}={}){
+ if(system?.monsterRules||system?.animalRules)return{ok:false,error:"Esta criatura não usa a compra inicial humana."};
+ const attributes=system?.attributes||{},knowledge=system?.knowledges||{},practice=system?.practices||{};
+ if(!ATTRIBUTES.some(([id])=>id===attributeId))return{ok:false,error:"Escolha um Atributo válido."};
+ const group=trainingGroup==="knowledge"?KNOWLEDGES:trainingGroup==="practice"?PRACTICES:[];
+ if(!group.some(([id])=>id===trainingKey))return{ok:false,error:"Escolha um Conhecimento ou Prática válido."};
+ const hasAttribute=specificAttribute?(attributes[attributeId]??0)>=1:ATTRIBUTES.some(([id])=>Number(attributes[id]||0)>=1);
+ const hasTraining=[...KNOWLEDGES.map(([id])=>knowledge[id]),...PRACTICES.map(([id])=>practice[id])]
+   .some(grade=>Number(grade||0)>=1);
+ const changes={};
+ if(!hasAttribute)changes["system.attributes."+attributeId]=1;
+ if(!hasTraining)changes["system."+(trainingGroup==="knowledge"?"knowledges":"practices")+"."+trainingKey]=1;
+ const cost=(hasAttribute?0:gradeXPTable(system,"attribute",attributeId)[1])+
+  (hasTraining?0:gradeXPTable(system,trainingGroup,trainingKey)[1]);
+ const ledger=xpLedger(system);
+ return {ok:ledger.left>=cost,changes,cost,available:ledger.left,remaining:ledger.left-cost,
+  complete:hasAttribute&&hasTraining,error:ledger.left<cost?"XP disponível insuficiente para concluir as compras mínimas.":""};
+}
+export function compareKeptOptions(rolled,options={},limit=5){
+ if(!Array.isArray(rolled)||!rolled.length||rolled.length>9)return [];
+ const maximum=options.animal?2:keepLimit(options.monster?options.threatGrade:options.level,options.extraKeep,!!options.monster,options.version);
+ const results=[];
+ function visit(start,ids){
+  if(ids.length){
+   const bonusP=options.noisy?(options.legacyNoisy&&criticalCount(rolled.filter(d=>ids.includes(d.id)),options.version)?2:1):Number(options.bonusP||0);
+   const r=resolveRoll(rolled,ids,{...options,bonusP,cancelP:0,convertPairs:0});
+   if(r.ok)results.push({ids:[...ids],dice:r.selected.map(d=>"d"+d.sides+": "+d.face),
+    e:r.e,p:r.p,a:r.aRemaining,reached:r.reached,damage:r.damage,
+    success:r.success,outcome:r.outcome,critical:r.critical,
+    clean:r.success&&r.p===0});
+  }
+  if(ids.length>=maximum)return;
+  for(let i=start;i<rolled.length;i++)visit(i+1,[...ids,rolled[i].id]);
+ }
+ visit(0,[]);
+ return results.sort((a,b)=>Number(b.success)-Number(a.success)||
+  Number(b.clean)-Number(a.clean)||b.reached-a.reached||a.p-b.p||b.damage-a.damage)
+ .slice(0,Math.max(1,Math.min(12,Math.floor(Number(limit)||5))));
 }
 export function resolveRoll(rolled,selectedIds,options={}){
  const {de=1,level=1,extraKeep=false,step=false,courage=10,situation="neutral",
-  weight=0,cancelP=0,convertPairs=0,skillBonusE=0,monster=false,hostile=false,threatGrade=1,bonusA=0,bonusP=0}=options;
+  weight=0,cancelP=0,convertPairs=0,skillBonusE=0,monster=false,hostile=false,animal=false,threatGrade=1,bonusA=0,bonusP=0,magicBonusA=0,freeExtraKeep=false,concealed=false,criticalWeapon=[],health=null,fulminante=false,fullPavorDamage=false,magicMixA=0,legacyD4Faces=false,requireAttributeInPool=false,version=8}=options;
  const errors=[],kept=rolled.filter(d=>selectedIds.includes(d.id));
  if(kept.length!==new Set(selectedIds).size)errors.push("Dados mantidos não encontrados.");
- const maxKeep=keepLimit(monster?threatGrade:level,extraKeep,monster);
+ const maxKeep=animal?2:keepLimit(monster?threatGrade:level,extraKeep,monster,version);
  if(kept.length<1||kept.length>maxKeep)errors.push("Retenção fora do limite.");
- if(!rolled.some(d=>d.group==="attribute"))errors.push("A pilha deve conter um Atributo rolado.");
- if(Number(extraKeep)+Number(step)>(monster?99:courage))errors.push("Coragem insuficiente.");
- const raw=[0,0,0];for(const d of kept)faceSymbols(d.sides,d.face).forEach((v,i)=>raw[i]+=v);
- const crit=kept.length>=2&&kept.every(d=>isCriticalFace(d.sides,d.face));
- let convertedCrit=0,extraCritE=0,extraCritA=0;
- if(crit){convertedCrit=raw[2]>0?1:0;extraCritE=kept.length>=3?1:0;extraCritA=kept.length>=3?1:0;}
- const st=SITUATIONS[situation]||SITUATIONS.neutral;
- const a=Math.max(0,raw[1]+extraCritA+st.a+Number(weight)+Number(bonusA));
- const pBefore=Math.max(0,raw[2]-convertedCrit+Number(bonusP));
- if(!Number.isInteger(cancelP)||cancelP<0||cancelP>Math.min(pBefore,a))errors.push("Anulação de Pavor inválida.");
- if(!Number.isInteger(convertPairs)||convertPairs<0||cancelP+2*convertPairs>a)errors.push("Conversão 2A → 1E inválida.");
- const e=Math.max(0,raw[0]+convertedCrit+extraCritE+st.e+convertPairs+Number(skillBonusE)),p=Math.max(0,pBefore-cancelP),reached=e+p,success=reached>=de;
- const outcome=success?(p===0?"Acerto Limpo":p>e?"Acerto Pavoroso":"Acerto Misto"):(p===0?"Falha Limpa":p>e?"Falha Pavorosa":"Falha Mista");
- const rawDamage=e+Math.floor(p/2),damage=success?rawDamage*(crit&&kept.length===4?2:1):0;
- const critical=crit?kept.length:0,refund=crit?(kept.length>=3?2:1):0;
- return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs,
-  reached,de,success,outcome,damage,critical,criticalRefundCourage:monster||hostile?0:refund,monsterCriticalPavor:monster||hostile?refund:0,
-  freeCharacteristics:success&&crit?1:0,selected:kept};
-}
+ if(requireAttributeInPool&&!rolled.some(die=>die.group==="attribute"||die.id?.startsWith("equipment.firearm.")))errors.push("Role ao menos um dado de Atributo.");
 
-// v0.154: carga de humanoides derivada da categoria, sem modificar o peso legado.
-export function equipmentCharge(it={}){
- const category=({"muito_leve":"muito-leve",alto:"pesado",extremo:"muito-pesado",muito_pesado:"muito-pesado"})[it.category]||it.category;
- const base=({"muito-leve":.5,leve:1,medio:2,pesado:3,"muito-pesado":4})[it.kind==="armor"&&category==="muito-leve"?"leve":category]??1;
- return base*(it.properties?.includes("Muito Leve")?.5:1);
+ const extraKept=Math.max(0,kept.length-(animal?2:keepLimit(monster?threatGrade:level,0,monster,version)));
+  if((freeExtraKeep?0:extraKept)+Number(step)>(monster&&version<8?99:courage))errors.push("Coragem insuficiente.");
+ const raw=[0,0,0];for(const d of kept)faceSymbols(d.sides,d.face,legacyD4Faces,version).forEach((v,i)=>raw[i]+=v);
+ const critical=criticalCount(kept,version);
+ let convertedCrit=0,extraCritE=0,extraCritA=0;
+ if(critical){convertedCrit=raw[2]>0?1:0;extraCritE=critical>=3?1:0;extraCritA=critical>=3?1:0;}
+ const st=SITUATIONS[situation]||SITUATIONS.neutral;
+ const a=Math.max(0,raw[1]+extraCritA+(critical?Number(criticalWeapon.includes("Longa"))+Number(criticalWeapon.includes("Silenciosa")):0)+st.a+Number(weight)+Number(bonusA)+(st.a>0?Math.min(0,magicBonusA):magicBonusA)+(health?.a??0));
+ const pBefore=Math.max(0,raw[2]-convertedCrit+Number(bonusP)+(health?.p??0));
+ if(!Number.isInteger(cancelP)||cancelP<0||cancelP>Math.min(pBefore,a))errors.push("Anulação de Pavor inválida.");
+ if(!Number.isInteger(convertPairs)||convertPairs<0||cancelP+2*convertPairs+magicMixA>a)errors.push("Conversão 2A → 1E inválida.");
+ const successes=Math.max(0,raw[0]+convertedCrit+extraCritE+Number(Boolean(critical&&criticalWeapon.includes("Precisa")))+st.e+convertPairs+Number(skillBonusE)+(health?.e??0));
+ const occult=Number(concealed&&successes>0);
+ const e=successes-occult,p=Math.max(0,pBefore-cancelP+occult),reached=e+p,success=reached>=de;
+  const outcome=version<8?(success?(p===0?"Acerto sem Pavor":p>e?"Acerto com Pavor":"Acerto neutro (com Pavor mantido)"):(p>0?"Falha com Pavor":e>0?"Falha com Êxito":"Falha")):
+  (success?"Acerto ":"Falha ")+(p===0?(success?"Limpo":"Limpa"):p>e?(success?"Pavoroso":"Pavorosa"):(success?"Misto":"Mista"));
+ const rawDamage=e+(fulminante||fullPavorDamage?p:Math.floor(p/2)),damage=success?rawDamage*(critical===4?2:1):0;
+ const refund=critical?(critical>=3?2:1):0;
+ return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs-magicMixA,
+  reached,de,success,outcome,damage,critical,criticalRefundCourage:monster||hostile?0:refund,
+  criticalRefundPP:0,monsterCriticalPavor:!animal&&(monster||hostile)?(version<8?2:1)*refund:0,
+  freeCharacteristics:success&&critical?1:0,selected:kept};
 }

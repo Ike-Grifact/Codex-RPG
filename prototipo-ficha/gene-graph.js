@@ -258,20 +258,20 @@ function splitSkillLabel(name,maxChars){
  }
  return lines.length?lines:[""];
 }
-function skill(n){
+function skill(n,iconBase){
  // Letras pequenas e em até duas linhas; full name no title e aria-label.
  const lines=splitSkillLabel(n.name,16);
  const label=lines.map((line,i)=>'<tspan x="'+n.x+'" dy="'+(i?18:0)+'">'+esc(line)+'</tspan>').join("");
- const pictogram=GENE_SKILL_PICTOGRAMS[n.id]||window.CODEX_SKILL_PRESENTATION?.byId?.[n.id]?.icon;
+ const pictogram=GENE_SKILL_PICTOGRAMS[n.id]||n.icon||window.CODEX_SKILL_PRESENTATION?.byId?.[n.id]?.icon;
  const smallIcon=pictogram?
-  '<image class="fp-gene-skill-pictogram" href="../assets/icons/codex/'+pictogram+'.svg" x="'+(n.x-16)+'" y="'+(n.y-16)+'" width="32" height="32" pointer-events="none" aria-hidden="true"/>':"";
+  '<image class="fp-gene-skill-pictogram" href="'+esc(iconBase+pictogram)+'.svg" x="'+(n.x-16)+'" y="'+(n.y-16)+'" width="32" height="32" pointer-events="none" aria-hidden="true"/>':"";
  return '<g class="fp-gene-node fp-gene-skill is-'+n.state+(n.selected?' is-selected':'')+'" data-gene-id="'+esc(n.id)+'" data-gene-family="'+esc(n.geneFamily||"outros")+'" data-gene-icon-key="'+esc(n.id)+'" role="button" tabindex="0" aria-label="'+esc(n.name)+' '+(n.state==="owned"?"adquirida":n.state==="available"?"disponível":n.state==="potential"?"XP suficiente, requisitos pendentes":RACIAL_NODES.has(n.id)?"benefício de origem indisponível":"ramificação futura")+'">'+
   '<title>'+esc(n.name+' — '+(n.label||""))+'</title>'+
   '<circle class="fp-gene-skill-hit" cx="'+n.x+'" cy="'+n.y+'" r="35"/>'+
   '<circle class="fp-gene-dot" cx="'+n.x+'" cy="'+n.y+'" r="20"/>'+smallIcon+
   '<text class="fp-gene-node-label" x="'+n.x+'" y="'+(n.y+39)+'" text-anchor="middle">'+label+'</text></g>';
 }
-function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
+function draw(nodes,height,selected,affinity,branches,groups,edit,camera,iconBase){
  const byId=new Map(nodes.map(n=>[n.id,n]));
  let svg='<svg class="fp-gene-svg fp-gene-overview" viewBox="0 0 '+W+' '+height+'" role="img" aria-label="Codex Genético: Atributos, Conhecimentos e Práticas no centro, cercados por constelações temáticas de Perícias.">'+
   '<defs><pattern id="codex-gene-dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".11"/></pattern></defs>'+
@@ -287,7 +287,7 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
  for(const family of groups){
   svg+='<g class="fp-gene-constellation" data-gene-family="'+esc(family.id)+'" aria-hidden="true">'+
    '<rect class="fp-gene-constellation-border" x="'+(family.x+6)+'" y="'+(family.y+4)+'" width="'+(family.width-12)+'" height="'+(family.height-10)+'" rx="26"/>'+
-   '<image class="fp-gene-constellation-icon" href="../assets/icons/codex/categoria-'+(family.icon||family.id)+'.svg" x="'+(family.x+20)+'" y="'+(family.y+14)+'" width="34" height="34" pointer-events="none" aria-hidden="true"/>'+
+   '<image class="fp-gene-constellation-icon" href="'+esc(iconBase+'categoria-'+(family.icon||family.id))+'.svg" x="'+(family.x+20)+'" y="'+(family.y+14)+'" width="34" height="34" pointer-events="none" aria-hidden="true"/>'+
    '<line class="fp-gene-constellation-cap" x1="'+(family.x+22)+'" x2="'+(family.x+66)+'" y1="'+(family.y+55)+'" y2="'+(family.y+55)+'"/>'+
    '<text class="fp-gene-constellation-title" x="'+(family.x+65)+'" y="'+(family.y+34)+'">'+esc(family.label)+'</text></g>';
   const members=family.nodes;
@@ -320,7 +320,7 @@ function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
  const skills=groups.flatMap(family=>family.nodes);
  svg+='<text class="fp-gene-column-title is-skills" x="'+SOURCE_CENTER_X+'" y="'+(BASE_Y+ROW*6+3)+'" text-anchor="middle">PERÍCIAS · ÓRBITAS TEMÁTICAS</text>';
  if(!skills.length)svg+='<text class="fp-gene-empty-text" x="'+SOURCE_CENTER_X+'" y="'+(BASE_Y+ROW*6+170)+'" text-anchor="middle">Nenhuma Perícia disponível. Desenvolva fontes ou mostre as futuras.</text>';
- for(const n of skills)svg+=skill({...n,selected:n.id===selected});
+ for(const n of skills)svg+=skill({...n,selected:n.id===selected},iconBase);
  return svg+'</g></svg>';
 }
 const MIN_ZOOM=.25,MAX_ZOOM=12;
@@ -341,20 +341,27 @@ function syncCanvas(root){
  const svg=canvasSvg(root);if(!svg)return;
  // O mapa usa uma janela real. Todo o grafo continua no SVG e é visitável por arraste.
  const w=root.clientWidth,h=root.clientHeight;
+ if(!w||!h)return;
+ const screenH=W*h/w;
+ svg.setAttribute("viewBox","0 0 "+W+" "+screenH);
  const cam=getCamera(root);
- if(w&&h){const screenH=W*h/w;
-  if(cam.initialized&&Number.isFinite(cam.screenH))cam.y+=(screenH-cam.screenH)/2;
-  cam.screenH=screenH;svg.setAttribute("viewBox","0 0 "+W+" "+screenH);
- }
- if(!cam.initialized&&w&&h){
+ if(!cam.initialized){
   cam.initialized=true;
   cam.zoom=clamp(W/w*(w<620?.76:.62),MIN_ZOOM,MAX_ZOOM);
   // Inicializar sobre as fontes centrais, com constelações ao redor.
   // O seletor de ramo evita ter de aproximar ou afastar manualmente tudo.
-  const screenH=W*h/w;
   cam.x=W/2-SOURCE_CENTER_X*cam.zoom;
   cam.y=screenH/2-(BASE_Y+ROW*2.5)*cam.zoom;
+ }else if(cam.responsive&&cam.width&&(w!==cam.width||screenH!==cam.viewHeight)){
+  // Mantém o mesmo ponto central do grafo e a escala em pixels após o resize.
+  const nextZoom=clamp(cam.zoom*cam.width/w,MIN_ZOOM,MAX_ZOOM);
+  const ratio=nextZoom/cam.zoom;
+  cam.x=W/2-(W/2-cam.x)*ratio;
+  cam.y=screenH/2-(cam.viewHeight/2-cam.y)*ratio;
+  cam.zoom=nextZoom;
  }
+ cam.width=w;
+ cam.viewHeight=screenH;
 }
 function applyTransform(root){
  const cam=getCamera(root),v=root.querySelector(".fp-gene-viewport");
@@ -638,10 +645,10 @@ function bind(root){
   observer.observe(root);
  }
 }
-function render(root,{skills=[],branches=[],affinity={},selected="",filter="related",query="",showFuture=false,edit=false,onSelect=()=>{},onAdjust=()=>{}}={}){
+function render(root,{skills=[],branches=[],affinity={},selected="",filter="related",query="",showFuture=false,edit=false,responsiveCamera=false,iconBase="../assets/icons/codex/",onSelect=()=>{},onAdjust=()=>{}}={}){
  if(!root)return;
  root.__geneActions={onSelect,onAdjust};
- root.__geneRenderOptions={skills,branches,affinity,selected,filter,query,showFuture,edit,onSelect,onAdjust};
+ root.__geneRenderOptions={skills,branches,affinity,selected,filter,query,showFuture,edit,responsiveCamera,iconBase,onSelect,onAdjust};
  const all=skills.filter(n=>n&&n.type&&n.type!=="hidden").map(n=>({...n,key:n.key||n.id?.split(":")[1]}));
  root.__geneSearchNodes=all;
  const term=clean(query),reveal=root.__geneSearchReveal;
@@ -653,9 +660,10 @@ function render(root,{skills=[],branches=[],affinity={},selected="",filter="rela
  }
  if(reveal&&!visible.some(n=>n.id===reveal)){const found=all.find(n=>n.id===reveal);if(found)visible.push(found);}
  const {height,groups}=position(visible,branches),cam=getCamera(root);
+ cam.responsive=responsiveCamera;
  root.__genePositionedNodes=visible;
  root.__geneFamilies=groups;root.__geneHeight=height;
- root.innerHTML=draw(visible,height,selected,affinity,branches,groups,edit,cam)+
+ root.innerHTML=draw(visible,height,selected,affinity,branches,groups,edit,cam,iconBase)+
   '<div class="fp-gene-controls-left">'+
   '<div class="fp-gene-nav-float" aria-label="Navegação do Codex Genético">'+
   '<button type="button" data-gene-nav="-1" aria-label="Afastar o mapa">−</button>'+
@@ -679,5 +687,14 @@ function zoom(root,dir){
  const center=centerOf(root);
  zoomAt(root,dir>0?1.2:1/1.2,center.x,center.y);
 }
-window.CodexGeneGraph={render,zoom};
+function reveal(root,id){
+ const node=root.querySelector('.fp-gene-node[data-gene-id="'+CSS.escape(id)+'"]');
+ if(!node)return;
+ const b=node.getBoundingClientRect(),r=root.getBoundingClientRect();
+ if(b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom)return;
+ const from=svgPoint(root,b.left+b.width/2,b.top+b.height/2),center=centerOf(root);
+ const to=svgPoint(root,center.x,center.y),cam=getCamera(root);
+ cam.x+=to.x-from.x;cam.y+=to.y-from.y;applyTransform(root);
+}
+window.CodexGeneGraph={render,zoom,reveal};
 })();

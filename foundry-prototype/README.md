@@ -1,61 +1,124 @@
-# Codex RPG — Protótipo de Sistema Foundry VTT v0.2.0
+# Codex RPG — Protótipo de Sistema Foundry VTT v14
 
-> **Atualização prioritária — SRD v0.150 (25/11/2026), DEFINIDO:** DE natural humanoide = min(8; 2 + piso((Agilidade + Vigor)/2)); Destreza não entra. Leve 0, Média −1, Pesada −2, Muito Pesada −3; Muito Leve retirada do catálogo de armaduras. Maestria em Escudos: 1 XP, Vigor 2 + Destreza 2 + Força 1 + Proteção 1; +1 DE passiva e +1 Integridade material com escudo físico equipado; teto final 9. Runa Espinhos pode usar escudo físico normalmente, mantendo proibição de armadura física. Prevalece sobre descrições anteriores abaixo.
+> **Playtest 0.2.1.36.** A ficha usa recursos compactos e abas para Jogar, Evolução, Codex Genético e Inventário. Dentro do Inventário, use Mochila e equipamentos, Bolsa · VT ou Mercado e compras. Use **Atacar** para mãos vazias ou armas equipadas. **Conjurar** abre as manifestações dos elementos ativos. **Domínio Mágico** mostra Mana e sustentação, permite definir elementos ativos e dá ao Narrador acesso ao ambiente da cena. Em combate, o contador acompanha os turnos. O Narrador confirma o efeito após a preparação. Selecione fontes na ficha para preparar um teste comum. Arraste a barra **Rolagem** no PC ou use as setas com a barra em foco. Em telas pequenas e com toque, a preparação permanece na ficha.
 
-> **SRD v0.89 — 22/11/2026 [DEFINIDO]:** humanoides: `min(8, 2 + piso((Agilidade + Vigor)/2))` (v0.149). Armaduras Muito Leve/Leve/Média/Pesada/Muito Pesada: 0/−1/−2/−3/−4 DE; Maestria em Escudos +1 com escudo equipado; teto final 12. Criação **15 XP compartilhados**, sem reservas. Magias declaradas rolam no início e recebem **dados pelo Grau** (G1 d6, G2 d10, G3 d12, G4 **2d12** com dois elementos G3 distintos); foco **não adiciona dado**. **G2 acelera a 1 turno gastando 1 carga**; G3/G4 seguem a escala própria de cargas (G4: dois focos). [SRD v0.89](../docs/srd-continuidade-v0.89.md). Instalações locais do Foundry não se atualizam automaticamente.
+**Estado:** sistema experimental. Use o canal de playtest em uma User Data separada ou em um mundo de testes. A versão instalada aparece em **Game Systems**.
 
-> **Rework em PR revisável (17/11/2026):** o protótipo elimina PP do modelo e da ficha. Ativações pagas custam Coragem; crítico recupera somente Coragem. A mudança neste repositório não atualiza automaticamente instalações externas do Foundry.
+A **Maestria em Apresentação** reúne os 17 efeitos do Bardo no Codex Genético e no Compendium. Perícia em Instrumentos e Voz Encantadora continuam independentes, com XP de aquisição pendente. Registros antigos podem ser conferidos em **Evolução → Histórico do Bardo para revisão**.
 
-> **Perícia em Elemento Fogo [DEFINIDO]:** na preparação de uma conjuração de personagem com essa Perícia, o jogador declara o Grau e confirma sua habilitação e fonte elemental com o Narrador. **G1/G2 = 0 Coragem** mesmo sem foco se houver fonte de Fogo válida; **G3 = 1 Coragem** ao ativar com sucesso. A cobrança de característica **Elemental** não duplica o custo dessa mesma ativação. **G4** continua manual por combinar dois elementos G3 (1 Antecipar + 2 Coragens no total). Sem a Perícia ou confirmação do Grau, a declaração não é válida.
+## Revisão do site de 4 de dezembro
 
-> **Magia livre [DEFINIDO — 17/11/2026]:** não há memorização de magias, spellslots, custo de criação antecipada nem peso mental. A Perícia/Grau define o que pode ser conjurado, e o jogador concebe e narra a manifestação na hora da ação. Os tempos de conjuração, testes, custos de ativação e uso de foco continuam valendo. O protótipo Foundry não possui carteira de magias memorizadas a migrar. A declaração narrativa é feita à mesa; não há editor de feitiços persistentes nesta versão.
+A revisão toma como referência a [versão oficial do site](https://github.com/Ike-Grifact/Codex-RPG/tree/d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2). O Compendium inclui 118 Perícias e 100 definições de equipamento, com IDs estáveis.
 
-**Estado:** implementação experimental em JavaScript para **Foundry VTT v14**. Não foi executado dentro de uma instância real, nem testado entre múltiplos usuários. Utilize somente em mundo de testes com backup.
+- Aprendizes novos começam com Selo de Troca de 25 VT (0,5 Carga). O Mercado e o Criador confirmam a ocupação projetada antes de cobrar. A Bolsa permite ao Narrador acrescentar recursos físicos. Saldos e compras de fichas antigas permanecem registrados.
+- A capacidade total humanoide é 8 + Força + piso(Vigor/2), com 3 Cargas de mochila já incluídas. A partir de 100% o deslocamento cai pela metade e os testes sofrem −2E. O peso tático segue a armadura equipada ou a proteção natural da origem.
+- A DE natural humanoide é 2 + piso((Agilidade + Vigor)/2), com teto 8 e teto final 9. Armaduras G1 Leve, Média, Pesada e Muito Pesada têm 4, 8, 12 e 17 de Integridade. Apenas peças padrão reconhecidas são atualizadas ao abrir o mundo com o Narrador ativo. A migração conserva o dano existente.
+- Domínio Mágico usa o ID anterior e custa 1 XP, com Disciplina 1 e Inteligência 1. A reserva primordial e os focos têm Mana. Em Conjurar, componha manifestações de nível 1 a 6 e confira o tempo, a elevação temporária de Inteligência e os recursos gastos na declaração. Elementalista permite dois elementos. Magus permite até quatro por 1 Coragem.
+- A preparação usa turnos do rastreador. Fora dele, o Narrador registra a passagem de turnos e confirma o efeito. Pilhas que ultrapassam a tabela de Inteligência G6, Mana sustentada e os efeitos individuais de magia exigem resolução na mesa. A ruptura quebra o foco e indica que a manifestação retorna ao conjurador.
+- Críticos usam d4 na face 4, d6 na 6, d10 na 7, d12 na 12 e d20 na 20. O d20 é limitado a um em rolagens comuns de jogadores. Monstros G6 podem manter seis dados, com custo normal de Pavor. Conversões monstruosas de d12 em d20 custam 60 XP por dado. Rolagens já pendentes conservam a tabela anterior.
 
-## Instalar manualmente
+## Criador de personagem
 
-1. Baixe ou clone o repositório [Ike-Grifact/Codex-RPG](https://github.com/Ike-Grifact/Codex-RPG).
-2. Copie **o conteúdo** de `foundry-prototype/` (não a pasta que o contém) para `FoundryVTT/Data/systems/codex-rpg-foundry/`.
-3. Confirme que `system.json`, `module/`, `templates/`, `styles/`, `lang/` e `assets/` estejam dentro desse diretório.
-4. Reinicie o Foundry e crie um mundo usando **Codex RPG — Foundry (playtest)**.
+Na ficha, use **Criar personagem**, ao lado de **Editar ficha**. O diretório de Actors oferece o mesmo botão para quem ainda não tem uma ficha própria. O assistente passa por Identidade, Escolhas iniciais, Distribuir XP, VT e equipamentos e Revisão. O rascunho é salvo neste cliente para o usuário e mundo atuais. O Actor só é criado ao concluir a revisão. O Narrador encontra o fluxo de NPCs e ameaças em **Criação rápida / NPC**.
 
-Não há instalador por URL de manifesto nem distribuição ZIP própria publicados. Uma URL `system.json` de subdiretório GitHub não é instalador remoto do Foundry.
+## Desenvolvimento local
+
+Feche completamente o aplicativo ou servidor do Foundry. Com Node.js 24, no clone de [Ike-Grifact/Codex-RPG](https://github.com/Ike-Grifact/Codex-RPG) já atualizado na branch do PR #4, execute o mesmo comando no Windows, Linux ou macOS:
+
+```sh
+node foundry-prototype/scripts/install.mjs
+```
+
+O instalador busca a User Data nos locais padrão do sistema operacional e na configuração `dataPath`. Também reconhece `FOUNDRY_VTT_DATA_PATH` e uma edição portátil quando executado a partir da árvore dela. Para indicar uma pasta personalizada ou escolher entre instalações, use a raiz **User Data**, a pasta que contém `Config` e `Data`. Este exemplo usa a instalação portátil do Windows:
+
+```powershell
+node foundry-prototype/scripts/install.mjs --user-data "F:/FoundryVTT-WindowsPortable-14.364"
+```
+
+Acrescente `--dry-run` para confirmar o caminho, o ID e as versões sem gravar arquivos. O script valida os arquivos do pacote e verifica se há um processo do Foundry ou um servidor escutando na porta configurada. Mantenha o Foundry fechado até a conclusão.
+
+A instalação anterior é movida inteira para `<User Data>/Backups/codex-rpg-system-installer/<data>/codex-rpg-foundry` antes da substituição. O instalador restaura essa cópia se a troca falhar e prepara a pasta persistente `storage` do pacote, preservando seu conteúdo. Arquivos adicionais na raiz e nas subpastas também são copiados para a nova instalação. Conflitos que troquem arquivo por pasta interrompem a preparação sem substituir a instalação anterior. Os arquivos distribuídos pelo sistema são atualizados e suas versões antigas permanecem no backup. Mundos, Actors, Items e configurações continuam na User Data original. Nenhuma operação de escrita do instalador usa `Data/worlds`. Para restaurar manualmente, feche o Foundry, mova a pasta instalada para fora de `Data/systems` e copie a pasta do backup para `Data/systems/codex-rpg-foundry`.
+
+## Instalação e atualização pela interface do Foundry
+
+1. Na tela **Setup**, abra **Game Systems → Install System**.
+2. Cole a URL do canal em **Manifest URL** e clique em **Install**.
+3. Para as versões seguintes, use **Update** no Codex RPG em **Game Systems**. O Foundry consulta o manifesto que veio com o sistema e instala versões compatíveis mais recentes.
+
+| Canal | URL permanente |
+| --- | --- |
+| Playtest | `https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG/foundry-playtest-manifest/system.json` |
+| Estável | `https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG/foundry-stable-manifest/system.json` |
+
+O manifesto de cada canal anuncia a última versão publicada. As duas URLs usam o ID `codex-rpg-foundry`, para manter a associação com os mundos existentes. Para manter os dois canais lado a lado, use duas User Data ou contas de teste separadas. Faça backup do mundo antes de trocar de canal ou de abrir um mundo em uma nova versão.
+
+No **The Forge**, abra **Bazaar → Install via Manifest URL** e cole a mesma URL. Se aparecer a opção de instalar pelo Bazaar, escolha a instalação personalizada para manter o canal do manifesto. Nas atualizações, use **Update** no pacote personalizado no Bazaar. O Forge gerencia os pacotes hospedados na conta. [Guia do Bazaar](https://forums.forge-vtt.com/t/what-is-the-bazaar/4877) · [Atualizações de pacotes personalizados](https://forums.forge-vtt.com/t/forge-server-changelog-archives/10721/7)
+
+Se o atualizador no Windows mostrar `EBUSY` ao remover `Data/systems/codex-rpg-foundry`, feche completamente o Foundry. O comando de desenvolvimento local acima pode atualizar a instalação com backup enquanto o aplicativo estiver fechado.
+
+## Homologação e publicação no GitHub
+
+1. Revise o commit do PR #4. O workflow testa com Node 24 em Windows, Ubuntu e macOS. O job **Pacote e manifesto** disponibiliza um artefato com o ZIP, o `system.json` e os SHA-256. Confira a versão, os compêndios e as migrações em um mundo de teste.
+2. Após aprovar o commit, o mantenedor de `Ike-Grifact/Codex-RPG` envia uma **tag de publicação** apontando exatamente para ele. Para o playtest 0.2.1.36, a tag de aprovação é `foundry-publish-playtest-v0.2.1.36`. O GitHub cria a release pública em `foundry-playtest-v0.2.1.36` depois dos testes. Tags comuns `foundry-playtest-v*` ou `foundry-v*` apenas geram artefatos.
+3. O job de publicação confere os arquivos anexados ao rascunho, publica a release e baixa os assets pelos próprios endereços públicos. Só então atualiza o manifesto permanente do canal. Uma versão inferior à publicada falha antes da criação da release. Repetir a mesma versão só é permitido com arquivos idênticos.
+
+```sh
+# Execute apenas após aprovar a publicação e substitua <commit-homologado>.
+git tag foundry-publish-playtest-v0.2.1.36 <commit-homologado>
+git push origin refs/tags/foundry-publish-playtest-v0.2.1.36
+```
+
+O canal estável exige um commit com uma versão de três partes no `system.json`. `foundry-publish-v0.2.1`, por exemplo, exige que a versão do commit seja exatamente `0.2.1`. O canal estável ganha seu manifesto na primeira publicação estável aprovada. Nenhum dos canais depende de mesclar a branch na `main`.
 
 ## Fichas disponíveis
 
-- **Personagem:** criação por Atributos, Conhecimentos, Práticas e Perícias; 15 XP compartilhados sem reservas obrigatórias; Vida, Coragem, DE e Carga.
+- **Personagem:** criação por Atributos, Conhecimentos, Práticas e Perícias; 15 XP iniciais compartilhados conforme SRD v1.0, após comprar um Atributo G1 e um Conhecimento OU Prática G1; Vida, Coragem, DE e Carga. Fichas históricas conservam os 20 XP de formação já concedidos e o registro de PP, sem conversão.
 - **Criatura/Monstro Humanoide:** mesmos dados e progressão de Personagem, com Pavor local da oposição em combate.
 - **Criatura/Monstro não humanoide:** Atributos monstruosos próprios (Grau 0 d4; Grau 1 d10; Grau 2 2d10; até 3d12), orçamento de XP a informar pelo Narrador e reserva de Pavor local limitada ao Grau. Graus 1–4 podem manter até três dados; Graus 5–6 até quatro, pagando **1P por dado além dos dois básicos**. Custos extraordinários e formas naturais específicas ainda requerem ficha do Narrador.
 
+## Criação de fichas (protótipo)
+
+### Criação pelo diretório do Foundry
+
+Use **Criar personagem** na ficha para montar um Aprendiz em etapas. O Narrador pode usar **Criação rápida / NPC** para criar Aprendiz, Humanoide, Criatura comum ou Monstro extraordinário. **Importar do site** recebe o JSON do Criador de Fichas ou do Criar Conflito. No diretório de Items e em **+ Novo equipamento** na ficha, use o catálogo de playtest ou crie um item personalizado.
+
+Para animar as faces rúnicas em 3D, ative o módulo **Dice So Nice** no mundo. O mesmo lançamento alimenta a animação sincronizada da mesa e as cartas dos dados mantidos. Nenhum cliente rerrola para animar; o resultado confirmado vai para o chat.
+
+O [relatório de feedback](https://github.com/Ike-Grifact/Codex-RPG/blob/feat/criar-conflito-foundry-carga-20261113/docs/feedback-foundry-site-2026-11-14.md) compara a cobertura com o Criador, o Criar Conflito e o Roll & Keep do Assimilação.
+
+A ficha de Personagem/Humanoide oferece **Compras mínimas orientadas**. A compra usa os custos vigentes para a origem e cobra apenas os graus ainda ausentes. Para um Humano novo, Atributo G1 e Conhecimento ou Prática G1 custam 3 dos 15 XP.
+
+Em **Codex Genético → Identidade**, escolha Humano, Lucker de Sangue, Lucker Puro ou Runa Espinhos. As origens usam as faixas raciais de XP e concedem as Perícias descritas no criador. O custo dos graus segue as faixas raciais do criador e os benefícios gratuitos ficam separados das aquisições pagas. O jogador escolhe durante a criação e o Narrador pode ajustar fichas já concluídas. Origens narrativas antigas e graus comprados são preservados. A Perseverança Humana tem uma marca de uso manual, restaurada no descanso longo.
+
+O comparador oferece botão **“Usar estes dados mantidos”** para aplicar uma seleção alternativa dentro da **mesma rolagem já realizada**. Isso não rerrola, não consome recursos e não publica mensagem: somente a finalização confirmada produz efeitos.
+
 ## Rolagem
 
-1. Clique primeiro em uma fonte de base e depois em Atributo. Para monstro, clique em dois Atributos distintos.
-2. Escolha o modo de Disciplina, as condições de **Vantagem Absoluta (+1E), Vantagem (+1A), Normal, Desvantagem (−1A), Desvantagem Absoluta (−1E) ou Ação de Sorte (−2E)**, equipamento equipado e custos opcionais.
-3. Selecione **exatamente um Token como alvo** durante o combate para consultar a DE defensiva desse alvo; sem alvo, o teste é apenas anunciado no chat.
-4. Role a pilha de até nove dados; **escolha quais manter**. Somente os mantidos geram símbolos. O crítico é detectado automaticamente quando todos os mantidos estão na face crítica de seu tipo (mínimo dois; d4/4, d6/6, d10/7, d12/12, d20/20); não existe botão de “rolar crítico”.
+1. Em Jogar, clique nos cartões de um Atributo e uma Prática ou Conhecimento, em qualquer ordem. Perícias Avançadas habilitam o complemento pertinente. Criaturas não humanoides usam Atributos distintos. Editar ficha permite evolução e equipamentos, com a seleção de fontes oculta.
+2. Use **Atacar** para preparar Disciplina + Atributo, com mãos vazias ou uma arma equipada e habilitada. Use **Conjurar** para escolher um elemento adquirido ou um foco habilitado. As criaturas que só têm Atributos atacam com duas fontes naturais. Altere as aptidões na própria preparação. No Inventário, **Criar atalho de ataque** fixa uma arma na barra da ficha. A mesa declara a presença do elemento, a preparação e a pertinência do complemento durante o jogo.
+3. Use a ferramenta **Selecionar alvos** do Foundry e clique em **um token** no mapa. Passe o cursor sobre o token e pressione **T** para usar o atalho. O Codex aplica a DE defensiva da ficha e mantém a DE reservada para jogadores sem permissão de consulta. Use **DE manual** para testes sem alvo.
+   A carta de ataque oferece **Abrir ficha do alvo** para quem tem permissão de consulta. Em tokens desvinculados, Vida, Pavor e rolagens pendentes pertencem àquele token. Para continuar uma rolagem salva, clique em **Retomar rolagem** na ficha correspondente.
+4. Role a pilha de até nove dados e **escolha quais manter**. O Atributo precisa entrar na pilha e pode ser descartado. As cartas mostram uma runa por símbolo. As runas das faces críticas aparecem em dourado, mesmo em dados descartados. O crítico só se confirma quando todos os mantidos estão na face crítica, com pelo menos dois dados e grau de crítico limitado a quatro.
 5. Escolha quantos A usar para cancelar Pavor ou converter 2A→1E. Escolha as características da arma que deseja ativar, seguindo a regra **uma grátis no crítico e mais uma pagando**, ou uma paga no acerto comum.
-6. Finalize a ação. O chat mostra acerto, falha, DE atingida, símbolos, dano básico, crítico e os custos. Crítico recupera somente Coragem ao jogador até o teto; monstro recebe recompensa em Pavor.
+6. Finalize a ação. O chat mostra acerto, falha, DE atingida, símbolos, dano básico, crítico e os custos. Crítico devolve Coragem segundo o teto de nível; monstro recebe recompensa em Pavor. PP histórico permanece sem uso nas ações atuais. A elevação comum paga 1 Coragem uma vez na rodada e sobe um dado na cadeia d4→d6→d10→d12.
 
-As seis classificações de situação não são classes de ataque separadas. Quando a ação não supera a DE, o chat diferencia falha sem símbolos, falha com Êxito e falha com Pavor. Quando supera a DE, diferencia acerto limpo, acerto neutro com Pavor e acerto com Pavor predominante.
+**Comparativo das faces já roladas:** o bloco "Comparar escolhas" apresenta até quatro alternativas de dados mantidos, com DE, Êxito, Antecipar, Pavor e dano. A comparação não rerrola dados, não aplica a alternativa nem gasta recursos automaticamente.
+
+**Alcance e movimento no mapa.** O Repertório mostra o alcance de armas. A conferência de alcance do ataque continua na mesa. O deslocamento padrão é 8 m + piso((Agilidade + Destreza)/2) para humanoides. Durante um combate iniciado no rastreador, a régua soma os movimentos do token no turno atual e reinicia a contagem quando o turno avança. A linha, as casas marcadas e o rótulo ficam verdes até o limite, azuis até o dobro e roxos acima do dobro. Cenas em pés são convertidas para metros e cenas com o campo de unidade em branco usam metros. Fora do combate, a régua informa a distância do trajeto atual. A mesa decide sobre deslocamentos especiais.
+
+**Carga no Foundry.** A ficha mostra o peso de combate, as mãos ocupadas, a capacidade total e a projeção das compras. A seção Bolsa mostra o Selo e os cinco recursos de troca.
 
 ## Pavor do Narrador
 
-Ao entrar, o Narrador tem um **painel manual de Pavor público**. O teto é `2 + quantidade de jogadores cadastrados`; o saldo começa em 2 e não ultrapassa o teto. É possível adicionar/remover Pavor manualmente sem duplicar símbolos descartados.
+A HUD no topo da mesa exibe a quantidade de jogadores e o saldo de Pavor público sobre o teto, com uma runa por espaço da reserva. Use os botões −/+ ao lado de cada valor para ajustá-lo. Clique na contagem manual de jogadores para voltar à contagem do cadastro. Durante o combate, a HUD mostra quanto Pavor foi adicionado à reserva pública na rodada em exibição, já respeitando o teto. O mundo novo começa com 2P e retoma o saldo salvo nas próximas sessões.
 
-Com combate ativo e um único alvo selecionado, o sistema tenta transferir **Pavor residual** ao Actor alvo: monstros e humanoides da oposição recebem Pavor local até o teto de Grau, Personagens recebem Coragem (1 por Pavor, até 10). A operação é realizada no cliente do Narrador a partir de mensagem de chat. Pavor excedente de ataques não é automaticamente convertido em saldo público; a decisão de alocação permanece manual, conforme solicitado. Recompensas críticas da oposição seguem a ordem local primeiro, público depois, sujeitas ao teto.
-
-**Importante:** o mecanismo de transferência por chat ainda requer validação multijogador, especialmente de permissões, casos simultâneos e adversários pertencentes a jogadores. Não utilize como contabilidade oficial sem conferir a reserva na ficha.
+Ao finalizar um ataque ou conjuração com um único alvo, o Narrador ativo sincroniza o **Pavor mantido e não anulado**. O alvo da oposição recebe Pavor local até o teto de Grau. O personagem alvo recebe Coragem até o teto de nível. O excedente fica para adjudicação. O recibo no alvo impede reaplicar os efeitos caso seja necessário retomar a publicação no chat.
 
 ## Itens e Perícias
 
-- Itens Foundry `equipment`: arma, arma de fogo, armadura, escudo, foco e recursos genéricos. Campos de Grau, Carga, dado adicional, alcance, Integridade, Durabilidade, VT, características, elemento, munição, cartucho e recarga.
-- Catálogo experimental G1 selecionável da ficha: armas, armaduras, escudos e foco Psíquico. **Os preços e alcances dos arcos, bestas e revólver são propostas**; Integridade das armaduras 10/15/20 é experimental e escudos 6/9/12 propostos.
-- Somente dados de armas habilitadas são acrescentados como dados de equipamento; **focos não concedem dado**. Magia adiciona o dado único de seu **Grau** (G1 d6, G2 d10, G3 d12), com habilitação, sem acumular Graus. A Besta de uma mão com Manejo Duplo, múltiplos focos e efeitos simultâneos complexos ainda exigem código adicional.
-- A Perícia **Criar Item de Foco e Magia** custa 1 XP e exige **Disciplina 1 + Inteligência 1 + Artesão 1**. Seu Cristal Elemental inicial é uma regra definida, mas a escolha e entrega automática do item ainda não têm formulário próprio.
+As Perícias pagas ficam em `Actor.system.skills`. Os benefícios de origem são calculados pela linhagem. O Codex Genético permite consultar requisitos, comprar e devolver Perícias. Arrastar uma definição do Compendium mantém a consulta separada da aquisição. Os equipamentos usam nomes, preços e categorias do catálogo oficial, inclusive conjuntos de projéteis do mercado.
 
-## Limites da automação atual
-
-Esta versão **não** aplica dano automaticamente à Vida ou Integridade do alvo, nem estados especiais como Sangramento, Cravar, Derrubar, Enganchar, Explosivo, Perfuração direta ou travamento de arma. A seleção da característica registra a intenção no chat para resolução supervisionada. A criação tem XP calculado e requisitos básicos de Perícia, mas **ainda não oferece um assistente de compras completo para os 15 XP compartilhados**, não controla a despesa VT de compras, e a Perícia de comércio não tem fórmula aprovada. Magias de múltiplos elementos, Manejo Duplo e equipamento com duas fontes acumuláveis aguardam implementação específica. **Domar e Montar** continuam em revisão.
+A opção de mundo de perda de Vida aplica a escala convencional após a Integridade. A resolução de proteção especial e de efeitos complexos pode ser feita na mesa. Os pacotes profissionais do site, a coordenação completa de ataques de múltiplos participantes e a resolução de Descarga e propriedades especiais de munições permanecem com a mesa. Disparos comuns treinados usam a reserva da arma e consomem uma munição.
 
 ## Testes de regras
 
