@@ -1223,7 +1223,7 @@
 .codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-dice-strip{grid-area:2/2;position:static;min-width:0;justify-self:end}
 .codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-grade-tag{grid-area:2/3;position:static;inset:auto;background:none;border:0;font-size:10px;font-weight:400;justify-self:end}
 .codex-sheet .codex-session-condition{flex:1 1 100%;display:grid;gap:4px;font:400 15px Georgia,serif;color:var(--cx-gold)}
-.codex-sheet .codex-session-condition select{min-height:32px;font:12px inherit;color:var(--cx-text)}
+.codex-sheet .codex-session-condition select{min-height:32px;font-size:12px;font-family:inherit;color:var(--cx-text)}
 .codex-sheet .codex-equip-picker{margin:5px 0;min-width:0}
 .codex-sheet .codex-equip-picker summary{cursor:pointer;width:max-content;max-width:100%;border:1px solid var(--cx-line);border-radius:6px;padding:6px 10px;color:var(--cx-gold)}
 .codex-sheet .codex-equip-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0;padding:3px 0;border-bottom:1px solid var(--cx-line)}

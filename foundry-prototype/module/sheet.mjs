@@ -202,7 +202,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const id=target.dataset.id;
   const weapons=this.actor.items.filter(item=>{
    const plan=martialPlan(this.actor,item);
-   return plan.trained&&(plan.skill===id||weaponMastery(item)===id);
+   return item.system.equipped&&plan.die>0&&plan.trained&&(plan.skill===id||weaponMastery(item)===id);
   });
   if(!weapons.length)return;
   const data=weapons.length===1?{weapon:weapons[0].id}:await foundry.applications.api.DialogV2.input({
@@ -321,6 +321,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    selecting:!!d.base&&!d.second,preparing:!!d.base&&!!d.second&&!this._editing&&!this._pending,
    hasPending:!!this._pending,isOwner:actor.isOwner,canKeep:!this._busy
   };
+  ctx.codex.sessionWeapons=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&(row.kind==="weapon"||row.kind==="firearm"));
+  ctx.codex.sessionFoci=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&row.kind==="focus");
   if(ctx.codex.preparing){
    const {mode,actionType}=this._opts;
    const casting=mode==="conjuracao";

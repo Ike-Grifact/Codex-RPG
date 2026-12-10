@@ -228,7 +228,7 @@ export function ambidexterityPlan(actor,{techniques=[],sources=[],diceCount=0,sp
 
 // Mesma habilitação usada no compositor e na autoridade do Narrador.
 export function fulminanteChoices(actor,id){
- const choices=actor.items.filter(item=>martialFulminanteFor(actor,item)===id).map(item=>({id:item.id,name:item.name}));
+ const choices=[...actor.items.values()].filter(item=>martialFulminanteFor(actor,item)===id).map(item=>({id:item.id,name:item.name}));
  if(martialFulminanteFor(actor,null)===id)choices.push({id:"",name:"Desarmado · Pugilismo"});
  return choices;
 }

@@ -315,7 +315,7 @@
     <div class="codex-actions codex-action-bar">
       {{#if codex.canAttack}}<button type="button" class="codex-primary" data-action="prepareAction" data-kind="attack">Atacar</button>{{/if}}
        {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
-      {{#if codex.canAttack}}{{#each codex.equipment.shortcuts}}
+      {{#if codex.canAttack}}{{#each codex.sessionWeapons}}
         <button type="button" data-action="prepareEquipment" data-id="{{id}}" {{#unless enabledDie}}disabled{{/unless}}>{{{icon}}} <span><strong>{{name}}</strong><small>{{weightName}}{{#if range}} · {{range}} m{{/if}}</small></span></button>
       {{/each}}{{/if}}
       {{#unless codex.hasPending}}{{#if codex.preparing}}<button type="button" data-action="showRoll">Ver rolagem</button>{{/if}}{{/unless}}
@@ -348,7 +348,7 @@
       {{#if codex.fulminanteArmed}}<div class="codex-armed-effect" role="status">{{codex.fulminanteArmed}} · 1 {{codex.resourceName}} reservado · Disciplina +1G</div>{{/if}}
       {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill">{{#if fulminante}}<button type="button" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if armed}}Preparado · remover{{else}}{{activation}}{{/if}}</small></span></button>{{else}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/if}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" aria-label="Consultar {{name}}">?</button></div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
       </div>
-  {{#if codex.canCast}}<section class="codex-block" data-session-panel="spells"><h2>Conjurações</h2><button type="button" data-action="prepareAction" data-kind="spell">Compor conjuração</button><div class="codex-session-skill-list">{{#each codex.activeMagicSkills}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/each}}</div></section>{{/if}}
+  {{#if codex.canCast}}<section class="codex-block" data-session-panel="spells"><h2>Conjurações</h2><button type="button" data-action="prepareAction" data-kind="spell">Compor conjuração</button><div class="codex-actions codex-action-bar">{{#each codex.sessionFoci}}<button type="button" data-action="prepareEquipment" data-id="{{id}}">{{{icon}}}<span>{{name}}</span></button>{{/each}}</div><div class="codex-session-skill-list">{{#each codex.activeMagicSkills}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/each}}</div></section>{{/if}}
   {{#with codex.magicMemory}}
   {{#if visible}}
     <details class="codex-block codex-magic-vault" data-sync="magic-vault" data-session-panel="spells">
