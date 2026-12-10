@@ -15,7 +15,7 @@
     [
       "saque-rapido",
       "Saque Rápido",
-      "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Desvantagem Extrema (−2E). A carga física permanece.",
+      "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",
       1
     ],
     [
@@ -321,7 +321,7 @@
     [
       "sangue",
       "Perícia em Elemento Sangue",
-      "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
+      "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
       2
     ],
     [
@@ -350,7 +350,7 @@
     ],
     [
       "disciplina-avancada",
-      "Especialização em Disciplina",
+      "Disciplina Avançada",
       "Perícia passiva — sem custo de ativação. Disciplina 3; ao realizar uma ação com Disciplina como fonte principal, pode acrescentar mais 1 Atributo, Conhecimento ou Prática pertinente. Na rolagem, selecione a fonte e confirme a pertinência; respeite o limite de dados.",
       1
     ],
@@ -363,7 +363,7 @@
     [
       "manejo-perfeito",
       "Manejo Perfeito",
-      "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Vantagem Extrema (+2E no total).",
+      "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Golpe Certo (+2E no total).",
       1
     ],
     [
@@ -489,7 +489,7 @@
     [
       "transfusao-sanguinaria",
       "Transfusão Sanguinária (exclusiva Lucker de Sangue)",
-      "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Domínio Mágico. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+      "Exclusiva de Lucker de Sangue; concessão racial de 0 XP, sem exigir Elemento Sangue ou Domínio Mágico. Ativação: 1 Coragem e consumo de 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida, até o máximo. Cada Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e desgaste de Integridade não geram marcas. A reserva é compartilhada com Elemento Sangue, sem gasto duplicado. Alcance, duração e demais procedimentos em revisão; resolução manual pelo Narrador.",
       0
     ],
     [
@@ -657,7 +657,7 @@
     [
       "invocacao-elemental",
       "Invocação Elemental",
-      "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
+      "Domínio Mágico e Domar Criatura Pequena habilitam a declaração; porte condicionado às Perícias Domar adquiridas. Escolha elemento ativo e manifestação. Ativação 1 Coragem e concentração. A ficha herda somente as fontes utilizadas na conjuração. Integridade = máximo(0, E − T residual), sem Vida ou DE defensiva. Uma ficha ativa e um turno antecipável por conjurador, mesmo quando representa vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Não multiplique turnos, dados ou Integridade por descrição. Porte, necromancia, divisão de corpos e demais efeitos em revisão; Narrador resolve a ficha e as exceções.",
       1
     ],
     [
@@ -2547,7 +2547,7 @@
       "criar-veneno": "Preparação alquímica; ativação conforme arma",
       "criar-antidoto": "1 dose remove 1 acúmulo",
       "transfusao": "Custo de Vida; custo de ativação PENDENTE",
-      "transfusao-sanguinaria": "Conjuração ativa · custo e procedimento pendentes",
+      "transfusao-sanguinaria": "1 Coragem + 3 marcas elegíveis",
       "armas-longo-alcance": "1 Coragem antes de rolar",
       "golpe-fulminante": "1 Coragem antes de rolar",
       "espalhar-golpe": "1 Coragem antes de rolar; +1 por até 2 outros alvos",
@@ -2773,7 +2773,7 @@
   "commit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
   "descriptionRevision": {
     "commit": "10ffc911ad8772d07dc07515587ae281762b44eb",
-    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "source": "Criador oficial, Livro e decisões do SRD de 07 a 09/12/2026; redações consolidadas no Foundry, não transcrição literal de uma única página",
     "skills": [
       "dominio-psiquico",
       "criar-item-foco-magia",
@@ -2789,7 +2789,12 @@
       "sangue",
       "sagrado",
       "trevas",
-      "veneno"
-    ]
+      "veneno",
+      "saque-rapido",
+      "disciplina-avancada",
+      "manejo-perfeito",
+      "transfusao-sanguinaria"
+    ],
+    "notes": "Transfusão: SRD 09/12; Invocação: seção de Integridade e uma ficha/turno do Livro, sem adotar a descrição histórica conflitante do catálogo; Sangue: conversão 3 marcas/1 Mana e escala de Hemomancia em revisão; nomes: site atual."
   }
 }
