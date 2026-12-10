@@ -766,10 +766,13 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    panel.hidden=true;
    return;
   }
-  if(!this._rollMedia.matches||typeof panel.showPopover!=="function"){
+  const mobile=!this._rollMedia.matches||typeof panel.showPopover!=="function";
+  panel.toggleAttribute("data-roll-mobile",mobile);
+  if(typeof panel.showPopover!=="function"){
    panel.removeAttribute("popover");
-   panel.removeAttribute("role");
+   panel.setAttribute("role","dialog");
    panel.hidden=!this._rollOpen;
+   if(this._rollOpen)this._positionRollSurface(panel);
    return;
   }
   panel.hidden=false;
@@ -779,8 +782,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    panel.addEventListener("toggle",event=>{
     if(event.newState==="closed"&&panel.isConnected&&panel.hasAttribute("popover")&&panel.rollIntent===this._rollIntent)this._rollOpen=false;
    });
-   this._bindRollDrag(panel);
   }
+  if(!mobile)this._bindRollDrag(panel);
   if(this._rollOpen){
    panel.rollIntent=this._rollIntent;
    if(!panel.matches(":popover-open"))panel.showPopover();
@@ -789,6 +792,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }
  }
  _positionRollSurface(panel,position=this._rollPosition){
+  if(panel.hasAttribute("data-roll-mobile")){panel.style.removeProperty("left");panel.style.removeProperty("top");return;}
   const {width,height}=panel.getBoundingClientRect();
   const anchor=this._rollAnchor;
   const margin=12,gap=8;
@@ -808,7 +812,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   handle.dataset.dragReady="true";
   let drag;
   handle.addEventListener("pointerdown",event=>{
-   if(event.button!==0||!event.isPrimary||!panel.matches(":popover-open"))return;
+   if(panel.hasAttribute("data-roll-mobile")||event.button!==0||!event.isPrimary||!panel.matches(":popover-open"))return;
    const bounds=panel.getBoundingClientRect();
    drag={id:event.pointerId,offsetX:event.clientX-bounds.left,offsetY:event.clientY-bounds.top};
    handle.setPointerCapture(event.pointerId);
@@ -825,7 +829,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   });
   handle.addEventListener("keydown",event=>{
    const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
-   if(!direction||!panel.matches(":popover-open"))return;
+   if(panel.hasAttribute("data-roll-mobile")||!direction||!panel.matches(":popover-open"))return;
    event.preventDefault();
    event.stopPropagation();
    const {left,top}=panel.getBoundingClientRect();
@@ -847,7 +851,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const panel=this.element?.querySelector(".codex-roll-surface");
   if(panel?.matches(":popover-open")){
    if(event?.detail===0)panel.querySelector('[data-action="closeRoll"]')?.focus({preventScroll:true});
-  }else panel?.scrollIntoView({block:"start"});
+  }else if(event?.detail===0)panel?.querySelector('[data-action="closeRoll"]')?.focus({preventScroll:true});
  }
  static closeRoll(){
   this._rollOpen=false;

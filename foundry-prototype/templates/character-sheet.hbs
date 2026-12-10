@@ -167,8 +167,8 @@
     <aside class="codex-session-aptitudes" aria-label="Aptidões e consulta">
    <div class="codex-source-layout {{#if codex.attributesOnly}}is-attributes-only{{/if}}">
     {{#unless codex.attributesOnly}}
-    <section class="codex-block">
-      <div class="codex-block-title"><h2>Conhecimentos</h2></div>
+    <section class="codex-block codex-source-knowledge">
+      <div class="codex-block-title"><h2><span class="codex-aptitude-heading-icon is-knowledge" aria-hidden="true">✦</span>Conhecimentos</h2></div>
       {{#each codex.knowledges}}
         <div class="codex-source {{#if @root.codex.editing}}is-editing{{else}}is-playing{{/if}} {{#if this.isSecond}}is-attribute{{/if}} {{#if this.isBase}}is-base{{/if}} {{#if this.isComplement}}is-complement{{/if}}">
           {{#if @root.codex.editing}}
@@ -186,8 +186,8 @@
       {{/each}}
     </section>
 
-    <section class="codex-block">
-      <div class="codex-block-title"><h2>Práticas</h2></div>
+    <section class="codex-block codex-source-practice">
+      <div class="codex-block-title"><h2><span class="codex-aptitude-heading-icon is-practice" aria-hidden="true">⚔</span>Práticas</h2></div>
       {{#each codex.practices}}
         <div class="codex-source {{#if @root.codex.editing}}is-editing{{else}}is-playing{{/if}} {{#if this.isSecond}}is-attribute{{/if}} {{#if this.isBase}}is-base{{/if}} {{#if this.isComplement}}is-complement{{/if}}">
           {{#if @root.codex.editing}}

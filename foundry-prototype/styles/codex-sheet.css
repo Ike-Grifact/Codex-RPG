@@ -1299,3 +1299,42 @@
 .codex-sheet .codex-session-weapon-dice>small.codex-weapon-base{display:block;font-size:9px;color:var(--cx-muted);line-height:1.15}
 .codex-sheet .codex-session-weapon-table{container-type:inline-size;container-name:weaponbench}
 @container weaponbench (max-width:390px){.codex-sheet .codex-session-weapon-head{display:none}.codex-sheet button.codex-session-weapon-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:7px 9px}.codex-sheet .codex-session-weapon-name,.codex-sheet .codex-session-weapon-props{grid-column:1/-1}.codex-sheet .codex-session-weapon-row>span>small{display:block;color:var(--cx-muted);font-size:9px;line-height:1.2;margin-bottom:2px}}
+
+/* 0.2.1.43 — paridade mobile com prototipo-ficha/styles.css (uma coluna). */
+.codex-sheet .codex-aptitude-heading-icon{display:inline-flex;align-items:center;justify-content:center;width:29px;height:18px;margin-inline-end:5px;border:1px solid var(--cx-line);border-radius:12px;background:var(--cx-panel2);font:normal 12px/1 system-ui,sans-serif;vertical-align:middle}
+.codex-sheet .codex-aptitude-heading-icon.is-knowledge{color:#399865}
+.codex-sheet .codex-aptitude-heading-icon.is-practice{color:var(--cx-gold)}
+.codex-sheet .codex-roll-surface[data-roll-mobile]{position:fixed;inset:auto 12px max(66px,calc(env(safe-area-inset-bottom) + 60px)) 12px!important;margin:0 auto;padding:10px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - max(78px,calc(env(safe-area-inset-bottom) + 72px)));box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:1001;background:var(--cx-panel);color:var(--cx-text);border:1px solid var(--cx-gold);border-radius:12px;box-shadow:0 12px 40px #0008}
+.codex-sheet .codex-roll-surface[data-roll-mobile]:not([hidden]) .codex-roll-popup-bar{display:flex;position:sticky;top:0;z-index:2;gap:6px;padding:3px;background:var(--cx-panel)}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-roll-drag{pointer-events:none;cursor:default}
+.codex-sheet .codex-roll-surface[data-roll-mobile] [data-action="closeRoll"]{min-width:44px;min-height:44px}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-compose,.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-prep-controls{grid-template-columns:minmax(0,1fr)}
+.codex-sheet .codex-roll-surface[data-roll-mobile] :is(select,input[type="number"],.codex-magic-chip,.codex-magic-option,.codex-actions button){min-height:44px;max-width:100%}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-result-dice{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container(max-width:520px){
+ .codex-sheet .codex-session-aptitudes .codex-source-layout:not(.is-attributes-only){grid-template-columns:minmax(0,1fr);gap:9px}
+ .codex-sheet .codex-source-practice{order:0}
+ .codex-sheet .codex-source-knowledge{order:1}
+ .codex-sheet .codex-session-aptitudes .codex-source-layout>.codex-block{padding:10px}
+ .codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{min-height:44px;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}
+ .codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-name{font-size:13px}
+ .codex-sheet .codex-session-aptitudes .codex-source-grade-tag{font-size:11px}
+ .codex-sheet .codex-session-reference{display:flex;flex-direction:column;gap:9px}
+ .codex-sheet .codex-session-reference .codex-session-status{order:0}
+ .codex-sheet .codex-session-reference .codex-aptitude-legend{order:1;width:100%;box-sizing:border-box}
+ .codex-sheet .codex-session-top .codex-vital-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .codex-sheet .codex-session-top .codex-vital{min-height:56px}
+ .codex-sheet .codex-session-main .codex-sheet-tabs button{min-height:44px;font-size:12px}
+ .codex-sheet .codex-roll-dock{bottom:0;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:5;background:linear-gradient(transparent,var(--cx-bg) 28%)}
+ .codex-sheet .codex-roll-launcher{min-height:46px;max-width:100%}
+ .codex-sheet .codex-session-status :is(select,button),.codex-sheet .codex-magic-chip,.codex-sheet .codex-magic-option{min-height:44px}
+}
+@media(pointer:coarse){.codex-sheet .codex-roll-launcher{min-height:46px}.codex-sheet .codex-session-skill-list button{min-height:44px}.codex-sheet .codex-vital-detail-heading button{min-width:44px;min-height:44px}}
+@container(min-width:360px) and (max-width:520px){
+ .codex-sheet.is-play-mode .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:23px;height:30px;min-height:0;line-height:1;padding:0;font-size:14px}
+ .codex-sheet .codex-vital-minus{left:3px}.codex-sheet .codex-vital-plus{right:3px}
+ .codex-sheet.is-play-mode .codex-session-top .codex-vital-with-step .codex-vital strong{font-size:15px;padding-inline:23px;white-space:nowrap}
+}
+@media(max-width:759px) and (pointer:coarse){.codex-character-sheet:not(.minimized){min-width:0!important;max-width:100vw!important;max-height:100dvh!important}}
+/* A janela Foundry é a única área de rolagem; overflow auto na raiz impede o dock sticky. */
+.codex-foundry-root.codex-sheet{overflow-x:clip;overflow-y:visible}

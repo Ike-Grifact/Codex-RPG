@@ -226,3 +226,17 @@ test("recursos usam sobreposição ancorada e a bancada exibe os dados efetivos"
  assert.match(source,/martial=martialPlan\(actor,item,null,\{\}\)/);
  assert.match(html,/base d\{\{baseDie\}\}/);
 });
+
+
+test("a ficha estreita preserva Práticas antes de Conhecimentos e rolador sobreposto",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
+ assert.match(html,/codex-source-practice[\s\S]*codex-aptitude-heading-icon is-practice/);
+ assert.match(html,/codex-source-knowledge[\s\S]*codex-aptitude-heading-icon is-knowledge/);
+ assert.match(css,/\.codex-source-practice\{order:0\}/);
+ assert.match(css,/\.codex-source-knowledge\{order:1\}/);
+ assert.match(css,/\.codex-foundry-root\.codex-sheet\{overflow-x:clip;overflow-y:visible\}/);
+ assert.match(css,/\.codex-roll-surface\[data-roll-mobile\]\{position:fixed/);
+ assert.match(source,/panel\.toggleAttribute\("data-roll-mobile",mobile\)/);
+});
