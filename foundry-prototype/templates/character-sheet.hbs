@@ -47,8 +47,13 @@
   {{#if visible}}
     <details class="codex-block codex-magic-vault" data-sync="magic-vault">
       <summary>{{#if hasDomain}}Domínio Mágico · {{mana.available}}/{{mana.max}} Mana Primordial{{#if mana.held}} · {{mana.held}} comprometida{{/if}}{{else}}Técnicas elementais{{/if}}</summary>
+      {{#if hasDomain}}
+      <div class="codex-magic-active-strip" aria-label="Elementos ativos">
+        {{#each active}}<span class="codex-magic-chip"><img src="{{icon}}" alt=""><span>{{label}}</span></span>{{/each}}
+      </div>
+      {{/if}}
       {{#if choices.length}}
-      <p>Elementos ativos · {{used}}/{{capacity}} · Psique tem espaço próprio</p>
+      <p>Memorizar elementos · {{used}}/{{capacity}} adicionais · Psique não ocupa espaço</p>
       <div class="codex-magic-elements">
         {{#each choices}}<label class="codex-magic-chip"><input type="checkbox" value="{{id}}" data-memorize-element {{#if active}}checked{{/if}}><img src="{{icon}}" alt=""><span>{{label}}</span></label>{{/each}}
       </div>
@@ -73,8 +78,8 @@
   {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
     <p>Conjuração · Nv. {{codex.castingPending.grade}}{{#if codex.castingPending.turns}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos{{else}} · Aguardando confirmação{{/if}}</p>
     {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
-    {{#if codex.castingPending.turns}}{{#if codex.castingPending.manualClock}}{{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Contar turno manualmente</button>{{/if}}{{/if}}{{/if}}
-    {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" {{#if codex.castingPending.manualClock}}data-scene-time="true"{{/if}}>Confirmar efeito</button>
+    {{#if codex.castingPending.turns}}<p class="codex-tip">O Narrador confirma a conclusão ou interrupção conforme o tempo da cena.</p>{{/if}}
+    {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-scene-time="true">Confirmar efeito</button>
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 
@@ -277,13 +282,7 @@
     </div>
   </details>
   {{/with}}
-  <div class="codex-rune-legend" role="note" aria-label="Símbolos oficiais do Codex RPG">
-    <span class="legend-e"><b aria-hidden="true">ᛋ</b> Êxito</span>
-    <span class="legend-a"><b aria-hidden="true">ᚨ</b> Antecipar</span>
-    <span class="legend-p"><b aria-hidden="true">ᚦ</b> Temor</span>
-  </div>
-
-  <div class="codex-source-layout {{#if codex.attributesOnly}}is-attributes-only{{/if}}">
+   <div class="codex-source-layout {{#if codex.attributesOnly}}is-attributes-only{{/if}}">
     <section class="codex-block codex-attributes">
       <div class="codex-block-title"><h2>Atributos</h2></div>
       {{#each codex.attributes}}
@@ -344,6 +343,15 @@
     </section>
 
     {{/unless}}
+  </div>
+
+  <div class="codex-aptitude-legend" role="note" aria-label="Legenda de dados e símbolos">
+    <div class="codex-die-legend">{{#each codex.diceLegend}}<span class="codex-small-die">{{{icon}}}<b>d{{sides}}</b></span>{{/each}}</div>
+    <div class="codex-rune-legend">
+      <span class="legend-e"><b aria-hidden="true">ᛋ</b> Êxito</span>
+      <span class="legend-a"><b aria-hidden="true">ᚨ</b> Antecipar</span>
+      <span class="legend-p"><b aria-hidden="true">ᚦ</b> Temor</span>
+    </div>
   </div>
 
   {{#if codex.selectedBase}}
@@ -417,7 +425,7 @@
            </div>
            {{/each}}
          </details>
-         <p class="codex-magic-totals"><strong>Nv. {{level}} / {{maxLevel}}</strong><span>+{{elevation}} Graus em {{castingName}}</span><span>{{turns}} turno(s)</span><span>{{spent}} Mana Primordial + {{focusSpent}} Mana Elemental</span>{{#if courage}}<span>{{courage}} {{@root.codex.resourceName}}</span>{{/if}}</p>
+         <p class="codex-magic-totals"><strong>Nv. {{level}} / {{maxLevel}}</strong><span>+{{elevation}} Graus em {{castingName}}</span><span>{{totalTurns}} turno(s) total · {{turns}} de espera</span><span>{{spent}} Mana Primordial + {{focusSpent}} Mana Elemental</span>{{#if courage}}<span>{{courage}} {{@root.codex.resourceName}}</span>{{/if}}</p>
        </section>
        {{/with}}
        {{#with codex.prepare.martial}}

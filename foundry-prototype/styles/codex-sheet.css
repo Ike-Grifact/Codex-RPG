@@ -1087,3 +1087,20 @@
 .codex-sheet .codex-magic-record span{margin-inline-start:.65rem}
 .codex-sheet .codex-magic-totals{margin:0}
 .codex-sheet .codex-magic-totals span{border-inline-start:1px solid #8a795c99;padding-inline-start:.45rem}
+
+/* Paridade visual com o criador de 09/12: legenda encerra as Aptidões, inclusive em janela estreita. */
+.codex-sheet .codex-aptitude-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .9rem;margin:.55rem 0;padding:.4rem 0;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-die-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.codex-sheet .codex-die-legend .codex-small-die{display:inline-flex;align-items:center;gap:.2rem}
+.codex-sheet .codex-die-legend svg{width:23px;height:23px;flex:none}
+.codex-sheet .codex-aptitude-legend .codex-rune-legend{margin:0}
+.codex-sheet .codex-magic-active-strip{display:flex;flex-wrap:wrap;gap:.35rem;margin-block:.4rem}
+.codex-sheet .codex-magic-active-strip .codex-magic-chip{border:1px solid var(--cx-line);border-radius:.45rem;color:var(--cx-text);background:var(--cx-panel)}
+.codex-sheet .codex-magic-chip img{filter:none}
+.codex-sheet .codex-magic-catalog{max-height:min(16rem,40vh)}
+@container(max-width:520px){
+ .codex-sheet .codex-aptitude-legend{gap:.35rem;align-items:flex-start}
+ .codex-sheet .codex-die-legend svg{width:20px;height:20px}
+ .codex-sheet .codex-magic-active-strip .codex-magic-chip{min-height:2rem;padding:.25rem .4rem}
+ .codex-sheet .codex-magic-catalog{grid-template-columns:minmax(0,1fr)}
+}

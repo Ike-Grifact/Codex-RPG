@@ -15,7 +15,7 @@ export function magicMemory(system){
  ].filter(([id])=>hasSkill(system,id==="hemomancia"?"sangue":id))
   .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
  return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity:elementalMemoryCapacity(system),used:elements.filter(row=>row.active&&!row.base).length,
-  choices:elements.filter(row=>row.eligible&&!row.base),mana:manaState(system),hasDomain:elements.some(row=>row.active),
+  active:elements.filter(row=>row.active),choices:elements.filter(row=>row.eligible&&!row.base),mana:manaState(system),hasDomain:elements.some(row=>row.active),
   records:(system.concentrations??[]).filter(record=>record.state!=="rolling")
    .map(record=>({...record,sustained:record.state==="active"}))};
 }

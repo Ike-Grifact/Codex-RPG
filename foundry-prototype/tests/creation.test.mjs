@@ -120,3 +120,13 @@ test("o empacotamento gera as texturas rúnicas, destacando somente as faces cr�
   assert.notDeepEqual(maximum,image);
  }finally{rmSync(target,{recursive:true,force:true});}
 });
+
+// Contrato de importação da exportação atual do Criar Conflito: o campo do site é d20Conversions.
+test("importa as conversões d20 do site sem perder a evolução do monstro",()=>{
+ const [monster]=importSiteData({schema:"codex-conflito-v1",roster:[{kind:"monstro",name:"Chefe",xp:768,attributes:{forca:6,agilidade:6,vigor:6,destreza:6},d20Conversions:{agilidade:3,vigor:3},life:16}]});
+ assert.equal(monster.system.monsterD20.agilidade,3);
+ assert.equal(monster.system.monsterD20.vigor,3);
+ assert.equal(xpLedger(monster.system).spent,768);
+ assert.equal(monster.system.life.value,16);
+ assert.deepEqual(buildPool(monster.system,{base:{group:"attribute",key:"agilidade"},attribute:{group:"attribute",key:"vigor"}}).pool.map(d=>d.sides),[20,20,20,20,20,20]);
+});

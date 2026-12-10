@@ -194,6 +194,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    lightHands:canPrepare&&!attributesOnly&&canUseTechnique(s,"maos-leves"),
    equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),transformed:!!s.transformation?.kind,
    movement:standardMovement(s,actor.items),canAttack:canPrepare,canCast:canPrepare&&!attributesOnly&&elements.length>0,
+   diceLegend:[4,6,10,12,20].map(sides=>({sides,icon:dieSvg(sides)})),
    actorName:actor.name,portrait:actor.img,defaultPortrait:actor.img==="icons/svg/mystery-man.svg",editing:this._editing&&actor.isOwner,
    canOpenDNA,canCreateCharacter:Actor.implementation.canUserCreate(game.user),appId:this.id,isGM:game.user.isGM,
    pages:sheetTabs.filter(([id])=>id!=="genetic"||canOpenDNA).map(([id,label,description])=>({id,label,description})),
