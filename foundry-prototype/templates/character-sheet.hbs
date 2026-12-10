@@ -161,11 +161,69 @@
   </div>
 
   </div>
+  <div class="codex-session-board">
+    <aside class="codex-session-aptitudes" aria-label="Aptidões e consulta">
+   <div class="codex-source-layout {{#if codex.attributesOnly}}is-attributes-only{{/if}}">
+    {{#unless codex.attributesOnly}}
+    <section class="codex-block">
+      <div class="codex-block-title"><h2>Conhecimentos</h2></div>
+      {{#each codex.knowledges}}
+        <div class="codex-source {{#if @root.codex.editing}}is-editing{{else}}is-playing{{/if}} {{#if this.isSecond}}is-attribute{{/if}} {{#if this.isBase}}is-base{{/if}} {{#if this.isComplement}}is-complement{{/if}}">
+          {{#if @root.codex.editing}}
+          <div class="codex-source-static"><strong class="codex-source-name">{{this.label}}</strong><span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span></div>
+          <div class="codex-grade"><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="-1">−</button><b>{{this.grade}}</b><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="1">+</button></div>
+          {{else}}
+          <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
+            <span class="codex-source-name">{{this.label}}</span>
+             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
+            <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
+          <span class="codex-source-grade-tag">G{{this.grade}}</span>
+           </button>
+          {{/if}}
+        </div>
+      {{/each}}
+    </section>
+
+    <section class="codex-block">
+      <div class="codex-block-title"><h2>Práticas</h2></div>
+      {{#each codex.practices}}
+        <div class="codex-source {{#if @root.codex.editing}}is-editing{{else}}is-playing{{/if}} {{#if this.isSecond}}is-attribute{{/if}} {{#if this.isBase}}is-base{{/if}} {{#if this.isComplement}}is-complement{{/if}}">
+          {{#if @root.codex.editing}}
+          <div class="codex-source-static"><strong class="codex-source-name">{{this.label}}</strong>{{#if this.xpLabel}}<small>{{this.xpLabel}}</small>{{/if}}<span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span></div>
+          <div class="codex-grade"><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="-1">−</button><b>{{this.grade}}</b><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="1">+</button></div>
+          {{else}}
+          <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
+            <span class="codex-source-name">{{this.label}}</span>
+             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
+            <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
+          <span class="codex-source-grade-tag">G{{this.grade}}</span>
+           </button>
+          {{/if}}
+        </div>
+      {{/each}}
+    </section>
+    {{/unless}}
+  </div>
+
+  <div class="codex-aptitude-legend" role="note" aria-label="Legenda de dados e símbolos">
+    <div class="codex-die-legend">{{#each codex.diceLegend}}<span class="codex-small-die">{{{icon}}}<b>d{{sides}}</b></span>{{/each}}</div>
+    <div class="codex-rune-legend">
+      <span class="legend-e"><b aria-hidden="true">ᛋ</b> Êxito</span>
+      <span class="legend-a"><b aria-hidden="true">ᚨ</b> Antecipar</span>
+      <span class="legend-p"><b aria-hidden="true">ᚦ</b> Temor</span>
+    </div>
+  </div>
+
+{{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Buffs e Debuffs</h2></div><span>{{codex.health.label}}</span>{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}{{#if codex.hiddenStatus}}<span>Ocultação</span>{{/if}}{{#if codex.statusNote}}<p>{{codex.statusNote}}</p>{{/if}}<small class="codex-tip">Estados registrados; modificadores temporários específicos ainda exigem adjudicação.</small><label class="codex-session-condition">Condição da ação<select data-roll-option="situation" {{#if codex.hasPending}}disabled{{/if}}>{{#each codex.situationOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></section>{{#if codex.passiveSkills.length}}<section class="codex-block codex-session-skills"><div class="codex-block-title"><h2>Perícias passivas</h2></div><div class="codex-session-skill-list">{{#each codex.passiveSkills}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span>{{name}}</span></button>{{/each}}</div></section>{{/if}}{{/unless}}
+    </aside>
+    <div class="codex-session-main">
   <nav class="codex-sheet-tabs" aria-label="Áreas da ficha">
     <button type="button" data-action="sheetPage" data-page="play"><strong>Ações</strong></button>
     {{#unless codex.attributesOnly}}<button type="button" data-action="sessionTab" data-session-tab="spells"><strong>Conjurações</strong></button>
     <button type="button" data-action="sessionTab" data-session-tab="skills"><strong>Minhas Perícias</strong></button>{{/unless}}
     <button type="button" data-action="sheetPage" data-page="inventory"><strong>Inventário</strong></button>
+    <button type="button" data-action="sheetPage" data-page="lore"><strong>Lore</strong></button>
+    <button type="button" data-action="sheetPage" data-page="notes"><strong>Notas</strong></button>
   </nav>
 
 
@@ -242,74 +300,21 @@
   {{/if}}
 
   <section id="{{codex.appId}}-page-play" data-sheet-panel="play" aria-label="Jogar">
-  <div class="codex-session-board {{#if codex.attributesOnly}}is-creature-board{{/if}}">
-    <aside class="codex-session-aptitudes" aria-label="Aptidões e consulta">
-   <div class="codex-source-layout {{#if codex.attributesOnly}}is-attributes-only{{/if}}">
-    {{#unless codex.attributesOnly}}
-    <section class="codex-block">
-      <div class="codex-block-title"><h2>Conhecimentos</h2></div>
-      {{#each codex.knowledges}}
-        <div class="codex-source {{#if @root.codex.editing}}is-editing{{else}}is-playing{{/if}} {{#if this.isSecond}}is-attribute{{/if}} {{#if this.isBase}}is-base{{/if}} {{#if this.isComplement}}is-complement{{/if}}">
-          {{#if @root.codex.editing}}
-          <div class="codex-source-static"><strong class="codex-source-name">{{this.label}}</strong><span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span></div>
-          <div class="codex-grade"><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="-1">−</button><b>{{this.grade}}</b><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="1">+</button></div>
-          {{else}}
-          <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
-            <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
-            <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag">G{{this.grade}}</span>
-           </button>
-          {{/if}}
-        </div>
-      {{/each}}
-    </section>
-
-    <section class="codex-block">
-      <div class="codex-block-title"><h2>Práticas</h2></div>
-      {{#each codex.practices}}
-        <div class="codex-source {{#if @root.codex.editing}}is-editing{{else}}is-playing{{/if}} {{#if this.isSecond}}is-attribute{{/if}} {{#if this.isBase}}is-base{{/if}} {{#if this.isComplement}}is-complement{{/if}}">
-          {{#if @root.codex.editing}}
-          <div class="codex-source-static"><strong class="codex-source-name">{{this.label}}</strong>{{#if this.xpLabel}}<small>{{this.xpLabel}}</small>{{/if}}<span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span></div>
-          <div class="codex-grade"><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="-1">−</button><b>{{this.grade}}</b><button type="button" data-action="adjustGrade" data-grade="{{this.grade}}" data-group="{{this.group}}" data-key="{{this.key}}" data-delta="1">+</button></div>
-          {{else}}
-          <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
-            <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
-            <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag">G{{this.grade}}</span>
-           </button>
-          {{/if}}
-        </div>
-      {{/each}}
-    </section>
-    {{/unless}}
-  </div>
-
-  <div class="codex-aptitude-legend" role="note" aria-label="Legenda de dados e símbolos">
-    <div class="codex-die-legend">{{#each codex.diceLegend}}<span class="codex-small-die">{{{icon}}}<b>d{{sides}}</b></span>{{/each}}</div>
-    <div class="codex-rune-legend">
-      <span class="legend-e"><b aria-hidden="true">ᛋ</b> Êxito</span>
-      <span class="legend-a"><b aria-hidden="true">ᚨ</b> Antecipar</span>
-      <span class="legend-p"><b aria-hidden="true">ᚦ</b> Temor</span>
-    </div>
-  </div>
-
-{{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Condições</h2></div><span>{{codex.health.label}}</span>{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}</section>{{#if codex.passiveSkills.length}}<section class="codex-block codex-session-skills"><div class="codex-block-title"><h2>Perícias passivas</h2></div><div class="codex-session-skill-list">{{#each codex.passiveSkills}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span>{{name}}</span></button>{{/each}}</div></section>{{/if}}{{/unless}}
-    </aside>
     <section class="codex-session-actions" aria-label="Equipamentos, elementos e ações">
-      <div class="codex-block codex-session-workbench" data-session-panel="actions"><div class="codex-block-title"><h2>Equipamentos e ações</h2></div>
-  <div class="codex-help codex-play-guide">
+      <div class="codex-block codex-session-workbench" data-session-panel="actions"><div class="codex-block-title"><h2>Armas e ataques</h2></div>
+  <details class="codex-help codex-play-guide"><summary>Como compor uma ação</summary>
     <strong>{{#if codex.editing}}Editar personagem{{else}}Componha a ação pela ficha{{/if}}</strong>
     {{#if codex.editing}}<span>Use −/+ para comprar ou ajustar graus. Clique em <b>Concluir edição · Jogar</b> quando terminar.</span>{{else}}{{#if codex.attributesOnly}}<span><b>1.</b> Escolha um Atributo. <b>2.</b> Escolha outro Atributo.</span>{{else}}<span>Escolha duas fontes de categorias diferentes, em qualquer ordem. Clique no cartão novamente para retirar a fonte.</span>{{/if}}{{/if}}
 
-  </div>
+  </details>
 
   {{#unless codex.editing}}
+    <details class="codex-equip-picker" data-sync="quick-equip"><summary>+ Equipar</summary>
+      {{#each codex.equipChoices}}<div class="codex-equip-row"><span>{{name}}</span><button type="button" data-action="toggleEquip" data-id="{{id}}" {{#unless @root.codex.canAttack}}disabled{{/unless}}>{{#if equipped}}Desequipar{{else}}Equipar{{/if}}</button></div>{{else}}<p class="codex-tip">Nenhum equipamento na mochila. Abra o Inventário ou Mercado.</p>{{/each}}
+    </details>
     <div class="codex-actions codex-action-bar">
       {{#if codex.canAttack}}<button type="button" class="codex-primary" data-action="prepareAction" data-kind="attack">Atacar</button>{{/if}}
-      {{#if codex.canCast}}<button type="button" class="codex-primary" data-action="prepareAction" data-kind="spell">Conjurar</button>{{/if}}
-      {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
+       {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
       {{#if codex.canAttack}}{{#each codex.equipment.shortcuts}}
         <button type="button" data-action="prepareEquipment" data-id="{{id}}" {{#unless enabledDie}}disabled{{/unless}}>{{{icon}}} <span><strong>{{name}}</strong><small>{{weightName}}{{#if range}} · {{range}} m{{/if}}</small></span></button>
       {{/each}}{{/if}}
@@ -340,7 +345,10 @@
     <p class="codex-tip codex-source-pending-note">Use Retomar rolagem para finalizar ou descartar a ação pendente.</p>
   {{/if}}
 
+      {{#if codex.fulminanteArmed}}<div class="codex-armed-effect" role="status">{{codex.fulminanteArmed}} · 1 {{codex.resourceName}} reservado · Disciplina +1G</div>{{/if}}
+      {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill">{{#if fulminante}}<button type="button" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if armed}}Preparado · remover{{else}}{{activation}}{{/if}}</small></span></button>{{else}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/if}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" aria-label="Consultar {{name}}">?</button></div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
       </div>
+  {{#if codex.canCast}}<section class="codex-block" data-session-panel="spells"><h2>Conjurações</h2><button type="button" data-action="prepareAction" data-kind="spell">Compor conjuração</button><div class="codex-session-skill-list">{{#each codex.activeMagicSkills}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/each}}</div></section>{{/if}}
   {{#with codex.magicMemory}}
   {{#if visible}}
     <details class="codex-block codex-magic-vault" data-sync="magic-vault" data-session-panel="spells">
@@ -382,9 +390,8 @@
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 
-{{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="actions skills"><div class="codex-block-title"><h2>Perícias e técnicas</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Preparar ataque com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
+{{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="skills"><div class="codex-block-title"><h2>Minhas Perícias</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Preparar ataque com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
     </section>
-  </div>
   <div class="codex-roll-surface" aria-label="Rolagem Codex">
     <div class="codex-roll-popup-bar">
       <button type="button" class="codex-roll-drag" data-roll-drag aria-label="Mover janela de rolagem com as setas" title="Arraste para mover ou use as setas"><i class="fa-solid fa-grip-lines" aria-hidden="true"></i> Rolagem</button>
@@ -471,6 +478,7 @@
        </select></label>
        {{#if canActivate}}<label class="codex-check"><input type="checkbox" data-roll-option="activateProjectile" {{#if activated}}checked{{/if}}> Ativar efeito do projétil · 1 {{@root.codex.resourceName}}</label>{{/if}}
        {{/with}}
+       {{#if codex.prepare.fulminanteName}}<div class="codex-armed-effect" role="status">{{codex.prepare.fulminanteName}} · +1 Grau de Disciplina · 1 {{codex.resourceName}} ao rolar</div>{{/if}}
        {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar Disciplina por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.companionHelp}}<label class="codex-check"><input type="checkbox" data-roll-option="companionHelp" {{#if codex.prepare.companionActive}}checked{{/if}}> Auxílio do companheiro · +1 Antecipar por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.stealthAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="stealthAttack" {{#if codex.prepare.stealthAttack}}checked{{/if}}> Golpe Furtivo · +1 dado de arma</label>{{/if}}
@@ -723,12 +731,17 @@
     </section>
   </section>
 
-  <details data-sync="notes" class="codex-block">
-    <summary>Notas da ficha</summary>
+  <section class="codex-block" data-sheet-panel="lore" aria-label="Lore" hidden>
+    <h2>História e identidade</h2><p>{{codex.concept}}</p><p>{{codex.race}}</p><p>Virtude · {{codex.virtue}}</p><p>Personalidade · {{codex.personality}}</p><p class="codex-tip">Edite a identidade no cabeçalho da ficha.</p>
+  </section>
+  <section class="codex-block" data-sheet-panel="notes" aria-label="Notas" hidden>
+    <h2>Notas da ficha</h2>
     {{#if codex.isHostile}}
     <label>Capacidades <textarea data-field="system.abilities" {{#unless codex.editing}}readonly{{/unless}}>{{codex.abilities}}</textarea></label>
     <label class="codex-check"><input type="checkbox" data-field="system.leader" {{#if codex.leader}}checked{{/if}} {{#unless codex.editing}}disabled{{/unless}}> Liderança</label>
     {{/if}}
     <label>Notas <textarea data-field="system.notes" {{#unless codex.editing}}readonly{{/unless}}>{{codex.notes}}</textarea></label>
-  </details>
+  </section>
+    </div>
+  </div>
 </section>

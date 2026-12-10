@@ -1207,3 +1207,30 @@
 .codex-sheet .codex-magic-active-strip button{height:auto;min-height:40px;white-space:normal}
 .codex-sheet .codex-header-utilities button[aria-current="page"],.codex-sheet .codex-sheet-tabs button[aria-current="page"]{border-color:var(--cx-gold)}
 @container(max-width:520px){.codex-character-sheet .codex-sheet .codex-hero{grid-template-columns:60px minmax(0,1fr)}.codex-sheet .codex-portrait{width:56px;height:56px}.codex-sheet .codex-header-utilities{justify-content:flex-start}.codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{min-height:44px}}
+
+/* 0.2.1.40: painel contínuo de consulta e bancada por contexto, como no site. */
+.codex-sheet .codex-session-main{min-width:0;display:grid;gap:6px;align-content:start}
+.codex-sheet .codex-session-main .codex-sheet-tabs{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--cx-panel2);border:1px solid var(--cx-line);border-radius:8px;padding:3px;gap:2px}
+.codex-sheet .codex-session-main .codex-sheet-tabs button{min-width:0;border:0;background:transparent;box-shadow:none;padding:5px 2px;min-height:32px;font-size:11px}
+.codex-sheet .codex-session-main .codex-sheet-tabs button[aria-current="page"]{box-shadow:inset 0 -2px var(--cx-gold);color:var(--cx-gold)}
+.codex-sheet .codex-session-board.is-management{grid-template-columns:minmax(0,1fr)}
+.codex-sheet .codex-session-board.is-management>.codex-session-aptitudes{display:none}
+.codex-sheet .codex-session-main>[data-sheet-panel]{min-width:0}
+.codex-sheet .codex-session-main .codex-block{min-width:0}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;column-gap:5px;align-items:center}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-name{grid-area:1/1/3/2}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-order{grid-area:1/2/2/4}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-dice-strip{grid-area:2/2;position:static;min-width:0;justify-self:end}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-grade-tag{grid-area:2/3;position:static;inset:auto;background:none;border:0;font-size:10px;font-weight:400;justify-self:end}
+.codex-sheet .codex-session-condition{flex:1 1 100%;display:grid;gap:4px;font:400 15px Georgia,serif;color:var(--cx-gold)}
+.codex-sheet .codex-session-condition select{min-height:32px;font:12px inherit;color:var(--cx-text)}
+.codex-sheet .codex-equip-picker{margin:5px 0;min-width:0}
+.codex-sheet .codex-equip-picker summary{cursor:pointer;width:max-content;max-width:100%;border:1px solid var(--cx-line);border-radius:6px;padding:6px 10px;color:var(--cx-gold)}
+.codex-sheet .codex-equip-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0;padding:3px 0;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-equip-row button{min-height:28px;font-size:11px}
+.codex-sheet .codex-active-techniques{padding:7px;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-panel2);margin-top:8px}
+.codex-sheet .codex-active-techniques h3{font:400 16px Georgia,serif;color:var(--cx-gold);margin:0 0 5px}
+.codex-sheet .codex-armed-effect{padding:6px;margin:5px 0;color:var(--cx-gold);border:1px solid var(--cx-gold);border-radius:6px;font-size:12px}
+.codex-sheet .codex-session-skill-list button[aria-pressed="true"]{border-color:var(--cx-gold);box-shadow:inset 3px 0 var(--cx-gold)}
+.codex-sheet .codex-play-guide summary{font-size:11px;cursor:pointer;color:var(--cx-muted)}
+@container(min-width:900px){.codex-sheet .codex-session-main .codex-sheet-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}

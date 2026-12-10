@@ -22,3 +22,7 @@ export function spendActionResource(actor,amount,combat){
  };
  return changes;
 }
+
+// Pendências antigas não registram pré-pagamento. Nunca cobrar a mesma ativação duas vezes.
+export const paidFulminante=options=>Number(Boolean(options.fulminante&&options.fulminantePaid===true));
+export const unpaidFulminante=options=>Number(Boolean(options.fulminante))-paidFulminante(options);
