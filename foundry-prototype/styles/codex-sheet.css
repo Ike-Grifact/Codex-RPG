@@ -1338,3 +1338,14 @@
 @media(max-width:759px) and (pointer:coarse){.codex-character-sheet:not(.minimized){min-width:0!important;max-width:100vw!important;max-height:100dvh!important}}
 /* A janela Foundry é a única área de rolagem; overflow auto na raiz impede o dock sticky. */
 .codex-foundry-root.codex-sheet{overflow-x:clip;overflow-y:visible}
+
+/* 0.2.1.44 — acesso à sessão mobile, independente da barra lateral do Foundry. */
+#codex-mobile-access[hidden]{display:none!important}
+#codex-mobile-access{position:fixed;inset:auto 0 0;z-index:10000;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:5px;padding:6px 8px max(6px,env(safe-area-inset-bottom));background:#1c1a18;color:#f5ead3;border-top:1px solid #b99a62;box-shadow:0 -4px 16px #0007;box-sizing:border-box;font:12px system-ui,sans-serif;min-height:68px}
+#codex-mobile-access button,#codex-mobile-access select{min-height:44px;height:auto;max-width:100%;min-width:0;color:#f5ead3;background:#302a22;border:1px solid #b99a62;border-radius:7px;padding:5px;font:inherit}
+#codex-mobile-access button{white-space:normal;line-height:1.2;max-width:95px}
+#codex-mobile-access .codex-mobile-picker{display:grid;gap:2px;min-width:0}
+body.codex-mobile-session .codex-mobile-window:not(.minimized){position:fixed!important;inset:0 0 76px!important;width:100vw!important;height:calc(100dvh - 76px)!important;max-width:100vw!important;max-height:calc(100dvh - 76px)!important;min-width:0!important;min-height:0!important;box-sizing:border-box;transform:none!important}
+body.codex-mobile-session .codex-mobile-window>.window-content{min-width:0;min-height:0;overflow:auto}
+body.codex-mobile-session .codex-mobile-window .codex-roll-surface[data-roll-mobile]{bottom:calc(76px + max(66px,env(safe-area-inset-bottom)))!important;max-height:calc(100dvh - 154px)}
+body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
