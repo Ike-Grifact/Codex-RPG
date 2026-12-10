@@ -305,7 +305,7 @@ export function resolveRoll(rolled,selectedIds,options={}){
  const occult=Number(concealed&&successes>0);
  const e=successes-occult,p=Math.max(0,pBefore-cancelP+occult),reached=e+p,success=reached>=de;
   const outcome=version<8?(success?(p===0?"Acerto sem Pavor":p>e?"Acerto com Pavor":"Acerto neutro (com Pavor mantido)"):(p>0?"Falha com Pavor":e>0?"Falha com Êxito":"Falha")):
-  (success?"Acerto ":"Falha ")+(p===0?(success?"Limpo":"Limpa"):p>e?(success?"Pavoroso":"Pavorosa"):(success?"Misto":"Mista"));
+  (success?"Acerto ":"Falha ")+(p===0?(success?"Limpo":"Limpa"):p>e?(success?"Arriscado":"Arriscada"):(success?"Misto":"Mista"));
  const rawDamage=e+(fulminante||fullPavorDamage?p:Math.floor(p/2)),damage=success?rawDamage*(critical===4?2:1):0;
  const refund=critical?(critical>=3?2:1):0;
  return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs-magicMixA,

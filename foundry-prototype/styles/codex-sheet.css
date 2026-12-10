@@ -1240,3 +1240,37 @@
 .codex-sheet .codex-temp-row>span{display:grid;gap:2px;min-width:0}.codex-sheet .codex-temp-row small{font-size:10px;color:var(--cx-muted)}
 .codex-sheet .codex-temp-row button{min-height:28px;min-width:28px;padding:3px}
 .codex-sheet .codex-source-grade-tag.is-temporary{color:var(--cx-gold);white-space:normal;max-width:70px;line-height:1.15}
+
+/* 0.2.1.41 — ficha de sessão e abertura deliberada do rolador. */
+.codex-sheet.is-play-mode .codex-identity{gap:4px}
+.codex-sheet.is-play-mode .codex-brand{min-height:0}
+.codex-sheet.is-play-mode .codex-identity-details{margin:0}
+.codex-sheet.is-play-mode .codex-header-utilities{margin-top:0}
+.codex-sheet.is-play-mode .codex-identity-fields{gap:4px 8px}
+.codex-sheet .codex-session-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start}
+.codex-sheet .codex-session-reference .codex-session-status{grid-column:1;grid-row:1;margin:0}
+.codex-sheet .codex-session-reference .codex-aptitude-legend{grid-column:2;grid-row:1;display:grid;gap:6px;background:var(--cx-panel);border:1px solid var(--cx-line);border-radius:9px;padding:8px}
+.codex-sheet .codex-session-reference .codex-die-legend,.codex-sheet .codex-session-reference .codex-rune-legend{display:flex;flex-wrap:wrap;gap:5px}
+.codex-sheet .codex-session-condition{flex:1 1 100%;min-width:0}
+.codex-sheet .codex-roll-dock{position:sticky;bottom:0;z-index:4;display:flex;justify-content:flex-start;pointer-events:none;padding:6px 0 0}
+.codex-sheet .codex-roll-launcher{pointer-events:auto;display:flex;align-items:center;text-align:left;gap:8px;background:var(--cx-panel2);border:1px solid var(--cx-gold);border-radius:9px;padding:7px 12px;box-shadow:0 3px 12px #0003}
+.codex-sheet .codex-roll-launcher img{width:26px;height:26px;object-fit:contain}
+.codex-sheet .codex-roll-launcher span{display:grid;gap:1px}
+.codex-sheet .codex-roll-launcher small,.codex-sheet .codex-courage-budget small{font-size:11px;color:var(--cx-muted)}
+.codex-sheet .codex-courage-budget{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:8px;border:1px solid var(--cx-gold);border-radius:7px;background:var(--cx-panel2);margin:6px 0}
+.codex-sheet .codex-courage-budget img{width:20px;height:20px}
+.codex-sheet .codex-courage-budget small{flex-basis:100%}
+.codex-sheet .codex-roll-surface:not([popover]):not([hidden]) .codex-roll-popup-bar{display:flex;gap:6px}
+.codex-sheet .codex-session-skill button[aria-pressed="true"]{border-color:var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 18%,var(--cx-panel2))}
+@container(max-width:520px){.codex-sheet .codex-session-reference{grid-template-columns:minmax(0,1fr)}.codex-sheet .codex-session-reference .codex-aptitude-legend{grid-column:1;grid-row:2}}
+
+.codex-sheet.is-play-mode .codex-identity{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}
+.codex-sheet.is-play-mode .codex-brand{grid-column:1/-1}
+.codex-sheet .codex-play-identity-line{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;min-width:0;font-size:12px;color:var(--cx-muted)}
+.codex-sheet .codex-play-identity-line strong{white-space:nowrap;color:var(--cx-text)}
+.codex-sheet.is-play-mode .codex-session-top .codex-vital-inventory{display:none}
+.codex-sheet .codex-vital-with-step{min-width:0;position:relative;display:grid}
+.codex-sheet .codex-vital-with-step .codex-vital{width:100%;height:100%}
+.codex-sheet .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){display:none}
+@container(min-width:900px){.codex-sheet.is-play-mode .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:22px;height:22px;min-height:0;line-height:1;padding:0;font-size:14px}.codex-sheet .codex-vital-minus{left:4px}.codex-sheet .codex-vital-plus{right:4px}.codex-sheet .codex-vital-with-step .codex-vital strong{padding:0 24px}}
+@container(max-width:720px){.codex-sheet.is-play-mode .codex-identity{grid-template-columns:minmax(0,1fr)}.codex-sheet.is-play-mode .codex-header-utilities{justify-content:flex-start}}

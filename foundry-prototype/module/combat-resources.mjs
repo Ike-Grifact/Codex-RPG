@@ -14,8 +14,8 @@ export function spendActionResource(actor,amount,combat){
  const field=actionResource(actor);
  const available=actor.system[field]??0;
  if(available<amount)throw Error(usesLocal(actor)?"Pavor local insuficiente.":"Coragem insuficiente.");
- if(!usesLocal(actor)&&spentInRound(actor,combat)+amount>5)
-  throw Error("Máximo de 5 Coragens por rodada.");
+ if(!usesLocal(actor)&&amount>5)
+  throw Error("Máximo de 5 Coragens por rolagem.");
  const changes={["system."+field]:available-amount};
  if(!usesLocal(actor)&&combat?.started)changes["flags."+ns+".courageSpent"]={
   key:combat.id+":"+combat.round,amount:spentInRound(actor,combat)+amount,

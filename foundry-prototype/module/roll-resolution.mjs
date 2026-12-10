@@ -100,10 +100,6 @@ export async function preparePendingRoll(actor, request, user, game) {
   if (!plan.ok) throw Error(plan.errors.join(" "));
   const combined=combinedAction(actor,{options:input,primary:item,magic,selection,diceCount:plan.pool.length,spent:preparationCost});
   if(combined?.errors.length)throw Error(combined.errors.join(" "));
-  const elevation = combat ? `${combat.id}:${combat.round}` : null;
-  if (step && elevation && actor.getFlag(rollNamespace, "lastElevation") === elevation) {
-    throw Error("O reforço comum já foi usado nesta rodada.");
-  }
   const {dice, formula, roll} = await rollPool(plan.pool);
   const pending = {
     version: 9, id: foundry.utils.randomID(), created: Date.now(), requester: user.id,
@@ -137,9 +133,6 @@ export async function preparePendingRoll(actor, request, user, game) {
       if(charges.get(owned.id))data.system.focusCharges=focusManaState(actor,owned).available-charges.get(owned.id);
       return data;
     });
-  }
-  if (step) {
-    if (elevation) changes[`flags.${rollNamespace}.lastElevation`] = elevation;
   }
   return {pending, roll, changes, privateDE: target?.de};
 }
@@ -290,7 +283,8 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   if(magic?.shield&&pending.version<9&&!s.runeShieldFreeUsed)changes["system.runeShieldFreeUsed"]=true;
   const form=s.transformation;
   if(form?.kind==='animal'&&((form.size==='media'&&result.p>result.e)||(form.size==='grande'&&result.p>0)))changes['system.transformation']={};
-  if (courage || result.criticalRefundCourage) changes["system.courage"] = Math.min(Math.max(s.courage,maxCourage(s.level)), s.courage - courage + result.criticalRefundCourage);
+  const riskLoss=Number(currentRules&&!usesLocal(actor)&&!result.success&&result.p>result.e);
+  if (courage || result.criticalRefundCourage || riskLoss) changes["system.courage"] = Math.max(0,Math.min(Math.max(s.courage,maxCourage(s.level)), s.courage - courage + result.criticalRefundCourage-riskLoss));
   if (pavor || localReward) changes["system.pavorLocal"] = localAfterCost + localReward;
   // Dados rolados uma única vez; o chat informa a face e as runas de cada dado.
   const chosenIds=new Set(pending.selected);
@@ -339,6 +333,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     <p>${sources}${o.targetName ? ` · Alvo ${escapeHTML(o.targetName)}` : ""}</p>
     ${o.asura?'<p>5 Esferas Espirituais consumidas · dano neutro.</p>':""}
     ${o.fulminante?'<p>Fulminante · Disciplina elevada.</p>':""}
+    ${riskLoss?'<p>Falha Arriscada · perde 1 Coragem (até o saldo disponível); consequência separada do custo da rolagem.</p>':""}
     ${o.combined?"<p>Ambidestria · "+escapeHTML(o.combined)+". Uma pilha compartilhada. O Narrador distribui os efeitos.</p>":""}
     ${o.companionHelp?'<p>Auxílio do companheiro · +1 Antecipar.</p>':""}
     ${delayed?'<p>Em preparação. O Narrador confirma o efeito ao completar os turnos.</p>':""}

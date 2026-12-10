@@ -22,7 +22,7 @@ import {prepareCombatAction,selectionOptions,changeRollSource} from "./combat-ac
 import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
 import {historicalBardNames} from "./bard.mjs";
 import {standardMovement} from "./movement.mjs";
-import {actionResource,healthCost,spendActionResource,spentInRound,unpaidFulminante} from "./combat-resources.mjs";
+import {actionResource,healthCost,spendActionResource,unpaidFulminante} from "./combat-resources.mjs";
 import {composerView,magicMemory} from "./magic-interface.mjs";
 import {configureMagicEnvironment} from "./magic-environment.mjs";
 import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices} from "./martial-plan.mjs";
@@ -184,7 +184,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    if(this._pending||this._editing||this._busy||pendingRollFor(actor))return;
    if(martialFulminanteFor(actor,actor.items.get(equipmentId))!==id)throw Error("Equipamento ou habilitação mudou.");
    if(this._opts.actionType==="attack"&&this._opts.equipmentId===equipmentId&&this._draft.second){
-    this._opts.fulminante=true;this._openRollNear(target);return this.render();
+    this._opts.fulminante=true;return this.render();
    }
    return this._prepareCombat("attack",target,equipmentId,"",{fulminante:true});
   }catch(error){ui.notifications.warn(error.message);}
@@ -201,7 +201,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    if(this._opts[key])this._opts[shield?"magicInvocation":"magicShield"]=false;
    this._opts[shield?"magicShieldElement":"magicInvocationElement"]=this._opts[key]?this._opts.magicElement:"";
    if(this._opts[key]){this._opts.actionType="";this._opts.de=0;}
-   this._openRollNear(target);return this.render();
+   return this.render();
   }
   return this._prepareCombat("spell",target,"","",{[key]:true});
  },
@@ -287,7 +287,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    healthBands:healthBands(s),health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
     elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s):null,resourceName,
-   courageSpent:spentInRound(actor,game.combat),inCombat:!!game.combat?.started,
+   inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
    armorWeight:armorWeightLabel(actor),capacity:load.capacity,loadUsed:formatLoad(load.used),
@@ -420,6 +420,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     canExecute:plan.ok&&!targetError&&actor.isOwner&&!actor.getFlag(NS,"creationPending"),errors:plan.errors,
     pool:plan.pool.map(x=>({sides:x.sides,label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),icon:dieSvg(x.sides)})),
     effectiveRange:die&&this._opts.mode==="armas"?effectiveWeaponRange(s,item.system):0,
+    courageReserved:cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0),
+    courageBudget:usesLocal(actor)?available:Math.max(0,Math.min(available,5)),
     fulminanteName:ctx.codex.fulminanteArmed,poolCount:plan.pool.length,keepNatural:keepForActor(actor,0)
    };
   }
@@ -704,17 +706,21 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  }
  _configureRollSurface(){
   const panel=this.element?.querySelector(".codex-roll-surface");
-  if(!panel?.querySelector(".codex-roll-prep,.codex-roll-results"))return;
+  if(!panel)return;
+  if(!panel.querySelector(".codex-roll-prep,.codex-roll-results")){panel.hidden=true;return;}
   if(this._sheetPage!=="play"){
    // Preserve a posição do rolador quando a ficha mudar de aba.
    if(panel.matches(":popover-open")){panel.rollIntent=null;panel.hidePopover();}
+   panel.hidden=true;
    return;
   }
   if(!this._rollMedia.matches||typeof panel.showPopover!=="function"){
    panel.removeAttribute("popover");
    panel.removeAttribute("role");
+   panel.hidden=!this._rollOpen;
    return;
   }
+  panel.hidden=false;
   if(!panel.hasAttribute("popover")){
    panel.setAttribute("popover","auto");
    panel.setAttribute("role","dialog");
@@ -793,7 +799,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  }
  static closeRoll(){
   this._rollOpen=false;
-  this.element?.querySelector(".codex-roll-surface:popover-open")?.hidePopover();
+  const panel=this.element?.querySelector(".codex-roll-surface");
+  if(panel?.matches(":popover-open"))panel.hidePopover();
+  if(panel&&!panel.hasAttribute("popover"))panel.hidden=true;
  }
  static async chooseSource(_event,target){
   if(this._busy||this._editing)return;
@@ -807,7 +815,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(this._opts.actionType){
    const slot=group==="attribute"?"second":"complement";
    const next=changeRollSource(system,d,slot,eq(d.complement,candidate)?"":group+":"+key,true);
-   if(next){this._draft=next;this._opts.stepDieId="";this._opts.asuraDieId="";this._openRollNear(target);return this.render();}
+   if(next){this._draft=next;this._opts.stepDieId="";this._opts.asuraDieId="";return this.render();}
    return;
   }
   const present=[d.base,d.second,d.complement].filter(Boolean);
@@ -836,8 +844,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    return;
   }
   this._opts.stepDieId="";
-  if(d.second)this._openRollNear(target);
-  else this._rollOpen=false;
+  if(!d.second)this._rollOpen=false;
   return this.render();
  }
  static async repeatDiscipline(){
@@ -952,7 +959,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(!this.actor.isOwner||this._editing||this._pending||!canUseTechnique(this.actor.system,"maos-leves"))return;
   this._draft={base:{group:"practice",key:"armas_conjuracao"},second:{group:"practice",key:"furtividade"},complement:null};
   this._opts={...defaults(),de:this._opts.de,lightHands:true};
-  this._openRollNear(target);return this.render();
+  return this.render();
  }
  static prepareAction(_event,target){return this._prepareCombat(target.dataset.kind,target);}
  static prepareEquipment(_event,target){
@@ -964,8 +971,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(this._editing){ui.notifications.warn('Conclua a edição antes de rolar.');return;}
   if(this._busy||this._pending||pendingRollFor(this.actor)){ui.notifications.warn('Finalize a rolagem pendente.');return;}
   try{
-   const near=this._sheetPage==="play"?target:null;
    if(this._sheetPage!=="play")await this._selectSheetPage("play");
+   if(actionType==="attack"&&this._opts.actionType==="attack"&&this._opts.equipmentId===equipmentId&&this._draft.second&&!Object.keys(initialOptions).length)return this.render();
    this._draft=prepareCombatAction(this.actor,actionType,this._draft,equipmentId);
    this._sessionPane=actionType==="spell"?"spells":"actions";
    this._opts={...defaults(),de:this._opts.de,situation:this._opts.situation,actionType,mode:actionType==="spell"?"conjuracao":"armas",equipmentId,...initialOptions};
@@ -980,9 +987,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     this._opts.actionType="";
     this._opts.de=0;
    }
-   this._openRollNear(near);
    await this.render();
-   if(!this._rollMedia.matches)this.element?.querySelector(".codex-roll-prep")?.scrollIntoView({block:"start"});
   }catch(error){ui.notifications.warn(error.message);}
  }
  static async cravarEquipment(_event,target){

@@ -51,7 +51,7 @@ test("Fulminante eleva um dado de arma e dobra d12 sem acumular com Perfurante",
  assert.equal(result.damage,result.e+result.p);
 });
 
-test("DE e recursos seguem o tipo de Actor e respeitam o gasto persistido da rodada",()=>{
+test("DE e recursos seguem o tipo de Actor e o teto por rolagem",()=>{
  const shield=item("Escudo Leve",{equipped:true});
  const armor=item("Roupas Simples",{equipped:true});
  const actor={type:"character",system:{...system,skills:[...system.skills,"maestria-escudos"]},items:[shield,armor],
@@ -61,7 +61,8 @@ test("DE e recursos seguem o tipo de Actor e respeitam o gasto persistido da rod
  assert.equal(defenseDE(actor),4);
  const round={id:"c",round:2,started:true};
  assert.equal(spendActionResource(actor,1,round)["flags.codex-rpg-foundry.courageSpent"].amount,5);
- assert.throws(()=>spendActionResource(actor,2,round),/rodada/);
+ assert.equal(spendActionResource(actor,2,round)["system.courage"],8);
+  assert.throws(()=>spendActionResource(actor,6,round),/rolagem/);
  assert.equal(spendActionResource(actor,2,{...round,round:3})["system.courage"],8);
  assert.deepEqual(spendActionResource({...actor,type:"humanoid"},2,round),{"system.pavorLocal":2});
  assert.equal(healthCost({...actor,type:"creature",system:{...actor.system,monsterRules:true}},healthByLife(actor.system,2)),0);
