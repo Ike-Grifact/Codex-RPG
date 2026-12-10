@@ -75,21 +75,21 @@
     </div>
   <div class="codex-vitals" aria-label="Recursos do personagem">
     <div class="codex-vital-row">
-      <div class="codex-vital-with-step"><button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" data-vital="life" aria-expanded="false" aria-controls="{{codex.appId}}-vital-life" aria-label="Vida {{codex.life}} / {{codex.lifeMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-vida.svg" alt=""><strong>{{codex.life}} / {{codex.lifeMax}}</strong><span class="codex-vital-label">Vida</span><span class="codex-health-bands" aria-label="Estados de Saúde">{{#each codex.healthBands}}<span class="{{#if filled}}is-filled{{/if}} {{#if critical}}is-critical{{/if}}" title="{{label}}: {{current}}/{{amount}}"></span>{{/each}}</span><small class="codex-health-caption">{{codex.health.label}}</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.life.value" data-delta="-1" aria-label="Retirar 1 Vida">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.life.value" data-delta="1" aria-label="Recuperar 1 Vida">+</button>{{/if}}</div>
-      <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" data-vital="integrity" aria-expanded="false" aria-controls="{{codex.appId}}-vital-integrity" aria-label="Integridade {{#if codex.armorCard}}{{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}—{{/if}}{{else}}—{{/if}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-integridade.svg" alt=""><strong>{{#if codex.armorCard}}{{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}—{{/if}}{{else}}—{{/if}}</strong><span class="codex-vital-label">Integridade</span><small class="codex-vital-caption">{{#if codex.armorCard}}{{codex.armorCard.name}}{{else}}Sem armadura{{/if}}</small></button>
-      <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" data-vital="defense" aria-expanded="false" aria-controls="{{codex.appId}}-vital-defense" aria-label="DE defensiva {{codex.de}}"><img src="systems/codex-rpg-foundry/assets/icons/status-de.svg" alt=""><strong>{{codex.de}}</strong><span class="codex-vital-label">DE</span><small class="codex-vital-caption">Defensiva</small></button>
-      <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" data-vital="movement" aria-expanded="false" aria-controls="{{codex.appId}}-vital-movement" aria-label="Deslocamento {{codex.movement}} m"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-movimento.svg" alt=""><strong>{{codex.movement}} m</strong><span class="codex-vital-label">Movimento</span><small class="codex-vital-caption">Por deslocamento</small></button>
+      <div class="codex-vital-with-step"><button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="life" aria-expanded="false" aria-controls="{{codex.appId}}-vital-life" aria-label="Vida {{codex.life}} / {{codex.lifeMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-vida.svg" alt=""><strong>{{codex.life}} / {{codex.lifeMax}}</strong><span class="codex-vital-label">Vida</span><span class="codex-health-bands" aria-label="Estados de Saúde">{{#each codex.healthBands}}<span class="{{#if filled}}is-filled{{/if}} {{#if critical}}is-critical{{/if}}" title="{{label}}: {{current}}/{{amount}}"></span>{{/each}}</span><small class="codex-health-caption">{{codex.health.label}}</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.life.value" data-delta="-1" aria-label="Retirar 1 Vida">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.life.value" data-delta="1" aria-label="Recuperar 1 Vida">+</button>{{/if}}</div>
+      <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="integrity" aria-expanded="false" aria-controls="{{codex.appId}}-vital-integrity" aria-label="Integridade {{#if codex.armorCard}}{{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}—{{/if}}{{else}}—{{/if}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-integridade.svg" alt=""><strong>{{#if codex.armorCard}}{{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}—{{/if}}{{else}}—{{/if}}</strong><span class="codex-vital-label">Integridade</span><small class="codex-vital-caption">{{#if codex.armorCard}}{{codex.armorCard.name}}{{else}}Sem armadura{{/if}}</small></button>
+      <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="defense" aria-expanded="false" aria-controls="{{codex.appId}}-vital-defense" aria-label="DE defensiva {{codex.de}}"><img src="systems/codex-rpg-foundry/assets/icons/status-de.svg" alt=""><strong>{{codex.de}}</strong><span class="codex-vital-label">DE</span><small class="codex-vital-caption">Defensiva</small></button>
+      <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="movement" aria-expanded="false" aria-controls="{{codex.appId}}-vital-movement" aria-label="Deslocamento {{codex.movement}} m"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-movimento.svg" alt=""><strong>{{codex.movement}} m</strong><span class="codex-vital-label">Movimento</span><small class="codex-vital-caption">Por deslocamento</small></button>
       {{#unless codex.isHostile}}
-      <div class="codex-vital-with-step"><button type="button" class="codex-vital " data-action="resourceDetails" data-vital="courage" aria-expanded="false" aria-controls="{{codex.appId}}-vital-courage" aria-label="Coragem {{codex.courage}} / {{codex.courageMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.courage}} / {{codex.courageMax}}</strong><span class="codex-vital-label">Coragem</span><small class="codex-vital-caption">Reserva · até 5 por rolagem</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.courage" data-delta="-1" aria-label="Retirar 1 Coragem">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.courage" data-delta="1" aria-label="Recuperar 1 Coragem">+</button>{{/if}}</div>
+      <div class="codex-vital-with-step"><button type="button" class="codex-vital " data-action="resourceDetails" aria-haspopup="dialog" data-vital="courage" aria-expanded="false" aria-controls="{{codex.appId}}-vital-courage" aria-label="Coragem {{codex.courage}} / {{codex.courageMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.courage}} / {{codex.courageMax}}</strong><span class="codex-vital-label">Coragem</span><small class="codex-vital-caption">Reserva · até 5 por rolagem</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.courage" data-delta="-1" aria-label="Retirar 1 Coragem">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.courage" data-delta="1" aria-label="Recuperar 1 Coragem">+</button>{{/if}}</div>
       {{/unless}}
       {{#if codex.isHostile}}
-      <button type="button" class="codex-vital codex-vital-pavor" data-action="resourceDetails" data-vital="pavor" aria-expanded="false" aria-controls="{{codex.appId}}-vital-pavor" aria-label="Temor local {{codex.pavorLocal}} de {{codex.pavorCap}}"><span aria-hidden="true">ᚦ</span><strong>{{codex.pavorLocal}} / {{codex.pavorCap}}</strong><span class="codex-vital-label">Temor</span></button>
+      <button type="button" class="codex-vital codex-vital-pavor" data-action="resourceDetails" aria-haspopup="dialog" data-vital="pavor" aria-expanded="false" aria-controls="{{codex.appId}}-vital-pavor" aria-label="Temor local {{codex.pavorLocal}} de {{codex.pavorCap}}"><span aria-hidden="true">ᚦ</span><strong>{{codex.pavorLocal}} / {{codex.pavorCap}}</strong><span class="codex-vital-label">Temor</span></button>
       {{/if}}
-      <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso da armadura: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong><span class="codex-vital-label">Peso</span><small class="codex-vital-caption">Armadura</small></button>
+      <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" aria-haspopup="dialog" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso da armadura: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong><span class="codex-vital-label">Peso</span><small class="codex-vital-caption">Armadura</small></button>
       <button type="button" class="codex-vital codex-vital-inventory" data-action="sheetPage" data-page="inventory" aria-label="Abrir Inventário"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-inventario.svg" alt=""><span>Inventário</span></button>
     </div>
-    <section id="{{codex.appId}}-vital-life" class="codex-vital-detail" data-vital-panel="life" hidden>
-      <h3>Vida</h3>
+    <section id="{{codex.appId}}-vital-life" class="codex-vital-detail" data-vital-panel="life" role="dialog" aria-labelledby="{{codex.appId}}-vital-life-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-life-title">Vida</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Vida">×</button></header>
       {{#if codex.sangramento}}<p>Sangramento</p>{{/if}}
       {{#if codex.envenenado}}<p>Envenenado</p>{{/if}}
       <p>{{codex.life}} / {{codex.lifeMax}} · {{codex.health.label}}{{#if codex.healthActionCost}} · {{codex.healthActionCost}} {{codex.resourceName}} por ação{{/if}}</p>
@@ -105,8 +105,8 @@
       </fieldset>
       {{/if}}
     </section>
-    <section id="{{codex.appId}}-vital-integrity" class="codex-vital-detail" data-vital-panel="integrity" hidden>
-      <h3>Integridade</h3>
+    <section id="{{codex.appId}}-vital-integrity" class="codex-vital-detail" data-vital-panel="integrity" role="dialog" aria-labelledby="{{codex.appId}}-vital-integrity-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-integrity-title">Integridade</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Integridade">×</button></header>
       {{#if codex.armorCard}}
       <p>{{codex.armorCard.name}} · {{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}Integridade máxima não definida{{/if}}</p>
       {{#if codex.armorCard.hasMaximum}}
@@ -120,18 +120,18 @@
       {{/if}}
       {{else}}<p>Sem armadura equipada.</p>{{/if}}
     </section>
-    <section id="{{codex.appId}}-vital-defense" class="codex-vital-detail" data-vital-panel="defense" hidden>
-      <h3>DE defensiva</h3>
+    <section id="{{codex.appId}}-vital-defense" class="codex-vital-detail" data-vital-panel="defense" role="dialog" aria-labelledby="{{codex.appId}}-vital-defense-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-defense-title">DE defensiva</h3><button type="button" data-action="resourceDetails" aria-label="Fechar DE defensiva">×</button></header>
       <p>{{codex.deCalculation}}</p>
       <p>{{codex.deCondition}}</p>
     </section>
-    <section id="{{codex.appId}}-vital-movement" class="codex-vital-detail" data-vital-panel="movement" hidden>
-      <h3>Deslocamento</h3>
+    <section id="{{codex.appId}}-vital-movement" class="codex-vital-detail" data-vital-panel="movement" role="dialog" aria-labelledby="{{codex.appId}}-vital-movement-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-movement-title">Deslocamento</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Deslocamento">×</button></header>
       <p><strong>{{codex.movement}} m</strong>{{#if codex.standardLoad}} · 8 m + ⌊(Agilidade + Destreza) ÷ 2⌋{{#if codex.overloaded}} · metade por sobrecarga{{/if}}{{/if}}</p>
     </section>
     {{#unless codex.attributesOnly}}
-    <section id="{{codex.appId}}-vital-courage" class="codex-vital-detail" data-vital-panel="courage" hidden>
-      <h3>Coragem</h3>
+    <section id="{{codex.appId}}-vital-courage" class="codex-vital-detail" data-vital-panel="courage" role="dialog" aria-labelledby="{{codex.appId}}-vital-courage-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-courage-title">Coragem</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Coragem">×</button></header>
       <p>Teto geral: 5 Coragens por rolagem.</p>
       <p>{{codex.courage}} / {{codex.courageMax}}</p>
       {{#if codex.isOwner}}
@@ -142,8 +142,8 @@
     </section>
     {{/unless}}
     {{#if codex.isHostile}}
-    <section id="{{codex.appId}}-vital-pavor" class="codex-vital-detail" data-vital-panel="pavor" hidden>
-      <h3>Temor local</h3>
+    <section id="{{codex.appId}}-vital-pavor" class="codex-vital-detail" data-vital-panel="pavor" role="dialog" aria-labelledby="{{codex.appId}}-vital-pavor-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-pavor-title">Temor local</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Temor local">×</button></header>
       <p>{{codex.pavorLocal}} / {{codex.pavorCap}}</p>
       {{#if codex.isMonster}}<p>Ativação ofensiva em combate custa 1P.</p>{{/if}}
       {{#if codex.isGM}}<div class="codex-step">
@@ -152,8 +152,8 @@
       </div>{{/if}}
     </section>
     {{/if}}
-    <section id="{{codex.appId}}-vital-load" class="codex-vital-detail" data-vital-panel="load" hidden>
-      <h3>Peso da armadura e carga</h3>
+    <section id="{{codex.appId}}-vital-load" class="codex-vital-detail" data-vital-panel="load" role="dialog" aria-labelledby="{{codex.appId}}-vital-load-title" hidden>
+      <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-load-title">Peso da armadura e carga</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Peso da armadura e carga">×</button></header>
       <p>Peso da armadura · <strong>{{codex.armorWeight}}</strong></p>
       <p>Carga transportada · {{codex.loadText}}</p>
       {{#if codex.standardLoad}}<p>Capacidade · 8 + Força + ⌊Vigor ÷ 2⌋ ({{codex.bodyCapacity}} no corpo + 3 na mochila)</p>{{/if}}
@@ -320,11 +320,21 @@
     <div class="codex-actions codex-action-bar">
       {{#if codex.canAttack}}<button type="button" class="codex-primary" data-action="prepareAction" data-kind="attack">Atacar</button>{{/if}}
        {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
-      {{#if codex.canAttack}}{{#each codex.sessionWeapons}}
-        <button type="button" data-action="prepareEquipment" data-id="{{id}}" {{#unless enabledDie}}disabled{{/unless}}>{{{icon}}} <span><strong>{{name}}</strong><small>{{weightName}}{{#if range}} · {{range}} m{{/if}}</small></span></button>
-      {{/each}}{{/if}}
-
     </div>
+    {{#if codex.sessionWeapons.length}}
+    <div class="codex-session-weapon-table" role="group" aria-label="Armas equipadas">
+      <div class="codex-session-weapon-head" aria-hidden="true"><span>Arma</span><span>Alcance</span><span>Dado</span><span>Peso</span><span>Características</span></div>
+      {{#each codex.sessionWeapons}}
+      <button type="button" class="codex-session-weapon-row" data-action="prepareEquipment" data-id="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless canPrepare}}disabled{{/unless}} aria-label="{{name}} · {{#if range}}{{range}} m · {{/if}}{{#if sessionDie}}d{{sessionDie}} · {{/if}}{{weightName}} · {{propertiesText}}" title="{{#unless enabledDie}}Arma indisponível para a ação. {{/unless}}{{#if reducedDie}}Dado efetivo d{{sessionDie}}; dado original d{{baseDie}}. {{/if}}{{propertiesText}}">
+        <span class="codex-session-weapon-name">{{{icon}}}<strong>{{name}}</strong></span>
+        <span class="codex-session-weapon-range"><small>Alcance</small>{{#if range}}{{range}} m{{else}}—{{/if}}</span>
+        <span class="codex-session-weapon-dice"><small>Dado{{#if firearm}} base{{/if}}</small>{{#if sessionDie}}<span class="codex-small-die" aria-label="{{#if enabledDie}}Dado efetivo{{else}}Dado original, indisponível{{/if}} d{{sessionDie}}"><b>1</b>{{{sessionDieIcon}}}<span>d{{sessionDie}}</span></span>{{else}}—{{/if}}{{#if reducedDie}}<small class="codex-weapon-base">base d{{baseDie}}</small>{{/if}}{{#unless enabledDie}}<small class="codex-weapon-base">indisponível</small>{{/unless}}{{#if firearm}}<small class="codex-weapon-base">munição altera a pilha</small>{{/if}}</span>
+        <span class="codex-session-weapon-weight"><small>Peso</small>{{weightName}}</span>
+        <span class="codex-session-weapon-props"><small>Características</small>{{#if propertiesText}}{{propertiesText}}{{else}}—{{/if}}</span>
+      </button>
+      {{/each}}
+    </div>
+    {{/if}}
   {{/unless}}
   {{#with codex.sphere}}
   <details class="codex-help" data-sync="spiritual-spheres">

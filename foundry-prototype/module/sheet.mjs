@@ -99,7 +99,11 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  async openMarket(){this._inventoryPage="shop";await this._selectSheetPage("inventory");this._showSheetState(this.element);},
  prepareElement(_event,target){return this._prepareCombat("spell",target,"",target.dataset.element);},
  inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
- resourceDetails(_event,target){this._selectResource(target.dataset.vital);},
+ resourceDetails(event,target){
+  const vital=target.dataset.vital;
+  this._selectResource(vital);
+  if(this._resource&&event?.detail===0)this.element.querySelector('[data-vital-panel="'+this._resource+'"] [data-action="resourceDetails"]')?.focus({preventScroll:true});
+ },
  createCharacter(){return createCodexActor();},
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
@@ -332,7 +336,14 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    selecting:!!d.base&&!d.second,preparing:!!d.base&&!!d.second&&!this._editing&&!this._pending,
    hasPending:!!this._pending,isOwner:actor.isOwner,canKeep:!this._busy
   };
-  ctx.codex.sessionWeapons=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&(row.kind==="weapon"||row.kind==="firearm"));
+  ctx.codex.sessionWeapons=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&(row.kind==="weapon"||row.kind==="firearm")).map(row=>{
+    const item=actor.items.get(row.id),martial=martialPlan(actor,item,null,{});
+    const die=martial.die,baseDie=Number(row.die)||({leve:6,medio:10,pesado:12})[row.category]||0;
+    return {...row,enabledDie:die,sessionDie:die||baseDie,sessionDieIcon:dieSvg(die||baseDie),
+     reducedDie:Boolean(die&&baseDie&&die!==baseDie),baseDie,firearm:row.kind==="firearm",
+     selected:this._opts.actionType==="attack"&&this._opts.equipmentId===row.id,
+     canPrepare:canPrepare&&Boolean(die)};
+   });
   ctx.codex.sessionFoci=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&row.kind==="focus");
   if(ctx.codex.preparing){
    const {mode,actionType}=this._opts;
@@ -496,14 +507,27 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   root.addEventListener("toggle",event=>{
    if(event.target.matches?.("[data-shop-row][open]"))this._previewPurchase(event.target);
   },true);
-  root.addEventListener("keydown",event=>{
-   if(event.key==="Escape"&&this._resource&&event.target.closest(".codex-vitals")){
-    event.stopPropagation();
-    const button=root.querySelector('[data-vital="'+this._resource+'"]');
-    this._selectResource();
-    button?.focus({preventScroll:true});
-   }
-  });
+  if(!this._resourceListeners){
+   this._resourceListeners=new AbortController();
+   const signal=this._resourceListeners.signal;
+   document.addEventListener("pointerdown",event=>{
+    if(!this._resource)return;
+    const target=event.target;
+    if(!this.element?.contains(target)||!target.closest?.("[data-vital-panel],[data-vital]"))this._selectResource();
+   },{capture:true,signal});
+   document.addEventListener("keydown",event=>{
+    if(event.key!=="Escape"||!this._resource||!this.element?.contains(event.target))return;
+    event.preventDefault();event.stopImmediatePropagation();
+    const button=this.element.querySelector('[data-vital="'+this._resource+'"]');
+    this._selectResource();button?.focus({preventScroll:true});
+   },{capture:true,signal});
+   const reposition=event=>{
+    if(!this._resource||event.target?.closest?.("[data-vital-panel]"))return;
+    this._positionResource(this.element);
+   };
+   window.addEventListener("resize",reposition,{signal});
+   window.addEventListener("scroll",reposition,{capture:true,signal});
+  }
   this._showSheetState(root);
   for(const row of root.querySelectorAll("[data-shop-row][open]"))this._previewPurchase(row);
   if(!this._rollMedia){
@@ -666,12 +690,40 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(host&&this._embeddedDNA?.element&&!host.contains(this._embeddedDNA.element))host.append(this._embeddedDNA.element);
  }
  _showResource(root){
-  for(const panel of root.querySelectorAll("[data-vital-panel]"))panel.hidden=panel.dataset.vitalPanel!==this._resource;
+  if(!root)return;
+  for(const panel of root.querySelectorAll("[data-vital-panel]")){
+   const open=panel.dataset.vitalPanel===this._resource;
+   if(!open&&panel.matches(":popover-open"))panel.hidePopover();
+   panel.hidden=!open;
+   if(open&&panel.isConnected){
+    if(typeof panel.showPopover==="function"){
+     panel.setAttribute("popover","manual");
+     if(!panel.matches(":popover-open"))panel.showPopover();
+    }
+   }
+  }
   for(const button of root.querySelectorAll("[data-vital]"))button.setAttribute("aria-expanded",String(button.dataset.vital===this._resource));
+  this._positionResource(root);
+ }
+ _positionResource(root){
+  if(!root||!this._resource)return;
+  const panel=root.querySelector('[data-vital-panel="'+this._resource+'"]');
+  const anchor=root.querySelector('[data-vital="'+this._resource+'"]');
+  if(!panel?.isConnected||panel.hidden||!anchor?.isConnected)return;
+  const rect=anchor.getBoundingClientRect(),size=panel.getBoundingClientRect(),gap=8,margin=10;
+  const clamp=(value,max)=>Math.max(margin,Math.min(value,max-margin));
+  const below=rect.bottom+gap,above=rect.top-size.height-gap;
+  const top=below+size.height<=window.innerHeight-margin?below:above>=margin?above:below;
+  panel.style.left=clamp(rect.left+(rect.width-size.width)/2,window.innerWidth-size.width)+"px";
+  panel.style.top=clamp(top,window.innerHeight-size.height)+"px";
  }
  _selectResource(vital){
-  this._resource=this._resource===vital?null:vital;
-  this._showResource(this.element.querySelector(".codex-sheet"));
+  const previous=this._resource;
+  this._resource=!vital||previous===vital?null:vital;
+  const root=this.element?.querySelector(".codex-sheet");
+  const wasFocused=previous&&root?.querySelector('[data-vital-panel="'+previous+'"]')?.contains(document.activeElement);
+  this._showResource(root);
+  if(wasFocused&&!this._resource)root.querySelector('[data-vital="'+previous+'"]')?.focus({preventScroll:true});
  }
  async _selectSheetPage(page){
   if(!sheetTabs.some(([id])=>id===page)||page==="genetic"&&(!this.actor.isOwner||attributesOnly(this.actor.system)))return;
@@ -1050,6 +1102,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._sheetPage="play";
   this._inventoryPage="bag";
   this._resource=null;
+  this._resourceListeners?.abort();this._resourceListeners=null;
   this._scrollPositions.clear();
   this._draft=draft();
   this._opts=defaults();

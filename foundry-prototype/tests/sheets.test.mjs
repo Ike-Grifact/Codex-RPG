@@ -211,3 +211,18 @@ test("bancada compartilha fontes e expõe ativações reais e custo reservado",(
  assert.match(html,/data-action="toggleEquip"/);assert.match(html,/data-sheet-panel="notes"/);assert.match(html,/data-sheet-panel="lore"/);
  assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
 });
+
+
+test("recursos usam sobreposição ancorada e a bancada exibe os dados efetivos",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
+ assert.equal((html.match(/data-vital-panel="\w+" role="dialog"/g)||[]).length,7);
+ assert.match(css,/\.codex-sheet \.codex-vital-detail\{position:fixed/);
+ assert.match(source,/panel\.setAttribute\("popover","manual"\)/);
+ assert.match(source,/this\._resourceListeners\?\.abort\(\)/);
+ assert.match(html,/codex-session-weapon-head[\s\S]*Alcance[\s\S]*Dado[\s\S]*Peso[\s\S]*Características/);
+ assert.match(html,/codex-session-weapon-row[\s\S]*\{\{\{sessionDieIcon\}\}\}/);
+ assert.match(source,/martial=martialPlan\(actor,item,null,\{\}\)/);
+ assert.match(html,/base d\{\{baseDie\}\}/);
+});
