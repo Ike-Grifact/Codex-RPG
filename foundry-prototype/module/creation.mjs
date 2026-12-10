@@ -1,3 +1,4 @@
+import {normalizeTempEffects} from "./temp-effects.mjs";
 import {focusCapacity} from "./magic-composer.mjs";
 import {catalogArmorMigration} from "./equipment-migration.mjs";
 import {tradeSeal} from "./equipment-workflow.mjs";
@@ -74,6 +75,7 @@ export function actorData(type, raw = {}, quick = false) {
     practices: animal || monster ? {} : grades(PRACTICES, raw.practices),
     ...(monster?{monsterD20:Object.fromEntries(ATTRIBUTES.map(([key])=>[key,integer((raw.monsterD20??raw.d20Conversions)?.[key],0,3)]))}:{}),
     skills,
+    tempEffects:normalizeTempEffects(type==="character"?raw.tempEffects:null),
     memorizedElements:Array.isArray(raw.memorizedElements)?
       [...new Set(raw.memorizedElements.filter(id=>typeof id==="string"&&id.length<=100))].slice(0,20):
       raw.memorizedElements===null?null:[],

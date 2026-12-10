@@ -3,6 +3,7 @@ import { rollNamespace as NS, pendingRollEntry, pendingRollFor, preparePendingRo
 import {lookupTarget, readDefense, sealDefense} from "./roll-targets.mjs";
 
 import {xpLedger} from "./rules.mjs";
+import {tempEffectChange} from "./temp-effects.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
 import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
 import {armorFits,equipmentHands} from "./equipment-logic.mjs";
@@ -58,6 +59,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   verifyAuthority(game);
   if (!actor.testUserPermission(user, "OWNER")) throw Error("Sem permissão para rolar por esta ficha.");
   const {key: pendingKey, roll: pending} = pendingRollEntry(actor);
+  if(request.action==="tempEffect"){
+    if(actor.type!=="character"||pending)throw Error("Finalize a rolagem; painel de efeitos do Aprendiz.");
+    await actor.update(tempEffectChange(actor.system,request.id,request.delta,request.expected));
+    return;
+  }
   if(request.action==="attackShortcut"){
     if(pending)throw Error("Finalize a rolagem antes de editar atalhos.");
     const item=actor.items.get(request.itemId);

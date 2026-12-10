@@ -27,6 +27,7 @@ import {composerView,magicMemory} from "./magic-interface.mjs";
 import {configureMagicEnvironment} from "./magic-environment.mjs";
 import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices} from "./martial-plan.mjs";
 import {combinedAction} from "./combined-action.mjs";
+import {TEMP_EFFECTS,rollGrade,activeTempEffect,immuneTempEffect} from "./temp-effects.mjs";
 const NS="codex-rpg-foundry";
 const draft=()=>({base:null,second:null,complement:null});
 const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
@@ -57,12 +58,14 @@ function healthBands(system){
   return {amount,current,filled:current>0,critical:(i===2&&health.id==="incapacitado")||(i===3&&health.id==="inconsciente"),label:["Saudável","Ferido","Incapacitado","Inconsciente"][i]};
  });
 }
-function cards(list,group,s,d){
+function cards(list,group,s,d,editing=false){
  return list.map(([key])=>({key,group,label:sourceLabel(group,key,s),
  xpLabel:{discount:"↓ XP reduzido",elevated:"↑ XP aumentado"}[racialBand(s,group,key)],
  grade:Number(s[{attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group]]?.[key]||0),
- dice:sourceDice(group,key,s).map(sides=>({sides,icon:dieSvg(sides)})),
- compactDice:compactDice(sourceDice(group,key,s)),
+ effectiveGrade:rollGrade(s,group,key),
+ temporary:rollGrade(s,group,key)!==Number(s[{attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group]]?.[key]||0),
+ dice:sourceDice(group,key,s,editing?Number(s[{attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group]]?.[key]||0):undefined).map(sides=>({sides,icon:dieSvg(sides)})),
+ compactDice:compactDice(sourceDice(group,key,s,editing?Number(s[{attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group]]?.[key]||0):undefined)),
  isSelected:[d.base,d.second,d.complement].some(source=>eq(source,{group,key})),
  isBase:eq(d.base,{group,key}),isSecond:eq(d.second,{group,key}),isComplement:eq(d.complement,{group,key})&&!isRepeat(d)}));
 }
@@ -155,6 +158,10 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    delta:Number(target.dataset.delta),expected:Number(target.dataset.expected)}});
  },
  consultOwnedSkill(_event,target){return openSkillDefinition(target.dataset.id);},
+ tempEffect(_event,target){
+  if(this._editing||this._pending||this._busy)return;
+  return this._request({action:"tempEffect",id:target.dataset.id,delta:Number(target.dataset.delta),expected:Number(target.dataset.expected)});
+ },
  async toggleFulminante(_event,target){
   if(this._busy||this._editing||this._pending||!this.actor.isOwner||pendingRollFor(this.actor))return;
   const id=target.dataset.id;
@@ -293,6 +300,10 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    activeMagicSkills:skills.filter(skill=>skill.magicTechnique),
    situationOptions:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
    statusNote:s.status?.note??"",hiddenStatus:s.status?.hidden,
+   showTempEffects:actor.type==="character"&&!attributesOnly,
+   canEditTempEffects:actor.type==="character"&&canPrepare&&!attributesOnly,
+   tempEffects: TEMP_EFFECTS.filter(([id])=>!immuneTempEffect(s,id)&&activeTempEffect(s,id)>0).map(([id,name,hint])=>({id,name,hint,count:activeTempEffect(s,id)})),
+   availableTempEffects:TEMP_EFFECTS.filter(([id])=>!immuneTempEffect(s,id)&&!activeTempEffect(s,id)).map(([id,name])=>({id,name})),
    fulminanteArmed:skills.find(skill=>skill.armed)?.shortName,
    equipChoices:actor.items.filter(item=>item.type==="equipment"&&["weapon","firearm","focus","shield","armor"].includes(item.system.kind)).map(item=>({id:item.id,name:item.name,equipped:item.system.equipped})),
     historicalBard:historicalBardNames(actor),
@@ -305,11 +316,11 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    isMonster:monster,isAnimal:animal,attributesOnly,isHumanoid:["humanoid","monsterHumanoid"].includes(actor.type),
    threatGrade:s.threatGrade,pavorLocal:s.pavorLocal,pavorCap:monsterCap(s.threatGrade),
    catalog:G1_CATALOG.map((row,i)=>({id:String(i),name:row.name})),
-   attributes:cards(ATTRIBUTES,"attribute",s,d).map(row=>({...row,
+   attributes:cards(ATTRIBUTES,"attribute",s,d,this._editing).map(row=>({...row,
     upgrades:s.monsterD20?.[row.key]??0,canUpgrade:monster&&row.dice.some(die=>die.sides===12)&&ledger.left>=60
    })),
-   knowledges:attributesOnly?[]:cards(KNOWLEDGES,"knowledge",s,d),
-   practices:attributesOnly?[]:cards(PRACTICES,"practice",s,d),
+   knowledges:attributesOnly?[]:cards(KNOWLEDGES,"knowledge",s,d,this._editing),
+   practices:attributesOnly?[]:cards(PRACTICES,"practice",s,d,this._editing),
    gear:actor.items.filter(i=>i.type==="equipment").map(i=>({
     id:i.id,name:i.name,kind:i.system.kind,grade:i.system.grade,weight:i.system.weight,
     quantity:i.system.quantity,equipped:i.system.equipped,range:effectiveWeaponRange(s,i.system),
@@ -537,6 +548,10 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  }
  async _change(event){
   const el=event.target;
+  if(el.hasAttribute("data-temp-effect-select")){
+   if(el.value&&!this._editing&&!this._pending&&!this._busy)return this._request({action:"tempEffect",id:el.value,delta:1,expected:0});
+   return;
+  }
   if(el.dataset.equipmentFilter){
    this._equipmentFilters[el.dataset.equipmentFilter]=el.value;
    this.render();return;

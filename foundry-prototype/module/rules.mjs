@@ -3,6 +3,7 @@ export const ATTRIBUTES=[["forca","Força"],["agilidade","Agilidade"],["destreza
 export const KNOWLEDGES=[["protecao","Proteção"],["astronomia","Astronomia"],["medicina","Medicina"],["alquimia","Alquimia"],["engenharia","Engenharia"],["erudicao","Erudição"]];
 export const PRACTICES=[["armas_conjuracao","Disciplina"],["atletismo","Atletismo"],["furtividade","Furtividade"],["artesao","Artesão"],["apresentacao","Apresentação"],["coleta","Coleta"]];
 import {SKILLS,ADVANCED_SOURCES} from "./skill-catalog.mjs";
+import {rollGrade,activeTempEffect,poisonHealthStage} from "./temp-effects.mjs";
 import {XP_ATTRIBUTE,XP_TRAINING,allOwnedSkills,gradeXPTable,isRuna} from "./races.mjs";
 export {SKILLS};
 export {XP_ATTRIBUTE,XP_TRAINING};
@@ -46,10 +47,10 @@ export const criticalCount=(kept,version=8)=>kept.length>=2&&kept.every(die=>isM
 export function sourceLabel(group,key){
  return (GROUPS[group]||[]).find(x=>x[0]===key)?.[1]|| (group==="equipment"?(key==="golpe-furtivo"?"Golpe Furtivo":key==="equipment"?"Equipamento":key):group==="magic"?key:"");
 }
-export function sourceDice(group,key,system){
+export function sourceDice(group,key,system,gradeOverride){
  if(!(GROUPS[group]||[]).some(x=>x[0]===key))throw Error("Fonte inválida.");
  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group];
- const grade=Number(system?.[field]?.[key]||0);
+ const grade=gradeOverride??rollGrade(system,group,key);
  if(!Number.isInteger(grade)||grade<0||grade>6)throw Error("Grau inválido.");
  const dice=[...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
  if(group==="attribute"&&system.monsterRules){
@@ -70,11 +71,17 @@ export function healthByLife(s,currentLife){
  const rune=Number(isRuna(s)),extra=lifeMax(s)-4-companion-2*rune;
  const bands=[1+Math.ceil(extra/2)+companion,1+Math.floor(extra/2),1+rune,1+rune];
  const life=Math.min(lifeMax(s),Math.max(0,Math.trunc(currentLife)||0));
- if(life===0)return {id:"morto",label:"Morto",e:0,a:0,p:0,coragem:0,bands};
- if(life<=bands[3])return {id:"inconsciente",label:"Inconsciente",e:-2,a:0,p:2,coragem:2,bands};
- if(life<=bands[3]+bands[2])return {id:"incapacitado",label:"Incapacitado",e:-1,a:0,p:1,coragem:1,bands};
- if(life<=bands[3]+bands[2]+bands[1])return {id:"ferido",label:"Ferido",e:0,a:-1,p:0,coragem:0,bands};
- return {id:"saudavel",label:"Saudável",e:0,a:0,p:0,coragem:0,bands};
+ const actual=life===0?4:life<=bands[3]?3:life<=bands[3]+bands[2]?2:life<=bands[3]+bands[2]+bands[1]?1:0;
+ const poison=activeTempEffect(s,"poison");
+ const stage=Math.max(actual,poisonHealthStage(life,poison));
+ const states=[
+  {id:"saudavel",label:"Saudável",e:0,a:0,p:0,coragem:0},
+  {id:"ferido",label:"Ferido",e:0,a:-1,p:0,coragem:0},
+  {id:"incapacitado",label:"Incapacitado",e:-1,a:0,p:1,coragem:1},
+  {id:"inconsciente",label:"Inconsciente",e:-2,a:0,p:2,coragem:2},
+  {id:"morto",label:"Morto",e:0,a:0,p:0,coragem:0}
+ ];
+ return {...states[stage],bands,...(poison?{poison,actualId:states[actual].id}:{})};
 }
 export const naturalDE=s=>{
  const sum=effectiveAttribute(s,"agilidade")+effectiveAttribute(s,"vigor");
@@ -139,7 +146,7 @@ export function mayComplement(system,base,second){
 const sourceField={attribute:"attributes",knowledge:"knowledges",practice:"practices"};
 export const canElevateSource=(system,source)=>Object.hasOwn(sourceField,source?.group)&&
  !(source.group==="attribute"&&system.transformation?.kind==="animal")&&
- Number(system[sourceField[source.group]]?.[source.key]??0)<6;
+ rollGrade(system,source.group,source.key)<6;
 export const MAGIC_GRADE_DICE=Object.freeze({1:[6],2:[10],3:[12],4:[12,12]});
 export function passiveAnticipar(system,selection){
  const sources=[selection.base,selection.second??selection.attribute,selection.complement].filter(Boolean);
@@ -187,9 +194,8 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
    const field=sourceField[src.group];
    const magical=mode==="conjuracao"&&(magicDice!=null||magicIntelligence!=null)&&src.group==="attribute"&&src.key===magicAttribute;
    const extraDisc=Number(Boolean(currentFulminante&&fulminante&&isDiscipline(src)));
-   const grade=magical&&magicIntelligence!=null?magicIntelligence:Math.min(6,(system[field]?.[src.key]??0)+Number(raised)+extraDisc+Number(magical));
-   const build=magical||raised||extraDisc?{...system,[field]:{...system[field],[src.key]:grade}}:system;
-   const dice=magical&&magicDice!=null?magicDice:sourceDice(src.group,src.key,build);
+   const grade=magical&&magicIntelligence!=null?magicIntelligence:Math.min(6,rollGrade(system,src.group,src.key)+Number(raised)+extraDisc+Number(magical));
+   const dice=magical&&magicDice!=null?magicDice:sourceDice(src.group,src.key,system,grade);
    for(const [i,sides] of dice.entries()){
     const id=sourceId+"."+i+(occurrence?"."+occurrence:"");
     pool.push({id,group:src.group,key:src.key,sides,...(raised||extraDisc||magical&&(!magicDice||dice.join()!==sourceDice(src.group,src.key,system).join())?{elevated:true}:{})});

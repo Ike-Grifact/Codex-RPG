@@ -24,6 +24,7 @@ const schema=(monster=false,animal=false,monsterHumanoid=false,hostile=false)=>(
  concentrations:new F.ArrayField(new F.ObjectField(),{initial:[]}),courage:nn(hostile?0:10),pp:nn(0),xp:nn(0),creationBudget:nn(15),transformation:new F.ObjectField({initial:{}}),
  threatGrade:new F.NumberField({required:true,integer:true,min:1,max:6,initial:1}),
  pavorLocal:nn(0),animalRules:new F.BooleanField({initial:animal}),monsterHumanoidRules:new F.BooleanField({initial:monsterHumanoid}),monsterRules:new F.BooleanField({initial:monster}),
+ tempEffects:new F.SchemaField({blessing:nn(),affliction:nn(),trauma:nn(),poison:nn(),numb:nn()}),
  status:new F.SchemaField({sangramento:new F.BooleanField({initial:false}),envenenado:new F.BooleanField({initial:false}),hidden:new F.BooleanField({initial:false}),note:t()})
 });
 class HistoricalFormationData extends foundry.abstract.TypeDataModel {

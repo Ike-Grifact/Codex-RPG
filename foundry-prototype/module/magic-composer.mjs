@@ -2,6 +2,7 @@ import {skillDetails} from "./advancement.mjs";
 import {manifestationsFor} from "./magic-manifestations.mjs";
 import {hasSkill, racialOrigin} from "./races.mjs";
 import {ATTRIBUTE_DICE} from "./rules.mjs";
+import {rollGrade} from "./temp-effects.mjs";
 
 const ELEMENT_SKILLS = [
  ["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"],
@@ -267,7 +268,7 @@ export function planConjuration(actor,input={}){
  const primordialBonus=Number(primordial>0);
  if(spent>mana.available)errors.push("Mana Primordial insuficiente. São necessárias "+spent+" e há "+mana.available+" disponíveis.");
  const castingAttribute=magicCastingAttribute(components);
- const castingGrade=integer(system.attributes?.[castingAttribute]);
+ const castingGrade=rollGrade(system,"attribute",castingAttribute);
  const castingDice=magicIntelligenceDice(castingGrade,elevation,false,{npc:system.monsterHumanoidRules});
  const primaryElement=shield?null:magicPrimaryElement(components,invocationElement||input.magicElement);
  const shadow=components.filter(row=>row.element==="trevas"&&[2,3].includes(row.level));

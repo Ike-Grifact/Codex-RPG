@@ -63,7 +63,7 @@
             <span class="codex-source-name">{{this.label}}</span>
              <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag">G{{this.grade}}</span>
+          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -177,7 +177,7 @@
             <span class="codex-source-name">{{this.label}}</span>
              <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag">G{{this.grade}}</span>
+          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -196,7 +196,7 @@
             <span class="codex-source-name">{{this.label}}</span>
              <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag">G{{this.grade}}</span>
+          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -214,7 +214,7 @@
     </div>
   </div>
 
-{{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Buffs e Debuffs</h2></div><span>{{codex.health.label}}</span>{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}{{#if codex.hiddenStatus}}<span>Ocultação</span>{{/if}}{{#if codex.statusNote}}<p>{{codex.statusNote}}</p>{{/if}}<small class="codex-tip">Estados registrados; modificadores temporários específicos ainda exigem adjudicação.</small><label class="codex-session-condition">Condição da ação<select data-roll-option="situation" {{#if codex.hasPending}}disabled{{/if}}>{{#each codex.situationOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></section>{{#if codex.passiveSkills.length}}<section class="codex-block codex-session-skills"><div class="codex-block-title"><h2>Perícias passivas</h2></div><div class="codex-session-skill-list">{{#each codex.passiveSkills}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span>{{name}}</span></button>{{/each}}</div></section>{{/if}}{{/unless}}
+{{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Buffs e Debuffs</h2></div><span>{{codex.health.label}}</span>{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}{{#if codex.hiddenStatus}}<span>Ocultação</span>{{/if}}{{#if codex.statusNote}}<p>{{codex.statusNote}}</p>{{/if}}{{#if codex.showTempEffects}}<select class="codex-effect-select" data-temp-effect-select aria-label="Adicionar Buff ou Debuff" {{#unless codex.canEditTempEffects}}disabled{{/unless}}><option value="">Adicionar efeito…</option>{{#each codex.availableTempEffects}}<option value="{{id}}">{{name}}</option>{{/each}}</select><div class="codex-temp-effects">{{#each codex.tempEffects}}<div class="codex-temp-row"><span><strong>{{name}}</strong><small>{{hint}}</small></span><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="-1" aria-label="Reduzir {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>−</button><b>{{count}}</b><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="1" aria-label="Aumentar {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>+</button></div>{{else}}<p class="codex-tip">Nenhum efeito temporário ativo.</p>{{/each}}</div><small class="codex-tip">Aplicação e remoção declaradas; não expiram automaticamente.</small>{{else}}<small class="codex-tip">Condições registradas; adjudicação pelo Narrador.</small>{{/if}}<label class="codex-session-condition">Condição da ação<select data-roll-option="situation" {{#if codex.hasPending}}disabled{{/if}}>{{#each codex.situationOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></section>{{#if codex.passiveSkills.length}}<section class="codex-block codex-session-skills"><div class="codex-block-title"><h2>Perícias passivas</h2></div><div class="codex-session-skill-list">{{#each codex.passiveSkills}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span>{{name}}</span></button>{{/each}}</div></section>{{/if}}{{/unless}}
     </aside>
     <div class="codex-session-main">
   <nav class="codex-sheet-tabs" aria-label="Áreas da ficha">

@@ -1234,3 +1234,9 @@
 .codex-sheet .codex-session-skill-list button[aria-pressed="true"]{border-color:var(--cx-gold);box-shadow:inset 3px 0 var(--cx-gold)}
 .codex-sheet .codex-play-guide summary{font-size:11px;cursor:pointer;color:var(--cx-muted)}
 @container(min-width:900px){.codex-sheet .codex-session-main .codex-sheet-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.codex-sheet .codex-session-status .codex-effect-select,.codex-sheet .codex-temp-effects{flex:1 1 100%;min-width:0}
+.codex-sheet .codex-temp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-temp-row>span{display:grid;gap:2px;min-width:0}.codex-sheet .codex-temp-row small{font-size:10px;color:var(--cx-muted)}
+.codex-sheet .codex-temp-row button{min-height:28px;min-width:28px;padding:3px}
+.codex-sheet .codex-source-grade-tag.is-temporary{color:var(--cx-gold);white-space:normal;max-width:70px;line-height:1.15}
