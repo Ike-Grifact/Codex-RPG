@@ -44,11 +44,25 @@ const inventoryTabs=[
  ["bag","Mochila e equipamentos","▣"],["wallet","Bolsa · VT","◈"],
  ["shop","Mercado e compras","✧"]
 ];
+function compactDice(sides){
+ const counts=new Map();
+ for(const die of sides)counts.set(die,(counts.get(die)??0)+1);
+ return [...counts].sort(([a],[b])=>a-b).map(([sides,count])=>({sides,count,icon:dieSvg(sides)}));
+}
+function healthBands(system){
+ const health=healthByLife(system,system.life.value);
+ return health.bands.map((amount,i)=>{
+  const lower=health.bands.slice(i+1).reduce((sum,n)=>sum+n,0);
+  const current=Math.max(0,Math.min(amount,system.life.value-lower));
+  return {amount,current,filled:current>0,critical:(i===2&&health.id==="incapacitado")||(i===3&&health.id==="inconsciente"),label:["Saudável","Ferido","Incapacitado","Inconsciente"][i]};
+ });
+}
 function cards(list,group,s,d){
  return list.map(([key])=>({key,group,label:sourceLabel(group,key,s),
  xpLabel:{discount:"↓ XP reduzido",elevated:"↑ XP aumentado"}[racialBand(s,group,key)],
  grade:Number(s[{attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group]]?.[key]||0),
  dice:sourceDice(group,key,s).map(sides=>({sides,icon:dieSvg(sides)})),
+ compactDice:compactDice(sourceDice(group,key,s)),
  isSelected:[d.base,d.second,d.complement].some(source=>eq(source,{group,key})),
  isBase:eq(d.base,{group,key}),isSecond:eq(d.second,{group,key}),isComplement:eq(d.complement,{group,key})&&!isRepeat(d)}));
 }
@@ -63,6 +77,7 @@ function acquiredSkills(actor){
  return SKILLS.filter(skill=>owned.has(skill.id)).map(skill=>({
   id:skill.id,name:skillNameFor(system,skill),racial:grants.has(skill.id),
   icon:iconPath(skillIconId(skill.id,skill.family)),
+  shortName:skillNameFor(system,skill).replace(/\s*\(exclusiv[oa][^)]*\)\s*$/i,""),activation:skill.effects?.[0]?.activation==="Consultar descrição normativa"?"Consultar":skill.effects?.[0]?.activation??"Consultar",
   detail:skill.detail,passive:(skill.effects??[]).length>0&&(skill.effects??[]).every(effect=>/^passiv/i.test(effect.activation??"")),weaponAction:martialSkills.has(skill.id)
  })).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
 }
@@ -71,7 +86,15 @@ const isRepeat=d=>isDiscipline(d.complement)&&[d.base,d.second].some(isDisciplin
 export class CodexCharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2){
  static DEFAULT_OPTIONS={classes:["codex-rpg","codex-character-sheet"],position:{width:1120,height:820},
  window:{resizable:true},actions:{
- sheetPage(_event,target){return this._selectSheetPage(target.dataset.page);},
+ async sheetPage(_event,target){if(target.dataset.page==="play")this._sessionPane="actions";await this._selectSheetPage(target.dataset.page);this._showSheetState(this.element);},
+ async sessionTab(_event,target){
+  const pane=target.dataset.sessionTab;
+  if(!["spells","skills"].includes(pane)||attributesOnly(this.actor.system))return;
+  this._sessionPane=pane;await this._selectSheetPage("play");this._showSheetState(this.element);
+  if(pane==="spells"){const vault=this.element.querySelector(".codex-magic-vault");if(vault)vault.open=true;}
+ },
+ async openMarket(){this._inventoryPage="shop";await this._selectSheetPage("inventory");this._showSheetState(this.element);},
+ prepareElement(_event,target){return this._prepareCombat("spell",target,"",target.dataset.element);},
  inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
  resourceDetails(_event,target){this._selectResource(target.dataset.vital);},
  createCharacter(){return createCodexActor();},
@@ -206,7 +229,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    concept:s.concept,race:raceName(s.race),virtue:s.virtue,personality:s.personality,
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
-   health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
+   healthBands:healthBands(s),health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
     elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s):null,resourceName,
    courageSpent:spentInRound(actor,game.combat),inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
@@ -546,8 +569,14 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  }
  _showSheetState(root){
   for(const panel of root.querySelectorAll("[data-sheet-panel]"))panel.hidden=panel.dataset.sheetPanel!==this._sheetPage;
-  for(const button of root.querySelectorAll(".codex-sheet-tabs [data-page]")){
-   if(button.dataset.page===this._sheetPage)button.setAttribute("aria-current","page");
+  const pane=this._sessionPane??"actions";
+  for(const panel of root.querySelectorAll("[data-session-panel]"))panel.hidden=!panel.dataset.sessionPanel.split(" ").includes(pane);
+  for(const button of root.querySelectorAll("[data-session-tab]")){
+   if(this._sheetPage==="play"&&button.dataset.sessionTab===pane)button.setAttribute("aria-current","page");
+   else button.removeAttribute("aria-current");
+  }
+  for(const button of root.querySelectorAll(".codex-sheet-tabs [data-page],.codex-header-utilities [data-page]")){
+   if(button.dataset.page===this._sheetPage&&(button.dataset.page!=="play"||pane==="actions"))button.setAttribute("aria-current","page");
    else button.removeAttribute("aria-current");
   }
   for(const panel of root.querySelectorAll("[data-inventory-panel]"))panel.hidden=panel.dataset.inventoryPanel!==this._inventoryPage;
@@ -854,7 +883,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const item=this.actor.items.get(target.dataset.id);
   return this._prepareCombat(item?.system.kind==="focus"?"spell":"attack",target,target.dataset.id);
  }
- async _prepareCombat(actionType,target,equipmentId=""){
+ async _prepareCombat(actionType,target,equipmentId="",initialElement=""){
   if(!this.actor.isOwner||!["attack","spell"].includes(actionType))return;
   if(this._editing){ui.notifications.warn('Conclua a edição antes de rolar.');return;}
   if(this._busy||this._pending||pendingRollFor(this.actor)){ui.notifications.warn('Finalize a rolagem pendente.');return;}
@@ -866,7 +895,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    if(actionType==="spell"){
     const item=this.actor.items.get(equipmentId);
     const active=activeElements(this.actor.system);
-    this._opts.magicElement=active.some(([id])=>id===focusElement(item))?focusElement(item):active[0]?.[0]??"";
+    this._opts.magicElement=active.some(([id])=>id===initialElement)?initialElement:active.some(([id])=>id===focusElement(item))?focusElement(item):active[0]?.[0]??"";
     if(item)this._opts.magicFocusUse[equipmentId]=0;
     this._opts.equipmentId="";
     this._opts.actionType="";

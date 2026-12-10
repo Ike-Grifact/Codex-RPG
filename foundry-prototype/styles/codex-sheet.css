@@ -1155,3 +1155,55 @@
  .codex-sheet .codex-session-aptitudes .codex-source-layout{grid-template-columns:minmax(0,1fr)}
  .codex-sheet .codex-session-top .codex-vital strong{font-size:17px}
 }
+
+/* 0.2.1.39 — densidade, agrupamento e navegação do Criador oficial. */
+.codex-character-sheet .codex-sheet .codex-hero{padding:8px 10px;gap:10px;border-radius:9px!important;box-shadow:none;grid-template-columns:70px minmax(0,1fr);align-items:start}
+.codex-sheet .codex-portrait{width:68px;height:68px;min-height:0;max-height:68px;border-radius:8px}
+.codex-sheet .codex-brand h2{font-size:23px;line-height:1.1;margin:0}
+.codex-sheet .codex-brand .codex-sheet-actions button,.codex-sheet .codex-header-utilities button{height:auto;min-height:28px;padding:4px 7px;font-size:11px}
+.codex-sheet .codex-header-utilities{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:3px}
+.codex-sheet .codex-identity-fields input,.codex-sheet .codex-origin-display strong{min-height:28px;height:auto;padding:4px 6px}
+.codex-sheet .codex-identity-details{margin:3px 0}
+.codex-sheet .codex-session-top{gap:8px;align-items:stretch}
+.codex-sheet .codex-attribute-deck .codex-block-title{display:none}
+.codex-sheet .codex-attribute-deck .codex-source.is-playing .codex-source-pick{min-height:100px;gap:8px}
+.codex-sheet .codex-attribute-deck .codex-small-die{gap:3px;align-items:center}
+.codex-sheet .codex-attribute-deck .codex-small-die b{font-size:20px;font-family:Georgia,serif}
+.codex-sheet .codex-attribute-deck .codex-small-die .codex-die-svg{width:24px;height:24px}
+.codex-sheet .codex-session-top .codex-vital-row{gap:4px}
+.codex-sheet .codex-session-top .codex-vital{position:relative;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;justify-items:center;min-height:52px;gap:2px;padding:4px 5px;height:auto}
+.codex-sheet .codex-session-top .codex-vital img,.codex-sheet .codex-session-top .codex-vital-pavor>span:first-child{grid-row:1;grid-column:1;justify-self:end;width:14px;height:14px}
+.codex-sheet .codex-vital-label{grid-row:1;grid-column:2;justify-self:start;font-size:9px}
+.codex-sheet .codex-session-top .codex-vital strong{grid-column:1/-1;grid-row:2;font-size:18px;line-height:1.05}
+.codex-sheet .codex-vital-caption,.codex-sheet .codex-health-caption{grid-column:1/-1;font-size:9px;color:var(--cx-muted);line-height:1.15;overflow-wrap:anywhere;text-align:center}
+.codex-sheet .codex-health-bands{grid-column:1/-1;display:flex;gap:3px;width:85%;height:5px}
+.codex-sheet .codex-health-bands>span{flex:1;background:var(--cx-line);border-radius:2px}
+.codex-sheet .codex-health-bands>.is-filled{background:#a8494d}
+.codex-sheet .codex-health-bands>.is-critical{outline:1px solid #f4aa63}
+.codex-sheet .codex-session-top .codex-vital-inventory{min-height:28px;height:auto}
+.codex-sheet .codex-session-top .codex-vital-inventory img{width:16px;height:16px}
+.codex-sheet .codex-session-aptitudes .codex-block{padding:7px;border-radius:9px}
+.codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:3px;padding:4px 2px!important;min-height:42px;height:auto;align-items:center}
+.codex-sheet .codex-session-aptitudes .codex-source-name{grid-area:1/1/3/2;font-size:12px}
+.codex-sheet .codex-session-aptitudes .codex-source-order{grid-area:1/2/2/4;line-height:1;font-size:9px}
+.codex-sheet .codex-session-aptitudes .codex-source-order:empty{display:none}
+.codex-sheet .codex-session-aptitudes .codex-dice-strip{grid-area:2/2;gap:3px;justify-content:flex-end}
+.codex-sheet .codex-session-aptitudes .codex-source-grade-tag{grid-area:2/3;min-width:22px;text-align:center}
+.codex-sheet .codex-session-aptitudes .codex-small-die b{font-size:13px}
+.codex-sheet .codex-session-aptitudes .codex-small-die .codex-die-svg{width:18px;height:18px}
+.codex-sheet .codex-session-status{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.codex-sheet .codex-session-status .codex-block-title{width:100%;margin-bottom:0}
+.codex-sheet .codex-session-status>span{border:1px solid var(--cx-line);border-radius:5px;padding:3px 6px;font-size:11px}
+.codex-sheet .codex-session-actions .codex-block{padding:9px;border-radius:9px}
+.codex-sheet .codex-session-skill-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:stretch}
+.codex-sheet .codex-session-skill-list button{height:auto;min-height:46px;align-items:center;white-space:normal!important;line-height:1.25;overflow:visible}
+.codex-sheet .codex-session-skill-label{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.codex-sheet .codex-session-skill-label small{font-size:10px;color:var(--cx-muted);font-weight:400}
+.codex-sheet .codex-session-skill-label strong{font-size:12px;line-height:1.25}
+.codex-sheet .codex-session-skill button:last-child:not(:first-child){flex:0 0 30px;justify-content:center;padding:4px}
+.codex-sheet .codex-action-bar button[data-action="prepareEquipment"]{height:auto;min-height:48px;display:flex;gap:7px;white-space:normal;text-align:left}
+.codex-sheet .codex-action-bar button[data-action="prepareEquipment"]>span{display:grid;gap:2px}
+.codex-sheet .codex-action-bar button[data-action="prepareEquipment"] small{font-size:10px;color:var(--cx-muted)}
+.codex-sheet .codex-magic-active-strip button{height:auto;min-height:40px;white-space:normal}
+.codex-sheet .codex-header-utilities button[aria-current="page"],.codex-sheet .codex-sheet-tabs button[aria-current="page"]{border-color:var(--cx-gold)}
+@container(max-width:520px){.codex-character-sheet .codex-sheet .codex-hero{grid-template-columns:60px minmax(0,1fr)}.codex-sheet .codex-portrait{width:56px;height:56px}.codex-sheet .codex-header-utilities{justify-content:flex-start}.codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{min-height:44px}}

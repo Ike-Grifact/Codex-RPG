@@ -192,3 +192,14 @@ test("ficha de sessão coloca Atributos ao lado dos recursos e Aptidões ao lado
  assert.equal((html.match(/class="codex-roll-surface"/g)||[]).length,1);
  assert.match(css,/@container\(min-width:900px\)/);
 });
+
+test("a ficha agrupa dados, apresenta Saúde e navegação de sessão sem duplicar fontes",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
+ assert.equal((html.match(/#each this\.compactDice/g)||[]).length,6);
+ assert.match(html,/codex-health-bands/);assert.match(html,/data-session-tab="spells"/);assert.match(html,/data-session-tab="skills"/);
+ assert.match(html,/data-action="openMarket"/);assert.match(source,/active\.some\(\(\[id\]\)=>id===initialElement\)/);
+ assert.match(css,/codex-session-skill-list button\{height:auto/);
+ assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
+});
