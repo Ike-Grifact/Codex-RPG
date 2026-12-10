@@ -11,7 +11,8 @@ globalThis.ui={notifications:{info:message=>notices.push(message),warn:message=>
 function sheet(system){
  let renders=0,scrolls=0;
  const s={
-  actor:{system},_busy:false,_pending:null,
+  actor:{system},_busy:false,_pending:null,_sheetPage:"play",
+  async _selectSheetPage(page){this._sheetPage=page;},
   _draft:{base:null,second:null,complement:null},
   _opts:{mode:"normal"},
   _openRollNear:CodexCharacterSheet.prototype._openRollNear,
@@ -67,4 +68,15 @@ test("Uma rolagem pendente preserva fontes e posição ao clicar nos cartões",a
 
 test("A ficha conserva o scroll da raiz ao renderizar seus cartões",()=>{
  assert.deepEqual(CodexCharacterSheet.PARTS.body.scrollable,[""]);
+});
+
+test("selecionar Aptidão na consulta persistente retorna do Inventário à sessão de jogo",async()=>{
+ const ctx=sheet({attributes:{forca:1},practices:{atletismo:1},skills:[]});
+ ctx.s._sheetPage="inventory";
+ await pick(ctx.s,"attribute","forca");
+ assert.equal(ctx.s._sheetPage,"play");
+ assert.equal(ctx.s._draft.base.key,"forca");
+ assert.equal(ctx.scrolled(),0);
+ await pick(ctx.s,"practice","atletismo");
+ assert.equal(ctx.s._draft.second.key,"atletismo");
 });

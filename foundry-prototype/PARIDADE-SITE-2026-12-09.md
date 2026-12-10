@@ -36,3 +36,5 @@ Revisão adicional: lista da bancada mostra armas equipadas (sem depender da mar
 
 ### Painel de efeitos temporários — decisão de 08/12 recuperada
 Implementado para Aprendizes: Bênção, Aflição, Trauma, Veneno e Entorpecido, ajuste manual de intensidade pela autoridade da rolagem, imunidade Runa, graus efetivos nos dados (incluindo conjuração e elevação), pior estado de Saúde por Veneno sem perda de Vida. Atributos adquiridos, requisitos, XP, DE, Vida máxima, nível mágico máximo e Carga permanecem permanentes. Importação de tempEffects do criador; sem expiração automática. NPCs/monstros conservam adjudicação. Fonte DECISOES.md linha 688 e app.js 2364/2995. Testes de cálculo, importação e alteração manual adicionados; não confundir com automação da aplicação por golpe/conjuração.
+
+CI 48605293669: pacote aprovado; Linux aprovou Fulminante (incluindo Roll simulado), efeitos temporários e demais casos, exceto dois testes de seleção cuja fixture não representava a navegação real. Fixture inicializada em play e novo caso de retorno do Inventário incluído, sem reduzir assertivas originais. Windows/macOS cancelados por fail-fast. Nova CI necessária antes da instalação.
