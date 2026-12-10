@@ -1,0 +1,16 @@
+# Paridade da ficha Foundry com o site — 09/12/2026
+
+Base Foundry 0.2.1.36: 6fe90fa9b99e891326fe992b33a3c63294f77be7 (PR #4). Site normativo: main 10ffc911ad8772d07dc07515587ae281762b44eb. CI anterior 48428831514 aprovada em Windows/macOS/Ubuntu, pacote aprovado, publicação pulada. Não mesclar PR #4 indiscriminadamente na main: contém divergência histórica de site. Canal público continua 0.2.1.5. 
+
+## Correções nesta revisão
+- Legenda de cinco dados e símbolos após Aptidões; estilos compactos por largura real da janela. Mantidos os ícones e componentes existentes.
+- Domínio Mágico apresenta os elementos ativos incluindo Psique, separados da seleção de memorização; compositor explicita tempo total e espera. O Narrador pode confirmar a conjuração pelo tempo da cena, inclusive em combate, usando o mecanismo GM existente; retirada do botão redundante de contagem manual. Não altera cálculo, autorização, recibos, nem custos.
+- Importação do Criar Conflito reconhece d20Conversions (nome do campo exportado pelo site) sem substituir o campo nativo monsterD20 quando presente. Conserva o limite por Grau. Teste de regressão de chefe 768 XP, 16 Vida e seis d20.
+- 16 verificações isoladas (contrato visual/ações, importação e fórmulas); sintaxe dos três módulos alterados verificada. Novo teste Node adicionado, não executado em ambiente completo neste chat.
+
+## Auditoria
+- 100/100 itens de G1, campos idênticos entre catálogo fonte Foundry e main. Dois compêndios nativos (equipamentos e perícias); não há compêndio Actor de monstros. Não inventar bestiário sem fichas aprovadas.
+- Site 130 linhas de Perícias, Foundry 118 entradas (113 IDs em comum, 17 efeitos musicais agrupados em Maestria em Apresentação, cinco IDs legados). 19 verbetes de IDs em comum diferem em nome, descrição ou custo; não substituir texto automaticamente sem verificar precedência e separar explicação de efeito automatizado. Compêndio não implica automação. Hemomancia/Transfusão/Encantar têm protocolos manuais na ficha; invocações avançadas e vários corpos dependem de decisão autoral.
+- Motor da 0.2.1.36 já contempla DE progressiva, Vida sem multiplicador, conversões 60 XP, oito linhagens, compositor, ações conjuntas e compêndios. A importação perdia conversões; corrigida acima.
+- Referências do site: prototipo-ficha/styles.css (legenda mobile), prototipo-ficha/catalog.js, prototipo-ficha/skills-catalog.mjs, criar-conflito/rules.mjs, docs/SRD-ATUAL.md (09/12). 
+- Pendente: revisão visual desktop/mobile no Foundry, validação ponta a ponta de compra/equipar/usar itens, requisitos de perícia, criação/importação de monstros e combate, paridade do mapa, revisão dos 19 verbetes, comportamento de concentração e conjuração do chefe de Sangue. Preservar IDs e dados. Não publicar nem avançar manifesto antes de homologação e autorização.
