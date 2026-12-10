@@ -394,21 +394,6 @@
          <div class="codex-magic-elements" aria-label="Elementos ativos">
            {{#each elements}}<button type="button" class="codex-magic-chip" data-action="chooseMagicElement" data-element="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" title="{{environment}}"><img src="{{icon}}" alt="">{{label}}</button>{{/each}}
          </div>
-         {{#if catalog.length}}<div class="codex-magic-catalog" aria-label="Manifestações de {{selectedLabel}}">
-           {{#each catalog}}<button type="button" class="codex-magic-option" data-action="addManifestation" data-id="{{id}}"><strong>{{name}}</strong><span>Nv. {{level}}</span><small>{{effect}}</small></button>{{/each}}
-         </div>{{/if}}
-         {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
-           {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
-         </div>{{/if}}
-         <div class="codex-magic-actions">
-           {{#if canShield}}<button type="button" data-action="toggleMagicTechnique" data-kind="shield" aria-pressed="{{#if shield}}true{{else}}false{{/if}}">Escudo Arcano</button>{{/if}}
-           {{#if canInvoke}}<button type="button" data-action="toggleMagicTechnique" data-kind="invoke" aria-pressed="{{#if invocation}}true{{else}}false{{/if}}">Invocação Elemental</button>{{/if}}
-           {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
-           {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
-         </div>
-         {{#if ambientStates.length}}<ul class="codex-magic-ambient" aria-label="Condições da cena">
-           {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
-         </ul>{{/if}}
          <details data-sync="magic-mana" class="codex-magic-mana"><summary>Mana e focos · {{available.available}}/{{available.max}} Primordial{{#if available.held}} · {{available.held}} comprometida{{/if}}</summary>
            <div class="codex-prep-controls">
              <label>Mana Primordial para acelerar<input type="number" data-roll-option="magicPrimordial" min="0" max="{{primordialLimit}}" value="{{primordial}}"></label>
@@ -425,6 +410,21 @@
            </div>
            {{/each}}
          </details>
+         {{#if catalog.length}}<div class="codex-magic-catalog" aria-label="Manifestações de {{selectedLabel}}">
+           {{#each catalog}}<button type="button" class="codex-magic-option" data-action="addManifestation" data-id="{{id}}"><strong>{{name}}</strong><span>Nv. {{level}}</span><small>{{effect}}</small></button>{{/each}}
+         </div>{{/if}}
+         {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
+           {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
+         </div>{{/if}}
+         <div class="codex-magic-actions">
+           {{#if canShield}}<button type="button" data-action="toggleMagicTechnique" data-kind="shield" aria-pressed="{{#if shield}}true{{else}}false{{/if}}">Escudo Arcano</button>{{/if}}
+           {{#if canInvoke}}<button type="button" data-action="toggleMagicTechnique" data-kind="invoke" aria-pressed="{{#if invocation}}true{{else}}false{{/if}}">Invocação Elemental</button>{{/if}}
+           {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
+           {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
+         </div>
+         {{#if ambientStates.length}}<ul class="codex-magic-ambient" aria-label="Condições da cena">
+           {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
+         </ul>{{/if}}
          <p class="codex-magic-totals"><strong>Nv. {{level}} / {{maxLevel}}</strong><span>+{{elevation}} Graus em {{castingName}}</span><span>{{totalTurns}} turno(s) total · {{turns}} de espera</span><span>{{spent}} Mana Primordial + {{focusSpent}} Mana Elemental</span>{{#if courage}}<span>{{courage}} {{@root.codex.resourceName}}</span>{{/if}}</p>
        </section>
        {{/with}}

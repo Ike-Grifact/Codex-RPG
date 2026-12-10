@@ -11,7 +11,7 @@ on:
       - 'prototipo-ficha/elemental-summoning.mjs'
       - '.github/workflows/foundry-package.yml'
   push:
-    branches: [feat/criar-conflito-foundry-carga-20261113]
+    branches: [feat/criar-conflito-foundry-carga-20261113, fix/foundry-paridade-ficha-20261209]
     paths:
       - 'foundry-prototype/**'
       - 'assets/icons/codex/**'
@@ -45,6 +45,10 @@ jobs:
           node-version: '24'
       - name: Instalar ferramentas de Compendium
         run: npm ci --prefix foundry-prototype --ignore-scripts
+      - name: Recompilar compêndios a partir dos catálogos desta revisão
+        run: |
+          node -e "require('node:fs').rmSync('foundry-prototype/packs',{recursive:true,force:true})"
+          node foundry-prototype/scripts/build-compendiums.mjs
       - name: Testar regras, compêndios, migrações e instalador
         run: node --test 'foundry-prototype/tests/*.test.mjs'
 
@@ -68,6 +72,12 @@ jobs:
       - name: Conferir canal e versão
         id: plan
         run: node foundry-prototype/scripts/release.mjs plan
+      - name: Instalar ferramentas de Compendium
+        run: npm ci --prefix foundry-prototype --ignore-scripts
+      - name: Recompilar compêndios a partir dos catálogos desta revisão
+        run: |
+          node -e "require('node:fs').rmSync('foundry-prototype/packs',{recursive:true,force:true})"
+          node foundry-prototype/scripts/build-compendiums.mjs
       - name: Montar e verificar o ZIP
         shell: bash
         env:

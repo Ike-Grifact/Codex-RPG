@@ -3,6 +3,8 @@ import {internalBardEffect} from "./bard.mjs";
 // Tabelas acumuladas de G0 a G6 do Criador oficial, revisão 10ffc911.
 export const XP_ATTRIBUTE = [0,1,3,6,9,18,32];
 export const XP_TRAINING = [0,2,4,8,16,32,64];
+// Escala extraordinária do Criar Conflito e do Livro do Narrador.
+export const XP_MONSTER = Object.freeze([0,2,8,20,38,66,102]);
 const discountedAttribute = [0,0,2,4,7,12,24];
 const increasedTraining = [0,3,6,12,24,48,96];
 
@@ -56,7 +58,7 @@ export function racialBand(system, group, key) {
 
 export function gradeXPTable(system, group, key) {
   const attribute = group === "attribute";
-  if (attribute && (system.monsterRules || system.monsterHumanoidRules)) return XP_TRAINING;
+  if (system.monsterHumanoidRules || (attribute && system.monsterRules)) return XP_MONSTER;
   const band = racialBand(system,group,key);
   if (band === "discount") return discountedAttribute;
   if (band === "elevated") return attribute ? XP_TRAINING : increasedTraining;

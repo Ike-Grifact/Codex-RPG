@@ -57,7 +57,7 @@ export const SKILLS=[
   {
     "id": "saque-rapido",
     "name": "Saque Rápido",
-    "detail": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Desvantagem Extrema (−2E). A carga física permanece.",
+    "detail": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",
     "cost": 1,
     "legacy": false,
     "family": "armas",
@@ -69,17 +69,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "SRD vigente e Livro do Jogador, revisão 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Desvantagem Extrema (−2E). A carga física permanece.",
+        "description": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",
         "kind": "ativo ou narrativo",
         "activation": "Consultar descrição normativa",
-        "conditions": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Desvantagem Extrema (−2E). A carga física permanece.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -1934,7 +1934,7 @@ export const SKILLS=[
   {
     "id": "sangue",
     "name": "Perícia em Elemento Sangue",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
+    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
     "cost": 2,
     "legacy": false,
     "family": "artesao",
@@ -1945,7 +1945,7 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "source": "SRD vigente e Livro do Jogador, revisão 09/12/2026",
     "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [
       1,
@@ -1956,10 +1956,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
+        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
         "kind": "ativo ou narrativo",
         "activation": "1 Vida própria OU 3 Sangues de inimigos · 1 uso/turno",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão.",
+        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -2087,7 +2087,7 @@ export const SKILLS=[
   },
   {
     "id": "disciplina-avancada",
-    "name": "Especialização em Disciplina",
+    "name": "Disciplina Avançada",
     "detail": "Perícia passiva — sem custo de ativação. Disciplina 3; ao realizar uma ação com Disciplina como fonte principal, pode acrescentar mais 1 Atributo, Conhecimento ou Prática pertinente. Na rolagem, selecione a fonte e confirme a pertinência; respeite o limite de dados.",
     "cost": 1,
     "legacy": false,
@@ -2098,8 +2098,8 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "SRD vigente e Livro do Jogador, revisão 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "parcial",
     "effects": [
@@ -2144,7 +2144,7 @@ export const SKILLS=[
   {
     "id": "manejo-perfeito",
     "name": "Manejo Perfeito",
-    "detail": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Vantagem Extrema (+2E no total).",
+    "detail": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Golpe Certo (+2E no total).",
     "cost": 1,
     "legacy": false,
     "family": "armas",
@@ -2319,17 +2319,17 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "SRD vigente e Livro do Jogador, revisão 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Vantagem Extrema (+2E no total).",
+        "description": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Golpe Certo (+2E no total).",
         "kind": "ativo ou narrativo",
         "activation": "Passiva — sem custo de ativação",
-        "conditions": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Vantagem Extrema (+2E no total).",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "conditions": "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Golpe Certo (+2E no total).",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -3013,7 +3013,7 @@ export const SKILLS=[
   {
     "id": "transfusao-sanguinaria",
     "name": "Transfusão Sanguinária (exclusiva Lucker de Sangue)",
-    "detail": "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Domínio Mágico. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+    "detail": "Exclusiva de Lucker de Sangue; concessão racial de 0 XP, sem exigir Elemento Sangue ou Domínio Mágico. Ativação: 1 Coragem e consumo de 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida, até o máximo. Cada Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e desgaste de Integridade não geram marcas. A reserva é compartilhada com Elemento Sangue, sem gasto duplicado. Alcance, duração e demais procedimentos em revisão; resolução manual pelo Narrador.",
     "cost": 0,
     "legacy": false,
     "origin": "lucker_sangue",
@@ -3022,17 +3022,17 @@ export const SKILLS=[
       []
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e SRD vigente em 04/12/2026",
-    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "source": "SRD vigente e Livro do Jogador, revisão 09/12/2026",
+    "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Domínio Mágico. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
+        "description": "Exclusiva de Lucker de Sangue; concessão racial de 0 XP, sem exigir Elemento Sangue ou Domínio Mágico. Ativação: 1 Coragem e consumo de 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida, até o máximo. Cada Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e desgaste de Integridade não geram marcas. A reserva é compartilhada com Elemento Sangue, sem gasto duplicado. Alcance, duração e demais procedimentos em revisão; resolução manual pelo Narrador.",
         "kind": "ativo ou narrativo",
-        "activation": "Conjuração ativa · custo e procedimento pendentes",
-        "conditions": "Exclusiva de Lucker de Sangue; concedida automaticamente por 0 XP. Habilidade inata; não exige Transfusão, Elemento Sangue ou Domínio Mágico. Conjuração ATIVA: a cada 3 marcas disponíveis de sangue derramado de inimigos registra recuperação de 1 Vida (até o máximo), após resolver a técnica com o Narrador. Cada 1 Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e dano à Integridade não geram marcas. Não existe reserva extraída separada. As mesmas marcas não podem ser gastas em outra magia e depois na Transfusão. Procedimento, duração, alcance e ativação ainda pendentes.",
-        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "activation": "1 Coragem + 3 marcas elegíveis",
+        "conditions": "Exclusiva de Lucker de Sangue; concessão racial de 0 XP, sem exigir Elemento Sangue ou Domínio Mágico. Ativação: 1 Coragem e consumo de 3 marcas elegíveis de sangue inimigo para recuperar 1 Vida, até o máximo. Cada Vida efetivamente perdida pelo inimigo gera 1 marca; Sangramento sem dano e desgaste de Integridade não geram marcas. A reserva é compartilhada com Elemento Sangue, sem gasto duplicado. Alcance, duração e demais procedimentos em revisão; resolução manual pelo Narrador.",
+        "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
     ]
@@ -3890,7 +3890,7 @@ export const SKILLS=[
   {
     "id": "invocacao-elemental",
     "name": "Invocação Elemental",
-    "detail": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
+    "detail": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração; porte condicionado às Perícias Domar adquiridas. Escolha elemento ativo e manifestação. Ativação 1 Coragem e concentração. A ficha herda somente as fontes utilizadas na conjuração. Integridade = máximo(0, E − T residual), sem Vida ou DE defensiva. Uma ficha ativa e um turno antecipável por conjurador, mesmo quando representa vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Não multiplique turnos, dados ou Integridade por descrição. Porte, necromancia, divisão de corpos e demais efeitos em revisão; Narrador resolve a ficha e as exceções.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -3901,16 +3901,16 @@ export const SKILLS=[
       ]
     ],
     "state": "DEFINIDO",
-    "source": "Criador oficial e decisões do SRD de 07 a 09/12/2026",
+    "source": "SRD vigente e Livro do Jogador, revisão 09/12/2026",
     "sourceCommit": "10ffc911ad8772d07dc07515587ae281762b44eb",
     "grades": [],
     "automation": "manual",
     "effects": [
       {
-        "description": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
+        "description": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração; porte condicionado às Perícias Domar adquiridas. Escolha elemento ativo e manifestação. Ativação 1 Coragem e concentração. A ficha herda somente as fontes utilizadas na conjuração. Integridade = máximo(0, E − T residual), sem Vida ou DE defensiva. Uma ficha ativa e um turno antecipável por conjurador, mesmo quando representa vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Não multiplique turnos, dados ou Integridade por descrição. Porte, necromancia, divisão de corpos e demais efeitos em revisão; Narrador resolve a ficha e as exceções.",
         "kind": "ativo ou narrativo",
         "activation": "1 Coragem; segundo elemento +1 Coragem (Improviso + Maestria); efeitos especiais +1 Coragem",
-        "conditions": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração. Escolha um elemento ativo e pelo menos uma manifestação. A ativação custa 1 Coragem e exige concentração. Mantenha até uma invocação ativa por conjurador. O Narrador valida porte, alvos e efeitos e resolve combinações avançadas e a ficha da invocação.",
+        "conditions": "Domínio Mágico e Domar Criatura Pequena habilitam a declaração; porte condicionado às Perícias Domar adquiridas. Escolha elemento ativo e manifestação. Ativação 1 Coragem e concentração. A ficha herda somente as fontes utilizadas na conjuração. Integridade = máximo(0, E − T residual), sem Vida ou DE defensiva. Uma ficha ativa e um turno antecipável por conjurador, mesmo quando representa vários corpos. Dissipa-se se o conjurador ficar Incapacitado ou Inconsciente. Não multiplique turnos, dados ou Integridade por descrição. Porte, necromancia, divisão de corpos e demais efeitos em revisão; Narrador resolve a ficha e as exceções.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
