@@ -2,7 +2,7 @@
   "id": "codex-rpg-foundry",
   "title": "Codex RPG — Foundry (playtest)",
   "description": "Codex RPG · fichas de personagens, humanoides e monstros, dados simbólicos e Pavor.",
-  "version": "0.2.1.5",
+  "version": "0.2.1.37",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -18,7 +18,9 @@
     "module/main.mjs"
   ],
   "styles": [
-    "styles/codex-sheet.css"
+    "styles/codex-sheet.css",
+    "styles/codex-dna.css",
+    "styles/codex-wizard.css"
   ],
   "languages": [
     {
@@ -36,11 +38,36 @@
       "creature": {}
     },
     "Item": {
-      "equipment": {}
+      "equipment": {},
+      "skill": {}
     }
   },
   "url": "https://github.com/Ike-Grifact/Codex-RPG",
   "manifest": "https://raw.githubusercontent.com/Ike-Grifact/Codex-RPG/foundry-playtest-manifest/system.json",
-  "download": "https://github.com/Ike-Grifact/Codex-RPG/releases/download/foundry-playtest-v0.2.1.5/codex-rpg-foundry.zip",
-  "persistentStorage": true
+  "download": "https://github.com/Ike-Grifact/Codex-RPG/releases/download/foundry-playtest-v0.2.1.37/codex-rpg-foundry.zip",
+  "persistentStorage": true,
+  "packs": [
+    {
+      "name": "equipamentos",
+      "path": "packs/equipamentos",
+      "label": "Codex RPG — Equipamentos",
+      "type": "Item",
+      "system": "codex-rpg-foundry",
+      "ownership": {
+        "ASSISTANT": "OWNER",
+        "PLAYER": "OBSERVER"
+      }
+    },
+    {
+      "name": "pericias",
+      "path": "packs/pericias",
+      "label": "Codex RPG — Perícias",
+      "type": "Item",
+      "system": "codex-rpg-foundry",
+      "ownership": {
+        "ASSISTANT": "OWNER",
+        "PLAYER": "OBSERVER"
+      }
+    }
+  ]
 }
