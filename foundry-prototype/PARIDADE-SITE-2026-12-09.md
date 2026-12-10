@@ -14,3 +14,9 @@ Base Foundry 0.2.1.36: 6fe90fa9b99e891326fe992b33a3c63294f77be7 (PR #4). Site no
 - Motor da 0.2.1.36 já contempla DE progressiva, Vida sem multiplicador, conversões 60 XP, oito linhagens, compositor, ações conjuntas e compêndios. A importação perdia conversões; corrigida acima.
 - Referências do site: prototipo-ficha/styles.css (legenda mobile), prototipo-ficha/catalog.js, prototipo-ficha/skills-catalog.mjs, criar-conflito/rules.mjs, docs/SRD-ATUAL.md (09/12). 
 - Pendente: revisão visual desktop/mobile no Foundry, validação ponta a ponta de compra/equipar/usar itens, requisitos de perícia, criação/importação de monstros e combate, paridade do mapa, revisão dos 19 verbetes, comportamento de concentração e conjuração do chefe de Sangue. Preservar IDs e dados. Não publicar nem avançar manifesto antes de homologação e autorização.
+
+## Candidata 0.2.1.37 — segunda etapa
+- Escala extraordinária correta 0/2/8/20/38/66/102 para Atributos monstruosos e todas as Aptidões de Humanoides Monstros; tabelas dos jogadores preservadas. Não retira compras: fichas antigas podem ficar acima do orçamento, cabendo revisão ao Narrador.
+- Correções de seis verbetes (Disciplina Avançada, Manejo Perfeito, Saque Rápido, Transfusão Sanguinária, Sangue e Invocação Elemental), conforme precedência do SRD atual. Demais diferenças de redação não foram tratadas como divergências de custo. Hemomancia e necromancia em revisão; não inventar automação. Foco antes das manifestações.
+- HUD do Narrador: comparação assistida privada de ação conjunta, 2–3 contribuições, soma DE para acerto e dano individual em ordem; sem alterar Actors, cobrar recursos ou duplicar impacto. Não é integração automática de rolagens. Usar resultados sem dano previamente aplicado.
+- CI da branch de revisão habilitada, recompila os dois compêndios de fontes antes dos testes e pacote. Sem tag de publicação. O pacote 0.2.1.37 é candidato, não release.
