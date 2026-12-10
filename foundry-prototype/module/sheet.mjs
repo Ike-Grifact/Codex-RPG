@@ -63,7 +63,7 @@ function acquiredSkills(actor){
  return SKILLS.filter(skill=>owned.has(skill.id)).map(skill=>({
   id:skill.id,name:skillNameFor(system,skill),racial:grants.has(skill.id),
   icon:iconPath(skillIconId(skill.id,skill.family)),
-  detail:skill.detail,weaponAction:martialSkills.has(skill.id)
+  detail:skill.detail,passive:(skill.effects??[]).length>0&&(skill.effects??[]).every(effect=>/^passiv/i.test(effect.activation??"")),weaponAction:martialSkills.has(skill.id)
  })).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
 }
 function selectedItem(actor,opts){return actor.items.get(opts.equipmentId)||null;}
@@ -216,6 +216,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    standardLoad:!monster&&!animal,bodyCapacity:load.capacity-3,overloaded:load.overloaded,
    loadPercent:Math.min(100,load.percent),loadMeter:Math.min(load.used,load.capacity),
    ownedSkills:acquiredSkills(actor),
+   passiveSkills:acquiredSkills(actor).filter(skill=>skill.passive),
+   sessionSkills:acquiredSkills(actor).filter(skill=>!skill.passive),
     historicalBard:historicalBardNames(actor),
     xp:s.xp,canAdjustXP:game.user.isGM&&!this._pending,xpLedger:ledger,hasCreationMinimum:s.monsterHumanoidRules||(hasFirstAttribute&&hasTraining),
     starterAttributes:ATTRIBUTES.map(([id,name])=>({id,name})),

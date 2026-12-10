@@ -182,3 +182,13 @@ test("face visual apresenta todas as runas coloridas sem trocar o indice interno
  assert.match(faceIcons([0,0,0],true),/Face máxima vazia/);
  assert.doesNotMatch(two,/>10<\/strong>/);
 });
+
+test("ficha de sessão coloca Atributos ao lado dos recursos e Aptidões ao lado das ações",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ assert.match(html,/codex-session-top[\s\S]*codex-attribute-deck[\s\S]*codex-attributes[\s\S]*codex-vitals[\s\S]*codex-sheet-tabs/);
+ assert.match(html,/codex-session-board[\s\S]*codex-session-aptitudes[\s\S]*codex-source-layout[\s\S]*codex-aptitude-legend[\s\S]*codex-session-actions[\s\S]*codex-action-bar[\s\S]*codex-magic-vault[\s\S]*codex-roll-surface/);
+ assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
+ assert.equal((html.match(/class="codex-roll-surface"/g)||[]).length,1);
+ assert.match(css,/@container\(min-width:900px\)/);
+});
