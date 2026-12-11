@@ -23,7 +23,7 @@ import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMas
 import {historicalBardNames} from "./bard.mjs";
 import {standardMovement} from "./movement.mjs";
 import {actionResource,healthCost,spendActionResource,unpaidFulminante} from "./combat-resources.mjs";
-import {composerView,magicMemory} from "./magic-interface.mjs";
+import {composerView,magicMemory,magicDraftUses} from "./magic-interface.mjs";
 import {configureMagicEnvironment} from "./magic-environment.mjs";
 import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices} from "./martial-plan.mjs";
 import {combinedAction} from "./combined-action.mjs";
@@ -94,10 +94,21 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const pane=target.dataset.sessionTab;
   if(!["spells","skills"].includes(pane)||attributesOnly(this.actor.system))return;
   this._sessionPane=pane;await this._selectSheetPage("play");this._showSheetState(this.element);
-  if(pane==="spells"){const vault=this.element.querySelector(".codex-magic-vault");if(vault)vault.open=true;}
  },
  async openMarket(){this._inventoryPage="shop";await this._selectSheetPage("inventory");this._showSheetState(this.element);},
- prepareElement(_event,target){return this._prepareCombat("spell",target,"",target.dataset.element);},
+ prepareElement(_event,target){
+  const id=target.dataset.element;
+  if(this._busy||this._editing||this._pending||!this.actor.isOwner||!activeElements(this.actor.system).some(([key])=>key===id))return;
+  if(this._opts.mode==="conjuracao"&&this._draft.second){
+   this._opts.magicElement=id;
+   if(!this._opts.magicComponents.length){
+    if(this._opts.magicShield)this._opts.magicShieldElement=id;
+    if(this._opts.magicInvocation)this._opts.magicInvocationElement=id;
+   }
+   return this.render();
+  }
+  return this._prepareCombat("spell",target,"",id);
+ },
  inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
  resourceDetails(event,target){
   const vital=target.dataset.vital;
@@ -108,17 +119,39 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
  async editEnvironment(){await configureMagicEnvironment(canvas.scene);return this.render();},
- applyMagicMemory(){
-  const ids=[...this.element.querySelectorAll("[data-memorize-element]:checked")].map(input=>input.value);
-  return this._request({action:"activeElements",ids});
+ toggleActiveElement(_event,target){
+  if(this._busy||this._editing||this._pending||castingFor(this.actor)||!this.actor.isOwner)return;
+  const id=target.dataset.element;
+  const memory=magicMemory(this.actor.system),choice=memory.choices.find(row=>row.id===id);
+  if(!choice||choice.disabled)return;
+  const ids=memory.active.filter(row=>!row.base&&row.id!==id).map(row=>row.id);
+  if(!choice.active)ids.push(id);
+  return this._request({action:"activeElements",ids,removedElement:choice.active?id:""});
  },
- chooseMagicElement(_event,target){this._opts.magicElement=target.dataset.element;return this.render();},
+ async openMagicComposer(){
+  CodexCharacterSheet.closeRoll.call(this);
+  this._sessionPane="spells";
+  await this._selectSheetPage("play");
+  this._showSheetState(this.element);
+ },
  addManifestation(_event,target){
-  this._opts.magicComponents.push({element:this._opts.magicElement,id:target.dataset.id});
+  if(this._busy||this._editing||this._pending||!this.actor.isOwner||this._opts.mode!=="conjuracao")return;
+  const view=composerView(this.actor,this._opts,canvas.scene),row=view.catalog.find(x=>x.id===target.dataset.id);
+  if(!row?.canAdd)return;
+  this._opts.magicComponents.push({element:view.elementId,id:row.id});
+  return this.render();
+ },
+ stepMagicMana(_event,target){
+  if(this._busy||this._editing||this._pending||!this.actor.isOwner||this._opts.mode!=="conjuracao")return;
+  const view=composerView(this.actor,this._opts,canvas.scene);
+  this._opts.magicPrimordial=Math.max(0,Math.min(view.primordialLimit,view.primordial+Number(target.dataset.delta)));
   return this.render();
  },
  removeManifestation(_event,target){
-  this._opts.magicComponents.splice(Number(target.dataset.index),1);
+  if(this._busy||this._editing||this._pending||!this.actor.isOwner||this._opts.mode!=="conjuracao")return;
+  const index=Number(target.dataset.index);
+  if(!Number.isInteger(index)||index<0||index>=this._opts.magicComponents.length)return;
+  this._opts.magicComponents.splice(index,1);
   const retained=new Set(this._opts.magicComponents.map(row=>row.element));
   for(const id of Object.keys(this._opts.magicConversion))if(!retained.has(id))delete this._opts.magicConversion[id];
   return this.render();
@@ -290,7 +323,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    healthBands:healthBands(s),health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
-    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s):null,resourceName,
+    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare&&!castingPending,options:this._opts,scene:canvas.scene}):null,resourceName,
    inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
@@ -301,7 +334,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ownedSkills:skills,passiveSkills:skills.filter(skill=>skill.passive),
    sessionSkills:skills.filter(skill=>!skill.passive),
    activeActionSkills:skills.filter(skill=>skill.fulminante||skill.weaponAction),
-   activeMagicSkills:skills.filter(skill=>skill.magicTechnique),
+   activeMagicSkills:skills.filter(skill=>skill.magicTechnique).map(skill=>({...skill,magicArmed:this._opts.mode==="conjuracao"&&(skill.id==="escudo-arcano"?this._opts.magicShield:this._opts.magicInvocation)})),
    situationOptions:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
    statusNote:s.status?.note??"",hiddenStatus:s.status?.hidden,
    showTempEffects:actor.type==="character"&&!attributesOnly,
@@ -604,6 +637,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    }
    await this.actor.update({[el.dataset.field]:value});return;
   }
+  if((el.dataset.magicFocusToggle||el.dataset.magicMap||el.dataset.magicOffense!==undefined)&&(!this.actor.isOwner||this._editing||this._pending||this._busy))return;
   if(el.dataset.magicFocusToggle){
    const id=el.dataset.magicFocusToggle;
    if(el.checked)this._opts.magicFocusUse[id]=0;
@@ -934,6 +968,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._busy=true;
   try{
    const response=await requestRoll(this.actor,request);
+   if(request.action==="activeElements"&&request.removedElement&&magicDraftUses(this._opts,request.removedElement)){
+    this._draft=draft();this._opts={...defaults(),de:this._opts.de,situation:this._opts.situation};this._rollOpen=false;
+   }
    if(request.action==='transform'){this._draft=draft();this._opts={...defaults(),de:this._opts.de};}
    if(request.action==="start"&&response?.started){
     this._draft=draft();
@@ -1028,6 +1065,15 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(this._busy||this._pending||pendingRollFor(this.actor)){ui.notifications.warn('Finalize a rolagem pendente.');return;}
   try{
    if(this._sheetPage!=="play")await this._selectSheetPage("play");
+   if(actionType==="spell"&&this._opts.mode==="conjuracao"&&this._draft.second&&!Object.keys(initialOptions).length){
+    const focus=this.actor.items.get(equipmentId);
+    if(focus?.system.kind==="focus"){
+     const element=focusElement(focus);
+     if(activeElements(this.actor.system).some(([id])=>id===element))this._opts.magicElement=element;
+     if(!Object.hasOwn(this._opts.magicFocusUse,equipmentId))this._opts.magicFocusUse[equipmentId]=0;
+    }
+    this._sessionPane="spells";return this.render();
+   }
    if(actionType==="attack"&&this._opts.actionType==="attack"&&this._opts.equipmentId===equipmentId&&this._draft.second&&!Object.keys(initialOptions).length)return this.render();
    this._draft=prepareCombatAction(this.actor,actionType,this._draft,equipmentId);
    this._sessionPane=actionType==="spell"?"spells":"actions";

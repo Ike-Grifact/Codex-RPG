@@ -363,24 +363,26 @@
       {{#if codex.fulminanteArmed}}<div class="codex-armed-effect" role="status">{{codex.fulminanteArmed}} · 1 {{codex.resourceName}} reservado · Disciplina +1G</div>{{/if}}
       {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill">{{#if fulminante}}<button type="button" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if armed}}Preparado · remover{{else}}{{activation}}{{/if}}</small></span></button>{{else}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/if}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" aria-label="Consultar {{name}}">?</button></div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
       </div>
-  {{#if codex.canCast}}<section class="codex-block" data-session-panel="spells"><h2>Conjurações</h2><button type="button" data-action="prepareAction" data-kind="spell">Compor conjuração</button><div class="codex-actions codex-action-bar">{{#each codex.sessionFoci}}<button type="button" data-action="prepareEquipment" data-id="{{id}}">{{{icon}}}<span>{{name}}</span></button>{{/each}}</div><div class="codex-session-skill-list">{{#each codex.activeMagicSkills}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/each}}</div></section>{{/if}}
   {{#with codex.magicMemory}}
   {{#if visible}}
-    <details class="codex-block codex-magic-vault" data-sync="magic-vault" data-session-panel="spells">
-      <summary>{{#if hasDomain}}Domínio Mágico · {{mana.available}}/{{mana.max}} Mana Primordial{{#if mana.held}} · {{mana.held}} comprometida{{/if}}{{else}}Técnicas elementais{{/if}}</summary>
+    <section class="codex-block codex-magic-vault" data-session-panel="spells">
+      <div class="codex-block-title"><h2>Elementos e conjurações</h2></div>
       {{#if hasDomain}}
-      <div class="codex-magic-active-strip" aria-label="Elementos ativos">
-        {{#each active}}<button type="button" class="codex-magic-chip" data-action="prepareElement" data-element="{{id}}" {{#unless @root.codex.canCast}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{label}}</span></button>{{/each}}
+      <div class="codex-magic-resources">
+        <div class="codex-mana-card"><small>Mana Primordial</small><strong><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt="">{{mana.available}}/{{mana.max}}</strong>{{#if mana.held}}<small>{{mana.held}} comprometida</small>{{/if}}</div>
+        <details class="codex-element-memory" data-sync="magic-vault"><summary>Elementos ativos <small>{{used}}/{{capacity}} adicionais</small></summary>
+          <div class="codex-memory-meta"><span>Inteligência G{{grade}}</span><span>Psique não ocupa espaço</span></div>
+          {{#if overCapacity}}<p class="codex-error">Reduza os elementos ativos ao limite.</p>{{/if}}
+          <div class="codex-memory-list">{{#each choices}}{{#if base}}<span class="codex-memory-choice is-base"><img src="{{icon}}" alt="">{{label}} <small>Base</small></span>{{else}}<button type="button" class="codex-memory-choice" data-action="toggleActiveElement" data-element="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}" {{#if disabled}}disabled{{/if}} title="{{#unless eligible}}Requisitos não atendidos{{/unless}}"> <img src="{{icon}}" alt="">{{label}}</button>{{/if}}{{/each}}</div>
+          <small>Troca após descanso curto ou longo, conforme o Narrador.</small>
+        </details>
       </div>
-      {{/if}}
-      {{#if choices.length}}
-      <p>Memorizar elementos · {{used}}/{{capacity}} adicionais · Psique não ocupa espaço</p>
-      <div class="codex-magic-elements">
-        {{#each choices}}<label class="codex-magic-chip"><input type="checkbox" value="{{id}}" data-memorize-element {{#if active}}checked{{/if}}><img src="{{icon}}" alt=""><span>{{label}}</span></label>{{/each}}
+      <div class="codex-magic-active-strip" aria-label="Elementos habilitados para conjurar">
+        {{#each active}}<button type="button" class="codex-magic-chip" data-action="prepareElement" data-element="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless @root.codex.canCast}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{label}}</span></button>{{/each}}
       </div>
-      {{#if @root.codex.isOwner}}<button type="button" data-action="applyMagicMemory">Salvar elementos ativos</button>{{/if}}
+      {{#if @root.codex.sessionFoci.length}}<div class="codex-actions codex-magic-quick-foci">{{#each @root.codex.sessionFoci}}<button type="button" data-action="prepareEquipment" data-id="{{id}}" {{#unless @root.codex.canCast}}disabled{{/unless}}>{{{icon}}}<span>{{name}}</span></button>{{/each}}</div>{{/if}}
+      {{#if environment.length}}<div class="codex-magic-scene"><strong>Elementos na cena</strong>{{#each environment}}<div><img src="{{icon}}" alt=""><span>{{label}}</span><small>{{condition}}</small></div>{{/each}}{{#if @root.codex.isGM}}<button type="button" data-action="editEnvironment">Configurar ambiente</button>{{/if}}</div>{{/if}}
       {{/if}}
-      {{#if hasDomain}}{{#if @root.codex.isGM}}<button type="button" data-action="editEnvironment">Ambiente da cena</button>{{/if}}{{/if}}
       {{#each protocols}}<details data-sync="magic-protocol-{{id}}" class="codex-magic-record">
         <summary>{{label}}</summary><p>{{note}}</p>
         <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
@@ -393,11 +395,52 @@
           {{#if sustained}}{{#if @root.codex.isGM}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
         </div>
       {{/each}}
-    </details>
+    </section>
   {{/if}}
   {{/with}}
   {{#unless codex.magicMemory.visible}}<p class="codex-block codex-tip" data-session-panel="spells">Nenhuma técnica elemental habilitada nesta ficha.</p>{{/unless}}
-  {{#if codex.castingPending}}<section class="codex-block" aria-label="Conjuração em preparação">
+  <div class="codex-spell-workbench" data-session-panel="spells">
+  {{#if codex.activeMagicSkills.length}}<section class="codex-block codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeMagicSkills}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" aria-pressed="{{#if magicArmed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/each}}</div></section>{{/if}}
+       {{#with codex.prepare.magic}}
+       <section class="codex-block codex-magic-composer" aria-label="Compositor de conjurações">
+         <div class="codex-block-title"><h2>{{selectedLabel}}</h2><small>{{elementCount}}/{{elementLimit}} elementos</small></div>
+         <div class="codex-magic-mana"><strong>Item de Foco e Mana</strong>
+           <div class="codex-prep-controls">
+             {{#if concentrate}}<label>Mana Primordial para sustentar<input type="number" data-roll-option="magicConcentrationMana" min="0" max="{{available.available}}" value="{{extra}}"></label>{{/if}}
+             {{#each conversions}}<label>Converter Mana para {{label}}<input type="number" data-magic-map="magicConversion" data-id="{{id}}" min="0" max="{{@root.codex.prepare.magic.available.available}}" value="{{value}}"></label>{{/each}}
+           </div>
+           {{#each foci}}
+           <div class="codex-magic-focus">
+             <label><input type="checkbox" data-magic-focus-toggle="{{id}}" {{#if selected}}checked{{/if}}> {{name}} · {{available}}/{{max}} Mana Elemental{{#if held}} · {{held}} comprometida{{/if}}</label>
+             {{#if selected}}<div class="codex-prep-controls">
+               <label>Cargas para acelerar<input type="number" data-magic-map="magicFocusAcceleration" data-id="{{id}}" min="0" max="{{available}}" value="{{accelerate}}"></label>
+               <label>Cargas investidas<input type="number" data-magic-map="magicFocusUse" data-id="{{id}}" min="0" max="{{available}}" value="{{amount}}"></label>
+             </div>{{/if}}
+           </div>
+           {{/each}}
+         </div>
+         {{#if catalog.length}}<div class="codex-magic-catalog codex-manifestation-list" aria-label="Manifestações de {{selectedLabel}}">
+           {{#each catalog}}<div class="codex-manifestation-row {{#if count}}is-chosen{{/if}}"><small>Nv. {{level}}</small><details data-sync="manifestation-{{id}}"><summary>{{name}}</summary><p>{{effect}}</p></details><div class="codex-magic-counter"><button type="button" data-action="removeManifestation" data-index="{{removeIndex}}" aria-label="Remover {{name}}" {{#unless count}}disabled{{/unless}}>−</button><output>{{count}}×</output><button type="button" data-action="addManifestation" data-id="{{id}}" aria-label="Adicionar {{name}}" {{#unless canAdd}}disabled title="{{issue}}"{{/unless}}>+</button></div></div>{{/each}}
+         </div>{{/if}}
+         {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
+           {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
+         </div>{{/if}}
+         <div class="codex-magic-actions">
+           {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
+           {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
+         </div>
+         {{#if ambientStates.length}}<ul class="codex-magic-ambient" aria-label="Condições da cena">
+           {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
+         </ul>{{/if}}
+         <div class="codex-magic-summary"><div><small>Nível</small><strong>{{level}}/{{maxLevel}}</strong></div><div><small>{{castingName}}</small><strong>G{{castingGrade}} · +{{elevation}}G</strong></div><div><small>Mana Primordial</small><strong>{{spent}}/{{available.available}}</strong></div><div><small>Mana Elemental</small><strong>{{focusSpent}}</strong></div></div>
+         <div class="codex-magic-preparation"><div><small>Tempo total · espera (Narrador)</small><strong>{{totalTurns}} turno(s) · {{turns}} espera</strong></div><div><small>Acelerar com Mana</small><div class="codex-magic-counter"><button type="button" data-action="stepMagicMana" data-delta="-1" aria-label="Reduzir Mana de aceleração" {{#unless primordial}}disabled{{/unless}}>−</button><output>{{primordial}}</output><button type="button" data-action="stepMagicMana" data-delta="1" aria-label="Aumentar Mana de aceleração" {{#unless canAccelerate}}disabled{{/unless}}>+</button></div></div></div>
+         {{#if courage}}<small>{{courage}} {{@root.codex.resourceName}} prevista(s)</small>{{/if}}
+         {{#each errors}}<p class="codex-error">{{this}}</p>{{/each}}
+         <button type="button" data-action="showRoll">Abrir rolador</button>
+       </section>
+       {{/with}}
+  </div>
+  {{#if codex.castingPending}}<section class="codex-block" data-session-panel="spells" aria-label="Conjuração em preparação">
     <p>Conjuração · Nv. {{codex.castingPending.grade}}{{#if codex.castingPending.turns}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos{{else}} · Aguardando confirmação{{/if}}</p>
     {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
     {{#if codex.castingPending.turns}}<p class="codex-tip">O Narrador confirma a conclusão ou interrupção conforme o tempo da cena.</p>{{/if}}
@@ -435,43 +478,7 @@
        </select>{{#if codex.prepare.effectiveRange}}<small>Alcance efetivo {{codex.prepare.effectiveRange}} m</small>{{/if}}</label>
        {{/unless}}{{/if}}
        {{#with codex.prepare.magic}}
-       <section class="codex-magic-composer" aria-label="Compositor de conjurações">
-         <div class="codex-magic-elements" aria-label="Elementos ativos">
-           {{#each elements}}<button type="button" class="codex-magic-chip" data-action="chooseMagicElement" data-element="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" title="{{environment}}"><img src="{{icon}}" alt="">{{label}}</button>{{/each}}
-         </div>
-         <details data-sync="magic-mana" class="codex-magic-mana"><summary>Mana e focos · {{available.available}}/{{available.max}} Primordial{{#if available.held}} · {{available.held}} comprometida{{/if}}</summary>
-           <div class="codex-prep-controls">
-             <label>Mana Primordial para acelerar<input type="number" data-roll-option="magicPrimordial" min="0" max="{{primordialLimit}}" value="{{primordial}}"></label>
-             {{#if concentrate}}<label>Mana Primordial para sustentar<input type="number" data-roll-option="magicConcentrationMana" min="0" max="{{available.available}}" value="{{extra}}"></label>{{/if}}
-             {{#each conversions}}<label>Converter Mana para {{label}}<input type="number" data-magic-map="magicConversion" data-id="{{id}}" min="0" max="{{@root.codex.prepare.magic.available.available}}" value="{{value}}"></label>{{/each}}
-           </div>
-           {{#each foci}}
-           <div class="codex-magic-focus">
-             <label><input type="checkbox" data-magic-focus-toggle="{{id}}" {{#if selected}}checked{{/if}}> {{name}} · {{available}}/{{max}} Mana Elemental{{#if held}} · {{held}} comprometida{{/if}}</label>
-             {{#if selected}}<div class="codex-prep-controls">
-               <label>Cargas para acelerar<input type="number" data-magic-map="magicFocusAcceleration" data-id="{{id}}" min="0" max="{{available}}" value="{{accelerate}}"></label>
-               <label>Cargas investidas<input type="number" data-magic-map="magicFocusUse" data-id="{{id}}" min="0" max="{{available}}" value="{{amount}}"></label>
-             </div>{{/if}}
-           </div>
-           {{/each}}
-         </details>
-         {{#if catalog.length}}<div class="codex-magic-catalog" aria-label="Manifestações de {{selectedLabel}}">
-           {{#each catalog}}<button type="button" class="codex-magic-option" data-action="addManifestation" data-id="{{id}}"><strong>{{name}}</strong><span>Nv. {{level}}</span><small>{{effect}}</small></button>{{/each}}
-         </div>{{/if}}
-         {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
-           {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
-         </div>{{/if}}
-         <div class="codex-magic-actions">
-           {{#if canShield}}<button type="button" data-action="toggleMagicTechnique" data-kind="shield" aria-pressed="{{#if shield}}true{{else}}false{{/if}}">Escudo Arcano</button>{{/if}}
-           {{#if canInvoke}}<button type="button" data-action="toggleMagicTechnique" data-kind="invoke" aria-pressed="{{#if invocation}}true{{else}}false{{/if}}">Invocação Elemental</button>{{/if}}
-           {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
-           {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
-         </div>
-         {{#if ambientStates.length}}<ul class="codex-magic-ambient" aria-label="Condições da cena">
-           {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
-         </ul>{{/if}}
-         <p class="codex-magic-totals"><strong>Nv. {{level}} / {{maxLevel}}</strong><span>+{{elevation}} Graus em {{castingName}}</span><span>{{totalTurns}} turno(s) total · {{turns}} de espera</span><span>{{spent}} Mana Primordial + {{focusSpent}} Mana Elemental</span>{{#if courage}}<span>{{courage}} {{@root.codex.resourceName}}</span>{{/if}}</p>
-       </section>
+       <div class="codex-magic-roll-summary"><strong>Conjuração · Nv. {{level}}</strong><small>{{spent}} Mana Primordial · {{focusSpent}} Mana Elemental · {{totalTurns}} turno(s)</small><button type="button" data-action="openMagicComposer">Ver composição na ficha</button></div>
        {{/with}}
        {{#with codex.prepare.martial}}
         {{#if characteristics.length}}<label>Característica da arma

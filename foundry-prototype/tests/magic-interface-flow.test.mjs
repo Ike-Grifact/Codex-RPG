@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {magicMemory,magicDraftUses,composerView} from '../module/magic-interface.mjs';
+import {planActiveElements,planConjuration} from '../module/conjuration.mjs';
+const system={race:'humano',level:5,attributes:{inteligencia:4,destreza:4,influencia:3,vigor:2},knowledges:{astronomia:4,alquimia:4,erudicao:4},practices:{armas_conjuracao:4,artesao:4},skills:['criar-item-foco-magia','vento','agua','fogo','mestre','improviso','escudo-arcano'],memorizedElements:['vento','agua'],concentrations:[],manaSpent:0};
+const actor={system,items:[]};
+const opts={mode:'conjuracao',magicElement:'vento',magicComponents:[],magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicPrimordial:0};
+test('Psique base; memorização respeita capacidade e permissões',()=>{
+ const m=magicMemory(system);assert.equal(m.used,2);assert.equal(m.capacity,3);assert.equal(m.active[0].id,'psiquico');assert.ok(m.choices.find(x=>x.base).disabled);assert.ok(!m.choices.find(x=>x.id==='fogo').disabled);assert.deepEqual(planActiveElements(system,['vento','agua','fogo']),['vento','agua','fogo']);assert.ok(magicMemory(system,{editable:false}).choices.every(x=>x.disabled));
+ const full=magicMemory({...system,memorizedElements:['vento','agua','fogo']});assert.equal(full.used,3);
+ const smaller={...system,skills:system.skills.filter(x=>x!=='mestre')};assert.ok(magicMemory(smaller).choices.find(x=>x.id==='fogo').disabled);assert.throws(()=>planActiveElements(smaller,['vento','agua','fogo']));
+});
+test('redução de seleção legada excedente, sem ampliar',()=>{const s={...system,skills:system.skills.filter(x=>x!=='mestre'),memorizedElements:['vento','agua','fogo']};assert.ok(magicMemory(s).overCapacity);assert.deepEqual(planActiveElements(s,['vento','agua']),['vento','agua']);});
+test('manifestação repetida aparece uma única vez com contador e índice para retirar',()=>{const o={...opts,magicComponents:[{element:'vento',id:'vento:0'},{element:'vento',id:'vento:0'}]};const v=composerView(actor,o);const row=v.catalog.find(x=>x.id==='vento:0');assert.equal(row.count,2);assert.equal(row.removeIndex,1);assert.ok(row.canAdd);assert.equal(v.catalog.filter(x=>x.id==='vento:0').length,1);});
+test('navegar entre elementos preserva a composição e seleciona catálogo',()=>{const components=[{element:'vento',id:'vento:0'}];const o={...opts,magicElement:'agua',magicComponents:components};const v=composerView(actor,o);assert.equal(v.elementId,'agua');assert.equal(v.components[0].element,'vento');assert.equal(o.magicComponents,components);assert.ok(v.catalog.every(x=>x.element==='agua'));assert.ok(magicDraftUses(o,'vento'));assert.ok(!magicDraftUses(o,'fogo'));});
+test('limite de nível e elementos; Psique não admite repetição',()=>{let v=composerView(actor,{...opts,magicComponents:[{element:'vento',id:'vento:3'},{element:'vento',id:'vento:3'}]});assert.ok(v.catalog.every(x=>!x.canAdd));v=composerView(actor,{...opts,magicElement:'psiquico',magicComponents:[{element:'psiquico',id:'psiquico:0'}]});assert.equal(v.catalog.find(x=>x.id==='psiquico:0').canAdd,false);});
+test('resumo espelha o motor sem modificar investimento',()=>{const o={...opts,magicComponents:[{element:'vento',id:'vento:2'}],magicPrimordial:1};const v=composerView(actor,o),p=planConjuration(actor,{...o,sceneMagicConditions:{vento:{present:false,roll:'neutral',time:'neutral'}}});for(const k of ['spent','level','elevation','turns','primordialLimit'])assert.equal(v[k],p[k]);});

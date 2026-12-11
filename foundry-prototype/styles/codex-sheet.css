@@ -1380,3 +1380,42 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
  .codex-sheet .codex-vital-with-step .codex-health-bands{width:calc(100% - 48px);min-width:36px}
 }
 #codex-mobile-access button i{font-size:14px;line-height:1;flex:none}
+
+/* 0.2.1.46 — bancada de conjuração baseada na ficha web. */
+.codex-sheet .codex-magic-resources{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:8px 0}
+.codex-sheet .codex-mana-card,.codex-sheet .codex-element-memory{border:1px solid var(--cx-line);border-radius:8px;background:var(--cx-panel2);padding:8px;min-width:0}
+.codex-sheet .codex-mana-card{display:grid;gap:4px;flex:0 1 auto}
+.codex-sheet .codex-mana-card strong{display:flex;align-items:center;gap:6px;font:400 20px Georgia,serif}
+.codex-sheet .codex-mana-card img{width:20px;height:20px}
+.codex-sheet .codex-element-memory{flex:1 1 150px}
+.codex-sheet .codex-element-memory summary{cursor:pointer;color:var(--cx-gold)}
+.codex-sheet .codex-element-memory summary small{margin-left:6px;color:var(--cx-muted)}
+.codex-sheet .codex-memory-meta,.codex-sheet .codex-memory-list{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.codex-sheet .codex-memory-meta{font-size:10px;color:var(--cx-muted);justify-content:space-between}
+.codex-sheet .codex-memory-choice{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid var(--cx-line);border-radius:6px;min-height:30px;color:var(--cx-muted);background:var(--cx-panel);font-size:11px;max-width:100%}
+.codex-sheet .codex-memory-choice img{width:16px;height:16px;flex:none;object-fit:contain}
+.codex-sheet .codex-memory-choice:is(.is-base,[aria-pressed="true"]),.codex-sheet .codex-spell-workbench [aria-pressed="true"]{border-color:var(--cx-gold);color:var(--cx-text);background:color-mix(in srgb,var(--cx-gold) 12%,var(--cx-panel))}
+.codex-sheet .codex-magic-active-strip{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.codex-sheet .codex-magic-active-strip .codex-magic-chip[aria-pressed="true"]{border-color:var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 12%,var(--cx-panel));color:var(--cx-text)}
+.codex-sheet .codex-magic-quick-foci button{display:flex;gap:5px;align-items:center;white-space:normal}
+.codex-sheet .codex-magic-quick-foci img{width:18px;height:18px;object-fit:contain}
+.codex-sheet .codex-spell-workbench{display:grid;gap:8px;min-width:0}
+.codex-sheet .codex-spell-workbench .codex-block{margin:0}
+.codex-sheet .codex-manifestation-list{display:grid;grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible;padding:0;gap:4px}
+.codex-sheet .codex-manifestation-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel2);min-width:0}
+.codex-sheet .codex-manifestation-row.is-chosen{border-color:var(--cx-gold)}
+.codex-sheet .codex-manifestation-row details{min-width:0;font-size:12px;overflow-wrap:anywhere}
+.codex-sheet .codex-manifestation-row summary{cursor:pointer;color:var(--cx-text)}
+.codex-sheet .codex-manifestation-row details p{font-size:11px;margin:4px 0;color:var(--cx-muted)}
+.codex-sheet .codex-magic-counter{display:flex;align-items:center;gap:3px}
+.codex-sheet .codex-magic-counter button{width:32px;min-height:32px;padding:0;font-size:16px}
+.codex-sheet .codex-magic-counter output{min-width:24px;text-align:center;font-size:12px}
+.codex-sheet .codex-magic-summary,.codex-sheet .codex-magic-preparation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.codex-sheet :is(.codex-magic-summary,.codex-magic-preparation)>div,.codex-sheet .codex-magic-roll-summary{display:grid;gap:4px;padding:7px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel2);min-width:0}
+.codex-sheet .codex-magic-summary strong{color:var(--cx-gold);font-size:15px}
+.codex-sheet .codex-magic-roll-summary{grid-column:1/-1}
+@container(max-width:520px){.codex-sheet .codex-memory-choice,.codex-sheet .codex-magic-counter button{min-height:44px}.codex-sheet .codex-magic-counter button{width:38px}.codex-sheet .codex-magic-resources{gap:5px}.codex-sheet .codex-magic-composer .codex-prep-controls{grid-template-columns:minmax(0,1fr)}}
+.codex-sheet .codex-magic-scene{display:grid;gap:5px;padding:7px;margin-top:6px;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-panel2)}
+.codex-sheet .codex-magic-scene>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+.codex-sheet .codex-magic-scene img{width:16px;height:16px;object-fit:contain}
+.codex-sheet .codex-magic-scene small{margin-left:auto;color:var(--cx-muted)}
