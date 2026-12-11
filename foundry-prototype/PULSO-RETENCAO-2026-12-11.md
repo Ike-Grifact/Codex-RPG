@@ -6,3 +6,5 @@ IMPLEMENTADO NA BRANCH DE CORREÇÃO sobre Foundry 0.2.1.49 (PR #306); não é p
 
 
 11/12/2026 — Segunda etapa da revisão: preparação apresenta fontes, condição, custo, dados clicáveis para elevar uma fonte e retenção; seletores contextuais em detalhes; resolução usa SVGs e contadores compartilhados com validação na autoridade, mantendo escolha real do aliado. Não altera fórmula de E/A/T. DE manual e Asura ainda requerem migração do motor. Sem pacote ou homologação visual.
+
+11/12/2026 — Complemento: Asura moderno usa Força temporária G1–G11, mínimo de uma esfera de rodada anterior e consumo total; mantém 1 Coragem de ativação em revisão e retenção extra gratuita. Preserva tratamento de rolagem antiga já registrada. DE diferida implementada somente em testes comuns de jogador sem alvo, sem conjuração/ataque e sem Mãos Leves; alvo, ataque, conjuração e procedimentos específicos preservam comparação atual até auditoria do motor de impacto/concentração. Disparo espiritual não convertido em automação completa nesta rodada. SVGs oficiais incluídos na árvore Foundry.

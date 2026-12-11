@@ -36,7 +36,7 @@ export function isMeleeWeapon(item){
 
 export function canAsura(system,round,item,available=system.courage){
  const spheres=sphereState(system,round);
- return canUseTechnique(system,"invocar-esfera-espiritual")&&spheres.count===5&&spheres.createdThisRound===0&&available>=1&&isMeleeWeapon(item);
+ return canUseTechnique(system,"invocar-esfera-espiritual")&&spheres.count>=1&&spheres.count<=5&&spheres.createdThisRound===0&&available>=1&&isMeleeWeapon(item);
 }
 
 export function fulminanteFor(actor,item){

@@ -31,11 +31,11 @@ import {combinedAction} from "./combined-action.mjs";
 import {TEMP_EFFECTS,rollGrade,activeTempEffect,immuneTempEffect} from "./temp-effects.mjs";
 const NS="codex-rpg-foundry";
 const draft=()=>({base:null,second:null,complement:null});
-const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
+const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,deDeferred:true,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
  cancelP:0,convertPairs:0,equipmentId:"",pairedItemId:"",projectileId:"",projectileType:"",activateProjectile:false,magicElement:"",magicComponents:[],magicPrimordial:0,
  magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicConcentrate:false,magicConcentrationMana:0,
  magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicControlIntegrity:"",
- fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
+ fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asura:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
 const desktopRollMedia="(min-width: 851px) and (hover: hover) and (pointer: fine)";
 const sheetTabs=[
@@ -399,21 +399,21 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    if(magic)magic.castingName=sourceLabel("attribute",magic.castingAttribute,s);
    const stealthAvailable=actionType==="attack"&&item?.system.kind==="weapon"&&die&&canUseTechnique(s,"golpe-furtivo");
    const potionAvailable=mode==="normal"&&!this._opts.lightHands&&canUseTechnique(s,"pesquisa-avancada-pocoes");
-   const asuraAvailable=actionType==="attack"&&canAsura(s,round,item,available);
+   const asuraAvailable=actionType==="attack"&&[d.base,d.second,d.complement].some(x=>x?.group==="attribute"&&x.key==="forca")&&canAsura(s,round,item,available);
    const buildOptions={mode,actionType,contextApproved:true,equipmentDie:die,firearmDice:firearm?.dice,magicAttribute:magic?.castingAttribute,magicDice:magic&&this._opts.step?magicIntelligenceDice(magic.castingGrade,magic.elevation,true,{npc:s.monsterHumanoidRules}):magic?.castingDice,kineticPair:magic?.castingAttribute==="influencia",currentFulminante:true,ambidextrous:Boolean(this._opts.pairedItemId),fulminante:this._opts.fulminante?fulminante:"",lightHands:this._opts.lightHands,
     stealthAttack:this._opts.stealthAttack&&stealthAvailable};
    const rawPlan=buildPool(s,d,buildOptions);
-   const plan=buildPool(s,d,{...buildOptions,step:this._opts.step,stepDieId:this._opts.stepDieId,asuraDieId:this._opts.asuraDieId});
+   const plan=buildPool(s,d,{...buildOptions,step:this._opts.step,stepDieId:this._opts.stepDieId,asura:this._opts.asura});
    if(this._opts.fulminante&&!fulminante)plan.errors.push("Fulminante indisponível: confira arma e Perícia.");
    if(ctx.codex.health.id==="morto")plan.errors.push("Vida zero: a ficha não pode agir.");
    const cost=healthCost(actor,ctx.codex.health)+Number(this._opts.step)+(magic?.courage??0)+
-    Number(Boolean(this._opts.asuraDieId))+Number(this._opts.fulminante)+Number(this._opts.companionHelp)+(this._opts.asuraDieId?0:Number(this._opts.extraKeep));
+    Number(Boolean(this._opts.asura))+Number(this._opts.fulminante)+Number(this._opts.companionHelp)+(this._opts.asura?0:Number(this._opts.extraKeep));
    try{spendActionResource(actor,cost,game.combat);}catch(error){plan.errors.push(error.message);}
    if(casting&&castingPending)plan.errors.push("Resolva primeiro a conjuração em preparação.");
    if(this._opts.equipmentId&&!die){plan.errors.push("Equipamento indisponível para esta ação.");plan.ok=false;}
    if(firearmError)plan.errors.push(firearmError);
    if(magic?.errors.length)plan.errors.push(...magic.errors);
-   if(this._opts.asuraDieId&&!asuraAvailable){plan.errors.push("Asura precisa de arma corpo a corpo ou mãos vazias.");plan.ok=false;}
+   if(this._opts.asura&&!asuraAvailable){plan.errors.push("Asura precisa de arma corpo a corpo ou mãos vazias.");plan.ok=false;}
    const targets=casting&&!actionType?[]:[...game.user.targets];
    let target=null,targetError="";
    if(targets.length===1){
@@ -438,7 +438,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const projectedCost=cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0);
    ctx.codex.prepare={
     fixedSources:this._opts.lightHands,baseName:sourceLabel(d.base.group,d.base.key,s),secondName:sourceLabel(d.second.group,d.second.key,s),stealthAvailable,stealthAttack:this._opts.stealthAttack,potionAvailable,potionResearch:this._opts.potionResearch,
-    asuraAvailable,asuraOptions:rawPlan.pool.map(x=>({id:x.id,label:sourceLabel(x.group,x.key,s)+" · d"+x.sides,selected:x.id===this._opts.asuraDieId})),
+    asuraAvailable,asuraActive:this._opts.asura,sphereCount:spheres.count,
     actionLabel:this._opts.lightHands?"Mãos Leves":actionType==="spell"?"Conjurar":actionType==="attack"?"Atacar":"Preparar teste",
     offensive:Boolean(actionType),lockedDiscipline:Boolean((actionType||casting)&&!attributesOnly),
     repeatedDiscipline:isRepeat(d),canRepeatDisc:(mode==="armas"||Boolean(this._opts.pairedItemId))&&canRepeatDiscipline(s,d.base,d.second)&&(!d.complement||isRepeat(d)),
@@ -453,7 +453,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
      value:JSON.stringify([row.id,row.type]),selected:projectile.shot?.itemId===row.id&&projectile.shot?.type===row.type})),
      canActivate:projectiles.some(row=>row.id===projectile.shot?.itemId&&row.type===projectile.shot?.type&&row.canActivate),
      activated:this._opts.activateProjectile}:null,
-    de:this._opts.de,manualDamage:this._opts.manualDamage,
+    de:this._opts.de,canDefer:actor.type==="character"&&!target&&!actionType&&!casting&&!this._opts.lightHands,deDeferred:this._opts.deDeferred,manualDamage:this._opts.manualDamage,
     baseOptions:selectionOptions(s,d,"base",Boolean(actionType)),secondOptions:selectionOptions(s,d,"second",Boolean(actionType)),
     complementOptions:this._opts.lightHands?[]:selectionOptions(s,d,"complement",Boolean(actionType)),
     situations:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
@@ -689,15 +689,16 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    this._opts[key]=el.type==="checkbox"?el.checked:el.type==="number"||key==="extraKeep"?Number(el.value):el.value;
    if(key==="step"&&this._opts.step&&this._opts.mode==="conjuracao")this._opts.stepDieId="attribute."+this._draft.second.key;
    if(key==="de")this._opts.de=Math.max(0,Math.min(30,Number(this._opts.de)||0));
-   if(key==="equipmentId"||(key==="step"&&!this._opts.step))this._opts.stepDieId="";
-   if(["equipmentId","stealthAttack"].includes(key))this._opts.asuraDieId="";
+   if(key==="asura"&&this._opts.asura)this._opts.extraKeep=false;
+   if(key==="equipmentId"||(key==="step"&&!this._opts.step)){this._opts.step=false;this._opts.stepDieId="";}
+   if(["equipmentId","stealthAttack"].includes(key)){this._opts.asura=false;this._opts.asuraDieId="";}
    if(key==="equipmentId"){this._opts.stealthAttack=false;this._opts.fulminante=false;this._opts.characteristic="";this._opts.pairedItemId="";this._opts.projectileId="";this._opts.projectileType="";this._opts.activateProjectile=false;}
    this.render();return;
   }
   if(el.dataset.rollSource&&this._draft.second&&!this._pending&&!this._editing&&!this._opts.lightHands){
    if(this._opts.mode==="conjuracao"&&el.dataset.rollSource==="second")return;
    const selection=changeRollSource(this.actor.system,this._draft,el.dataset.rollSource,el.value,Boolean(this._opts.actionType));
-   if(selection){this._draft=selection;this._opts.stepDieId="";this._opts.asuraDieId="";await this.render();}
+   if(selection){this._draft=selection;this._opts.step=false;this._opts.stepDieId="";this._opts.asura=false;this._opts.asuraDieId="";await this.render();}
    return;
   }
   if(el.dataset.pendingOption&&this._pending){
@@ -927,7 +928,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(this._opts.actionType){
    const slot=group==="attribute"?"second":"complement";
    const next=changeRollSource(system,d,slot,eq(d.complement,candidate)?"":group+":"+key,true);
-   if(next){this._draft=next;this._opts.stepDieId="";this._opts.asuraDieId="";return this.render();}
+   if(next){this._draft=next;this._opts.step=false;this._opts.stepDieId="";this._opts.asura=false;this._opts.asuraDieId="";return this.render();}
    return;
   }
   const present=[d.base,d.second,d.complement].filter(Boolean);
@@ -955,7 +956,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ui.notifications.info(d.complement?"Retire uma fonte para escolher outra.":"As duas fontes desta ação estão selecionadas.");
    return;
   }
-  this._opts.stepDieId="";
+  this._opts.step=false;this._opts.stepDieId="";this._opts.asura=false;
   if(!d.second)this._rollOpen=false;
   return this.render();
  }
@@ -969,7 +970,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    this._opts.mode="armas";
    this._opts.equipmentId="";
   }
-  this._opts.stepDieId="";
+  this._opts.step=false;this._opts.stepDieId="";this._opts.asura=false;
   return this.render();
  }
  static adjustGrade(_event,target){

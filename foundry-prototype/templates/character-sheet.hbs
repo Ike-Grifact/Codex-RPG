@@ -518,12 +518,9 @@
        {{#if codex.prepare.stealthAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="stealthAttack" {{#if codex.prepare.stealthAttack}}checked{{/if}}> Golpe Furtivo · +1 dado de arma</label>{{/if}}
        {{#if codex.prepare.potionAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="potionResearch" {{#if codex.prepare.potionResearch}}checked{{/if}}> Criar poção · Pesquisa Avançada (+1 Êxito)</label>{{/if}}
        {{#if codex.prepare.asuraAvailable}}
-       <label>Punho Supremo de Asura<select data-roll-option="asuraDieId">
-        <option value="">Sem Asura</option>
-        {{#each codex.prepare.asuraOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} → d20</option>{{/each}}
-       </select><small>5 esferas e 1 {{codex.resourceName}} ao finalizar.</small></label>
+       <label class="codex-check"><input type="checkbox" data-roll-option="asura" {{#if codex.prepare.asuraActive}}checked{{/if}}> Punho Supremo de Asura · {{codex.prepare.sphereCount}} esfera(s) · +1 mantido gratuito</label><small>Consome todas as esferas e 1 {{codex.resourceName}} de ativação ao finalizar (custo em revisão).</small>
        {{/if}}
-        {{#unless codex.prepare.hasTarget}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/unless}}
+        {{#unless codex.prepare.hasTarget}}{{#if codex.prepare.canDefer}}<label class="codex-check"><input type="checkbox" data-roll-option="deDeferred" {{#if codex.prepare.deDeferred}}checked{{/if}}> Comparar DE depois</label>{{#unless codex.prepare.deDeferred}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/unless}}{{else}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/if}}{{/unless}}
 
       </div>
       </details>
@@ -541,7 +538,7 @@
           {{/if}}
         </select></label>
         {{else}}
-        {{#unless codex.isAnimal}}<label class="codex-check"><input type="checkbox" data-roll-option="extraKeep" {{#if codex.prepare.extraKeep}}checked{{/if}}> Manter +1 dado por 1 {{codex.resourceName}}</label>{{/unless}}
+        {{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 dado mantido · Asura (gratuito)</span>{{else}}<label class="codex-check"><input type="checkbox" data-roll-option="extraKeep" {{#if codex.prepare.extraKeep}}checked{{/if}}> Manter +1 dado por 1 {{codex.resourceName}}</label>{{/if}}{{/unless}}
         {{/if}}
         {{#if codex.prepare.hasCombatSkill}}<label class="codex-check"><input type="checkbox" data-roll-option="combatBonus" {{#if codex.prepare.combatBonus}}checked{{/if}}> Perícia Combate: +1A (se pertinente)</label>{{/if}}
       </div>
@@ -617,6 +614,7 @@
         {{#if codex.pending.canBlockPiercing}}<label class="codex-check"><input type="checkbox" data-pending-option="piercingBlocked" {{#if codex.pending.piercingBlocked}}checked{{/if}}> Escudo levantado ou psíquico bloqueia Perfurante</label>{{/if}}
         {{/if}}
       </div></details>{{/if}}
+      {{#if codex.pending.summary.comparisonPending}}<p class="codex-tip">Resultado sem acerto ou falha. O Narrador compara a DE.</p>{{else}}{{#if codex.pending.hasTarget}}<p class="codex-tip">{{codex.pending.summary.outcome}} · Dano básico {{codex.pending.summary.damage}}</p>{{/if}}{{/if}}
       {{#if codex.pending.critical}}<p class="codex-tip">Crítico · {{codex.pending.critical}} dados máximos</p>{{/if}}
       {{#each codex.pending.errors}}<p class="codex-error">{{this}}</p>{{/each}}
       <div class="codex-actions codex-roll-footer"><button type="button" data-action="editKept" {{#unless codex.isOwner}}disabled{{/unless}}>Voltar aos dados</button><button type="button" class="codex-primary" data-action="finalizeRoll" {{#unless codex.pending.canFinalize}}disabled{{/unless}}>Finalizar ação</button></div>
