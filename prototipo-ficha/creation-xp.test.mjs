@@ -28,3 +28,12 @@ test("Assistente lê orçamento corrente da mesma constante do criador",()=>{
  assert.match(app,/xpCosts\(\)\.free\+'<\/strong> \/ '\+CREATE_BUDGET\.total/);
  assert.match(app,/x\.total\+' \/ '\+CREATE_BUDGET\.total/);
 });
+
+test("novo personagem com FOR 2 e VIG 2 começa com Vida 7/7 sem curar fichas concluídas",()=>{
+ const life=app.slice(app.indexOf("function companionLifeBonus("),app.indexOf("function lifeStage("));
+ const lock=app.slice(app.indexOf("function lockCreation("),app.indexOf("function xpStepCost("));
+ const state={attributes:{forca:2,vigor:2},race:"humano",life:4,creationLocked:false};
+ const run=new Function("state","hasStarterSources","xpCosts","raceChoicesComplete","dependentsValid","rawCreationCosts","unusedInitialXP",life+lock+";lockCreation();return state.life;");
+ const args=[()=>true,()=>({free:0}),()=>true,()=>false,()=>({attr:8,training:7,skills:0}),()=>0];
+ assert.equal(run(state,...args),7);state.life=4;assert.equal(run(state,...args),4);
+});

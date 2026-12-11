@@ -825,3 +825,6 @@ Fonte: decisões de 02/12 sobre especializações e esferas, SRD v0.150 (teto DE
 
 
 11/12/2026 — Rolador, ajuste de interface solicitado pelo autor: etapa de resolução usa SVGs oficiais de DE/Êxito/Antecipar/Temor, controles −/+ com saldo de Antecipar comum obtido de score(), limite de Temor e passagem única; rodapé compacto, foco preservado e adaptação móvel. Nenhuma fórmula de resolução ou custo alterado. Regressões de orçamento e fluxo real acrescentadas; CI deve confirmar o resultado.
+
+## 11/12/2026 — Ficha compacta e Vida inicial
+Pedido autoral: retirar elevação externa manual de Força, esconder Graus e marcadores de ordem em sessão, limitar identidade à coluna de Aptidões e subir recursos/ações, substituir exportar/importar por ícones, retirar exemplo, importação antiga e duplicação da interface. Mantidos handlers internos e formatos de dados; criação web preenche Vida máxima antes da conclusão (FOR2/VIG2: 7/7); fichas já concluídas mantêm Vida atual. Regras e fórmulas intactas. Versão de cache do CSS/JS alterada. Validação em navegador pendente.

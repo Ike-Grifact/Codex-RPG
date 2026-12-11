@@ -9,12 +9,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=20261209-weapon-skill">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261211-resolucao-runas">
+  <link rel="stylesheet" href="./styles.css?v=20261211-ficha-compacta-vida">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261211-resolucao-runas" defer></script>
+  <script src="./app.js?v=20261211-ficha-compacta-vida" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -49,11 +49,11 @@
       <a class="fp-secondary" href="#progressao" id="xp-shortcut">XP e evolução</a>
       <button type="button" class="fp-secondary fp-edit-toggle" id="edit-sheet" aria-pressed="false" hidden>Editar ficha</button>
       <span class="fp-status-pill"><span class="fp-dot"></span> Ficha unificada</span>
-      <button class="fp-secondary" id="demo-load" type="button">Carregar exemplo</button>
+      <button class="fp-secondary fp-obsolete-tool" id="demo-load" type="button" hidden tabindex="-1">Carregar exemplo</button>
       <button class="fp-secondary" id="send-to-conflito" type="button" hidden>Enviar NPC ao Conflito</button>
-      <button class="fp-secondary" id="export-json" type="button">Exportar ficha</button>
-      <button class="fp-secondary" id="import-trigger" type="button">Importar JSON</button>
-      <button class="fp-secondary" id="import-old-creator" type="button" hidden title="Recuperar ficha guardada no criador anterior">Importar ficha antiga</button>
+      <button class="fp-secondary fp-icon-tool" id="export-json" type="button" aria-label="Exportar ficha JSON" title="Exportar ficha JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m7.3 10.8 9.4-4.6M7.3 13.2l9.4 4.6"/></svg></button>
+      <button class="fp-secondary fp-icon-tool" id="import-trigger" type="button" aria-label="Importar ficha JSON" title="Importar ficha JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+      <button class="fp-secondary fp-obsolete-tool" id="import-old-creator" type="button" hidden tabindex="-1">Importar ficha antiga</button>
       <input id="import-json" type="file" accept=".json,application/json" hidden>
     </div>
   </div>
@@ -67,7 +67,7 @@
     <div class="fp-player-sheets-actions">
       <button type="button" class="fp-primary-btn" id="start-wizard" aria-haspopup="dialog">+ Novo personagem</button>
       <button type="button" class="fp-secondary" id="reset-builder" aria-haspopup="dialog">Reiniciar ficha</button>
-      <button type="button" class="fp-secondary" id="player-sheet-duplicate">Duplicar</button>
+      <button type="button" class="fp-secondary fp-obsolete-tool" id="player-sheet-duplicate" hidden tabindex="-1">Duplicar</button>
       <button type="button" class="fp-secondary fp-danger-button" id="player-sheet-delete" disabled>Excluir ficha</button>
     </div>
     <p class="fp-player-sheets-help" id="player-sheets-help">Cada personagem tem XP, raça, inventário, rolagens e progresso próprios. O salvamento é local neste navegador; use <strong>Exportar ficha</strong> para guardar cópias.</p>
@@ -104,7 +104,7 @@
       <div class="fp-identity-main">
         <div class="fp-identity-top"><span class="fp-overline">REGISTRO DE PERSONAGEM</span><span class="fp-portrait-hint">A imagem é salva apenas neste navegador</span></div>
         <div class="fp-name-row">
-          <label class="fp-field fp-field-hero"><span class="fp-session-name-label">Nome do personagem</span><input id="char-name" type="text" maxlength="70" placeholder="Seu Aprendiz"></label>
+          <label class="fp-field fp-field-hero"><span class="fp-session-name-label">Nome do personagem</span><input aria-label="Nome do personagem" id="char-name" type="text" maxlength="70" placeholder="Seu Aprendiz"></label>
           <label class="fp-field fp-level-field"><span>Nível</span><input id="char-level" type="number" min="1" max="20" value="1" readonly title="Alterar nível na área Evolução"></label>
         </div>
         <div class="fp-fields fp-fields-identity">
@@ -179,6 +179,7 @@
     </nav>
     <div class="fp-workspace">
       <div id="rpg-sheet-layout" class="fp-rpg-sheet-layout" hidden>
+        <div id="rpg-identity-slot" class="fp-rpg-identity-slot"></div>
         <div id="rpg-attribute-slot" class="fp-rpg-attribute-slot"></div>
         <div id="rpg-vitals-slot" class="fp-rpg-vitals-slot"></div>
         <div id="rpg-management-slot" class="fp-rpg-management-slot" hidden>

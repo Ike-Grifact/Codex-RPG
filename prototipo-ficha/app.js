@@ -2638,7 +2638,7 @@ function load(){
  }
  notifyNpcPreview();
  renderPlayerSheets();
- $("import-old-creator").hidden=!legacyAvailable;
+ if($("import-old-creator"))$("import-old-creator").hidden=!legacyAvailable;
  if(migrated||retiredSkillMigrated||racialGrantMigrated||racialElementMigrated){
   // Persistir mudanças somente quando a ficha realmente precisou ser corrigida,
   // evitando repetir remoção/aviso sem necessidade. XP é recontado nas compras.
@@ -3029,6 +3029,7 @@ function lockCreation(){
  if(!hasStarterSources()||xpCosts().free<0||!raceChoicesComplete()||dependentsValid(state))return null;
  const spent=rawCreationCosts(state);
  state.creationBudgetSnapshot={attr:spent.attr,training:spent.training,skills:spent.skills};
+ state.life=maxLife(state); // A criação começa saudável, com Vida máxima.
  state.creationLocked=true;
  if(!Array.isArray(state.memorizedElements))state.memorizedElements=[];
  return unusedInitialXP(state.creationBudgetSnapshot);
@@ -4342,6 +4343,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  const layout=$("rpg-sheet-layout");if(!layout)return;
  if(!active){restoreRpgComponents();layout.hidden=true;document.body.classList.remove("fp-rpg-layout","fp-rpg-spells","fp-rpg-skills");$("rpg-identity-utilities").hidden=true;$("rpg-gene-evolution").hidden=true;return;}
  const moves=[
+  [document.querySelector(".fp-identity"),"rpg-identity-slot"],
   [$("attribute-list").closest(".fp-source-panel"),"rpg-attribute-slot"],
   [$("practice-list").closest(".fp-source-panel"),"rpg-practice-slot"],
   [$("knowledge-list").closest(".fp-source-panel"),"rpg-knowledge-slot"],
@@ -5667,7 +5669,7 @@ function renderSmallCompanion(){
 }
 function renderVitals(){
  const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Limite: 5 Coragens por rolagem";
- const lifeMaxValue=maxLife();state.life=clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
+ const lifeMaxValue=maxLife();state.life=!state.creationLocked&&!NPC_MODE?lifeMaxValue:clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
  $("life-text").textContent=state.life+" / "+lifeMaxValue;
  $("courage-text").textContent=state.courage+" / "+maxCourage();
  const defense=defensePresentation();
@@ -5828,7 +5830,7 @@ function renderSources(){
    const band=editMode?racialXpBand(group,id):"normal";
    return '<div class="fp-source-item '+(isBase?"fp-is-base":isAttr?"fp-is-attr":isThird?"fp-is-third":"")+(compact?' fp-session-source':'')+(elevated?' fp-source-elevated':'')+(band==="normal"?"":" is-xp-"+band)+'">'+
     '<button type="button" class="fp-source-pick" data-action="source" data-group="'+group+'" data-key="'+id+'" aria-pressed="'+!!flag+'" aria-label="'+esc(title+(flag?" · "+flag:""))+'" title="'+esc(editMode?title+" · modo edição":title+(flag?" · "+flag:" · selecionar"))+'" '+(state.pending||editMode?"disabled":"")+'>'+
-    '<span class="fp-src-title"><span>'+esc(short)+'</span>'+(flag?'<span class="fp-flag">'+(compact&&group==="attr"?(isThird?"COMP.":"ATR."):flag)+'</span>':"")+'</span>'+
+    '<span class="fp-src-title"><span>'+esc(short)+'</span>'+(!compact&&flag?'<span class="fp-flag">'+flag+'</span>':"")+'</span>'+
     (editMode?racialXpMarker(group,id):"")+
     '<span class="fp-dice-list'+(compact?' fp-compact-dice':'')+'" data-source-dice="'+esc(key(source))+'">'+(compact?compactSourceDice(dice):dice.map(n=>'<span class="fp-die-badge fp-die-d'+n+'">'+dieIcon(n)+'<span>d'+n+'</span></span>').join(""))+'</span></button>'+
     (canEdit?'<div class="fp-grade-controls"><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="1" aria-label="Aumentar grau de '+esc(title)+'" '+(!canRaise||state.pending?"disabled":"")+'>+</button>'+
@@ -6188,8 +6190,7 @@ function renderComposer(){
  const asuraControls=ownsSkill("invocar-esfera-espiritual")&&isShared&&draft.mode==="armas"&&!draft.maosLeves&&!throwingShield?
   '<label class="fp-checkline full"><input type="checkbox" data-option="asura"'+(draft.asura?' checked':'')+((sphereCount()<1||state.courage<1||state.spiritualSpheres.createdThisRound>0||draft.sphereShot)&&!draft.asura?' disabled':'')+'> Punho Supremo de Asura: todas as esferas + 1 Coragem de ativação; +1 dado mantido automaticamente, sem custo de retenção.</label>'+
   (ownsSkill("disparo-esferas-espirituais")?'<label class="fp-checkline full"><input type="checkbox" data-option="sphereShot"'+(draft.sphereShot?' checked':'')+((sphereCount()<1||draft.asura)&&!draft.sphereShot?' disabled':'')+'> Disparo de Esferas Espirituais: todas as esferas, longo alcance e +1 dado mantido automaticamente, sem custo de retenção.</label>':""):"";
- const strengthBlessingControl=[draft.base,draft.attribute,draft.third].some(s=>s?.group==="attr"&&s.key==="forca")?
-  '<label class="fp-form-field full">Elevação externa de Força (Graus) <input type="number" min="0" max="11" data-option="strengthBlessing" value="'+Number(draft.strengthBlessing||0)+'"></label>':"";
+ // Elevação externa continua disponível via efeitos normais, sem campo manual de preparação.
  const fulminanteSkills=[
   ["golpe-fulminante","Golpe Fulminante"],["disparo-fulminante","Disparo Fulminante"]
  ].filter(([id])=>ownsSkill(id));
@@ -6204,7 +6205,7 @@ function renderComposer(){
   ': 1 Coragem neste turno, +1A; serpente envenena alvo em Sangramento (estado manual)</label>':"";
  // Os atalhos selecionam pelos mesmos campos e eventos do compositor; não repetimos a interface de ativação.
  const quickInputs='<div hidden aria-hidden="true">'+fulminanteControls+companionControl+asuraControls+potionCheckbox+stealthCheckbox+shieldRaiseChoice+'</div>';
- const checks=thrownControl+strengthBlessingControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':viewMode==="sheet"?"":'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
+ const checks=thrownControl+(isSpiritualStrike(draft)?'<p class="fp-alert"><strong>Retenção espiritual automática:</strong> +1 dado mantido sem gastar Coragem (até '+strikeKeepLimit(draft)+' dados).</p>':viewMode==="sheet"?"":'<label class="fp-checkline full fp-courage-choice"><input type="checkbox" data-option="extraKeep"'+(draft.extraKeep?" checked":"")+'><span><strong>Manter +1 dado</strong><small>Aumenta a retenção desta rolagem.</small></span><span class="fp-roll-cost">'+codexIcon("status-coragem")+'<b>1</b></span></label>')+
 
  (throwingShield?"":'<label class="fp-checkline full" title="Compare o ataque com a armadura ou porte do alvo, quando pertinente."><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'><span><strong>Afinidade de peso</strong></span></label>')+
  (canTrevas?'<label class="fp-checkline full"><input type="checkbox" data-option="trevas"'+(draft.trevas?" checked":"")+'> Usar técnica de Trevas (+2P antes da DE; 1 Coragem no acerto)</label>':"")+
@@ -6221,7 +6222,7 @@ function renderComposer(){
  (compactPlayer&&state.personalSituation&&state.personalSituation!=="normal"?'<p class="fp-caption full">Estado pessoal: '+esc(SITUATIONS[state.personalSituation]?.[0]||"Normal")+' · registro separado; considere na resolução com o Narrador.</p>':"")+
  (!compactPlayer&&draft.weightEnabled?'<label class="fp-form-field">Peso tático do ataque '+select("attackWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.attackWeight)+'</label><label class="fp-form-field">Armadura do alvo humanoide (ou porte de criatura) '+select("targetWeight",weight,draft.targetWeight)+'</label>':"")+
  removalHint+'</div>'+(!compactPlayer&&checks?'<details class="fp-roll-extras fp-roll-extras-visible" data-roll-extras aria-label="Modificadores adicionais"'+(modifiersOpen||draft.weightEnabled||draft.strengthBlessing||draft.attackThrown||isSpiritualStrike(draft)?' open':'')+'><summary>Modificadores adicionais</summary><div class="fp-form-grid">'+checks+'</div></details>':"");
- if(compactPlayer&&contextual){const content=shotFields+thrownControl+strengthBlessingControl;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
+ if(compactPlayer&&contextual){const content=shotFields+thrownControl;contextual.hidden=!content;contextual.innerHTML=content?'<div class="fp-form-grid">'+content+'</div>':"";}
  const weaponEffectMarkup=compactPlayer&&draft.mode==="armas"&&selectedItem?.type==="arma"&&!projectileFamily(selectedItem)&&!draft.shieldRaise&&!draft.shieldThrowId&&draft.characteristic?'<div class="fp-weapon-effect-summary"><strong>Efeito declarado: '+esc(draft.characteristic)+'</strong><small>'+weaponCharacteristicCost()+' Coragem · ativado em Perícias ativas</small></div>':"";
 
  const elevated=previewElevationSource(draft.step?draft.stepSourceId:"");
@@ -8226,7 +8227,7 @@ function bind(){
   if(!NPC_MODE){$("rpg-gene-evolution").open=true;renderGenetic();}
   toast(editMode?(NPC_MODE?"Edição ativa: use + ou − para ajustar graus e XP.":"Revisão de playtest ativa: use os nós do Codex Genético e confirme os ajustes."):"Revisão concluída.");
  });
- $("demo-load").addEventListener("click",()=>{
+ $("demo-load")?.addEventListener("click",()=>{
   if(NPC_MODE){
    if(!confirm("Substituir a ficha NPC pelo exemplo?"))return;
    state=demo();resetPlayerView({version:4,step:4,reached:4});render();save();return;
@@ -8281,7 +8282,7 @@ function bind(){
  }
  $("export-json").addEventListener("click",download);
  $("import-trigger").addEventListener("click",()=>$("import-json").click());
- $("import-old-creator").addEventListener("click",()=>{
+ $("import-old-creator")?.addEventListener("click",()=>{
   let raw;
   try{raw=localStorage.getItem(OLD_SAVE_KEY);}catch(e){}
   if(!raw){toast("Nenhuma ficha do criador anterior encontrada neste navegador.");return;}
