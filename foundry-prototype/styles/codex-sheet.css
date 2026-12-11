@@ -1615,13 +1615,17 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
 .codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital-minus{grid-column:1}
 .codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital-plus{grid-column:3}
 
-/* Retrato retangular em desktop, com três Atributos por linha ao lado. */
+/* Retrato vertical ao lado da identificação e dos Atributos em sessão desktop. */
 @container(min-width:900px){
- .codex-character-sheet .codex-sheet.is-play-mode .codex-hero:not(:has(>.codex-portrait-column)){grid-template-columns:minmax(0,1fr)}
- .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px;align-items:stretch}
- .codex-character-sheet .codex-sheet.is-play-mode .codex-attribute-deck>.codex-portrait-column{display:flex;width:100%;min-width:0;justify-content:center;align-items:stretch}
- .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:3/4;border-radius:9px;align-self:center;max-width:180px;overflow:hidden}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-areas:"portrait identity" "portrait attributes";gap:6px;align-items:start}
+ .codex-character-sheet .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero{display:contents}
+ .codex-character-sheet .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero>.codex-portrait-column{grid-area:portrait;display:flex;width:100%;min-width:0;justify-content:center;align-items:flex-start}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:3/4;border-radius:9px;max-width:180px;overflow:hidden}
  .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait img{height:100%;width:100%;object-fit:cover}
- .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column) .codex-attributes{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:100%}
- .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column) .codex-source.is-playing,.codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column) .codex-source-pick{min-height:76px;height:100%}
+ .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero>.codex-identity{grid-area:identity;grid-template-columns:minmax(0,1fr);min-width:0;padding:8px 10px;background:var(--cx-panel);border:1px solid var(--cx-line);border-radius:9px}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand{flex-wrap:wrap;min-width:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand h2{overflow-wrap:anywhere}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-header-utilities{justify-content:flex-start;flex-wrap:wrap}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-attributes{grid-area:attributes;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-source.is-playing,.codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-source-pick{min-height:76px;height:100%}
 }

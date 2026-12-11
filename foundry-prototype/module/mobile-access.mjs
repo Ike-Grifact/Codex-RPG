@@ -129,12 +129,13 @@ export function arrangeSessionHeader(root,compact){
  }
 }
 
-// O retrato original permanece editável no cabeçalho; em sessão desktop ocupa a faixa dos Atributos.
+// Move o cabeçalho inteiro para manter o retrato ao lado da identidade e dos Atributos.
 export function arrangeSessionPortrait(root,compact){
- const portrait=root.querySelector(".codex-portrait-column"),hero=root.querySelector(".codex-hero"),attrs=root.querySelector(".codex-attribute-deck");
- if(!portrait||!hero||!attrs)return;
- const target=compact?hero:attrs;
- if(portrait.parentElement!==target)target.prepend(portrait);
+ const hero=root.querySelector(".codex-hero"),attrs=root.querySelector(".codex-attribute-deck"),top=root.querySelector(".codex-session-top");
+ if(!hero||!attrs||!top)return;
+ if(compact){
+  if(hero.parentElement!==root)root.insertBefore(hero,top);
+ }else if(hero.parentElement!==attrs)attrs.prepend(hero);
 }
 
 // Identifica somente o aviso de dimensões mínimas do núcleo, não erros genéricos.

@@ -173,3 +173,5 @@ Substitui a escolha antecipada da característica na interface Foundry: marcar P
 11/12/2026 — Revisão da 0.2.1.65: teste de autoridade para seleção após acerto, remoção de guia redundante e densidade do topo desktop; botões de recurso passam a ocupar trilhas próprias. Retrato ampliado e ajuste visual do site ainda pendentes; não publicados na main.
 
 11/12/2026 — Retrato retangular de sessão desktop: coluna à esquerda dos Atributos, 3 + 3 na direita, altura aproveitada pelo portrait, retorna ao cabeçalho em modo mobile ou edição. Não duplica o elemento, preserva imagem e edição. Decisão de implementação: não reduzir os alvos de toque mobile nem alterar a disposição de navegação aprovada. Ajustes do site em branch independente.
+
+11/12/2026 — Correção autoral: identificação ao lado do retrato vertical no desktop, com Atributos 3+3 abaixo da identificação. Cabeçalho movido como unidade, sem duplicação; mobile e edição preservam posição anterior. Alteração na branch de playtest, sem novo pacote publicado. Teste de reordenação atualizado; validação visual pendente.

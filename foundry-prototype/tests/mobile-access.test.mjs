@@ -39,9 +39,15 @@ test("oculta apenas o aviso de resolução mínima e conserva demais erros",()=>
  assert.equal(isSmallScreenNotice("Foundry Virtual Tabletop requires a usable window dimensions of 1024px by 768px or greater."),false);
 });
 
-test("retrato vai para os Atributos no desktop e retorna ao cabeçalho no mobile",()=>{
- const hero={prepend(x){x.parentElement=this;}},attrs={prepend(x){x.parentElement=this;}},portrait={parentElement:hero};
- const root={querySelector:s=>({".codex-portrait-column":portrait,".codex-hero":hero,".codex-attribute-deck":attrs})[s]};
- arrangeSessionPortrait(root,false);assert.equal(portrait.parentElement,attrs);
- arrangeSessionPortrait(root,true);assert.equal(portrait.parentElement,hero);
+test("desktop reúne retrato e identidade à esquerda dos recursos; mobile restaura cabeçalho sem duplicação",()=>{
+ const node=id=>({id,parentElement:null,children:[]});
+ const root=node("root"),hero=node("hero"),portrait=node("portrait"),identity=node("identity"),top=node("top"),attrs=node("attrs");
+ function move(parent,item,before=null){if(item.parentElement)item.parentElement.children=item.parentElement.children.filter(x=>x!==item);item.parentElement=parent;const i=before?parent.children.indexOf(before):0;parent.children.splice(i,0,item);}
+ attrs.prepend=x=>move(attrs,x);root.insertBefore=(x,y)=>move(root,x,y);
+ move(root,top);move(root,hero,top);move(top,attrs);move(hero,identity);move(hero,portrait);
+ root.querySelector=s=>({".codex-hero":hero,".codex-attribute-deck":attrs,".codex-session-top":top})[s];
+ arrangeSessionPortrait(root,false);assert.equal(hero.parentElement,attrs);assert.equal(portrait.parentElement,hero);assert.equal(identity.parentElement,hero);
+ arrangeSessionPortrait(root,false);assert.deepEqual(attrs.children,[hero]);
+ arrangeSessionPortrait(root,true);assert.deepEqual(root.children,[hero,top]);assert.deepEqual(hero.children,[portrait,identity]);assert.equal(attrs.children.length,0);
+ arrangeSessionPortrait(root,true);assert.deepEqual(root.children,[hero,top]);
 });
