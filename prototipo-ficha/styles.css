@@ -3600,3 +3600,13 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content p{margin:0 0 6px}
 .fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;grid-auto-rows:1fr}
 @media(max-width:620px){.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>summary{min-width:40px;min-height:40px}.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content{max-height:min(220px,45dvh)}}
+
+/* 11/12/2026 — sessão exibe os dados; Graus ficam na progressão. */
+.fp-rpg-layout #attribute-list .fp-session-source:not(:has(.fp-source-elevate)){min-height:78px;grid-template-rows:minmax(0,1fr)}
+.fp-rpg-layout #attribute-list .fp-session-source>.fp-source-pick{min-height:74px;justify-content:center}
+.fp-rpg-layout #attribute-list .fp-session-source:has(.fp-source-elevate)>.fp-source-elevate{grid-column:1;justify-self:end}
+.fp-rpg-layout #practice-list .fp-session-source:not(:has(.fp-source-elevate)),.fp-rpg-layout #knowledge-list .fp-session-source:not(:has(.fp-source-elevate)){grid-template-columns:minmax(0,1fr)}
+.fp-rpg-layout #practice-list .fp-session-source:has(.fp-source-elevate),.fp-rpg-layout #knowledge-list .fp-session-source:has(.fp-source-elevate){grid-template-columns:minmax(0,1fr) auto}
+.fp-rpg-layout .fp-session-source{position:relative}
+.fp-rpg-layout .fp-session-effect{position:absolute;right:3px;top:3px;color:var(--fp-gold);font-size:11px;line-height:1;pointer-events:none}
+.fp-rpg-layout :is(#practice-list,#knowledge-list) .fp-session-effect{right:auto;left:3px;top:1px;font-size:9px}

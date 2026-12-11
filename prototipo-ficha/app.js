@@ -5831,7 +5831,7 @@ function renderSources(){
     (editMode?racialXpMarker(group,id):"")+
     '<span class="fp-dice-list'+(compact?' fp-compact-dice':'')+'" data-source-dice="'+esc(key(source))+'">'+(compact?compactSourceDice(dice):dice.map(n=>'<span class="fp-die-badge fp-die-d'+n+'">'+dieIcon(n)+'<span>d'+n+'</span></span>').join(""))+'</span></button>'+
     (canEdit?'<div class="fp-grade-controls"><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="1" aria-label="Aumentar grau de '+esc(title)+'" '+(!canRaise||state.pending?"disabled":"")+'>+</button>'+
-    '<b>'+g+'</b><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="-1" aria-label="Reduzir grau de '+esc(title)+'" '+(!canReduce?"disabled":"")+'>−</button><small class="fp-xp-step-cost">'+(g<6?'+'+nextCost+' XP':'MAX')+'</small></div>':gradeMarkup+directElevation)+'</div>';
+    '<b>'+g+'</b><button type="button" data-action="grade" data-group="'+group+'" data-key="'+id+'" data-delta="-1" aria-label="Reduzir grau de '+esc(title)+'" '+(!canReduce?"disabled":"")+'>−</button><small class="fp-xp-step-cost">'+(g<6?'+'+nextCost+' XP':'MAX')+'</small></div>':((compact?(shown!==g?'<span class="fp-session-effect" title="Aptidão temporariamente modificada" aria-label="Aptidão temporariamente modificada">↕</span>':''):gradeMarkup)+directElevation))+'</div>';
   }).join("");
   $({know:"knowledge-list",attr:"attribute-list",practice:"practice-list"}[group]).innerHTML=html;
  }
