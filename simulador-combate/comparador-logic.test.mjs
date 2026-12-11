@@ -18,36 +18,28 @@ const armor=()=>normalizeCombatant({
  pavorLocal:1,courage:10},"inimigos");
 
 test("Cinco Êxitos contra alvo sem armadura: exatamente 2 Vida (não +2 Integridade)",()=>{
- const result=lifeAtFive({success:true,e:5,p:0},bare());
+ const result=lifeAtFive({success:true,e:5,p:0,damage:5},bare());
  assert.equal(result.eligible,true);
  assert.equal(result.damage,2);
- const mixed=lifeAtFive({success:true,e:3,p:2},bare());
- assert.equal(mixed.damage,2);
- assert.equal(lifeAtFive({success:true,e:0,p:5},bare()).damage,2,
-  "Pavor válido é equivalente na contagem de cinco pontos");
- assert.equal(lifeAtFive({success:false,e:5,p:0},bare()).damage,0,
+ const mixed=lifeAtFive({success:true,e:3,p:2,damage:3},bare());
+ assert.equal(mixed.damage,1,"Temor pode compor a DE sem produzir dano de Vida convencional");
+ assert.equal(lifeAtFive({success:true,e:0,p:5,damage:0},bare()).damage,0);
+ assert.equal(lifeAtFive({success:false,e:5,p:0,damage:5},bare()).damage,0,
   "Falha contra DE maior não causa Vida");
 });
 
-test("Armadura equipada impede os 2 Vida diretos por patamar de cinco",()=>{
- const target=armor(),def=defense(target),source=bare();
- assert.equal(armorOf(target).integrity,1);
- assert.equal(def,3,"DE natural 2 + piso((1+1)/2); armadura Leve 0");
- const actual=lifeAtFive({success:true,e:5,p:0},target);
- assert.equal(actual.eligible,false);assert.equal(actual.damage,0);
- const hit=updateResource(target,"a","integridade",-2);
- assert.equal(hit.ok,true);
- assert.equal(hit.actor.items[0].integrity,0);
- assert.equal(hit.actor.life,target.life,"a redução de Integridade não retira Vida");
- assert.equal(lifeAtFive({success:true,e:5,p:0},hit.actor).damage,0,
-  "Integridade zerada não equivale a retirar armadura automaticamente");
- assert.equal(source.life,bare().life);
+test("Dano abate Integridade antes de converter excedente em Vida",()=>{
+ const target=armor(),remaining=armorOf(target).integrity;
+ assert.ok(remaining>0);
+ assert.equal(lifeAtFive({success:true,damage:remaining},target).damage,0);
+ assert.equal(lifeAtFive({success:true,damage:remaining+4},target).damage,1);
+ assert.equal(lifeAtFive({success:true,damage:remaining+5},target).damage,2);
+ const hit=updateResource(target,"a","integridade",-remaining);
+ assert.equal(hit.ok,true);assert.equal(hit.actor.items[0].integrity,0);assert.equal(hit.actor.life,target.life);
+ assert.equal(lifeAtFive({success:true,damage:5},hit.actor).damage,2);
 });
-
-test("Dano abaixo de cinco E+P sem armadura permanece explicitamente pendente",()=>{
- const low=lifeAtFive({success:true,e:3,p:1},bare());
- assert.equal(low.eligible,false);
- assert.equal(low.damage,null);
+test("Escala vigente de dano excedente à Vida",()=>{
+ for(const [damage,life] of [[0,0],[1,1],[4,1],[5,2],[8,2],[9,3],[17,3],[18,6]])assert.equal(lifeAtFive({success:true,damage},bare()).damage,life);
 });
 
 test("Peso tático usa armadura equipada, não peso total do inventário",()=>{
@@ -443,7 +435,7 @@ test("Manejo Perfeito substitui +1A e Golpe Certo totaliza +2E sem duplicação"
  const medium=normalizeCombatant({kind:"humanoide",items:[
   {id:"m",kind:"armor",name:"Armadura Média",category:"medio",equipped:true}]},"inimigos");
  const attacker=normalizeCombatant({kind:"humanoide",attributes:{destreza:2},
-  practices:{armas_conjuracao:3},skills:["manejo-perfeito","disciplina-avancada","armas-leves"]});
+  practices:{armas_conjuracao:3},skills:["manejo-perfeito","disciplina-avancada","armas-leves","maestria-cajados"]});
  const affinity=weightAffinity(weapon,medium,attacker);
  assert.equal(affinity.delta,1,"Afinidade concede +1A antes do Manejo");
  const defaults={mode:"armas",baseKey:"armas_conjuracao"};
@@ -460,6 +452,7 @@ test("Manejo Perfeito substitui +1A e Golpe Certo totaliza +2E sem duplicação"
  assert.equal(manejoPerfeitoBonus(attacker,weapon,affinity,{...defaults,situation:"absoluta",thrown:true}).active,false);
  assert.equal(manejoPerfeitoBonus({...attacker,practices:{armas_conjuracao:2}},weapon,affinity,defaults).active,false);
  assert.equal(manejoPerfeitoBonus({...attacker,skills:["manejo-perfeito"]},weapon,affinity,defaults).active,false);
+ assert.equal(manejoPerfeitoBonus({...attacker,skills:attacker.skills.filter(id=>id!=="maestria-cajados")},weapon,affinity,defaults).active,false,"Exige uma especialização adquirida e válida");
  assert.equal(manejoPerfeitoBonus(attacker,weapon,{status:"known",delta:0},defaults).active,false);
  assert.equal(manejoPerfeitoBonus(attacker,{...weapon,equipped:false},affinity,defaults).active,false);
 });
@@ -590,17 +583,18 @@ test("Propriedades do catálogo sobrevivem à importação de arma sem lista no 
 test("Especialização em Armas de Punho: compra separada da ativação, acerto e crítico",()=>{
  const weapon={id:"p",kind:"weapon",name:"Soqueira",category:"leve",equipped:true,
   properties:["Cortante","Perfurante","Contundente"]};
- const base={skills:["maestria-punhos"],attributes:{forca:1,agilidade:1,destreza:1,vigor:1},
-  practices:{armas_conjuracao:0}};
+ const base={skills:["maestria-punhos","armas-leves"],attributes:{forca:1,agilidade:1,destreza:1,vigor:1},
+  practices:{armas_conjuracao:1}};
  assert.equal(weaponMasteryFor(weapon),"maestria-punhos");
  assert.equal(weaponMasteryFor({...weapon,name:"Soco inglês"}),"maestria-punhos");
  assert.equal(weaponMasteryFor({...weapon,name:"Manopla"}),"maestria-punhos");
- assert.equal(canUseWeaponMastery(base,"maestria-punhos"),true,"Requisito de compra não exige Pugilismo");
+ assert.equal(canUseWeaponMastery(base,"maestria-punhos"),true,"Compra exige Perícia de peso, não Pugilismo");
+ assert.equal(canUseWeaponMastery({...base,skills:["maestria-punhos"]},"maestria-punhos"),false);
  assert.equal(planWeaponEffects(base,weapon,["Cortante"],{success:true}).ok,false,"Pugilismo exigido na ativação");
- const ready={...base,skills:["maestria-punhos","pugilismo"],
+ const ready={...base,skills:["maestria-punhos","armas-leves","pugilismo"],
   attributes:{...base.attributes,forca:2},practices:{armas_conjuracao:1}};
  assert.equal(planWeaponEffects({...ready,practices:{armas_conjuracao:0}},weapon,["Cortante"],{success:true}).ok,false,"Disciplina 1 ativa Pugilismo");
- assert.equal(planWeaponEffects({...base,skills:["maestria-punhos","pugilismo"]},weapon,["Cortante"],{success:true}).ok,false,"Força 2 ativa Pugilismo");
+ assert.equal(planWeaponEffects({...base,skills:["maestria-punhos","armas-leves","pugilismo"]},weapon,["Cortante"],{success:true}).ok,false,"Força 2 ativa Pugilismo");
  assert.equal(planWeaponEffects(ready,weapon,["Cortante"],{success:true}).cost,0);
  assert.equal(planWeaponEffects(ready,weapon,["Cortante","Perfurante"],{success:true,critical:2}).cost,1);
  assert.equal(planWeaponEffects(ready,weapon,["Cortante","Perfurante","Contundente"],{success:true,critical:2}).cost,2);
@@ -624,7 +618,8 @@ test("Especialização unificada e migração dos IDs legados de Martelos/Maças
   assert.equal(weaponMasteryFor(weapon),"maestria-martelos");
   assert.equal(planWeaponEffects(normalized,weapon,["Cortante"],{success:true}).cost,0);
  }
- assert.equal(canUseWeaponMastery({...legacy,skills:["maestria-macas"]},"maestria-martelos"),true);
+ assert.equal(canUseWeaponMastery({...legacy,skills:["maestria-macas","armas-leves"]},"maestria-martelos"),true);
+ assert.equal(canUseWeaponMastery({...legacy,skills:["maestria-macas"]},"maestria-martelos"),false);
  assert.deepEqual(normalizeCombatant({...legacy,skills:["maestria-macas"]}).skills,["maestria-martelos"]);
 });
 
@@ -682,12 +677,12 @@ test("Matriz de saque por posição e Saque Rápido: todos os casos",()=>{
  }
 });
 
-test("Declaração de quatro Coragens: débito bruto antes dos dados, teto e saldo",()=>{const c={courage:8,courageRoundSpent:0};const p=planCourageDeclaration(c,{activations:[{cost:1},{cost:1}],weaponCost:1,extraKeep:true});assert.equal(p.ok,true);assert.equal(p.total,4);assert.equal(p.actor.courage,4);assert.equal(p.actor.courageRoundSpent,4);assert.equal(c.courage,8);assert.equal(planCourageDeclaration({...p.actor,courage:6},{weaponCost:2}).ok,false);assert.equal(planCourageDeclaration({...c,courage:3},{activations:[{cost:4}]}).ok,false);});
+test("Declaração de quatro Coragens: débito bruto antes dos dados, teto e saldo",()=>{const c={courage:8,courageRoundSpent:0};const p=planCourageDeclaration(c,{activations:[{cost:1},{cost:1}],weaponCost:1,extraKeep:true});assert.equal(p.ok,true);assert.equal(p.total,4);assert.equal(p.actor.courage,4);assert.equal(p.actor.courageRoundSpent,0);assert.equal(p.actor.courageLastRollSpent,4);assert.equal(c.courage,8);assert.equal(planCourageDeclaration({...p.actor,courage:6},{weaponCost:2}).ok,true);assert.equal(planCourageDeclaration({...p.actor,courage:6},{weaponCost:6}).ok,false);assert.equal(planCourageDeclaration({...c,courage:3},{activations:[{cost:4}]}).ok,false);});
 test("Característica adicional paga não é ativada em acerto comum nem reembolsada",()=>{const c=normalizeCombatant({skills:["armas-medias"],attributes:{forca:2},practices:{armas_conjuracao:2}});const w={kind:"weapon",name:"Espada Longa",category:"medio",equipped:true,properties:["Cortante","Perfurante"]};const choices=["Cortante","Perfurante"],d=declareWeaponEffects(c,w,choices);assert.equal(d.ok,true);assert.equal(d.cost,2);const normal=resolveDeclaredWeaponEffects(c,w,choices,d,{success:true});assert.deepEqual(normal.active,["Cortante"]);assert.equal(normal.cost,2);assert.deepEqual(resolveDeclaredWeaponEffects(c,w,choices,d,{success:false}).active,[]);assert.equal(resolveDeclaredWeaponEffects(c,w,choices,d,{success:true,critical:2}).active.length,2);});
 
 test("Golpe Fulminante exige Armas Leves, Médias, Pesadas ou Pugilismo além dos graus",()=>{const a=normalizeCombatant({attributes:{forca:2},practices:{armas_conjuracao:2},skills:["golpe-fulminante","maestria-manejo-duplo"]});assert.equal(selectedActiveSkill(a,"golpe-fulminante"),null);for(const id of ["armas-leves","armas-medias","armas-pesadas","pugilismo"])assert.ok(selectedActiveSkill({...a,skills:["golpe-fulminante",id]},"golpe-fulminante"));});
 
-test("Golpe Colossal: +1E por recurso, dois alvos adicionais por recurso e DE somada",()=>{const a=normalizeCombatant({id:"a",kind:"humanoide",side:"jogadores",attributes:{agilidade:1,destreza:1},practices:{armas_conjuracao:2},skills:["espalhar-golpe","golpe-fulminante"]},"jogadores");const targets=Array.from({length:5},(_,i)=>normalizeCombatant({id:"t"+i,name:"Alvo "+i,kind:"humanoide",attributes:{agilidade:1,destreza:1}},"inimigos"));const roster=[a,...targets];const ids=targets.slice(1).map(x=>x.id);assert.equal(planColossalTargets(a,targets[0],roster,ids,1).ok,false);const plan=planColossalTargets(a,targets[0],roster,ids,2);assert.equal(plan.ok,true);assert.equal(plan.bonusE,2);assert.equal(plan.targets.length,4);assert.equal(planColossalTargets(a,targets[0],roster,[targets[0].id],1).ok,false);assert.equal(planColossalTargets(a,targets[0],roster,[ids[0],ids[0]],1).ok,false);const defs=[{id:"b",de:2},{id:"c",de:3}];const result={e:5,p:2,critical:0,success:true};assert.deepEqual(colossalOutcomes(result,defs,2).map(x=>[x.success,x.integrityDamage,x.totalDE]),[[true,2,7],[true,2,7]]);assert.deepEqual(colossalOutcomes({...result,p:1},defs,2).map(x=>x.success),[false,false]);assert.equal(colossalOutcomes({...result,critical:4},defs,2)[0].integrityDamage,5);});
+test("Golpe Colossal: +1E por recurso, dois alvos adicionais por recurso e DE somada",()=>{const a=normalizeCombatant({id:"a",kind:"humanoide",side:"jogadores",attributes:{agilidade:1,destreza:1},practices:{armas_conjuracao:2},skills:["espalhar-golpe","golpe-fulminante"]},"jogadores");const targets=Array.from({length:5},(_,i)=>normalizeCombatant({id:"t"+i,name:"Alvo "+i,kind:"humanoide",attributes:{agilidade:1,destreza:1}},"inimigos"));const roster=[a,...targets];const ids=targets.slice(1).map(x=>x.id);assert.equal(planColossalTargets(a,targets[0],roster,ids,1).ok,false);const plan=planColossalTargets(a,targets[0],roster,ids,2);assert.equal(plan.ok,true);assert.equal(plan.bonusE,2);assert.equal(plan.targets.length,4);assert.equal(planColossalTargets(a,targets[0],roster,[targets[0].id],1).ok,false);assert.equal(planColossalTargets(a,targets[0],roster,[ids[0],ids[0]],1).ok,false);const defs=[{id:"b",de:2},{id:"c",de:3}];const result={e:5,p:2,critical:0,success:true};assert.deepEqual(colossalOutcomes(result,defs,2).map(x=>[x.success,x.integrityDamage,x.totalDE]),[[true,2,4],[true,2,7]]);assert.deepEqual(colossalOutcomes({...result,p:1},defs,2).map(x=>x.success),[true,false]);assert.equal(colossalOutcomes({...result,critical:4},defs,2)[0].integrityDamage,5);});
 
 test("Golpe Colossal: DE principal 2 + adicional 2, Pavor conta para acerto mas não dano",()=>{const targets=[{id:"b",de:2}];for(const [e,p,success,extra] of [[3,0,true,false],[2,2,true,true],[1,0,false,false],[0,4,true,true]]){const outcome=colossalOutcomes({e,p,critical:0,success},targets,2)[0];assert.equal(outcome.success,extra);assert.equal(outcome.totalDE,4);assert.equal(outcome.damageP,0);assert.equal(outcome.integrityDamage,extra?Math.floor(e/2):0);}assert.equal(colossalOutcomes({e:9,p:0,critical:0,success:false},targets,2)[0].success,false);});
 
@@ -696,9 +691,9 @@ test("Zarabatana: nenhum Cortante ou Perfurante, nem dano à Vida pelo patamar c
  const w={name:"Zarabatana",properties:["À Distância","Cortante","Perfurante"]};
  assert.equal(isPoisonOnlyWeapon(w),true);
  assert.deepEqual(activeWeaponProperties(w),["Envenenar"]);
- for(const target of [bare(),armor()])assert.equal(lifeAtFive({success:true,e:5,p:3},target,w).damage,0);
+ for(const target of [bare(),armor()])assert.equal(lifeAtFive({success:true,e:5,p:3,damage:5},target,w).damage,0);
  assert.equal(isPoisonOnlyWeapon({name:"Arco Curto"}),false);
- assert.equal(lifeAtFive({success:true,e:5,p:0},bare(),{name:"Arco Curto"}).damage,2);
+ assert.equal(lifeAtFive({success:true,e:5,p:0,damage:5},bare(),{name:"Arco Curto"}).damage,2);
 });
 
 test("Zarabatana: Armas de Longo Alcance, 1 Coragem mesmo no crítico, somente no acerto",()=>{

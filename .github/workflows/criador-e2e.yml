@@ -19,65 +19,79 @@ permissions:
   contents: read
 
 jobs:
-  creator-e2e:
+  creator-rules:
+    name: Regras / ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "Validar Elevar dado por Grau e contornos de XP apenas na edição"
+            command: "node --test prototipo-ficha/grade-step-courage.test.mjs"
+          - name: "Validar Runa-Espinhos, Escudo Rúnico, Ácido e Ar"
+            command: "node --test prototipo-ficha/runa-escudo-acido-ar.test.mjs"
+          - name: "Validar esclarecimentos elementais no SRD v0.85"
+            command: "node --test prototipo-ficha/elemental-confirmation-v085.test.mjs"
+          - name: "Validar Manejo Perfeito único, Golpe Certo e migração de fichas no SRD v0.87"
+            command: "node --test prototipo-ficha/manejo-perfeito-v087.test.mjs"
+          - name: "Validar transformação Druídica e Elemental (Playtest Nível 1) e Domar como ramo independente"
+            command: "node --test prototipo-ficha/transformacoes-playtest.test.mjs prototipo-ficha/companion-small.test.mjs prototipo-ficha/domar-chain.test.mjs prototipo-ficha/creation-xp.test.mjs prototipo-ficha/element-focus-independence.test.mjs"
+          - name: "Validar os SVGs e os pictogramas do Codex Genético"
+            command: "node --test prototipo-ficha/iconography.test.mjs prototipo-ficha/pericias-player-copy.test.mjs"
+          - name: "Validar apresentação Druídica e ícones nos equipamentos"
+            command: "node --test prototipo-ficha/druid-icons-ui.test.mjs"
+          - name: "Validar loja compacta e rolagem rápida de equipamentos"
+            command: "node --test prototipo-ficha/equipment-shop-ui.test.mjs prototipo-ficha/carga-compra.test.mjs"
+          - name: "Validar quatro linhagens e custos raciais"
+            command: "node --test prototipo-ficha/racas.test.mjs prototipo-ficha/catalog-prices.test.mjs prototipo-ficha/armor-defense.test.mjs"
+          - name: "Validar requisitos da Invocação Elemental e os portes de Domar"
+            command: "node --test prototipo-ficha/elemental-summoning.test.mjs"
     steps:
-      - name: Baixar codigo da branch
-        uses: actions/checkout@v4
-      - name: Preparar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validar Elevar dado por Grau e contornos de XP apenas na edição
-        run: node --test prototipo-ficha/grade-step-courage.test.mjs
-      - name: Validar Runa-Espinhos, Escudo Rúnico, Ácido e Ar
-        run: node --test prototipo-ficha/runa-escudo-acido-ar.test.mjs
-      - name: Validar esclarecimentos elementais no SRD v0.85
-        run: node --test prototipo-ficha/elemental-confirmation-v085.test.mjs
-      - name: Validar Manejo Perfeito único, Golpe Certo e migração de fichas no SRD v0.87
-        run: node --test prototipo-ficha/manejo-perfeito-v087.test.mjs
-      - name: Instalar navegador de teste
+      - name: Executar conjunto independente
+        run: ${{ matrix.command }}
+
+  creator-e2e:
+    name: Navegador / ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "Testar ficha opcional de criatura Pequena no navegador móvel"
+            command: "node .github/tests/pequena-ficha-e2e.cjs"
+          - name: "Testar múltiplas fichas de jogadores e migração"
+            command: "node .github/tests/fichas-multiplas-e2e.cjs"
+          - name: "Testar graus raciais gratuitos e Codex Genético principal"
+            command: "node .github/tests/genetico-linhagens-iniciais-e2e.cjs"
+          - name: "Validar contornos e ícones de XP racial no mapa e listas"
+            command: "node .github/tests/custos-raciais-marcadores-e2e.cjs"
+          - name: "Testar armaduras na ficha e DE geral no navegador móvel"
+            command: "node .github/tests/armadura-de-e2e.cjs"
+          - name: "Testar fluxo de criacao em Chromium"
+            command: "node .github/tests/criador-e2e.cjs"
+          - name: "Testar gestos de navegacao no grafo no PC e celular"
+            command: "node .github/tests/genetico-navegacao-e2e.cjs"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar Chromium
         run: |
           npm install --no-save playwright@1.58.2
           npx playwright install chromium --with-deps
-      - name: Servir o site como usuario final
+      - name: Servir e testar o site real
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/codex-http.log 2>&1 &
-          for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:8000/prototipo-ficha/ -o /dev/null; then exit 0; fi
-            sleep 1
-          done
-          cat /tmp/codex-http.log
-          exit 1
-      - name: Validar transformação Druídica e Elemental (Playtest Nível 1) e Domar como ramo independente
-        run: node --test prototipo-ficha/transformacoes-playtest.test.mjs prototipo-ficha/companion-small.test.mjs prototipo-ficha/domar-chain.test.mjs prototipo-ficha/creation-xp.test.mjs prototipo-ficha/element-focus-independence.test.mjs
-      # Os módulos druid-life/druid-action da v0.82 permanecem no Git apenas
-      # como LEGADO HISTÓRICO e não são mais testes normativos do SRD v1.0.
-      - name: Validar os SVGs e os pictogramas do Codex Genético
-        run: node --test prototipo-ficha/iconography.test.mjs prototipo-ficha/pericias-player-copy.test.mjs
-      - name: Validar apresentação Druídica e ícones nos equipamentos
-        run: node --test prototipo-ficha/druid-icons-ui.test.mjs
-      - name: Validar loja compacta e rolagem rápida de equipamentos
-        run: node --test prototipo-ficha/equipment-shop-ui.test.mjs prototipo-ficha/carga-compra.test.mjs
-      - name: Validar quatro linhagens e custos raciais
-        run: node --test prototipo-ficha/racas.test.mjs prototipo-ficha/catalog-prices.test.mjs prototipo-ficha/armor-defense.test.mjs
-      - name: Testar ficha opcional de criatura Pequena no navegador móvel
-        run: node .github/tests/pequena-ficha-e2e.cjs
-      - name: Validar requisitos da Invocação Elemental e os portes de Domar
-        run: node --test prototipo-ficha/elemental-summoning.test.mjs
-      - name: Testar múltiplas fichas de jogadores e migração
-        run: node .github/tests/fichas-multiplas-e2e.cjs
-      - name: Testar graus raciais gratuitos e Codex Genético principal
-        run: node .github/tests/genetico-linhagens-iniciais-e2e.cjs
-      - name: Validar contornos e ícones de XP racial no mapa e listas
-        run: node .github/tests/custos-raciais-marcadores-e2e.cjs
-      - name: Testar armaduras na ficha e DE geral no navegador móvel
-        run: node .github/tests/armadura-de-e2e.cjs
-      - name: Testar fluxo de criacao em Chromium
-        run: node .github/tests/criador-e2e.cjs
-      - name: Testar gestos de navegacao no grafo no PC e celular
-        run: node .github/tests/genetico-navegacao-e2e.cjs
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/prototipo-ficha/ -o /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8000/prototipo-ficha/ -o /dev/null
+          ${{ matrix.command }}
 
   inspector-e2e:
     runs-on: ubuntu-24.04

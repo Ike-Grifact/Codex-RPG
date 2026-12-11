@@ -18,27 +18,22 @@ const codeBetween=(start,end)=>{
 const RUNE_ELEMENTS=[["vento","Ar"],["agua","Água"],["terra","Terra"],["fogo","Fogo"]];
 const PURE_ELEMENTS=[["sangue","Sangue"],["trevas","Trevas"],["veneno","Veneno"]];
 const getGrants=new Function("state","RUNE_ELEMENTS","PURE_ELEMENTS",
- codeBetween("function racialGrants(","function ownsSkill(")+"\nreturn racialGrants;")(
+ app.split("\n").filter(v=>/^const (MIXED_ORIGINS|racialOrigin)=/.test(v)).join("\n")+"\n"+codeBetween("function racialGrants(","function ownsSkill(")+"\nreturn racialGrants;")(
  {},RUNE_ELEMENTS,PURE_ELEMENTS);
 const shieldBarrier=new Function(
  codeBetween("function runeShieldBarrier(","function racialGrants(")+"\nreturn runeShieldBarrier;")();
 const canEquipArmor=new Function("state",
  codeBetween("function canEquipArmor(","// Bônus de Maestria em Escudos:")+"\nreturn canEquipArmor;")({});
 
-test("Runa: uma Pericia Elemental gratuita, com Explosão Rúnica em vez do Escudo Rúnico",()=>{
- const state={race:"runa_espinhos",runeElements:["fogo","vento"]};
- assert.deepEqual(getGrants(state),["pugilismo","criar-item-foco-magia","explosao-runica","fogo"]);
- for(const id of ["fogo","agua","terra","vento"]){
+test("Runa: essência corporal não concede Perícia comum; somente Explosão Rúnica gratuita",()=>{
+ for(const id of ["fogo","agua","terra","vento",""]){
   const s={race:"runa_espinhos",runeElements:[id,"terra"]};
-  const benefits=getGrants(s);
-  assert.equal(benefits.length,4,"Tres Pericias preexistentes + 1 elemento");
-  assert.equal(benefits.includes(id),true);
-  assert.equal(benefits.includes("explosao-runica"),true);
-  assert.equal(benefits.includes("terra"),id==="terra","A segunda escolha nunca gera outra gratuidade");
+  assert.deepEqual(getGrants(s),["explosao-runica"]);
  }
- assert.equal(getGrants({race:"runa_espinhos",runeElements:["","veneno"]}).length,3,"Sem escolha valida nao recebe segundo elemento");
- assert.ok(app.includes('Elemento inicial (1 gratuito)'),"O assistente oferece um unico elemento");
- assert.ok(!app.includes('[0,1].map(i=>\'<label class="fp-wiz-field">Elemento \''));
+ assert.deepEqual(getGrants({race:"humano",skills:[]}),["maestria-armas-fogo"]);
+ assert.deepEqual(getGrants({race:"lucker_sangue",skills:[]}),["transfusao-sanguinaria"]);
+ assert.deepEqual(getGrants({race:"lucker_puro",skills:[]}),["dominio-psiquico"]);
+ assert.ok(app.includes("sem adquirir a Perícia correspondente"));
 });
 
 test("Runa: nao pode equipar qualquer armadura fisica, mas pode portar outros itens",()=>{

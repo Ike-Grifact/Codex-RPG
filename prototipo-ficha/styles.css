@@ -3575,3 +3575,76 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #rpg-legend-slot{order:6}
  .fp-rpg-layout #rpg-companion-slot:empty,.fp-rpg-layout #rpg-legend-slot:empty{display:none}
 }
+
+/* 11/12/2026 — inspetor deslocável e aquisição no início do verbete. */
+.fp-gene-canvas-shell .fp-gene-float-detail,
+.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,
+#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{
+ inset:auto;width:min(390px,calc(100% - 16px));height:min(440px,calc(100% - 16px));max-height:calc(100% - 16px);
+}
+.fp-gene-float-detail .fp-gene-float-top{cursor:move;touch-action:none;user-select:none}
+.fp-gene-purchase-top{display:grid;gap:4px;margin:4px 0 12px}
+.fp-gene-purchase-top button{width:100%;margin:0;white-space:normal;min-height:40px}
+@media(max-width:620px){
+ .fp-gene-canvas-shell .fp-gene-float-detail,.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{inset:auto;width:min(330px,calc(100% - 16px));height:min(340px,calc(100% - 16px))}
+}
+
+/* 11/12/2026 — consulta das Perícias ativas sem deslocar a bancada. */
+.fp-rpg-layout .fp-spellbook-toggle-row{position:relative;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fp-rpg-layout .fp-spellbook-toggle-row:has(.fp-quick-info[open])>.fp-spellbook-pick{grid-column:1;grid-row:1}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info{grid-column:2;grid-row:1;padding:0;border:0;background:transparent}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>summary{min-width:30px;min-height:34px;display:flex;align-items:center;justify-content:center;color:var(--fp-muted);font-size:15px;cursor:pointer}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info[open]>summary{color:var(--fp-gold)}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content{position:absolute;z-index:20;top:calc(100% + 4px);right:0;box-sizing:border-box;width:min(340px,100%);max-height:240px;overflow:auto;overscroll-behavior:contain;padding:10px;border:1px solid var(--fp-gold);border-radius:8px;background:var(--fp-surface);box-shadow:0 6px 20px #0005}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info:not([open])>.fp-quick-info-content{display:none}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content p{margin:0 0 6px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;grid-auto-rows:1fr}
+@media(max-width:620px){.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>summary{min-width:40px;min-height:40px}.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content{max-height:min(220px,45dvh)}}
+
+/* 11/12/2026 — sessão exibe os dados; Graus ficam na progressão. */
+.fp-rpg-layout #attribute-list .fp-session-source:not(:has(.fp-source-elevate)){min-height:78px;grid-template-rows:minmax(0,1fr)}
+.fp-rpg-layout #attribute-list .fp-session-source>.fp-source-pick{min-height:74px;justify-content:center}
+.fp-rpg-layout #attribute-list .fp-session-source:has(.fp-source-elevate)>.fp-source-elevate{grid-column:1;justify-self:end}
+.fp-rpg-layout #practice-list .fp-session-source:not(:has(.fp-source-elevate)),.fp-rpg-layout #knowledge-list .fp-session-source:not(:has(.fp-source-elevate)){grid-template-columns:minmax(0,1fr)}
+.fp-rpg-layout #practice-list .fp-session-source:has(.fp-source-elevate),.fp-rpg-layout #knowledge-list .fp-session-source:has(.fp-source-elevate){grid-template-columns:minmax(0,1fr) auto}
+.fp-rpg-layout .fp-session-source{position:relative}
+.fp-rpg-layout .fp-session-effect{position:absolute;right:3px;top:3px;color:var(--fp-gold);font-size:11px;line-height:1;pointer-events:none}
+.fp-rpg-layout :is(#practice-list,#knowledge-list) .fp-session-effect{right:auto;left:3px;top:1px;font-size:9px}
+
+/* Etapa de resolução: runas oficiais, contadores de Antecipar e rodapé compacto. */
+.fp-resolution-rune{display:inline-block;width:1.25em;height:1.25em;flex:none;background:currentColor;vertical-align:middle;mask-position:center;mask-size:contain;mask-repeat:no-repeat}
+.fp-resolution-rune-de{color:var(--fp-a);mask-image:url("../assets/icons/codex/status-de.svg")}
+.fp-resolution-rune-e{color:var(--fp-e);mask-image:url("../assets/icons/codex/status-exito.svg")}
+.fp-resolution-rune-a{color:var(--fp-a);mask-image:url("../assets/icons/codex/status-antecipar.svg")}
+.fp-resolution-rune-t{color:var(--fp-p);mask-image:url("../assets/icons/codex/status-pavor.svg")}
+.fp-resolution-outcome{padding:9px 10px;margin-top:8px}
+.fp-resolution-outcome h4{font-size:17px;margin-bottom:7px}
+.fp-resolution-stat-label{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.3}
+.fp-resolution-stat-label .fp-resolution-rune{width:19px;height:19px}
+.fp-resolution-stat b{font-size:20px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}
+.fp-resolution-stat[data-symbol-stat="e"] b{color:var(--fp-e)}
+.fp-resolution-stat[data-symbol-stat="a"] b{color:var(--fp-a)}
+.fp-resolution-stat[data-symbol-stat="t"] b{color:var(--fp-p)}
+.fp-resolution-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:7px;margin:9px 0}
+.fp-resolution-action{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:8px 9px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep)}
+.fp-resolution-action-label{display:grid;gap:3px;min-width:0}
+.fp-resolution-action-label strong{font-size:12px;line-height:1.25}
+.fp-resolution-action-label small{display:flex;align-items:center;gap:3px;color:var(--fp-muted);font-size:12px;line-height:1.2;white-space:nowrap}
+.fp-resolution-counter{display:inline-flex;align-items:center;gap:3px;flex:none}
+.fp-resolution-counter output{min-width:1.5em;text-align:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--fp-text)}
+.fp-resolution-step{display:grid;place-items:center;width:30px;height:30px;min-width:30px;padding:0;line-height:1;font-size:18px;font-weight:600;color:var(--fp-text);border:1px solid var(--fp-stroke);border-radius:6px;background:var(--fp-raised);cursor:pointer}
+.fp-resolution-step:hover:not(:disabled),.fp-resolution-step:focus-visible{border-color:var(--fp-gold);color:var(--fp-gold)}
+.fp-resolution-step:disabled{opacity:.35;cursor:not-allowed}
+.fp-composer-actions.fp-resolution-footer{justify-content:flex-end;flex-wrap:wrap;margin-top:10px;gap:7px}
+.fp-composer-actions.fp-resolution-footer>button{flex:0 0 auto;width:auto;min-width:0;min-height:34px;padding:7px 12px;font-size:12px}
+.fp-composer-actions.fp-resolution-footer>button:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:761px){
+ .fp-rpg-layout #rpg-roll-panel.is-resolving{width:min(760px,calc(100vw - 24px))}
+ .fp-rpg-layout #rpg-roll-panel.is-resolving .fp-resolution-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .fp-resolution-grid,.fp-rpg-layout #rpg-roll-panel.is-resolving .fp-resolution-grid{grid-template-columns:1fr}
+ .fp-resolution-step{width:40px;height:40px;min-width:40px}
+ .fp-rpg-layout #rpg-roll-panel.is-resolving .fp-outcome .fp-outcome-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fp-composer-actions.fp-resolution-footer>button{min-height:40px}
+}

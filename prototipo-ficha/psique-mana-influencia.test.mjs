@@ -3,24 +3,30 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const source=readFileSync(new URL("./app.js",import.meta.url),"utf8");
 const extract=name=>{
- const start=source.indexOf("function "+name+"("),end=source.indexOf("\nfunction ",start+1);
- assert.ok(start>=0&&end>start,name);
- return source.slice(start,end);
+ const start=source.indexOf("function "+name+"(");
+ assert.ok(start>=0,name);
+ const firstEnd=source.indexOf("\n",start);
+ if(source.slice(start,firstEnd).trimEnd().endsWith("}"))return source.slice(start,firstEnd);
+ const end=source.indexOf("\n}",firstEnd);
+ assert.ok(end>start,name);
+ return source.slice(start,end+2);
 };
-const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","magicCastingAttribute","psychicInfluencePair","magicLevelLimit","elementalMemoryCapacity","magicEnvironmentState","modularMagic","magicAdditionIssue"];
+const names=["racialGrants","ownsSkill","manaMaximum","manaAvailable","syncPrimordialMana","setPrimordialMana","recoverTurnMana","mentalPsychicComposition","magicCastingAttribute","psychicInfluencePair","magicLevelLimit","elementalMemoryCapacity","concentrationRows","heldMana","freeManaCeiling","magicPrimaryElement","magicConditionsFor","setMagicCondition","modularMagic","magicAdditionIssue"];
 const functions=names.map(extract).join("\n");
 function harness(race="lucker_puro"){
  return new Function("race",`
  const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
  let state={race,skills:["criar-item-foco-magia"],attributes:{inteligencia:3,destreza:3,influencia:1},primordialMana:null,items:[]};
  const skillReq=()=>false;
+ const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
+ const racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;
  const magicKnownElements=()=>[["psiquico","Psique"],["fogo","Fogo"]];
  const magicElementLimit=()=>2;
  const MAGIC_MANIFESTATIONS={psiquico:[[1,"Pulso Psíquico"],[2,"Mentalismo"],[2,"Ilusão"]],fogo:[[1,"Queimar"]]};
  const focusMatches=()=>false;
  let draft={mode:"conjuracao",base:{group:"practice",key:"armas_conjuracao"},magicComponents:[{element:"psiquico",level:2,name:"Mentalismo"}],magicFocusUse:{},magicPredominance:{},magicPrimordial:0};
  ${functions}
- return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,recoverTurnMana,psychicInfluencePair,magicCastingAttribute,magicLevelLimit,elementalMemoryCapacity,modularMagic,magicAdditionIssue};
+ return {state,draft,manaMaximum,manaAvailable,syncPrimordialMana,setPrimordialMana,recoverTurnMana,psychicInfluencePair,magicCastingAttribute,magicLevelLimit,elementalMemoryCapacity,modularMagic,magicAdditionIssue,setMagicCondition};
  `)(race);
 }
 test("Mana racial, G6 e aumento de capacidade sem recarga indevida",()=>{
@@ -109,11 +115,11 @@ test("Bloqueia segunda manifestação psíquica acima da reserva, antes de adici
 test("Predominância e Elemento Primordial são independentes",()=>{
  const h=harness();
  h.draft.magicComponents=Array.from({length:4},()=>({element:"fogo",level:1,name:"Queimar"}));
- h.draft.magicPredominance={fogo:0};
+ h.setMagicCondition(h.draft,"fogo","roll","predominance");
  let m=h.modularMagic();assert.equal(m.predominanceBonus,1);assert.equal(m.environment,0);assert.equal(m.turns,3);
- h.draft.magicPredominance={};h.draft.magicEnvironmental={fogo:true};
+ h.setMagicCondition(h.draft,"fogo","roll","neutral");h.setMagicCondition(h.draft,"fogo","time","primordial");
  m=h.modularMagic();assert.equal(m.predominanceBonus,0);assert.equal(m.environment,1);assert.equal(m.turns,2);
- h.draft.magicPredominance={fogo:0};
+ h.setMagicCondition(h.draft,"fogo","roll","predominance");
  m=h.modularMagic();assert.equal(m.predominanceBonus,1);assert.equal(m.turns,2);
  h.draft.magicComponents=h.draft.magicComponents.slice(0,1);
  assert.equal(h.modularMagic().turns,0);
@@ -146,20 +152,21 @@ test("Modificadores fixos de Predominância e condição usam a mesma função d
 
 test("Mana Primordial de aceleração concede +1A experimental por conjuração, não por carga",()=>{
  const h=harness();h.draft.magicComponents=Array.from({length:4},()=>({element:"fogo",level:1,name:"Queimar"}));
+ h.setMagicCondition(h.draft,"fogo","present","absent");
  let m=h.modularMagic();assert.equal(m.primordialBonus,0);assert.equal(m.magicAnticipateBonus,0);assert.equal(m.base,1);
  h.draft.magicPrimordial=1;m=h.modularMagic();assert.equal(m.primordial,1);assert.equal(m.turns,2);assert.equal(m.magicAnticipateBonus,1);
- h.draft.magicPredominance={fogo:0};assert.equal(h.modularMagic().magicAnticipateBonus,1);
- h.draft.magicPrimordial=0;h.draft.magicPredominance={};h.draft.magicEnvironmental={fogo:true};
+ h.setMagicCondition(h.draft,"fogo","roll","predominance");assert.equal(h.modularMagic().magicAnticipateBonus,1);
+ h.draft.magicPrimordial=0;h.setMagicCondition(h.draft,"fogo","roll","neutral");h.setMagicCondition(h.draft,"fogo","time","primordial");
  m=h.modularMagic();assert.equal(m.turns,2);assert.equal(m.magicAnticipateBonus,0);
  h.draft.magicComponents=[{element:"psiquico",level:2,name:"Mentalismo"}];h.draft.magicPrimordial=2;
  m=h.modularMagic();assert.equal(m.primordial,0);assert.equal(m.magicAnticipateBonus,0);
 });
-test("Seletor de ambiente substitui a opção anterior no mesmo elemento",()=>{
- const set=new Function(extract("setMagicEnvironment")+";return setMagicEnvironment")(),p={};
- set(p,"fogo","predominance");assert.equal(Object.hasOwn(p.magicPredominance,"fogo"),true);
- set(p,"fogo","primordial");assert.equal(Object.hasOwn(p.magicPredominance,"fogo"),false);assert.equal(p.magicEnvironmental.fogo,true);
- set(p,"fogo","none");assert.equal(Object.hasOwn(p.magicEnvironmental,"fogo"),false);
- set(p,"psiquico","primordial");assert.equal(Object.hasOwn(p.magicEnvironmental,"psiquico"),false);
+test("Presença, manipulação e preparação são independentes e Psique ignora ambiente",()=>{
+ const h=harness();h.setMagicCondition(h.draft,"fogo","roll","predominance");h.setMagicCondition(h.draft,"fogo","time","primordial");h.setMagicCondition(h.draft,"fogo","present","absent");
+ assert.deepEqual(h.state.sceneMagicConditions.fogo,{present:false,roll:"predominance",time:"primordial"});
+ h.setMagicCondition(h.draft,"fogo","roll","adverse");
+ assert.deepEqual(h.state.sceneMagicConditions.fogo,{present:false,roll:"adverse",time:"primordial"});
+ h.setMagicCondition(h.draft,"psiquico","time","primordial");assert.equal(Object.hasOwn(h.state.sceneMagicConditions,"psiquico"),false);
 });
 
 test("Alteração direta de elementos ativos preserva a composição quando possível e a Psique base",()=>{
@@ -209,16 +216,25 @@ test("Mentalismo e Ilusão elevam Influência; Pulso e outros elementos elevam I
 });
 
 test("Ambientes elementais dispensam foco quando o elemento está presente",()=>{
- const h=harness();
- h.draft.magicComponents=Array.from({length:3},()=>({element:"fogo",level:1,name:"Queimar"}));
- const set=new Function(extract("setMagicEnvironment")+";return setMagicEnvironment")();
- for(const [state,base,turns,bonus,penalty] of [["none",1,2,0,0],["neutral",0,2,0,0],["predominance",0,2,1,0],["primordial",0,1,0,0],["rarefied",0,3,0,0],["adverse",0,2,0,1]]){
-  set(h.draft,"fogo",state);
-  const m=h.modularMagic();assert.equal(m.base,base);assert.equal(m.turns,turns);assert.equal(m.magicAnticipateBonus,bonus);assert.equal(m.environmentalPenalty,penalty);assert.equal(m.ambientStates[0].state,state);
+ const h=harness();h.draft.magicComponents=Array.from({length:3},()=>({element:"fogo",level:1,name:"Queimar"}));
+ for(const [present,roll,time,base,turns,bonus,penalty] of [["absent","neutral","normal",1,2,0,0],["present","neutral","normal",0,2,0,0],["present","predominance","normal",0,2,1,0],["present","neutral","primordial",0,1,0,0],["present","neutral","rarefied",0,3,0,0],["present","adverse","normal",0,2,0,1]]){
+  for(const [field,value] of Object.entries({present,roll,time}))h.setMagicCondition(h.draft,"fogo",field,value);
+  const m=h.modularMagic();assert.equal(m.base,base);assert.equal(m.turns,turns);assert.equal(m.magicAnticipateBonus,bonus);assert.equal(m.environmentalPenalty,penalty);
+  assert.equal(m.ambientStates[0].present,present==="present");assert.equal(m.ambientStates[0].roll,roll);assert.equal(m.ambientStates[0].time,time);
  }
- set(h.draft,"fogo","rarefied");h.draft.magicComponents=h.draft.magicComponents.slice(0,1);
- assert.equal(h.modularMagic().turns,1);
- h.draft.magicPrimordial=1;assert.equal(h.modularMagic().turns,0);
- h.draft.magicComponents=[{element:"psiquico",level:2,name:"Mentalismo"}];set(h.draft,"psiquico","neutral");
- assert.equal(h.modularMagic().base,2);assert.equal(h.modularMagic().ambientStates.length,0);
+ h.setMagicCondition(h.draft,"fogo","time","rarefied");h.draft.magicComponents=h.draft.magicComponents.slice(0,1);
+ assert.equal(h.modularMagic().turns,1);h.draft.magicPrimordial=1;assert.equal(h.modularMagic().turns,0);
+ h.draft.magicComponents=[{element:"psiquico",level:2,name:"Mentalismo"}];assert.equal(h.modularMagic().base,2);assert.equal(h.modularMagic().ambientStates.length,0);
+});
+test("Pulso repetido soma nível e Mana, mantém limites e não libera repetição mental",()=>{
+ const h=harness(),pulse={element:"psiquico",level:1,name:"Pulso Psíquico"};
+ h.draft.magicComponents=[pulse];assert.equal(h.magicAdditionIssue("psiquico",0),"");
+ h.draft.magicComponents.push({...pulse});let m=h.modularMagic();assert.deepEqual(m.errors,[]);assert.equal(m.level,2);assert.equal(m.spent,2);assert.equal(m.elevation,2);assert.equal(m.castingAttribute,"inteligencia");assert.equal(m.turns,0);
+ assert.match(h.magicAdditionIssue("psiquico",0),/Mana Primordial insuficiente/);
+ h.state.attributes.inteligencia=6;assert.equal(h.magicAdditionIssue("psiquico",0),"");h.draft.magicComponents.push({...pulse});m=h.modularMagic();assert.equal(m.level,3);assert.equal(m.spent,3);assert.deepEqual(m.errors,[]);
+ const human=harness("humano");human.draft.magicComponents=[pulse];assert.match(human.magicAdditionIssue("psiquico",0),/Mana Primordial insuficiente/);
+ for(const [name,index] of [["Mentalismo",1],["Ilusão",2]]){h.draft.magicComponents=[{element:"psiquico",level:2,name}];assert.match(h.magicAdditionIssue("psiquico",index),/já escolhida/);h.draft.magicComponents.push({...h.draft.magicComponents[0]});assert.match(h.modularMagic().errors.join(" "),/uma vez/);}
+});
+test("Mana comprometida em concentração não fica disponível para amplificação",()=>{
+ const h=harness();h.state.concentrations=[{primordial:1}];h.draft.magicComponents=[{element:"psiquico",level:1,name:"Pulso Psíquico"}];assert.equal(h.manaAvailable(),1);assert.match(h.magicAdditionIssue("psiquico",0),/Mana Primordial insuficiente/);
 });
