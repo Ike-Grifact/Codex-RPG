@@ -20,6 +20,7 @@ const schema=(monster=false,animal=false,monsterHumanoid=false,hostile=false)=>(
  skills:new F.ArrayField(new F.StringField({required:true}),{required:true,initial:[]}),
  life:new F.SchemaField({value:nn(4),medical:new F.BooleanField({initial:false})}),
  companion:new F.SchemaField({name:t(),species:t(),present:new F.BooleanField({initial:false})}),
+ bloodMarks:new F.NumberField({required:true,integer:true,min:0,max:1998,initial:0}),
  manaSpent:nn(),memorizedElements:new F.ArrayField(t(),{nullable:true,initial:null}),
  concentrations:new F.ArrayField(new F.ObjectField(),{initial:[]}),courage:nn(hostile?0:10),pp:nn(0),xp:nn(0),creationBudget:nn(15),transformation:new F.ObjectField({initial:{}}),
  threatGrade:new F.NumberField({required:true,integer:true,min:1,max:6,initial:1}),

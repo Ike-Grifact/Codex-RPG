@@ -1648,3 +1648,12 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
  .codex-sheet.is-play-mode .codex-attribute-deck .codex-header-utilities{grid-row:4;gap:4px;margin:0;justify-content:flex-start}
  .codex-sheet.is-play-mode .codex-attribute-deck :is(.codex-sheet-actions,.codex-header-utilities) button{min-height:24px;height:auto;padding:3px 6px;font-size:10px;line-height:1.2}
 }
+
+/* Reserva única de Sangue: racial e Hemomancia compartilham o contador. */
+.codex-sheet .codex-blood-reserve{display:grid;gap:5px;padding:8px;border:1px solid var(--cx-line);border-radius:8px;background:var(--cx-panel2);min-width:0}
+.codex-sheet .codex-blood-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--cx-gold)}
+.codex-sheet .codex-blood-counter{display:flex;align-items:center;gap:6px}
+.codex-sheet .codex-blood-counter output{min-width:3ch;text-align:center;color:var(--cx-text);font-weight:700;font-variant-numeric:tabular-nums}
+.codex-sheet .codex-blood-counter button{min-width:30px;min-height:30px;padding:2px;font-size:16px}
+.codex-sheet .codex-blood-reserve small{font-size:11px;line-height:1.35;color:var(--cx-muted)}
+@container(max-width:899px){.codex-sheet .codex-blood-counter button{min-width:44px;min-height:44px}}

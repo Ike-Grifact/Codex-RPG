@@ -17,6 +17,7 @@ import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
 import {resolveMartialCharacteristics} from "./martial-plan.mjs";
+import {bloodChanges} from "./blood-marks.mjs";
 
 import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
 import {actorMagicContextPlan} from "./magic-environment.mjs";
@@ -178,6 +179,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     const life=actor.system.life.value;
     const difference=lifeMax(next)-lifeMax(actor.system);
     await actor.update({"system.companion":companion,"system.life.value":life?Math.max(0,Math.min(lifeMax(next),life+difference)):0});
+    return;
+  }
+  if(request.action==="blood"){
+    if(pending||actor.getFlag(NS,"creationPending"))throw Error("Finalize a criação ou a rolagem antes de modificar as Marcas de Sangue.");
+    await actor.update(bloodChanges(actor,request,game.combat));
     return;
   }
   if(request.action==="sphere"){

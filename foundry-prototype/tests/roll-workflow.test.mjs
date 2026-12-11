@@ -213,3 +213,23 @@ test("autoridade aceita característica somente depois dos mantidos e do acerto;
  actor.pending.options.deDeferred=true;await assert.rejects(send("option",{key:"characteristic",value:"Cortante"}),/após o acerto/);
  assert.equal(actor.debits,0);
 });
+
+test("Sangue: contador e Transfusão racial persistem em atualização única; repetição obsoleta não cobra",async()=>{
+ const {actor,send}=fixture();
+ actor.pending=null;
+ actor.system={...actor.system,race:"lucker_sangue",attributes:{vigor:2},skills:[],life:{value:2},bloodMarks:3};
+ const updates=[];
+ actor.update=async changes=>{updates.push(changes);for(const [k,v] of Object.entries(changes)){if(k==="system.life.value")actor.system.life.value=v;else if(k.startsWith("system."))actor.system[k.slice(7)]=v;}};
+ await send("blood",{kind:"adjust",delta:1,expected:3});assert.equal(actor.system.bloodMarks,4);
+ await send("blood",{kind:"transfusion",expected:4});
+ assert.deepEqual(updates.at(-1),{"system.courage":9,"system.bloodMarks":1,"system.life.value":3});
+ await assert.rejects(send("blood",{kind:"transfusion",expected:4}),/marcas mudaram/);
+ assert.equal(actor.system.courage,9);assert.equal(updates.length,2);
+ actor.system.race="humano";actor.system.skills=["sangue"];actor.system.bloodMarks=3;
+ await assert.rejects(send("blood",{kind:"transfusion",expected:3}),/exclusiva/);
+ actor.system.race="lucker_sangue";actor.system.courage=0;
+ await assert.rejects(send("blood",{kind:"transfusion",expected:3}),/Coragem insuficiente/);
+ assert.equal(actor.system.bloodMarks,3);
+ actor.system.courage=1;actor.system.life.value=0;
+ await assert.rejects(send("blood",{kind:"transfusion",expected:3}),/Vida acima de zero/);
+});

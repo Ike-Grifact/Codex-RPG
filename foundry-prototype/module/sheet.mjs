@@ -178,6 +178,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  },
  lightHands:CodexCharacterSheet.lightHands,
  sphere(_event,target){return this._request({action:"sphere",kind:target.dataset.kind});},
+ bloodMarks(_event,target){if(this._editing||this._pending||this._busy||!this.actor.isOwner)return;return this._request({action:"blood",kind:"adjust",delta:Number(target.dataset.delta),expected:Number(target.dataset.expected)});},
+ bloodTransfusion(_event,target){if(this._editing||this._pending||this._busy||!this.actor.isOwner)return;if(!confirm("Registrar Transfusão Sanguinária resolvida com o Narrador? −1 Coragem, −3 Marcas de Sangue inimigo, +1 Vida."))return;return this._request({action:"blood",kind:"transfusion",expected:Number(target.dataset.expected)});},
  chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
  adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
@@ -293,6 +295,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const elements=activeElements(s),round=sphereRound(game.combat),spheres=sphereState(s,round);
   const available=s[actionResource(actor)]??0,resourceName=usesLocal(actor)?"Pavor local":"Coragem";
   const skills=acquiredSkills(actor).map(skill=>({...skill,
+   bloodTransfusion:skill.id==="transfusao-sanguinaria",
    fulminante:["golpe-fulminante","disparo-fulminante"].includes(skill.id),
    magicTechnique:["escudo-arcano","invocacao-elemental"].includes(skill.id),
    magicActive:["escudo-arcano","invocacao-elemental","recuperacao-elemental","encantar-com-elemento","cancelar-magia","desencantar","espelho-magico","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria"].includes(skill.id),
