@@ -184,3 +184,6 @@ Implementação da decisão autoral de 09/12 (docs/DECISOES.md): técnica racial
 
 ### 11/12/2026 — Foundry 0.2.1.68
 Seleção de arma e preparação de Perícias sem abertura automática do rolador; sugestão de fontes existente preservada e editável antes do comando explícito. Gestão movida à faixa superior no desktop, retrato ocupa altura do bloco sem distorção, legenda e status compactos; rolador opaco e legível mesmo desabilitado. Controles, regras e salvamentos preservados. Validação de layout real no Foundry pendente.
+
+### 11/12/2026 — Foundry 0.2.1.69
+Chat compacto como histórico web: fontes, resultado, DE, símbolos, aliado antecipado e dados recolhíveis com faces numéricas, runas e retenção. Detalhes adicionais recolhíveis; dano potencial de comparação pendente omitido. Preservados flags, adjudicação, efeitos pós-acerto e regras. Validação real no Foundry pendente.

@@ -2,7 +2,7 @@ import {buildPool, resolveRoll, compareKeptOptions, affinity, keepLimit, maxCour
 import {equippedDie,loadStatus,carriedWeight,firearmPlan} from "./equipment-logic.mjs";
 import {lookupTarget} from "./roll-targets.mjs";
 import {escapeHTML, rollPool} from "./roll-engine.mjs";
-import {faceIcons} from "./dice-icons.mjs";
+import {faceIcons,dieSvg} from "./dice-icons.mjs";
 import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMastery} from "./techniques.mjs";
 import {spellPlan,focusManaState,focusMana,focusCharges,runeBarrier,ELEMENTS,concentrationPlan,magicIntelligenceDice,concentrationStealthBonus} from "./conjuration.mjs";
 
@@ -301,10 +301,9 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     const chosen=chosenIds.has(die.id),symbols=die.symbols??faceSymbols(die.sides,die.face,pending.version<4,pending.version??7);
     const maximum=isMaximumFace(die,pending.version??7),marks=faceIcons(symbols,maximum);
     return '<div class="codex-chat-die '+(chosen?'is-kept':'is-discarded')+'" role="listitem">'+
-      '<div class="codex-chat-die-kind">d'+die.sides+' · '+escapeHTML(sourceLabel(die.group,die.key))+(die.asura?" · Asura":die.elevated?" · Elevação":die.reinforced?" · Reforço legado":"")+'</div>'+
+      '<div class="codex-chat-die-kind" title="d'+die.sides+' · '+escapeHTML(sourceLabel(die.group,die.key))+(die.asura?" · Asura":die.elevated?" · Elevação":die.reinforced?" · Reforço legado":"")+'">'+dieSvg(die.sides)+'<b>'+die.face+'</b></div>'+
       '<div class="codex-chat-die-face codex-face-icons" role="img" aria-label="Face '+die.face+(maximum?' · máxima':'')+'">'+marks+'</div>'+
-      '<div class="codex-chat-die-marks">'+(chosen?'Mantido na ação':'Não mantido')+'</div>'+
-      '<small>'+(chosen?'MANTIDO':'DESCARTADO')+'</small></div>';
+      '<small>'+(chosen?'Mantido':'Descartado')+'</small></div>';
   }).join("");
   const kept='<div class="codex-chat-dice" role="list">'+cards+'</div>';
   const sources = [pending.base, pending.second ?? pending.attribute, pending.complement].filter(Boolean)
@@ -338,8 +337,15 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const generic=pending.version>=6&&!offensive;
   const label=o.asura?"Punho Supremo de Asura":o.lightHands?"Mãos Leves":magic?.shield?(modular?"Escudo Arcano":"Escudo Rúnico"):magic?.invocation?"Invocação Elemental":o.actionType==="attack"?"Ataque":magic?"Conjuração":"Codex RPG";
   const barrier=!modular&&magic?.shield?runeBarrier(result.e,result.p):null;
-  const content = `<div class="codex-chat-result"><h3>${label} · ${escapeHTML(result.outcome)}</h3>
-    <p>${sources}${o.targetName ? ` · Alvo ${escapeHTML(o.targetName)}` : ""}</p>
+  const content = `<div class="codex-chat-result codex-chat-compact"><h3>${sources||label}</h3>
+    <p>${escapeHTML(result.outcome)}${o.targetName ? ` · Alvo ${escapeHTML(o.targetName)}` : ""}</p>
+    <div class="codex-chat-totals"><strong>${result.comparisonPending?"DE "+result.reached+" alcançável":"DE "+result.reached+" / "+(o.privateDefense?"reservada":result.de)}</strong><span class="codex-chat-rune-e">${result.e}ᛋ</span><span class="codex-chat-rune-a">${result.aRemaining}ᚨ</span><span class="codex-chat-rune-p">${result.p}ᚦ</span></div>
+    ${ally ? `<p class="codex-chat-ally">ᚨ Turno de ${escapeHTML(ally.name||ally.actor.name||"um aliado")} antecipado · 1 Antecipar gasto · validação do Narrador.</p>` : ""}
+    ${result.critical ? `<p>Crítico · ${result.critical} dados mantidos em faces críticas.</p>` : ""}
+    ${result.comparisonPending&&o.martial?.postHit?`<p>Perícia preparada · se houver acerto, escolha ${escapeHTML(o.martial.candidates.join(" / "))} com o Narrador e registre o custo na mesa.</p>`:""}
+    <details class="codex-chat-rolled"><summary>Dados rolados · ${pending.selected.length} de ${pending.dice.length} mantidos</summary>${kept}</details>
+    <details class="codex-chat-extra"><summary>Detalhes da resolução</summary>
+    <p>${label}</p>
     ${o.asura?'<p>'+(o.spiritualVersion===1?o.spiritualSpheres:5)+' Esferas Espirituais consumidas · dano neutro.</p>':""}
     ${o.fulminante?'<p>Fulminante · Disciplina elevada.</p>':""}
     ${riskLoss?'<p>Falha Arriscada · perde 1 Coragem (até o saldo disponível); consequência separada do custo da rolagem.</p>':""}
@@ -354,21 +360,17 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
      magic.components.map(component=>escapeHTML(component.name)).join(" + ")+'</p>':magic?.modern?'<p>Nv. '+magic.level+' · '+magic.turns+' turno(s) · '+magic.mana+' Mana Primordial + '+magic.focusSpend+' Mana Elemental · +'+magic.elevation+' Graus temporários de Inteligência.</p>':magic?'<p>G'+magic.grade+' · '+(magic.turns===1?'imediata':magic.turns+' turnos')+' · '+magic.charges+' cargas'+(magic.amplify?' · amplificada':'')+(magic.pathMeters?' · trajetória '+magic.pathMeters+' m':'')+'</p>':''}
     ${barrier?'<p>Barreira por 1 rodada · '+barrier.e+' E e '+barrier.p+' P · DE e Integridade simbólica '+barrier.de+
      '. Resistência a '+escapeHTML(ELEMENTS.find(([id])=>id===magic.element)[1])+': 0,5 de dano por E e 0 por P. Resolva a barreira na mesa.</p>':''}
-    <p>${result.comparisonPending?"DE alcançável "+result.reached:"Total "+result.reached+" · DE "+(o.privateDefense?"reservada":result.de)} · ᛋ ${result.e} · ᚨ ${result.aRemaining} · ᚦ ${result.p}</p>
-    ${result.critical ? `<p>Crítico · ${result.critical} · todos os dados mantidos em faces críticas.</p>` : ""}
     ${o.projectile?`<p>Projétil · ${escapeHTML(o.projectile.type)}.${result.success&&o.projectile.effect?" "+escapeHTML(o.projectile.effect)+".":""}</p>`:""}
-    ${result.comparisonPending&&o.martial?.postHit?`<p>Perícia preparada · se houver acerto, escolha ${escapeHTML(o.martial.candidates.join(" / "))} com o Narrador e registre o custo na mesa.</p>`:""}
     ${result.comparisonPending&&o.martial?.primary?`<p>Característica declarada · ${escapeHTML(o.martial.primary)} · efeito condicionado à comparação pelo Narrador.</p>`:""}
     ${result.comparisonPending&&o.projectile?.effect?`<p>Efeito declarado do projétil · ${escapeHTML(o.projectile.effect)} · condicionado à comparação.</p>`:""}
     ${active.length ? `<p>Características · ${active.map(escapeHTML).join(", ")}.</p>` : ""}
     ${currentRules&&active.some(name=>!["Cortante","Perfurante"].includes(name))?'<p>O Narrador resolve as manobras ativadas.</p>':""}
-    ${!generic?`<p>${result.comparisonPending?"Dano potencial":"Dano básico"} ${o.projectile?.zeroDamage?0:result.comparisonPending?result.damagePotential:result.damage}${impact?"":" · resolução na mesa"}.</p>`:""}
+    ${!generic&&!result.comparisonPending?`<p>Dano básico ${o.projectile?.zeroDamage?0:result.damage}${impact?"":" · resolução na mesa"}.</p>`:""}
     ${o.health ? `<p>Saúde ao agir · ${o.health.label}.</p>` : ""}
     <p>Custo · ${courage + (o.retentionPaid??0) + (usesLocal(actor)?0:(o.declaredCost??0)+paidFulminante(o)+(modular?magic.courage:0)) + Number(Boolean(o.stepPaid)&&(!currentRules||!usesLocal(actor)))} Coragem, ${pavor + (usesLocal(actor)?(o.declaredCost??0)+paidFulminante(o)+(modular?magic.courage:0):0) + Number(Boolean(o.stepPaid)&&currentRules&&usesLocal(actor))} Pavor local.</p>
-    ${ally ? `<p>1A para passar a oportunidade a ${escapeHTML(ally.name)} · validação do Narrador.</p>` : ""}
     ${result.p&&!impact ? `<p>Pavor residual · ${result.p}P para resolução na mesa.</p>` : ""}
     ${overflow ? `<p>Crítico · ${overflow}P excedentes para adjudicação na reserva pública.</p>` : ""}
-    <p class="codex-chat-dice-heading">Dados rolados · ${pending.selected.length} de ${pending.dice.length} mantidos</p>\n    ${kept}</div>`;
+    </details></div>`;
   const {selected, ...summary} = publicRollResult(result, o.privateDefense);
   const adjudication = {
     combatId: combat?.id ?? null, round: o.combatRound ?? combat?.round ?? null, allyId: ally?.id ?? null,

@@ -62,9 +62,9 @@ test("O chat preserva faces e runas de todos os dados e distingue descarte", asy
   assert.match(content,/d6 · Vigor/);
   assert.match(content,/codex-face-symbol-e/);
   assert.match(content,/codex-face-symbol-p/);
-  assert.match(content,/MANTIDO/);
-  assert.match(content,/DESCARTADO/);
-  assert.match(content,/Dados rolados · 1 de 2 mantidos/);
+  assert.match(content,/Mantido/);
+  assert.match(content,/Descartado/);
+  assert.match(content,/<details class="codex-chat-rolled"><summary>Dados rolados · 1 de 2 mantidos/);assert.ok(content.includes("<b>6</b>")&&content.includes("<b>3</b>"));
   assert.match(content,/aria-label="Face 6 · máxima"/);
    assert.doesNotMatch(content,/codex-chat-die-face">6<\/strong>/);
    assert.ok(messages.get(id).source.flags[NS].dice[0].face===6,"O motor ainda registra a face numérica");
@@ -233,3 +233,5 @@ test("Sangue: contador e Transfusão racial persistem em atualização única; r
  actor.system.courage=1;actor.system.life.value=0;
  await assert.rejects(send("blood",{kind:"transfusion",expected:3}),/Vida acima de zero/);
 });
+
+test("chat informa aliado antecipado após resolução confirmada",async()=>{const {actor,send,game,messages}=fixture();actor.pending.keepConfirmed=false;actor.pending.dice=[{id:"a",group:"attribute",key:"forca",sides:10,face:9},{id:"b",group:"attribute",key:"vigor",sides:10,face:9}];actor.pending.selected=["a","b"];actor.pending.options={de:1,step:false,combatId:"c",cancelP:0,convertPairs:0};game.combats.set("c",{started:true,round:1,combatants:new Map([["ally",{id:"ally",actor:{uuid:"Actor.ally"},name:"Aliado de teste"}]])});await send("confirmKept");await send("option",{key:"passAllyId",value:"ally"});await send("finish");assert.match(messages.get(id).source.content,/Turno de Aliado de teste antecipado/);});
