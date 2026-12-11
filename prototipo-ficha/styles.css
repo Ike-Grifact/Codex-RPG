@@ -3669,3 +3669,5 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"identity" "attr" "vitals" "management"}
  .fp-page-tools .fp-icon-tool{width:44px;height:44px}
 }
+
+@media(min-width:1100px){.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-identity-caption{flex:1 1 80px}.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-utilities{margin-left:auto}.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-utilities button{min-height:26px}}
