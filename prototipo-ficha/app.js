@@ -4338,7 +4338,7 @@ function syncRpgPortrait(){
  const portrait=document.querySelector(".fp-portrait-wrap"),layout=$("rpg-sheet-layout");
  if(!portrait||!layout||!document.body.classList.contains("fp-rpg-layout"))return;
  const wide=window.matchMedia("(min-width: 1100px)").matches&&!layout.classList.contains("fp-rpg-management");
- if(wide)moveRpgComponent(portrait,$("rpg-attribute-slot"));
+ if(wide)moveRpgComponent(portrait,layout.querySelector(".fp-rpg-left-stack"));
  else if(rpgLayoutHomes.has(portrait)){
   const home=rpgLayoutHomes.get(portrait);if(home.parentNode){home.after(portrait);home.remove();}rpgLayoutHomes.delete(portrait);
  }

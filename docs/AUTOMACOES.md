@@ -834,3 +834,5 @@ Pedido autoral: retirar elevação externa manual de Força, esconder Graus e ma
 11/12/2026 — Ícone autoral do Rolador rúnico recebido em SVG. Geometria original preservada; margem do viewBox reduzida, facetas/runa recortadas em máscara transparente, cor definida por --fp-gold/--cx-gold. Atlas único status-rolador.svg compartilhado no empacotamento Foundry. Aplicação no lançador e título; ícones de dados e mecânicas intactos. Testes de integração acrescentados.
 
 11/12/2026 — Revisão visual autoral: retrato 3:4 ao lado dos Atributos em 3+3 na ficha de sessão desktop. Preservados o mesmo elemento, upload e salvamento do retrato; em mobile ou gestão, retorna ao cabeçalho. Controles de recursos mantêm trilhas próprias. Site não muda a resolução de características nesta revisão. Teste geométrico acrescentado.
+
+11/12/2026 — Correção autoral posterior: retrato permanece vertical 3:4 à esquerda, com nome/identificação e Atributos 3+3 na mesma coluna à direita. Conhecimentos e Práticas continuam abaixo em largura integral; mobile e gestão retornam ao cabeçalho original. Sem alteração de regras ou dados. Teste geométrico atualizado; validação renderizada a executar.
