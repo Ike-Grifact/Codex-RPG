@@ -20,8 +20,8 @@ test("IDs internos ocultos são exatamente os do criador de personagens",()=>{
  const hidden=new Function(source.slice(start,end)+"\nreturn [...HIDDEN_CATALOG_SKILLS];")();
  assert.deepEqual(HIDDEN_PLAYER_SKILL_IDS,hidden);
  assert.equal(hidden.length,19);
- assert.equal(PLAYER_SKILLS.length,123,"Catálogo bruto ainda preserva fichas antigas");
- assert.equal(PLAYER_SKILLS.filter(s=>isVisiblePlayerSkill(s.id)).length,104);
+ assert.ok(PLAYER_SKILLS.length>=123,"Catálogo bruto ainda preserva fichas antigas");
+ assert.equal(PLAYER_SKILLS.filter(s=>isVisiblePlayerSkill(s.id)).length,PLAYER_SKILLS.length-hidden.length);
  for(const id of hidden){
   assert.equal(isVisiblePlayerSkill(id),false,"Não expor efeito/placeholder como Perícia: "+id);
   assert.equal(plan(blank("humanoide"),id),null,"Não permitir comprar efeito oculto: "+id);
@@ -35,7 +35,9 @@ test("Alternativas automáticas são espelho literal do criador",()=>{
  const start=source.indexOf("const GENE_AUTO_REQUIREMENTS=");
  const end=source.indexOf("\nfunction geneCandidateCopy(",start);
  assert.ok(start>=0&&end>start);
- const canonical=new Function(source.slice(start,end)+"\nreturn GENE_AUTO_REQUIREMENTS;")();
+ const dependencies=source.slice(source.indexOf("const MELEE_MASTERY_IDS="),source.indexOf("const WEAPON_MASTERY_TYPES="));
+ assert.ok(dependencies.includes("WEIGHT_SKILL_IDS"));
+ const canonical=new Function(dependencies+"\n"+source.slice(start,end)+"\nreturn GENE_AUTO_REQUIREMENTS;")();
  assert.deepEqual(GENE_AUTO_REQUIREMENTS,canonical);
 });
 

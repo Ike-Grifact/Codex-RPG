@@ -46,8 +46,8 @@ test("Importação legada e item da ficha do jogador mantêm a armadura",()=>{
  assert.ok(armor);
  assert.equal(armor.kind,"armor");
  assert.equal(armor.category,"leve");
- assert.equal(armor.integrity,2);
- assert.equal(armor.integrityMax,5);
+ assert.equal(armor.integrity,1); // 3 pontos de dano preservados: 7/4 -> 4/1.
+ assert.equal(armor.integrityMax,4);
  assert.equal(armor.equipped,true);
  assert.equal(itemCategory({name:"Roupas Simples"}),"muito-leve","armaduras antigas ainda são reconhecidas");
 });

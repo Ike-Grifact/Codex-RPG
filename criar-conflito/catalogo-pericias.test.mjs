@@ -7,15 +7,15 @@ import {GENE_AUTO_REQUIREMENTS} from "../prototipo-ficha/skill-auto-plan.mjs";
 
 function canonicalSource(){
  const source=readFileSync(new URL("../prototipo-ficha/app.js",import.meta.url),"utf8");
- const first=source.indexOf("const WEAPON_MASTERY_TYPES=");
+ const first=source.indexOf("const MELEE_MASTERY_IDS=");
  const sk=source.indexOf("const SKILLS=[",first);
  const end=source.indexOf("\n];",sk)+3;
  assert.ok(first>=0&&sk>first&&end>sk,"Não encontrou definições do catálogo da ficha de jogador");
  return new Function(source.slice(first,sk)+"\n"+source.slice(sk,end)+"\nreturn SKILLS;")();
 }
-test("Catálogo do inimigo espelha integralmente os 123 IDs, nomes, textos e custos da ficha",()=>{
+test("Catálogo do inimigo espelha integralmente IDs, nomes, textos e custos da ficha",()=>{
  const original=canonicalSource();
- assert.equal(original.length,123);
+ assert.ok(original.length>=123,"Preserva ao menos o catálogo histórico; a paridade integral abaixo controla o crescimento");
  assert.deepEqual(PLAYER_SKILLS.map(x=>[x.id,x.name,x.detail,x.cost]),original);
  for(const entry of original){
   const match=SKILLS.find(x=>x.id===entry[0]);
@@ -36,7 +36,10 @@ test("Custo pendente permanece visível e não se transforma em compra gratuita"
  }
  const adagas=SKILLS.find(x=>x.id==="maestria-adagas");
  assert.equal(adagas?.cost,1,"Preço de Maestria em Adagas agora é DEFINIDO");
- assert.match(humanoidSkillRequirement(blank("humanoide"),"maestria-adagas"),/Agilidade 2/,
+ const buyer=blank("humanoide");
+ assert.match(humanoidSkillRequirement(buyer,"maestria-adagas"),/Perícia em Armas/);
+ buyer.skills=["armas-leves"];
+ assert.match(humanoidSkillRequirement(buyer,"maestria-adagas"),/Agilidade 2/,
   "Custo aprovado não dispensa os graus de compra");
  const t=blank("humanoide");t.skills=["dueto-improvisado"];
  assert.equal(ledger(t).skills,0,"Ficha legada pendente não cobra XP inventado");
@@ -52,6 +55,8 @@ test("Requisitos de Perícias avançadas são iguais aos do criador do jogador",
  assert.equal(humanoidSkillRequirement(t,"maos-leves"),null);
  assert.match(humanoidSkillRequirement(t,"pericia-armadilha"),/Artesão 1/);
  assert.match(humanoidSkillRequirement(t,"ferreiro"),/Artesão 1/);
+ assert.match(humanoidSkillRequirement(t,"maestria-espadas"),/Perícia em Armas/);
+ t.skills.push("armas-leves");
  assert.match(humanoidSkillRequirement(t,"maestria-espadas"),/Força 2/);
  assert.match(humanoidSkillRequirement(t,"bioetica"),/Alquimia 3/);
 });
@@ -82,17 +87,19 @@ test("Editor oferece busca por nome/efeito e estados de aquisição sem esconder
  assert.ok(!app.includes("SKILLS.filter(it=>Number.isInteger(it.cost)"),"Filtro antigo escondia Perícias pendentes");
 });
 
-test("Especialização em Armas de Punho: 1 XP, quatro atributos e compra sem Pugilismo",()=>{
+test("Especialização em Soqueiras: 1 XP, quatro atributos e Perícia de peso; Pugilismo apenas no uso",()=>{
  const row=PLAYER_SKILLS.find(x=>x.id==="maestria-punhos");
- assert.equal(row?.name,"Especialização em Armas de Punho");
+ assert.equal(row?.name,"Especialização em Soqueiras");
  assert.equal(row?.cost,1);
  const t=blank("humanoide");
+ assert.match(playerSkillRequirement("maestria-punhos",t),/Perícia em Armas/);
+ t.skills=["armas-leves"];
  assert.match(playerSkillRequirement("maestria-punhos",t),/Força 1/);
  for(const a of ["forca","agilidade","destreza","vigor"])t.attributes[a]=1;
  assert.equal(playerSkillRequirement("maestria-punhos",t),null,"Pugilismo não é pré-requisito de compra");
  assert.equal(humanoidSkillRequirement(t,"maestria-punhos"),null,"Ficha do NPC segue os mesmos requisitos");
  assert.deepEqual(GENE_AUTO_REQUIREMENTS["maestria-punhos"],
-  [["a:forca:1","a:agilidade:1","a:destreza:1","a:vigor:1"]]);
+  ["armas-leves","armas-medias","armas-pesadas"].map(id=>["a:forca:1","a:agilidade:1","a:destreza:1","a:vigor:1","s:"+id]));
  for(const a of ["forca","agilidade","destreza","vigor"]){
   t.attributes[a]=0;
   assert.match(playerSkillRequirement("maestria-punhos",t),new RegExp(a==="forca"?"Força":a==="agilidade"?"Agilidade":a==="destreza"?"Destreza":"Vigor"));
