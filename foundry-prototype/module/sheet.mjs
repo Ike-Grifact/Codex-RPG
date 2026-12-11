@@ -402,7 +402,6 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const asuraAvailable=actionType==="attack"&&[d.base,d.second,d.complement].some(x=>x?.group==="attribute"&&x.key==="forca")&&canAsura(s,round,item,available);
    const buildOptions={mode,actionType,contextApproved:true,equipmentDie:die,firearmDice:firearm?.dice,magicAttribute:magic?.castingAttribute,magicDice:magic&&this._opts.step?magicIntelligenceDice(magic.castingGrade,magic.elevation,true,{npc:s.monsterHumanoidRules}):magic?.castingDice,kineticPair:magic?.castingAttribute==="influencia",currentFulminante:true,ambidextrous:Boolean(this._opts.pairedItemId),fulminante:this._opts.fulminante?fulminante:"",lightHands:this._opts.lightHands,
     stealthAttack:this._opts.stealthAttack&&stealthAvailable};
-   const rawPlan=buildPool(s,d,buildOptions);
    const plan=buildPool(s,d,{...buildOptions,step:this._opts.step,stepDieId:this._opts.stepDieId,asura:this._opts.asura});
    if(this._opts.fulminante&&!fulminante)plan.errors.push("Fulminante indisponível: confira arma e Perícia.");
    if(ctx.codex.health.id==="morto")plan.errors.push("Vida zero: a ficha não pode agir.");

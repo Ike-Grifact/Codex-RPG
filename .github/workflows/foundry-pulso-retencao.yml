@@ -23,6 +23,17 @@ jobs:
           node-version: '22'
       - name: Sintaxe dos módulos alterados
         run: |
-          for f in magic-composer magic-interface roll-resolution roll-workflow sheet; do node --check "foundry-prototype/module/$f.mjs"; done
+          for f in magic-composer magic-interface roll-resolution roll-workflow sheet rules techniques roll-ui-budget; do node --check "foundry-prototype/module/$f.mjs"; done
       - name: Testar composição, interface e transação de rolagem
         run: node --test foundry-prototype/tests/magic-composer.test.mjs foundry-prototype/tests/magic-interface-flow.test.mjs foundry-prototype/tests/roll-workflow.test.mjs foundry-prototype/tests/roll-ui-budget.test.mjs
+
+  suite-completa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Executar todos os testes Foundry (incluindo legados)
+        run: node --test foundry-prototype/tests/*.test.mjs
