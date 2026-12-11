@@ -110,3 +110,16 @@ export function registerMobileAccess(){
  for(const hook of ["createActor","updateActor","deleteActor","updateUser","controlToken","canvasReady"])Hooks.on(hook,refresh);
  sync();
 }
+
+// Reordena os mesmos nós, sem duplicar controles nem perder os eventos da ficha.
+export function arrangeSessionHeader(root,compact){
+ const top=root.querySelector(".codex-session-top"),main=root.querySelector(".codex-session-main");
+ const attrs=top?.querySelector(".codex-attribute-deck"),vitals=top?.querySelector(".codex-vitals"),nav=root.querySelector(".codex-sheet-tabs");
+ if(!top||!main||!attrs||!vitals||!nav)return;
+ if(compact){
+  if(nav.parentElement!==top||top.firstElementChild!==vitals)top.prepend(vitals,nav,attrs);
+ }else{
+  if(nav.parentElement!==main)main.prepend(nav);
+  if(top.firstElementChild!==attrs)top.prepend(attrs);
+ }
+}

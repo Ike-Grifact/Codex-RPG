@@ -3,6 +3,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
  loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace,passiveAnticipar} from "./rules.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
+import {arrangeSessionHeader} from "./mobile-access.mjs";
 import {compactRollGroups,retentionCharge,fixedRollAnchor,fixedModifierPreview} from "./roll-preview.mjs";
 import {symbolBudget} from "./roll-ui-budget.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
@@ -618,6 +619,15 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    window.addEventListener("scroll",reposition,{capture:true,signal});
   }
   this._showSheetState(root);
+  // Usa a largura útil da ficha, inclusive quando redimensionada dentro do VTT.
+  const style=getComputedStyle(root);
+  arrangeSessionHeader(root,root.clientWidth-parseFloat(style.paddingLeft||"0")-parseFloat(style.paddingRight||"0")<900);
+  if(this._sessionLayoutRoot!==root){
+   this._sessionLayoutObserver?.disconnect();
+   this._sessionLayoutRoot=root;
+   this._sessionLayoutObserver=new ResizeObserver(entries=>{for(const entry of entries)if(entry.target===this._sessionLayoutRoot)arrangeSessionHeader(root,entry.contentRect.width<900);});
+   this._sessionLayoutObserver.observe(root);
+  }
   for(const row of root.querySelectorAll("[data-shop-row][open]"))this._previewPurchase(row);
   if(!this._rollMedia){
    this._rollMedia=window.matchMedia(desktopRollMedia);
@@ -1228,6 +1238,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   window.removeEventListener("resize",this._rollResize);
   this._rollMedia=null;
   this._rollWindowObserver?.disconnect();this._rollWindowObserver=null;this._rollObservedElement=null;
+  this._sessionLayoutObserver?.disconnect();this._sessionLayoutObserver=null;this._sessionLayoutRoot=null;
   this._rollOpen=false;
   this._rollAnchor=null;
   this._rollPosition=null;

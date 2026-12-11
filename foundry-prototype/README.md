@@ -157,3 +157,6 @@ SVG recebido do autor, mantido no atlas canônico do site e copiado pelo empacot
 
 ### 11/12/2026 — Seletor mobile de personagens
 Pedido autoral: corrigir menu nativo que abre abaixo da barra inferior e fica cortado. Lista própria acima do dock, altura limitada à viewport, rolagem vertical, seleção por toque/teclado, indicação da ficha atual, fechamento por toque externo ou Escape. Botão Ficha continua separado; apenas atores autorizados. Mantém novo ícone do rolador da versão 0.2.1.60. Versão 0.2.1.61.
+
+### 11/12/2026 — Organização da ficha mobile
+Pedido autoral: Vida e demais recursos acima dos Atributos, navegação Ações/Conjurações/Perícias/Inventário/Lore/Notas entre recursos e Atributos; Práticas logo abaixo dos Atributos. Em largura útil menor que 900 px, reposiciona os mesmos elementos DOM sem duplicar abas; ResizeObserver restaura disposição desktop ao ampliar. Mantém controles, seleção, eventos, regras e o seletor mobile da 0.2.1.61. Teste de ordem e restauração adicionado. Versão 0.2.1.62.
