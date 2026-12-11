@@ -1210,9 +1210,9 @@
 
 /* 0.2.1.40: painel contínuo de consulta e bancada por contexto, como no site. */
 .codex-sheet .codex-session-main{min-width:0;display:grid;gap:6px;align-content:start}
-.codex-sheet .codex-session-main .codex-sheet-tabs{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--cx-panel2);border:1px solid var(--cx-line);border-radius:8px;padding:3px;gap:2px}
-.codex-sheet .codex-session-main .codex-sheet-tabs button{min-width:0;border:0;background:transparent;box-shadow:none;padding:5px 2px;min-height:32px;font-size:11px}
-.codex-sheet .codex-session-main .codex-sheet-tabs button[aria-current="page"]{box-shadow:inset 0 -2px var(--cx-gold);color:var(--cx-gold)}
+.codex-sheet :is(.codex-session-main,.codex-session-top) .codex-sheet-tabs{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--cx-panel2);border:1px solid var(--cx-line);border-radius:8px;padding:3px;gap:2px}
+.codex-sheet :is(.codex-session-main,.codex-session-top) .codex-sheet-tabs button{min-width:0;border:0;background:transparent;box-shadow:none;padding:5px 2px;min-height:32px;font-size:11px}
+.codex-sheet :is(.codex-session-main,.codex-session-top) .codex-sheet-tabs button[aria-current="page"]{box-shadow:inset 0 -2px var(--cx-gold);color:var(--cx-gold)}
 .codex-sheet .codex-session-board.is-management{grid-template-columns:minmax(0,1fr)}
 .codex-sheet .codex-session-board.is-management>.codex-session-aptitudes{display:none}
 .codex-sheet .codex-session-main>[data-sheet-panel]{min-width:0}
@@ -1233,7 +1233,7 @@
 .codex-sheet .codex-armed-effect{padding:6px;margin:5px 0;color:var(--cx-gold);border:1px solid var(--cx-gold);border-radius:6px;font-size:12px}
 .codex-sheet .codex-session-skill-list button[aria-pressed="true"]{border-color:var(--cx-gold);box-shadow:inset 3px 0 var(--cx-gold)}
 .codex-sheet .codex-play-guide summary{font-size:11px;cursor:pointer;color:var(--cx-muted)}
-@container(min-width:900px){.codex-sheet .codex-session-main .codex-sheet-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container(min-width:900px){.codex-sheet :is(.codex-session-main,.codex-session-top) .codex-sheet-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 .codex-sheet .codex-session-status .codex-effect-select,.codex-sheet .codex-temp-effects{flex:1 1 100%;min-width:0}
 .codex-sheet .codex-temp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid var(--cx-line)}
@@ -1324,7 +1324,7 @@
  .codex-sheet .codex-session-reference .codex-aptitude-legend{order:1;width:100%;box-sizing:border-box}
  .codex-sheet .codex-session-top .codex-vital-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  .codex-sheet .codex-session-top .codex-vital{min-height:56px}
- .codex-sheet .codex-session-main .codex-sheet-tabs button{min-height:44px;font-size:12px}
+ .codex-sheet :is(.codex-session-main,.codex-session-top) .codex-sheet-tabs button{min-height:44px;font-size:12px}
  .codex-sheet .codex-roll-dock{bottom:0;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:5;background:linear-gradient(transparent,var(--cx-bg) 28%)}
  .codex-sheet .codex-roll-launcher{min-height:46px;max-width:100%}
  .codex-sheet .codex-session-status :is(select,button),.codex-sheet .codex-magic-chip,.codex-sheet .codex-magic-option{min-height:44px}
@@ -1442,7 +1442,7 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-sheet .codex-magic-techniques .codex-session-skill-list{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .codex-sheet .codex-magic-techniques .codex-session-skill{display:flex;max-width:100%;width:auto;align-items:center;gap:5px}
 .codex-sheet .codex-magic-techniques .codex-session-skill button{min-height:34px;padding:5px 8px}
-.codex-sheet .codex-magic-techniques .codex-session-skill button[data-action="consultOwnedSkill"]:last-child{flex:none;width:30px;padding:3px;justify-content:center;border-color:transparent;background:transparent}
+.codex-sheet .codex-magic-techniques .codex-session-skill button[data-action="consultOwnedSkill"]:last-child:not(:first-child){flex:none;width:30px;padding:3px;justify-content:center;border-color:transparent;background:transparent}
 .codex-sheet .codex-magic-techniques .codex-session-skill img{width:18px;height:18px}
 .codex-sheet .codex-magic-vault .codex-magic-active-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 .codex-sheet .codex-magic-vault .codex-magic-chip{width:100%;min-height:40px;justify-content:flex-start;font-weight:500}
@@ -1533,3 +1533,184 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-sheet .codex-session-unarmed{width:auto;justify-self:start;min-height:32px;padding:5px 10px;margin-top:4px}
 .codex-sheet .codex-action-bar:empty{display:none}
 @media(max-width:850px){.codex-sheet .codex-roll-results .codex-result-dice{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 11/12/2026: posição estável, minimizar e prévia agregada como o site. */
+.codex-sheet .codex-roll-surface:not([data-roll-mobile]){inset:auto auto var(--codex-roll-bottom,70px) var(--codex-roll-left,12px)!important;width:var(--codex-roll-width,min(620px,calc(100vw - 24px)));max-height:var(--codex-roll-height,calc(100dvh - 102px));box-sizing:border-box;z-index:1001}
+.codex-sheet .codex-roll-fixed-title{flex:1;font-weight:700;padding:6px 8px;color:var(--cx-gold)}
+.codex-roll-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.codex-sheet .codex-keep-toggle{display:flex;align-items:center;gap:8px;width:auto;border:1px solid var(--cx-line);padding:4px 8px;border-radius:7px}
+.codex-sheet .codex-keep-toggle[aria-pressed="true"]{border-color:var(--cx-gold);background:var(--cx-panel2);box-shadow:inset 0 0 0 1px var(--cx-gold)}
+.codex-keep-toggle span{display:inline-flex;align-items:center;gap:4px}.codex-keep-toggle svg,.codex-keep-toggle img{width:20px;height:20px}.codex-keep-cost{border-left:1px solid var(--cx-line);padding-left:6px}
+.codex-sheet .codex-grouped-pool .codex-pool-die{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:36px;padding:4px 8px!important}.codex-sheet .codex-grouped-pool .codex-pool-die svg{width:25px;height:25px}.codex-sheet .codex-grouped-pool .codex-pool-die small{font-size:12px;color:var(--cx-gold)}
+
+/* Aptidões selecionadas: sem números de ordem nem linha vazia reservada aos marcadores. */
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;column-gap:5px;align-items:center}
+.codex-foundry-root .codex-session-aptitudes .codex-source-pick .codex-source-name{grid-area:1/1}
+.codex-foundry-root .codex-session-aptitudes .codex-source-pick .codex-dice-strip{grid-area:1/2;justify-content:flex-end}
+.codex-specific-options{margin:6px 0}
+
+.codex-fixed-modifiers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin:8px 0}.codex-fixed-modifiers>small{color:var(--cx-muted);font-size:11px}.codex-modifier{padding:3px 6px;border:1px solid currentColor;border-radius:5px}.codex-modifier.is-negative{color:var(--cx-P,#b587da)}.codex-modifier.is-positive{color:var(--cx-E,#5dba8a)}.codex-modifier-details{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px 10px;color:var(--cx-muted);font-size:11px}
+
+/* Atlas compartilhado com o site; dourado do tema claro ou escuro. */
+.codex-sheet .codex-roller-emblem{display:inline-block;flex:none;width:28px;height:28px;background-color:var(--cx-gold);mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat;-webkit-mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat}
+.codex-sheet .codex-roll-fixed-title{display:flex;align-items:center;gap:6px}.codex-sheet .codex-roll-fixed-title .codex-roller-emblem{width:22px;height:22px}
+
+/* Mobile: lista própria acima do dock, sem menu nativo cortado pela borda inferior. */
+#codex-mobile-access{overflow:visible}
+#codex-mobile-access .codex-mobile-actor-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:none;width:100%;text-align:left;padding-inline:9px}
+#codex-mobile-actor-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#codex-mobile-access .codex-mobile-actor-toggle[aria-expanded="true"] i{transform:rotate(180deg)}
+#codex-mobile-access .codex-mobile-actor-menu[hidden]{display:none!important}
+#codex-mobile-access .codex-mobile-actor-menu{position:absolute;bottom:calc(100% + 6px);left:8px;right:8px;display:flex;flex-direction:column;min-height:0;max-height:min(360px,calc(100dvh - 104px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));overflow:hidden;box-sizing:border-box;border:1px solid #b99a62;border-radius:9px;background:#1c1a18;color:#f5ead3;box-shadow:0 -4px 20px #0008;padding:6px;gap:5px}
+#codex-mobile-access .codex-mobile-actor-menu header{display:flex;justify-content:space-between;align-items:center;padding-left:5px;flex:none;color:#d7bc88;font-size:13px}
+#codex-mobile-access .codex-mobile-menu-close{width:44px;min-width:44px;font-size:20px}
+#codex-mobile-access .codex-mobile-actor-list{display:grid;gap:4px;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+#codex-mobile-access .codex-mobile-actor-option{width:100%;max-width:none;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:8px 10px;overflow-wrap:anywhere;flex-shrink:0}
+#codex-mobile-access .codex-mobile-actor-option[aria-pressed="true"]{border-color:#d7bc88;background:#443a2a;color:#f5ead3}
+#codex-mobile-access :is(.codex-mobile-actor-toggle,.codex-mobile-actor-option,.codex-mobile-menu-close):focus-visible{outline:2px solid #d7bc88;outline-offset:-3px}
+
+/* Mobile e janelas estreitas: recursos, navegação, Atributos e Práticas. */
+@container(max-width:899px){
+ .codex-sheet .codex-session-top>.codex-sheet-tabs{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+ .codex-sheet .codex-session-top>.codex-sheet-tabs button{min-height:44px;font-size:12px}
+ .codex-sheet .codex-session-top{margin-bottom:0}
+}
+
+/* Mobile: o conteúdo da aba vem antes das Aptidões; atalho de retorno no dock. */
+.codex-sheet .codex-scroll-top{display:none}
+@container(max-width:899px){
+ .codex-sheet .codex-session-board{margin-top:9px}
+ .codex-sheet .codex-session-board>.codex-attribute-deck{min-width:0}
+ .codex-sheet .codex-roll-dock{gap:8px;align-items:end;padding:6px 0 max(6px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cx-bg) 28%)}
+ .codex-sheet .codex-roll-dock .codex-scroll-top{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-left:auto;pointer-events:auto;min-height:44px;min-width:44px;padding:6px 10px;border:1px solid var(--cx-gold);border-radius:9px;color:var(--cx-gold);background:var(--cx-panel2);font-size:12px}
+}
+@container(min-width:900px){.codex-sheet .codex-roll-dock:not(:has(.codex-roll-launcher)){display:none}}
+body.codex-mobile-session #notifications [data-codex-small-screen-warning]{display:none!important}
+
+/* Perícias ativas: um botão de consulta único não é um atalho de 30 px. */
+.codex-sheet .codex-magic-techniques .codex-session-skill>button:first-child{flex:1 1 auto;width:100%;min-width:0;max-width:100%;justify-content:flex-start;text-align:left}
+.codex-sheet .codex-session-skill-label{flex:1 1 auto;min-width:0;word-break:normal;overflow-wrap:break-word}
+@container(max-width:899px){
+ .codex-sheet .codex-active-techniques .codex-session-skill-list{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+ .codex-sheet .codex-active-techniques .codex-session-skill{width:100%;min-width:0;max-width:100%}
+ .codex-sheet .codex-active-techniques .codex-session-skill>button:first-child{flex:1 1 auto;min-width:0;min-height:44px;text-align:left}
+}
+
+/* Botão de consulta separado do marcador de preparação da Perícia. */
+.codex-sheet .codex-armed-skill>button:first-child{flex:1 1 0;min-width:0;text-align:left}
+.codex-sheet .codex-armed-skill>.codex-arm-marker{flex:0 0 34px;min-width:34px;max-width:44px;opacity:.65;padding:4px;justify-content:center}
+.codex-sheet .codex-armed-skill>.codex-arm-marker[aria-pressed="true"]{opacity:1;outline:1px solid var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 20%,var(--cx-panel2))}
+@container(max-width:899px){.codex-sheet .codex-armed-skill>.codex-arm-marker{flex-basis:44px;min-width:44px}}
+
+/* Ajustes de densidade e botões de recurso sem sobrepor números/barras. */
+@container(min-width:900px){
+ .codex-sheet .codex-session-top{margin-bottom:4px;align-items:start}
+ .codex-sheet .codex-session-board{margin-top:4px}
+}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus){grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;gap:1px;border:1px solid var(--cx-line);border-radius:8px;background:var(--cx-panel)}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital{grid-column:2;grid-row:1;min-width:0;border:0;background:transparent;padding-inline:0}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital strong{padding-inline:0!important;font-size:clamp(12px,2.2cqi,18px);white-space:nowrap}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus) .codex-health-bands{width:95%;min-width:0}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>:is(.codex-vital-minus,.codex-vital-plus){position:static;transform:none;grid-row:1;justify-self:center;width:22px;min-width:0;padding:0}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital-minus{grid-column:1}
+.codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital-plus{grid-column:3}
+
+/* Retrato vertical ao lado da identificação e dos Atributos em sessão desktop. */
+@container(min-width:900px){
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-areas:"portrait identity" "portrait attributes";gap:6px;align-items:start}
+ .codex-character-sheet .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero{display:contents}
+ .codex-character-sheet .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero>.codex-portrait-column{grid-area:portrait;display:flex;width:100%;min-width:0;justify-content:center;align-items:flex-start}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:3/4;border-radius:9px;max-width:180px;overflow:hidden}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait img{height:100%;width:100%;object-fit:cover}
+ .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero>.codex-identity{grid-area:identity;grid-template-columns:minmax(0,1fr);min-width:0;padding:8px 10px;background:var(--cx-panel);border:1px solid var(--cx-line);border-radius:9px}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand{flex-wrap:wrap;min-width:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand h2{overflow-wrap:anywhere}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-header-utilities{justify-content:flex-start;flex-wrap:wrap}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-attributes{grid-area:attributes;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-source.is-playing,.codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-source-pick{min-height:76px;height:100%}
+}
+
+/* 0.2.1.66 — cabeçalho compacto e colunas independentes como na ficha web. */
+@container(min-width:900px){
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;margin:9px 0}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent>:is(.codex-session-top,.codex-session-board){grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:8px;margin:0;min-width:0}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent>.codex-session-board{grid-column:1;grid-row:1}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent>.codex-session-top{grid-column:2;grid-row:1}
+ .codex-sheet.is-play-mode .codex-session-main .codex-block-title h2{font:400 17px/1.25 Georgia,serif;color:var(--cx-gold)}
+ .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero>.codex-identity{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 8px}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand{display:contents}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand>div:first-child{grid-row:1;min-width:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand .codex-overline{display:none}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand h2{font-size:23px;line-height:1.1;margin:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-play-identity-line{grid-row:2;gap:3px 8px;font-size:11px;line-height:1.25}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-play-identity-line>span{min-width:0;overflow-wrap:anywhere}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand .codex-sheet-actions{grid-row:3;justify-content:flex-start;gap:4px;margin:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-header-utilities{grid-row:4;gap:4px;margin:0;justify-content:flex-start}
+ .codex-sheet.is-play-mode .codex-attribute-deck :is(.codex-sheet-actions,.codex-header-utilities) button{min-height:24px;height:auto;padding:3px 6px;font-size:10px;line-height:1.2}
+}
+
+/* Reserva única de Sangue: racial e Hemomancia compartilham o contador. */
+.codex-sheet .codex-blood-reserve{display:grid;gap:5px;padding:8px;border:1px solid var(--cx-line);border-radius:8px;background:var(--cx-panel2);min-width:0}
+.codex-sheet .codex-blood-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--cx-gold)}
+.codex-sheet .codex-blood-counter{display:flex;align-items:center;gap:6px}
+.codex-sheet .codex-blood-counter output{min-width:3ch;text-align:center;color:var(--cx-text);font-weight:700;font-variant-numeric:tabular-nums}
+.codex-sheet .codex-blood-counter button{min-width:30px;min-height:30px;padding:2px;font-size:16px}
+.codex-sheet .codex-blood-reserve small{font-size:11px;line-height:1.35;color:var(--cx-muted)}
+@container(max-width:899px){.codex-sheet .codex-blood-counter button{min-width:44px;min-height:44px}}
+
+/* 0.2.1.68 — faixa superior de gestão e retrato alinhado ao bloco de Aptidões. */
+.codex-sheet .codex-session-toolbar[hidden]{display:none!important}
+@container(min-width:900px){
+ .codex-sheet .codex-session-toolbar:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:5px 8px;margin:0 0 6px;border:1px solid var(--cx-line);border-radius:8px;background:var(--cx-panel)}
+ .codex-sheet .codex-session-toolbar :is(.codex-sheet-actions,.codex-header-utilities){display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;align-items:center;margin:0}
+ .codex-sheet .codex-session-toolbar button{min-height:27px;height:auto;padding:4px 8px;font-size:11px}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent{margin:0 0 8px}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck:has(>.codex-hero){grid-template-rows:auto minmax(0,1fr);align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-portrait-column{align-items:stretch;min-height:0}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-portrait{max-width:none;width:100%;height:100%;min-height:0;aspect-ratio:3/4;position:relative}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-portrait img{position:absolute;inset:0;object-fit:contain}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-identity{align-self:start;gap:3px;padding:6px 8px}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-brand>div:first-child{grid-row:1}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-play-identity-line{grid-row:2;gap:3px 6px}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck .codex-attributes{align-self:stretch;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent .codex-attribute-deck :is(.codex-source.is-playing,.codex-source-pick){min-height:62px;height:100%;margin:0}
+}
+/* Legenda com símbolos em linha, sem cápsulas altas. */
+.codex-sheet .codex-session-reference .codex-aptitude-legend{gap:4px;padding:6px;min-width:0}
+.codex-sheet .codex-session-reference .codex-die-legend{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:0 0 4px;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-session-reference .codex-die-legend svg{width:16px;height:16px}
+.codex-sheet .codex-session-reference .codex-die-legend .codex-small-die{gap:1px;font-size:10px}
+.codex-sheet .codex-session-reference .codex-rune-legend{display:flex;gap:4px 6px;flex-wrap:wrap;align-items:center}
+.codex-sheet .codex-session-reference .codex-rune-legend>span{display:inline-flex;gap:2px;align-items:center;background:none;border:0;border-radius:0;padding:0;margin:0;font:600 11px/1.25 system-ui,sans-serif;white-space:nowrap}
+.codex-sheet .codex-session-reference .codex-rune-legend b{font-size:13px;line-height:1;background:none;padding:0}
+.codex-sheet .codex-session-reference .legend-e{color:var(--cx-E)}.codex-sheet .codex-session-reference .legend-a{color:var(--cx-A)}.codex-sheet .codex-session-reference .legend-p{color:var(--cx-P)}
+/* Status compacto; todas as condições e controles existentes permanecem disponíveis. */
+.codex-sheet .codex-session-status{gap:4px;padding:7px;align-items:center}
+.codex-sheet .codex-session-status .codex-block-title{padding:0 0 4px;border:0}
+.codex-sheet .codex-session-status .codex-block-title h2,.codex-sheet .codex-session-condition{font:400 15px/1.2 Georgia,serif;color:var(--cx-gold)}
+.codex-sheet .codex-session-status .codex-effect-select,.codex-sheet .codex-session-condition select{padding:5px 7px;min-height:30px}
+.codex-sheet .codex-session-status .codex-temp-effects{font-size:11px;margin:0}
+.codex-sheet .codex-session-status .codex-tip{padding:0;margin:0;font-size:11px}
+.codex-sheet .codex-effect-help{border:0!important;padding:0!important;color:var(--cx-muted);font-size:11px}
+.codex-sheet .codex-session-condition{gap:3px}
+@container(max-width:899px){.codex-sheet .codex-session-status :is(select,button){min-height:44px}}
+/* Rolador legível mesmo enquanto aguarda fontes; ação indisponível continua bloqueada. */
+.codex-sheet .codex-roll-dock{background:var(--cx-bg);padding:6px 0 max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--cx-line)}
+.codex-sheet .codex-roll-launcher{opacity:1;min-height:44px;background:var(--cx-panel);color:var(--cx-text);box-shadow:0 2px 10px #0006}
+.codex-sheet .codex-roll-launcher:disabled{opacity:1;color:var(--cx-text);border-color:var(--cx-line);background:var(--cx-panel)}
+.codex-sheet .codex-roll-launcher:not(:disabled){border-color:var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 18%,var(--cx-panel));color:var(--cx-text)}
+.codex-sheet .codex-roll-launcher small{color:var(--cx-muted)}
+
+/* Chat compacto, com o mesmo padrão de resumo do histórico web. */
+.chat-message .codex-chat-compact{border:1px solid #b9975666;border-radius:7px;padding:7px;font:12px/1.35 system-ui,sans-serif}
+.codex-chat-compact h3{font:700 13px/1.3 system-ui,sans-serif;color:light-dark(#74521d,#ddc69c);margin:0 0 5px}
+.codex-chat-compact p{margin:4px 0;overflow-wrap:anywhere}
+.codex-chat-totals{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-weight:700}
+.codex-chat-totals .codex-chat-rune-e{color:light-dark(#1d6637,#80d796)}.codex-chat-totals .codex-chat-rune-a,.codex-chat-ally{color:light-dark(#1b559c,#8cbcff)}.codex-chat-totals .codex-chat-rune-p{color:light-dark(#70378f,#d6a2f4)}
+.codex-chat-compact details{margin-top:5px}.codex-chat-compact summary{cursor:pointer;font-size:11px}
+.chat-message .codex-chat-compact .codex-chat-dice{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;margin:5px 0}
+.chat-message .codex-chat-compact .codex-chat-die{min-height:0;padding:4px 2px!important;gap:3px;border-width:1px}
+.codex-chat-compact .codex-chat-die-kind{display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px}.codex-chat-compact .codex-chat-die-kind .codex-die-svg{width:14px;height:14px;color:light-dark(#74521d,#ddc69c)}
+.codex-chat-compact .codex-chat-die-face{font-size:13px;min-height:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.codex-chat-compact .codex-face-symbol{font-size:13px;line-height:1}.codex-chat-compact .codex-chat-die small{font:9px/1.2 system-ui,sans-serif;letter-spacing:0}
+.codex-chat-compact .codex-chat-die.is-discarded{opacity:.65}

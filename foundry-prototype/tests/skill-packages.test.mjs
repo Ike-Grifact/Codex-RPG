@@ -93,7 +93,7 @@ test("bloqueia compras pendentes, legadas, fontes inválidas e ciclos com segura
 });
 
 test("na fila do Narrador aplica um único update, rejeita pacote duplicado, obsoleto, pendente e sem propriedade",async()=>{
- const system=build();
+ const system={...build(),life:{value:4}};
  const updates=[];
  const actor={uuid:"Actor.pacote",system,testUserPermission:u=>u.id==="dono",
   getFlag:(_ns,key)=>key==="pendingRoll"?actor.pending:key==="creationPending",
@@ -121,6 +121,6 @@ test("na fila do Narrador aplica um único update, rejeita pacote duplicado, obs
  assert.deepEqual(simultaneous.map(x=>x.status),["fulfilled","rejected"]);
  assert.equal(updates.length,1);
  assert.deepEqual(updates[0],{"system.attributes.inteligencia":1,"system.practices.armas_conjuracao":1,
-  "system.skills":["fogo"]});
+  "system.skills":["fogo"],"system.life.value":4});
  assert.equal(xpLedger(system).left,11);
 });

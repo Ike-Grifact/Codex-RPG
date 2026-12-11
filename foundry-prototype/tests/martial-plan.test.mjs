@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {martialFulminanteFor,fulminanteChoices,ambidexterityPlan,martialCharacteristicLimit,martialPlan,projectileOptions,projectilePlan,resolveMartialCharacteristics} from "../module/martial-plan.mjs";
+import {martialFulminanteFor,fulminanteChoices,ambidexterityPlan,martialCharacteristicLimit,martialPlan,martialSkillChoices,selectedMartialSkill,projectileOptions,projectilePlan,resolveMartialCharacteristics} from "../module/martial-plan.mjs";
 import {projectileStock,projectileTransfer,storedProjectiles} from "../module/projectile-ammo.mjs";
 import {importSiteData} from "../module/creation.mjs";
 import {itemLoad} from "../module/equipment-logic.mjs";
@@ -205,4 +205,36 @@ test("Fulminante habilitado seleciona arma treinada e Pugilismo desarmado",()=>{
  assert.deepEqual(fulminanteChoices(actor,"golpe-fulminante").map(x=>x.id),["sword"]);
  const pugilist=fixture(["pugilismo","golpe-fulminante"]);
  assert.equal(martialFulminanteFor(pugilist,null),"golpe-fulminante");
+});
+
+test("ativação pela Perícia lista efeitos e custos sem confundir arma equipada com efeito declarado",()=>{
+ const sword=weapon("sword","Espada Longa","medio",["Cortante","Enganchar","Longa"]);
+ const actor=fixture(["armas-medias"],[sword]);
+ const options=martialSkillChoices(actor,sword,"armas-medias");
+ assert.deepEqual(options.map(x=>[x.label,x.cost]),[["Cortante",1],["Enganchar",1]]);
+ assert.equal(selectedMartialSkill(actor,sword,"armas-medias",{}),null);
+ assert.equal(selectedMartialSkill(actor,sword,"armas-medias",options[1].options).label,"Enganchar");
+ assert.deepEqual(martialSkillChoices(actor,sword,"armas-leves"),[]);
+ assert.deepEqual(martialSkillChoices(fixture(["armas-medias","maestria-espadas"]),sword,"armas-medias").map(x=>x.cost),[0,0]);
+});
+test("Armas de Longo Alcance oferece apenas efeitos de projéteis habilitados",()=>{
+ const bow=weapon("bow","Arco Longo","medio",["À Distância"]);
+ const quiver=projectileItem("quiver","container","arco-longo",{Cortante:2,Perfurante:4,Cravar:1});
+ const actor=fixture(["armas-longo-alcance"],[bow,quiver]);
+ const choices=martialSkillChoices(actor,bow,"armas-longo-alcance");
+ assert.deepEqual(choices.map(x=>[x.options.projectileType,x.cost]),[["Cortante",1],["Cravar",1]]);
+ assert.equal(selectedMartialSkill(actor,bow,"armas-longo-alcance",choices[0].options).options.activateProjectile,true);
+ assert.equal(selectedMartialSkill(actor,bow,"armas-longo-alcance",{...choices[0].options,activateProjectile:false}),null);
+});
+
+test("efeito escolhido após acerto: falha não cobra, especialização preserva gratuidade e crítico não duplica reembolso",()=>{
+ const declaration={postHit:true,candidates:["Cortante","Enganchar","Contundente"]};
+ assert.deepEqual(resolveMartialCharacteristics(declaration,profile(false)),{active:[],paidCost:0,errors:[]});
+ assert.ok(resolveMartialCharacteristics(declaration,profile(false),[],"Cortante").errors.length);
+ assert.ok(resolveMartialCharacteristics(declaration,{success:null,comparisonPending:true},[],"Cortante").errors.length);
+ assert.equal(resolveMartialCharacteristics(declaration,profile(true),[],"Cortante").paidCost,1);
+ assert.equal(resolveMartialCharacteristics({...declaration,mastery:"maestria"},profile(true),[],"Cortante").paidCost,0);
+ assert.equal(resolveMartialCharacteristics(declaration,profile(true,2),["Enganchar"],"Cortante").paidCost,2);
+ assert.ok(resolveMartialCharacteristics(declaration,profile(true),["Enganchar"],"Cortante").errors.length);
+ assert.equal(resolveMartialCharacteristics({...declaration,projectileCandidate:"Cortante",candidates:["Cortante"]},profile(true,2),[],"Cortante").paidCost,1);
 });

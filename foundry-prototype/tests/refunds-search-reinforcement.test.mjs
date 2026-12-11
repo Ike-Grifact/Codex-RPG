@@ -81,7 +81,7 @@ test("Influência G4 e Apresentação G1 elevam a Prática inteira para G2",()=>
  assert.match(overflow.errors.join(" "),/nove dados/);
 });
 
-test("o uso por rodada e o débito único são persistidos no início. Retenção continua independente",async()=>{
+test("Elevação reservada no início, sem débito duplicado, sem limite por rodada e reembolsável ao descartar",async()=>{
  const savedFoundry=globalThis.foundry,savedRoll=globalThis.Roll;
  let id=0;
  globalThis.foundry={utils:{randomID:()=>String(++id).padStart(16,"0")}};
@@ -92,7 +92,8 @@ test("o uso por rodada e o débito único são persistidos no início. Retençã
  };
  try{
   const flags={},updates=[],messages=new Map(),scene={id:"s"},combat={id:"c",started:true,round:1,scene};
-  const game={scenes:new Map([["s",scene]]),combats:{find:fn=>[combat].find(fn),get:()=>combat},messages};
+  const gm={id:"gm",isGM:true,isActiveGM:true};let secret="";
+  const game={scenes:new Map([["s",scene]]),combats:{find:fn=>[combat].find(fn),get:()=>combat},messages,user:gm,users:[gm,{id:"p",isGM:false}],settings:{get:()=>secret,set:async(_ns,_key,value)=>{secret=value;}}};
   const actor={uuid:"test.reinforcement",type:"character",items:new Map(),testUserPermission:()=>true,
    system:{...traits,level:1,courage:10,pp:0,pavorLocal:0},getFlag:(_ns,key)=>flags[key],
    unsetFlag:async(_ns,key)=>{delete flags[key];},
@@ -100,7 +101,7 @@ test("o uso por rodada e o débito único são persistidos no início. Retençã
     updates.push(changes);
     for(const [key,val] of Object.entries(changes)){
      if(key==="system.courage")this.system.courage=val;
-     else if(key.startsWith("flags."+NS+"."))flags[key.split(".").at(-1)]=val;
+     else if(key.startsWith("flags."+NS+".")){const name=key.split(".").at(-1);if(name.startsWith("-="))delete flags[name.slice(2)];else flags[name]=val;}
     }
    }};
   const chat={getSpeaker:()=>({actor:"a"}),async create(data){messages.set(data._id,{getFlag:(ns,key)=>data.flags[ns][key],data});}};
@@ -110,6 +111,7 @@ test("o uso por rodada e o débito único são persistidos no início. Retençã
   assert.equal(keepForActor(actor,0),2);
   assert.equal(actor.system.courage,9);
   const pending=flags.pendingRoll;
+  assert.equal(pending.options.stepPaid,true);
   assert.equal(pending.dice.length,5);
   assert.equal(pending.dice[0].elevated,true);
   const command={id:pending.id};
@@ -119,10 +121,25 @@ test("o uso por rodada e o débito único são persistidos no início. Retençã
   assert.equal(actor.system.courage,9);
   assert.match(messages.get(pending.id).data.content,/d10 · Apresentação/);
   assert.equal(updates.filter(x=>Object.hasOwn(x,"system.courage")).length,1);
-  await assert.rejects(enqueueRoll(actor,user,start,deps),/nesta rodada/);
-  assert.equal(actor.system.courage,9);
+  assert.ok((await enqueueRoll(actor,user,start,deps)).started,"Outra rolagem na mesma rodada pode elevar");
+  assert.equal(actor.system.courage,8);
+  const second=flags.pendingRoll;
+  await enqueueRoll(actor,user,{id:second.id,action:"discard"},deps);
+  assert.equal(actor.system.courage,9,"Descartar devolve a reserva de elevação");
+  await enqueueRoll(actor,user,{id:second.id,action:"discard"},deps);
+  assert.equal(actor.system.courage,9,"Repetir descarte não credita novamente");
   combat.round++;
   assert.ok((await enqueueRoll(actor,user,start,deps)).started);
   assert.equal(actor.system.courage,8);
+  await enqueueRoll(actor,user,{id:flags.pendingRoll.id,action:"discard"},deps);
+  assert.equal(actor.system.courage,9);
+  assert.equal(messages.size,2,"Somente a rolagem finalizada gera mensagens");
+  assert.ok((await enqueueRoll(actor,user,{...start,options:{}},deps)).started);
+  assert.equal(actor.system.courage,9,"Rolagem sem elevação não paga este custo");
+  await enqueueRoll(actor,user,{id:flags.pendingRoll.id,action:"discard"},deps);
+  actor.system.courage=0;
+  await assert.rejects(enqueueRoll(actor,user,start,deps),/Coragem insuficiente/);
+  assert.equal(actor.system.courage,0);
+  assert.equal(flags.pendingRoll,undefined);
  }finally{globalThis.foundry=savedFoundry;globalThis.Roll=savedRoll;}
 });

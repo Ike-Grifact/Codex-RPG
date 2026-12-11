@@ -2,6 +2,7 @@ import {activeElementChoices,activeElements,elementalMemoryCapacity,magicElement
 import {sceneMagicConditions,environmentView} from "./magic-environment.mjs";
 import {iconPath} from "./iconography.mjs";
 import {hasSkill} from "./races.mjs";
+import {bloodView} from "./blood-marks.mjs";
 import {canUseTechnique} from "./techniques.mjs";
 
 const iconFor=id=>iconPath("elemento-"+(id==="vento"?"ar":id));
@@ -11,10 +12,10 @@ export function magicMemory(system,{editable=true,options={},scene,actor}={}){
  const protocols=[
   ["encantar-com-elemento","Encantar com Elemento","Declare elemento e equipamento. O Narrador valida alvo, custo e duração."],
   ["hemomancia","Hemomancia","Consulte o requisito do alvo, as marcas e o dano direto à Vida. O Narrador resolve a manobra."],
-  ["transfusao-sanguinaria","Transfusão Sanguinária","Técnica racial: 1 Coragem + 3 marcas elegíveis de sangue inimigo recuperam 1 Vida. Resolução manual; use a mesma reserva de Sangue."],
  ].filter(([id])=>hasSkill(system,id==="hemomancia"?"sangue":id))
   .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
- return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity,used,grade:system.attributes?.inteligencia??0,overCapacity:used>capacity,
+ const blood=bloodView(system,{editable,player:!actor||actor.type==="character"});
+ return {visible:blood.visible||protocols.length>0||elements.some(row=>row.active),blood,protocols,capacity,used,grade:system.attributes?.inteligencia??0,overCapacity:used>capacity,
   active:elements.filter(row=>row.active).map(row=>({...row,selected:options.mode==="conjuracao"&&options.magicElement===row.id})),
   environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,...environmentView(scene,row.id,actor)})),
   choices:elements.map(row=>({...row,disabled:row.base||!editable||!elements.some(x=>x.base)||!row.eligible||!row.active&&used>=capacity})),mana:manaState(system),hasDomain:elements.some(row=>row.active),

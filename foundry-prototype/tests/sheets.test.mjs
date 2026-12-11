@@ -153,12 +153,12 @@ test("seleção visual de duas fontes e cartas sem polígonos flutuantes",()=>{
  const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
  const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
  assert.match(html,/is-attributes-only/);
- assert.match(html,/1ª fonte/);
- assert.match(html,/2ª fonte/);
+ assert.doesNotMatch(html,/class="codex-source-order"/);
+ assert.match(html,/aria-pressed="{{#if this.isSelected}}true{{else}}false{{\/if}}"/);
  assert.doesNotMatch(html,/Selecionar fonte/);
  assert.match(html,/data-action="chooseSource"/);
  assert.match(html,/class="codex-result-face codex-face-icons"/);
- assert.match(html,/class="codex-result-symbols/);
+ assert.match(html,/\{\{\{this.symbolsHTML\}\}\}/);
  assert.doesNotMatch(html,/<strong>\{\{this.face\}\}<\/strong><span>d/,"Layout antigo de face deve ser revogado");
  assert.match(css,/\.codex-source-layout\.is-attributes-only/);
  assert.match(css,/\.codex-result-die-head/);
@@ -208,7 +208,7 @@ test("bancada compartilha fontes e expõe ativações reais e custo reservado",(
  const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
  assert.match(html,/codex-session-aptitudes[\s\S]*codex-session-main[\s\S]*codex-sheet-tabs/);
  assert.match(html,/data-action="toggleFulminante"/);assert.match(html,/data-action="prepareMagicSkill"/);
- assert.match(html,/data-action="toggleEquip"/);assert.match(html,/data-sheet-panel="notes"/);assert.match(html,/data-sheet-panel="lore"/);
+ assert.doesNotMatch(html,/data-sync="quick-equip"/);assert.doesNotMatch(html,/codex-session-unarmed/);assert.match(html,/data-item-field="equipped"/);assert.match(html,/data-action="toggleExtraKeep"/);assert.match(html,/data-sheet-panel="notes"/);assert.match(html,/data-sheet-panel="lore"/);
  assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
 });
 
@@ -240,3 +240,49 @@ test("a ficha estreita preserva Práticas antes de Conhecimentos e rolador sobre
  assert.match(css,/\.codex-roll-surface\[data-roll-mobile\]\{position:fixed/);
  assert.match(source,/panel\.toggleAttribute\("data-roll-mobile",mobile\)/);
 });
+
+test("marcador prepara a Perícia e efeito só é escolhido na resolução",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.match(html,/data-action="prepareMartialSkill"/);
+ assert.match(html,/escolher característica após o acerto/);
+ assert.match(html,/codex.pending.postHitReady/);
+ assert.match(html,/data-pending-option="characteristic"/);
+ assert.match(html,/class="codex-arm-marker"/);
+ assert.doesNotMatch(html,/Como compor uma ação/);
+ assert.match(html,/codex.prepare.weaponEffect/);
+ assert.doesNotMatch(html,/data-roll-option="characteristic"/);
+ assert.doesNotMatch(html,/data-roll-option="activateProjectile"/);
+});
+
+test("seleção limpa e rolador sem especificidades duplicadas",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.doesNotMatch(html,/class="codex-source-order"/);
+ assert.doesNotMatch(html,/data-sync="roll-context"/);
+ assert.doesNotMatch(html,/data-roll-option="equipmentId"/);
+ assert.doesNotMatch(html,/data-roll-option="fulminante"/);
+ assert.match(html,/codex.prepare.hasUniqueOptions/);
+ assert.match(html,/data-projectile-choice/);
+ assert.match(html,/data-roll-option="pairedItemId"/);
+});
+
+test("rolador usa a seleção de Aptidões da ficha sem repetir seletores e HUD de Coragem sem legenda",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.doesNotMatch(html,/Alterar Aptidões|data-sync="roll-sources"|data-roll-source=/);
+ assert.doesNotMatch(html,/Reserva · até 5 por rolagem/);
+ assert.match(html,/data-action="chooseSource"/);
+ assert.match(html,/codex.prepare.courageBudget/);
+ assert.match(html,/Teto geral: 5 Coragens por rolagem/);
+});
+
+test("rolador usa emblema autoral do atlas e preserva o acionamento",()=>{const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");assert.equal((html.match(/class="codex-roller-emblem"/g)||[]).length,2);assert.match(html,/data-action="showRoll"/);const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");assert.match(css,/background-color:var\(--cx-gold\);mask:url\("\.\.\/assets\/icons\/codex\/status-rolador\.svg"\)/);});
+
+test("Perícia mágica manual usa botão completo; somente atalho secundário pode ser compacto",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ assert.match(html,/<span class="codex-session-skill-label"><strong>\{\{shortName\}\}<\/strong><small>Manual<\/small><\/span>/);
+ assert.doesNotMatch(css,/button\[data-action="consultOwnedSkill"\]:last-child\{/);
+ assert.match(css,/button\[data-action="consultOwnedSkill"\]:last-child:not\(:first-child\)/);
+ assert.match(css,/\.codex-active-techniques \.codex-session-skill-list\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
+});
+
+test("atalhos de ataque não abrem o rolador automaticamente",()=>{const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");const methods=source.slice(source.indexOf(" static prepareAction("),source.indexOf(" static async cravarEquipment("));assert.ok(methods.includes("prepareCombatAction("));assert.doesNotMatch(methods,/_openRollNear\(/);assert.match(methods,/if\(actionType==="attack"\)this\._rollOpen=false/);});

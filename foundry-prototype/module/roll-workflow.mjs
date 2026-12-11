@@ -1,7 +1,7 @@
 import { rollNamespace as NS, pendingRollEntry, pendingRollFor, preparePendingRoll, resolvePendingRoll, keepForActor, alternativesFor, rollResult, publicRollResult, castingFor } from "./roll-resolution.mjs";
 
 import {symbolStep,symbolBudget} from "./roll-ui-budget.mjs";
-import {lookupTarget, readDefense, sealDefense} from "./roll-targets.mjs";
+import {lookupTarget, readDefense, sealDefense, sealResourceAudit, readResourceAudit, resourceAuditId} from "./roll-targets.mjs";
 
 import {xpLedger} from "./rules.mjs";
 import {tempEffectChange} from "./temp-effects.mjs";
@@ -16,6 +16,8 @@ import {spherePlan,sphereRound,canUseTechnique} from "./techniques.mjs";
 import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
+import {resolveMartialCharacteristics} from "./martial-plan.mjs";
+import {bloodChanges} from "./blood-marks.mjs";
 
 import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
 import {actorMagicContextPlan} from "./magic-environment.mjs";
@@ -179,6 +181,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     await actor.update({"system.companion":companion,"system.life.value":life?Math.max(0,Math.min(lifeMax(next),life+difference)):0});
     return;
   }
+  if(request.action==="blood"){
+    if(pending||actor.getFlag(NS,"creationPending"))throw Error("Finalize a criação ou a rolagem antes de modificar as Marcas de Sangue.");
+    await actor.update(bloodChanges(actor,request,game.combat));
+    return;
+  }
   if(request.action==="sphere"){
     if(pending)throw Error("Finalize a rolagem antes de mudar as Esferas Espirituais.");
     if(usesLocal(actor)&&request.kind==="absorb")throw Error("Absorver Esferas recupera Coragem e exige adjudicação para inimigos.");
@@ -322,7 +329,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       const missing = creationMissing(actor.system);
       if (missing.attr || missing.training) throw Error("Adquira um Atributo G1 e um Conhecimento ou uma Prática G1.");
       if(xpLedger(actor.system).left<0)throw Error("O XP investido excede o total da ficha.");
-      await actor.unsetFlag(NS, "creationPending");
+      await actor.update({"system.life.value":lifeMax(actor.system),[`flags.${NS}.-=creationPending`]:null});
       return;
     }
     const advance=request.advance??{};
@@ -354,6 +361,15 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       verifyAuthority(game);
       if(!actor.testUserPermission(user,"OWNER")||pendingRollFor(actor))throw Error("A ficha não está disponível para edição.");
       changes=advancementPlan(buildOf(actor),advance,Boolean(actor.getFlag(NS,"creationPending")));
+    }
+    if(creationPending){
+      const next=structuredClone(buildOf(actor));
+      for(const [path,value] of Object.entries(changes)){
+        if(!path.startsWith("system."))continue;
+        const keys=path.split(".").slice(1),last=keys.pop();
+        let obj=next;for(const key of keys)obj=obj[key]??=( {} );obj[last]=value;
+      }
+      changes["system.life.value"]=lifeMax(next);
     }
     await actor.update(changes);
     return;
@@ -398,9 +414,20 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (pending.publication) throw Error("A ação foi confirmada. Retome a publicação no chat.");
   if (request.action === "discard") {
-    if(pending.version>=9&&pending.options.magic?.concentrate){
-      await actor.update({["flags."+NS+".-="+pendingKey]:null,"system.concentrations":
-        (actor.system.concentrations??[]).filter(record=>record.id!==pending.id)});
+    const refund=!usesLocal(actor)&&pending.options.step===true&&pending.options.stepPaid===true;
+    const concentrate=pending.version>=9&&pending.options.magic?.concentrate;
+    if(refund||concentrate){
+      const changes={["flags."+NS+".-="+pendingKey]:null};
+      if(concentrate)changes["system.concentrations"]=(actor.system.concentrations??[]).filter(record=>record.id!==pending.id);
+      if(refund){
+        const current=actor.system.courage;
+        changes["system.courage"]=Math.max(current,Math.min(maxCourage(actor.system.level),current+1));
+        const spent=actor.getFlag(NS,"courageSpent");
+        if(spent?.key===pending.options.combatId+":"+pending.options.combatRound&&spent.amount>0)
+          changes["flags."+NS+".courageSpent"]={...spent,amount:spent.amount-1};
+      }
+      // Débito reservado e pendência são alterados atomicamente; repetir descarte não credita novamente.
+      await actor.update(changes);
     }else await actor.unsetFlag(NS, pendingKey);
     return;
   }
@@ -413,7 +440,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   } else if(request.action === "editKept") {
     keepConfirmed=false;
     Object.assign(config,{cancelP:0,convertPairs:0,passAllyId:""});
-    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
+    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:"",...(config.martial?.postHit?{characteristic:""}:{})});
   } else if (request.action === "keep") {
     if(keepConfirmed===true)throw Error("Volte aos dados antes de alterar a seleção.");
     const ids = request.ids;
@@ -423,17 +450,18 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     }
     selected = [...ids];
     Object.assign(config, {cancelP: 0, convertPairs: 0, passAllyId: ""});
-    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
+    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:"",...(config.martial?.postHit?{characteristic:""}:{})});
   } else if(request.action === "symbolStep"){
     if(keepConfirmed!==true)throw Error("Confirme os dados mantidos primeiro.");
     const result=rollResult(actor,pending,await readDefense(game,pending));
     const next=symbolStep(config,result,request.key,request.delta);
     if(next===null)throw Error("Distribuição de Antecipar indisponível.");
     config[request.key]=next;
+    if(config.martial?.postHit&&!rollResult(actor,{...pending,options:config},await readDefense(game,pending)).success)Object.assign(config,{characteristic:"",secondCharacteristic:"",thirdCharacteristic:""});
   } else if (request.action === "option" && options.includes(request.key)) {
     const {key, value} = request;
     if(keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
-    if(key==="characteristic"&&pending.version>=9)
+    if(key==="characteristic"&&pending.version>=9&&!config.martial?.postHit)
       throw Error("Declare a característica principal antes de rolar.");
     if (["cancelP", "convertPairs"].includes(key)) {
       if (!Number.isSafeInteger(value) || value < 0 || value > 100) throw Error("Quantidade de Antecipar inválida.");
@@ -450,12 +478,44 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     config[key] = value;
     if (key === "characteristic") config.secondCharacteristic = "";
     if (key === "characteristic"||key==="secondCharacteristic") config.thirdCharacteristic="";
+    if(config.martial?.postHit&&["characteristic","secondCharacteristic","thirdCharacteristic"].includes(key)&&value){
+      const result=rollResult(actor,pending,await readDefense(game,pending));
+      if(keepConfirmed!==true||!result.success||!config.martial.candidates.includes(value))throw Error("Escolha a característica somente após o acerto confirmado.");
+      if(key!=="characteristic"&&!config.characteristic||key==="thirdCharacteristic"&&!config.secondCharacteristic)throw Error("Selecione primeiro a característica anterior.");
+      const checked=resolveMartialCharacteristics(config.martial,result,[config.secondCharacteristic,config.thirdCharacteristic].filter(Boolean),config.characteristic);
+      if(checked.errors.length)throw Error(checked.errors.join(" "));
+      // O custo total é novamente validado na resolução autoritativa, antes do débito.
+    }
   } else return;
   await actor.update(pendingChanges(actor, {...pending, selected, ...(keepConfirmed===undefined?{}:{keepConfirmed}), options: config}));
 }
 
 function verifyAuthority(game) {
   if (game.user && !game.user.isActiveGM) throw Error("O Narrador ativo mudou. Tente novamente.");
+}
+
+// A auditoria tem documento próprio, de autoria do Mestre, e não integra as flags da rolagem pública.
+async function publishResourceAudit(actor,pending,game,chat) {
+  const publication=pending.publication;
+  if(!publication.auditRequired)return; // não reconstruir saldos de publicações antigas
+  verifyAuthority(game);
+  const recipients=game.users.filter(user=>user.isGM).map(user=>user.id);
+  if(!recipients.length||!game.user?.isGM||!recipients.includes(game.user.id))throw Error("Auditoria requer destinatários Mestre.");
+  // Compatibilidade com mensagens privadas já publicadas pela revisão anterior.
+  if([...game.messages.values()].some(message=>message.getFlag(NS,"resourceAuditRollId")===pending.id))return;
+  const id=await resourceAuditId(pending.id);
+  const matches=()=>game.messages.get(id)?.getFlag(NS,"resourceAuditRollId")===pending.id;
+  if(matches())return;
+  if(game.messages.get(id)||id===publication.id)throw Error("O identificador de auditoria já está em uso.");
+  // Não inventar o saldo de uma publicação pendente anterior à captura criptografada.
+  const {life,courage}=publication.sealedResourceAudit?await readResourceAudit(game,pending,publication.sealedResourceAudit):{life:null,courage:null};
+  const label=value=>Number.isInteger(value)&&value>=0?String(value):"—";
+  const content='<div class="codex-chat-result codex-chat-compact"><h3>Auditoria de recursos · '+escapeHTML(actor.name??"Personagem")+'</h3><p>Vida: '+label(life)+' · Coragem: '+label(courage)+'</p><small>Rolagem '+escapeHTML(pending.id)+'</small></div>';
+  try{
+    await chat.create({_id:id,author:game.user.id,speaker:chat.getSpeaker({actor}),whisper:recipients,content,
+      flags:{[NS]:{resourceAuditRollId:pending.id,resourceAudit:{life:Number.isInteger(life)?life:null,courage:Number.isInteger(courage)?courage:null}}}},{keepId:true});
+  }catch(error){if(!matches())throw error;}
+  if(!matches())throw Error("Auditoria ainda não confirmada. Use Retomar publicação.");
 }
 
 async function publish(actor, user, pending, game, chat, resolveUuid) {
@@ -467,7 +527,13 @@ async function publish(actor, user, pending, game, chat, resolveUuid) {
     }
     const {changes, content, result, adjudication, impact} = resolvePendingRoll(actor, pending, game, await readDefense(game, pending));
     const id = pending.id.replaceAll("-", "").slice(0, 16);
-    const publication = {id, author: user.id, content, result, adjudication, impact};
+    const snapshot={
+      life:changes["system.life.value"]??actor.system.life?.value??null,
+      courage:usesLocal(actor)?null:(changes["system.courage"]??actor.system.courage??null),
+    };
+    // O snapshot acompanha a atualização atômica, mas cifrado com a chave local do Mestre.
+    const sealedResourceAudit=await sealResourceAudit(game,pending,snapshot);
+    const publication = {id, author: user.id, content, result, adjudication, impact, auditRequired:true,sealedResourceAudit};
     pending = {...pending, publication};
     // Persist costs and the recoverable publication in a single Actor update.
     await actor.update({...changes, ...pendingChanges(actor, pending)});
@@ -480,6 +546,7 @@ async function publish(actor, user, pending, game, chat, resolveUuid) {
   const receipt=publication.impact?await applyAttackImpact(publication.impact,pending.id,game,resolveUuid):null;
   const impactText=receipt?impactSummary(receipt,pending.options.privateDefense):"";
   verifyAuthority(game);
+  await publishResourceAudit(actor,pending,game,chat);
   if (!matches()) {
     try {
       await chat.create({

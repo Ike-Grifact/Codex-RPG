@@ -11,7 +11,7 @@ globalThis.ui={notifications:{info:message=>notices.push(message),warn:message=>
 function sheet(system){
  let renders=0,scrolls=0;
  const s={
-  actor:{system},_busy:false,_pending:null,_sheetPage:"play",
+  actor:{system},_busy:false,_pending:null,_sheetPage:"play",_rollOpen:false,
   async _selectSheetPage(page){this._sheetPage=page;},
   _draft:{base:null,second:null,complement:null},
   _opts:{mode:"normal"},
@@ -32,7 +32,7 @@ test("Criatura usa dois Atributos distintos e mantém a seleção ao clicar em u
  await pick(ctx.s,"attribute","agilidade");
  assert.equal(ctx.s._draft.base.key,"forca");
  assert.equal(ctx.s._draft.second.key,"vigor");
- assert.equal(ctx.s._rollOpen,true);
+ assert.equal(ctx.s._rollOpen,false,"Composição não abre o rolador automaticamente");
  assert.equal(ctx.s._draft.complement,null);
  assert.equal(ctx.scrolled(),0,"Selecionar não desloca a ficha");
  assert.equal(ctx.s.actor.system.attributes.forca,0);

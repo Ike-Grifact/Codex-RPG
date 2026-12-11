@@ -49,6 +49,8 @@
       </nav>
     </div>
   </header>
+  <div class="codex-session-toolbar" role="group" aria-label="Gestão da ficha" hidden></div>
+  <div class="codex-session-columns">
   <div class="codex-session-top">
     <div class="codex-attribute-deck">
     <section class="codex-block codex-attributes">
@@ -63,9 +65,7 @@
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -80,7 +80,7 @@
       <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="defense" aria-expanded="false" aria-controls="{{codex.appId}}-vital-defense" aria-label="DE defensiva {{codex.de}}"><img src="systems/codex-rpg-foundry/assets/icons/status-de.svg" alt=""><strong>{{codex.de}}</strong><span class="codex-vital-label">DE</span><small class="codex-vital-caption">Defensiva</small></button>
       <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="movement" aria-expanded="false" aria-controls="{{codex.appId}}-vital-movement" aria-label="Deslocamento {{codex.movement}} m"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-movimento.svg" alt=""><strong>{{codex.movement}} m</strong><span class="codex-vital-label">Movimento</span><small class="codex-vital-caption">Por deslocamento</small></button>
       {{#unless codex.isHostile}}
-      <div class="codex-vital-with-step"><button type="button" class="codex-vital " data-action="resourceDetails" aria-haspopup="dialog" data-vital="courage" aria-expanded="false" aria-controls="{{codex.appId}}-vital-courage" aria-label="Coragem {{codex.courage}} / {{codex.courageMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.courage}} / {{codex.courageMax}}</strong><span class="codex-vital-label">Coragem</span><small class="codex-vital-caption">Reserva · até 5 por rolagem</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.courage" data-delta="-1" aria-label="Retirar 1 Coragem">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.courage" data-delta="1" aria-label="Recuperar 1 Coragem">+</button>{{/if}}</div>
+      <div class="codex-vital-with-step"><button type="button" class="codex-vital " data-action="resourceDetails" aria-haspopup="dialog" data-vital="courage" aria-expanded="false" aria-controls="{{codex.appId}}-vital-courage" aria-label="Coragem {{codex.courage}} / {{codex.courageMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.courage}} / {{codex.courageMax}}</strong><span class="codex-vital-label">Coragem</span></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.courage" data-delta="-1" aria-label="Retirar 1 Coragem">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.courage" data-delta="1" aria-label="Recuperar 1 Coragem">+</button>{{/if}}</div>
       {{/unless}}
       {{#if codex.isHostile}}
       <button type="button" class="codex-vital codex-vital-pavor" data-action="resourceDetails" aria-haspopup="dialog" data-vital="pavor" aria-expanded="false" aria-controls="{{codex.appId}}-vital-pavor" aria-label="Temor local {{codex.pavorLocal}} de {{codex.pavorCap}}"><span aria-hidden="true">ᚦ</span><strong>{{codex.pavorLocal}} / {{codex.pavorCap}}</strong><span class="codex-vital-label">Temor</span></button>
@@ -177,9 +177,7 @@
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -196,9 +194,7 @@
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -227,7 +223,7 @@
   </section>{{/if}}
   </div>
 
-{{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Buffs e Debuffs</h2></div><span>{{codex.health.label}}</span>{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}{{#if codex.hiddenStatus}}<span>Ocultação</span>{{/if}}{{#if codex.statusNote}}<p>{{codex.statusNote}}</p>{{/if}}{{#if codex.showTempEffects}}<select class="codex-effect-select" data-temp-effect-select aria-label="Adicionar Buff ou Debuff" {{#unless codex.canEditTempEffects}}disabled{{/unless}}><option value="">Adicionar efeito…</option>{{#each codex.availableTempEffects}}<option value="{{id}}">{{name}}</option>{{/each}}</select><div class="codex-temp-effects">{{#each codex.tempEffects}}<div class="codex-temp-row"><span><strong>{{name}}</strong><small>{{hint}}</small></span><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="-1" aria-label="Reduzir {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>−</button><b>{{count}}</b><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="1" aria-label="Aumentar {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>+</button></div>{{else}}<p class="codex-tip">Nenhum efeito temporário ativo.</p>{{/each}}</div><small class="codex-tip">Aplicação e remoção declaradas; não expiram automaticamente.</small>{{else}}<small class="codex-tip">Condições registradas; adjudicação pelo Narrador.</small>{{/if}}<label class="codex-session-condition">Condição da ação<select data-roll-option="situation" {{#if codex.hasPending}}disabled{{/if}}>{{#each codex.situationOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></section>{{/unless}}
+{{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Buffs e Debuffs</h2></div>{{#if codex.showHealthStatus}}<span>{{codex.health.label}}</span>{{/if}}{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}{{#if codex.hiddenStatus}}<span>Ocultação</span>{{/if}}{{#if codex.statusNote}}<p>{{codex.statusNote}}</p>{{/if}}{{#if codex.showTempEffects}}<select class="codex-effect-select" data-temp-effect-select aria-label="Adicionar Buff ou Debuff" {{#unless codex.canEditTempEffects}}disabled{{/unless}}><option value="">Adicionar efeito…</option>{{#each codex.availableTempEffects}}<option value="{{id}}">{{name}}</option>{{/each}}</select><div class="codex-temp-effects">{{#each codex.tempEffects}}<div class="codex-temp-row"><span><strong>{{name}}</strong><small>{{hint}}</small></span><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="-1" aria-label="Reduzir {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>−</button><b>{{count}}</b><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="1" aria-label="Aumentar {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>+</button></div>{{else}}<p class="codex-tip">Nenhum efeito ativo.</p>{{/each}}</div><span class="codex-effect-help" title="Aplicação e remoção declaradas; não expiram automaticamente." aria-label="Aplicação e remoção declaradas; não expiram automaticamente.">ⓘ</span>{{else}}<small class="codex-tip">Condições registradas; adjudicação pelo Narrador.</small>{{/if}}<label class="codex-session-condition">Condições<select data-roll-option="situation" {{#if codex.hasPending}}disabled{{/if}}>{{#each codex.situationOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></section>{{/unless}}
   </div>
   {{#unless codex.attributesOnly}}{{#if codex.passiveSkills.length}}<section class="codex-block codex-session-skills"><div class="codex-block-title"><h2>Perícias passivas</h2></div><div class="codex-session-skill-list">{{#each codex.passiveSkills}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span>{{name}}</span></button>{{/each}}</div></section>{{/if}}{{/unless}}
     </aside>
@@ -272,7 +268,7 @@
           <summary><img src="{{icon}}" alt=""><strong>{{name}}</strong>{{#if racial}}<small>Origem</small>{{/if}}</summary>
           <p>{{detail}}</p>
           <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar no Compendium</button>
-          {{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}">Preparar ataque com a Perícia</button>{{/if}}{{/if}}
+          {{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}">Ativar característica da arma</button>{{/if}}{{/if}}
         </details>
         {{else}}
         <p>Nenhuma Perícia adquirida.</p>
@@ -317,16 +313,9 @@
   <section id="{{codex.appId}}-page-play" data-sheet-panel="play" aria-label="Jogar">
     <section class="codex-session-actions" aria-label="Equipamentos, elementos e ações">
       <div class="codex-block codex-session-workbench" data-session-panel="actions"><div class="codex-block-title"><h2>Armas e ataques</h2></div>
-  <details class="codex-help codex-play-guide"><summary>Como compor uma ação</summary>
-    <strong>{{#if codex.editing}}Editar personagem{{else}}Componha a ação pela ficha{{/if}}</strong>
-    {{#if codex.editing}}<span>Use −/+ para comprar ou ajustar graus. Clique em <b>Concluir edição · Jogar</b> quando terminar.</span>{{else}}{{#if codex.attributesOnly}}<span><b>1.</b> Escolha um Atributo. <b>2.</b> Escolha outro Atributo.</span>{{else}}<span>Escolha duas fontes de categorias diferentes, em qualquer ordem. Clique no cartão novamente para retirar a fonte.</span>{{/if}}{{/if}}
 
-  </details>
 
   {{#unless codex.editing}}
-    <details class="codex-equip-picker" data-sync="quick-equip"><summary>+ Equipar</summary>
-      {{#each codex.equipChoices}}<div class="codex-equip-row"><span>{{name}}</span><button type="button" data-action="toggleEquip" data-id="{{id}}" {{#unless @root.codex.canAttack}}disabled{{/unless}}>{{#if equipped}}Desequipar{{else}}Equipar{{/if}}</button></div>{{else}}<p class="codex-tip">Nenhum equipamento na mochila. Abra o Inventário ou Mercado.</p>{{/each}}
-    </details>
     <div class="codex-actions codex-action-bar">
       
        {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
@@ -342,7 +331,6 @@
         <span class="codex-session-weapon-props"><small>Características</small>{{#if propertiesText}}{{propertiesText}}{{else}}—{{/if}}</span>
       </button>
       {{/each}}
-      {{#if codex.canAttack}}<button type="button" class="codex-session-unarmed" data-action="prepareAction" data-kind="attack">Desarmado</button>{{/if}}
     </div>
   {{/unless}}
   {{#with codex.sphere}}
@@ -360,17 +348,12 @@
     </div>
   </details>
   {{/with}}
-  {{#if codex.selectedBase}}
-    <div class="codex-help" aria-live="polite">
-      <span class="codex-live-note"><b>1ª fonte:</b> {{codex.selectedBase}}{{#if codex.selectedSecond}} · <b>2ª fonte:</b> {{codex.selectedSecond}}{{#if codex.selectedComplement}} · <b>Complemento:</b> {{codex.selectedComplement}}{{/if}}.{{else}}{{/if}}</span>
-    </div>
-  {{/if}}
   {{#if codex.hasPending}}
     <p class="codex-tip codex-source-pending-note">Use o Rolador para finalizar ou descartar a ação pendente.</p>
   {{/if}}
 
       {{#if codex.fulminanteArmed}}<div class="codex-armed-effect" role="status">{{codex.fulminanteArmed}} · 1 {{codex.resourceName}} reservado · Disciplina +1G</div>{{/if}}
-      {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill">{{#if fulminante}}<button type="button" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if armed}}Preparado · remover{{else}}{{activation}}{{/if}}</small></span></button>{{else}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-pressed="{{#if weaponSelected}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
+      {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill codex-armed-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong></span></button>{{#if fulminante}}<button type="button" class="codex-arm-marker" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} aria-label="Preparar ou remover {{shortName}}" title="Preparar · 1 Coragem antes de rolar"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""></button>{{else}}<button type="button" class="codex-arm-marker" data-action="prepareMartialSkill" data-id="{{id}}" aria-pressed="{{#if weaponEffect}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} aria-label="Preparar ou remover {{shortName}}" title="Preparar · escolher característica após o acerto"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""></button>{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
       </div>
   {{#with codex.magicMemory}}
     <section class="codex-block codex-magic-vault" data-session-panel="spells">
@@ -386,12 +369,13 @@
         <div class="codex-mana-card"><strong>Mana Primordial</strong><span><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""><b>{{mana.available}}/{{mana.max}}</b> Mana</span>{{#if mana.held}}<small>{{mana.held}} comprometida</small>{{/if}}<small>Recuperação pelo turno de combate</small></div>
       </div>
       {{/if}}
-      {{#if @root.codex.activeMagicSkills.length}}<section class="codex-active-techniques codex-magic-techniques"><div class="codex-block-title"><h3>Perícias ativas</h3><small>{{@root.codex.activeMagicSkills.length}}</small></div><div class="codex-session-skill-list">{{#each @root.codex.activeMagicSkills}}<div class="codex-session-skill">{{#if magicTechnique}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" aria-pressed="{{#if magicArmed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{else}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span>{{shortName}} <small>Manual</small></span></button>{{/if}}</div>{{/each}}</div></section>{{/if}}
+      {{#if @root.codex.activeMagicSkills.length}}<section class="codex-active-techniques codex-magic-techniques"><div class="codex-block-title"><h3>Perícias ativas</h3><small>{{@root.codex.activeMagicSkills.length}}</small></div><div class="codex-session-skill-list">{{#each @root.codex.activeMagicSkills}}<div class="codex-session-skill {{#if bloodTransfusion}}codex-armed-skill{{/if}}">{{#if bloodTransfusion}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>Transfusão Sanguinária</strong><small>Racial · 1 Coragem</small></span></button><button type="button" class="codex-arm-marker" data-action="bloodTransfusion" data-expected="{{@root.codex.magicMemory.blood.marks}}" {{#unless @root.codex.magicMemory.blood.canTransfuse}}disabled{{/unless}} aria-label="Ativar Transfusão Sanguinária" title="{{@root.codex.magicMemory.blood.reason}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""></button>{{else}}{{#if magicTechnique}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" aria-pressed="{{#if magicArmed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong></span></button>{{else}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>Manual</small></span></button>{{/if}}{{/if}}</div>{{/each}}</div></section>{{/if}}
       {{#if hasDomain}}
       <div class="codex-magic-active-strip" aria-label="Elementos habilitados para conjurar">
         {{#each active}}<button type="button" class="codex-magic-chip" data-action="prepareElement" data-element="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless @root.codex.canCast}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{label}}</span></button>{{/each}}
       </div>
       {{/if}}
+      {{#if blood.visible}}<section class="codex-blood-reserve" aria-label="Reserva compartilhada de Sangue"><div class="codex-blood-head"><strong>Marcas de Sangue</strong><div class="codex-blood-counter"><button type="button" data-action="bloodMarks" data-delta="-1" data-expected="{{blood.marks}}" {{#unless blood.canRemove}}disabled{{/unless}} aria-label="Consumir ou corrigir uma marca" title="Consumir ou corrigir 1 marca com o Narrador">−</button><output aria-label="Marcas de Sangue disponíveis">{{blood.marks}}</output><button type="button" data-action="bloodMarks" data-delta="1" data-expected="{{blood.marks}}" {{#unless blood.canAdd}}disabled{{/unless}} aria-label="Registrar uma marca de sangue inimigo" title="Registrar 1 Vida inimiga perdida por dano convencional">+</button></div></div><small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Dano direto de Hemomancia não gera marcas.</small>{{#if blood.racial}}<small><strong>Transfusão Sanguinária:</strong> 1 Coragem + 3 marcas → +1 Vida.</small>{{/if}}</section>{{/if}}
       {{#each protocols}}<details data-sync="magic-protocol-{{id}}" class="codex-magic-record">
         <summary>{{label}}</summary><p>{{note}}</p>
         <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
@@ -453,51 +437,30 @@
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 
-{{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="skills"><div class="codex-block-title"><h2>Minhas Perícias</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Preparar ataque com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
+{{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="skills"><div class="codex-block-title"><h2>Minhas Perícias</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Ativar característica com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
     </section>
   <div class="codex-roll-surface" aria-label="Rolagem Codex" hidden>
     <div class="codex-roll-popup-bar">
-      <div class="codex-roll-drag" data-roll-drag tabindex="0" role="button" aria-label="Mover rolador com as setas" title="Arraste para mover ou use as setas"><i class="fa-solid fa-grip-lines" aria-hidden="true"></i> Rolador rúnico</div>
-      <button type="button" data-action="closeRoll" aria-label="Fechar rolagem"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="codex-roll-fixed-title"><span class="codex-roller-emblem" aria-hidden="true"></span>Rolador rúnico</div>
+      <button type="button" data-action="closeRoll" aria-label="Minimizar rolador" title="Minimizar rolador"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
     </div>
   {{#if codex.preparing}}
     <section class="codex-block codex-roll-prep" aria-label="Preparação da rolagem">
       <div class="codex-block-title"><h2>{{codex.prepare.actionLabel}}</h2></div>
       <div class="codex-prep-summary"><span>{{codex.prepare.baseName}} + {{codex.prepare.secondName}}{{#if codex.selectedComplement}} + {{codex.selectedComplement}}{{/if}}</span><span class="codex-courage-budget"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.prepare.courageReserved}} / {{codex.prepare.courageBudget}}</strong> {{codex.resourceName}}</span></div>
-      <details class="codex-roll-details" data-sync="roll-sources"><summary>Alterar Aptidões</summary>
-      <div class="codex-compose">
-        <div><small>BASE</small>{{#if codex.prepare.lockedDiscipline}}<strong>Disciplina</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.baseName}}</strong>{{else}}
-          <select data-roll-source="base" aria-label="Fonte base">{{#each codex.prepare.baseOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
-        <div><small>{{#if codex.prepare.lockedDiscipline}}ATRIBUTO{{else}}2ª FONTE{{/if}}</small>
-          {{#if codex.prepare.lockedIntelligence}}<strong>{{codex.prepare.magic.castingName}}</strong>{{else}}{{#if codex.prepare.fixedSources}}<strong>{{codex.prepare.secondName}}</strong>{{else}}<select data-roll-source="second" aria-label="Segunda fonte">{{#each codex.prepare.secondOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}{{/if}}</div>
-        {{#if codex.prepare.complementOptions.length}}<div><small>COMPLEMENTO</small>
-          {{#if codex.prepare.repeatedDiscipline}}<strong>Disciplina</strong>{{else}}
-          <select data-roll-source="complement" aria-label="Complemento"><option value="">Nenhum</option>{{#each codex.prepare.complementOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-          {{/if}}</div>{{/if}}
-      </div>
-      </details>
       {{#if codex.prepare.hasTarget}}<p class="codex-tip">Alvo: <strong>{{codex.prepare.targetName}}</strong> · DE: <strong>{{codex.prepare.targetDE}}</strong></p>{{/if}}
       <label class="codex-compact-condition">Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select></label>
-      <div class="codex-pool codex-compact-pool"><strong>{{codex.prepare.poolCount}}/9 dados · retenção natural {{codex.prepare.keepNatural}}</strong><div class="codex-pool-strip">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{this.elevating}}" title="Elevar {{this.label}} por 1 {{@root.codex.resourceName}}">{{{this.icon}}}<b>d{{this.sides}}</b><small>{{this.label}}</small></button>{{else}}<span class="codex-pool-die">{{{this.icon}}}<b>d{{this.sides}}</b><small>{{this.label}}</small></span>{{/if}}{{/each}}</div></div>
-      <details class="codex-roll-details" data-sync="roll-context"><summary>Equipamento, técnicas e opções da ação</summary>
-      <div class="codex-prep-controls">
-       {{#if codex.prepare.modeArmas}}{{#unless codex.attributesOnly}}
-       <label>Arma<select data-roll-option="equipmentId">
-        <option value="">Mãos vazias</option>
-        {{#each codex.prepare.equipmentOptions}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
-       </select>{{#if codex.prepare.effectiveRange}}<small>Alcance efetivo {{codex.prepare.effectiveRange}} m</small>{{/if}}</label>
-       {{/unless}}{{/if}}
-       {{#with codex.prepare.magic}}
-       <div class="codex-magic-roll-summary"><strong>Conjuração · Nv. {{level}}</strong><small>{{spent}} Mana Primordial · {{focusSpent}} Mana Elemental · {{totalTurns}} turno(s)</small><button type="button" data-action="openMagicComposer">Ver composição na ficha</button></div>
-       {{/with}}
-       {{#with codex.prepare.martial}}
-        {{#if characteristics.length}}<label>Característica da arma
-          <select data-roll-option="characteristic"><option value="">Nenhuma</option>
-          {{#each characteristics}}<option value="{{name}}" {{#if selected}}selected{{/if}} {{#unless enabled}}disabled{{/unless}}>{{name}} · {{#if enabled}}{{cost}} {{@root.codex.resourceName}}{{else}}{{reason}}{{/if}}</option>{{/each}}
-          </select>
-        </label>{{/if}}
-        <p class="codex-tip">Condição final · {{finalLabel}}{{#if condition.bonusA}} · {{condition.bonusA}} Antecipar{{/if}}{{#if condition.bonusE}} · {{condition.bonusE}} Êxito{{/if}}</p>
-       {{/with}}
+      <div class="codex-pool codex-compact-pool">
+       <div class="codex-roll-preview-heading"><strong>{{codex.prepare.poolCount}}/9 dados · Manter até {{codex.prepare.effectiveKeep}}</strong>
+       {{#unless codex.isMonster}}{{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 mantido gratuito · Asura</span>{{else}}
+       <button type="button" class="codex-keep-toggle" data-action="toggleExtraKeep" aria-pressed="{{#if codex.prepare.extraKeep}}true{{else}}false{{/if}}" {{#if codex.prepare.keepDisabled}}disabled{{/if}} title="Manter um dado adicional por 1 {{codex.resourceName}}"><span>Manter +1 {{{codex.prepare.keepIcon}}}</span><span class="codex-keep-cost"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt="{{codex.resourceName}}">1</span></button>
+       {{/if}}{{/unless}}{{/unless}}</div>
+       <div class="codex-pool-strip codex-grouped-pool">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{#if this.elevating}}true{{else}}false{{/if}}" title="{{#if this.elevating}}Cancelar elevação de{{else}}Elevar{{/if}} {{this.label}} · 1 {{@root.codex.resourceName}}"><b>{{this.count}}</b>{{{this.icon}}}<small>{{#if this.elevating}}✓{{else}}↑{{/if}}</small></button>{{else}}<span class="codex-pool-die" title="{{this.count}}d{{this.sides}}"><b>{{this.count}}</b>{{{this.icon}}}</span>{{/if}}{{/each}}</div>
+      </div>
+      {{#with codex.prepare.fixedModifiers}}<div class="codex-fixed-modifiers"><strong>Modificadores fixos</strong>{{#each totals}}<span class="codex-modifier {{#if negative}}is-negative{{else}}is-positive{{/if}}">{{signed}} {{symbol}}</span>{{else}}<small>Nenhum líquido</small>{{/each}}<small>Antes de críticos e conversões.</small>{{#if details.length}}<div class="codex-modifier-details">{{#each details}}<span><b>{{signed}} {{symbol}}</b> · {{origin}}</span>{{/each}}</div>{{/if}}</div>{{/with}}
+      {{#if codex.prepare.weaponArmed}}<div class="codex-armed-effect" role="status">Perícia de armas preparada · escolha a característica após o acerto.</div>{{/if}}
+      {{#with codex.prepare.weaponEffect}}<div class="codex-armed-effect" role="status">Efeito declarado: {{name}} · {{cost}} {{@root.codex.resourceName}} ao rolar</div>{{/with}}
+      {{#if codex.prepare.hasUniqueOptions}}<div class="codex-prep-controls codex-specific-options">
        {{#if codex.prepare.canPair}}<label>Ambidestria · segunda técnica
          <select data-roll-option="pairedItemId"><option value="">Ação única</option>
          {{#each codex.prepare.pairedItems}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
@@ -509,20 +472,15 @@
          <option value="">Selecione o projétil</option>
          {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
        </select></label>
-       {{#if canActivate}}<label class="codex-check"><input type="checkbox" data-roll-option="activateProjectile" {{#if activated}}checked{{/if}}> Ativar efeito do projétil · 1 {{@root.codex.resourceName}}</label>{{/if}}
        {{/with}}
-       {{#if codex.prepare.fulminanteName}}<div class="codex-armed-effect" role="status">{{codex.prepare.fulminanteName}} · +1 Grau de Disciplina · 1 {{codex.resourceName}} ao rolar</div>{{/if}}
-       {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar Disciplina por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.companionHelp}}<label class="codex-check"><input type="checkbox" data-roll-option="companionHelp" {{#if codex.prepare.companionActive}}checked{{/if}}> Auxílio do companheiro · +1 Antecipar por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.stealthAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="stealthAttack" {{#if codex.prepare.stealthAttack}}checked{{/if}}> Golpe Furtivo · +1 dado de arma</label>{{/if}}
        {{#if codex.prepare.potionAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="potionResearch" {{#if codex.prepare.potionResearch}}checked{{/if}}> Criar poção · Pesquisa Avançada (+1 Êxito)</label>{{/if}}
        {{#if codex.prepare.asuraAvailable}}
        <label class="codex-check"><input type="checkbox" data-roll-option="asura" {{#if codex.prepare.asuraActive}}checked{{/if}}> Punho Supremo de Asura · {{codex.prepare.sphereCount}} esfera(s) · +1 mantido gratuito</label><small>Consome todas as esferas e 1 {{codex.resourceName}} de ativação ao finalizar (custo em revisão).</small>
        {{/if}}
-        {{#unless codex.prepare.hasTarget}}{{#if codex.prepare.canDefer}}<label class="codex-check"><input type="checkbox" data-roll-option="deDeferred" {{#if codex.prepare.deDeferred}}checked{{/if}}> Comparar DE depois</label>{{#unless codex.prepare.deDeferred}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/unless}}{{else}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/if}}{{/unless}}
-
-      </div>
-      </details>
+       {{#if codex.prepare.showManualDE}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/if}}
+      </div>{{/if}}
       <section class="codex-roll-advanced codex-compact-invest" aria-label="Investir {{codex.resourceName}}">
       <div class="codex-prep-controls">
         {{#if codex.prepare.offensive}}{{#if codex.prepare.hasTarget}}<label class="codex-check"><input type="checkbox" data-roll-option="manualDamage" {{#if codex.prepare.manualDamage}}checked{{/if}}> Resolver dano e proteções na mesa</label>{{/if}}{{/if}}
@@ -536,8 +494,6 @@
           <option value="4" {{#if codex.prepare.extraFour}}selected{{/if}}>+4 (6 dados)</option>
           {{/if}}
         </select></label>
-        {{else}}
-        {{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 dado mantido · Asura (gratuito)</span>{{else}}<label class="codex-check"><input type="checkbox" data-roll-option="extraKeep" {{#if codex.prepare.extraKeep}}checked{{/if}}> Manter +1 dado por 1 {{codex.resourceName}}</label>{{/if}}{{/unless}}
         {{/if}}
         {{#if codex.prepare.hasCombatSkill}}<label class="codex-check"><input type="checkbox" data-roll-option="combatBonus" {{#if codex.prepare.combatBonus}}checked{{/if}}> Perícia Combate: +1A (se pertinente)</label>{{/if}}
       </div>
@@ -580,9 +536,11 @@
       {{#if codex.pending.targetOptions.length}}<label class="codex-symbol-ally">Passar ação · 1 <i class="codex-resolution-rune rune-a"></i><select data-pending-option="passAllyId"><option value="">Não passar</option>{{#each codex.pending.targetOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}
       </div>
       {{#if codex.pending.hasTarget}}<p class="codex-tip">Alvo: <strong>{{codex.pending.targetName}}</strong></p>{{/if}}
-      {{#if codex.pending.hasProperties}}<details class="codex-roll-details" data-sync="roll-properties"><summary>Características e proteção</summary><div class="codex-prep-controls">
+      {{#if codex.pending.postHitPending}}<p class="codex-tip">Perícia preparada · aguarde a comparação do Narrador; se acertar, escolha e registre o efeito na mesa.</p>{{/if}}
+      {{#if codex.pending.hasProperties}}<details class="codex-roll-details" data-sync="roll-properties" {{#if codex.pending.postHitReady}}open{{/if}}><summary>Características e proteção</summary><div class="codex-prep-controls">
         {{#if codex.pending.hasProperties}}
         {{#if codex.pending.declaration}}<p>Característica declarada · <strong>{{codex.pending.declaration}}</strong></p>{{/if}}
+        {{#if codex.pending.postHitReady}}<p>Acerto confirmado · escolha o efeito. Custo atual: {{codex.pending.postHitCost}} {{codex.resourceName}}.</p>{{/if}}
         {{#if codex.pending.canPickPrimary}}<label>Característica ativada<select data-pending-option="characteristic">
          <option value="">Nenhuma</option>{{#each codex.pending.properties}}
           <option value="{{this.name}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
@@ -751,5 +709,6 @@
   </section>
     </div>
   </div>
-  {{#unless codex.editing}}{{#if codex.isOwner}}<div class="codex-roll-dock"><button type="button" class="codex-roll-launcher" data-action="showRoll" {{#unless codex.hasPending}}{{#unless codex.preparing}}disabled{{/unless}}{{/unless}}><img src="systems/codex-rpg-foundry/assets/dice/d20.svg" alt=""><span><strong>Rolador</strong><small>{{#if codex.hasPending}}Retomar rolagem{{else}}{{#if codex.preparing}}{{codex.prepare.poolCount}} dados · {{codex.prepare.courageReserved}} {{codex.resourceName}} previstos{{else}}Selecione Aptidões{{/if}}{{/if}}</small></span></button></div>{{/if}}{{/unless}}
+  </div>
+  <div class="codex-roll-dock">{{#unless codex.editing}}{{#if codex.isOwner}}<button type="button" class="codex-roll-launcher" data-action="showRoll" {{#unless codex.hasPending}}{{#unless codex.preparing}}disabled{{/unless}}{{/unless}}><span class="codex-roller-emblem" aria-hidden="true"></span><span><strong>Rolador</strong><small>{{#if codex.hasPending}}Retomar rolagem{{else}}{{#if codex.preparing}}{{codex.prepare.poolCount}} dados · {{codex.prepare.courageReserved}} {{codex.resourceName}} previstos{{else}}Selecione Aptidões{{/if}}{{/if}}</small></span></button>{{/if}}{{/unless}}<button type="button" class="codex-scroll-top" data-action="scrollSheetTop" aria-label="Voltar ao topo da ficha" title="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Topo</span></button></div>
 </section>

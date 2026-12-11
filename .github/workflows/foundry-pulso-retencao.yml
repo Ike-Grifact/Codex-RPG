@@ -1,7 +1,7 @@
 name: Codex RPG - regressão de Pulso e retenção Foundry
 on:
   push:
-    branches: [fix/foundry-pulso-retencao-20261211]
+    branches: [fix/foundry-pulso-retencao-20261211, fix/foundry-rolador-fixo-paridade-20261211]
     paths:
       - 'foundry-prototype/**'
       - '.github/workflows/foundry-pulso-retencao.yml'
@@ -23,9 +23,9 @@ jobs:
           node-version: '22'
       - name: Sintaxe dos módulos alterados
         run: |
-          for f in magic-composer magic-interface roll-resolution roll-workflow sheet rules techniques roll-ui-budget; do node --check "foundry-prototype/module/$f.mjs"; done
+          for f in magic-composer magic-interface roll-resolution roll-workflow sheet rules techniques roll-ui-budget roll-preview mobile-access; do node --check "foundry-prototype/module/$f.mjs"; done
       - name: Testar composição, interface e transação de rolagem
-        run: node --test foundry-prototype/tests/magic-composer.test.mjs foundry-prototype/tests/magic-interface-flow.test.mjs foundry-prototype/tests/roll-workflow.test.mjs foundry-prototype/tests/roll-ui-budget.test.mjs
+        run: node --test foundry-prototype/tests/magic-composer.test.mjs foundry-prototype/tests/magic-interface-flow.test.mjs foundry-prototype/tests/roll-workflow.test.mjs foundry-prototype/tests/roll-ui-budget.test.mjs foundry-prototype/tests/roll-preview.test.mjs foundry-prototype/tests/mobile-access.test.mjs
 
   suite-completa:
     runs-on: ubuntu-24.04
@@ -35,5 +35,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Instalar dependências e preparar compêndios
+        run: |
+          npm ci --prefix foundry-prototype --ignore-scripts
+          node -e "require('node:fs').rmSync('foundry-prototype/packs',{recursive:true,force:true})"
+          node foundry-prototype/scripts/build-compendiums.mjs
       - name: Executar todos os testes Foundry (incluindo legados)
         run: node --test foundry-prototype/tests/*.test.mjs
