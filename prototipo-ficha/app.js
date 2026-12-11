@@ -4607,7 +4607,7 @@ function renderOwnedPanel(){
   if(passive)for(const el of passive.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill))el.open=true;
   root.innerHTML=playable.length?groups.map(([kind,title])=>{
    const rows=playable.filter(([id])=>quickSkillType(id)===kind&&(!rpg||sheetPage==="skills"||((sheetPage==="spells")===RPG_MAGIC_ACTIVE.has(id))));
-   return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+rows.map(markup).join("")+'</details>':"";
+   return rows.length?'<details class="fp-spellbook-group" data-skill-group="'+kind+'"'+(kind==="ativa"&&!root.dataset.initialized?' open':'')+'><summary>'+title+' <small>'+rows.length+'</small></summary>'+(rpg?'<div class="fp-active-skill-grid">':'')+rows.map(markup).join("")+(rpg?'</div>':'')+'</details>':"";
   }).join(""):'<span class="fp-owned-empty">Nenhuma outra Perícia adquirida. Elementos são consultados na zona própria.</span>';
   for(const el of root.querySelectorAll("details"))if(opened.has(el.dataset.quickSkill||el.dataset.skillGroup))el.open=true;
   const first=root.querySelector(".fp-spellbook-group");
