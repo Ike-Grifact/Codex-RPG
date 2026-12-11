@@ -1554,3 +1554,17 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 /* Atlas compartilhado com o site; dourado do tema claro ou escuro. */
 .codex-sheet .codex-roller-emblem{display:inline-block;flex:none;width:28px;height:28px;background-color:var(--cx-gold);mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat;-webkit-mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat}
 .codex-sheet .codex-roll-fixed-title{display:flex;align-items:center;gap:6px}.codex-sheet .codex-roll-fixed-title .codex-roller-emblem{width:22px;height:22px}
+
+/* Mobile: lista própria acima do dock, sem menu nativo cortado pela borda inferior. */
+#codex-mobile-access{overflow:visible}
+#codex-mobile-access .codex-mobile-actor-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:none;width:100%;text-align:left;padding-inline:9px}
+#codex-mobile-actor-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#codex-mobile-access .codex-mobile-actor-toggle[aria-expanded="true"] i{transform:rotate(180deg)}
+#codex-mobile-access .codex-mobile-actor-menu[hidden]{display:none!important}
+#codex-mobile-access .codex-mobile-actor-menu{position:absolute;bottom:calc(100% + 6px);left:8px;right:8px;display:flex;flex-direction:column;min-height:0;max-height:min(360px,calc(100dvh - 104px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));overflow:hidden;box-sizing:border-box;border:1px solid #b99a62;border-radius:9px;background:#1c1a18;color:#f5ead3;box-shadow:0 -4px 20px #0008;padding:6px;gap:5px}
+#codex-mobile-access .codex-mobile-actor-menu header{display:flex;justify-content:space-between;align-items:center;padding-left:5px;flex:none;color:#d7bc88;font-size:13px}
+#codex-mobile-access .codex-mobile-menu-close{width:44px;min-width:44px;font-size:20px}
+#codex-mobile-access .codex-mobile-actor-list{display:grid;gap:4px;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+#codex-mobile-access .codex-mobile-actor-option{width:100%;max-width:none;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:8px 10px;overflow-wrap:anywhere;flex-shrink:0}
+#codex-mobile-access .codex-mobile-actor-option[aria-pressed="true"]{border-color:#d7bc88;background:#443a2a;color:#f5ead3}
+#codex-mobile-access :is(.codex-mobile-actor-toggle,.codex-mobile-actor-option,.codex-mobile-menu-close):focus-visible{outline:2px solid #d7bc88;outline-offset:-3px}

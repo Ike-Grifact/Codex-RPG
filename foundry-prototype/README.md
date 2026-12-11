@@ -154,3 +154,6 @@ Pedido autoral após 0.2.1.58: remover o bloco Alterar Aptidões (seleção cont
 
 ### 11/12/2026 — Símbolo autoral do rolador
 SVG recebido do autor, mantido no atlas canônico do site e copiado pelo empacotador. Silhueta com recortes transparentes, dourado --cx-gold para ambos os temas. Aplica no lançador e cabeçalho; dados, runas de resolução e interações intactos. Versão 0.2.1.60.
+
+### 11/12/2026 — Seletor mobile de personagens
+Pedido autoral: corrigir menu nativo que abre abaixo da barra inferior e fica cortado. Lista própria acima do dock, altura limitada à viewport, rolagem vertical, seleção por toque/teclado, indicação da ficha atual, fechamento por toque externo ou Escape. Botão Ficha continua separado; apenas atores autorizados. Mantém novo ícone do rolador da versão 0.2.1.60. Versão 0.2.1.61.

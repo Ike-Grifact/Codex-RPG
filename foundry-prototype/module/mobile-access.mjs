@@ -18,40 +18,85 @@ export async function openMobileApp(app,win=window){
  app.bringToFront();
  return app;
 }
+// Mantém a escolha mesmo quando atores são atualizados, sem selecionar fichas não autorizadas.
+export function mobileActorChoice(actors,chosen){
+ return actors.find(actor=>actor.uuid===chosen)??actors[0]??null;
+}
 export function registerMobileAccess(){
  if(document.getElementById("codex-mobile-access"))return;
  const media=window.matchMedia(mobileQuery),apps=new Set();
  const dock=document.createElement("nav");dock.id="codex-mobile-access";dock.setAttribute("aria-label","Acesso mobile Codex");
- dock.innerHTML='<label class="codex-mobile-picker"><span>Personagem</span><select aria-label="Personagem ou criatura"></select></label><button type="button" data-mobile="sheet"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Ficha</button><button type="button" data-mobile="chat"><i class="fa-solid fa-comments" aria-hidden="true"></i> Chat / Histórico</button>';
+ dock.innerHTML='<div class="codex-mobile-picker"><span id="codex-mobile-actor-label">Personagem</span><button type="button" class="codex-mobile-actor-toggle" aria-labelledby="codex-mobile-actor-label codex-mobile-actor-name" aria-expanded="false" aria-controls="codex-mobile-actor-menu"><span id="codex-mobile-actor-name">Nenhuma ficha disponível</span><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button></div><button type="button" data-mobile="sheet"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Ficha</button><button type="button" data-mobile="chat"><i class="fa-solid fa-comments" aria-hidden="true"></i> Chat / Histórico</button><section id="codex-mobile-actor-menu" class="codex-mobile-actor-menu" aria-label="Fichas disponíveis" hidden><header><strong>Escolher personagem</strong><button type="button" class="codex-mobile-menu-close" aria-label="Fechar seleção">×</button></header><div class="codex-mobile-actor-list" role="group" aria-label="Personagens e criaturas disponíveis"></div></section>';
  document.body.append(dock);
- const select=dock.querySelector("select"),sheetButton=dock.querySelector('[data-mobile="sheet"]');
+ const toggle=dock.querySelector(".codex-mobile-actor-toggle"),name=dock.querySelector("#codex-mobile-actor-name"),menu=dock.querySelector("#codex-mobile-actor-menu"),list=menu.querySelector(".codex-mobile-actor-list"),sheetButton=dock.querySelector('[data-mobile="sheet"]');
  let actors=[],chosen="",busy=false;
+ function closeMenu(restoreFocus=false){
+  menu.hidden=true;toggle.setAttribute("aria-expanded","false");
+  if(restoreFocus&&!toggle.disabled)toggle.focus({preventScroll:true});
+ }
  function refresh(){
   if(!media.matches)return;
   actors=accessibleActors(game,globalThis.canvas);
-  select.replaceChildren(...actors.map(a=>new Option(a.name,a.uuid)));
-  if(!actors.length)select.add(new Option("Nenhuma ficha disponível",""));
-  if(actors.some(a=>a.uuid===chosen))select.value=chosen;
-  else chosen=select.value;
-  select.disabled=!actors.length;sheetButton.disabled=!actors.length;
+  const actor=mobileActorChoice(actors,chosen);chosen=actor?.uuid??"";
+  name.textContent=actor?.name??"Nenhuma ficha disponível";
+  toggle.disabled=!actor;sheetButton.disabled=!actor;
+  if(!actor){closeMenu();list.replaceChildren();return;}
+  if(menu.hidden)return;
+  const oldFocus=document.activeElement?.dataset?.actorUuid,oldScroll=list.scrollTop;
+  list.replaceChildren(...actors.map(a=>{
+   const button=document.createElement("button");
+   button.type="button";button.className="codex-mobile-actor-option";button.dataset.actorUuid=a.uuid;
+   button.setAttribute("aria-pressed",String(a.uuid===chosen));
+   const label=document.createElement("span");label.textContent=a.name;button.append(label);
+   if(a.uuid===chosen){const check=document.createElement("i");check.className="fa-solid fa-check";check.setAttribute("aria-hidden","true");button.append(check);}
+   return button;
+  }));
+  list.scrollTop=oldScroll;
+  if(oldFocus)Array.from(list.children).find(b=>b.dataset.actorUuid===oldFocus)?.focus({preventScroll:true});
+ }
+ function openMenu(){
+  menu.hidden=false;refresh();if(menu.hidden)return;
+  toggle.setAttribute("aria-expanded","true");
+  const selected=list.querySelector('[aria-pressed="true"]');
+  selected?.focus({preventScroll:true});selected?.scrollIntoView({block:"nearest",inline:"nearest"});
  }
  function sync(){
   dock.hidden=!media.matches;
   document.body.classList.toggle("codex-mobile-session",media.matches);
-  if(media.matches)refresh();
+  if(media.matches)refresh();else closeMenu();
   for(const app of apps){
    if(!app.rendered){apps.delete(app);continue;}
    app.element?.classList.toggle("codex-mobile-window",media.matches);
    if(media.matches&&!app.minimized)app.setPosition(mobilePosition(window));
   }
  }
- select.addEventListener("change",()=>{chosen=select.value;});
+ toggle.addEventListener("click",()=>{if(menu.hidden)openMenu();else closeMenu(true);});
+ menu.querySelector(".codex-mobile-menu-close").addEventListener("click",()=>closeMenu(true));
+ list.addEventListener("click",event=>{
+  const button=event.target.closest("[data-actor-uuid]");
+  if(!button)return;
+  const actor=accessibleActors(game,globalThis.canvas).find(a=>a.uuid===button.dataset.actorUuid);
+  if(!actor){refresh();return;}
+  chosen=actor.uuid;closeMenu(true);refresh();
+ });
+ dock.addEventListener("keydown",event=>{
+  if(menu.hidden)return;
+  if(event.key==="Escape"){event.preventDefault();event.stopPropagation();closeMenu(true);return;}
+  const keys=["ArrowUp","ArrowDown","Home","End"];
+  if(!keys.includes(event.key))return;
+  const options=Array.from(list.querySelectorAll("button")),index=options.indexOf(document.activeElement);
+  if(!options.length)return;
+  event.preventDefault();event.stopPropagation();
+  const next=event.key==="Home"?0:event.key==="End"?options.length-1:event.key==="ArrowUp"?Math.max(0,index-1):Math.min(options.length-1,index+1);
+  options[next]?.focus();
+ });
+ document.addEventListener("pointerdown",event=>{if(!menu.hidden&&!dock.contains(event.target))closeMenu();},true);
  dock.addEventListener("click",async event=>{
   const button=event.target.closest("[data-mobile]");if(!button||busy)return;
-  busy=true;
+  closeMenu();busy=true;
   try{
    if(button.dataset.mobile==="sheet"){
-    refresh();const actor=actors.find(a=>a.uuid===select.value);
+    refresh();const actor=actors.find(a=>a.uuid===chosen);
     if(actor?.isOwner)apps.add(await openMobileApp(actor.sheet));
    }else{
     const chat=await ui.chat.renderPopout();
