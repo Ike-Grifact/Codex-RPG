@@ -106,7 +106,7 @@ test("Humanoide e Humanoide Monstro preservam a raça em importações e usam su
  assert.equal(gradeXPTable(humanoid,"practice","atletismo")[1],3);
  assert.equal(gradeXPTable(extraordinary,"attribute","inteligencia")[1],2);
  assert.equal(gradeXPTable(extraordinary,"practice","atletismo")[1],2);
- assert.equal(xpLedger(extraordinary).spent,8);
+ assert.equal(xpLedger(extraordinary).spent,12);
  assert.equal(xpLedger(extraordinary).formation,0);
  assert.equal(originChangePlan(extraordinary,{race:"hibrido_sangue"})["system.race"],"hibrido_sangue");
  const [actor]=importSiteData({schema:"codex-conflito-v1",roster:[{...raw,kind:"humanoide-monstro"}]});
@@ -138,4 +138,16 @@ test("os cards agrupam as combinações oficiais e preparam o rádio escolhido",
  assert.match(hibrido,/Essência Sanguinária · Racial Lucker de Sangue e evolução Humano/);
  assert.match(hibrido,/tabela extraordinária de XP/);
  assert.doesNotMatch(hibrido,/checked/);
+});
+
+test("economia extraordinária segue o Criar Conflito em todos os Graus",()=>{
+ const expected=[0,2,8,20,38,66,102];
+ for(const type of ["creature","monsterHumanoid"]){
+  const system=actorData(type,{xp:1000}).system;
+  assert.deepEqual(gradeXPTable(system,"attribute","vigor"),expected);
+  if(type==="monsterHumanoid"){
+   assert.deepEqual(gradeXPTable(system,"practice","atletismo"),expected);
+   assert.deepEqual(gradeXPTable(system,"knowledge","medicina"),expected);
+  }
+ }
 });

@@ -229,7 +229,7 @@ test("DE com armadura usa modificadores atuais sem empilhar",()=>{
 });
 test("Orçamento monstruoso usa tabela da Formação e humanoide novo usa 15 XP compartilhados",()=>{
  const m={monsterRules:true,xp:20,attributes:{forca:1,agilidade:2},skills:[],knowledges:{},practices:{}};
- assert.equal(xpLedger(m).attributes,6); // d10 G1 = 2 XP; 2d10 G2 = 8 XP
+ assert.equal(xpLedger(m).attributes,10); // d10 G1 = 2 XP; 2d10 G2 = 8 XP
  assert.equal(xpLedger(m).grant,20);
  assert.equal(xpLedger(human()).grant,15);
 });

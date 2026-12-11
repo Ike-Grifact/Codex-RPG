@@ -1,4 +1,4 @@
-import {openJointPlan} from "./joint-attack.mjs";
+import {openJointPlan,openJointComparison} from "./joint-attack.mjs";
 import {narratorCap,monsterCap} from "./rules.mjs";
 
 export const NS = "codex-rpg-foundry";
@@ -126,6 +126,7 @@ export class CodexPavorHUD extends foundry.applications.api.HandlebarsApplicatio
       adjust: CodexPavorHUD.adjust,
       adjustPlayers: CodexPavorHUD.adjustPlayers,
       planJoint: CodexPavorHUD.planJoint,
+      compareJoint: CodexPavorHUD.compareJoint,
       useRegisteredPlayers: CodexPavorHUD.useRegisteredPlayers,
       prepareLocal: CodexPavorHUD.prepareLocal,
     },
@@ -179,6 +180,10 @@ export class CodexPavorHUD extends foundry.applications.api.HandlebarsApplicatio
   static async useRegisteredPlayers() {
     if (!game.user.isGM) return;
     await queueWrite(() => setPlayers(automaticPlayers));
+  }
+
+  static async compareJoint(){
+    try { await openJointComparison(); } catch(error){ ui.notifications.error(error.message); }
   }
 
   static async planJoint(){

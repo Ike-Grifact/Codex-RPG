@@ -185,7 +185,8 @@ export function projectilePlan(actor,item,{projectileId="",projectileType="",act
 }
 
 export function martialFulminanteFor(actor,item,{thrown=false}={}){
- if(item?.system.kind!=="weapon"||!equippedDie(actor,item,"armas"))return "";
+ if(!item)return !thrown&&!actor.system.transformation?.kind&&canUseTechnique(actor.system,"pugilismo")&&canUseTechnique(actor.system,"golpe-fulminante")?"golpe-fulminante":"";
+ if(item.system.kind!=="weapon"||!equippedDie(actor,item,"armas")||!canUseTechnique(actor.system,weaponTraining(item,thrown)))return "";
  const ranged=Boolean(thrown||projectileFamily(item)||item.system.properties?.includes("À Distância"));
  if(thrown&&!canUseTechnique(actor.system,"maestria-arremesso-armas"))return "";
  if(!ranged&&item.system.range>2)return "";
@@ -223,4 +224,11 @@ export function ambidexterityPlan(actor,{techniques=[],sources=[],diceCount=0,sp
  if(courage>5||courage>actor.system.courage)errors.push("A combinação excede a Coragem disponível ou o limite de 5 por turno.");
  if(diceCount>9)errors.push("A pilha compartilhada excede nove dados.");
  return {errors,courage,turns:Math.max(0,...costs.map(cost=>cost.turns)),manualImpact:true};
+}
+
+// Mesma habilitação usada no compositor e na autoridade do Narrador.
+export function fulminanteChoices(actor,id){
+ const choices=[...actor.items.values()].filter(item=>martialFulminanteFor(actor,item)===id).map(item=>({id:item.id,name:item.name}));
+ if(martialFulminanteFor(actor,null)===id)choices.push({id:"",name:"Desarmado · Pugilismo"});
+ return choices;
 }

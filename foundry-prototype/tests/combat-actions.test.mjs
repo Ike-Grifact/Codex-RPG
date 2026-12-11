@@ -8,7 +8,7 @@ import {buildPool} from "../module/rules.mjs";
 import {enqueueRoll} from "../module/roll-workflow.mjs";
 import {spellPlan,runeBarrier} from "../module/conjuration.mjs";
 import {canAsura,spherePlan} from "../module/techniques.mjs";
-import {pendingRollEntry,pendingRollFor,resolvePendingRoll} from "../module/roll-resolution.mjs";
+import {preparePendingRoll,pendingRollEntry,pendingRollFor,resolvePendingRoll} from "../module/roll-resolution.mjs";
 
 const ns="codex-rpg-foundry";
 const user={id:"player",viewedScene:"s"};
@@ -227,4 +227,24 @@ test("Esferas respeitam teto e rodada; Asura substitui um dado e absorção cons
  const absorbed=spherePlan(s,"absorb","battle:2",false);
  assert.equal(absorbed["system.spiritualSpheres"].count,0);
  assert.equal(absorbed["system.courage"],10);
+});
+
+test("Fulminante desarmado eleva Disciplina e paga uma única vez antes de manter dados, mesmo na falha",async()=>{
+ const pc=actor("character","fulminante",{attributes:{forca:2,destreza:1},practices:{armas_conjuracao:2},skills:["pugilismo","golpe-fulminante"],courage:1,life:5});
+ const selection=prepareCombatAction(pc,"attack");
+ globalThis.foundry={utils:{randomID:()=>rollId}};
+ globalThis.Roll=class {constructor(formula){this.dice=formula.split(" + ").map(()=>({results:[{result:1}]}));}async evaluate(){return this;}toJSON(){return {};}};
+ try{
+  const {pending,changes}=await preparePendingRoll(pc,{selection,options:{mode:"armas",actionType:"attack",de:30,fulminante:true,contextApproved:true}},user,{scenes:new Map(),combats:[]});
+  assert.equal(changes["system.courage"],0);
+  assert.equal(pending.options.fulminantePaid,true);
+  assert.equal(pending.dice.filter(x=>x.group==="practice").length,3);
+  assert.equal(pending.dice.filter(x=>x.group==="equipment").length,0);
+  await pc.update(changes);
+  pending.selected=[pending.dice.find(x=>x.group==="practice").id,pending.dice.find(x=>x.group==="attribute").id];
+  const final=resolvePendingRoll(pc,pending,{combats:new Map()});
+  assert.equal(final.result.success,false);
+  assert.equal(final.changes["system.courage"]??pc.system.courage,0);
+  assert.match(final.content,/Custo · 1 Coragem/);
+ }finally{delete globalThis.Roll;delete globalThis.foundry;}
 });

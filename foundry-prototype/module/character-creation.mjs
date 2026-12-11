@@ -60,7 +60,7 @@ export function characterInventory(draft,system=creationIdentity(draft).system){
  const purchases=[];
  for(const order of draft.orders){
   const index=items.length;
-  const {items:next,purchased}=purchaseItemsPlan(items,{...order,preferredResource:order.preferredResource??draft.preferredResource});
+  const {items:next,purchased}=purchaseItemsPlan(items,{...order,preferredResource:order.preferredResource??draft.preferredResource},system);
   items=next;
   const item=purchased[0];
   item.system.equipped=order.equipped===true&&(item.system.kind!=="armor"||armorFits(system,item));

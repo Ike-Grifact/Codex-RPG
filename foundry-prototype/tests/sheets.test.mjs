@@ -182,3 +182,61 @@ test("face visual apresenta todas as runas coloridas sem trocar o indice interno
  assert.match(faceIcons([0,0,0],true),/Face máxima vazia/);
  assert.doesNotMatch(two,/>10<\/strong>/);
 });
+
+test("ficha de sessão coloca Atributos ao lado dos recursos e Aptidões ao lado das ações",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ assert.match(html,/codex-session-top[\s\S]*codex-attribute-deck[\s\S]*codex-attributes[\s\S]*codex-vitals[\s\S]*codex-session-board/);
+ assert.match(html,/codex-session-board[\s\S]*codex-session-aptitudes[\s\S]*codex-source-layout[\s\S]*codex-aptitude-legend[\s\S]*codex-session-actions[\s\S]*codex-action-bar[\s\S]*codex-magic-vault[\s\S]*codex-roll-surface/);
+ assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
+ assert.equal((html.match(/class="codex-roll-surface"/g)||[]).length,1);
+ assert.match(css,/@container\(min-width:900px\)/);
+});
+
+test("a ficha agrupa dados, apresenta Saúde e navegação de sessão sem duplicar fontes",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
+ assert.equal((html.match(/#each this\.compactDice/g)||[]).length,6);
+ assert.match(html,/codex-health-bands/);assert.match(html,/data-session-tab="spells"/);assert.match(html,/data-session-tab="skills"/);
+ assert.match(html,/data-action="openMarket"/);assert.match(source,/active\.some\(\(\[id\]\)=>id===initialElement\)/);
+ assert.match(css,/codex-session-skill-list button\{height:auto/);
+ assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
+});
+
+test("bancada compartilha fontes e expõe ativações reais e custo reservado",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.match(html,/codex-session-aptitudes[\s\S]*codex-session-main[\s\S]*codex-sheet-tabs/);
+ assert.match(html,/data-action="toggleFulminante"/);assert.match(html,/data-action="prepareMagicSkill"/);
+ assert.match(html,/data-action="toggleEquip"/);assert.match(html,/data-sheet-panel="notes"/);assert.match(html,/data-sheet-panel="lore"/);
+ assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
+});
+
+
+test("recursos usam sobreposição ancorada e a bancada exibe os dados efetivos",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
+ assert.equal((html.match(/data-vital-panel="\w+" role="dialog"/g)||[]).length,7);
+ assert.match(css,/\.codex-sheet \.codex-vital-detail\{position:fixed/);
+ assert.match(source,/panel\.setAttribute\("popover","manual"\)/);
+ assert.match(source,/this\._resourceListeners\?\.abort\(\)/);
+ assert.match(html,/codex-session-weapon-head[\s\S]*Alcance[\s\S]*Dado[\s\S]*Peso[\s\S]*Características/);
+ assert.match(html,/codex-session-weapon-row[\s\S]*\{\{\{sessionDieIcon\}\}\}/);
+ assert.match(source,/martial=martialPlan\(actor,item,null,\{\}\)/);
+ assert.match(html,/base d\{\{baseDie\}\}/);
+});
+
+
+test("a ficha estreita preserva Práticas antes de Conhecimentos e rolador sobreposto",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
+ assert.match(html,/codex-source-practice[\s\S]*codex-aptitude-heading-icon is-practice/);
+ assert.match(html,/codex-source-knowledge[\s\S]*codex-aptitude-heading-icon is-knowledge/);
+ assert.match(css,/\.codex-source-practice\{order:0\}/);
+ assert.match(css,/\.codex-source-knowledge\{order:1\}/);
+ assert.match(css,/\.codex-foundry-root\.codex-sheet\{overflow-x:clip;overflow-y:visible\}/);
+ assert.match(css,/\.codex-roll-surface\[data-roll-mobile\]\{position:fixed/);
+ assert.match(source,/panel\.toggleAttribute\("data-roll-mobile",mobile\)/);
+});

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {ambidexterityPlan,martialCharacteristicLimit,martialPlan,projectileOptions,projectilePlan,resolveMartialCharacteristics} from "../module/martial-plan.mjs";
+import {martialFulminanteFor,fulminanteChoices,ambidexterityPlan,martialCharacteristicLimit,martialPlan,projectileOptions,projectilePlan,resolveMartialCharacteristics} from "../module/martial-plan.mjs";
 import {projectileStock,projectileTransfer,storedProjectiles} from "../module/projectile-ammo.mjs";
 import {importSiteData} from "../module/creation.mjs";
 import {itemLoad} from "../module/equipment-logic.mjs";
@@ -194,4 +194,15 @@ test("Ambidestria combina uma arma e um foco com um limite e espera compartilhad
  assert.match(ambidexterityPlan(actor,{techniques,sources}).errors[0],/uma mão/);
  focus.system.equipped=false;
  assert.match(ambidexterityPlan(actor,{techniques,sources}).errors[0],/equipamento compatível/);
+});
+
+test("Fulminante habilitado seleciona arma treinada e Pugilismo desarmado",()=>{
+ const blade=weapon("sword","Espada","medio",[],{die:10,range:1,grade:1});
+ const wrong=weapon("heavy","Montante","pesado",[],{die:12,range:1,grade:1});
+ const actor=fixture(["armas-medias","golpe-fulminante"],[blade,wrong]);
+ assert.equal(martialFulminanteFor(actor,blade),"golpe-fulminante");
+ assert.equal(martialFulminanteFor(actor,wrong),"");
+ assert.deepEqual(fulminanteChoices(actor,"golpe-fulminante").map(x=>x.id),["sword"]);
+ const pugilist=fixture(["pugilismo","golpe-fulminante"]);
+ assert.equal(martialFulminanteFor(pugilist,null),"golpe-fulminante");
 });

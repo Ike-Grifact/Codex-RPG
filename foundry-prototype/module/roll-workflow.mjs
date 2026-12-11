@@ -3,6 +3,7 @@ import { rollNamespace as NS, pendingRollEntry, pendingRollFor, preparePendingRo
 import {lookupTarget, readDefense, sealDefense} from "./roll-targets.mjs";
 
 import {xpLedger} from "./rules.mjs";
+import {tempEffectChange} from "./temp-effects.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
 import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
 import {armorFits,equipmentHands} from "./equipment-logic.mjs";
@@ -16,6 +17,7 @@ import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
 
 import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
+import {actorMagicContextPlan} from "./magic-environment.mjs";
 
 const query = `${NS}.roll`;
 const xpHistory = "xpHistory";
@@ -58,6 +60,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   verifyAuthority(game);
   if (!actor.testUserPermission(user, "OWNER")) throw Error("Sem permissão para rolar por esta ficha.");
   const {key: pendingKey, roll: pending} = pendingRollEntry(actor);
+  if(request.action==="tempEffect"){
+    if(actor.type!=="character"||pending)throw Error("Finalize a rolagem; painel de efeitos do Aprendiz.");
+    await actor.update(tempEffectChange(actor.system,request.id,request.delta,request.expected));
+    return;
+  }
   if(request.action==="attackShortcut"){
     if(pending)throw Error("Finalize a rolagem antes de editar atalhos.");
     const item=actor.items.get(request.itemId);
@@ -83,9 +90,14 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     return;
   }
   if(request.action==="activeElements"){
-    if(pending||castingFor(actor))throw Error("Resolva a rolagem e a preparação antes de trocar os elementos ativos.");
+    if(pending)throw Error("Finalize a rolagem antes de trocar os elementos ativos.");
     await actor.update({"system.memorizedElements":planActiveElements(actor.system,request.ids)});
     return;
+  }
+  if(request.action==="magicContext"){
+    if(pending)throw Error("Finalize a rolagem antes de alterar o ambiente.");
+    const scene=game.scenes.get(request.sceneId);
+    await actor.update(actorMagicContextPlan(actor,scene,request));return;
   }
   if(request.action==="endConcentration"){
     if(!user.isGM)throw Error("A interrupção exige o Narrador.");
@@ -272,8 +284,10 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       if(!Array.isArray(value)||value.length>24||value.some(x=>typeof x!=='string'||x.length>100))throw Error('Propriedades inválidas.');
     }else if(['description','associatedEquipment','embeddedWeapon'].includes(path)){
       if(typeof value!=='string'||value.length>5000)throw Error('Texto inválido.');
+      if(path==='associatedEquipment'&&item.system.elementalStone&&value&&value!==item.system.associatedEquipment){const support=actor.items.get(value);if(!support||support.id===item.id||support.system.kind==='focus'||support.system.ammoRole||['resource','tradeSeal'].includes(support.system.kind))throw Error('Suporte inválido.');}
       if(path==='embeddedWeapon'&&(item.system.kind!=='shield'||!['','medio','pesado'].includes(value)))throw Error('Arma cravada inválida.');
     }else if(!Number.isInteger(value)||value<0||value>100000||(path==='quantity'&&value<1))throw Error('Quantidade inválida.');
+    if(path==='quantity'&&item.system.elementalStone&&value!==1)throw Error('Cada fonte possui reserva própria.');
     const changes={['system.'+path]:value};
     if(path==='integrity.value'&&value>item.system.integrity.max)throw Error('Integridade acima do máximo.');
     if(path==='integrity.max')changes['system.integrity.value']=Math.min(value,item.system.integrity.value);

@@ -79,9 +79,9 @@ function detailMarkup(system,id,{locked,creationPending,requiresApproval,plan,dr
  const requiredXP=plan.status==="locked"&&plan.cost!=null?" Pacote completo: "+plan.cost+" XP.":"";
  const declared=!draftBuilder&&["sentido-elemental","corpo-fechado","impacto-psiquico"].includes(id)&&canUseTechnique(system,id)
   ?'<button type="button" data-action="declareTechnique"'+(locked||system.courage<1?" disabled":disabled)+'>Declarar efeito (−1 Coragem)</button>':"";
- return '<h3>'+iconMarkup(skillIconId(row.id,row.family))+' '+esc(row.name)+'</h3>'+(granted?'':'<p>'+(row.pending?'XP de aquisição pendente':row.cost+' XP')+'</p>')+'<p>'+esc(row.detail)+'</p>'+
+ return '<h3>'+iconMarkup(skillIconId(row.id,row.family))+' '+esc(row.name)+'</h3>'+(granted?'':'<p>'+(row.pending?'XP de aquisição pendente':row.cost+' XP')+'</p>')+'<div class="codex-dna-purchase">'+(refund?ownedMarkup:packageButton)+declared+'</div><p>'+esc(row.detail)+'</p>'+
   (alternativeMarkup?'<h4>Requisitos</h4>'+alternativeMarkup:'')+
-  '<button type="button" data-action="consultSkill">Consultar no Compendium</button>'+(refund?ownedMarkup:packageButton)+declared+repertoire+
+  '<button type="button" data-action="consultSkill">Consultar no Compendium</button>'+repertoire+
   (plan.blocker?'<p class="codex-dna-note">'+esc(plan.blocker+requiredXP)+'</p>':'')+
   (locked&&plan.status!=="owned"?'<p class="codex-dna-note">Compra indisponível durante uma rolagem ou alteração em andamento.</p>':'');
 }
@@ -159,7 +159,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
  static DEFAULT_OPTIONS={
   classes:["codex-rpg","codex-dna"],position:{width:1040,height:780},window:{title:"Codex Genético",resizable:true},
   actions:{draftMode(_event,target){this.listMode=target.dataset.mode==="list";this.refresh();},
-   draftSource(_event,target){this.selected=target.dataset.source;this.refresh();},declareTechnique:CodexDNA.declareTechnique,'gene-future'(){this.showFuture=!this.showFuture;this.refresh();},consultSkill(){return openSkillDefinition(this.selected);},stage:CodexDNA.stage,buy:CodexDNA.buy,buyPackage:CodexDNA.buyPackage,refundSkill:CodexDNA.refundSkill,chooseSkill:CodexDNA.chooseSkill,adjustGrade:CodexDNA.adjustGrade,adjustXP:CodexDNA.adjustXP,complete:CodexDNA.complete,classic:CodexDNA.classic,
+   draftSource(_event,target){this.selected=target.dataset.source;this.inspectorOpen=true;this.refresh();},closeInspector(){this.inspectorOpen=false;this.refresh();},declareTechnique:CodexDNA.declareTechnique,'gene-future'(){this.showFuture=!this.showFuture;this.refresh();},consultSkill(){return openSkillDefinition(this.selected);},stage:CodexDNA.stage,buy:CodexDNA.buy,buyPackage:CodexDNA.buyPackage,refundSkill:CodexDNA.refundSkill,chooseSkill:CodexDNA.chooseSkill,adjustGrade:CodexDNA.adjustGrade,adjustXP:CodexDNA.adjustXP,complete:CodexDNA.complete,classic:CodexDNA.classic,
    saveOrigin:CodexDNA.saveOrigin,resetRuneShield(){return this.submit({action:"resetRuneShield"});},perseverance(){return this.submit({action:"perseverance"});}}
  };
  static PARTS={body:{template:"systems/codex-rpg-foundry/templates/dna.hbs"}};
@@ -172,6 +172,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   this.stageName=stage;
   this.selected="attr:forca";
   this.showFuture=true;
+  this.inspectorOpen=false;
  }
  async _insertElement(element,options){
   if(!this.host)return super._insertElement(element,options);
@@ -224,7 +225,27 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
    try{await this.actor.update({[field]:value});}catch(error){ui.notifications.error(error.message);}
   });
   if(!this.draftAdvance)this.actorHook??=Hooks.on("updateActor",actor=>{if(actor.uuid===this.actor.uuid)this.refresh();});
+  this.bindInspector(root);
   this.refresh();
+ }
+ bindInspector(root){
+  const panel=root.querySelector("[data-dna-detail]"),handle=panel.querySelector("[data-dna-drag]");
+  handle.addEventListener("pointerdown",event=>{
+   if(event.button!==0||event.target.closest("button"))return;
+   const parent=panel.offsetParent,rect=panel.getBoundingClientRect(),bounds=parent.getBoundingClientRect();
+   const x=event.clientX,y=event.clientY,left=rect.left-bounds.left,top=rect.top-bounds.top;
+   handle.setPointerCapture(event.pointerId);event.preventDefault();
+   handle.onpointermove=e=>{if(e.pointerId!==event.pointerId)return;this.inspectorPosition={left:left+e.clientX-x,top:top+e.clientY-y};this.positionInspector(panel);};
+   const finish=()=>{handle.onpointermove=null;handle.onpointerup=null;handle.onpointercancel=null;handle.onlostpointercapture=null;};
+   handle.onpointerup=finish;handle.onpointercancel=finish;handle.onlostpointercapture=finish;
+  });
+ }
+ positionInspector(panel){
+  if(panel.hidden||!panel.offsetParent)return;
+  const parent=panel.offsetParent,map=parent.querySelector("[data-dna-map]"),start=map&&!map.hidden?map.offsetTop:0;
+  const p=this.inspectorPosition??{left:parent.clientWidth-panel.offsetWidth-10,top:start+10};
+  panel.style.left=Math.max(4,Math.min(p.left,parent.clientWidth-panel.offsetWidth-4))+"px";
+  panel.style.top=Math.max(4,Math.min(p.top,Math.max(start+10,parent.clientHeight-panel.offsetHeight-4)))+"px";
  }
  refresh(){
   if(!this.rendered)return;
@@ -299,7 +320,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
     void this.changeGrade(id,delta,row.grade);
    },
    onSelect:id=>{
-    this.selected=id;
+    this.selected=id;this.inspectorOpen=true;
     this.refresh();
    },
   });
@@ -311,14 +332,18 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
    (control||card)?.focus({preventScroll:true});
   }
   const detail=root.querySelector("[data-dna-detail]");
+  const body=detail.querySelector("[data-dna-inspector-body]");
+  const scroll=detail.dataset.selected===this.selected?body.scrollTop:0;
   const gradeFocus=detail.contains(active)?active.dataset.delta:null;
-  detail.innerHTML=detailMarkup(system,this.selected,{locked,creationPending,requiresApproval:!game.user.isGM&&!creationPending,plan:this.skillPlans.get(this.selected),draftBuilder:Boolean(this.draftAdvance)});
+  detail.hidden=!this.inspectorOpen;detail.dataset.selected=this.selected;
+  body.innerHTML=detailMarkup(system,this.selected,{locked,creationPending,requiresApproval:!game.user.isGM&&!creationPending,plan:this.skillPlans.get(this.selected),draftBuilder:Boolean(this.draftAdvance)});
   if(gradeFocus)detail.querySelector('[data-delta="'+gradeFocus+'"]:enabled')?.focus({preventScroll:true});
   if(!this.draftAdvance&&this.selected==="invocacao-elemental"&&system.skills.includes(this.selected)){
-   detail.insertAdjacentHTML("beforeend",summoningMarkup(this.summonRules,system));
+   body.insertAdjacentHTML("beforeend",summoningMarkup(this.summonRules,system));
    const planner=detail.querySelector("[data-summon-plan]");
    if(planner)this.updateSummonPlan(planner);
   }
+  body.scrollTop=scroll;this.positionInspector(detail);
  }
  renderSkillResults(root){
   const results=root.querySelector("[data-dna-skill-results]");
@@ -343,7 +368,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   results.innerHTML=items.length?items.join(""):'<p role="status">Nenhuma Perícia corresponde à busca.</p>';
  }
  static chooseSkill(_event,target){
-  this.selected=target.dataset.key;
+  this.selected=target.dataset.key;this.inspectorOpen=true;
   const selected=this.skillPlans?.get(this.selected);
   if(selected?.status==="locked")this.showFuture=true;
   this.refresh();
@@ -528,6 +553,8 @@ export async function openCodexDNA(actor,stage="map"){
   app.stageName=stage;
   app.summonRules??=await import("./elemental-summoning.mjs");
   applications.set(actor.uuid,app);
-  return await app.render({force:true});
+  if(!app.rendered)await app.render({force:true});else app.refresh();
+  if(window.matchMedia("(max-width:1023px), (max-height:767px) and (pointer:coarse)").matches){const {openMobileApp}=await import("./mobile-access.mjs");return openMobileApp(app);}
+  if(app.minimized)await app.maximize();app.bringToFront();return app;
  }catch(error){ui.notifications.error("Codex Genético: "+error.message);}
 }

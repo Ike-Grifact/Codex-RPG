@@ -13,6 +13,7 @@ import {registerCodexCreation} from "./creation-ui.mjs";
 import {registerCodexDice} from "./dice-so-nice.mjs";
 import {openPublicPavor,registerPublicPavor} from "./pavor-panel.mjs";
 import {registerCodexMovement} from "./movement.mjs";
+import {registerMobileAccess} from "./mobile-access.mjs";
 Hooks.once("diceSoNiceReady",registerCodexDice);
 registerCodexCreation();
 registerCombatAdjudication();
@@ -36,6 +37,9 @@ Hooks.once("init",()=>{
  registerRollQueries();
  registerDefenseSettings();
  registerCodexMovement();
+ game.settings.register("codex-rpg-foundry","commonStonePrice",{
+  name:"Preço de mesa · Pedra Elemental comum (VT)",hint:"Referência experimental do Mercador; Sagrado custa três vezes o comum. Item Obscuro e Veneno têm preço fixo.",scope:"world",config:true,type:Number,range:{min:1,max:3333,step:1},default:10
+ });
  game.settings.register("codex-rpg-foundry","experimentalLifeDamage",{
   name:"Aplicar perda experimental de Vida",
   hint:"Aplica a perda convencional de Vida do dano que ultrapassar a Integridade. Efeitos especiais podem exigir resolução na mesa.",
@@ -58,6 +62,7 @@ Hooks.on("updateCombat",(combat,changes)=>{
 Hooks.once("ready",()=>{
  if(game.user.isActiveGM)void migrateRules().catch(error=>ui.notifications.error('Codex: '+error.message));
  game.codex={openPavorPanel:openPublicPavor};
+ registerMobileAccess();
  if(game.user.isGM)game.codex.openPavorPanel();
 });
 const rejectBardSkill=()=>{

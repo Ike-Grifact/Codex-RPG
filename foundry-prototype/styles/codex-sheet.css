@@ -1087,3 +1087,393 @@
 .codex-sheet .codex-magic-record span{margin-inline-start:.65rem}
 .codex-sheet .codex-magic-totals{margin:0}
 .codex-sheet .codex-magic-totals span{border-inline-start:1px solid #8a795c99;padding-inline-start:.45rem}
+
+/* Paridade visual com o criador de 09/12: legenda encerra as Aptidões, inclusive em janela estreita. */
+.codex-sheet .codex-aptitude-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .9rem;margin:.55rem 0;padding:.4rem 0;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-die-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.codex-sheet .codex-die-legend .codex-small-die{display:inline-flex;align-items:center;gap:.2rem}
+.codex-sheet .codex-die-legend svg{width:23px;height:23px;flex:none}
+.codex-sheet .codex-aptitude-legend .codex-rune-legend{margin:0}
+.codex-sheet .codex-magic-active-strip{display:flex;flex-wrap:wrap;gap:.35rem;margin-block:.4rem}
+.codex-sheet .codex-magic-active-strip .codex-magic-chip{border:1px solid var(--cx-line);border-radius:.45rem;color:var(--cx-text);background:var(--cx-panel)}
+.codex-sheet .codex-magic-chip img{filter:none}
+.codex-sheet .codex-magic-catalog{max-height:min(16rem,40vh)}
+@container(max-width:520px){
+ .codex-sheet .codex-aptitude-legend{gap:.35rem;align-items:flex-start}
+ .codex-sheet .codex-die-legend svg{width:20px;height:20px}
+ .codex-sheet .codex-magic-active-strip .codex-magic-chip{min-height:2rem;padding:.25rem .4rem}
+ .codex-sheet .codex-magic-catalog{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 0.2.1.38 — estrutura da ficha de sessão do site. */
+.codex-sheet .codex-session-top,.codex-sheet .codex-session-board{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:9px;margin:9px 0}
+.codex-sheet .codex-attribute-deck,.codex-sheet .codex-session-aptitudes,.codex-sheet .codex-session-actions{min-width:0}
+.codex-sheet .codex-attribute-deck .codex-attributes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;border:0;background:none;box-shadow:none}
+.codex-sheet .codex-attribute-deck .codex-block-title{grid-column:1/-1;margin:0;padding:0;border:0}
+.codex-sheet .codex-attribute-deck .codex-block-title h2,.codex-sheet .codex-session-board .codex-block-title h2{font:400 17px/1.25 Georgia,serif;color:var(--cx-gold)}
+.codex-sheet .codex-attribute-deck .codex-source.is-playing{min-width:0;min-height:100px;margin:0;border:1px solid var(--cx-gold);border-radius:12px 4px 12px 4px;background:linear-gradient(155deg,var(--cx-panel2),var(--cx-panel))}
+.codex-sheet .codex-attribute-deck .codex-source.is-playing .codex-source-pick{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:100px;padding:5px 2px!important;text-align:center}
+.codex-sheet .codex-attribute-deck .codex-source-name{font-size:10px;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-align:center}
+.codex-sheet .codex-attribute-deck .codex-dice-strip{justify-content:center;flex-wrap:wrap;gap:3px}
+.codex-sheet .codex-attribute-deck .codex-small-die .codex-die-svg{width:20px;height:20px}
+.codex-sheet .codex-attribute-deck .codex-source-grade-tag{position:static;min-width:26px;border:1px solid var(--cx-gold);border-radius:12px;background:var(--cx-panel);padding:2px 5px}
+.codex-sheet .codex-attribute-deck .codex-source-order:empty{display:none}
+.codex-sheet .codex-attribute-deck .codex-source:is(.is-base,.is-attribute,.is-complement){outline:2px solid #568cd2;outline-offset:-2px}
+.codex-sheet.is-edit-mode .codex-attribute-deck .codex-attributes{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.codex-sheet .codex-attribute-deck .codex-source.is-editing{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-width:0}
+.codex-sheet .codex-attribute-deck .codex-source-static{min-width:0;flex:1 1 100%;align-items:center}
+.codex-sheet .codex-session-top .codex-vitals{margin:0;min-width:0}
+.codex-sheet .codex-session-top .codex-vital-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.codex-sheet .codex-session-top .codex-vital{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:3px;min-width:0;min-height:63px;padding:5px 3px;white-space:normal}
+.codex-sheet .codex-vital-label{font-size:9px;text-transform:uppercase;color:var(--cx-muted);line-height:1.1}
+.codex-sheet .codex-session-top .codex-vital img{width:22px;height:22px}
+.codex-sheet .codex-session-top .codex-vital strong{font-size:19px}
+.codex-sheet .codex-session-top .codex-vital-inventory{min-height:36px;grid-column:1/-1;display:flex;justify-content:center;align-items:center}
+.codex-sheet .codex-sheet-tabs{gap:4px;margin:6px 0 9px}
+.codex-sheet .codex-sheet-tabs button{min-height:36px;padding:5px 8px;justify-items:center;justify-content:center;text-align:center;border-radius:6px}
+.codex-sheet .codex-sheet-tabs small{display:none}
+.codex-sheet .codex-session-aptitudes,.codex-sheet .codex-session-actions{display:grid;gap:8px;align-content:start}
+.codex-sheet .codex-session-aptitudes .codex-source-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.codex-sheet .codex-session-aptitudes .codex-source-layout.is-attributes-only{display:none}
+.codex-sheet .codex-session-aptitudes .codex-source.is-playing{margin:0;border:0;border-bottom:1px solid var(--cx-line);border-radius:0;background:transparent}
+.codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{padding:6px 3px!important;min-height:40px}
+.codex-sheet .codex-session-aptitudes .codex-source.is-playing:is(.is-base,.is-attribute,.is-complement){background:var(--cx-panel2)}
+.codex-sheet .codex-session-actions .codex-play-guide{border:0;padding:0;margin:0 0 6px;background:transparent}
+.codex-sheet .codex-session-actions .codex-play-guide strong{font:inherit;font-weight:650;color:var(--cx-muted)}
+.codex-sheet .codex-session-actions .codex-magic-vault{margin:0}
+.codex-sheet .codex-session-skill-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:4px}
+.codex-sheet .codex-session-skill{display:flex;gap:3px;min-width:0}
+.codex-sheet .codex-session-skill-list button{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-height:35px;min-width:0;padding:5px;font-size:11px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.codex-sheet .codex-session-skill-list button:first-child{flex:1}
+.codex-sheet .codex-session-skill-list img{width:24px;height:24px;flex:none;object-fit:contain}
+.codex-sheet .codex-aptitude-legend{margin:0}
+@container(min-width:900px){
+ .codex-sheet .codex-session-top,.codex-sheet .codex-session-board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-attributes{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@container(max-width:520px){
+ .codex-sheet .codex-session-aptitudes .codex-source-layout{grid-template-columns:minmax(0,1fr)}
+ .codex-sheet .codex-session-top .codex-vital strong{font-size:17px}
+}
+
+/* 0.2.1.39 — densidade, agrupamento e navegação do Criador oficial. */
+.codex-character-sheet .codex-sheet .codex-hero{padding:8px 10px;gap:10px;border-radius:9px!important;box-shadow:none;grid-template-columns:70px minmax(0,1fr);align-items:start}
+.codex-sheet .codex-portrait{width:68px;height:68px;min-height:0;max-height:68px;border-radius:8px}
+.codex-sheet .codex-brand h2{font-size:23px;line-height:1.1;margin:0}
+.codex-sheet .codex-brand .codex-sheet-actions button,.codex-sheet .codex-header-utilities button{height:auto;min-height:28px;padding:4px 7px;font-size:11px}
+.codex-sheet .codex-header-utilities{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:3px}
+.codex-sheet .codex-identity-fields input,.codex-sheet .codex-origin-display strong{min-height:28px;height:auto;padding:4px 6px}
+.codex-sheet .codex-identity-details{margin:3px 0}
+.codex-sheet .codex-session-top{gap:8px;align-items:stretch}
+.codex-sheet .codex-attribute-deck .codex-block-title{display:none}
+.codex-sheet .codex-attribute-deck .codex-source.is-playing .codex-source-pick{min-height:100px;gap:8px}
+.codex-sheet .codex-attribute-deck .codex-small-die{gap:3px;align-items:center}
+.codex-sheet .codex-attribute-deck .codex-small-die b{font-size:20px;font-family:Georgia,serif}
+.codex-sheet .codex-attribute-deck .codex-small-die .codex-die-svg{width:24px;height:24px}
+.codex-sheet .codex-session-top .codex-vital-row{gap:4px}
+.codex-sheet .codex-session-top .codex-vital{position:relative;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;justify-items:center;min-height:52px;gap:2px;padding:4px 5px;height:auto}
+.codex-sheet .codex-session-top .codex-vital img,.codex-sheet .codex-session-top .codex-vital-pavor>span:first-child{grid-row:1;grid-column:1;justify-self:end;width:14px;height:14px}
+.codex-sheet .codex-vital-label{grid-row:1;grid-column:2;justify-self:start;font-size:9px}
+.codex-sheet .codex-session-top .codex-vital strong{grid-column:1/-1;grid-row:2;font-size:18px;line-height:1.05}
+.codex-sheet .codex-vital-caption,.codex-sheet .codex-health-caption{grid-column:1/-1;font-size:9px;color:var(--cx-muted);line-height:1.15;overflow-wrap:anywhere;text-align:center}
+.codex-sheet .codex-health-bands{grid-column:1/-1;display:flex;gap:3px;width:85%;height:5px}
+.codex-sheet .codex-health-bands>span{flex:1;background:var(--cx-line);border-radius:2px}
+.codex-sheet .codex-health-bands>.is-filled{background:#a8494d}
+.codex-sheet .codex-health-bands>.is-critical{outline:1px solid #f4aa63}
+.codex-sheet .codex-session-top .codex-vital-inventory{min-height:28px;height:auto}
+.codex-sheet .codex-session-top .codex-vital-inventory img{width:16px;height:16px}
+.codex-sheet .codex-session-aptitudes .codex-block{padding:7px;border-radius:9px}
+.codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:3px;padding:4px 2px!important;min-height:42px;height:auto;align-items:center}
+.codex-sheet .codex-session-aptitudes .codex-source-name{grid-area:1/1/3/2;font-size:12px}
+.codex-sheet .codex-session-aptitudes .codex-source-order{grid-area:1/2/2/4;line-height:1;font-size:9px}
+.codex-sheet .codex-session-aptitudes .codex-source-order:empty{display:none}
+.codex-sheet .codex-session-aptitudes .codex-dice-strip{grid-area:2/2;gap:3px;justify-content:flex-end}
+.codex-sheet .codex-session-aptitudes .codex-source-grade-tag{grid-area:2/3;min-width:22px;text-align:center}
+.codex-sheet .codex-session-aptitudes .codex-small-die b{font-size:13px}
+.codex-sheet .codex-session-aptitudes .codex-small-die .codex-die-svg{width:18px;height:18px}
+.codex-sheet .codex-session-status{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.codex-sheet .codex-session-status .codex-block-title{width:100%;margin-bottom:0}
+.codex-sheet .codex-session-status>span{border:1px solid var(--cx-line);border-radius:5px;padding:3px 6px;font-size:11px}
+.codex-sheet .codex-session-actions .codex-block{padding:9px;border-radius:9px}
+.codex-sheet .codex-session-skill-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:stretch}
+.codex-sheet .codex-session-skill-list button{height:auto;min-height:46px;align-items:center;white-space:normal!important;line-height:1.25;overflow:visible}
+.codex-sheet .codex-session-skill-label{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.codex-sheet .codex-session-skill-label small{font-size:10px;color:var(--cx-muted);font-weight:400}
+.codex-sheet .codex-session-skill-label strong{font-size:12px;line-height:1.25}
+.codex-sheet .codex-session-skill button:last-child:not(:first-child){flex:0 0 30px;justify-content:center;padding:4px}
+.codex-sheet .codex-action-bar button[data-action="prepareEquipment"]{height:auto;min-height:48px;display:flex;gap:7px;white-space:normal;text-align:left}
+.codex-sheet .codex-action-bar button[data-action="prepareEquipment"]>span{display:grid;gap:2px}
+.codex-sheet .codex-action-bar button[data-action="prepareEquipment"] small{font-size:10px;color:var(--cx-muted)}
+.codex-sheet .codex-magic-active-strip button{height:auto;min-height:40px;white-space:normal}
+.codex-sheet .codex-header-utilities button[aria-current="page"],.codex-sheet .codex-sheet-tabs button[aria-current="page"]{border-color:var(--cx-gold)}
+@container(max-width:520px){.codex-character-sheet .codex-sheet .codex-hero{grid-template-columns:60px minmax(0,1fr)}.codex-sheet .codex-portrait{width:56px;height:56px}.codex-sheet .codex-header-utilities{justify-content:flex-start}.codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{min-height:44px}}
+
+/* 0.2.1.40: painel contínuo de consulta e bancada por contexto, como no site. */
+.codex-sheet .codex-session-main{min-width:0;display:grid;gap:6px;align-content:start}
+.codex-sheet .codex-session-main .codex-sheet-tabs{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--cx-panel2);border:1px solid var(--cx-line);border-radius:8px;padding:3px;gap:2px}
+.codex-sheet .codex-session-main .codex-sheet-tabs button{min-width:0;border:0;background:transparent;box-shadow:none;padding:5px 2px;min-height:32px;font-size:11px}
+.codex-sheet .codex-session-main .codex-sheet-tabs button[aria-current="page"]{box-shadow:inset 0 -2px var(--cx-gold);color:var(--cx-gold)}
+.codex-sheet .codex-session-board.is-management{grid-template-columns:minmax(0,1fr)}
+.codex-sheet .codex-session-board.is-management>.codex-session-aptitudes{display:none}
+.codex-sheet .codex-session-main>[data-sheet-panel]{min-width:0}
+.codex-sheet .codex-session-main .codex-block{min-width:0}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;column-gap:5px;align-items:center}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-name{grid-area:1/1/3/2}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-order{grid-area:1/2/2/4}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-dice-strip{grid-area:2/2;position:static;min-width:0;justify-self:end}
+.codex-foundry-root .codex-session-aptitudes .codex-source.is-playing .codex-source-grade-tag{grid-area:2/3;position:static;inset:auto;background:none;border:0;font-size:10px;font-weight:400;justify-self:end}
+.codex-sheet .codex-session-condition{flex:1 1 100%;display:grid;gap:4px;font:400 15px Georgia,serif;color:var(--cx-gold)}
+.codex-sheet .codex-session-condition select{min-height:32px;font-size:12px;font-family:inherit;color:var(--cx-text)}
+.codex-sheet .codex-equip-picker{margin:5px 0;min-width:0}
+.codex-sheet .codex-equip-picker summary{cursor:pointer;width:max-content;max-width:100%;border:1px solid var(--cx-line);border-radius:6px;padding:6px 10px;color:var(--cx-gold)}
+.codex-sheet .codex-equip-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0;padding:3px 0;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-equip-row button{min-height:28px;font-size:11px}
+.codex-sheet .codex-active-techniques{padding:7px;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-panel2);margin-top:8px}
+.codex-sheet .codex-active-techniques h3{font:400 16px Georgia,serif;color:var(--cx-gold);margin:0 0 5px}
+.codex-sheet .codex-armed-effect{padding:6px;margin:5px 0;color:var(--cx-gold);border:1px solid var(--cx-gold);border-radius:6px;font-size:12px}
+.codex-sheet .codex-session-skill-list button[aria-pressed="true"]{border-color:var(--cx-gold);box-shadow:inset 3px 0 var(--cx-gold)}
+.codex-sheet .codex-play-guide summary{font-size:11px;cursor:pointer;color:var(--cx-muted)}
+@container(min-width:900px){.codex-sheet .codex-session-main .codex-sheet-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.codex-sheet .codex-session-status .codex-effect-select,.codex-sheet .codex-temp-effects{flex:1 1 100%;min-width:0}
+.codex-sheet .codex-temp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid var(--cx-line)}
+.codex-sheet .codex-temp-row>span{display:grid;gap:2px;min-width:0}.codex-sheet .codex-temp-row small{font-size:10px;color:var(--cx-muted)}
+.codex-sheet .codex-temp-row button{min-height:28px;min-width:28px;padding:3px}
+.codex-sheet .codex-source-grade-tag.is-temporary{color:var(--cx-gold);white-space:normal;max-width:70px;line-height:1.15}
+
+/* 0.2.1.41 — ficha de sessão e abertura deliberada do rolador. */
+.codex-sheet.is-play-mode .codex-identity{gap:4px}
+.codex-sheet.is-play-mode .codex-brand{min-height:0}
+.codex-sheet.is-play-mode .codex-identity-details{margin:0}
+.codex-sheet.is-play-mode .codex-header-utilities{margin-top:0}
+.codex-sheet.is-play-mode .codex-identity-fields{gap:4px 8px}
+.codex-sheet .codex-session-reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start}
+.codex-sheet .codex-session-reference .codex-session-status{grid-column:1;grid-row:1;margin:0}
+.codex-sheet .codex-session-reference .codex-aptitude-legend{grid-column:2;grid-row:1;display:grid;gap:6px;background:var(--cx-panel);border:1px solid var(--cx-line);border-radius:9px;padding:8px}
+.codex-sheet .codex-session-reference .codex-die-legend,.codex-sheet .codex-session-reference .codex-rune-legend{display:flex;flex-wrap:wrap;gap:5px}
+.codex-sheet .codex-session-condition{flex:1 1 100%;min-width:0}
+.codex-sheet .codex-roll-dock{position:sticky;bottom:0;z-index:4;display:flex;justify-content:flex-start;pointer-events:none;padding:6px 0 0}
+.codex-sheet .codex-roll-launcher{pointer-events:auto;display:flex;align-items:center;text-align:left;gap:8px;background:var(--cx-panel2);border:1px solid var(--cx-gold);border-radius:9px;padding:7px 12px;box-shadow:0 3px 12px #0003}
+.codex-sheet .codex-roll-launcher img{width:26px;height:26px;object-fit:contain}
+.codex-sheet .codex-roll-launcher span{display:grid;gap:1px}
+.codex-sheet .codex-roll-launcher small,.codex-sheet .codex-courage-budget small{font-size:11px;color:var(--cx-muted)}
+.codex-sheet .codex-courage-budget{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:8px;border:1px solid var(--cx-gold);border-radius:7px;background:var(--cx-panel2);margin:6px 0}
+.codex-sheet .codex-courage-budget img{width:20px;height:20px}
+.codex-sheet .codex-courage-budget small{flex-basis:100%}
+.codex-sheet .codex-roll-surface:not([popover]):not([hidden]) .codex-roll-popup-bar{display:flex;gap:6px}
+.codex-sheet .codex-session-skill button[aria-pressed="true"]{border-color:var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 18%,var(--cx-panel2))}
+@container(max-width:520px){.codex-sheet .codex-session-reference{grid-template-columns:minmax(0,1fr)}.codex-sheet .codex-session-reference .codex-aptitude-legend{grid-column:1;grid-row:2}}
+
+.codex-sheet.is-play-mode .codex-identity{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}
+.codex-sheet.is-play-mode .codex-brand{grid-column:1/-1}
+.codex-sheet .codex-play-identity-line{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;min-width:0;font-size:12px;color:var(--cx-muted)}
+.codex-sheet .codex-play-identity-line strong{white-space:nowrap;color:var(--cx-text)}
+.codex-sheet.is-play-mode .codex-session-top .codex-vital-inventory{display:none}
+.codex-sheet .codex-vital-with-step{min-width:0;position:relative;display:grid}
+.codex-sheet .codex-vital-with-step .codex-vital{width:100%;height:100%}
+.codex-sheet .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){display:none}
+@container(min-width:900px){.codex-sheet.is-play-mode .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:22px;height:22px;min-height:0;line-height:1;padding:0;font-size:14px}.codex-sheet .codex-vital-minus{left:4px}.codex-sheet .codex-vital-plus{right:4px}.codex-sheet .codex-vital-with-step .codex-vital strong{padding:0 24px}}
+@container(max-width:720px){.codex-sheet.is-play-mode .codex-identity{grid-template-columns:minmax(0,1fr)}.codex-sheet.is-play-mode .codex-header-utilities{justify-content:flex-start}}
+
+/* 0.2.1.42 — recursos flutuantes e repertório compacto de sessão. */
+.codex-sheet .codex-vital-detail{position:fixed;inset:auto;margin:0;z-index:1000;width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 20px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;align-content:start;justify-items:stretch;padding:12px;background:var(--cx-panel2);color:var(--cx-text);border:1px solid var(--cx-gold);border-radius:10px;box-shadow:0 10px 32px #0006;gap:8px}
+.codex-sheet .codex-vital-detail[popover]:not(:popover-open){display:none}
+.codex-sheet .codex-vital-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--cx-line);padding-bottom:6px}
+.codex-sheet .codex-vital-detail-heading h3{margin:0;font:400 19px/1.2 Georgia,serif;color:var(--cx-gold)}
+.codex-sheet .codex-vital-detail-heading button{width:28px;min-height:28px;padding:0;font-size:19px;line-height:1}
+.codex-sheet .codex-vital-detail p{margin:0;font-size:12px;line-height:1.45}
+.codex-sheet .codex-session-weapon-table{display:grid;gap:5px;margin:6px 0 10px;min-width:0}
+.codex-sheet .codex-session-weapon-head,.codex-sheet button.codex-session-weapon-row{display:grid;grid-template-columns:minmax(90px,1.55fr) minmax(39px,.65fr) minmax(58px,.9fr) minmax(45px,.65fr) minmax(65px,1.25fr);align-items:center;gap:5px;text-align:left;padding:8px;min-width:0}
+.codex-sheet .codex-session-weapon-head{font-size:10px;color:var(--cx-muted);padding-block:1px}
+.codex-sheet button.codex-session-weapon-row{width:100%;height:auto;min-height:46px;white-space:normal;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-panel2);font-size:11px;color:var(--cx-text);box-shadow:none}
+.codex-sheet button.codex-session-weapon-row[aria-pressed="true"]{border-color:var(--cx-gold);box-shadow:inset 0 0 0 1px var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 13%,var(--cx-panel2))}
+.codex-sheet button.codex-session-weapon-row:disabled{opacity:.75;cursor:default}
+.codex-sheet .codex-session-weapon-row>span{min-width:0;overflow-wrap:anywhere}
+.codex-sheet .codex-session-weapon-name{display:flex;align-items:center;gap:5px}
+.codex-sheet .codex-session-weapon-name img,.codex-sheet .codex-session-weapon-name svg{width:19px;height:19px;flex:none}
+.codex-sheet .codex-session-weapon-name strong{font-size:12px;line-height:1.25}
+.codex-sheet .codex-session-weapon-dice{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.codex-sheet .codex-session-weapon-dice .codex-small-die{display:inline-flex;align-items:center;gap:2px;color:var(--cx-text);white-space:nowrap;font-size:10px}
+.codex-sheet .codex-session-weapon-dice .codex-die-svg{width:18px;height:18px}
+.codex-sheet .codex-session-weapon-row>span>small{display:none}
+.codex-sheet .codex-session-weapon-dice>small.codex-weapon-base{display:block;font-size:9px;color:var(--cx-muted);line-height:1.15}
+.codex-sheet .codex-session-weapon-table{container-type:inline-size;container-name:weaponbench}
+@container weaponbench (max-width:390px){.codex-sheet .codex-session-weapon-head{display:none}.codex-sheet button.codex-session-weapon-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:7px 9px}.codex-sheet .codex-session-weapon-name,.codex-sheet .codex-session-weapon-props{grid-column:1/-1}.codex-sheet .codex-session-weapon-row>span>small{display:block;color:var(--cx-muted);font-size:9px;line-height:1.2;margin-bottom:2px}}
+
+/* 0.2.1.43 — paridade mobile com prototipo-ficha/styles.css (uma coluna). */
+.codex-sheet .codex-aptitude-heading-icon{display:inline-flex;align-items:center;justify-content:center;width:29px;height:18px;margin-inline-end:5px;border:1px solid var(--cx-line);border-radius:12px;background:var(--cx-panel2);font:normal 12px/1 system-ui,sans-serif;vertical-align:middle}
+.codex-sheet .codex-aptitude-heading-icon.is-knowledge{color:#399865}
+.codex-sheet .codex-aptitude-heading-icon.is-practice{color:var(--cx-gold)}
+.codex-sheet .codex-roll-surface[data-roll-mobile]{position:fixed;inset:auto 12px max(66px,calc(env(safe-area-inset-bottom) + 60px)) 12px!important;margin:0 auto;padding:10px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - max(78px,calc(env(safe-area-inset-bottom) + 72px)));box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:1001;background:var(--cx-panel);color:var(--cx-text);border:1px solid var(--cx-gold);border-radius:12px;box-shadow:0 12px 40px #0008}
+.codex-sheet .codex-roll-surface[data-roll-mobile]:not([hidden]) .codex-roll-popup-bar{display:flex;position:sticky;top:0;z-index:2;gap:6px;padding:3px;background:var(--cx-panel)}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-roll-drag{pointer-events:none;cursor:default}
+.codex-sheet .codex-roll-surface[data-roll-mobile] [data-action="closeRoll"]{min-width:44px;min-height:44px}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-compose,.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-prep-controls{grid-template-columns:minmax(0,1fr)}
+.codex-sheet .codex-roll-surface[data-roll-mobile] :is(select,input[type="number"],.codex-magic-chip,.codex-magic-option,.codex-actions button){min-height:44px;max-width:100%}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-result-dice{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container(max-width:520px){
+ .codex-sheet .codex-session-aptitudes .codex-source-layout:not(.is-attributes-only){grid-template-columns:minmax(0,1fr);gap:9px}
+ .codex-sheet .codex-source-practice{order:0}
+ .codex-sheet .codex-source-knowledge{order:1}
+ .codex-sheet .codex-session-aptitudes .codex-source-layout>.codex-block{padding:10px}
+ .codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-pick{min-height:44px;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}
+ .codex-sheet .codex-session-aptitudes .codex-source.is-playing .codex-source-name{font-size:13px}
+ .codex-sheet .codex-session-aptitudes .codex-source-grade-tag{font-size:11px}
+ .codex-sheet .codex-session-reference{display:flex;flex-direction:column;gap:9px}
+ .codex-sheet .codex-session-reference .codex-session-status{order:0}
+ .codex-sheet .codex-session-reference .codex-aptitude-legend{order:1;width:100%;box-sizing:border-box}
+ .codex-sheet .codex-session-top .codex-vital-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .codex-sheet .codex-session-top .codex-vital{min-height:56px}
+ .codex-sheet .codex-session-main .codex-sheet-tabs button{min-height:44px;font-size:12px}
+ .codex-sheet .codex-roll-dock{bottom:0;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:5;background:linear-gradient(transparent,var(--cx-bg) 28%)}
+ .codex-sheet .codex-roll-launcher{min-height:46px;max-width:100%}
+ .codex-sheet .codex-session-status :is(select,button),.codex-sheet .codex-magic-chip,.codex-sheet .codex-magic-option{min-height:44px}
+}
+@media(pointer:coarse){.codex-sheet .codex-roll-launcher{min-height:46px}.codex-sheet .codex-session-skill-list button{min-height:44px}.codex-sheet .codex-vital-detail-heading button{min-width:44px;min-height:44px}}
+@container(min-width:360px) and (max-width:520px){
+ .codex-sheet.is-play-mode .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:23px;height:30px;min-height:0;line-height:1;padding:0;font-size:14px}
+ .codex-sheet .codex-vital-minus{left:3px}.codex-sheet .codex-vital-plus{right:3px}
+ .codex-sheet.is-play-mode .codex-session-top .codex-vital-with-step .codex-vital strong{font-size:15px;padding-inline:23px;white-space:nowrap}
+}
+@media(max-width:759px) and (pointer:coarse){.codex-character-sheet:not(.minimized){min-width:0!important;max-width:100vw!important;max-height:100dvh!important}}
+/* A janela Foundry é a única área de rolagem; overflow auto na raiz impede o dock sticky. */
+.codex-foundry-root.codex-sheet{overflow-x:clip;overflow-y:visible}
+
+/* 0.2.1.44 — acesso à sessão mobile, independente da barra lateral do Foundry. */
+#codex-mobile-access[hidden]{display:none!important}
+#codex-mobile-access{position:fixed;inset:auto 0 0;z-index:10000;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:5px;padding:6px 8px max(6px,env(safe-area-inset-bottom));background:#1c1a18;color:#f5ead3;border-top:1px solid #b99a62;box-shadow:0 -4px 16px #0007;box-sizing:border-box;font:12px system-ui,sans-serif;min-height:68px}
+#codex-mobile-access button,#codex-mobile-access select{min-height:44px;height:auto;max-width:100%;min-width:0;color:#f5ead3;background:#302a22;border:1px solid #b99a62;border-radius:7px;padding:5px;font:inherit}
+#codex-mobile-access button{white-space:normal;line-height:1.2;max-width:95px}
+#codex-mobile-access .codex-mobile-picker{display:grid;gap:2px;min-width:0}
+body.codex-mobile-session .codex-mobile-window:not(.minimized){position:fixed!important;inset:0 0 76px!important;width:100vw!important;height:calc(100dvh - 76px)!important;max-width:100vw!important;max-height:calc(100dvh - 76px)!important;min-width:0!important;min-height:0!important;box-sizing:border-box;transform:none!important}
+body.codex-mobile-session .codex-mobile-window>.window-content{min-width:0;min-height:0;overflow:auto}
+body.codex-mobile-session .codex-mobile-window .codex-roll-surface[data-roll-mobile]{bottom:calc(76px + max(66px,env(safe-area-inset-bottom)))!important;max-height:calc(100dvh - 154px)}
+body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
+
+/* 0.2.1.45 — refinamento de escala mobile conforme a ficha do site. */
+@container(max-width:520px){
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-source.is-playing{min-height:88px;border-radius:8px}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-source.is-playing .codex-source-pick{min-height:88px;gap:5px;padding:5px 3px!important}
+ .codex-sheet .codex-attribute-deck .codex-source-name{font-size:11px;line-height:1.15}
+ .codex-sheet .codex-attribute-deck .codex-small-die b{font-size:18px}
+ .codex-sheet .codex-attribute-deck .codex-small-die .codex-die-svg{width:21px;height:21px}
+ .codex-sheet .codex-attribute-deck .codex-source-grade-tag{font-size:10px;min-width:22px;min-height:20px;padding:1px 4px;line-height:16px}
+ .codex-sheet .codex-session-top .codex-vital:not(.codex-vital-inventory){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:60px;padding:4px 3px;gap:2px}
+ .codex-sheet .codex-session-top .codex-vital img,.codex-sheet .codex-session-top .codex-vital-pavor>span:first-child{width:13px;height:13px;grid-column:1;justify-self:end}
+ .codex-sheet .codex-session-top .codex-vital-label{font-size:9px;grid-column:2;justify-self:center;white-space:nowrap}
+ .codex-sheet .codex-session-top .codex-vital strong{font-size:16px}
+ .codex-sheet .codex-session-top .codex-vital-caption,.codex-sheet .codex-session-top .codex-health-caption{font-size:9px;line-height:1.1}
+ .codex-sheet .codex-health-bands{height:4px;gap:2px;width:78%}
+ .codex-sheet .codex-aptitude-heading-icon{width:29px;height:18px;font-size:11px}
+ .codex-sheet .codex-session-aptitudes .codex-small-die .codex-die-svg{width:18px;height:18px}
+ .codex-sheet .codex-session-reference .codex-die-legend svg{width:18px;height:18px}
+ .codex-sheet .codex-session-reference .codex-die-legend .codex-small-die{gap:2px;font-size:11px}
+ .codex-sheet .codex-session-reference .codex-rune-legend>span{padding:3px 6px;font-size:11px}
+ .codex-sheet .codex-session-reference .codex-rune-legend b{font-size:15px}
+ .codex-sheet .codex-header-utilities button i{font-size:13px;line-height:1}
+ .codex-sheet .codex-session-skill button img,.codex-sheet .codex-session-weapon-name img,.codex-sheet .codex-session-weapon-name svg{width:18px;height:18px;flex:none}
+ .codex-sheet .codex-roll-launcher img{width:24px;height:24px;flex:none}
+}
+@container(min-width:360px) and (max-width:520px){
+ .codex-sheet.is-play-mode .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){width:23px;height:26px;top:47%;border-radius:5px}
+ .codex-sheet.is-play-mode .codex-session-top .codex-vital-with-step .codex-vital strong{font-size:15px;padding-inline:24px}
+ .codex-sheet .codex-vital-with-step .codex-health-bands{width:calc(100% - 48px);min-width:36px}
+}
+#codex-mobile-access button i{font-size:14px;line-height:1;flex:none}
+
+/* 0.2.1.46 — bancada de conjuração baseada na ficha web. */
+.codex-sheet .codex-magic-resources{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:8px 0}
+.codex-sheet .codex-mana-card,.codex-sheet .codex-element-memory{border:1px solid var(--cx-line);border-radius:8px;background:var(--cx-panel2);padding:8px;min-width:0}
+.codex-sheet .codex-mana-card{display:grid;gap:4px;flex:0 1 auto}
+.codex-sheet .codex-mana-card strong{display:flex;align-items:center;gap:6px;font:400 20px Georgia,serif}
+.codex-sheet .codex-mana-card img{width:20px;height:20px}
+.codex-sheet .codex-element-memory{flex:1 1 150px}
+.codex-sheet .codex-element-memory summary{cursor:pointer;color:var(--cx-gold)}
+.codex-sheet .codex-element-memory summary small{margin-left:6px;color:var(--cx-muted)}
+.codex-sheet .codex-memory-meta,.codex-sheet .codex-memory-list{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.codex-sheet .codex-memory-meta{font-size:10px;color:var(--cx-muted);justify-content:space-between}
+.codex-sheet .codex-memory-choice{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid var(--cx-line);border-radius:6px;min-height:30px;color:var(--cx-muted);background:var(--cx-panel);font-size:11px;max-width:100%}
+.codex-sheet .codex-memory-choice img{width:16px;height:16px;flex:none;object-fit:contain}
+.codex-sheet .codex-memory-choice:is(.is-base,[aria-pressed="true"]),.codex-sheet .codex-spell-workbench [aria-pressed="true"]{border-color:var(--cx-gold);color:var(--cx-text);background:color-mix(in srgb,var(--cx-gold) 12%,var(--cx-panel))}
+.codex-sheet .codex-magic-active-strip{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.codex-sheet .codex-magic-active-strip .codex-magic-chip[aria-pressed="true"]{border-color:var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 12%,var(--cx-panel));color:var(--cx-text)}
+.codex-sheet .codex-magic-quick-foci button{display:flex;gap:5px;align-items:center;white-space:normal}
+.codex-sheet .codex-magic-quick-foci img{width:18px;height:18px;object-fit:contain}
+.codex-sheet .codex-spell-workbench{display:grid;gap:8px;min-width:0}
+.codex-sheet .codex-spell-workbench .codex-block{margin:0}
+.codex-sheet .codex-manifestation-list{display:grid;grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible;padding:0;gap:4px}
+.codex-sheet .codex-manifestation-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel2);min-width:0}
+.codex-sheet .codex-manifestation-row.is-chosen{border-color:var(--cx-gold)}
+.codex-sheet .codex-manifestation-row details{min-width:0;font-size:12px;overflow-wrap:anywhere}
+.codex-sheet .codex-manifestation-row summary{cursor:pointer;color:var(--cx-text)}
+.codex-sheet .codex-manifestation-row details p{font-size:11px;margin:4px 0;color:var(--cx-muted)}
+.codex-sheet .codex-magic-counter{display:flex;align-items:center;gap:3px}
+.codex-sheet .codex-magic-counter button{width:32px;min-height:32px;padding:0;font-size:16px}
+.codex-sheet .codex-magic-counter output{min-width:24px;text-align:center;font-size:12px}
+.codex-sheet .codex-magic-summary,.codex-sheet .codex-magic-preparation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.codex-sheet :is(.codex-magic-summary,.codex-magic-preparation)>div,.codex-sheet .codex-magic-roll-summary{display:grid;gap:4px;padding:7px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel2);min-width:0}
+.codex-sheet .codex-magic-summary strong{color:var(--cx-gold);font-size:15px}
+.codex-sheet .codex-magic-roll-summary{grid-column:1/-1}
+@container(max-width:520px){.codex-sheet .codex-memory-choice,.codex-sheet .codex-magic-counter button{min-height:44px}.codex-sheet .codex-magic-counter button{width:38px}.codex-sheet .codex-magic-resources{gap:5px}.codex-sheet .codex-magic-composer .codex-prep-controls{grid-template-columns:minmax(0,1fr)}}
+.codex-sheet .codex-magic-scene{display:grid;gap:5px;padding:7px;margin-top:6px;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-panel2)}
+.codex-sheet .codex-magic-scene>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+.codex-sheet .codex-magic-scene img{width:16px;height:16px;object-fit:contain}
+.codex-sheet .codex-magic-scene small{margin-left:auto;color:var(--cx-muted)}
+
+/* 0.2.1.47 — recursos, perícias e ambiente conforme a ficha web. */
+.codex-sheet .codex-session-context{grid-column:2;grid-row:1;display:grid;align-content:start;gap:8px;min-width:0}
+.codex-sheet .codex-session-context .codex-aptitude-legend{grid-column:auto;grid-row:auto}
+.codex-sheet .codex-session-context .codex-magic-scene{margin:0;padding:8px;min-width:0}
+.codex-sheet .codex-magic-scene .codex-block-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.codex-sheet .codex-magic-scene .codex-block-title button{font-size:10px;padding:4px 6px;min-height:28px}
+.codex-sheet .codex-scene-element{padding:6px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel);min-width:0}
+.codex-sheet .codex-scene-element summary{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px}
+.codex-sheet .codex-scene-element label{display:grid;gap:3px;font-size:10px;margin-top:6px;color:var(--cx-muted)}
+.codex-sheet .codex-scene-element select{width:100%;min-width:0;font-size:11px;min-height:32px}
+.codex-sheet .codex-magic-resources{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:7px}
+.codex-sheet .codex-memory-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;color:var(--cx-gold)}
+.codex-sheet .codex-mana-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:8px}
+.codex-sheet .codex-mana-card strong{font:700 12px/1.2 system-ui,sans-serif;text-transform:uppercase;color:var(--cx-gold)}
+.codex-sheet .codex-mana-card span{display:flex;align-items:center;gap:4px;font-size:11px}
+.codex-sheet .codex-mana-card img{width:17px;height:17px}
+.codex-sheet .codex-mana-card>small{flex-basis:100%;font-size:10px;color:var(--cx-muted)}
+.codex-sheet .codex-magic-techniques{margin:8px 0;padding:8px}
+.codex-sheet .codex-magic-techniques .codex-block-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 5px;padding:0;border:0}
+.codex-sheet .codex-magic-techniques .codex-session-skill-list{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.codex-sheet .codex-magic-techniques .codex-session-skill{display:flex;max-width:100%;width:auto;align-items:center;gap:5px}
+.codex-sheet .codex-magic-techniques .codex-session-skill button{min-height:34px;padding:5px 8px}
+.codex-sheet .codex-magic-techniques .codex-session-skill button[data-action="consultOwnedSkill"]:last-child{flex:none;width:30px;padding:3px;justify-content:center;border-color:transparent;background:transparent}
+.codex-sheet .codex-magic-techniques .codex-session-skill img{width:18px;height:18px}
+.codex-sheet .codex-magic-vault .codex-magic-active-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.codex-sheet .codex-magic-vault .codex-magic-chip{width:100%;min-height:40px;justify-content:flex-start;font-weight:500}
+.codex-sheet .codex-focus-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:6px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel2)}
+.codex-sheet .codex-focus-line>span{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:1 1 130px;font-size:11px}
+.codex-sheet .codex-focus-line img{width:18px;height:18px}
+.codex-sheet .codex-focus-line select{max-width:100%;min-width:0;font-size:11px;min-height:32px}
+.codex-sheet .codex-focus-line label{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px}
+@container(max-width:520px){.codex-sheet .codex-session-context{order:1;width:100%}.codex-sheet .codex-scene-element select,.codex-sheet .codex-magic-techniques .codex-session-skill button,.codex-sheet .codex-focus-line select{min-height:44px}.codex-sheet .codex-magic-resources{grid-template-columns:minmax(0,1fr)}}
+
+.codex-sheet .codex-session-reference .codex-session-context{grid-template-columns:minmax(0,1fr)}
+.codex-sheet .codex-session-reference .codex-session-context>.codex-aptitude-legend{grid-column:1;grid-row:1;order:0}
+.codex-sheet .codex-session-reference .codex-session-context>.codex-magic-scene{grid-column:1;grid-row:2;order:1}
+
+/* 0.2.1.48 — Mercador em janela própria, com catálogo e detalhes lado a lado. */
+.codex-market-root{--cx-bg:#070707;--cx-panel:#171717;--cx-field:#101010;--cx-panel2:#232323;--cx-line:#373737;--cx-text:#f3efe7;--cx-muted:#b9b9b9;--cx-gold:#d7bc88;container-type:inline-size;background:var(--cx-bg);color:var(--cx-text);padding:10px;min-width:0;display:grid;gap:10px;align-content:start}
+.theme-light .codex-market-root,.theme-light.codex-market-window .codex-market-root{--cx-bg:#f7f5f0;--cx-panel:#fffefa;--cx-field:#f5f0e7;--cx-panel2:#eee8dd;--cx-line:#d8d2c8;--cx-text:#2e3036;--cx-muted:#626a75;--cx-gold:#946b22}
+.codex-market-window .window-content{overflow:auto;min-width:0}
+.codex-market-root :is(button,select,input:not([type=checkbox])){box-sizing:border-box;background:var(--cx-field);color:var(--cx-text);border:1px solid var(--cx-line);border-radius:6px;min-width:0;max-width:100%;font:inherit}
+.codex-market-root label{display:grid;gap:4px;font-size:12px;color:var(--cx-muted);min-width:0}.codex-market-root :is(select,input:not([type=checkbox])){width:100%;min-height:34px;padding:5px}
+.codex-market-surface{display:grid;gap:10px;border:1px solid var(--cx-line);background:var(--cx-panel);border-radius:10px;padding:12px;min-width:0}
+.codex-market-head,.codex-market-detail header{display:flex;justify-content:space-between;gap:8px;align-items:center}.codex-market-head>div{display:grid;gap:3px}.codex-market-head>div:last-child{text-align:right}.codex-market-head h2,.codex-market-detail h3{margin:0;font:400 20px Georgia,serif;color:var(--cx-gold)}.codex-market-head strong,.codex-market-total strong{font-size:20px;color:var(--cx-gold)}.codex-market-root small{font-size:11px;color:var(--cx-muted)}
+.codex-market-sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.codex-market-sections button{display:grid;gap:5px;justify-items:center;align-content:center;min-height:60px;padding:6px;white-space:normal;font-size:11px;text-align:center}.codex-market-sections i{color:var(--cx-gold);font-size:18px}.codex-market-families{display:flex;flex-wrap:wrap;gap:5px}.codex-market-families button{min-height:32px;padding:5px 8px;font-size:11px}
+.codex-market-root button[aria-pressed=true]{border-color:var(--cx-gold);background:var(--cx-panel2);box-shadow:inset 0 0 0 1px var(--cx-gold)}.codex-market-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.codex-market-filters .codex-market-affordable{display:flex;align-items:center;min-height:34px}
+.codex-market-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:start}.codex-market-list{display:grid;gap:5px;max-height:48vh;overflow:auto;padding:2px}.codex-market-list button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:7px;padding:8px;text-align:left;width:100%;min-height:54px;white-space:normal}.codex-market-list button>span:nth-child(2){display:grid;gap:3px;overflow-wrap:anywhere}.codex-market-list b{color:var(--cx-gold);font-size:12px}.codex-market-icon{display:flex;color:var(--cx-gold);align-items:center;justify-content:center}.codex-market-icon img,.codex-market-icon svg{width:24px;height:24px;object-fit:contain}
+.codex-market-detail{display:grid;gap:10px;padding:12px;background:var(--cx-panel2);border:1px solid var(--cx-line);border-radius:8px;min-width:0}.codex-market-detail header{justify-content:flex-start}.codex-market-detail p{margin:0;font-size:12px;line-height:1.4}.codex-market-load{border:1px solid var(--cx-line);border-radius:6px;padding:8px;font-size:12px}.codex-market-total{display:flex;align-items:center;justify-content:space-between}.codex-market-root .codex-market-buy{background:var(--cx-gold);color:var(--cx-bg);min-height:40px;font-weight:700}.codex-market-root button:disabled{opacity:.45;cursor:not-allowed}
+@container(max-width:620px){.codex-market-workspace,.codex-market-filters{grid-template-columns:minmax(0,1fr)}.codex-market-sections{grid-template-columns:repeat(2,minmax(0,1fr))}.codex-market-list{max-height:30dvh}.codex-market-root :is(button,select,input:not([type=checkbox])){min-height:44px}.codex-market-root .codex-market-detail{padding:8px}}
+@container(min-width:1040px){.codex-market-sections{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* 0.2.1.49 — ícones oficiais e categorias do Mercador sem cortes. */
+.codex-market-root .codex-market-sections button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:auto;min-height:72px;padding:8px 5px;font-size:11px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.codex-market-root .codex-market-category-icon{display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px}
+.codex-market-root .codex-market-category-icon img{display:block;width:24px;height:24px;object-fit:contain}
+.codex-market-root .codex-market-sections button>span:last-child{min-width:0;max-width:100%;text-align:center}

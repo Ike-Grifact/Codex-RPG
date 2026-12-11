@@ -1,3 +1,4 @@
+import {normalizeTempEffects} from "./temp-effects.mjs";
 import {focusCapacity} from "./magic-composer.mjs";
 import {catalogArmorMigration} from "./equipment-migration.mjs";
 import {tradeSeal} from "./equipment-workflow.mjs";
@@ -72,8 +73,9 @@ export function actorData(type, raw = {}, quick = false) {
     attributes: grades(ATTRIBUTES, raw.attributes),
     knowledges: animal || monster ? {} : grades(KNOWLEDGES, raw.knowledges),
     practices: animal || monster ? {} : grades(PRACTICES, raw.practices),
-    ...(monster?{monsterD20:Object.fromEntries(ATTRIBUTES.map(([key])=>[key,integer(raw.monsterD20?.[key],0,3)]))}:{}),
+    ...(monster?{monsterD20:Object.fromEntries(ATTRIBUTES.map(([key])=>[key,integer((raw.monsterD20??raw.d20Conversions)?.[key],0,3)]))}:{}),
     skills,
+    tempEffects:normalizeTempEffects(type==="character"?raw.tempEffects:null),
     memorizedElements:Array.isArray(raw.memorizedElements)?
       [...new Set(raw.memorizedElements.filter(id=>typeof id==="string"&&id.length<=100))].slice(0,20):
       raw.memorizedElements===null?null:[],
@@ -144,7 +146,7 @@ function webItem(raw) {
       load:Number.isFinite(raw.load)?number(raw.load,0,100):catalog?.load??null,hands:integer(raw.hands??catalog?.hands??0,0,2),
       position:raw.position==="quick"?"quick":"",ammoRole,ammoFamily,ammoMix,
       ammoTypes:projectileTypes(ammoFamily),ammoLotWeight:catalog?.ammoLotWeight??null,
-      associatedEquipment:text(raw.associatedEquipment),embeddedWeapon:text(raw.embeddedWeapon),
+      elementalStone:kind==="focus"&&raw.elementalStone===true,soulStone:kind==="focus"&&raw.soulStone===true,associatedEquipment:text(raw.focusSupportId||raw.associatedEquipment),embeddedWeapon:text(raw.embeddedWeapon),
       kind, grade: integer(raw.grade, 1, 7), quantity: integer(raw.qty, 1, 99),
       weight: (Object.hasOwn(weights, raw.weight) ? weights[raw.weight] : weights.leve) * (properties.includes("Muito Leve") ? .5 : 1),
       category: Object.values(categories).includes(category) ? category : className,

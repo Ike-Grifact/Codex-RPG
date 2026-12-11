@@ -1,5 +1,5 @@
 import {hasSkill,racialOrigin} from "./races.mjs";
-import {planConjuration} from "./magic-composer.mjs";
+import {planConjuration,focusMatchesElement} from "./magic-composer.mjs";
 export * from "./magic-composer.mjs";
 
 export const ELEMENTS = [
@@ -24,8 +24,7 @@ export function focusCharges(item){
 
 export function compatibleFoci(actor,element){
  if(!hasSkill(actor.system,"criar-item-foco-magia"))return [];
-  return [...actor.items.values()].filter(item=>item.system.kind==="focus"&&!item.system.broken&&
-  (focusElement(item)===element||(element==="sangue"&&focusElement(item)==="psiquico"&&/pedra da alma/i.test(item.name))));
+ return [...actor.items.values()].filter(item=>focusMatchesElement(item,element));
 }
 
 export function primordialMana(system){

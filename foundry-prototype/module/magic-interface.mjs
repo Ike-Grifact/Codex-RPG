@@ -1,40 +1,64 @@
-import {activeElementChoices,elementalMemoryCapacity,focusMatchesElement,focusManaState,manifestationsFor,manaState,planConjuration} from "./conjuration.mjs";
-import {sceneMagicConditions} from "./magic-environment.mjs";
+import {activeElementChoices,activeElements,elementalMemoryCapacity,magicElementLimit,focusMatchesElement,focusManaState,manifestationsFor,manaState,planConjuration} from "./conjuration.mjs";
+import {sceneMagicConditions,environmentView} from "./magic-environment.mjs";
 import {iconPath} from "./iconography.mjs";
 import {hasSkill} from "./races.mjs";
 import {canUseTechnique} from "./techniques.mjs";
 
 const iconFor=id=>iconPath("elemento-"+(id==="vento"?"ar":id));
 const choices=system=>activeElementChoices(system).map(row=>({...row,icon:iconFor(row.id)}));
-export function magicMemory(system){
- const elements=choices(system);
+export function magicMemory(system,{editable=true,options={},scene,actor}={}){
+ const elements=choices(system),capacity=elementalMemoryCapacity(system),used=elements.filter(row=>row.active&&!row.base).length;
  const protocols=[
   ["encantar-com-elemento","Encantar com Elemento","Declare elemento e equipamento. O Narrador valida alvo, custo e duração."],
   ["hemomancia","Hemomancia","Consulte o requisito do alvo, as marcas e o dano direto à Vida. O Narrador resolve a manobra."],
-  ["transfusao-sanguinaria","Transfusão Sanguinária","Técnica de origem. Confira as marcas antes de resolver a transferência."],
+  ["transfusao-sanguinaria","Transfusão Sanguinária","Técnica racial: 1 Coragem + 3 marcas elegíveis de sangue inimigo recuperam 1 Vida. Resolução manual; use a mesma reserva de Sangue."],
  ].filter(([id])=>hasSkill(system,id==="hemomancia"?"sangue":id))
   .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
- return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity:elementalMemoryCapacity(system),used:elements.filter(row=>row.active&&!row.base).length,
-  choices:elements.filter(row=>row.eligible&&!row.base),mana:manaState(system),hasDomain:elements.some(row=>row.active),
+ return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity,used,grade:system.attributes?.inteligencia??0,overCapacity:used>capacity,
+  active:elements.filter(row=>row.active).map(row=>({...row,selected:options.mode==="conjuracao"&&options.magicElement===row.id})),
+  environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,...environmentView(scene,row.id,actor)})),
+  choices:elements.map(row=>({...row,disabled:row.base||!editable||!elements.some(x=>x.base)||!row.eligible||!row.active&&used>=capacity})),mana:manaState(system),hasDomain:elements.some(row=>row.active),
   records:(system.concentrations??[]).filter(record=>record.state!=="rolling")
    .map(record=>({...record,sustained:record.state==="active"}))};
 }
 
+export function magicDraftUses(options,id){
+ return options.mode==="conjuracao"&&(options.magicElement===id||options.magicShield&&options.magicShieldElement===id||options.magicInvocation&&options.magicInvocationElement===id||options.magicComponents?.some(row=>row.element===id));
+}
+export function manifestationRows(actor,options,scene,plan,element){
+ const allowed=activeElements(actor.system),limit=magicElementLimit(actor.system);
+ return manifestationsFor(element).map(row=>{
+  const matches=(options.magicComponents??[]).map((component,index)=>({component,index})).filter(x=>x.component.element===element&&x.component.id===row.id);
+  const count=matches.length,removeIndex=matches.at(-1)?.index??-1;
+  let issue="";
+  if(!allowed.some(([id])=>id===element))issue="Elemento não ativo.";
+  else if(allowed.length-1>elementalMemoryCapacity(actor.system))issue="Reduza os elementos ativos ao limite.";
+  else if(plan.components.reduce((n,c)=>n+c.level,0)+row.level>plan.maxLevel)issue="Limite de nível atingido.";
+  else if(new Set([...plan.elements,element]).size>limit)issue="Limite de elementos distintos atingido.";
+  else if(element==="psiquico"&&count)issue="Manifestação já escolhida.";
+  else if(element==="psiquico"&&planConjuration(actor,{...options,magicComponents:[...(options.magicComponents??[]),{element,id:row.id}],sceneMagicConditions:sceneMagicConditions(scene,actor)}).base>manaState(actor.system).available)issue="Mana Primordial insuficiente.";
+  return {...row,count,removeIndex,issue,canAdd:!issue};
+ });
+}
 export function composerView(actor,options,scene){
  const elements=choices(actor.system).filter(row=>row.active);
- const environment=sceneMagicConditions(scene);
+ const environment=sceneMagicConditions(scene,actor);
  const plan=planConjuration(actor,{...options,sceneMagicConditions:environment});
  const selected=elements.find(row=>row.id===options.magicElement)??elements[0];
  const relevant=[...new Set([...plan.elements,selected?.id].filter(Boolean))];
  const foci=actor.items.filter(item=>item.system.kind==="focus"&&!item.system.broken&&
   (Object.hasOwn(options.magicFocusUse,item.id)||relevant.some(element=>focusMatchesElement(item,element)))).map(item=>{
    const id=item.id;
-   return {id,name:item.name,...focusManaState(actor,item),selected:Object.hasOwn(options.magicFocusUse,id),
-    amount:options.magicFocusUse[id],accelerate:options.magicFocusAcceleration[id],equipped:item.system.equipped};
+   const state=focusManaState(actor,item),amount=options.magicFocusUse[id]??-1,accelerate=options.magicFocusAcceleration[id]??0;
+    const select=(values,current,label)=>values.map(value=>({value,label:label(value),selected:value===current}));
+    return {id,name:item.name,...state,selected:amount>=0,amount,accelerate,equipped:item.system.equipped,
+     investmentOptions:select([-1,...Array.from({length:state.available+1},(_,i)=>i)],amount,n=>n<0?"Não usar":n===0?"Só fonte (0 carga)":n+" carga(s) investida(s)"),
+     accelerationOptions:select(Array.from({length:Math.max(0,Math.min(amount,state.available))+1},(_,i)=>i),accelerate,String),hasInvestment:amount>0,icon:iconFor(selected?.id)};
   });
  return {...plan,available:manaState(actor.system),elements:elements.map(row=>({...row,selected:row.id===selected?.id,
    environment:environment[row.id]?.label})),
-  catalog:manifestationsFor(selected?.id),selectedLabel:selected?.label,elementId:selected?.id,
+  catalog:manifestationRows(actor,options,scene,plan,selected?.id),selectedLabel:selected?.label,elementId:selected?.id,
+  elementCount:plan.elements.length,elementLimit:magicElementLimit(actor.system),canAccelerate:plan.primordial<plan.primordialLimit,
   conversions:plan.elements.filter(element=>element!=="psiquico").map(id=>({id,
    label:elements.find(row=>row.id===id)?.label,value:options.magicConversion[id]??0})),
   foci,canShield:canUseTechnique(actor.system,"escudo-arcano"),
