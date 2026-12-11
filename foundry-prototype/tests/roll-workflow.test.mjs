@@ -192,3 +192,9 @@ test("Autoridade do Foundry: distribuição concorrente de A e reserva para alia
  assert.equal(actor.pending.options.convertPairs,0);
  assert.equal(actor.pending.options.passAllyId,"");
 });
+
+ test("ataque sem DE externa registra comparação pendente em vez de falha",()=>{
+ const {actor}=fixture();
+ const result=rollResult(actor,{version:9,dice:[{id:"a",group:"attribute",key:"forca",sides:6,face:6}],selected:["a"],options:{actionType:"attack",de:null,deDeferred:true}});
+ assert.equal(result.ok,true);assert.equal(result.comparisonPending,true);assert.equal(result.success,null);assert.equal(result.de,null);assert.equal(result.reached,result.e+result.p);
+ });
