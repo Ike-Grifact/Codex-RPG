@@ -4619,7 +4619,7 @@ function renderOwnedPanel(){
   return '<div class="fp-gear-row">'+(ready?
    '<button type="button" class="fp-action-weapon" data-action="'+(shield?"quick-shield-prepare":"repertoire-roll")+'" data-gear-kind="'+kind+'" data-id="'+esc(it.id)+'" aria-pressed="false"'+gearInfoAttrs(it.name,effect)+'>'+markup+gearMarker(kind,it.id)+'</button>':
    '<div class="fp-action-weapon is-unavailable"'+gearInfoAttrs(it.name,effect)+'>'+markup+'</div>')+gearInfoButton(it.name,effect)+'</div>';
- }).join(""):'<button type="button" class="fp-action-inventory" data-sheet-page="inventory" title="Equipar arma ou foco no Inventário">+ Equipar</button>';
+ }).join(""):'<p class="fp-muted">Nenhuma arma ou proteção equipada.</p>';
  syncGearSelections();
 }
 // SRD v0.71 — protótipo manual. Não converte dano automaticamente em sangue ou cura.
