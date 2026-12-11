@@ -16,6 +16,8 @@ async function check(page,mapId,detailId,phase){
  assert.ok(await body.locator(".fp-gene-player-benefits li").count()>=3);
  const link=panel.locator(".fp-gene-inspector-footer .fp-gene-verbete");
  await link.scrollIntoViewIfNeeded();
+ // Finish any smooth wizard scroll before testing the actual hit target.
+ await link.click({trial:true});
  const geometry=await panel.evaluate(el=>{
   const shell=el.closest(".fp-gene-canvas-shell").getBoundingClientRect();
   const box=el.getBoundingClientRect(),body=el.querySelector(".fp-gene-inspector-body"),link=el.querySelector(".fp-gene-verbete");
@@ -23,13 +25,13 @@ async function check(page,mapId,detailId,phase){
   const after=link.getBoundingClientRect(),hit=document.elementFromPoint(after.x+after.width/2,after.y+after.height/2);
   return {inside:box.top>=shell.top-1&&box.bottom<=shell.bottom+1&&box.left>=shell.left-1&&box.right<=shell.right+1,
    overflow:getComputedStyle(body).overflowY,scrollable:body.scrollHeight>body.clientHeight,
-   stable:Math.abs(before.top-after.top)<1,hit:hit===link||link.contains(hit),height:after.height};
+   stable:Math.abs(before.top-after.top)<1,hit:hit===link||link.contains(hit),hitTarget:hit?.outerHTML?.slice(0,250),linkY:after.y,viewport:innerHeight,height:after.height};
  });
  assert.equal(geometry.inside,true,phase+" painel extrapola o mapa "+JSON.stringify(geometry));
  assert.equal(geometry.overflow,"auto",phase+" corpo não rola");
  assert.equal(geometry.scrollable,true,phase+" descrição longa sem rolagem");
  assert.equal(geometry.stable,true,phase+" link se move ao rolar");
- assert.equal(geometry.hit,true,phase+" outro elemento intercepta o link");
+ assert.equal(geometry.hit,true,phase+" outro elemento intercepta o link "+JSON.stringify(geometry));
  assert.ok(geometry.height>=44,phase+" alvo de toque pequeno");
  const popupPromise=page.waitForEvent("popup");await link.click();const popup=await popupPromise;
  await popup.waitForLoadState("domcontentloaded");assert.match(popup.url(),/\/pericias\/invocar-esfera-espiritual\.html/);await popup.close();
