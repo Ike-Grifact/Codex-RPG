@@ -11,7 +11,7 @@ on:
       - 'prototipo-ficha/elemental-summoning.mjs'
       - '.github/workflows/foundry-package.yml'
   push:
-    branches: [feat/criar-conflito-foundry-carga-20261113, fix/foundry-paridade-ficha-20261209]
+    branches: [feat/criar-conflito-foundry-carga-20261113, fix/foundry-paridade-ficha-20261209, fix/foundry-pulso-retencao-20261211]
     paths:
       - 'foundry-prototype/**'
       - 'assets/icons/codex/**'
