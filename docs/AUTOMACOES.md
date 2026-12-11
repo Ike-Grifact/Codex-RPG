@@ -836,3 +836,5 @@ Pedido autoral: retirar elevação externa manual de Força, esconder Graus e ma
 11/12/2026 — Revisão visual autoral: retrato 3:4 ao lado dos Atributos em 3+3 na ficha de sessão desktop. Preservados o mesmo elemento, upload e salvamento do retrato; em mobile ou gestão, retorna ao cabeçalho. Controles de recursos mantêm trilhas próprias. Site não muda a resolução de características nesta revisão. Teste geométrico acrescentado.
 
 11/12/2026 — Correção autoral posterior: retrato permanece vertical 3:4 à esquerda, com nome/identificação e Atributos 3+3 na mesma coluna à direita. Conhecimentos e Práticas continuam abaixo em largura integral; mobile e gestão retornam ao cabeçalho original. Sem alteração de regras ou dados. Teste geométrico atualizado; validação renderizada a executar.
+
+11/12/2026 — Pedido autoral: Perícias ativas da ficha web em duas colunas de largura igual quando a área útil tem pelo menos 420 px e a tela não é mobile; uma coluna em telas/áreas estreitas. Preservados os botões, consulta, marcadores, custos e resolução. Escopo somente apresentação do site; teste de geometria desktop/mobile e consulta acrescentado.

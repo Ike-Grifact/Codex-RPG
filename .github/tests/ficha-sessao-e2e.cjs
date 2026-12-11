@@ -281,6 +281,20 @@ const assert=require("node:assert/strict");
   const done=await snapshot();assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,1);assert.equal(done.character.history[0].manaRecovered,1);
   assert.equal(done.character.history.length,original.character.history.length+1);
   assert.deepEqual(errors,[]);
+  // Repertório marcial real: pares no desktop, uma coluna no celular.
+  await page.locator("#import-json").setInputFiles({name:"pericias-ativas.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Teste de Perícias",attributes:{...fixture.character.attributes,forca:2,destreza:2},skills:["armas-medias","golpe-fulminante"]}}))});
+  await page.locator("#rpg-sheet-layout").waitFor({state:"visible"});
+  await go("play");
+  const active=page.locator("#play-skills .fp-active-skill-grid>.fp-spellbook-row");
+  assert.equal(await active.count(),2);
+  const geometry=()=>active.evaluateAll(rows=>rows.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width};}));
+  await active.first().waitFor({state:"visible"});
+  const desktop=await geometry();assert.ok(Math.abs(desktop[0].y-desktop[1].y)<2&&desktop[0].right<=desktop[1].x+1&&Math.abs(desktop[0].width-desktop[1].width)<2,"Duas colunas de Perícias: "+JSON.stringify(desktop));
+  await active.first().locator(".fp-quick-info summary").click();assert.equal(await active.first().locator(".fp-quick-info-content").isVisible(),true);await active.first().locator(".fp-quick-info summary").click();
+  await page.setViewportSize({width:390,height:844});
+  const mobile=await geometry();assert.ok(Math.abs(mobile[0].x-mobile[1].x)<2&&mobile[0].bottom<=mobile[1].y+1,"Uma coluna de Perícias no celular: "+JSON.stringify(mobile));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"sem overflow horizontal em Perícias ativas");
+  assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético, largura móvel, retenção e round-trip JSON");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
