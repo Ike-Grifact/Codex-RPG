@@ -158,7 +158,7 @@ test("seleção visual de duas fontes e cartas sem polígonos flutuantes",()=>{
  assert.doesNotMatch(html,/Selecionar fonte/);
  assert.match(html,/data-action="chooseSource"/);
  assert.match(html,/class="codex-result-face codex-face-icons"/);
- assert.match(html,/class="codex-result-symbols/);
+ assert.match(html,/\{\{\{this.symbolsHTML\}\}\}/);
  assert.doesNotMatch(html,/<strong>\{\{this.face\}\}<\/strong><span>d/,"Layout antigo de face deve ser revogado");
  assert.match(css,/\.codex-source-layout\.is-attributes-only/);
  assert.match(css,/\.codex-result-die-head/);
@@ -208,7 +208,7 @@ test("bancada compartilha fontes e expõe ativações reais e custo reservado",(
  const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
  assert.match(html,/codex-session-aptitudes[\s\S]*codex-session-main[\s\S]*codex-sheet-tabs/);
  assert.match(html,/data-action="toggleFulminante"/);assert.match(html,/data-action="prepareMagicSkill"/);
- assert.match(html,/data-action="toggleEquip"/);assert.match(html,/data-sheet-panel="notes"/);assert.match(html,/data-sheet-panel="lore"/);
+ assert.doesNotMatch(html,/data-sync="quick-equip"/);assert.doesNotMatch(html,/codex-session-unarmed/);assert.match(html,/data-item-field="equipped"/);assert.match(html,/data-action="toggleExtraKeep"/);assert.match(html,/data-sheet-panel="notes"/);assert.match(html,/data-sheet-panel="lore"/);
  assert.equal((html.match(/data-action="chooseSource"/g)||[]).length,3);
 });
 

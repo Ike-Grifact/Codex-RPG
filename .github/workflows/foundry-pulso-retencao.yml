@@ -35,5 +35,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Instalar dependências e preparar compêndios
+        run: |
+          npm ci --prefix foundry-prototype --ignore-scripts
+          node -e "require('node:fs').rmSync('foundry-prototype/packs',{recursive:true,force:true})"
+          node foundry-prototype/scripts/build-compendiums.mjs
       - name: Executar todos os testes Foundry (incluindo legados)
         run: node --test foundry-prototype/tests/*.test.mjs
