@@ -1428,7 +1428,7 @@ const CARD_EFFECTS={
  "escudo-refletor":"Escudo físico equipado reflete ao inimigo a parcela de dano efetiva causada por Pavor; proteções normais se aplicam.",
  "sentido-elemental":"Analisa alvo por 1 Coragem e conhece sua afinidade elemental; informação do Narrador.",
  "cancelar-magia":"Ao perceber magia a até 8 m com Pavor mantido, gasta 1 Coragem e tenta alcançar DE igual ou maior (≥) que a magia adversária; empate cancela. Requer a Perícia do elemento cancelado.",
- "mudanca-elemental":"Altera o elemento de criatura, armadura ou ambiente até 8 m para um elemento em que possui Perícia; duração E − P (>0); unidade temporal e resistência pendentes.",
+ "mudanca-elemental":"Altera o elemento de criatura, armadura ou ambiente até 8 m para um elemento em que possui Perícia; duração E − T (>0); unidade temporal e resistência pendentes.",
  "desencantar":"Remove elementos ou imunidades a até 8 m; não remove o elemento natural constitutivo de criatura feita desse elemento. Teste, custo e duração pendentes.",
  "espelho-magico":"Passivo: reflete ao conjurador a parcela do dano mágico provocada por Pavor mantido, mesmo se a armadura da vítima absorveu ou anulou totalmente o dano. Não funciona contra dano físico.",
  "maestria-escudos": "+1 DE defensiva com escudo físico equipado (teto total 9) e +1 Integridade material apenas nesse escudo; não aumenta a armadura nem os E+P simbólicos de Levantar Escudo.",
@@ -1519,7 +1519,7 @@ const CARD_BRIEFS={
  "escudo-refletor":"1 XP; Maestria em Escudos. Escudo equipado reflete parcela de dano de Pavor realmente sofrida, sem anular o golpe.",
  "sentido-elemental":"1 XP; Inteligência 3 e Extração Elemental. 1 Coragem para descobrir a afinidade elemental do alvo com Narrador.",
  "cancelar-magia":"1 XP; Domínio Mágico, Extração Elemental, Inteligência/Agilidade/Destreza 4. Reage a magia até 8 m com Pavor mantido; 1 Coragem; resultado ≥ DE adversária, empate cancela; Perícia do mesmo elemento.",
- "mudanca-elemental":"1 XP; Transformação Elemental, Destreza 4, Inteligência 4. Muda elemento de criatura, armadura ou ambiente até 8 m para elemento habilitado; duração E − P, exigindo resultado positivo.",
+ "mudanca-elemental":"1 XP; Transformação Elemental, Destreza 4, Inteligência 4. Muda elemento de criatura, armadura ou ambiente até 8 m para elemento habilitado; duração E − T, exigindo resultado positivo.",
  "desencantar":"1 XP; Cancelar Magia. Remove elementos ou imunidades em 8 m, exceto elemento natural constituinte de criatura elemental; teste e ativação pendentes.",
  "espelho-magico":"1 XP; Cancelar Magia. Passivo; reflete dano mágico por Pavor mantido antes da armadura absorver ou anular, mesmo se a Vida não for atingida; somente magia.",
  "maestria-escudos": "1 XP; Destreza 2, Vigor 2, Força 1 e Proteção 1. Com escudo equipado, +1 DE defensiva (teto 9, único) e +1 Integridade material da peça. Bônus separado da Integridade-base.",
@@ -6352,6 +6352,11 @@ function rollModifierMarkup(){
  const signed=v=>(v>0?"+":"−")+Math.abs(v);
  return '<div class="fp-roll-modifier-preview"><strong>Modificadores fixos</strong>'+(totals.length?totals.map(([v,symbol])=>'<span class="fp-modifier '+(v>0?'positive':'negative')+'">'+signed(v)+' '+symbol+'</span>').join(""):'<small>Nenhum líquido</small>')+'<small>Antes de críticos e conversões.</small>'+(details.length?'<div class="fp-roll-modifier-sources">'+details.map(([v,symbol,origin])=>'<span><b class="'+(v>0?'positive':'negative')+'">'+signed(v)+' '+symbol+'</b> · '+esc(origin)+'</span>').join("")+'</div>':"")+'</div>';
 }
+// Choices made after retaining dice must not survive a changed selection.
+function resetKeptResolution(p){
+ p.cancelP=0;p.pairs=0;p.pass=0;p.secondCharacteristic="";
+ if(!p.characteristicDeclared){p.characteristic="";p.cravarTargetShield="";}
+}
 function rollResolutionMode(p){
  if(p.opts.magicModular?.shield||p.opts.shieldRaise)return "symbolic";
  if(p.opts.deDeferred)return "comparison";
@@ -6816,7 +6821,7 @@ function renderSkills(){
   (ownsSkill("transformacao-elemental")&&ownsSkill("sagrado")?'<p class="fp-alert"><strong>Aura Sagrada:</strong> ao assumir efetivamente a forma Sagrada, pessoas a até 3 m recebem +1 Coragem, até o próprio teto. É um efeito da Transformação Elemental; não se repete automaticamente a cada turno. Registre o efeito nas fichas.</p>':"")+
   (ownsSkill("sentido-elemental")?'<p class="fp-alert"><strong>Sentido Elemental:</strong> gaste 1 Coragem para analisar um alvo e conhecer sua afinidade elemental (informada pelo Narrador). <button type="button" class="fp-secondary" data-action="sentido-elemental-use"'+(state.pending||state.courage<1?' disabled':'')+'>Analisar alvo (−1 Coragem)</button></p>':"");
  const antimagicNotes=(ownsSkill("cancelar-magia")?'<p class="fp-alert"><strong>Cancelar Magia:</strong> magia percebida a até 8 m, com pelo menos 1 Pavor mantido. Requer sua Perícia no elemento e 1 Coragem para alcançar resultado <strong>igual ou maior (≥)</strong> que a DE declarada da conjuração (todos os valores mantidos); empate cancela. <button type="button" class="fp-secondary" data-action="cancelar-magia-use"'+(state.pending||state.courage<1||editMode?' disabled':'')+'>Declarar tentativa (−1 Coragem)</button> A ficha registra a tentativa; o teste e a anulação devem ser resolvidos com o Narrador.</p>':"")+
-  (ownsSkill("mudanca-elemental")?'<p class="fp-alert"><strong>Mudança Elemental:</strong> altere o elemento de criatura, armadura ou ambiente até 8 m para um elemento cuja Perícia já possui. Duração <strong>E − P, com E − P > 0</strong>. Unidade de duração, resistência e custo de ativação pendentes; efeito manual.</p>':"")+
+  (ownsSkill("mudanca-elemental")?'<p class="fp-alert"><strong>Mudança Elemental:</strong> altere o elemento de criatura, armadura ou ambiente até 8 m para um elemento cuja Perícia já possui. Duração <strong>E − T, com E − T > 0</strong>. Unidade de duração, resistência e custo de ativação pendentes; efeito manual.</p>':"")+
   (ownsSkill("desencantar")?'<p class="fp-alert"><strong>Desencantar:</strong> remova elementos ou imunidades até 8 m, inclusive em itens encantados. Não remove o elemento natural de criatura constituída desse elemento; não exclua objetos nem criaturas automaticamente.</p>':"")+
   (ownsSkill("espelho-magico")?'<p class="fp-alert"><strong>Espelho Mágico:</strong> passivo. Reflita ao conjurador a parcela de <strong>dano mágico de Pavor mantido, antes da armadura absorver ou anular</strong>; funciona mesmo quando a armadura bloqueia tudo. Não funciona contra ataque físico. Aplicação manual; não confundir com Escudo Refletor.</p>':"");
  const newSkillNotes=[
@@ -7746,14 +7751,14 @@ function onClick(event){
  case "trade-collect":collectResources();break;
  case "focus-test":addTestFocus();break;
  case "confirm-kept":{const p=state.pending;if(!p?.selected.length)return;p.keepConfirmed=true;save();renderComposer();break;}
- case "edit-kept":{const p=state.pending;if(!p)return;p.keepConfirmed=false;p.cancelP=0;p.pairs=0;p.pass=0;save();renderComposer();break;}
+ case "edit-kept":{const p=state.pending;if(!p)return;p.keepConfirmed=false;resetKeptResolution(p);save();renderComposer();break;}
  case "keep":{
   const p=state.pending;if(!p||p.keepConfirmed)return;
   const selected=new Set(p.selected);
   if(selected.has(id))selected.delete(id);
   else if(selected.size>=strikeKeepLimit(p.opts)){toast("Limite de dados mantidos atingido.");return;}
   else selected.add(id);
-  p.selected=[...selected];p.cancelP=0;p.pairs=0;p.pass=0;save();renderComposer();break;
+  p.selected=[...selected];resetKeptResolution(p);save();renderComposer();break;
  }
   case "finalize":if(state.pending?.keepConfirmed)finalize();break;
  case "discard":
@@ -7973,6 +7978,7 @@ function onChange(event){
   renderSources();renderComposer();return;
  }
  if(el.dataset.pending&&state.pending){
+  if(!state.pending.keepConfirmed)return;
   const k=el.dataset.pending;
   if(k==="resolveDE"){state.pending.opts.deInResolution=true;state.pending.opts.deDeferred=el.value==="";if(!state.pending.opts.deDeferred)state.pending.opts.de=clamp(Math.floor(Number(el.value)),0,30);save();renderComposer();return;}
   if(["characteristic","secondCharacteristic","fireMode","cravarTargetShield"].includes(k)){

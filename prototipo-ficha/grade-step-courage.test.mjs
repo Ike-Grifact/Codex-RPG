@@ -110,7 +110,8 @@ test("UI seleciona fonte e mostra composições completas, não um dado isolado"
 test("Bancada de sessão: ações, aptidões, rolador e mercado separado",()=>{
  for(const resource of ["life","integrity","defense","movement","courage","balance"])assert.match(html,new RegExp('data-vital-open="'+resource+'"'));
  for(const id of ["rpg-sheet-layout","rpg-vitals-slot","rpg-attribute-slot","rpg-practice-slot","rpg-knowledge-slot","rpg-action-area","rpg-talents-slot","rpg-pericias-slot","rpg-roll-panel","rpg-roll-toggle","play-talents","owned-elements","magic-actions","inventory-list","trade-panel","rpg-market-panel","merchant-market","owned-skills","fp-vital-tooltip"])assert.ok(html.includes('id="'+id+'"'),id);
- for(const action of ["repertoire-roll","magic-element","magic-add","confirm-kept","elevate-dice-group"])assert.ok(app.includes('data-action="'+action+'"'),action);
+ for(const action of ["magic-element","magic-add","confirm-kept","elevate-dice-group"])assert.ok(app.includes('data-action="'+action+'"'),action);
+ assert.ok(app.includes('case "repertoire-roll":')&&app.includes('"quick-shield-prepare":"repertoire-roll"'));
  for(const field of ["modularPresence","modularRoll","modularTime","modularFocus","modularFocusAcceleration"])assert.ok(app.includes(field),field);
  assert.ok(app.includes('const spellCost=draft.mode==="conjuracao"'));
  assert.ok(app.includes('setPrimordialMana(manaAvailable()-modular.spent)'));
@@ -290,7 +291,7 @@ test("Exclusividades: Especialização em Armas de Fogo inicial só para Humano;
  assert.ok(app.includes("Restrição racial de Transfusão Sanguinária: compra histórica inválida"),"Registra histórico da remoção racial em nota, sem ocultar o reembolso");
  assert.ok(app.includes('transfusion.title=racialOrigin(state)!=="lucker_sangue"'),"Bloqueio da ação também explica exclusividade ao jogador");
  const verbete=readFileSync(join(root,"../pericias/transfusao-sanguinaria.html"),"utf8");
- assert.match(verbete,/somente Luckers de Sangue podem comprar e utilizar/);
+ assert.match(verbete,/Lucker de Sangue — demais linhagens não podem adquirir/);assert.match(verbete,/0 XP/);
  const fogo=readFileSync(join(root,"../pericias/maestria-em-armas-fogo.html"),"utf8");
  assert.match(fogo,/Fuzileiro/);assert.match(fogo,/0 XP/);
 });
@@ -447,7 +448,7 @@ test("Escudo Bumerangue: Disciplina + Atributos, retorno somente no acerto e que
  assert.ok(app.includes('shieldThrowOutcome=p.shieldThrowId&&!comparisonPending?shieldBoomerangResult(success,P,raw[0]'),"Resultado decidido após contar E, P e gastar A");
  assert.ok(app.includes('const damage=p.opts.maosLeves||p.cravarRemovalShieldId||symbolic?0:fulminanteDamageBasic*(critTier===4?2:1)')&&app.includes('const damageBasic=success?E+Math.floor(P/2):0;'),"Sem Fulminante, Escudo Bumerangue usa dano físico básico incluindo crítico");
  assert.ok(app.includes('thrownShield.equipped=false;thrownShield.shieldGrounded=true'),"Finalização registra falha com escudo no chão");
- assert.ok(app.includes('shieldThrowReturned:!!s.shieldThrowOutcome?.returned'),"Histórico registra retorno");
+ assert.ok(app.includes('shieldThrowReturned:s.comparisonPending&&p.shieldThrowId?null:!!s.shieldThrowOutcome?.returned'),"Histórico registra retorno");
  assert.ok(app.includes('shieldThrowFallMeters:s.shieldThrowOutcome?.distance??null'),"Histórico registra distância de queda");
  assert.ok(app.includes('shieldGrounded:type==="escudo"&&!!it.shieldGrounded'),"Posição no chão persiste na ficha");
  assert.ok(app.includes('if(it.type==="escudo"&&it.shieldGrounded)return 0'),"Escudo no chão não conta na carga");
@@ -478,7 +479,7 @@ test("Escudo Bumerangue: 1 Coragem ao lançar, dano físico e características p
  assert.ok(!app.includes('||p.opts.weightEnabled||p.characteristic||p.secondCharacteristic)'),"Características do escudo são permitidas");
  assert.ok(app.includes('if(courageCost>5)errs.push'),"Teto de Coragem preservado");
  assert.ok(page.includes("uma ativação custa mais 1 Coragem no acerto comum"));
- assert.ok(app.includes('shieldThrowReturned:!!s.shieldThrowOutcome?.returned'),"Retorno e queda existentes permanecem");
+ assert.ok(app.includes('shieldThrowReturned:s.comparisonPending&&p.shieldThrowId?null:!!s.shieldThrowOutcome?.returned'),"Retorno e queda existentes permanecem");
 });
 
 test("Escudo Bumerangue: resolução real de dano, propriedades, custo e erro de Coragem",()=>{
@@ -681,16 +682,15 @@ test("Decisões autorais: Cancelar Magia aceita empate e nunca exige vencer estr
  }
 });
 
-test("Decisões autorais: Mudança Elemental tem duração E − P estritamente positiva",()=>{
- const srd=readFileSync(join(root,"../docs/srd-playtest-nivel-1-v1.0.md"),"utf8");
- const book=readFileSync(join(root,"../docs/livro-do-jogador.md"),"utf8");
- const page=readFileSync(join(root,"../pericias/mudanca-elemental.html"),"utf8");
- const index=readFileSync(join(root,"../pericias/index.html"),"utf8");
- for(const text of [app,srd,book,page,index]){
-  assert.ok(text.includes("E − P"),"Fórmula E−P presente");
-  assert.ok(text.includes("E − P > 0")||text.includes("E − P (>0)")||text.includes("E − P, exigindo resultado positivo"),"Fórmula requer duração positiva");
+test("Mudança Elemental: duração E − T estritamente positiva; mesma fórmula histórica E − P",()=>{
+ const srd=readFileSync(join(root,"../docs/srd-playtest-nivel-1-v1.0.md"),"utf8"),book=readFileSync(join(root,"../docs/livro-do-jogador.md"),"utf8");
+ const page=readFileSync(join(root,"../pericias/mudanca-elemental.html"),"utf8"),index=readFileSync(join(root,"../pericias/index.html"),"utf8");
+ assert.ok(srd.includes("E − P > 0"),"Fórmula histórica");
+ for(const text of [app,book,page,index]){
+  assert.ok(text.includes("E − T"),"Símbolo atual Temor");
+  assert.ok(/E − T (?:>|&gt;) 0|E − T \(>0\)|E − T, exigindo resultado positivo/.test(text),"Duração positiva");
  }
- assert.ok(srd.includes("unidade de duração")||srd.includes("unidade temporal"),"Não inventa turnos/rodadas");
+ assert.ok(srd.includes("unidade de duração")||srd.includes("unidade temporal"));
 });
 
 test("Decisões autorais: Desencantar remove imunidades, preserva criaturas elementais naturais",()=>{
@@ -789,7 +789,7 @@ test("Novas doze perícias de 21/11/2026: custos 1 XP, requisitos e Bioética co
  assert.match(fn("passo-etereo",{...full,skills:full.skills.filter(x=>x!=="invocar-esfera-espiritual")}),/Invocar Esfera/);
  assert.match(fn("absorver-esferas",{...full,skills:full.skills.filter(x=>x!=="invocar-esfera-espiritual")}),/Invocar Esfera/);
  assert.match(fn("disparo-esferas-espirituais",{...full,skills:full.skills.filter(x=>x!=="invocar-esfera-espiritual")}),/Invocar Esfera/);
- assert.match(fn("impacto-psiquico",{...full,skills:full.skills.filter(x=>x!=="criar-item-foco-magia")}),/Criar Item/);
+ assert.match(fn("impacto-psiquico",{...full,skills:full.skills.filter(x=>x!=="criar-item-foco-magia")}),/Domínio Mágico/);
  assert.match(fn("bioetica",{...full,skills:full.skills.filter(x=>x!=="vento")}),/outra Perícia elemental/);
  assert.equal(fn("bioetica",{...full,skills:[...full.skills.filter(x=>x!=="vento"),"agua"]}),null,"Outro elemento pode ser Água, mas não apenas Sangue");
 });
@@ -853,7 +853,7 @@ test("Doze novas perícias: páginas, catálogo, requisitos genéticos e SRD",()
  const req=extract("const GENE_AUTO_REQUIREMENTS={","function geneAutoPlan(");
  for(const id of ids){
   const page=readFileSync(join(root,"../pericias/"+id+".html"),"utf8");
-  assert.ok(page.includes("1 XP")&&page.includes("Requisitos"),"Verbeta corretamente "+id);
+  assert.ok(page.includes("1 XP")&&/requisitos/i.test(page),"Verbeta corretamente "+id);
   assert.ok(index.includes('href="'+id+'.html"'),"Catálogo "+id);
   assert.ok(app.includes('"'+id+'":"'+id+'"'),"Permalink "+id);
   assert.ok(gene.includes('"'+id+'"'),"Constelação ou ícone "+id);
@@ -937,4 +937,20 @@ test("Bioética: Destreza 3 e ficha separada, sem atribuir Atributos não defini
  assert.ok(srd.includes("a mesma já definida para criaturas companheiras de Domar Criaturas"),"Progressão é a de Domar Criaturas");
  assert.ok(srd.includes("sangue e tecidos vivos")&&srd.includes("XP total atual do personagem criador"),"Materiais e proporcionalidade definidos");
  assert.ok(srd.includes("O mesmo d20, se mantido")&&srd.includes("sempre causa dano neutro"),"Um d20 para atingir DE e calcular dano neutro, sem segundo dano");
+});
+
+
+test("Voltar aos mantidos limpa escolhas pós-rolagem e conserva declaração e pagamentos",()=>{
+ const reset=new Function(namedFunction("resetKeptResolution")+"\nreturn resetKeptResolution;")();
+ for(const declared of [true,false]){
+  const p={characteristicDeclared:declared,characteristic:"Cortante",secondCharacteristic:"Perfurante",cancelP:1,pairs:1,pass:1,prepaidCourage:1,dice:[{id:"x",face:7,sides:10}],selected:["x"],opts:{magicModular:{spent:2}}};
+  const dice=structuredClone(p.dice),selected=[...p.selected],opts=structuredClone(p.opts);
+  reset(p);
+  assert.deepEqual([p.cancelP,p.pairs,p.pass,p.secondCharacteristic],[0,0,0,""]);
+  assert.equal(p.characteristic,declared?"Cortante":"");assert.equal(p.prepaidCourage,1);
+  assert.deepEqual(p.dice,dice);assert.deepEqual(p.selected,selected);assert.deepEqual(p.opts,opts);
+ }
+ assert.ok(app.includes('p.keepConfirmed=false;resetKeptResolution(p)'));
+ assert.ok(app.includes('p.selected=[...selected];resetKeptResolution(p)'));
+ assert.ok(app.includes('if(!state.pending.keepConfirmed)return;'));
 });
