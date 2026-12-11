@@ -4281,6 +4281,7 @@ function rpgHistoryMarkup(rows){
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (x.resolutionMode||n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+(x.resolutionMode&&x.resolutionMode!=="known"?" alcançável":" / "+n(x.de))+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
+   (Number.isInteger(x.lifeAtRoll)&&x.lifeAtRoll>=0&&Number.isInteger(x.courageAtRoll)&&x.courageAtRoll>=0?'<p class="fp-history-active-elements">Vida: '+x.lifeAtRoll+' · Coragem: '+x.courageAtRoll+'</p>':"")+
    (x.passedAlly===true?'<p class="fp-history-ally"><span class="fp-rune-a">ᚨ</span> Turno de um aliado antecipado · 1 Antecipar gasto.</p>':"")+
    (x.arcaneShieldIntegrity!=null?'<p class="fp-history-active-elements">Integridade temporária do Escudo Arcano: '+n(x.arcaneShieldIntegrity)+'</p>':"")+
    (x.magicModular?'<p class="fp-history-active-elements">Conjuração: '+n(x.magicTotalTurns??(n(x.magicModular.turns)+1))+' turno(s) no total · '+n(x.magicPreparationTurns??x.magicModular.turns)+' de espera · Narrador controla a conclusão.</p>':"")+
@@ -6770,6 +6771,9 @@ function finalize(){
  if(removalSuccess)removalShield.embeddedWeapon=""; // Remover −2E e massa extra somente após sucesso
  registerMagicConcentration(p,s);
  state.history[0].manaRecovered=recoverTurnMana(p.opts.recoverManaOnFinalize);
+ // Fotografia dos recursos após a finalização; nunca reconstruir a partir da ficha atual.
+ state.history[0].lifeAtRoll=state.life;
+ state.history[0].courageAtRoll=state.courage;
  state.history=state.history.slice(0,20);state.pending=null;save();render();
  if(rpgSessionAvailable()){setRpgPanel("roll",false);setRpgPanel("history",true);}
  toast(p.shieldThrowId&&!s.comparisonPending?(s.shieldThrowOutcome?.returned?

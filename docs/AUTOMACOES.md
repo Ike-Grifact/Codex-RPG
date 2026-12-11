@@ -855,3 +855,6 @@ Pedido autoral: retirar elevação externa manual de Força, esconder Graus e ma
 
 ### 11/12/2026 — Correção autoral da auditoria de elevação
 A interpretação de descarte irreversível registrada imediatamente acima foi substituída pela decisão do autor: a Coragem da elevação comum é uma reserva até finalizar os dados mantidos. Ficha web devolve essa parcela no descarte confirmado; comparador devolve a reserva do jogador ao encerrar ou invalidar a rolagem pendente, sem devolver outras ativações. Preserva pré-pagamentos próprios e o abatimento na finalização. Ajuste de testes de descarte e persistência; execução da suíte e navegador ainda pendente. Foundry 0.2.1.70 externo não atualizado nem validado nesta correção; a árvore contém somente o protótipo histórico Foundry. Não homologar os resultados anteriores para a nova regra.
+
+### 11/12/2026 — Histórico de Vida e Coragem
+Ficha web: captura lifeAtRoll e courageAtRoll na finalização, exibe valores históricos apenas quando presentes e mantém entradas legadas e exportação JSON. Teste de captura e apresentação acrescentado; execução pendente. Foundry 0.2.1.70 está na branch fix/foundry-rolador-fixo-paridade-20261211; a implementação privada deve ser mantida naquela linha, sem alterar o protótipo histórico da main.
