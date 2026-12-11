@@ -163,3 +163,6 @@ Pedido autoral: Vida e demais recursos acima dos Atributos, navegação Ações/
 
 ### 11/12/2026 — Navegação mobile e retorno ao topo
 Pedido autoral após 0.2.1.62: recursos → abas → conteúdo ativo → Atributos → Práticas/Conhecimentos. Reordena os nós existentes; painel principal e rolador mantêm a conexão DOM. Atalho Topo na barra inferior da ficha estreita, sem alterar seleção ou rolagem pendente. Oculta somente a notificação de resolução mínima do Foundry (texto identificado em inglês, com padrão português restrito), no modo mobile; demais avisos preservados. Não altera os requisitos oficiais nem o núcleo do VTT. Layout desktop preservado. Testes de ordem, restauração e reconhecimento da notificação. Versão 0.2.1.63.
+
+### 11/12/2026 — Perícias ativas em telas estreitas
+Pedido autoral: corrigir Transfusão Sanguinária com nome quebrado letra por letra. O seletor CSS de atalho de consulta de 30 px também atingia o botão único de Perícias manuais. Restrição ao botão secundário, rótulo Manual separado e lista de Perícias ativas em uma coluna de largura útil no mobile. Preservados os acionamentos, custos, requisitos e demais regras. Versão 0.2.1.64.

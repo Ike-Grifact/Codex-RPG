@@ -271,3 +271,12 @@ test("rolador usa a seleção de Aptidões da ficha sem repetir seletores e HUD 
 });
 
 test("rolador usa emblema autoral do atlas e preserva o acionamento",()=>{const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");assert.equal((html.match(/class="codex-roller-emblem"/g)||[]).length,2);assert.match(html,/data-action="showRoll"/);const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");assert.match(css,/background-color:var\(--cx-gold\);mask:url\("\.\.\/assets\/icons\/codex\/status-rolador\.svg"\)/);});
+
+test("Perícia mágica manual usa botão completo; somente atalho secundário pode ser compacto",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
+ assert.match(html,/<span class="codex-session-skill-label"><strong>\{\{shortName\}\}<\/strong><small>Manual<\/small><\/span>/);
+ assert.doesNotMatch(css,/button\[data-action="consultOwnedSkill"\]:last-child\{/);
+ assert.match(css,/button\[data-action="consultOwnedSkill"\]:last-child:not\(:first-child\)/);
+ assert.match(css,/\.codex-active-techniques \.codex-session-skill-list\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
+});

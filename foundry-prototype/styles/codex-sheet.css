@@ -1442,7 +1442,7 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-sheet .codex-magic-techniques .codex-session-skill-list{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .codex-sheet .codex-magic-techniques .codex-session-skill{display:flex;max-width:100%;width:auto;align-items:center;gap:5px}
 .codex-sheet .codex-magic-techniques .codex-session-skill button{min-height:34px;padding:5px 8px}
-.codex-sheet .codex-magic-techniques .codex-session-skill button[data-action="consultOwnedSkill"]:last-child{flex:none;width:30px;padding:3px;justify-content:center;border-color:transparent;background:transparent}
+.codex-sheet .codex-magic-techniques .codex-session-skill button[data-action="consultOwnedSkill"]:last-child:not(:first-child){flex:none;width:30px;padding:3px;justify-content:center;border-color:transparent;background:transparent}
 .codex-sheet .codex-magic-techniques .codex-session-skill img{width:18px;height:18px}
 .codex-sheet .codex-magic-vault .codex-magic-active-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 .codex-sheet .codex-magic-vault .codex-magic-chip{width:100%;min-height:40px;justify-content:flex-start;font-weight:500}
@@ -1586,3 +1586,12 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 }
 @container(min-width:900px){.codex-sheet .codex-roll-dock:not(:has(.codex-roll-launcher)){display:none}}
 body.codex-mobile-session #notifications [data-codex-small-screen-warning]{display:none!important}
+
+/* Perícias ativas: um botão de consulta único não é um atalho de 30 px. */
+.codex-sheet .codex-magic-techniques .codex-session-skill>button:first-child{flex:1 1 auto;width:100%;min-width:0;max-width:100%;justify-content:flex-start;text-align:left}
+.codex-sheet .codex-session-skill-label{flex:1 1 auto;min-width:0;word-break:normal;overflow-wrap:break-word}
+@container(max-width:899px){
+ .codex-sheet .codex-active-techniques .codex-session-skill-list{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+ .codex-sheet .codex-active-techniques .codex-session-skill{width:100%;min-width:0;max-width:100%}
+ .codex-sheet .codex-active-techniques .codex-session-skill>button:first-child{flex:1 1 auto;min-width:0;min-height:44px;text-align:left}
+}
