@@ -128,7 +128,8 @@ test("retomar o chat após falha não repete dano, Pavor ou cobrança; dados des
  const targetUuid="Scene.s.Token.t";
  const messages=new Map();
  const gm={id:'gm',isGM:true,isActiveGM:true};
- const game={messages,combats:new Map(),user:gm,users:[gm,user]};
+ let secret='';
+ const game={messages,combats:new Map(),user:gm,users:[gm,user],settings:{get:()=>secret,set:async(_ns,_key,value)=>{secret=value;}}};
  const resolveUuid=async uuid=>uuid===targetUuid?{actor:target}:null;
  const pending={id:rollId,version:6,selected:["a","b"],dice:[
   {id:"a",group:"attribute",key:"forca",sides:6,face:6},

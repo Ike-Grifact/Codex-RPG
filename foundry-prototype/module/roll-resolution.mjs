@@ -62,7 +62,7 @@ export async function preparePendingRoll(actor, request, user, game) {
   const freeExtraKeep=Boolean(asura&&!system.monsterRules);
   const extraKeep = freeExtraKeep ? 1 : system.animalRules ? 0 : Math.max(0, Math.min(system.monsterRules ? (system.threatGrade>=6?4:2) : 1, Math.trunc(Number(input.extraKeep)) || 0));
   const retentionDeclared=actor.type==="character";
-  // Elevar uma fonte é pago antes de revelar as faces, inclusive em testes comuns.
+  // Elevação comum: reservar antes de revelar as faces, consolidar na finalização; descarte devolve a reserva de Coragem.
   // Pendências legadas mantêm o seu stepPaid gravado; não cobrar duas vezes.
   const stepPaid=step;
   const retentionPaid=retentionDeclared&&mode!=="normal"&&!freeExtraKeep?extraKeep:0;

@@ -68,3 +68,21 @@ export async function readDefense(game, pending) {
     throw Error("Retome a rolagem no navegador do Narrador que a iniciou.");
   }
 }
+
+// O mesmo armazenamento de chave privativa do Mestre utilizado para DE reservada.
+// Contexto separado impede trocar um envelope de DE por um de auditoria.
+const auditContext=pending=>new TextEncoder().encode("resource-audit:"+pending.id);
+export async function sealResourceAudit(game,pending,snapshot){
+ const key=await defenseKey(game,true),iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:auditContext(pending)},key,new TextEncoder().encode(JSON.stringify(snapshot)));
+ return {iv:encode(iv),data:encode(new Uint8Array(data))};
+}
+export async function readResourceAudit(game,pending,sealed){
+ const key=await defenseKey(game,false);
+ const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:decode(sealed.iv),additionalData:auditContext(pending)},key,decode(sealed.data));
+ return JSON.parse(new TextDecoder().decode(clear));
+}
+export async function resourceAuditId(rollId){
+ const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("codex:resource-audit:"+rollId));
+ return Array.from(new Uint8Array(digest).slice(0,8),b=>b.toString(16).padStart(2,"0")).join("");
+}

@@ -1032,7 +1032,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const pending=this._pending;
   if(!this.actor.isOwner||!pending||pending.publication||this._busy)return;
   const accepted=await foundry.applications.api.DialogV2.confirm({
-   window:{title:"Descartar rolagem"},content:"As faces serão descartadas. A Coragem já paga pelo reforço e pelas ativações declaradas permanece gasta.",rejectClose:false
+   window:{title:"Descartar rolagem"},content:"As faces serão descartadas. A Coragem reservada para elevar uma Aptidão será devolvida. Outros custos já pagos seguem suas regras.",rejectClose:false
   });
   if(accepted)await this._request({action:"discard",id:pending.id});
  }

@@ -46,7 +46,8 @@ function fixture(behavior = {}) {
     },
   };
   const gm={id:"gm",isGM:true,isActiveGM:true};
-  const game={messages, combats:new Map(),user:gm,users:[gm,{id:"other-gm",isGM:true},{id:"player",isGM:false}]};
+  let secret="";
+  const game={messages, combats:new Map(),user:gm,users:[gm,{id:"other-gm",isGM:true},{id:"player",isGM:false}],settings:{get:()=>secret,set:async(_ns,_key,value)=>{secret=value;}}};
   const send=(action="finish", more={}, who=user)=>enqueueRoll(actor,who,{action,id,...more},{game,chat});
   return {actor, messages, game, send, sends:()=>sends};
 }
@@ -260,7 +261,12 @@ test("Falha na auditoria impede publicação pública e permite retomar sem dupl
  const {actor,messages,send}=fixture(behavior);
  await assert.rejects(send(),/Auditoria indisponível/);
  assert.equal(messages.size,0);assert.equal(actor.debits,1);
+ assert.deepEqual(Object.keys(actor.pending.publication.sealedResourceAudit).sort(),["data","iv"]);
+ assert.equal(actor.pending.publication.resourceAudit,undefined);
+ actor.system.life.value=2;actor.system.courage=1; // alteração após a finalização, antes da retomada
  behavior.failAudit=false;
  await Promise.all([send(),send()]);
  assert.equal(actor.debits,1);assert.equal(messages.size,2);
+ const audit=[...messages.values()].find(x=>x.source.whisper).source;
+ assert.deepEqual(audit.flags[NS].resourceAudit,{life:5,courage:9});
 });

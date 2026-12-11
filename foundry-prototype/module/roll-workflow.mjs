@@ -1,7 +1,7 @@
 import { rollNamespace as NS, pendingRollEntry, pendingRollFor, preparePendingRoll, resolvePendingRoll, keepForActor, alternativesFor, rollResult, publicRollResult, castingFor } from "./roll-resolution.mjs";
 
 import {symbolStep,symbolBudget} from "./roll-ui-budget.mjs";
-import {lookupTarget, readDefense, sealDefense} from "./roll-targets.mjs";
+import {lookupTarget, readDefense, sealDefense, sealResourceAudit, readResourceAudit, resourceAuditId} from "./roll-targets.mjs";
 
 import {xpLedger} from "./rules.mjs";
 import {tempEffectChange} from "./temp-effects.mjs";
@@ -414,9 +414,20 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (pending.publication) throw Error("A ação foi confirmada. Retome a publicação no chat.");
   if (request.action === "discard") {
-    if(pending.version>=9&&pending.options.magic?.concentrate){
-      await actor.update({["flags."+NS+".-="+pendingKey]:null,"system.concentrations":
-        (actor.system.concentrations??[]).filter(record=>record.id!==pending.id)});
+    const refund=!usesLocal(actor)&&pending.options.step===true&&pending.options.stepPaid===true;
+    const concentrate=pending.version>=9&&pending.options.magic?.concentrate;
+    if(refund||concentrate){
+      const changes={["flags."+NS+".-="+pendingKey]:null};
+      if(concentrate)changes["system.concentrations"]=(actor.system.concentrations??[]).filter(record=>record.id!==pending.id);
+      if(refund){
+        const current=actor.system.courage;
+        changes["system.courage"]=Math.max(current,Math.min(maxCourage(actor.system.level),current+1));
+        const spent=actor.getFlag(NS,"courageSpent");
+        if(spent?.key===pending.options.combatId+":"+pending.options.combatRound&&spent.amount>0)
+          changes["flags."+NS+".courageSpent"]={...spent,amount:spent.amount-1};
+      }
+      // Débito reservado e pendência são alterados atomicamente; repetir descarte não credita novamente.
+      await actor.update(changes);
     }else await actor.unsetFlag(NS, pendingKey);
     return;
   }
@@ -490,15 +501,14 @@ async function publishResourceAudit(actor,pending,game,chat) {
   verifyAuthority(game);
   const recipients=game.users.filter(user=>user.isGM).map(user=>user.id);
   if(!recipients.length||!game.user?.isGM||!recipients.includes(game.user.id))throw Error("Auditoria requer destinatários Mestre.");
-  // IDs derivados da outra metade do UUID; a variante curta serve para registros legados.
-  const compact=pending.id.replaceAll("-","");
-  const alternate=compact.slice(16,32);
-  const id=alternate.length===16&&alternate!==publication.id?alternate:publication.id.slice(0,-1)+(publication.id.endsWith("0")?"1":"0");
+  // Compatibilidade com mensagens privadas já publicadas pela revisão anterior.
+  if([...game.messages.values()].some(message=>message.getFlag(NS,"resourceAuditRollId")===pending.id))return;
+  const id=await resourceAuditId(pending.id);
   const matches=()=>game.messages.get(id)?.getFlag(NS,"resourceAuditRollId")===pending.id;
   if(matches())return;
-  if(game.messages.get(id))throw Error("O identificador de auditoria já está em uso.");
-  const life=actor.system.life?.value;
-  const courage=usesLocal(actor)?null:actor.system.courage;
+  if(game.messages.get(id)||id===publication.id)throw Error("O identificador de auditoria já está em uso.");
+  // Não inventar o saldo de uma publicação pendente anterior à captura criptografada.
+  const {life,courage}=publication.sealedResourceAudit?await readResourceAudit(game,pending,publication.sealedResourceAudit):{life:null,courage:null};
   const label=value=>Number.isInteger(value)&&value>=0?String(value):"—";
   const content='<div class="codex-chat-result codex-chat-compact"><h3>Auditoria de recursos · '+escapeHTML(actor.name??"Personagem")+'</h3><p>Vida: '+label(life)+' · Coragem: '+label(courage)+'</p><small>Rolagem '+escapeHTML(pending.id)+'</small></div>';
   try{
@@ -517,7 +527,13 @@ async function publish(actor, user, pending, game, chat, resolveUuid) {
     }
     const {changes, content, result, adjudication, impact} = resolvePendingRoll(actor, pending, game, await readDefense(game, pending));
     const id = pending.id.replaceAll("-", "").slice(0, 16);
-    const publication = {id, author: user.id, content, result, adjudication, impact, auditRequired:true};
+    const snapshot={
+      life:changes["system.life.value"]??actor.system.life?.value??null,
+      courage:usesLocal(actor)?null:(changes["system.courage"]??actor.system.courage??null),
+    };
+    // O snapshot acompanha a atualização atômica, mas cifrado com a chave local do Mestre.
+    const sealedResourceAudit=await sealResourceAudit(game,pending,snapshot);
+    const publication = {id, author: user.id, content, result, adjudication, impact, auditRequired:true,sealedResourceAudit};
     pending = {...pending, publication};
     // Persist costs and the recoverable publication in a single Actor update.
     await actor.update({...changes, ...pendingChanges(actor, pending)});
