@@ -16,3 +16,13 @@ export function compactRollGroups(pool, baseline, candidates, selectedId) {
 export function retentionCharge(options, actualExtra){
  return options.freeExtraKeep?0:options.retentionDeclared?Math.max(0,(Number(options.extraKeep)||0)-Number(options.retentionPaid||0)):actualExtra;
 }
+
+// Âncora inferior esquerda relativa à janela da ficha, limitada ao viewport.
+export function fixedRollAnchor(rect, viewportWidth, viewportHeight) {
+ const left=Math.max(12,Math.min(rect.left+12,viewportWidth-12));
+ const top=Math.max(12,rect.top+32);
+ const bottom=Math.max(12,viewportHeight-Math.min(viewportHeight,rect.bottom)+70);
+ const width=Math.max(1,Math.min(620,viewportWidth-left-12,rect.right-left-12));
+ const height=Math.max(1,viewportHeight-bottom-top);
+ return {left,bottom,width,height};
+}

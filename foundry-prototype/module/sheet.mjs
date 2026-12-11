@@ -3,7 +3,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
  loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
-import {compactRollGroups,retentionCharge} from "./roll-preview.mjs";
+import {compactRollGroups,retentionCharge,fixedRollAnchor} from "./roll-preview.mjs";
 import {symbolBudget} from "./roll-ui-budget.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
@@ -597,10 +597,17 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    };
    window.addEventListener("keydown",this._rollEscape,{capture:true});
    this._rollResize=()=>{
-    const panel=this.element?.querySelector(".codex-roll-surface:popover-open");
-    if(panel)this._positionRollSurface(panel);
+    const panel=this.element?.querySelector(".codex-roll-surface");
+    if(panel&&this._rollOpen&&!panel.hidden)this._positionRollSurface(panel);
    };
    window.addEventListener("resize",this._rollResize);
+  }
+  // Foundry move/redimensiona a janela via estilos do próprio Application.
+  if(this._rollObservedElement!==this.element){
+   this._rollWindowObserver?.disconnect();
+   this._rollObservedElement=this.element;
+   this._rollWindowObserver=new MutationObserver(this._rollResize);
+   this._rollWindowObserver.observe(this.element,{attributes:true,attributeFilter:["style","class"]});
   }
   this._configureRollSurface();
   if(this._sheetPage==="genetic")await this._showGeneticMap();
@@ -862,8 +869,12 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }
  }
  _positionRollSurface(panel){
-  // O painel tem âncora CSS fixa; nunca depende de mouse ou de elemento clicado.
-  for(const prop of ["left","top","right","bottom"])panel.style.removeProperty(prop);
+  // Mesma disposição do site: canto inferior esquerdo, acima do dock.
+  // A geometria vem exclusivamente da janela da ficha, nunca do clique.
+  if(panel.hasAttribute("data-roll-mobile"))return;
+  const frame=this.element.getBoundingClientRect();
+  const {left,bottom,width,height}=fixedRollAnchor(frame,window.innerWidth,window.innerHeight);
+  for(const [key,value] of Object.entries({left,bottom,width,height}))panel.style.setProperty("--codex-roll-"+key,value+"px");
  }
  _openRollNear(){
   if(this._rollMinimized)return;
@@ -1181,6 +1192,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   window.removeEventListener("keydown",this._rollEscape,{capture:true});
   window.removeEventListener("resize",this._rollResize);
   this._rollMedia=null;
+  this._rollWindowObserver?.disconnect();this._rollWindowObserver=null;this._rollObservedElement=null;
   this._rollOpen=false;
   this._rollAnchor=null;
   this._rollPosition=null;
