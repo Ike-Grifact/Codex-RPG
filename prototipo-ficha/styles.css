@@ -3711,3 +3711,23 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
   .fp-rpg-layout #play-skills .fp-active-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  }
 }
+
+/* Reserva de Sangue visível na bancada de conjurações, mesma reserva do diálogo. */
+#rpg-blood-reserve[hidden],#rpg-blood-cost[hidden]{display:none!important}
+.fp-rpg-layout.fp-rpg-spells #rpg-blood-reserve{order:5;display:grid;gap:6px;padding:8px 10px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep);min-width:0}
+.fp-blood-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--fp-gold)}
+.fp-blood-counter{display:flex;align-items:center;gap:6px}
+.fp-blood-counter output{min-width:3ch;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fp-text)}
+.fp-blood-counter button,.fp-blood-activate{min-width:32px;min-height:34px;padding:4px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-raised);color:var(--fp-gold);cursor:pointer}
+.fp-blood-counter button:disabled,.fp-blood-activate:disabled{opacity:.48;cursor:not-allowed}
+.fp-blood-reserve small{font-size:11px;line-height:1.35;color:var(--fp-muted)}
+.fp-blood-reserve>.fp-blood-open{justify-self:start}
+.fp-rpg-layout #play-skills .fp-blood-transfusion-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px}
+.fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-consult{grid-column:1;grid-row:1;min-width:0;padding:0;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep)}
+.fp-rpg-layout #play-skills .fp-blood-consult>summary{display:flex;align-items:center;gap:7px;padding:6px 8px;min-height:34px;box-sizing:border-box}
+.fp-blood-consult>summary>span{display:grid;gap:2px;min-width:0}
+.fp-blood-consult>summary small{font-size:10px;color:var(--fp-muted);font-weight:400}
+.fp-blood-consult>div{padding:8px;overflow-wrap:anywhere}
+.fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-activate{grid-column:2;grid-row:1;display:grid;place-items:center;min-height:42px}
+.fp-blood-activate img{width:20px;height:20px;pointer-events:none}
+@media(max-width:620px){.fp-blood-counter button,.fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-activate{min-width:44px;min-height:44px}}

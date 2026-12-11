@@ -9,12 +9,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=20261209-weapon-skill">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261211-pericias-2-colunas">
+  <link rel="stylesheet" href="./styles.css?v=20261211-sangue-inline">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261211-pericias-2-colunas" defer></script>
+  <script src="./app.js?v=20261211-sangue-inline" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -216,17 +216,23 @@
           <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
           <span id="rpg-no-active-skills" class="fp-owned-empty" hidden>Nenhuma Perícia ativa nesta área.</span><div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
         </details></div>
+              <section id="rpg-blood-reserve" class="fp-blood-reserve" aria-label="Reserva compartilhada de Sangue" hidden>
+                <div class="fp-blood-head"><strong>Marcas de Sangue</strong><div class="fp-blood-counter"><button type="button" data-action="hemo-adjust" data-delta="-1" aria-label="Consumir ou corrigir uma marca">−</button><output id="rpg-blood-count" aria-live="polite">0</output><button type="button" data-action="hemo-adjust" data-delta="1" aria-label="Registrar uma marca de sangue inimigo">+</button></div></div>
+                <small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Hemomancia direta não gera marcas.</small>
+                <small id="rpg-blood-cost">Transfusão Sanguinária: 1 Coragem + 3 marcas → +1 Vida.</small>
+                <button type="button" class="fp-secondary fp-blood-open" data-action="hemo-open">Gerenciar Sangue</button>
+              </section>
             </div>
             <dialog class="fp-concentration-dialog fp-blood-dialog" id="hemo-details" hidden><div class="fp-concentration-heading"><h3>Sangue · Marcas e Transfusão</h3><button type="button" class="fp-secondary" data-action="hemo-close">Fechar</button></div>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
               <div class="fp-hemo-heading">
-                <div><span class="fp-overline">HEMOMANCIA · SRD v0.75</span><h4>Reservas e amplificação de Sangue</h4></div>
+                <div><span class="fp-overline">HEMOMANCIA</span><h4>Reservas e amplificação de Sangue</h4></div>
                 <span class="fp-hemo-status">Custos registrados · efeitos resolvidos com Narrador</span>
               </div>
               <div class="fp-hemo-counters">
                 <div class="fp-hemo-counter">
                   <strong>Sangue derramado de inimigos</strong>
-                  <p>Uma marca para cada ponto de Vida realmente perdido por inimigos. Sem técnica de Extração separada. Não recebe marcas por dano absorvido pela armadura ou pelo simples Sangramento.</p>
+                  <p>Uma marca para cada ponto de Vida realmente perdido por inimigos. Sem técnica de Extração separada. Não recebe marcas por dano absorvido pela armadura, pelo simples Sangramento ou por dano direto de Hemomancia.</p>
                   <div class="fp-hemo-counter-row"><button type="button" data-action="hemo-adjust" data-delta="-1" aria-label="Corrigir menos uma marca de sangue inimigo">−</button><output id="hemo-spilled" aria-live="polite">0</output><button type="button" data-action="hemo-adjust" data-delta="1" aria-label="Adicionar uma marca de sangue inimigo">+</button></div>
                   <button type="button" class="fp-hemo-spend" id="hemo-spend-spilled" data-action="hemo-spend" disabled>Consumir 1 marca em conjuração comum</button>
                 </div>
