@@ -422,7 +422,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   } else if(request.action === "editKept") {
     keepConfirmed=false;
     Object.assign(config,{cancelP:0,convertPairs:0,passAllyId:""});
-    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
+    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:"",...(config.martial?.postHit?{characteristic:""}:{})});
   } else if (request.action === "keep") {
     if(keepConfirmed===true)throw Error("Volte aos dados antes de alterar a seleção.");
     const ids = request.ids;
@@ -432,17 +432,18 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     }
     selected = [...ids];
     Object.assign(config, {cancelP: 0, convertPairs: 0, passAllyId: ""});
-    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
+    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:"",...(config.martial?.postHit?{characteristic:""}:{})});
   } else if(request.action === "symbolStep"){
     if(keepConfirmed!==true)throw Error("Confirme os dados mantidos primeiro.");
     const result=rollResult(actor,pending,await readDefense(game,pending));
     const next=symbolStep(config,result,request.key,request.delta);
     if(next===null)throw Error("Distribuição de Antecipar indisponível.");
     config[request.key]=next;
+    if(config.martial?.postHit&&!rollResult(actor,{...pending,options:config},await readDefense(game,pending)).success)Object.assign(config,{characteristic:"",secondCharacteristic:"",thirdCharacteristic:""});
   } else if (request.action === "option" && options.includes(request.key)) {
     const {key, value} = request;
     if(keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
-    if(key==="characteristic"&&pending.version>=9)
+    if(key==="characteristic"&&pending.version>=9&&!config.martial?.postHit)
       throw Error("Declare a característica principal antes de rolar.");
     if (["cancelP", "convertPairs"].includes(key)) {
       if (!Number.isSafeInteger(value) || value < 0 || value > 100) throw Error("Quantidade de Antecipar inválida.");
@@ -459,6 +460,12 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     config[key] = value;
     if (key === "characteristic") config.secondCharacteristic = "";
     if (key === "characteristic"||key==="secondCharacteristic") config.thirdCharacteristic="";
+    if(config.martial?.postHit&&["characteristic","secondCharacteristic","thirdCharacteristic"].includes(key)&&value){
+      const result=rollResult(actor,pending,await readDefense(game,pending));
+      if(keepConfirmed!==true||!result.success||!config.martial.candidates.includes(value))throw Error("Escolha a característica somente após o acerto confirmado.");
+      if(key!=="characteristic"&&!config.characteristic||key==="thirdCharacteristic"&&!config.secondCharacteristic)throw Error("Selecione primeiro a característica anterior.");
+      // O custo e o limite são novamente validados na resolução autoritativa, antes do débito.
+    }
   } else return;
   await actor.update(pendingChanges(actor, {...pending, selected, ...(keepConfirmed===undefined?{}:{keepConfirmed}), options: config}));
 }

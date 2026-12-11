@@ -132,11 +132,17 @@ export function martialPlan(actor,item,target,{situation="neutral",characteristi
 }
 
 export function martialCharacteristicLimit(declaration,result){
- if(!result.success||!result.critical)return 0;
- return Math.max(0,Math.min(declaration.candidates.length,declaration.mastery?3:2)-Number(Boolean(declaration.primary)));
+ if(!result.success||!result.critical||declaration.postHit&&declaration.projectileCandidate)return 0;
+ return Math.max(0,Math.min(declaration.candidates.length,declaration.mastery?3:2)-Number(Boolean(declaration.primary||declaration.postHit)));
 }
 
-export function resolveMartialCharacteristics(declaration,result,extras=[]){
+export function resolveMartialCharacteristics(declaration,result,extras=[],primary=""){
+ if(declaration.postHit){
+  const chosen=[primary,...extras].filter(Boolean),max=result.critical&&!declaration.projectileCandidate?(declaration.mastery?3:2):1;
+  if(chosen.length&&(!result.success||!primary||chosen.length>max||new Set(chosen).size!==chosen.length||chosen.some(name=>!declaration.candidates.includes(name))))return {active:[],paidCost:0,errors:["Escolha características habilitadas, distintas e somente após o acerto."]};
+  const free=declaration.projectileCandidate?0:Number(Boolean(declaration.mastery||result.critical));
+  return {active:chosen,paidCost:Math.max(0,chosen.length-free),errors:[]};
+ }
  const chosen=extras.filter(Boolean),errors=[];
  const active=result.success&&declaration.primary?[declaration.primary]:[];
  const max=Math.max(0,martialCharacteristicLimit(declaration,result));
@@ -247,4 +253,18 @@ export function martialSkillChoices(actor,item,skillId){
 }
 export function selectedMartialSkill(actor,item,skillId,options){
  return martialSkillChoices(actor,item,skillId).find(row=>Object.entries(row.options).every(([key,value])=>(options[key]??(typeof value==="boolean"?false:""))===value))??null;
+}
+
+// Armar uma Perícia não escolhe nem cobra o efeito. A munição segue escolhida antes do sorteio.
+export function postHitDeclaration(actor,item,plan,projectile,skillId){
+ if(!skillId)return null;
+ if(!plan?.trained||!plan.die||plan.skill!==skillId)throw Error("Perícia de armas incompatível com a arma preparada.");
+ if(plan.declaration.projectileFamily){
+  const shot=projectile?.shot,choice=shot&&projectileOptions(actor,item).find(row=>row.id===shot.itemId&&row.type===shot.type&&row.canActivate);
+  if(!choice)throw Error("Selecione um projétil com efeito habilitado ou desmarque a Perícia.");
+  const effect=projectileEffect[choice.type];
+  return {...plan.declaration,primary:"",prepaidCost:0,hitCost:0,postHit:true,projectileCandidate:effect,candidates:[effect]};
+ }
+ if(!plan.declaration.candidates.length)throw Error("A arma não oferece característica ativa habilitada.");
+ return {...plan.declaration,primary:"",prepaidCost:0,hitCost:0,postHit:true};
 }

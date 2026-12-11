@@ -1595,3 +1595,9 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
  .codex-sheet .codex-active-techniques .codex-session-skill{width:100%;min-width:0;max-width:100%}
  .codex-sheet .codex-active-techniques .codex-session-skill>button:first-child{flex:1 1 auto;min-width:0;min-height:44px;text-align:left}
 }
+
+/* Botão de consulta separado do marcador de preparação da Perícia. */
+.codex-sheet .codex-armed-skill>button:first-child{flex:1 1 0;min-width:0;text-align:left}
+.codex-sheet .codex-armed-skill>.codex-arm-marker{flex:0 0 34px;min-width:34px;max-width:44px;opacity:.65;padding:4px;justify-content:center}
+.codex-sheet .codex-armed-skill>.codex-arm-marker[aria-pressed="true"]{opacity:1;outline:1px solid var(--cx-gold);background:color-mix(in srgb,var(--cx-gold) 20%,var(--cx-panel2))}
+@container(max-width:899px){.codex-sheet .codex-armed-skill>.codex-arm-marker{flex-basis:44px;min-width:44px}}

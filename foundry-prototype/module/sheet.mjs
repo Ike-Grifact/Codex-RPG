@@ -28,7 +28,7 @@ import {standardMovement} from "./movement.mjs";
 import {actionResource,healthCost,spendActionResource,unpaidFulminante} from "./combat-resources.mjs";
 import {composerView,magicMemory,magicDraftUses} from "./magic-interface.mjs";
 import {configureMagicEnvironment} from "./magic-environment.mjs";
-import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices,martialSkillChoices,selectedMartialSkill} from "./martial-plan.mjs";
+import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices,martialSkillChoices,postHitDeclaration,resolveMartialCharacteristics} from "./martial-plan.mjs";
 import {combinedAction} from "./combined-action.mjs";
 import {TEMP_EFFECTS,rollGrade,activeTempEffect,immuneTempEffect} from "./temp-effects.mjs";
 const NS="codex-rpg-foundry";
@@ -37,7 +37,7 @@ const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,deDeferred:t
  cancelP:0,convertPairs:0,equipmentId:"",pairedItemId:"",projectileId:"",projectileType:"",activateProjectile:false,magicElement:"",magicComponents:[],magicPrimordial:0,
  magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicConcentrate:false,magicConcentrationMana:0,
  magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicControlIntegrity:"",
- fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asura:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
+ weaponSkillArmed:"",fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asura:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
 const desktopRollMedia="(min-width: 851px)";
 const sheetTabs=[
@@ -251,45 +251,20 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const actor=this.actor,id=target.dataset.id;
   const locked=()=>this._busy||this._editing||this._pending||!actor.isOwner||pendingRollFor(actor);
   if(locked()||!canUseTechnique(actor.system,id))return;
-  const snapshot=JSON.stringify([this._opts,this._draft]);
-  const stillCurrent=()=>!locked()&&snapshot===JSON.stringify([this._opts,this._draft]);
+  if(this._opts.weaponSkillArmed===id){this._opts.weaponSkillArmed="";return this.render();}
+  const snapshot=JSON.stringify([this._opts,this._draft]),stillCurrent=()=>!locked()&&snapshot===JSON.stringify([this._opts,this._draft]);
   const weapons=actor.items.filter(item=>martialSkillChoices(actor,item,id).length);
-  if(!weapons.length){ui.notifications.warn("Equipe uma arma compatível com uma característica ativa habilitada por esta Perícia.");return;}
+  if(!weapons.length){ui.notifications.warn("Equipe uma arma compatível com esta Perícia.");return;}
   const current=this._opts.actionType==="attack"?weapons.find(item=>item.id===this._opts.equipmentId):null;
-  if(current&&selectedMartialSkill(actor,current,id,this._opts)){
-   Object.assign(this._opts,{characteristic:"",activateProjectile:false});
-   return this.render();
-  }
   try{
    const data=current?{weapon:current.id}:weapons.length===1?{weapon:weapons[0].id}:await foundry.applications.api.DialogV2.input({
     window:{title:"Escolher arma equipada"},rejectClose:false,
     content:'<label>Arma<select name="weapon">'+weapons.map(item=>'<option value="'+escapeHTML(item.id)+'">'+escapeHTML(item.name)+'</option>').join("")+'</select></label>'
    });
-   if(!data?.weapon||!stillCurrent())return;
-   const item=actor.items.get(data.weapon);
-   const choices=martialSkillChoices(actor,item,id);
-   if(!choices.length)throw Error("A arma ou a habilitação mudou.");
-   const sameAttack=this._opts.actionType==="attack"&&this._opts.equipmentId===item.id&&!!this._draft.second;
-   const base=healthCost(actor,actor.system.life?healthByLife(actor.system,actor.system.life.value):null)+
-    (sameAttack?Number(this._opts.step)+Number(Boolean(this._opts.asura))+Number(Boolean(this._opts.fulminante))+Number(Boolean(this._opts.companionHelp))+(this._opts.asura?0:Number(this._opts.extraKeep)):0);
-   const resource=usesLocal(actor)?"Pavor local":"Coragem";
-   const fits=cost=>{try{spendActionResource(actor,base+cost,game.combat);return true;}catch{return false;}};
-   if(!choices.some(row=>fits(row.cost)))throw Error(resource+" insuficiente ou limite da rolagem excedido.");
-   const picked=await foundry.applications.api.DialogV2.input({
-    window:{title:"Ativar característica · "+item.name},rejectClose:false,
-    content:'<p>Escolha qual característica tentar ativar neste ataque. O custo será reservado agora e debitado antes de rolar os dados.</p><label>Característica<select name="effect">'+choices.map((row,index)=>'<option value="'+index+'"'+(fits(row.cost)?'':' disabled')+'>'+escapeHTML(row.label)+' · '+row.cost+' '+escapeHTML(resource)+'</option>').join("")+'</select></label>'
-   });
-   if(!picked||picked.effect===undefined||picked.effect===null||picked.effect===""||!stillCurrent())return;
-   const chosen=choices[Number(picked.effect)];
-   if(!chosen)throw Error("Característica inválida.");
-   const fresh=martialSkillChoices(actor,actor.items.get(item.id),id).find(row=>JSON.stringify(row.options)===JSON.stringify(chosen.options));
-   if(!fresh||fresh.cost!==chosen.cost)throw Error("A arma, a munição ou a habilitação mudou.");
-   spendActionResource(actor,base+fresh.cost,game.combat);
-   if(sameAttack){
-    Object.assign(this._opts,fresh.options);
-    return this.render();
-   }
-   return this._prepareCombat("attack",target,item.id,"",fresh.options);
+   if(!data?.weapon||!stillCurrent()||!martialSkillChoices(actor,actor.items.get(data.weapon),id).length)return;
+   const options={weaponSkillArmed:id,characteristic:"",activateProjectile:false};
+   if(current&&current.id===data.weapon&&this._draft.second){Object.assign(this._opts,options);return this.render();}
+   return this._prepareCombat("attack",target,data.weapon,"",options);
   }catch(error){ui.notifications.warn(error.message);}
  },prepareAction:CodexCharacterSheet.prepareAction,
  prepareEquipment:CodexCharacterSheet.prepareEquipment,cravarEquipment:CodexCharacterSheet.cravarEquipment,
@@ -323,7 +298,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    magicActive:["escudo-arcano","invocacao-elemental","recuperacao-elemental","encantar-com-elemento","cancelar-magia","desencantar","espelho-magico","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria"].includes(skill.id),
    enabled:canPrepare&&canUseTechnique(s,skill.id),
    armed:this._opts.fulminante&&martialFulminanteFor(actor,selectedItem(actor,this._opts))===skill.id,
-   weaponEffect:skill.weaponAction&&this._opts.actionType==="attack"?selectedMartialSkill(actor,selectedItem(actor,this._opts),skill.id,this._opts):null,
+   weaponEffect:skill.weaponAction&&this._opts.actionType==="attack"&&this._opts.weaponSkillArmed===skill.id,
   }));
   const companion=hasSkill(s,"domar-criatura-pequena")?{...s.companion,serpente:s.companion?.species==="serpente",active:hasSmallCompanion(s)}:null;
   const castingPending=castingFor(actor);
@@ -463,6 +438,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const projectile=martial?projectilePlan(actor,item,this._opts):null;
    if(martial){
     plan.errors.push(...martial.errors,...projectile.errors);
+    if(this._opts.weaponSkillArmed)try{postHitDeclaration(actor,item,martial,projectile,this._opts.weaponSkillArmed);}catch(error){plan.errors.push(error.message);}
     try{spendActionResource(actor,cost+(martial.declaration.prepaidCost??0)+projectile.prepaidCost,game.combat);}catch(error){plan.errors.push(error.message);}
    }
    const combined=combinedAction(actor,{options:this._opts,primary:item,magic,selection:d,diceCount:plan.pool.length,spent:cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0)});
@@ -526,6 +502,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     effectiveRange:die&&this._opts.mode==="armas"?effectiveWeaponRange(s,item.system):0,
     courageReserved:cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0),
     courageBudget:usesLocal(actor)?available:Math.max(0,Math.min(available,5)),
+    weaponArmed:Boolean(this._opts.weaponSkillArmed),
     weaponEffect:martial?.declaration.primary?{name:martial.declaration.primary,cost:martial.declaration.prepaidCost}:projectile?.shot?.effect?{name:projectile.shot.effect,cost:projectile.prepaidCost}:null,
     fulminanteName:ctx.codex.fulminanteArmed,poolCount:plan.pool.length,keepNatural:keepForActor(actor,0)
    };
@@ -552,6 +529,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const extra=retentionCharge(p.options,Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7)));
    const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.modern?0:p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
     unpaidFulminante(p.options)+Number(Boolean(p.options.companionHelp))+extra+Number(Boolean(p.options.step&&!p.options.stepPaid&&p.options.retentionDeclared));
+   const postHit=Boolean(declaration?.postHit),postHitReady=postHit&&summary?.success===true;
+   const planned=postHit&&summary?.success?resolveMartialCharacteristics(declaration,summary,[p.options.secondCharacteristic,p.options.thirdCharacteristic].filter(Boolean),p.options.characteristic):null;
    const symbols=symbolBudget(p.options,summary);
    const targetOptions=(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id,disabled:!symbols.canPass||this._busy||!actor.isOwner}))??[];
    ctx.codex.pending={
@@ -562,15 +541,15 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     de:p.options.privateDefense?"Reservada":p.options.de,formula:p.formula,targetName:p.options.targetName||"",hasTarget:!!p.options.targetName,
     critical:summary?.critical||0,
     properties:propertyNames.map(name=>({name,selected:p.options.characteristic===name,selectedSecond:p.options.secondCharacteristic===name,selectedThird:p.options.thirdCharacteristic===name})),
-    declaration:declaration?.primary,canPickPrimary:!declaration,
-    hasProperties:Boolean(propertyNames.length||declaration?.primary),canSecond:!declaration||additional>=1,
-    canThird:declaration?additional>=2:p.version>=7&&mastery&&summary?.critical,
+    declaration:declaration?.primary,postHit,postHitReady,postHitPending:postHit&&summary?.comparisonPending,postHitCost:planned?.paidCost??0,canPickPrimary:!declaration||postHitReady,
+    hasProperties:postHit?postHitReady:Boolean(propertyNames.length||declaration?.primary),canSecond:postHit?postHitReady&&Boolean(p.options.characteristic)&&additional>=1:!declaration||additional>=1,
+    canThird:postHit?postHitReady&&Boolean(p.options.secondCharacteristic)&&additional>=2:declaration?additional>=2:p.version>=7&&mastery&&summary?.critical,
     canBlockPiercing:game.user.isGM&&[p.options.characteristic,p.options.secondCharacteristic,p.options.thirdCharacteristic].includes("Perfurante"),
     piercingBlocked:p.options.piercingBlocked,
     limit:keepForActor(actor,p.options.extraKeep,p.version??7),extraKeep:p.options.extraKeep,
     cancelP:p.options.cancelP,convertPairs:p.options.convertPairs,
     rawP:summary?.raw?.p||0,rawA:summary?.raw?.a||0,
-    localCost:usesLocal(actor)?pendingCost:0,courageCost:usesLocal(actor)?0:pendingCost
+    localCost:usesLocal(actor)?pendingCost+(planned?.paidCost??0):0,courageCost:usesLocal(actor)?0:pendingCost+(planned?.paidCost??0)
    };
   }
   return ctx;

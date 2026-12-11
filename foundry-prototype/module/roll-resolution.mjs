@@ -7,7 +7,7 @@ import {canAsura,canUseTechnique,fulminanteFor,sphereRound,sphereState,weaponMas
 import {spellPlan,focusManaState,focusMana,focusCharges,runeBarrier,ELEMENTS,concentrationPlan,magicIntelligenceDice,concentrationStealthBonus} from "./conjuration.mjs";
 
 import {sceneMagicConditions} from "./magic-environment.mjs";
-import {martialPlan,resolveMartialCharacteristics,projectilePlan,martialFulminanteFor} from "./martial-plan.mjs";
+import {martialPlan,resolveMartialCharacteristics,projectilePlan,martialFulminanteFor,postHitDeclaration} from "./martial-plan.mjs";
 
 import {combinedAction} from "./combined-action.mjs";
 
@@ -72,13 +72,14 @@ export async function preparePendingRoll(actor, request, user, game) {
   if(actionType&&target?.actorUuid===actor.uuid)throw Error("Escolha outro token como alvo do ataque.");
   const item = magic?null:actor.items.get(equipmentId);
   const available=system[actionResource(actor)]??0;
-  const martial=actionType==="attack"?martialPlan(actor,item,target,{situation,characteristic:input.characteristic}):null;
+  const martial=actionType==="attack"?martialPlan(actor,item,target,{situation,characteristic:input.weaponSkillArmed?"":input.characteristic}):null;
   const equipmentDie=martial?.die??(item?equippedDie(actor,item,mode):0);
   if(!magic&&equipmentId&&!equipmentDie)throw Error("Equipamento não habilitado por Perícia.");
   const firearm=item?.system.kind==="firearm"?firearmPlan(actor,item):null;
   if(martial?.errors.length)throw Error(martial.errors.join(" "));
-  const projectile=martial?projectilePlan(actor,item,input):null;
+  const projectile=martial?projectilePlan(actor,item,input.weaponSkillArmed?{...input,activateProjectile:false}:input):null;
   if(projectile?.errors.length)throw Error(projectile.errors.join(" "));
+  const postHit=input.weaponSkillArmed?postHitDeclaration(actor,item,martial,projectile,input.weaponSkillArmed):null;
   if(firearm&&input.fulminante)throw Error("Resolva Fulminante com a reserva de munição na mesa.");
   const element=magic?.element??"";
   const lightHands=input.lightHands===true,potionResearch=input.potionResearch===true,stealthAttack=input.stealthAttack===true;
@@ -115,7 +116,7 @@ export async function preparePendingRoll(actor, request, user, game) {
       health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,retentionDeclared,retentionPaid,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
       companionSpecies:companionHelp?system.companion.species:"",
       stepPaid, fulminantePaid:Boolean(fulminante), activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
-      weightEnabled:false,martial:martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
+      weightEnabled:false,martial:postHit??martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
       concealed:Boolean(actionType&&target?.concealed),occultStealth:Number(situation!=="superior"&&[selection.base,selection.second,selection.complement]
         .some(source=>source?.group==="practice"&&source.key==="furtividade"))*concentrationStealthBonus(system),
       noisy:!firearm&&Boolean(item?.system.properties?.includes("Barulhenta")),firearmPavor:firearm?.pavor,
@@ -173,7 +174,7 @@ export function rollResult(actor, pending, de = pending.options.de) {
 
 export function resolvePendingRoll(actor, pending, game, de = pending.options.de) {
   const s = actor.system;
-  const o = pending.options;
+  const o = {...pending.options};
   if (o.threatGrade != null && actor.type !== "character" && o.threatGrade !== s.threatGrade) {
     throw Error("O Grau mudou. Descarte esta rolagem e prepare outra.");
   }
@@ -193,9 +194,10 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const item = actor.items.get(o.equipmentId);
   let active = [o.characteristic, o.secondCharacteristic,o.thirdCharacteristic].filter(Boolean);
   if(o.martial){
-    const planned=resolveMartialCharacteristics(o.martial,result,[o.secondCharacteristic,o.thirdCharacteristic].filter(Boolean));
+    const planned=resolveMartialCharacteristics(o.martial,result,[o.secondCharacteristic,o.thirdCharacteristic].filter(Boolean),o.characteristic);
     if(planned.errors.length)throw Error(planned.errors.join(" "));
     active=planned.active;
+    if(o.martial.postHit&&o.martial.projectileCandidate){o.projectile={...o.projectile,effect:active[0]??""};active=[];}
     if(usesLocal(actor))pavor+=planned.paidCost;
     else courage+=planned.paidCost;
   }
@@ -355,6 +357,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     <p>${result.comparisonPending?"DE alcançável "+result.reached:"Total "+result.reached+" · DE "+(o.privateDefense?"reservada":result.de)} · ᛋ ${result.e} · ᚨ ${result.aRemaining} · ᚦ ${result.p}</p>
     ${result.critical ? `<p>Crítico · ${result.critical} · todos os dados mantidos em faces críticas.</p>` : ""}
     ${o.projectile?`<p>Projétil · ${escapeHTML(o.projectile.type)}.${result.success&&o.projectile.effect?" "+escapeHTML(o.projectile.effect)+".":""}</p>`:""}
+    ${result.comparisonPending&&o.martial?.postHit?`<p>Perícia preparada · se houver acerto, escolha ${escapeHTML(o.martial.candidates.join(" / "))} com o Narrador e registre o custo na mesa.</p>`:""}
     ${result.comparisonPending&&o.martial?.primary?`<p>Característica declarada · ${escapeHTML(o.martial.primary)} · efeito condicionado à comparação pelo Narrador.</p>`:""}
     ${result.comparisonPending&&o.projectile?.effect?`<p>Efeito declarado do projétil · ${escapeHTML(o.projectile.effect)} · condicionado à comparação.</p>`:""}
     ${active.length ? `<p>Características · ${active.map(escapeHTML).join(", ")}.</p>` : ""}
