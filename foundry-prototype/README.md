@@ -151,3 +151,6 @@ Autor solicita Vida máxima na criação e prévia dos modificadores como no sit
 
 ### 11/12/2026 — Rolador e HUD sem redundâncias
 Pedido autoral após 0.2.1.58: remover o bloco Alterar Aptidões (seleção continua diretamente na ficha, via chooseSource), e a legenda Reserva · até 5 por rolagem do HUD de Coragem. Limite continua vigente, visível no orçamento do rolador e nos detalhes do recurso. Nenhuma alteração de regra. Teste de template acrescentado.
+
+### 11/12/2026 — Símbolo autoral do rolador
+SVG recebido do autor, mantido no atlas canônico do site e copiado pelo empacotador. Silhueta com recortes transparentes, dourado --cx-gold para ambos os temas. Aplica no lançador e cabeçalho; dados, runas de resolução e interações intactos. Versão 0.2.1.60.

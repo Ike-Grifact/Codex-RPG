@@ -1550,3 +1550,7 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-specific-options{margin:6px 0}
 
 .codex-fixed-modifiers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin:8px 0}.codex-fixed-modifiers>small{color:var(--cx-muted);font-size:11px}.codex-modifier{padding:3px 6px;border:1px solid currentColor;border-radius:5px}.codex-modifier.is-negative{color:var(--cx-P,#b587da)}.codex-modifier.is-positive{color:var(--cx-E,#5dba8a)}.codex-modifier-details{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px 10px;color:var(--cx-muted);font-size:11px}
+
+/* Atlas compartilhado com o site; dourado do tema claro ou escuro. */
+.codex-sheet .codex-roller-emblem{display:inline-block;flex:none;width:28px;height:28px;background-color:var(--cx-gold);mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat;-webkit-mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat}
+.codex-sheet .codex-roll-fixed-title{display:flex;align-items:center;gap:6px}.codex-sheet .codex-roll-fixed-title .codex-roller-emblem{width:22px;height:22px}

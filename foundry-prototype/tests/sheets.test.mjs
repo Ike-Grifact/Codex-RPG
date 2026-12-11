@@ -269,3 +269,5 @@ test("rolador usa a seleção de Aptidões da ficha sem repetir seletores e HUD 
  assert.match(html,/codex.prepare.courageBudget/);
  assert.match(html,/Teto geral: 5 Coragens por rolagem/);
 });
+
+test("rolador usa emblema autoral do atlas e preserva o acionamento",()=>{const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");assert.equal((html.match(/class="codex-roller-emblem"/g)||[]).length,2);assert.match(html,/data-action="showRoll"/);const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");assert.match(css,/background-color:var\(--cx-gold\);mask:url\("\.\.\/assets\/icons\/codex\/status-rolador\.svg"\)/);});
