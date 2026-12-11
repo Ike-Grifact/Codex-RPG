@@ -1575,3 +1575,14 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
  .codex-sheet .codex-session-top>.codex-sheet-tabs button{min-height:44px;font-size:12px}
  .codex-sheet .codex-session-top{margin-bottom:0}
 }
+
+/* Mobile: o conteúdo da aba vem antes das Aptidões; atalho de retorno no dock. */
+.codex-sheet .codex-scroll-top{display:none}
+@container(max-width:899px){
+ .codex-sheet .codex-session-board{margin-top:9px}
+ .codex-sheet .codex-session-board>.codex-attribute-deck{min-width:0}
+ .codex-sheet .codex-roll-dock{gap:8px;align-items:end;padding:6px 0 max(6px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cx-bg) 28%)}
+ .codex-sheet .codex-roll-dock .codex-scroll-top{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-left:auto;pointer-events:auto;min-height:44px;min-width:44px;padding:6px 10px;border:1px solid var(--cx-gold);border-radius:9px;color:var(--cx-gold);background:var(--cx-panel2);font-size:12px}
+}
+@container(min-width:900px){.codex-sheet .codex-roll-dock:not(:has(.codex-roll-launcher)){display:none}}
+body.codex-mobile-session #notifications [data-codex-small-screen-warning]{display:none!important}

@@ -109,17 +109,47 @@ export function registerMobileAccess(){
  media.addEventListener("change",sync);window.addEventListener("resize",sync);
  for(const hook of ["createActor","updateActor","deleteActor","updateUser","controlToken","canvasReady"])Hooks.on(hook,refresh);
  sync();
+ installSmallScreenNoticeFilter(document,media);
 }
 
 // Reordena os mesmos nós, sem duplicar controles nem perder os eventos da ficha.
 export function arrangeSessionHeader(root,compact){
- const top=root.querySelector(".codex-session-top"),main=root.querySelector(".codex-session-main");
- const attrs=top?.querySelector(".codex-attribute-deck"),vitals=top?.querySelector(".codex-vitals"),nav=root.querySelector(".codex-sheet-tabs");
- if(!top||!main||!attrs||!vitals||!nav)return;
+ const top=root.querySelector(".codex-session-top"),board=root.querySelector(".codex-session-board"),main=root.querySelector(".codex-session-main");
+ const attrs=root.querySelector(".codex-attribute-deck"),vitals=top?.querySelector(".codex-vitals"),nav=root.querySelector(".codex-sheet-tabs"),aptitudes=board?.querySelector(".codex-session-aptitudes");
+ if(!top||!board||!main||!attrs||!vitals||!nav||!aptitudes)return;
  if(compact){
-  if(nav.parentElement!==top||top.firstElementChild!==vitals)top.prepend(vitals,nav,attrs);
+  if(nav.parentElement!==top||top.firstElementChild!==vitals)top.prepend(vitals,nav);
+  // O painel principal permanece conectado: o rolador e as abas conservam os eventos.
+  if(attrs.parentElement!==board||board.firstElementChild!==main)board.append(attrs,aptitudes);
  }else{
   if(nav.parentElement!==main)main.prepend(nav);
-  if(top.firstElementChild!==attrs)top.prepend(attrs);
+  if(attrs.parentElement!==top||top.firstElementChild!==attrs)top.prepend(attrs);
+  if(board.firstElementChild!==aptitudes)board.prepend(aptitudes);
  }
+}
+
+// Identifica somente o aviso de dimensões mínimas do núcleo, não erros genéricos.
+export function isSmallScreenNotice(message){
+ const s=String(message??"").replace(/\s+/g," ").trim();
+ return /Foundry Virtual Tabletop requires a usable window dimensions? of 1024\s*px by 768\s*px or greater/i.test(s)&&/current dimensions of this window/i.test(s)
+ || /Foundry Virtual Tabletop.*(?:dimensões|dimensão).*janela.*1024\s*px.*768\s*px/i.test(s)&&/(?:dimensões atuais|dimensão atual)/i.test(s);
+}
+export function installSmallScreenNoticeFilter(doc,media){
+ const mark=()=>{
+  if(!media.matches)return;
+  for(const notice of doc.querySelectorAll("#notifications li, #notifications .notification")){
+   if(isSmallScreenNotice(notice.textContent))notice.setAttribute("data-codex-small-screen-warning","");
+  }
+ };
+ const observer=new MutationObserver(records=>{
+  if(!media.matches)return;
+  if(records.some(r=>{
+   const target=r.target.nodeType===1?r.target:r.target.parentElement;
+   return target?.closest?.("#notifications")||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches?.("#notifications")||n.querySelector?.("#notifications")));
+  }))mark();
+ });
+ observer.observe(doc.body,{childList:true,subtree:true,characterData:true});
+ media.addEventListener("change",mark);
+ mark();
+ return observer;
 }

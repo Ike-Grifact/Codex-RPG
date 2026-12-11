@@ -160,3 +160,6 @@ Pedido autoral: corrigir menu nativo que abre abaixo da barra inferior e fica co
 
 ### 11/12/2026 — Organização da ficha mobile
 Pedido autoral: Vida e demais recursos acima dos Atributos, navegação Ações/Conjurações/Perícias/Inventário/Lore/Notas entre recursos e Atributos; Práticas logo abaixo dos Atributos. Em largura útil menor que 900 px, reposiciona os mesmos elementos DOM sem duplicar abas; ResizeObserver restaura disposição desktop ao ampliar. Mantém controles, seleção, eventos, regras e o seletor mobile da 0.2.1.61. Teste de ordem e restauração adicionado. Versão 0.2.1.62.
+
+### 11/12/2026 — Navegação mobile e retorno ao topo
+Pedido autoral após 0.2.1.62: recursos → abas → conteúdo ativo → Atributos → Práticas/Conhecimentos. Reordena os nós existentes; painel principal e rolador mantêm a conexão DOM. Atalho Topo na barra inferior da ficha estreita, sem alterar seleção ou rolagem pendente. Oculta somente a notificação de resolução mínima do Foundry (texto identificado em inglês, com padrão português restrito), no modo mobile; demais avisos preservados. Não altera os requisitos oficiais nem o núcleo do VTT. Layout desktop preservado. Testes de ordem, restauração e reconhecimento da notificação. Versão 0.2.1.63.
