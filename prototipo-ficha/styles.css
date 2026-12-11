@@ -3564,7 +3564,7 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 /* Ficha em uma coluna: legenda encerra o painel de Aptidões, não separa Práticas e Conhecimentos. */
 @media(max-width:520px){
  .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management){grid-template-areas:"attr" "vitals" "left" "main"}
- .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-aptitude-lane{grid-area:left;display:flex;flex-direction:column;gap:9px;min-width:0}
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane{grid-area:left;display:flex;flex-direction:column;gap:9px;min-width:0}
  .fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-knowledge,.fp-rpg-layout .fp-rpg-aptitude-lane>.fp-rpg-practice{display:contents}
  .fp-rpg-layout #rpg-practice-slot{order:0}
  .fp-rpg-layout #rpg-knowledge-slot{order:1}
@@ -3671,3 +3671,13 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 }
 
 @media(min-width:1100px){.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-identity-caption{flex:1 1 80px}.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-utilities{margin-left:auto}.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-utilities button{min-height:26px}}
+
+/* Colunas independentes: a altura dos recursos não cria lacuna sob a identidade. */
+.fp-rpg-layout .fp-rpg-left-stack,.fp-rpg-layout .fp-rpg-right-stack{display:contents}
+.fp-rpg-layout .fp-rpg-management .fp-rpg-right-stack>.fp-rpg-main-area{display:none}
+@media(min-width:1100px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management),.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"left-stack right-stack";grid-template-rows:auto;align-items:start}
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-left-stack,.fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-right-stack{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:8px;min-width:0;align-content:start;align-items:start}
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-left-stack{grid-area:left-stack;grid-template-areas:"identity" "attr" "left"}
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-right-stack{grid-area:right-stack;grid-template-areas:"vitals" "main"}
+}

@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=20261209-weapon-skill">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261211-ficha-compacta-vida">
+  <link rel="stylesheet" href="./styles.css?v=20261211-colunas-independentes">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
@@ -179,23 +179,27 @@
     </nav>
     <div class="fp-workspace">
       <div id="rpg-sheet-layout" class="fp-rpg-sheet-layout" hidden>
+        <div class="fp-rpg-left-stack">
         <div id="rpg-identity-slot" class="fp-rpg-identity-slot"></div>
         <div id="rpg-attribute-slot" class="fp-rpg-attribute-slot"></div>
-        <div id="rpg-vitals-slot" class="fp-rpg-vitals-slot"></div>
-        <div id="rpg-management-slot" class="fp-rpg-management-slot" hidden>
-          <div class="fp-rpg-session-nav fp-rpg-management-nav"><div id="rpg-management-tabs-slot"></div></div>
-          <section class="fp-panel fp-rpg-market-panel" id="rpg-market-panel" hidden><div class="fp-panel-heading"><div><h3>Mercado</h3><small>Compras e serviços</small></div></div><div id="rpg-market-slot"></div></section>
-        </div>
         <div class="fp-rpg-aptitude-lane">
           <aside class="fp-rpg-knowledge" id="rpg-knowledge-lane"><div id="rpg-knowledge-slot"></div><section class="fp-panel fp-rpg-status fp-rpg-status-expanded"><div><h3>Buffs e Debuffs</h3><div id="rpg-temp-effects" class="fp-temp-effects" aria-label="Efeitos temporários do personagem"></div></div><div><h3>Condições</h3><select id="rpg-action-situation" data-option="situation" aria-label="Vantagens e desvantagens da ação"></select></div></section><section class="fp-panel fp-rpg-passives" id="rpg-passive-card"><h3>Perícias passivas</h3><div id="rpg-passive-skills"></div></section></aside>
           <aside class="fp-rpg-practice"><div id="rpg-practice-slot"></div><div id="rpg-legend-slot"></div><section class="fp-panel fp-rpg-environment" id="rpg-environment-slot" hidden></section><div id="rpg-companion-slot"></div></aside>
           <section class="fp-panel fp-rpg-magic-dock" id="rpg-magic-dock" aria-label="Composição elemental"><h3>Composição elemental</h3><div id="rpg-magic-dock-slot"></div></section>
         </div>
+        </div>
+        <div class="fp-rpg-right-stack">
+        <div id="rpg-vitals-slot" class="fp-rpg-vitals-slot"></div>
         <div class="fp-rpg-main-area">
           
           <div class="fp-rpg-session-nav"><div id="rpg-tabs-slot"></div></div>
           <div class="fp-panel fp-rpg-action-area" id="rpg-action-area"><div id="rpg-talents-slot"></div><div id="rpg-pericias-slot"></div></div>
           <div id="rpg-page-slot" class="fp-rpg-page-slot" hidden></div>
+        </div>
+        </div>
+        <div id="rpg-management-slot" class="fp-rpg-management-slot" hidden>
+          <div class="fp-rpg-session-nav fp-rpg-management-nav"><div id="rpg-management-tabs-slot"></div></div>
+          <section class="fp-panel fp-rpg-market-panel" id="rpg-market-panel" hidden><div class="fp-panel-heading"><div><h3>Mercado</h3><small>Compras e serviços</small></div></div><div id="rpg-market-slot"></div></section>
         </div>
       </div>
       <div class="fp-primary-column">
