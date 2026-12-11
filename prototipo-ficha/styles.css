@@ -3731,3 +3731,30 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 .fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-activate{grid-column:2;grid-row:1;display:grid;place-items:center;min-height:42px}
 .fp-blood-activate img{width:20px;height:20px;pointer-events:none}
 @media(max-width:620px){.fp-blood-counter button,.fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-activate{min-width:44px;min-height:44px}}
+
+/* Ficha de sessão compacta: recursos e bancada de jogo precedem as Aptidões.
+   A coluna dupla de desktop e o modo de gestão conservam suas áreas originais. */
+@media(max-width:1099px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management),
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary:not(.fp-rpg-management){
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"identity" "vitals" "main" "attr" "left";
+  grid-template-rows:none;grid-auto-rows:auto;align-items:start
+ }
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane{
+  grid-area:left;min-width:0;align-items:stretch;gap:9px
+ }
+}
+@media(min-width:521px) and (max-width:1099px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"know practice";align-items:start
+ }
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane>.fp-rpg-knowledge,
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane>.fp-rpg-practice{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-content:start;min-width:0
+ }
+}
+@media(max-width:520px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane{display:flex;flex-direction:column}
+}

@@ -316,6 +316,23 @@ const assert=require("node:assert/strict");
   await page.setViewportSize({width:390,height:844});assert.equal(await blood.isVisible(),true);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"Sangue sem overflow móvel");
   await go("play");assert.equal(await blood.isVisible(),false);
   assert.deepEqual(errors,[]);
+  // A bancada de jogo vem antes das Aptidões em toda largura compacta.
+  for(const width of [1099,1000,768,620,521,520,390]){
+   await page.setViewportSize({width,height:900});
+   for(const tab of ["play","spells","inventory"]){
+    await go(tab);
+    const pos=await page.evaluate(()=>{
+     const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height}};
+     return {identity:box("#rpg-identity-slot"),vitals:box("#rpg-vitals-slot"),main:box(".fp-rpg-main-area"),attr:box("#rpg-attribute-slot"),aptitudes:box(".fp-rpg-aptitude-lane"),knowledge:box("#rpg-knowledge-slot"),practice:box("#rpg-practice-slot"),overflow:document.documentElement.scrollWidth>window.innerWidth+2};
+    });
+    assert.ok(pos.identity.bottom<=pos.vitals.top+1&&pos.vitals.bottom<=pos.main.top+1&&pos.main.bottom<=pos.attr.top+1&&pos.attr.bottom<=pos.aptitudes.top+1,"Ordem compacta "+width+" "+tab+": "+JSON.stringify(pos));
+    assert.ok(pos.knowledge.height>0&&pos.practice.height>0&&!pos.overflow,"Aptidões visíveis e sem overflow "+width+" "+tab);
+    if(width>=521)assert.ok(pos.knowledge.right<=pos.practice.left+1&&Math.abs(pos.knowledge.top-pos.practice.top)<2,"Conhecimentos e Práticas em colunas "+width);
+   }
+  }
+  await page.setViewportSize({width:1200,height:900});await go("play");
+  assert.ok(await page.evaluate(()=>{const a=document.querySelector("#rpg-identity-slot").getBoundingClientRect(),b=document.querySelector("#rpg-vitals-slot").getBoundingClientRect(),m=document.querySelector(".fp-rpg-main-area").getBoundingClientRect();return a.right<=b.left+1&&Math.abs(a.top-b.top)<2&&m.top-b.bottom<=10}),"Desktop restaura as duas pilhas");
+  assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético, largura móvel, retenção e round-trip JSON");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
