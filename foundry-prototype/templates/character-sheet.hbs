@@ -65,7 +65,6 @@
             <span class="codex-source-name">{{this.label}}</span>
              <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -179,7 +178,6 @@
             <span class="codex-source-name">{{this.label}}</span>
              <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -198,7 +196,6 @@
             <span class="codex-source-name">{{this.label}}</span>
              <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
-          <span class="codex-source-grade-tag {{#if this.temporary}}is-temporary{{/if}}" title="Grau adquirido {{this.grade}} · Grau efetivo {{this.effectiveGrade}}">G{{this.grade}}{{#if this.temporary}} → G{{this.effectiveGrade}}{{/if}}</span>
            </button>
           {{/if}}
         </div>
@@ -324,9 +321,6 @@
   </details>
 
   {{#unless codex.editing}}
-    <details class="codex-equip-picker" data-sync="quick-equip"><summary>+ Equipar</summary>
-      {{#each codex.equipChoices}}<div class="codex-equip-row"><span>{{name}}</span><button type="button" data-action="toggleEquip" data-id="{{id}}" {{#unless @root.codex.canAttack}}disabled{{/unless}}>{{#if equipped}}Desequipar{{else}}Equipar{{/if}}</button></div>{{else}}<p class="codex-tip">Nenhum equipamento na mochila. Abra o Inventário ou Mercado.</p>{{/each}}
-    </details>
     <div class="codex-actions codex-action-bar">
       
        {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
@@ -342,7 +336,6 @@
         <span class="codex-session-weapon-props"><small>Características</small>{{#if propertiesText}}{{propertiesText}}{{else}}—{{/if}}</span>
       </button>
       {{/each}}
-      {{#if codex.canAttack}}<button type="button" class="codex-session-unarmed" data-action="prepareAction" data-kind="attack">Desarmado</button>{{/if}}
     </div>
   {{/unless}}
   {{#with codex.sphere}}
@@ -457,8 +450,8 @@
     </section>
   <div class="codex-roll-surface" aria-label="Rolagem Codex" hidden>
     <div class="codex-roll-popup-bar">
-      <div class="codex-roll-drag" data-roll-drag tabindex="0" role="button" aria-label="Mover rolador com as setas" title="Arraste para mover ou use as setas"><i class="fa-solid fa-grip-lines" aria-hidden="true"></i> Rolador rúnico</div>
-      <button type="button" data-action="closeRoll" aria-label="Fechar rolagem"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="codex-roll-fixed-title">Rolador rúnico</div>
+      <button type="button" data-action="closeRoll" aria-label="Minimizar rolador" title="Minimizar rolador"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
     </div>
   {{#if codex.preparing}}
     <section class="codex-block codex-roll-prep" aria-label="Preparação da rolagem">
@@ -478,7 +471,13 @@
       </details>
       {{#if codex.prepare.hasTarget}}<p class="codex-tip">Alvo: <strong>{{codex.prepare.targetName}}</strong> · DE: <strong>{{codex.prepare.targetDE}}</strong></p>{{/if}}
       <label class="codex-compact-condition">Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select></label>
-      <div class="codex-pool codex-compact-pool"><strong>{{codex.prepare.poolCount}}/9 dados · retenção natural {{codex.prepare.keepNatural}}</strong><div class="codex-pool-strip">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{this.elevating}}" title="Elevar {{this.label}} por 1 {{@root.codex.resourceName}}">{{{this.icon}}}<b>d{{this.sides}}</b><small>{{this.label}}</small></button>{{else}}<span class="codex-pool-die">{{{this.icon}}}<b>d{{this.sides}}</b><small>{{this.label}}</small></span>{{/if}}{{/each}}</div></div>
+      <div class="codex-pool codex-compact-pool">
+       <div class="codex-roll-preview-heading"><strong>{{codex.prepare.poolCount}}/9 dados · Manter até {{codex.prepare.effectiveKeep}}</strong>
+       {{#unless codex.isMonster}}{{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 mantido gratuito · Asura</span>{{else}}
+       <button type="button" class="codex-keep-toggle" data-action="toggleExtraKeep" aria-pressed="{{#if codex.prepare.extraKeep}}true{{else}}false{{/if}}" {{#if codex.prepare.keepDisabled}}disabled{{/if}} title="Manter um dado adicional por 1 {{codex.resourceName}}"><span>Manter +1 {{{codex.prepare.keepIcon}}}</span><span class="codex-keep-cost"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt="{{codex.resourceName}}">1</span></button>
+       {{/if}}{{/unless}}{{/unless}}</div>
+       <div class="codex-pool-strip codex-grouped-pool">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{#if this.elevating}}true{{else}}false{{/if}}" title="{{#if this.elevating}}Cancelar elevação de{{else}}Elevar{{/if}} {{this.label}} · 1 {{@root.codex.resourceName}}"><b>{{this.count}}</b>{{{this.icon}}}<small>{{#if this.elevating}}✓{{else}}↑{{/if}}</small></button>{{else}}<span class="codex-pool-die" title="{{this.count}}d{{this.sides}}"><b>{{this.count}}</b>{{{this.icon}}}</span>{{/if}}{{/each}}</div>
+      </div>
       <details class="codex-roll-details" data-sync="roll-context"><summary>Equipamento, técnicas e opções da ação</summary>
       <div class="codex-prep-controls">
        {{#if codex.prepare.modeArmas}}{{#unless codex.attributesOnly}}
@@ -536,8 +535,6 @@
           <option value="4" {{#if codex.prepare.extraFour}}selected{{/if}}>+4 (6 dados)</option>
           {{/if}}
         </select></label>
-        {{else}}
-        {{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 dado mantido · Asura (gratuito)</span>{{else}}<label class="codex-check"><input type="checkbox" data-roll-option="extraKeep" {{#if codex.prepare.extraKeep}}checked{{/if}}> Manter +1 dado por 1 {{codex.resourceName}}</label>{{/if}}{{/unless}}
         {{/if}}
         {{#if codex.prepare.hasCombatSkill}}<label class="codex-check"><input type="checkbox" data-roll-option="combatBonus" {{#if codex.prepare.combatBonus}}checked{{/if}}> Perícia Combate: +1A (se pertinente)</label>{{/if}}
       </div>

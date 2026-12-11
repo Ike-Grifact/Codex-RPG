@@ -25,6 +25,7 @@ export function pendingRollEntry(actor) {
 export const pendingRollFor = actor => pendingRollEntry(actor).roll;
 const humanoid = actor => ["humanoid", "monsterHumanoid"].includes(actor.type);
 import {actionResource,healthCost,spendActionResource,usesLocal,paidFulminante,unpaidFulminante} from "./combat-resources.mjs";
+import {retentionCharge} from "./roll-preview.mjs";
 export {usesLocal};
 const usedLocalBefore91=actor=>actor.type==="creature"||actor.type==="animal";
 export const castingFor=actor=>(actor?.isToken?actor.token?.delta:actor)?.getFlag(rollNamespace,"casting");
@@ -60,6 +61,8 @@ export async function preparePendingRoll(actor, request, user, game) {
   const modernAsura=input.asura===true,asura=modernAsura||Boolean(input.asuraDieId);
   const freeExtraKeep=Boolean(asura&&!system.monsterRules);
   const extraKeep = freeExtraKeep ? 1 : system.animalRules ? 0 : Math.max(0, Math.min(system.monsterRules ? (system.threatGrade>=6?4:2) : 1, Math.trunc(Number(input.extraKeep)) || 0));
+  const retentionDeclared=actor.type==="character";
+  const retentionPaid=retentionDeclared&&mode!=="normal"&&!freeExtraKeep?extraKeep:0;
   const health = system.life ? healthByLife(system,system.life.value) : null;
   if(health?.id==="morto")throw Error("Vida zero: o personagem não pode agir.");
   const loadPenalty=!system.monsterRules&&!system.animalRules&&loadStatus(system,carriedWeight(actor)).overloaded?-2:0;
@@ -108,7 +111,7 @@ export async function preparePendingRoll(actor, request, user, game) {
     version: 9, id: foundry.utils.randomID(), created: Date.now(), requester: user.id,
     base: selection.base, second: selection.second ?? selection.attribute, complement: selection.complement ?? null,
     formula, dice, selected: [], ...(request.twoStage===true?{keepConfirmed:false}:{}), options: {
-      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
+      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,retentionDeclared,retentionPaid,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
       companionSpecies:companionHelp?system.companion.species:"",
       stepPaid: step, fulminantePaid:Boolean(fulminante), activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
       weightEnabled:false,martial:martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
@@ -119,7 +122,7 @@ export async function preparePendingRoll(actor, request, user, game) {
       cancelP: 0, convertPairs: 0, characteristic: martial?.declaration?.primary??"", secondCharacteristic: "", activationPayment: "courage",
     },
   };
-  const changes=spendActionResource(actor,Number(step)+(magic?.courage??0)+declaredCost+paidFulminante(pending.options),combat);
+  const changes=spendActionResource(actor,Number(step)+(magic?.courage??0)+declaredCost+paidFulminante(pending.options)+retentionPaid,combat);
   if(magic?.spent)changes["system.manaSpent"]=(system.manaSpent??0)+magic.spent;
   if(magic?.concentrate)changes["system.concentrations"]=[...(system.concentrations??[]),{
     id:pending.id,state:"rolling",elements:magic.elements,primordial:magic.heldPrimordial,foci:magic.heldFoci
@@ -143,7 +146,7 @@ export async function preparePendingRoll(actor, request, user, game) {
 function optionsFor(actor, options,version) {
   const s = actor.system;
   return {
-    ...options, step: options.step && !options.stepPaid, level: keepLevel(actor,version),version:version??7,
+    ...options, freeExtraKeep: options.freeExtraKeep||Boolean(options.retentionPaid), step: options.step && !options.stepPaid, level: keepLevel(actor,version),version:version??7,
     courage: version>=7?(s[actionResource(actor)]??0)-healthCost(actor,options.health)-
       (options.magic?.modern?0:options.magic?.courage??0)-Number(Boolean(options.asura))-unpaidFulminante(options)-Number(Boolean(options.companionHelp)):
       s.courage-(options.health?.coragem??0)-(options.magic?.courage??0)-Number(Boolean(options.asura)),
@@ -176,7 +179,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const result = rollResult(actor, pending, de);
   if (!result.ok) throw Error(result.errors.join(" "));
 
-  const extra = o.freeExtraKeep?0:Math.max(0, pending.selected.length - keepForActor(actor, 0,pending.version??7));
+  const extra = retentionCharge(o,Math.max(0, pending.selected.length - keepForActor(actor, 0,pending.version??7)));
   const currentRules=pending.version>=7;
   let courage = (o.health?.coragem??0) + (o.magic?.courage??0) + Number(Boolean(o.asura)) + Number(Boolean(o.step && !o.stepPaid)) + (usedLocalBefore91(actor) ? 0 : extra);
   let pavor = (o.activationCost ?? costToActivate(actor, game.combat?.started)) + (usedLocalBefore91(actor) ? extra : 0);
@@ -215,7 +218,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     }
   }
 
-  if((currentRules&&!usesLocal(actor)||o.magic&&!currentRules)&&courage+Number(Boolean(o.stepPaid))+paidFulminante(o)+(o.declaredCost??0)+(pending.version>=9?(o.magic?.courage??0):0)>5)throw Error("Máximo de 5 Coragens por rolagem.");
+  if((currentRules&&!usesLocal(actor)||o.magic&&!currentRules)&&courage+Number(Boolean(o.stepPaid))+paidFulminante(o)+(o.retentionPaid??0)+(o.declaredCost??0)+(pending.version>=9?(o.magic?.courage??0):0)>5)throw Error("Máximo de 5 Coragens por rolagem.");
   if (courage > s.courage || pavor > s.pavorLocal) throw Error("Recursos insuficientes para confirmar.");
   let ally;
   if (o.passAllyId) {
@@ -355,7 +358,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     ${currentRules&&active.some(name=>!["Cortante","Perfurante"].includes(name))?'<p>O Narrador resolve as manobras ativadas.</p>':""}
     ${!generic?`<p>Dano básico ${o.projectile?.zeroDamage?0:result.damage}${impact?"":" · resolução na mesa"}.</p>`:""}
     ${o.health ? `<p>Saúde ao agir · ${o.health.label}.</p>` : ""}
-    <p>Custo · ${courage + (usesLocal(actor)?0:(o.declaredCost??0)+paidFulminante(o)+(modular?magic.courage:0)) + Number(Boolean(o.stepPaid)&&(!currentRules||!usesLocal(actor)))} Coragem, ${pavor + (usesLocal(actor)?(o.declaredCost??0)+paidFulminante(o)+(modular?magic.courage:0):0) + Number(Boolean(o.stepPaid)&&currentRules&&usesLocal(actor))} Pavor local.</p>
+    <p>Custo · ${courage + (o.retentionPaid??0) + (usesLocal(actor)?0:(o.declaredCost??0)+paidFulminante(o)+(modular?magic.courage:0)) + Number(Boolean(o.stepPaid)&&(!currentRules||!usesLocal(actor)))} Coragem, ${pavor + (usesLocal(actor)?(o.declaredCost??0)+paidFulminante(o)+(modular?magic.courage:0):0) + Number(Boolean(o.stepPaid)&&currentRules&&usesLocal(actor))} Pavor local.</p>
     ${ally ? `<p>1A para passar a oportunidade a ${escapeHTML(ally.name)} · validação do Narrador.</p>` : ""}
     ${result.p&&!impact ? `<p>Pavor residual · ${result.p}P para resolução na mesa.</p>` : ""}
     ${overflow ? `<p>Crítico · ${overflow}P excedentes para adjudicação na reserva pública.</p>` : ""}

@@ -3,6 +3,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
  loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
+import {compactRollGroups,retentionCharge} from "./roll-preview.mjs";
 import {symbolBudget} from "./roll-ui-budget.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
@@ -178,7 +179,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
  adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
- confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,
+ confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,toggleExtraKeep:CodexCharacterSheet.toggleExtraKeep,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,
  purchaseStarter:CodexCharacterSheet.purchaseStarter,finalizeRoll:CodexCharacterSheet.finalizeRoll,
  addEquipment:CodexCharacterSheet.addEquipment,openEquipment:CodexCharacterSheet.openEquipment,
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
@@ -271,7 +272,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  constructor(options={}){
   super(options);
   this._draft=draft();this._opts=defaults();this._pending=null;
-  this._rollOpen=false;this._busy=false;this._editing=false;
+  this._rollOpen=false;this._rollMinimized=false;this._busy=false;this._editing=false;
   this._equipmentFilters={family:'all',weight:'all',shopFamily:'all',shopWeight:'all'};
   this._sheetPage="play";
   this._inventoryPage="bag";
@@ -441,6 +442,19 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    plan.ok=plan.errors.length===0;
    const stepOptions=[d.base,d.second,d.complement].filter(source=>source&&canElevateSource(s,source)&&(!casting||source===d.second)).map(source=>source.group+"."+source.key);
    const projectedCost=cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0);
+   const budget=usesLocal(actor)?available:Math.min(available,5);
+   const elevationPlan=(step,id)=>buildPool(s,d,{...buildOptions,magicDice:magic&&step?magicIntelligenceDice(magic.castingGrade,magic.elevation,true,{npc:s.monsterHumanoidRules}):magic?.castingDice,step,stepDieId:id,asura:this._opts.asura});
+   const baseline=elevationPlan(false,"");
+   const candidates=projectedCost-Number(this._opts.step)+1<=budget&&!s.animalRules&&!this._busy?stepOptions.map(id=>({
+    id,label:sourceLabel(...id.split("."),s),plan:elevationPlan(true,id)
+   })):[];
+   const grouped=compactRollGroups(plan.pool,baseline.pool,candidates,this._opts.step?this._opts.stepDieId:"").map(group=>({...group,icon:dieSvg(group.sides),canElevate:Boolean(group.sourceId)}));
+   // Permitir cancelar mesmo se a reserva mudou durante a preparação.
+   if(this._opts.step&&!grouped.some(g=>g.elevating)){
+    const selected=grouped.find(g=>plan.pool.some(d=>d.sides===g.sides&&d.group+"."+d.key===this._opts.stepDieId));
+    if(selected)Object.assign(selected,{sourceId:this._opts.stepDieId,elevating:true,canElevate:true,label:sourceLabel(...this._opts.stepDieId.split("."),s)});
+   }
+   const effectiveKeep=keepForActor(actor,this._opts.asura?1:this._opts.extraKeep);
    ctx.codex.prepare={
     fixedSources:this._opts.lightHands,baseName:sourceLabel(d.base.group,d.base.key,s),secondName:sourceLabel(d.second.group,d.second.key,s),stealthAvailable,stealthAttack:this._opts.stealthAttack,potionAvailable,potionResearch:this._opts.potionResearch,
     asuraAvailable,asuraActive:this._opts.asura,sphereCount:spheres.count,
@@ -472,7 +486,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
       .map(i=>({id:i.id,name:i.name,selected:i.id===this._opts.equipmentId})),
     targetName:target?.name??"",targetDE:target?.de??"Reservada",hasTarget:Boolean(target),inCombat:!!game.combat?.started,
     canExecute:plan.ok&&!targetError&&actor.isOwner&&!actor.getFlag(NS,"creationPending"),errors:plan.errors,
-    pool:plan.pool.map(x=>{const id=x.group+"."+x.key,active=this._opts.step&&this._opts.stepDieId===id;return {sides:x.sides,label:sourceLabel(x.group,x.key,s),icon:dieSvg(x.sides),sourceId:id,elevating:active,canElevate:stepOptions.includes(id)&&!this._busy&&(active||this._opts.step||projectedCost<Math.min(available,usesLocal(actor)?available:5))};}),
+    pool:grouped,effectiveKeep,keepIcon:dieSvg(Math.max(4,...plan.pool.map(d=>d.sides))),keepDisabled:this._busy||(!this._opts.extraKeep&&(projectedCost>=budget||keepForActor(actor,0)===keepForActor(actor,1))),
     effectiveRange:die&&this._opts.mode==="armas"?effectiveWeaponRange(s,item.system):0,
     courageReserved:cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0),
     courageBudget:usesLocal(actor)?available:Math.max(0,Math.min(available,5)),
@@ -498,7 +512,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     (item?.system.properties??[]).filter(name=>name!=="Barulhenta");
    const additional=declaration?martialCharacteristicLimit(declaration,summary??{}):2;
    const mastery=canUseTechnique(s,weaponMastery(item));
-   const extra=p.options.freeExtraKeep?0:Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7));
+   const extra=retentionCharge(p.options,Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7)));
    const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.modern?0:p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
     unpaidFulminante(p.options)+Number(Boolean(p.options.companionHelp))+extra;
    const symbols=symbolBudget(p.options,summary);
@@ -829,7 +843,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    panel.removeAttribute("popover");
    panel.setAttribute("role","dialog");
    panel.hidden=!this._rollOpen;
-   if(this._rollOpen){this._bindRollDrag(panel);this._positionRollSurface(panel);}
+   if(this._rollOpen)this._positionRollSurface(panel);
    return;
   }
   panel.hidden=false;
@@ -840,7 +854,6 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     if(event.newState==="closed"&&panel.isConnected&&panel.hasAttribute("popover")&&panel.rollIntent===this._rollIntent)this._rollOpen=false;
    });
   }
-  this._bindRollDrag(panel);
   if(this._rollOpen){
    panel.rollIntent=this._rollIntent;
    if(!panel.matches(":popover-open"))panel.showPopover();
@@ -848,64 +861,20 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    panel.scrollTop=this._rollScroll??0;
   }
  }
- _positionRollSurface(panel,position=this._rollPosition){
-  if(panel.hasAttribute("data-roll-mobile")){for(const prop of ["left","top","right","bottom"])panel.style.removeProperty(prop);return;}
-  const {width,height}=panel.getBoundingClientRect();
-  const anchor=this._rollAnchor;
-  const margin=12,gap=8;
-  const below=anchor&&anchor.bottom+gap+height+margin<=window.innerHeight;
-  const above=anchor&&anchor.top-gap-height>=margin;
-  const left=position?.left??anchor?.left??(window.innerWidth-width)/2;
-  const top=position?.top??(below?anchor.bottom+gap:above?anchor.top-gap-height:(window.innerHeight-height)/2);
-  const clamp=(value,space)=>Math.max(margin,Math.min(value,space-margin));
-  const point={left:clamp(left,window.innerWidth-width),top:clamp(top,window.innerHeight-height)};
-  panel.style.setProperty("left",point.left+"px","important");
-  panel.style.setProperty("top",point.top+"px","important");
-  panel.style.setProperty("right","auto","important");
-  panel.style.setProperty("bottom","auto","important");
-  if(position)this._rollPosition=point;
+ _positionRollSurface(panel){
+  // O painel tem âncora CSS fixa; nunca depende de mouse ou de elemento clicado.
+  for(const prop of ["left","top","right","bottom"])panel.style.removeProperty(prop);
  }
- _bindRollDrag(panel){
-  const handle=panel.querySelector("[data-roll-drag]");
-  if(!handle||handle.dataset.dragReady)return;
-  handle.dataset.dragReady="true";
-  const open=()=>panel.hasAttribute("popover")?panel.matches(":popover-open"):!panel.hidden;
-  handle.addEventListener("pointerdown",event=>{
-   if(panel.hasAttribute("data-roll-mobile")||event.button!==0||!open())return;
-   event.preventDefault();event.stopPropagation();
-   const bounds=panel.getBoundingClientRect(),id=event.pointerId,offsetX=event.clientX-bounds.left,offsetY=event.clientY-bounds.top;
-   const controller=new AbortController(),signal=controller.signal;
-   handle.classList.add("is-dragging");
-   const stop=()=>{controller.abort();handle.classList.remove("is-dragging");};
-   const move=e=>{
-    if(!panel.isConnected||!open()){stop();return;}
-    if(e.pointerId!==id)return;
-    e.preventDefault();e.stopPropagation();
-    this._positionRollSurface(panel,{left:e.clientX-offsetX,top:e.clientY-offsetY});
-   };
-   const end=e=>{if(e.pointerId===id)stop();};
-   window.addEventListener("pointermove",move,{capture:true,signal});
-   window.addEventListener("pointerup",end,{capture:true,signal});
-   window.addEventListener("pointercancel",end,{capture:true,signal});
-   window.addEventListener("blur",stop,{once:true,signal});
-  },{capture:true});
-  handle.addEventListener("keydown",event=>{
-   const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
-   if(panel.hasAttribute("data-roll-mobile")||!direction||!open())return;
-   event.preventDefault();event.stopPropagation();
-   const {left,top}=panel.getBoundingClientRect(),step=event.shiftKey?40:10;
-   this._positionRollSurface(panel,{left:left+step*direction[0],top:top+step*direction[1]});
-  });
- }
- _openRollNear(target){
+ _openRollNear(){
+  if(this._rollMinimized)return;
   this._rollOpen=true;
   this._rollIntent=(this._rollIntent??0)+1;
-  this._rollAnchor=target?.getBoundingClientRect()??null;
   this._rollScroll=0;
  }
  static async showRoll(event,target){
   const near=this._sheetPage==="play"?target:null;
   if(this._sheetPage!=="play")await this._selectSheetPage("play");
+  this._rollMinimized=false;
   this._openRollNear(near);
   this._configureRollSurface();
   const panel=this.element?.querySelector(".codex-roll-surface");
@@ -914,6 +883,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }else if(event?.detail===0)panel?.querySelector('[data-action="closeRoll"]')?.focus({preventScroll:true});
  }
  static closeRoll(){
+  this._rollMinimized=true;
   this._rollOpen=false;
   const panel=this.element?.querySelector(".codex-roll-surface");
   if(panel?.matches(":popover-open"))panel.hidePopover();
@@ -1037,6 +1007,13 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(!source||!canElevateSource(this.actor.system,source)||this._opts.mode==="conjuracao"&&!eq(source,this._draft.second))return;
   const selected=this._opts.step&&this._opts.stepDieId===id;
   this._opts.step=!selected;this._opts.stepDieId=selected?"":id;
+  return this.render();
+ }
+ static toggleExtraKeep(){
+  if(this._pending||this._editing||this._busy||!this.actor.isOwner||this.actor.system.animalRules||this.actor.system.monsterRules||this._opts.asura)return;
+  const control=this.element?.querySelector('[data-action="toggleExtraKeep"]');
+  if(control?.disabled)return;
+  this._opts.extraKeep=!this._opts.extraKeep;
   return this.render();
  }
  static confirmKept(){
