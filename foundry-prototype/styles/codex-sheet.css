@@ -1614,3 +1614,14 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
 .codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>:is(.codex-vital-minus,.codex-vital-plus){position:static;transform:none;grid-row:1;justify-self:center;width:22px;min-width:0;padding:0}
 .codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital-minus{grid-column:1}
 .codex-sheet.is-play-mode .codex-vital-with-step:has(>.codex-vital-minus)>.codex-vital-plus{grid-column:3}
+
+/* Retrato retangular em desktop, com três Atributos por linha ao lado. */
+@container(min-width:900px){
+ .codex-character-sheet .codex-sheet.is-play-mode .codex-hero:not(:has(>.codex-portrait-column)){grid-template-columns:minmax(0,1fr)}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px;align-items:stretch}
+ .codex-character-sheet .codex-sheet.is-play-mode .codex-attribute-deck>.codex-portrait-column{display:flex;width:100%;min-width:0;justify-content:center;align-items:stretch}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:3/4;border-radius:9px;align-self:center;max-width:180px;overflow:hidden}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-portrait img{height:100%;width:100%;object-fit:cover}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column) .codex-attributes{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:100%}
+ .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column) .codex-source.is-playing,.codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-portrait-column) .codex-source-pick{min-height:76px;height:100%}
+}

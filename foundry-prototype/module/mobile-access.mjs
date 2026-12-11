@@ -117,6 +117,7 @@ export function arrangeSessionHeader(root,compact){
  const top=root.querySelector(".codex-session-top"),board=root.querySelector(".codex-session-board"),main=root.querySelector(".codex-session-main");
  const attrs=root.querySelector(".codex-attribute-deck"),vitals=top?.querySelector(".codex-vitals"),nav=root.querySelector(".codex-sheet-tabs"),aptitudes=board?.querySelector(".codex-session-aptitudes");
  if(!top||!board||!main||!attrs||!vitals||!nav||!aptitudes)return;
+ arrangeSessionPortrait(root,compact||Boolean(root.classList?.contains("is-edit-mode")));
  if(compact){
   if(nav.parentElement!==top||top.firstElementChild!==vitals)top.prepend(vitals,nav);
   // O painel principal permanece conectado: o rolador e as abas conservam os eventos.
@@ -126,6 +127,14 @@ export function arrangeSessionHeader(root,compact){
   if(attrs.parentElement!==top||top.firstElementChild!==attrs)top.prepend(attrs);
   if(board.firstElementChild!==aptitudes)board.prepend(aptitudes);
  }
+}
+
+// O retrato original permanece editável no cabeçalho; em sessão desktop ocupa a faixa dos Atributos.
+export function arrangeSessionPortrait(root,compact){
+ const portrait=root.querySelector(".codex-portrait-column"),hero=root.querySelector(".codex-hero"),attrs=root.querySelector(".codex-attribute-deck");
+ if(!portrait||!hero||!attrs)return;
+ const target=compact?hero:attrs;
+ if(portrait.parentElement!==target)target.prepend(portrait);
 }
 
 // Identifica somente o aviso de dimensões mínimas do núcleo, não erros genéricos.

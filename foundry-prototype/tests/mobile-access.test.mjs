@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {accessibleActors,mobilePosition,openMobileApp,mobileActorChoice,arrangeSessionHeader,isSmallScreenNotice} from "../module/mobile-access.mjs";
+import {accessibleActors,mobilePosition,openMobileApp,mobileActorChoice,arrangeSessionHeader,isSmallScreenNotice,arrangeSessionPortrait} from "../module/mobile-access.mjs";
 test("acesso mobile inclui apenas fichas autorizadas e sem duplicação",()=>{
  const a={uuid:"Actor.a",isOwner:true,sheet:{}},b={uuid:"Actor.b",isOwner:false,sheet:{}},c={uuid:"Actor.c",isOwner:true,sheet:{}};
  assert.deepEqual(accessibleActors({user:{character:a},actors:[a,b,c]},{tokens:{controlled:[{actor:c}]}}),[a,c]);
@@ -37,4 +37,11 @@ test("oculta apenas o aviso de resolução mínima e conserva demais erros",()=>
  assert.equal(isSmallScreenNotice("Error: lost connection to Foundry Virtual Tabletop."),false);
  assert.equal(isSmallScreenNotice("Failed to render texture 1024px by 768px."),false);
  assert.equal(isSmallScreenNotice("Foundry Virtual Tabletop requires a usable window dimensions of 1024px by 768px or greater."),false);
+});
+
+test("retrato vai para os Atributos no desktop e retorna ao cabeçalho no mobile",()=>{
+ const hero={prepend(x){x.parentElement=this;}},attrs={prepend(x){x.parentElement=this;}},portrait={parentElement:hero};
+ const root={querySelector:s=>({".codex-portrait-column":portrait,".codex-hero":hero,".codex-attribute-deck":attrs})[s]};
+ arrangeSessionPortrait(root,false);assert.equal(portrait.parentElement,attrs);
+ arrangeSessionPortrait(root,true);assert.equal(portrait.parentElement,hero);
 });
