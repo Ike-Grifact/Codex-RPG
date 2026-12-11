@@ -3588,3 +3588,15 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 @media(max-width:620px){
  .fp-gene-canvas-shell .fp-gene-float-detail,.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{inset:auto;width:min(330px,calc(100% - 16px));height:min(340px,calc(100% - 16px))}
 }
+
+/* 11/12/2026 — consulta das Perícias ativas sem deslocar a bancada. */
+.fp-rpg-layout .fp-spellbook-toggle-row{position:relative;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.fp-rpg-layout .fp-spellbook-toggle-row:has(.fp-quick-info[open])>.fp-spellbook-pick{grid-column:1;grid-row:1}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info{grid-column:2;grid-row:1;padding:0;border:0;background:transparent}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>summary{min-width:30px;min-height:34px;display:flex;align-items:center;justify-content:center;color:var(--fp-muted);font-size:15px;cursor:pointer}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info[open]>summary{color:var(--fp-gold)}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content{position:absolute;z-index:20;top:calc(100% + 4px);right:0;box-sizing:border-box;width:min(340px,100%);max-height:240px;overflow:auto;overscroll-behavior:contain;padding:10px;border:1px solid var(--fp-gold);border-radius:8px;background:var(--fp-surface);box-shadow:0 6px 20px #0005}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info:not([open])>.fp-quick-info-content{display:none}
+.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content p{margin:0 0 6px}
+.fp-rpg-layout #rpg-vitals-slot .fp-vitals{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;grid-auto-rows:1fr}
+@media(max-width:620px){.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>summary{min-width:40px;min-height:40px}.fp-rpg-layout .fp-spellbook-toggle-row>.fp-quick-info>.fp-quick-info-content{max-height:min(220px,45dvh)}}
