@@ -66,7 +66,11 @@ test("Pulso usa Inteligência e Mentalismo e Ilusão usam Influência com invest
   assert.deepEqual(plan.castingDice,[6,6,6]);
  }
  const duplicate=planConjuration(actor,{magicComponents:[manifestation("psiquico",0),manifestation("psiquico",0)]});
- assert.match(duplicate.errors.join(" "),/apenas uma vez/);
+ assert.deepEqual(duplicate.errors,[]);
+ assert.equal(duplicate.level,2);assert.equal(duplicate.spent,2);assert.equal(duplicate.elevation,2);
+ const human=makeActor();
+ assert.match(planConjuration(human,{magicComponents:[manifestation("psiquico",0),manifestation("psiquico",0)]}).errors.join(" "),/Mana Primordial insuficiente/);
+ for(const index of [1,2])assert.match(planConjuration(actor,{magicComponents:[manifestation("psiquico",index),manifestation("psiquico",index)]}).errors.join(" "),/uma vez/);
 });
 
 test("Magus respeita INT + DES e 4 elementos, com d20 extraordinário só da fonte elevada",()=>{

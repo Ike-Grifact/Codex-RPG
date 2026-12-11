@@ -439,7 +439,7 @@
            {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
          </ul>{{/if}}
          <div class="codex-magic-summary"><div><small>Nível</small><strong>{{level}}/{{maxLevel}}</strong></div><div><small>{{castingName}}</small><strong>G{{castingGrade}} · +{{elevation}}G</strong></div><div><small>Mana Primordial</small><strong>{{spent}}/{{available.available}}</strong></div><div><small>Mana Elemental</small><strong>{{focusSpent}}</strong></div></div>
-         <div class="codex-magic-preparation"><div><small>Tempo total · espera (Narrador)</small><strong>{{totalTurns}} turno(s) · {{turns}} espera</strong></div><div><small>Acelerar com Mana</small><div class="codex-magic-counter"><button type="button" data-action="stepMagicMana" data-delta="-1" aria-label="Reduzir Mana de aceleração" {{#unless primordial}}disabled{{/unless}}>−</button><output>{{primordial}}</output><button type="button" data-action="stepMagicMana" data-delta="1" aria-label="Aumentar Mana de aceleração" {{#unless canAccelerate}}disabled{{/unless}}>+</button></div></div></div>
+         <div class="codex-magic-preparation"><div><small>Tempo total · espera</small><strong>{{totalTurns}} turno(s) · {{turns}} espera</strong></div><div><small>Acelerar com Mana</small><div class="codex-magic-counter"><button type="button" data-action="stepMagicMana" data-delta="-1" aria-label="Reduzir Mana de aceleração" {{#unless primordial}}disabled{{/unless}}>−</button><output>{{primordial}}</output><button type="button" data-action="stepMagicMana" data-delta="1" aria-label="Aumentar Mana de aceleração" {{#unless canAccelerate}}disabled{{/unless}}>+</button></div></div></div>
          {{#if courage}}<small>{{courage}} {{@root.codex.resourceName}} prevista(s)</small>{{/if}}
          {{#each errors}}<p class="codex-error">{{this}}</p>{{/each}}
          <button type="button" data-action="showRoll">Abrir rolador</button>
@@ -566,8 +566,9 @@
 <section class="codex-block codex-roll-results"><p>A ação já foi confirmada. Retome o envio do resultado ao chat.</p><button type="button" data-action="finalizeRoll" {{#unless codex.pending.canFinalize}}disabled{{/unless}}>Retomar publicação</button></section>
     {{else}}
     <section class="codex-block codex-roll-results" aria-label="Dados rolados e escolha dos mantidos">
-      <div class="codex-block-title"><h2>Resultado dos dados — escolha os mantidos</h2><span>Rolagem pendente preservada no personagem</span></div>
-      <p class="codex-tip">{{codex.pending.selectedCount}} / {{codex.pending.limit}} mantidos · na confirmação: {{codex.pending.courageCost}} Coragem e {{codex.pending.localCost}}T local, antes de técnicas.</p>
+      {{#unless codex.pending.keepConfirmed}}
+      <div class="codex-block-title"><h2>1. Manter dados</h2></div>
+      <p class="codex-tip">{{codex.pending.selectedCount}} / {{codex.pending.limit}} mantidos.</p>
       <div class="codex-result-dice">
       {{#each codex.pending.dice}}
         <button type="button" class="codex-result-die {{#if this.selected}}is-kept{{/if}}" data-action="toggleKept" data-id="{{this.id}}" aria-pressed="{{#if this.selected}}true{{else}}false{{/if}}">
@@ -577,6 +578,23 @@
         </button>
       {{/each}}
       </div>
+      <details data-sync="comparisons" class="codex-compare-rolls">
+       <summary>Comparar escolhas de dados mantidos (sem rolar novamente)</summary>
+       <div class="codex-compare-grid">
+       {{#each codex.comparisons}}
+        <div class="codex-compare-option">
+         <div><strong>Alternativa {{this.position}}</strong><span class="codex-dice-strip">{{#each this.keptDice}}<span class="codex-small-die">{{{this.icon}}}<b>d{{this.sides}}</b><span class="codex-face-icons">{{{this.symbolsHTML}}}</span></span>{{/each}}</span></div>
+         <b>{{this.outcome}}</b>
+         <span>Total {{this.reached}} · <em class="codex-rune-e">ᛋ {{this.e}}</em> · <em class="codex-rune-a">ᚨ {{this.a}}</em> · <em class="codex-rune-p">ᚦ {{this.p}}</em></span>
+         <small>Dano básico {{this.damage}} {{#if this.critical}}· crítico {{this.critical}}{{/if}}</small>
+         <button type="button" data-action="applyComparison" data-index="{{@index}}">Usar estes dados mantidos</button>
+        </div>
+       {{/each}}
+       </div>
+      </details>
+<div class="codex-actions"><button type="button" data-action="discardRoll" {{#unless codex.isOwner}}disabled{{/unless}}>Descartar rolagem</button><button type="button" class="codex-primary" data-action="confirmKept" {{#unless codex.pending.canConfirmKept}}disabled{{/unless}}>Confirmar mantidos</button></div>
+      {{else}}
+      <div class="codex-block-title"><h2>2. Resolver símbolos</h2><span>{{codex.pending.selectedCount}} mantidos</span></div>
       <div class="codex-prep-controls">
         {{#if codex.pending.hasProperties}}
         {{#if codex.pending.declaration}}<p>Característica declarada · <strong>{{codex.pending.declaration}}</strong></p>{{/if}}
@@ -610,23 +628,9 @@
           <div class="codex-outcome"><strong>{{codex.pending.summary.outcome}}</strong>{{#if codex.pending.critical}}<span><strong>Crítico automático — {{codex.pending.critical}} dados máximos</strong></span>{{/if}}<span>Total: {{codex.pending.summary.reached}} · DE: {{codex.pending.de}}</span><span><b class="codex-rune codex-rune-e">ᛋ {{codex.pending.summary.e}}</b> · <b class="codex-rune codex-rune-a">ᚨ {{codex.pending.summary.aRemaining}}</b> · <b class="codex-rune codex-rune-p">ᚦ {{codex.pending.summary.p}}</b></span><span>Dano básico: {{codex.pending.summary.damage}}</span></div>
         {{/if}}
       {{/if}}
-      <details data-sync="comparisons" class="codex-compare-rolls">
-       <summary>Comparar escolhas de dados mantidos (sem rolar novamente)</summary>
-       <p class="codex-tip">Resultados exatos das faces atuais, sem anulações ou conversões adicionais. Nenhuma alternativa é aplicada automaticamente; compare acerto, Temor e dano. Você pode escolher uma delas sem rerrolar nem gastar recursos até finalizar.</p>
-       <div class="codex-compare-grid">
-       {{#each codex.comparisons}}
-        <div class="codex-compare-option">
-         <div><strong>Alternativa {{this.position}}</strong><span class="codex-dice-strip">{{#each this.keptDice}}<span class="codex-small-die">{{{this.icon}}}<b>d{{this.sides}}</b><span class="codex-face-icons">{{{this.symbolsHTML}}}</span></span>{{/each}}</span></div>
-         <b>{{this.outcome}}</b>
-         <span>Total {{this.reached}} · <em class="codex-rune-e">ᛋ {{this.e}}</em> · <em class="codex-rune-a">ᚨ {{this.a}}</em> · <em class="codex-rune-p">ᚦ {{this.p}}</em></span>
-         <small>Dano básico {{this.damage}} {{#if this.critical}}· crítico {{this.critical}}{{/if}}</small>
-         <button type="button" data-action="applyComparison" data-index="{{@index}}">Usar estes dados mantidos</button>
-        </div>
-       {{/each}}
-       </div>
-      </details>
       {{#each codex.pending.errors}}<p class="codex-error">{{this}}</p>{{/each}}
-      <div class="codex-actions"><button type="button" data-action="discardRoll" {{#unless codex.isOwner}}disabled{{/unless}}>Descartar rolagem</button><button type="button" class="codex-primary" data-action="finalizeRoll" {{#unless codex.pending.canFinalize}}disabled{{/unless}}>Finalizar ação</button></div>
+      <div class="codex-actions"><button type="button" data-action="editKept" {{#unless codex.isOwner}}disabled{{/unless}}>Voltar aos dados</button><button type="button" class="codex-primary" data-action="finalizeRoll" {{#unless codex.pending.canFinalize}}disabled{{/unless}}>Finalizar ação</button></div>
+      {{/unless}}
     </section>
     {{/if}}
   {{/if}}

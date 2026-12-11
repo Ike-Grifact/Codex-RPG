@@ -164,3 +164,5 @@ test("Estado de Saúde reserva Coragem também no comparador de dados mantidos",
  pending.selected.pop();
  assert.equal(rollResult(actor,pending).ok,true);
 });
+
+test('retenção explícita precede resolução sem débito ou nova rolagem',async()=>{const {actor,send,messages}=fixture();actor.pending.keepConfirmed=false;const dice=structuredClone(actor.pending.dice);await assert.rejects(send('finish'),/Confirme/);await assert.rejects(send('option',{key:'cancelP',value:0}),/Confirme/);await send('confirmKept');assert.equal(actor.pending.keepConfirmed,true);await assert.rejects(send('keep',{ids:[]}),/Volte aos dados/);await send('option',{key:'convertPairs',value:1});await send('editKept');assert.equal(actor.pending.keepConfirmed,false);assert.equal(actor.pending.options.convertPairs,0);assert.deepEqual(actor.pending.dice,dice);assert.equal(actor.debits,0);assert.equal(messages.size,0);await send('confirmKept');await send('finish');assert.equal(actor.debits,1);assert.equal(messages.size,1);});

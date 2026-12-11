@@ -226,7 +226,7 @@ export function planConjuration(actor,input={}){
  if(ready.filter(([id])=>id!=="psiquico").length>elementalMemoryCapacity(system))errors.push("Reduza os elementos ativos ao limite de Inteligência e Elementalista.");
  if(elements.length>magicElementLimit(system))errors.push("Elementalista habilita dois elementos. Magus habilita até quatro.");
  const psychic=components.filter(row=>row.element==="psiquico");
- if(new Set(psychic.map(row=>row.id)).size!==psychic.length)errors.push("Cada manifestação de Psique pode ser escolhida apenas uma vez.");
+ if(["psiquico:1","psiquico:2"].some(id=>psychic.filter(row=>row.id===id).length>1))errors.push("Mentalismo e Ilusão só podem ser escolhidos uma vez.");
 
  const focusRows=readFoci(actor,input,elements,errors);
  const ambientStates=elements.filter(element=>element!=="psiquico").map(element=>({element,...magicConditionsFor(input.sceneMagicConditions,element)}));

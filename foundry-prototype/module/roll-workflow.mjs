@@ -382,6 +382,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (!pending || pending.id !== request.id) return;
   if (request.action === "finish") {
+    if(!pending.publication&&pending.keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
     // Acertos simultâneos podem atingir o mesmo alvo ou o outro atacante.
     const next=publishing.then(()=>publish(actor,user,pending,game,chat,resolveUuid));
     publishing=next.catch(()=>{});
@@ -404,7 +405,16 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   const config = {...pending.options};
   let selected = pending.selected;
-  if (request.action === "keep") {
+  let keepConfirmed = pending.keepConfirmed;
+  if(request.action === "confirmKept") {
+    if(!selected.length)throw Error("Selecione os dados mantidos.");
+    keepConfirmed=true;
+  } else if(request.action === "editKept") {
+    keepConfirmed=false;
+    Object.assign(config,{cancelP:0,convertPairs:0,passAllyId:""});
+    if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
+  } else if (request.action === "keep") {
+    if(keepConfirmed===true)throw Error("Volte aos dados antes de alterar a seleção.");
     const ids = request.ids;
     if (!Array.isArray(ids) || ids.length > keepForActor(actor, config.extraKeep,pending.version??7)
       || new Set(ids).size !== ids.length || ids.some(id => !pending.dice.some(die => die.id === id))) {
@@ -415,6 +425,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
   } else if (request.action === "option" && options.includes(request.key)) {
     const {key, value} = request;
+    if(keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
     if(key==="characteristic"&&pending.version>=9)
       throw Error("Declare a característica principal antes de rolar.");
     if (["cancelP", "convertPairs"].includes(key)) {
@@ -427,7 +438,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if (key === "characteristic") config.secondCharacteristic = "";
     if (key === "characteristic"||key==="secondCharacteristic") config.thirdCharacteristic="";
   } else return;
-  await actor.update(pendingChanges(actor, {...pending, selected, options: config}));
+  await actor.update(pendingChanges(actor, {...pending, selected, ...(keepConfirmed===undefined?{}:{keepConfirmed}), options: config}));
 }
 
 function verifyAuthority(game) {

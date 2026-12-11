@@ -1,0 +1,5 @@
+## 11/12/2026 — Pulso Psíquico e etapas de retenção (Foundry)
+
+Fonte: feedback autoral de playtest e commit web `6f3d5fec26fc334f4a83af2507c9227de8dc8c32` (PR #307). DEFINIDO: Pulso pode ser ampliado por repetição, 1 Mana Primordial por nível; Mentalismo e Ilusão não se repetem. Preservar limites de Mana, nível e fontes. Fluxo de interface: rolar → manter → confirmar mantidos → resolver símbolos → finalizar. Voltar conserva faces e pagamentos e reinicia escolhas pós-retenção. Publicação retomável permanece distinta. Mantida compatibilidade das chamadas legadas sem o marcador de etapas. 
+
+IMPLEMENTADO NA BRANCH DE CORREÇÃO sobre Foundry 0.2.1.49 (PR #306); não é pacote 0.2.1.51/52. Testes de regressão adicionados, ainda não executados; homologação Foundry/Forge e integração das alterações locais 0.2.1.50/51 pendentes. Sem alteração da main.

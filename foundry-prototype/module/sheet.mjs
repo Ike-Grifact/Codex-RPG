@@ -177,7 +177,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
  adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
- toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,applyComparison:CodexCharacterSheet.applyComparison,
+ confirmKept:CodexCharacterSheet.confirmKept,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,applyComparison:CodexCharacterSheet.applyComparison,
  purchaseStarter:CodexCharacterSheet.purchaseStarter,finalizeRoll:CodexCharacterSheet.finalizeRoll,
  addEquipment:CodexCharacterSheet.addEquipment,openEquipment:CodexCharacterSheet.openEquipment,
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
@@ -501,7 +501,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ctx.codex.pending={
     dice:p.dice.map(x=>({...x,icon:dieSvg(x.sides),label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),
       selected:p.selected.includes(x.id),symbolsText:markerText(symbolsFor(x)),symbolsHTML:markerHTML(x),maximum:isMaximumFace(x,p.version??7)})),
-    selectedCount:p.selected.length,canFinalize:!this._busy&&actor.isOwner&&(p.publication||summary?.ok),summary,errors:summary?.errors||[],
+    selectedCount:p.selected.length,keepConfirmed:p.keepConfirmed===true,canConfirmKept:!this._busy&&actor.isOwner&&p.selected.length>0,canFinalize:!this._busy&&actor.isOwner&&(p.publication||p.keepConfirmed===true&&summary?.ok),summary,errors:summary?.errors||[],
     publishing:!!p.publication,targetOptions:(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id}))??[],
     de:p.options.privateDefense?"Reservada":p.options.de,formula:p.formula,targetName:p.options.targetName||"",hasTarget:!!p.options.targetName,
     critical:summary?.critical||0,
@@ -1004,7 +1004,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  static executeRoll(){
   if(this._pending||this._editing||(this._targetLost&&!game.user.targets.size&&(this._opts.mode!=="conjuracao"||this._opts.actionType)))return;
   return this._request({
-   action:"start",selection:this._draft,options:{...this._opts,contextApproved:true},
+   action:"start",twoStage:true,selection:this._draft,options:{...this._opts,contextApproved:true},
    sceneId:canvas.scene?.id,targetIds:this._opts.mode==="conjuracao"&&!this._opts.actionType?[]:[...game.user.targets].map(token=>token.id)
   });
  }
@@ -1016,21 +1016,27 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   });
   if(accepted)await this._request({action:"discard",id:pending.id});
  }
+ static confirmKept(){
+  const p=this._pending;if(p&&!p.publication&&p.selected.length)return this._request({action:"confirmKept",id:p.id});
+ }
+ static editKept(){
+  const p=this._pending;if(p&&!p.publication)return this._request({action:"editKept",id:p.id});
+ }
  static toggleKept(_event,target){
   const p=this._pending;
-  if(!p||p.publication)return;
+  if(!p||p.publication||p.keepConfirmed)return;
   const id=target.dataset.id;
   const ids=p.selected.includes(id)?p.selected.filter(kept=>kept!==id):[...p.selected,id];
   return this._request({action:"keep",id:p.id,ids});
  }
  static applyComparison(_event,target){
   const p=this._pending;
-  if(!p||p.publication)return;
+  if(!p||p.publication||p.keepConfirmed)return;
   const ids=this._comparisonIds?.[Number(target.dataset.index)];
   if(ids)return this._request({action:"keep",id:p.id,ids});
  }
  static finalizeRoll(){
-  if(this._pending)return this._request({action:"finish",id:this._pending.id});
+  if(this._pending&&(this._pending.publication||this._pending.keepConfirmed))return this._request({action:"finish",id:this._pending.id});
  }
  static async addEquipment(){
   if(!this._editing||!this.actor.isOwner)return;
