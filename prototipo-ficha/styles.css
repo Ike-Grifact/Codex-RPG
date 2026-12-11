@@ -3648,3 +3648,24 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #rpg-roll-panel.is-resolving .fp-outcome .fp-outcome-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fp-composer-actions.fp-resolution-footer>button{min-height:40px}
 }
+
+/* 11/12: ferramentas discretas e cabeçalho restrito à coluna das Aptidões. */
+.fp-page-tools .fp-icon-tool{display:inline-flex;align-items:center;justify-content:center;width:38px;min-width:38px;height:38px;padding:6px!important}
+.fp-icon-tool svg{width:21px;height:21px;flex:none}.fp-obsolete-tool{display:none!important}
+.fp-rpg-layout .fp-session-source .fp-source-grade,.fp-rpg-layout .fp-session-source .fp-flag{display:none!important}
+.fp-rpg-layout .fp-rpg-identity-slot{grid-area:identity;min-width:0}.fp-rpg-layout .fp-rpg-identity-slot>.fp-identity{margin:0;min-width:0}
+.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-identity-bottom{flex-wrap:wrap}.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-identity-caption{flex:1 1 100%}.fp-rpg-layout .fp-rpg-identity-slot .fp-rpg-utilities{margin-left:0;flex-wrap:wrap;justify-content:flex-start}
+.fp-rpg-layout .fp-rpg-identity-slot .fp-session-name-label{display:none}
+@media(min-width:1100px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management),.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"identity vitals" "attr main" "left main";grid-template-rows:auto auto 1fr;align-items:start}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"identity vitals" "attr attr" "management management"}
+}
+@media(min-width:621px) and (max-width:1099px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management),.fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-secondary{grid-template-areas:"identity identity" "attr attr" "vitals vitals" "know practice" "main main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"identity identity" "attr attr" "vitals vitals" "management management"}
+}
+@media(max-width:620px){
+ .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management){grid-template-areas:"identity" "attr" "vitals" "left" "main"}
+ .fp-rpg-layout .fp-rpg-sheet-layout.fp-rpg-management{grid-template-areas:"identity" "attr" "vitals" "management"}
+ .fp-page-tools .fp-icon-tool{width:44px;height:44px}
+}
