@@ -1,6 +1,6 @@
 /* Comparador de combate sem tabuleiro. Regras aprovadas e deliberações pendentes são separadas. */
-import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261209-seletor-heranca";
-import {racialOrigin,blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261209-seletor-heranca";
+import {naturalDE,maxCourage,monsterCap,healthByLife,sourceDice,faceSymbols,isCriticalFace,TRAINING_DICE,monsterConversions,lifeMax} from "../criar-conflito/codex-rules.mjs?v=20261211-dominio-magico";
+import {racialOrigin,blank,isHumanoidKind,humanoidRacialGrants,humanoidHasFocus,stats,ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,KINDS,migrateArmorIntegrity,chargePerItem,itemLoadFor} from "../criar-conflito/rules.mjs?v=20261211-dominio-magico";
 
 const int=(v,min=0,max=999)=>Math.max(min,Math.min(max,Math.floor(Number.isFinite(Number(v))?Number(v):min)));
 export const ARMOR_DE=Object.freeze({"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3});
@@ -137,10 +137,10 @@ export function hasCombatFocus(c){return humanoidHasFocus(c);}
 export function focusCombatStatus(c){
  if(racialOrigin(c)!=="lucker_puro"||!isHumanoidKind(c?.kind))return "";
  if(!c.skills?.includes("criar-item-foco-magia"))
-  return "Não adquirido: compre Criar Item de Foco e Magia por 0 XP na ficha, após Disciplina 1, Inteligência 1 e Artesão 1, e importe uma nova cópia.";
+  return "Não adquirido: compre Domínio Mágico por 1 XP na ficha, após Disciplina 1 e Inteligência 1, e importe uma nova cópia.";
  if(!hasCombatFocus(c))
-  return "Foco registrado, mas inválido: faltam Disciplina 1, Inteligência 1 ou Artesão 1; confirme os requisitos na ficha de origem.";
- return "Criar Item de Foco e Magia adquirido por 0 XP e habilitado para o rolador.";
+  return "Domínio Mágico registrado, mas inválido: faltam Disciplina 1 ou Inteligência 1; confirme os requisitos na ficha de origem.";
+ return "Domínio Mágico adquirido por 1 XP e habilitado para o rolador.";
 }
 /** Consulta somente a cópia do combatente: não abre nem modifica a ficha de origem. */
 export function combatantSheetData(c={}){

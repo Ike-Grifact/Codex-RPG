@@ -81,8 +81,7 @@ export function humanoidSkillCost(t,id){
 // Preservar requisitos da conjuração comum.
 export function humanoidHasFocus(t){
  if(!isHumanoidKind(t?.kind)||!Array.isArray(t.skills)||!t.skills.includes("criar-item-foco-magia"))return false;
- return t.kind!=="humanoide"||Number(t.attributes?.inteligencia||0)>=1&&
-  Number(t.practices?.armas_conjuracao||0)>=1&&Number(t.practices?.artesao||0)>=1;
+ return Number(t.attributes?.inteligencia||0)>=1&&Number(t.practices?.armas_conjuracao||0)>=1;
 }
 export function humanoidSourceCost(t,group,key){
  const attr=group==="attr",normal=attr?PLAYER_ATTRIBUTE_XP:PLAYER_TRAINING_XP;

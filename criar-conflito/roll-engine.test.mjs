@@ -18,7 +18,7 @@ test("Faces simbólicas corretas, descarte sem Pavor e máximo de dados",()=>{
  assert.deepEqual(faceSymbols(4,3),[0,0,1]);
  assert.deepEqual(faceSymbols(12,11),[0,0,3]);
  assert.deepEqual(faceSymbols(20,11),[0,0,3]);
- assert.deepEqual(faceSymbols(20,15),[0,2,3]);
+ assert.deepEqual(faceSymbols(20,15),[1,1,3]);
  assert.deepEqual(faceSymbols(12,12),[3,0,0]);
  const r=previewCreatureRoll(t,rolled,rolled.slice(0,2).map(d=>d.id),{de:1});
  assert.equal(r.ok,true);
@@ -98,7 +98,7 @@ test("NPC humanoide rola Prática ou Conhecimento + Atributo, sem receber Períc
  assert.equal(confirmed.publicPavor,3); // excedente de crítico vai ao Pavor público
 });
 
-test("Rolador não aceita Foco presumido no Lucker Puro; compra 0 XP valida conjuração",()=>{
+test("Rolador exige Domínio Mágico comprado e requisitos, sem Artesão obrigatório",()=>{
  const npc=blank("humanoide");npc.race="lucker_puro";npc.pureElement="terra";
  npc.attributes.inteligencia=1;npc.practices.armas_conjuracao=1;npc.practices.artesao=1;
  const sources={baseGroup:"practice",baseKey:"armas_conjuracao",attribute:"inteligencia",mode:"conjuracao"};
@@ -106,10 +106,14 @@ test("Rolador não aceita Foco presumido no Lucker Puro; compra 0 XP valida conj
  npc.skills.push("criar-item-foco-magia");
  assert.equal(composeActionPool(npc,sources).ok,true,"Compra explícita habilita Foco");
  npc.practices.artesao=0;
- assert.equal(composeActionPool(npc,sources).ok,false,"Foco registrado sem requisito não pode conjurar");
+ assert.equal(composeActionPool(npc,sources).ok,true,"Artesão não é requisito de Domínio Mágico");
+ npc.attributes.inteligencia=0;
+ assert.equal(composeActionPool(npc,sources).ok,false,"Inteligência 1 continua obrigatória");
  const rune=normalize({...blank("humanoide"),race:"runa_espinhos",runeElements:["terra"]});
  rune.practices.armas_conjuracao=1;rune.attributes.inteligencia=1;
- assert.equal(composeActionPool(rune,sources).ok,true,"Runa Espinhos mantém concessão original");
+ assert.equal(composeActionPool(rune,sources).ok,false,"Explosão Rúnica não concede Domínio Mágico");
+ rune.skills.push("criar-item-foco-magia");
+ assert.equal(composeActionPool(rune,sources).ok,true);
 });
 
 test("Retenção humana inimiga respeita Grau da ameaça sem conceder quarto gratuito",()=>{

@@ -50,7 +50,7 @@ test("Importação saneia campos e impede grau/capacidade fora do limite",()=>{
   attributes:{forca:20},keep:99,pavorLocal:99,items:[{name:"Pedra",weight:0.5,qty:1}]});
  assert.equal(t.threatGrade,6);
  assert.equal(t.attributes.forca,6);
- assert.equal(t.keep,4);
+ assert.equal(t.keep,6);
  assert.equal(t.pavorLocal,8);
  assert.equal(t.items.length,1);
 });
@@ -128,7 +128,7 @@ test("Perito Conjurador não é mais comprável por qualquer tipo de ameaça",()
  assert.deepEqual(hybrid.skills,[]);
  assert.equal(SKILLS.some(x=>x.id==="peritoconj"),false);
 });
-test("Retenção por Grau do inimigo: G1 até 3, G2+ até 4; custos P não gratuitos",()=>{
+test("Retenção por Grau do inimigo: G1 até 3, G2–G5 até 4, monstro G6 até 6",()=>{
  const m=blank("monstro");
  assert.equal(stats(m).keepBase,2);
  assert.equal(stats(m).keepMax,3);
@@ -140,7 +140,8 @@ test("Retenção por Grau do inimigo: G1 até 3, G2+ até 4; custos P não gratu
  m.keep=4;
  assert.equal(stats(m).keepCostP,2);
  assert.equal(normalize(m).keep,4);
- for(const g of [3,4,5,6]){m.threatGrade=g;assert.equal(stats(m).keepMax,4);}
+ for(const g of [3,4,5]){m.threatGrade=g;assert.equal(stats(m).keepMax,4);}
+ m.threatGrade=6;m.keep=6;assert.equal(stats(m).keepMax,6);assert.equal(stats(m).keepCostP,4);assert.equal(normalize(m).keep,6);
  const npc=blank("humanoide");
  npc.level=20; // O nível do personagem não adianta o Grau da ameaça.
  assert.equal(stats(npc).keepBase,2);
@@ -265,7 +266,7 @@ test("Domar Grande exige explicitamente Pequena, Média e Apresentação 2, sem 
 });
 
 
-test("v0.149: humanoides usam 2 + piso((AGI+VIG)/2), sem Atletismo; monstros preservados",()=>{
+test("DE natural: humanoides sem Atletismo e monstros com escala progressiva",()=>{
  const h=blank("humanoide");
  h.attributes.agilidade=1;h.attributes.destreza=2;h.attributes.vigor=3;h.practices.atletismo=3;
  assert.equal(stats(h).de,4);
@@ -274,7 +275,7 @@ test("v0.149: humanoides usam 2 + piso((AGI+VIG)/2), sem Atletismo; monstros pre
  assert.equal(stats(hm).de,4);
  const m=blank("monstro");
  m.attributes.agilidade=1;m.attributes.destreza=2;m.attributes.vigor=3;
- assert.equal(stats(m).de,2);
+ assert.equal(stats(m).de,4);
 });
 
 test("Nova escala: categorias antigas são convertidas em Cargas sem mudar peso de combate",()=>{

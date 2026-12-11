@@ -1,9 +1,9 @@
 /* Codex RPG — Criar Conflito: editor local e independente de contas. */
 import {RACE_LABELS,KINDS,LEGACY_KINDS,isHumanoidKind,monsterAttributeCost,WEIGHT,uid,blank,normalize,stats,ledger,dice,ATTRIBUTES,KNOWLEDGES,
  PRACTICES,SKILLS,humanoidSourceCost,humanoidSkillCost,humanoidHasFocus,humanoidRacialGrants,humanoidSkillRequirement,isPlayerCatalogSkill,isVisiblePlayerSkill,canBuyDomarMedium,canBuyDomarGrande,encounterSummary,narratorCap,maxCourage,remainingKinds,afterItem,clamp,quickHumanoid,COMPANION_TYPES,normalizeCompanions,companionEncounterXP,equippedArmor,canEquipArmor,itemCategory,chargePerItem,itemLoadFor}
- from "./rules.mjs?v=20261211-paridade-pericias";
+ from "./rules.mjs?v=20261211-dominio-magico";
 import {canDeclareJoint,creaturePool,humanoidPool,composeActionPool,rollCreatureFaces,previewCreatureRoll,previewHumanoidRoll,settleCreatureRoll,faceSymbols,isCriticalFace,SITUATIONS}
- from "./roll-engine.mjs?v=20261209-nomes-herancas";
+ from "./roll-engine.mjs?v=20261211-dominio-magico";
 import {planSkillPurchase} from "../prototipo-ficha/skill-auto-plan.mjs?v=20261211-paridade-pericias";
 const KEY="codex-rpg-criar-conflito-v1";
 const HUMANOID_INBOX_KEY="codex-rpg-conflito-humanoide-inbox-v1";
@@ -624,7 +624,7 @@ function prepareThreatAction(kind,skillId,itemId){
  if(kind==="skill"&&!row)return notice("A Perícia não foi adquirida neste NPC.");
  if(kind==="weapon"&&!item)return notice("O equipamento não pertence à ficha.");
  if(kind==="skill"&&ELEMENTAL_NPC_SKILLS.has(skillId)){
-  if(!humanoidHasFocus(t))return notice("Conjuração requer Criar Item de Foco e Magia realmente adquirido; Lucker Puro deve comprar por 0 XP após Disciplina 1, Inteligência 1 e Artesão 1.");
+  if(!humanoidHasFocus(t))return notice("Conjuração requer Domínio Mágico adquirido por 1 XP, com Disciplina 1 e Inteligência 1.");
   d.baseGroup="practice";d.baseKey="armas_conjuracao";d.mode="conjuracao";
  }else if(kind==="weapon"&&isHumanoidKind(t.kind)){
   d.baseGroup="practice";d.baseKey="armas_conjuracao";d.mode="armas";
