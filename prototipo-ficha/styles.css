@@ -3575,3 +3575,16 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout #rpg-legend-slot{order:6}
  .fp-rpg-layout #rpg-companion-slot:empty,.fp-rpg-layout #rpg-legend-slot:empty{display:none}
 }
+
+/* 11/12/2026 — inspetor deslocável e aquisição no início do verbete. */
+.fp-gene-canvas-shell .fp-gene-float-detail,
+.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,
+#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{
+ inset:auto;width:min(390px,calc(100% - 16px));height:min(440px,calc(100% - 16px));max-height:calc(100% - 16px);
+}
+.fp-gene-float-detail .fp-gene-float-top{cursor:move;touch-action:none;user-select:none}
+.fp-gene-purchase-top{display:grid;gap:4px;margin:4px 0 12px}
+.fp-gene-purchase-top button{width:100%;margin:0;white-space:normal;min-height:40px}
+@media(max-width:620px){
+ .fp-gene-canvas-shell .fp-gene-float-detail,.fp-gene-creator-layout .fp-gene-canvas-shell .fp-gene-float-detail,#genetic-view .fp-gene-canvas-shell .fp-gene-float-detail{inset:auto;width:min(330px,calc(100% - 16px));height:min(340px,calc(100% - 16px))}
+}

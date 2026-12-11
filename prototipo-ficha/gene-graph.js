@@ -679,5 +679,12 @@ function zoom(root,dir){
  const center=centerOf(root);
  zoomAt(root,dir>0?1.2:1/1.2,center.x,center.y);
 }
-window.CodexGeneGraph={render,zoom};
+function captureCamera(root){return root?{...getCamera(root),searchText:root.__geneSearchText,searchReveal:root.__geneSearchReveal}:null;}
+function restoreCamera(root,snapshot){
+ if(!root||!snapshot)return;
+ const {searchText,searchReveal,...camera}=snapshot;
+ Object.assign(getCamera(root),camera);root.__geneSearchText=searchText;root.__geneSearchReveal=searchReveal;
+ if(root.__geneRenderOptions)render(root,root.__geneRenderOptions);else{syncCanvas(root);applyTransform(root);}
+}
+window.CodexGeneGraph={render,zoom,captureCamera,restoreCamera};
 })();

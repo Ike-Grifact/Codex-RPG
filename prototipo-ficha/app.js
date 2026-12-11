@@ -4939,7 +4939,7 @@ function geneCommit(){
  state.skills=[...preview.skills];
  geneDraft.clear();genePendingSkills.clear();
  for(const item of state.items)if(item.equipped&&item.type==="armadura"&&!canEquipArmor(state,item))item.equipped=false;
- render();save();toast("Evolução confirmada. Saldo de XP: "+xp.free+".");
+ renderAfterGenePurchase();save();toast("Evolução confirmada. Saldo de XP: "+xp.free+".");
 }
 function geneRefresh(){
  renderGenetic();
@@ -5034,12 +5034,41 @@ function geneDetailHTML(id,s=state){
    '<button type="button" class="fp-primary-btn" data-action="skill" data-id="'+esc(sid)+'"'+(owned||status!=="available"?' disabled':'')+'>'+
    (owned?"Adquirida ✓":status==="available"?"Comprar · "+cost+" XP":"Indisponível")+'</button>';
  return '<span class="fp-gene-detail-status is-'+status+'">'+(owned?"Adquirida":staged?"A confirmar":status==="available"?"Disponível":status==="potential"?"Pacote completo de XP disponível · requisitos pendentes":"Bloqueada")+'</span>'+
-  '<h4 class="fp-gene-detail-heading">'+codexSkillIcon(sid)+'<span>'+esc(name)+'</span></h4>'+
+  '<h4 class="fp-gene-detail-heading">'+codexSkillIcon(sid)+'<span>'+esc(name)+'</span></h4><div class="fp-gene-purchase-top">'+skillButton+'</div>'+
   '<dl class="fp-gene-skill-meta"><div class="fp-gene-meta-wide"><dt>Requisitos</dt><dd>'+esc(CARD_REQUIREMENTS[sid]||reason||"Consulte o verbete")+'</dd></div>'+
   '<div><dt>Custo da Perícia</dt><dd>'+esc(racial?"0 XP · Origem":Number.isInteger(cost)?cost+" XP":"Pendente")+'</dd></div>'+
   (presentation||playerGuide?.type?'<div><dt>Tipo</dt><dd>'+esc(presentation?.type||playerGuide.type)+'</dd></div>':"")+
   '<div class="fp-gene-meta-wide"><dt>Custo de ativação</dt><dd>'+skillRuneHTML(presentation?.cost||CARD_ACTIVATIONS[sid]||"Conforme verbete")+'</dd></div>'+
-  (packagePlan?'<div class="fp-gene-meta-wide"><dt>Custo de tudo que falta</dt><dd>'+packagePlan.cost+' XP</dd></div>':"")+'</dl>'+playerGuideHTML+skillButton;
+  (packagePlan?'<div class="fp-gene-meta-wide"><dt>Custo de tudo que falta</dt><dd>'+packagePlan.cost+' XP</dd></div>':"")+'</dl>'+playerGuideHTML;
+}
+const geneInspectorPositions=new Map();
+function positionGeneInspector(el){
+ const parent=el.parentElement;if(!parent||el.hidden||!el.offsetWidth)return;
+ const pos=geneInspectorPositions.get(el.id)??{left:parent.clientWidth-el.offsetWidth-10,top:10};
+ el.style.left=Math.max(4,Math.min(pos.left,parent.clientWidth-el.offsetWidth-4))+"px";
+ el.style.top=Math.max(4,Math.min(pos.top,parent.clientHeight-el.offsetHeight-4))+"px";
+}
+function bindGeneInspector(el){
+ const handle=el.querySelector(".fp-gene-float-top");if(!handle)return;
+ handle.addEventListener("pointerdown",event=>{
+  if(event.button!==0||event.target.closest("button"))return;
+  const rect=el.getBoundingClientRect(),bounds=el.parentElement.getBoundingClientRect();
+  const left=rect.left-bounds.left,top=rect.top-bounds.top,x=event.clientX,y=event.clientY;
+  handle.setPointerCapture(event.pointerId);event.preventDefault();
+  handle.onpointermove=e=>{if(e.pointerId!==event.pointerId)return;geneInspectorPositions.set(el.id,{left:left+e.clientX-x,top:top+e.clientY-y});positionGeneInspector(el);};
+  const finish=()=>{handle.onpointermove=null;handle.onpointerup=null;handle.onpointercancel=null;handle.onlostpointercapture=null;};
+  handle.onpointerup=finish;handle.onpointercancel=finish;handle.onlostpointercapture=finish;
+ });
+}
+function renderAfterGenePurchase(){
+ const activeMap=(viewMode==="builder"&&wizardStep===3&&wizardMode==="genetic")?"gene-builder-map":viewMode==="sheet"&&sheetPage==="genetic"?"gene-map":null;
+ if(!activeMap){render();return;}
+ const detailId=activeMap==="gene-map"?"gene-detail":"gene-builder-detail",map=$(activeMap),detail=$(detailId);
+ const camera=window.CodexGeneGraph?.captureCamera(map),scroll={x:window.scrollX,y:window.scrollY},bodyScroll=detail?.querySelector(".fp-gene-inspector-body")?.scrollTop??0;
+ render();
+ window.CodexGeneGraph?.restoreCamera($(activeMap),camera);
+ const body=$(detailId)?.querySelector(".fp-gene-inspector-body");if(body)body.scrollTop=bodyScroll;
+ window.scrollTo({left:scroll.x,top:scroll.y,behavior:"instant"});
 }
 function renderGenetic(){
  const preview=genePreviewState();
@@ -5079,6 +5108,7 @@ function renderGenetic(){
    el.dataset.geneSelected=geneSelected;
    const body=el.querySelector(".fp-gene-inspector-body");
    if(body)body.scrollTop=scroll;
+   if(geneInspectorOpen){positionGeneInspector(el);bindGeneInspector(el);}
   }
  }
  const sheetBudget=$("gene-sheet-budget"),sheetActions=$("gene-sheet-actions");
@@ -7302,7 +7332,7 @@ function refundSkillForPlaytest(id){
  if(id==="criar-item-foco-magia"){state.elementalCrystal.quantity=0;state.elementalCrystal.element="";}
  if(draft?.third&&!mayThird())draft.third=null;
  if(draft?.base?.key==="armas_conjuracao")draft.mode=modeDefault();
- render();save();toast("Playtest: "+price+" XP devolvidos. Saldo atual: "+xpCosts().free+" XP.");
+ renderAfterGenePurchase();save();toast("Playtest: "+price+" XP devolvidos. Saldo atual: "+xpCosts().free+" XP.");
 }
 /** Leva equipamentos à ficha de conflito preservando Integridade atual e estado equipado. */
 function npcConflictItems(items=state.items){
@@ -7752,7 +7782,7 @@ function onClick(event){
   }else{refundSkillForPlaytest(id);break;}
   if(draft.third&&!mayThird())draft.third=null;
   if(draft.base?.key==="armas_conjuracao")draft.mode=modeDefault();
-  render();save();break;
+  renderAfterGenePurchase();save();break;
  }
  case "cravar-remove-prepare":{
   const shield=state.items.find(it=>it.id===id&&it.type==="escudo"&&it.embeddedWeapon);
