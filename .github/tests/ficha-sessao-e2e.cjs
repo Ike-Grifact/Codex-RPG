@@ -282,11 +282,22 @@ const assert=require("node:assert/strict");
   assert.equal(done.character.history.length,original.character.history.length+1);
   assert.deepEqual(errors,[]);
   // Repertório marcial real: pares no desktop, uma coluna no celular.
-  await page.locator("#import-json").setInputFiles({name:"pericias-ativas.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Teste de Perícias",attributes:{...fixture.character.attributes,forca:2,destreza:2},skills:["armas-medias","golpe-fulminante"]}}))});
+  await page.locator("#import-json").setInputFiles({name:"pericias-ativas.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Teste de Perícias",attributes:{...fixture.character.attributes,forca:2,destreza:2},skills:["armas-medias","golpe-fulminante"],items:[{id:"teste-espada",name:"Espada Larga",type:"arma",category:"medio",weight:"medio",die:10,grade:1,range:1,equipped:true,properties:["Cortante"]}]}}))});
   await page.locator("#rpg-sheet-layout").waitFor({state:"visible"});
   await go("play");
   const active=page.locator("#play-skills .fp-active-skill-grid>.fp-spellbook-row");
   assert.equal(await active.count(),2);
+  // Selecionar arma e Perícias na ficha não deve abrir o rolador.
+  const sword=page.locator('#equipped-shortcuts [data-id="teste-espada"]');
+  await sword.click();assert.equal(await sword.getAttribute("aria-pressed"),"true");assert.equal(await rollPanel.isVisible(),false);
+  assert.match(await rollToggle.textContent(),/Combinação pronta/);
+  const alt=page.locator('#attribute-list [data-action="source"][data-source="forca"]');
+  if(await alt.count()&&await alt.getAttribute("aria-pressed")!=="true")await alt.click();
+  assert.equal(await rollPanel.isVisible(),false);
+  const martial=active.locator('[data-quick-toggle][data-id="armas-medias"]');
+  await martial.click();assert.equal(await rollPanel.isVisible(),false);assert.equal(await martial.getAttribute("aria-pressed"),"true");
+  await martial.click();assert.equal(await rollPanel.isVisible(),false);
+  await rollToggle.click();assert.equal(await rollPanel.isVisible(),true);await rollToggle.click();
   const geometry=()=>active.evaluateAll(rows=>rows.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width};}));
   await active.first().waitFor({state:"visible"});
   const desktop=await geometry();assert.ok(Math.abs(desktop[0].y-desktop[1].y)<2&&desktop[0].right<=desktop[1].x+1&&Math.abs(desktop[0].width-desktop[1].width)<2,"Duas colunas de Perícias: "+JSON.stringify(desktop));

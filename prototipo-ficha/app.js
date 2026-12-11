@@ -2130,10 +2130,11 @@ function quickRollItem(id){
  draft.attribute={group:"attr",key:attr};
  draft.mode=mode;draft.equipmentId=id;draft.de=de;
  sheetPage="play";
- // Ação preparada: o jogador escolhe recursos antes de executar a rolagem.
+ // Arma sugere fontes, mas o rolador só abre por solicitação do jogador.
+ if(rpgSessionAvailable())rpgRollOpen=false;
  render();
- revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
- toast("Ação preparada com "+item.name+". Ajuste seus recursos e clique em Rolar dados.");
+ if(!rpgSessionAvailable())revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
+ toast("Ação preparada com "+item.name+". Ajuste Aptidões e Perícias, depois abra o Rolador.");
 }
 
 const RESOURCES=[["ervas","Ervas"],["espolios","Espólios"],["couro","Couro"],["comida","Comida"],["minerios","Minérios"]];
@@ -4560,11 +4561,11 @@ function prepareQuickSkill(id){
   if(candidates.length===1){quickRollItem(candidates[0].id);input=$("composer-content").querySelector('[data-option="'+field+'"]');}
  }
  if(!input||input.disabled||(field==="fulminante"&&![...input.options].some(o=>o.value===id))){
-  toast("Selecione as fontes e o equipamento adequados para preparar esta Perícia.");revealRollComposer();return;
+  toast("Selecione as fontes e o equipamento adequados para preparar esta Perícia.");if(!rpgSessionAvailable())revealRollComposer();return;
  }
  if(input.type==="checkbox")input.checked=true;else input.value=id;
  input.dispatchEvent(new Event("change",{bubbles:true}));
- revealRollComposer();
+ if(!rpgSessionAvailable())revealRollComposer();
 }
 function prepareEquippedShield(id){
  const shield=state.items.find(it=>it.id===id&&it.type==="escudo"&&it.equipped);
@@ -4573,7 +4574,7 @@ function prepareEquippedShield(id){
  if(!attribute){toast("Selecione um Atributo treinado.");return;}
  const de=draft.de;
  draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:attribute};draft.mode="armas";draft.shieldRaise=true;draft.de=de;
- sheetPage="play";render();revealRollComposer();
+ sheetPage="play";if(rpgSessionAvailable())rpgRollOpen=false;render();if(!rpgSessionAvailable())revealRollComposer();
 }
 const RPG_MAGIC_ACTIVE=new Set(["encantar-com-elemento","escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
 function renderOwnedPanel(){
