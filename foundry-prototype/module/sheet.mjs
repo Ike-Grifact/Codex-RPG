@@ -24,7 +24,7 @@ import {historicalBardNames} from "./bard.mjs";
 import {standardMovement} from "./movement.mjs";
 import {actionResource,healthCost,spendActionResource,unpaidFulminante} from "./combat-resources.mjs";
 import {composerView,magicMemory,magicDraftUses} from "./magic-interface.mjs";
-import {configureMagicEnvironment} from "./magic-environment.mjs";
+import {configureMagicEnvironment,setSceneMagicCondition,resetSceneMagicConditions} from "./magic-environment.mjs";
 import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices} from "./martial-plan.mjs";
 import {combinedAction} from "./combined-action.mjs";
 import {TEMP_EFFECTS,rollGrade,activeTempEffect,immuneTempEffect} from "./temp-effects.mjs";
@@ -119,6 +119,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
  async editEnvironment(){await configureMagicEnvironment(canvas.scene);return this.render();},
+ async resetEnvironment(){if(!game.user.isGM||this._pending)return;if(!await foundry.applications.api.DialogV2.confirm({window:{title:"Redefinir cena"},content:"<p>Redefinir todos os elementos da cena para presente e neutro?</p>",rejectClose:false}))return;await resetSceneMagicConditions(canvas.scene);return this.render();},
  toggleActiveElement(_event,target){
   if(this._busy||this._editing||this._pending||castingFor(this.actor)||!this.actor.isOwner)return;
   const id=target.dataset.element;
@@ -283,6 +284,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const skills=acquiredSkills(actor).map(skill=>({...skill,
    fulminante:["golpe-fulminante","disparo-fulminante"].includes(skill.id),
    magicTechnique:["escudo-arcano","invocacao-elemental"].includes(skill.id),
+   magicActive:["escudo-arcano","invocacao-elemental","recuperacao-elemental","encantar-com-elemento","cancelar-magia","desencantar","espelho-magico","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria"].includes(skill.id),
    enabled:canPrepare&&canUseTechnique(s,skill.id),
    armed:this._opts.fulminante&&martialFulminanteFor(actor,selectedItem(actor,this._opts))===skill.id,
   }));
@@ -334,7 +336,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ownedSkills:skills,passiveSkills:skills.filter(skill=>skill.passive),
    sessionSkills:skills.filter(skill=>!skill.passive),
    activeActionSkills:skills.filter(skill=>skill.fulminante||skill.weaponAction),
-   activeMagicSkills:skills.filter(skill=>skill.magicTechnique).map(skill=>({...skill,magicArmed:this._opts.mode==="conjuracao"&&(skill.id==="escudo-arcano"?this._opts.magicShield:this._opts.magicInvocation)})),
+   activeMagicSkills:skills.filter(skill=>skill.magicActive).map(skill=>({...skill,magicArmed:skill.magicTechnique&&this._opts.mode==="conjuracao"&&(skill.id==="escudo-arcano"?this._opts.magicShield:this._opts.magicInvocation)})),
    situationOptions:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
    statusNote:s.status?.note??"",hiddenStatus:s.status?.hidden,
    showTempEffects:actor.type==="character"&&!attributesOnly,
@@ -598,6 +600,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ["updateCombat",Hooks.on("updateCombat",(combat,changes)=>{
     if(changes&&castingFor(this.actor)?.combatId===combat.id&&("turn" in changes||"round" in changes))void this.render();
    })],
+   ["updateScene",Hooks.on("updateScene",scene=>{if(scene.id===canvas.scene?.id&&this._sessionPane==="spells")void this.render();})],
    ["canvasReady",Hooks.on("canvasReady",()=>{
     this._lastTargetId=null;
     this._targetLost=false;
@@ -637,7 +640,18 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    }
    await this.actor.update({[el.dataset.field]:value});return;
   }
-  if((el.dataset.magicFocusToggle||el.dataset.magicMap||el.dataset.magicOffense!==undefined)&&(!this.actor.isOwner||this._editing||this._pending||this._busy))return;
+  if(el.dataset.sceneMagicField){
+   if(!game.user.isGM||this._pending||this._busy)return;
+   await setSceneMagicCondition(canvas.scene,el.dataset.id,el.dataset.sceneMagicField,el.value);return this.render();
+  }
+  if((el.dataset.magicFocusSelect||el.dataset.magicFocusToggle||el.dataset.magicMap||el.dataset.magicOffense!==undefined)&&(!this.actor.isOwner||this._editing||this._pending||this._busy))return;
+  if(el.dataset.magicFocusSelect){
+   const id=el.dataset.magicFocusSelect,value=Number(el.value),row=composerView(this.actor,this._opts,canvas.scene).foci.find(x=>x.id===id);
+   if(!row||!Number.isInteger(value)||value< -1||value>row.available)return;
+   if(value===-1){delete this._opts.magicFocusUse[id];delete this._opts.magicFocusAcceleration[id];}
+   else{this._opts.magicFocusUse[id]=value;this._opts.magicFocusAcceleration[id]=Math.min(value,this._opts.magicFocusAcceleration[id]??0);}
+   return this.render();
+  }
   if(el.dataset.magicFocusToggle){
    const id=el.dataset.magicFocusToggle;
    if(el.checked)this._opts.magicFocusUse[id]=0;
@@ -650,7 +664,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(el.dataset.magicMap){
    const key=el.dataset.magicMap;
    if(!["magicFocusUse","magicFocusAcceleration","magicConversion"].includes(key))return;
-   this._opts[key][el.dataset.id]=Math.max(0,Math.trunc(el.valueAsNumber)||0);
+   this._opts[key][el.dataset.id]=Math.max(0,Math.trunc(Number(el.value))||0);
    return this.render();
   }
   if(el.dataset.magicOffense!==undefined){

@@ -278,8 +278,10 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       if(!Array.isArray(value)||value.length>24||value.some(x=>typeof x!=='string'||x.length>100))throw Error('Propriedades inválidas.');
     }else if(['description','associatedEquipment','embeddedWeapon'].includes(path)){
       if(typeof value!=='string'||value.length>5000)throw Error('Texto inválido.');
+      if(path==='associatedEquipment'&&item.system.elementalStone&&value&&value!==item.system.associatedEquipment){const support=actor.items.get(value);if(!support||support.id===item.id||support.system.kind==='focus'||support.system.ammoRole||['resource','tradeSeal'].includes(support.system.kind))throw Error('Suporte inválido.');}
       if(path==='embeddedWeapon'&&(item.system.kind!=='shield'||!['','medio','pesado'].includes(value)))throw Error('Arma cravada inválida.');
     }else if(!Number.isInteger(value)||value<0||value>100000||(path==='quantity'&&value<1))throw Error('Quantidade inválida.');
+    if(path==='quantity'&&item.system.elementalStone&&value!==1)throw Error('Cada fonte possui reserva própria.');
     const changes={['system.'+path]:value};
     if(path==='integrity.value'&&value>item.system.integrity.max)throw Error('Integridade acima do máximo.');
     if(path==='integrity.max')changes['system.integrity.value']=Math.min(value,item.system.integrity.value);

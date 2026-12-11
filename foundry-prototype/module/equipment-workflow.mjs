@@ -1,4 +1,5 @@
 import {G1_CATALOG} from './catalog.mjs';
+import {arcaneMarketRows} from './arcane-market.mjs';
 import {compatibleFoci,focusElement} from "./conjuration.mjs";
 import {equippedDie,carriedWeight,loadStatus} from './equipment-logic.mjs';
 
@@ -50,7 +51,7 @@ export function purchasePlan(actor,request){
 }
 
 export function purchaseQuote(system,inventory,request){
- const plan=purchaseItemsPlan(inventory,request);
+ const plan=purchaseItemsPlan(inventory,request,system);
  const before=carriedWeight({system,items:inventory});
  const added=carriedWeight({system,items:plan.purchased});
  const after=carriedWeight({system,items:plan.items});
@@ -65,19 +66,21 @@ export function purchaseCatalogRows(row){
  const ammo=G1_CATALOG.find(item=>item.name===row.kitAmmo);
  return container&&ammo?[row,container,ammo]:[];
 }
-export function purchasableEquipment(row){
+export function marketRows(){return [...G1_CATALOG.filter(row=>!row.legacy&&row.kind!=="focus"),...arcaneMarketRows()];}
+export function purchasableEquipment(row,system={level:1}){
  const rows=purchaseCatalogRows(row);
- return rows.length>0&&rows.every(item=>!item.legacy&&item.kind!=="focus"&&item.category!=="pendente"&&
+ return rows.length>0&&rows.every(item=>!item.legacy&&(item.kind!=="focus"||item.elementalStone===true&&(!item.soulStone||system.level>1))&&item.category!=="pendente"&&
   Number.isFinite(item.priceVT)&&item.priceVT>=0)&&rows.some(item=>item.priceVT>0);
 }
 export function catalogPrice(row){return purchaseCatalogRows(row).reduce((sum,item)=>sum+item.priceVT,0);}
 
-export function purchaseItemsPlan(inventory,request){
+export function purchaseItemsPlan(inventory,request,system={level:1}){
  if(!validOperationId(request.id))throw Error("Identificador de compra inválido.");
  const quantity=request.quantity;
  if(!Number.isInteger(quantity)||quantity<1||quantity>99)throw Error("Informe quantidade de 1 a 99.");
- const row=G1_CATALOG.find(row=>row.name===request.name);
- if(!purchasableEquipment(row))throw Error("Preço ou fabricação pendente. Item indisponível para compra.");
+ const row=marketRows().find(row=>row.name===request.name);
+ if(!purchasableEquipment(row,system))throw Error("Preço ou fabricação pendente, ou nível insuficiente. Item indisponível para compra.");
+ if(row.elementalStone&&quantity!==1)throw Error("Cada fonte possui reserva própria. Compre uma unidade por vez.");
  const unitPrice=catalogPrice(row),total=unitPrice*quantity;
  const balance=walletValue({items:inventory});
  if(total>balance)throw Error("Recursos insuficientes. A compra exige "+total+" VT e a ficha possui "+balance+" VT.");

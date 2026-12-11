@@ -1419,3 +1419,40 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-sheet .codex-magic-scene>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
 .codex-sheet .codex-magic-scene img{width:16px;height:16px;object-fit:contain}
 .codex-sheet .codex-magic-scene small{margin-left:auto;color:var(--cx-muted)}
+
+/* 0.2.1.47 — recursos, perícias e ambiente conforme a ficha web. */
+.codex-sheet .codex-session-context{grid-column:2;grid-row:1;display:grid;align-content:start;gap:8px;min-width:0}
+.codex-sheet .codex-session-context .codex-aptitude-legend{grid-column:auto;grid-row:auto}
+.codex-sheet .codex-session-context .codex-magic-scene{margin:0;padding:8px;min-width:0}
+.codex-sheet .codex-magic-scene .codex-block-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.codex-sheet .codex-magic-scene .codex-block-title button{font-size:10px;padding:4px 6px;min-height:28px}
+.codex-sheet .codex-scene-element{padding:6px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel);min-width:0}
+.codex-sheet .codex-scene-element summary{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px}
+.codex-sheet .codex-scene-element label{display:grid;gap:3px;font-size:10px;margin-top:6px;color:var(--cx-muted)}
+.codex-sheet .codex-scene-element select{width:100%;min-width:0;font-size:11px;min-height:32px}
+.codex-sheet .codex-magic-resources{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:7px}
+.codex-sheet .codex-memory-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;color:var(--cx-gold)}
+.codex-sheet .codex-mana-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:8px}
+.codex-sheet .codex-mana-card strong{font:700 12px/1.2 system-ui,sans-serif;text-transform:uppercase;color:var(--cx-gold)}
+.codex-sheet .codex-mana-card span{display:flex;align-items:center;gap:4px;font-size:11px}
+.codex-sheet .codex-mana-card img{width:17px;height:17px}
+.codex-sheet .codex-mana-card>small{flex-basis:100%;font-size:10px;color:var(--cx-muted)}
+.codex-sheet .codex-magic-techniques{margin:8px 0;padding:8px}
+.codex-sheet .codex-magic-techniques .codex-block-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 5px;padding:0;border:0}
+.codex-sheet .codex-magic-techniques .codex-session-skill-list{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.codex-sheet .codex-magic-techniques .codex-session-skill{display:flex;max-width:100%;width:auto;align-items:center;gap:5px}
+.codex-sheet .codex-magic-techniques .codex-session-skill button{min-height:34px;padding:5px 8px}
+.codex-sheet .codex-magic-techniques .codex-session-skill button[data-action="consultOwnedSkill"]:last-child{flex:none;width:30px;padding:3px;justify-content:center;border-color:transparent;background:transparent}
+.codex-sheet .codex-magic-techniques .codex-session-skill img{width:18px;height:18px}
+.codex-sheet .codex-magic-vault .codex-magic-active-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.codex-sheet .codex-magic-vault .codex-magic-chip{width:100%;min-height:40px;justify-content:flex-start;font-weight:500}
+.codex-sheet .codex-focus-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:6px;border:1px solid var(--cx-line);border-radius:6px;background:var(--cx-panel2)}
+.codex-sheet .codex-focus-line>span{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:1 1 130px;font-size:11px}
+.codex-sheet .codex-focus-line img{width:18px;height:18px}
+.codex-sheet .codex-focus-line select{max-width:100%;min-width:0;font-size:11px;min-height:32px}
+.codex-sheet .codex-focus-line label{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px}
+@container(max-width:520px){.codex-sheet .codex-session-context{order:1;width:100%}.codex-sheet .codex-scene-element select,.codex-sheet .codex-magic-techniques .codex-session-skill button,.codex-sheet .codex-focus-line select{min-height:44px}.codex-sheet .codex-magic-resources{grid-template-columns:minmax(0,1fr)}}
+
+.codex-sheet .codex-session-reference .codex-session-context{grid-template-columns:minmax(0,1fr)}
+.codex-sheet .codex-session-reference .codex-session-context>.codex-aptitude-legend{grid-column:1;grid-row:1;order:0}
+.codex-sheet .codex-session-reference .codex-session-context>.codex-magic-scene{grid-column:1;grid-row:2;order:1}

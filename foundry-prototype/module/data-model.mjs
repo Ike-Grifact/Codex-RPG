@@ -60,7 +60,7 @@ export class CodexEquipmentData extends foundry.abstract.TypeDataModel {
   ammo:new F.SchemaField({value:nn(0),max:nn(0),reload:nn(0),cartucho:t()}),
   unstable:new F.BooleanField({initial:false}),broken:new F.BooleanField({initial:false}),
   focusCharges:new F.NumberField({integer:true,min:0,nullable:true,initial:null}),
-  element:t(),catalogId:t(),associatedEquipment:t(),embeddedWeapon:t(),packSize:nn(0),storageCapacity:nn(0)
+  elementalStone:new F.BooleanField({initial:false}),soulStone:new F.BooleanField({initial:false}),element:t(),catalogId:t(),associatedEquipment:t(),embeddedWeapon:t(),packSize:nn(0),storageCapacity:nn(0)
  };}
 }
 export class CodexSkillData extends foundry.abstract.TypeDataModel {

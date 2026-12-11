@@ -1,5 +1,5 @@
 import {activeElementChoices,activeElements,elementalMemoryCapacity,magicElementLimit,focusMatchesElement,focusManaState,manifestationsFor,manaState,planConjuration} from "./conjuration.mjs";
-import {sceneMagicConditions} from "./magic-environment.mjs";
+import {sceneMagicConditions,environmentView} from "./magic-environment.mjs";
 import {iconPath} from "./iconography.mjs";
 import {hasSkill} from "./races.mjs";
 import {canUseTechnique} from "./techniques.mjs";
@@ -16,7 +16,7 @@ export function magicMemory(system,{editable=true,options={},scene}={}){
   .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
  return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity,used,grade:system.attributes?.inteligencia??0,overCapacity:used>capacity,
   active:elements.filter(row=>row.active).map(row=>({...row,selected:options.mode==="conjuracao"&&options.magicElement===row.id})),
-  environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,condition:sceneMagicConditions(scene)[row.id]?.label})),
+  environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,...environmentView(scene,row.id)})),
   choices:elements.map(row=>({...row,disabled:row.base||!editable||!elements.some(x=>x.base)||!row.eligible||!row.active&&used>=capacity})),mana:manaState(system),hasDomain:elements.some(row=>row.active),
   records:(system.concentrations??[]).filter(record=>record.state!=="rolling")
    .map(record=>({...record,sustained:record.state==="active"}))};
@@ -49,8 +49,11 @@ export function composerView(actor,options,scene){
  const foci=actor.items.filter(item=>item.system.kind==="focus"&&!item.system.broken&&
   (Object.hasOwn(options.magicFocusUse,item.id)||relevant.some(element=>focusMatchesElement(item,element)))).map(item=>{
    const id=item.id;
-   return {id,name:item.name,...focusManaState(actor,item),selected:Object.hasOwn(options.magicFocusUse,id),
-    amount:options.magicFocusUse[id],accelerate:options.magicFocusAcceleration[id],equipped:item.system.equipped};
+   const state=focusManaState(actor,item),amount=options.magicFocusUse[id]??-1,accelerate=options.magicFocusAcceleration[id]??0;
+    const select=(values,current,label)=>values.map(value=>({value,label:label(value),selected:value===current}));
+    return {id,name:item.name,...state,selected:amount>=0,amount,accelerate,equipped:item.system.equipped,
+     investmentOptions:select([-1,...Array.from({length:state.available+1},(_,i)=>i)],amount,n=>n<0?"Não usar":n===0?"Só fonte (0 carga)":n+" carga(s) investida(s)"),
+     accelerationOptions:select(Array.from({length:Math.max(0,Math.min(amount,state.available))+1},(_,i)=>i),accelerate,String),hasInvestment:amount>0,icon:iconFor(selected?.id)};
   });
  return {...plan,available:manaState(actor.system),elements:elements.map(row=>({...row,selected:row.id===selected?.id,
    environment:environment[row.id]?.label})),

@@ -146,7 +146,7 @@ function webItem(raw) {
       load:Number.isFinite(raw.load)?number(raw.load,0,100):catalog?.load??null,hands:integer(raw.hands??catalog?.hands??0,0,2),
       position:raw.position==="quick"?"quick":"",ammoRole,ammoFamily,ammoMix,
       ammoTypes:projectileTypes(ammoFamily),ammoLotWeight:catalog?.ammoLotWeight??null,
-      associatedEquipment:text(raw.associatedEquipment),embeddedWeapon:text(raw.embeddedWeapon),
+      elementalStone:kind==="focus"&&raw.elementalStone===true,soulStone:kind==="focus"&&raw.soulStone===true,associatedEquipment:text(raw.focusSupportId||raw.associatedEquipment),embeddedWeapon:text(raw.embeddedWeapon),
       kind, grade: integer(raw.grade, 1, 7), quantity: integer(raw.qty, 1, 99),
       weight: (Object.hasOwn(weights, raw.weight) ? weights[raw.weight] : weights.leve) * (properties.includes("Muito Leve") ? .5 : 1),
       category: Object.values(categories).includes(category) ? category : className,

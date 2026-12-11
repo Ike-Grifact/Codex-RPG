@@ -1,7 +1,7 @@
-import {G1_CATALOG} from './catalog.mjs';
+import {focusManaState} from './conjuration.mjs';
 import {equipmentFamily,equipmentWeight,equipmentGroupName,equipmentWeightName,equipmentMatches,EQUIPMENT_FAMILIES,EQUIPMENT_WEIGHT_OPTIONS} from './equipment-catalog.mjs';
 import {equippedDie,effectiveWeaponRange,itemLoad,equipmentHands} from './equipment-logic.mjs';
-import {walletValue,isTradeResource,RESOURCE_NAMES,purchasableEquipment,catalogPrice} from './equipment-workflow.mjs';
+import {walletValue,isTradeResource,RESOURCE_NAMES,purchasableEquipment,catalogPrice,marketRows} from './equipment-workflow.mjs';
 import {dieSvg} from './dice-icons.mjs';
 import {equipmentIconId,iconMarkup} from './iconography.mjs';
 import {projectileCount,projectileStock,projectileStorage,storedProjectiles} from './projectile-ammo.mjs';
@@ -31,9 +31,9 @@ export function equipmentView(actor,filters){
  const resources=Object.entries(RESOURCE_NAMES).map(([id,name])=>({id,name,quantity:quantities.get(name)}));
  const shortcutIds=new Set(actor.getFlag?.('codex-rpg-foundry','attackShortcuts')??[]);
  const options=(rows,value)=>rows.map(([id,label])=>({id,label,selected:id===value}));
- const shop=G1_CATALOG.filter(row=>equipmentMatches(row,filters.shopFamily,filters.shopWeight)).map(row=>({
-  ...rowView(row.name,row,row.name),canBuy:purchasableEquipment(row),
-  price:purchasableEquipment(row)?catalogPrice(row):'Indisponível',canAfford:purchasableEquipment(row)&&catalogPrice(row)<=balance}));
+ const shop=marketRows().filter(row=>equipmentMatches(row,filters.shopFamily,filters.shopWeight)).sort((a,b)=>(Number.isFinite(a.priceVT)?catalogPrice(a):Infinity)-(Number.isFinite(b.priceVT)?catalogPrice(b):Infinity)||a.name.localeCompare(b.name,"pt-BR")).map(row=>({
+  ...rowView(row.name,row,row.name),canBuy:purchasableEquipment(row,actor.system),
+  price:Number.isFinite(row.priceVT)?catalogPrice(row):"Indisponível",canAfford:purchasableEquipment(row,actor.system)&&catalogPrice(row)<=balance}));
  const inventory=items.filter(i=>equipmentMatches({name:i.name,...i.system},filters.family,filters.weight));
  inventory.sort((a,b)=>{
   const family=i=>EQUIPMENT_FAMILIES.findIndex(([id])=>id===equipmentFamily({name:i.name,...i.system}));
@@ -49,6 +49,8 @@ export function equipmentView(actor,filters){
    quick:storage.quick,types:mix?Object.entries(mix).filter(([,count])=>count>0).map(([type,count])=>count+" "+type).join(" · "):"",
   }:null;
   const result={...row,load:itemLoad(item,actor.system),hands:equipmentHands(item),embeddedMedium:s.embeddedWeapon==='medio',embeddedHeavy:s.embeddedWeapon==='pesado',groupTitle:group!==previous?group:null,range:effectiveWeaponRange(actor.system,s)||s.range,
+   isFocus:s.kind==="focus",focus:s.kind==="focus"?focusManaState(actor,item):null,
+   supportOptions:s.elementalStone?[{id:"",name:"Pedra avulsa",selected:!s.associatedEquipment},...items.filter(other=>other.id!==item.id&&other.system.kind!=="focus"&&!other.system.ammoRole&&!['resource','tradeSeal'].includes(other.system.kind)).map(other=>({id:other.id,name:other.name,selected:other.id===s.associatedEquipment})),...(s.associatedEquipment&&!items.some(other=>other.id===s.associatedEquipment)?[{id:s.associatedEquipment,name:"Vínculo anterior: "+s.associatedEquipment,selected:true}]:[])]:null,
    canShortcut:['weapon','firearm'].includes(s.kind),hasShortcut:shortcutIds.has(item.id),projectiles,
    enabledDie:equippedDie(actor,item,s.kind==='focus'?'conjuracao':'armas')};
   previous=group;

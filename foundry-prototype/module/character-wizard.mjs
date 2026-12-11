@@ -2,8 +2,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,sourceDice,xpLedger,maxCourage} f
 import {advancementPlan} from "./advancement.mjs";
 import {RACES,RUNE_ELEMENTS,allOwnedSkills,costOrigin,gradeXPTable,raceGroup,raceGroups,raceHeritageRows,raceName,racialOrigin,skillNameFor,isRuna} from "./races.mjs";
 import {heritageCardsMarkup} from "./race-heritages.mjs";
-import {G1_CATALOG} from "./catalog.mjs";
-import {RESOURCE_NAMES,STARTING_VT,startingResources,purchasableEquipment,purchaseQuote,catalogPrice} from "./equipment-workflow.mjs";
+import {RESOURCE_NAMES,STARTING_VT,startingResources,purchasableEquipment,purchaseQuote,catalogPrice,marketRows} from "./equipment-workflow.mjs";
 import {carriedWeight,loadStatus,armorFits} from "./equipment-logic.mjs";
 import {loadCaption,renderPurchasePreview,confirmPurchase} from "./trade-ui.mjs";
 import {standardMovement} from "./movement.mjs";
@@ -111,7 +110,7 @@ export class CodexCharacterWizard extends foundry.applications.api.HandlebarsApp
    choices:choices.map(group=>({...group,starterGroup:group.id==="attribute"?"attribute":"training"})),
    plan:plan.ok?plan:null,resources:resourceRows.map(([id,label])=>({id,label,qty:this.draft.allocation?.[id]??0})),
    payment:optionRows(resourceRows,this.draft.preferredResource),startingVT:STARTING_VT,hasAllocation:Boolean(this.draft.allocation),
-   catalog:G1_CATALOG.filter(purchasableEquipment).map(row=>({name:row.name,cost:catalogPrice(row)})),
+   catalog:marketRows().filter(row=>purchasableEquipment(row,system)).map(row=>({name:row.name,cost:catalogPrice(row)})),
    purchases:inventory.purchases.map((item,index)=>({index,name:item.name,quantity:item.system.quantity,
     icon:iconMarkup(equipmentIconId({name:item.name,...item.system})),equipped:item.system.equipped,
     cannotEquip:item.system.kind==="armor"&&!armorFits(system,item)})),

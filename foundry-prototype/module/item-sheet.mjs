@@ -96,7 +96,7 @@ export class CodexEquipmentSheet extends foundry.applications.api.HandlebarsAppl
    if(["system.grade","system.quantity","system.integrity.value","system.integrity.max","system.weight","system.die","system.range","system.priceVT","system.ammo.value","system.ammo.max","system.ammo.reload","system.durability.value","system.durability.max"].includes(path)){
      val=Math.max(0,Number(val)||0);
      if(path==="system.grade")val=Math.min(7,Math.floor(val));
-     if(path==="system.quantity")val=Math.max(1,Math.floor(val));
+     if(path==="system.quantity")val=this.item.system.elementalStone?1:Math.max(1,Math.floor(val));
      if(path.includes("integrity"))val=Math.floor(val);
    }
    if(path==="system.properties")val=String(val).split(",").map(x=>x.trim()).filter(Boolean);
