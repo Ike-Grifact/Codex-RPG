@@ -309,7 +309,7 @@ export function resolveRoll(rolled,selectedIds,options={}){
  const rawDamage=e+(fulminante||fullPavorDamage?p:Math.floor(p/2)),damage=success?rawDamage*(critical===4?2:1):0;
  const refund=critical?(critical>=3?2:1):0;
  return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs-magicMixA,
-  reached,de,success,outcome,damage,critical,criticalRefundCourage:monster||hostile?0:refund,
+  reached,de,success,outcome,damage,cancelableP:Math.max(0,pBefore-cancelP),critical,criticalRefundCourage:monster||hostile?0:refund,
   criticalRefundPP:0,monsterCriticalPavor:!animal&&(monster||hostile)?(version<8?2:1)*refund:0,
   freeCharacteristics:success&&critical?1:0,selected:kept};
 }

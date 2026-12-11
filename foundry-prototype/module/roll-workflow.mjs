@@ -1,5 +1,6 @@
 import { rollNamespace as NS, pendingRollEntry, pendingRollFor, preparePendingRoll, resolvePendingRoll, keepForActor, alternativesFor, rollResult, publicRollResult, castingFor } from "./roll-resolution.mjs";
 
+import {symbolStep,symbolBudget} from "./roll-ui-budget.mjs";
 import {lookupTarget, readDefense, sealDefense} from "./roll-targets.mjs";
 
 import {xpLedger} from "./rules.mjs";
@@ -423,6 +424,12 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     selected = [...ids];
     Object.assign(config, {cancelP: 0, convertPairs: 0, passAllyId: ""});
     if(pending.version>=9)Object.assign(config,{secondCharacteristic:"",thirdCharacteristic:""});
+  } else if(request.action === "symbolStep"){
+    if(keepConfirmed!==true)throw Error("Confirme os dados mantidos primeiro.");
+    const result=rollResult(actor,pending,await readDefense(game,pending));
+    const next=symbolStep(config,result,request.key,request.delta);
+    if(next===null)throw Error("Distribuição de Antecipar indisponível.");
+    config[request.key]=next;
   } else if (request.action === "option" && options.includes(request.key)) {
     const {key, value} = request;
     if(keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
@@ -430,10 +437,16 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       throw Error("Declare a característica principal antes de rolar.");
     if (["cancelP", "convertPairs"].includes(key)) {
       if (!Number.isSafeInteger(value) || value < 0 || value > 100) throw Error("Quantidade de Antecipar inválida.");
+      if(keepConfirmed===true&&pending.version>=9)throw Error("Use os contadores de Antecipar.");
     } else if(key==="piercingBlocked"){
       if(!user.isGM||typeof value!=="boolean")throw Error("O Narrador confirma o bloqueio da propriedade.");
     } else if (typeof value !== "string" || value.length > 200) throw Error("Opção inválida.");
     if (key === "activationPayment" && value!=="courage") throw Error("A ativação usa Coragem. PP foi revogado.");
+    if(keepConfirmed===true&&key==="passAllyId"&&value){
+      const combat=game.combats.get(config.combatId),ally=combat?.combatants.get(value);
+      const result=rollResult(actor,pending,await readDefense(game,pending));
+      if(!combat?.started||!ally?.actor||ally.actor.uuid===actor.uuid||ally.actor.uuid===config.targetActorUuid||!symbolBudget(config,result).canPass)throw Error("Escolha um aliado e reserve 1 Antecipar.");
+    }
     config[key] = value;
     if (key === "characteristic") config.secondCharacteristic = "";
     if (key === "characteristic"||key==="secondCharacteristic") config.thirdCharacteristic="";

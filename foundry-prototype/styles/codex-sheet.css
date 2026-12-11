@@ -1477,3 +1477,42 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-market-root .codex-market-category-icon{display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px}
 .codex-market-root .codex-market-category-icon img{display:block;width:24px;height:24px;object-fit:contain}
 .codex-market-root .codex-market-sections button>span:last-child{min-width:0;max-width:100%;text-align:center}
+
+/* Rolador compacto: áreas independentes e runas do atlas. */
+.codex-roll-surface .codex-prep-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.codex-roll-surface .codex-prep-summary .codex-courage-budget{display:flex;align-items:center;gap:4px;padding:4px 6px;margin:0}
+.codex-prep-summary img{width:18px;height:18px;border:0}
+.codex-roll-details{margin:6px 0;border:1px solid var(--cx-line);border-radius:7px;padding:6px 8px}
+.codex-roll-details summary{cursor:pointer;font-size:12px;color:var(--cx-gold)}
+.codex-roll-details[open]>summary{margin-bottom:8px}
+.codex-compact-condition{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
+.codex-compact-condition select{flex:1;min-width:0}
+.codex-roll-surface .codex-compact-pool{display:grid;gap:6px;padding:8px}
+.codex-pool-strip{display:flex;flex-wrap:wrap;gap:4px}
+.codex-roll-surface .codex-pool-strip .codex-pool-die{padding:4px;min-width:0;max-width:100%;margin:0}
+.codex-elevate.is-elevating{outline:1px solid var(--cx-gold);border-color:var(--cx-gold)}
+.codex-elevate.is-elevating small:after{content:" · +1G"}
+.codex-compact-invest{margin:6px 0}
+.codex-resolution-rune{display:inline-block;width:1.2em;height:1.2em;background:currentColor;mask-size:contain;mask-position:center;mask-repeat:no-repeat;vertical-align:middle}
+.rune-de{color:var(--cx-A);mask-image:url("../assets/icons/codex/status-de.svg")}
+.rune-e{color:var(--cx-E);mask-image:url("../assets/icons/codex/status-exito.svg")}
+.rune-a{color:var(--cx-A);mask-image:url("../assets/icons/codex/status-antecipar.svg")}
+.rune-t{color:var(--cx-P);mask-image:url("../assets/icons/codex/status-pavor.svg")}
+.codex-rune-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.codex-rune-stats>div{display:grid;gap:4px;padding:7px;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-bg)}
+.codex-rune-stats small{font-size:11px;display:flex;align-items:center;gap:4px}
+.codex-rune-stats b{font-size:20px;line-height:1.15}
+.codex-symbol-grid{display:grid;grid-template-columns:1fr;gap:6px;margin:7px 0}
+.codex-symbol-control,.codex-symbol-ally{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;border:1px solid var(--cx-line);border-radius:7px;min-width:0;background:var(--cx-bg)}
+.codex-symbol-control>div:first-child{display:grid;gap:3px;font-size:12px}
+.codex-symbol-control small{font-size:12px;color:var(--cx-muted)}
+.codex-symbol-counter{display:flex;align-items:center;gap:5px;flex:none}
+.codex-symbol-counter button{width:30px;min-width:30px;height:30px;min-height:30px;padding:0;font-size:17px}
+.codex-symbol-counter output{min-width:20px;text-align:center;font-weight:bold;font-variant-numeric:tabular-nums}
+.codex-symbol-counter button:disabled{opacity:.4;cursor:not-allowed}
+.codex-symbol-ally select{flex:1;min-width:0}
+.codex-roll-surface .codex-actions.codex-roll-footer{justify-content:flex-end;gap:6px;margin-top:8px}
+.codex-roll-surface .codex-roll-footer button{flex:0 0 auto;width:auto;min-width:0;padding:6px 10px;min-height:32px;font-size:12px}
+.codex-roll-surface[data-roll-mobile] .codex-symbol-counter button{width:44px;min-width:44px;height:44px}
+.codex-roll-surface[data-roll-mobile] .codex-rune-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.codex-roll-surface[data-roll-mobile] .codex-roll-footer button{min-height:44px}

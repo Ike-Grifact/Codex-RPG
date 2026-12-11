@@ -3,6 +3,7 @@ import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
  loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
+import {symbolBudget} from "./roll-ui-budget.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
 import {equippedDie,equippedArmor,defenseDisplay,effectiveWeaponRange,carriedWeight,armorWeightLabel,loadStatus,itemLoad,firearmPlan} from "./equipment-logic.mjs";
@@ -177,7 +178,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
  adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
- confirmKept:CodexCharacterSheet.confirmKept,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,applyComparison:CodexCharacterSheet.applyComparison,
+ confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,applyComparison:CodexCharacterSheet.applyComparison,
  purchaseStarter:CodexCharacterSheet.purchaseStarter,finalizeRoll:CodexCharacterSheet.finalizeRoll,
  addEquipment:CodexCharacterSheet.addEquipment,openEquipment:CodexCharacterSheet.openEquipment,
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
@@ -433,6 +434,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    if(combined?.errors.length)plan.errors.push(...combined.errors);
    if(targetError)plan.errors.push(targetError);
    plan.ok=plan.errors.length===0;
+   const stepOptions=[d.base,d.second,d.complement].filter(source=>source&&canElevateSource(s,source)&&(!casting||source===d.second)).map(source=>source.group+"."+source.key);
+   const projectedCost=cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0);
    ctx.codex.prepare={
     fixedSources:this._opts.lightHands,baseName:sourceLabel(d.base.group,d.base.key,s),secondName:sourceLabel(d.second.group,d.second.key,s),stealthAvailable,stealthAttack:this._opts.stealthAttack,potionAvailable,potionResearch:this._opts.potionResearch,
     asuraAvailable,asuraOptions:rawPlan.pool.map(x=>({id:x.id,label:sourceLabel(x.group,x.key,s)+" · d"+x.sides,selected:x.id===this._opts.asuraDieId})),
@@ -464,7 +467,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
       .map(i=>({id:i.id,name:i.name,selected:i.id===this._opts.equipmentId})),
     targetName:target?.name??"",targetDE:target?.de??"Reservada",hasTarget:Boolean(target),inCombat:!!game.combat?.started,
     canExecute:plan.ok&&!targetError&&actor.isOwner&&!actor.getFlag(NS,"creationPending"),errors:plan.errors,
-    pool:plan.pool.map(x=>({sides:x.sides,label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),icon:dieSvg(x.sides)})),
+    pool:plan.pool.map(x=>{const id=x.group+"."+x.key,active=this._opts.step&&this._opts.stepDieId===id;return {sides:x.sides,label:sourceLabel(x.group,x.key,s),icon:dieSvg(x.sides),sourceId:id,elevating:active,canElevate:stepOptions.includes(id)&&!this._busy&&(active||this._opts.step||projectedCost<Math.min(available,usesLocal(actor)?available:5))};}),
     effectiveRange:die&&this._opts.mode==="armas"?effectiveWeaponRange(s,item.system):0,
     courageReserved:cost+(martial?.declaration.prepaidCost??0)+(projectile?.prepaidCost??0),
     courageBudget:usesLocal(actor)?available:Math.max(0,Math.min(available,5)),
@@ -498,11 +501,13 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const extra=p.options.freeExtraKeep?0:Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7));
    const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.modern?0:p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
     unpaidFulminante(p.options)+Number(Boolean(p.options.companionHelp))+extra;
+   const symbols=symbolBudget(p.options,summary);
+   const targetOptions=(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id,disabled:!symbols.canPass||this._busy||!actor.isOwner}))??[];
    ctx.codex.pending={
     dice:p.dice.map(x=>({...x,icon:dieSvg(x.sides),label:sourceLabel(x.group,x.key,s)+(x.elevated?" · Elevação":x.reinforced?" · Reforço legado":""),
       selected:p.selected.includes(x.id),symbolsText:markerText(symbolsFor(x)),symbolsHTML:markerHTML(x),maximum:isMaximumFace(x,p.version??7)})),
-    selectedCount:p.selected.length,keepConfirmed:p.keepConfirmed===true,canConfirmKept:!this._busy&&actor.isOwner&&p.selected.length>0,canFinalize:!this._busy&&actor.isOwner&&(p.publication||p.keepConfirmed===true&&summary?.ok),summary,errors:summary?.errors||[],
-    publishing:!!p.publication,targetOptions:(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id}))??[],
+    selectedCount:p.selected.length,keepConfirmed:p.keepConfirmed===true,canConfirmKept:!this._busy&&actor.isOwner&&p.selected.length>0,canFinalize:!this._busy&&actor.isOwner&&(p.publication||p.keepConfirmed===true&&summary?.ok&&(!p.options.passAllyId||summary.aRemaining>=1&&targetOptions.some(row=>row.selected))),summary,errors:summary?.errors||[],
+    publishing:!!p.publication,targetOptions,symbols:{...symbols,rows:symbols.rows.map(row=>({...row,canPlus:row.canPlus&&!this._busy&&actor.isOwner,canMinus:row.canMinus&&!this._busy&&actor.isOwner}))},
     de:p.options.privateDefense?"Reservada":p.options.de,formula:p.formula,targetName:p.options.targetName||"",hasTarget:!!p.options.targetName,
     critical:summary?.critical||0,
     properties:propertyNames.map(name=>({name,selected:p.options.characteristic===name,selectedSecond:p.options.secondCharacteristic===name,selectedThird:p.options.thirdCharacteristic===name})),
@@ -1015,6 +1020,20 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    window:{title:"Descartar rolagem"},content:"As faces serão descartadas. A Coragem já paga pelo reforço e pelas ativações declaradas permanece gasta.",rejectClose:false
   });
   if(accepted)await this._request({action:"discard",id:pending.id});
+ }
+ static symbolStep(_event,target){
+  const p=this._pending;
+  if(!p?.keepConfirmed||p.publication||this._busy)return;
+  return this._request({action:"symbolStep",id:p.id,key:target.dataset.key,delta:Number(target.dataset.delta)});
+ }
+ static elevateSource(_event,target){
+  if(this._pending||this._editing||this._busy||!this.actor.isOwner)return;
+  const id=target.dataset.source;
+  const source=[this._draft.base,this._draft.second,this._draft.complement].find(x=>x&&x.group+"."+x.key===id);
+  if(!source||!canElevateSource(this.actor.system,source)||this._opts.mode==="conjuracao"&&!eq(source,this._draft.second))return;
+  const selected=this._opts.step&&this._opts.stepDieId===id;
+  this._opts.step=!selected;this._opts.stepDieId=selected?"":id;
+  return this.render();
  }
  static confirmKept(){
   const p=this._pending;if(p&&!p.publication&&p.selected.length)return this._request({action:"confirmKept",id:p.id});
