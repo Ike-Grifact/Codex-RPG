@@ -514,7 +514,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const mastery=canUseTechnique(s,weaponMastery(item));
    const extra=retentionCharge(p.options,Math.max(0,p.selected.length-keepForActor(actor,0,p.version??7)));
    const pendingCost=healthCost(actor,p.options.health)+(p.options.magic?.modern?0:p.options.magic?.courage??0)+Number(Boolean(p.options.asura))+
-    unpaidFulminante(p.options)+Number(Boolean(p.options.companionHelp))+extra;
+    unpaidFulminante(p.options)+Number(Boolean(p.options.companionHelp))+extra+Number(Boolean(p.options.step&&!p.options.stepPaid&&p.options.retentionDeclared));
    const symbols=symbolBudget(p.options,summary);
    const targetOptions=(p.options.combatId?game.combats.get(p.options.combatId):null)?.combatants.filter(c=>c.actor&&c.actor.uuid!==actor.uuid&&c.actor.uuid!==p.options.targetActorUuid).map(c=>({id:c.id,name:c.name,selected:p.options.passAllyId===c.id,disabled:!symbols.canPass||this._busy||!actor.isOwner}))??[];
    ctx.codex.pending={

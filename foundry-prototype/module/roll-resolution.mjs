@@ -62,6 +62,7 @@ export async function preparePendingRoll(actor, request, user, game) {
   const freeExtraKeep=Boolean(asura&&!system.monsterRules);
   const extraKeep = freeExtraKeep ? 1 : system.animalRules ? 0 : Math.max(0, Math.min(system.monsterRules ? (system.threatGrade>=6?4:2) : 1, Math.trunc(Number(input.extraKeep)) || 0));
   const retentionDeclared=actor.type==="character";
+  const stepPaid=step&&(!retentionDeclared||mode!=="normal");
   const retentionPaid=retentionDeclared&&mode!=="normal"&&!freeExtraKeep?extraKeep:0;
   const health = system.life ? healthByLife(system,system.life.value) : null;
   if(health?.id==="morto")throw Error("Vida zero: o personagem não pode agir.");
@@ -113,7 +114,7 @@ export async function preparePendingRoll(actor, request, user, game) {
     formula, dice, selected: [], ...(request.twoStage===true?{keepConfirmed:false}:{}), options: {
       health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,retentionDeclared,retentionPaid,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
       companionSpecies:companionHelp?system.companion.species:"",
-      stepPaid: step, fulminantePaid:Boolean(fulminante), activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
+      stepPaid, fulminantePaid:Boolean(fulminante), activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
       weightEnabled:false,martial:martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
       concealed:Boolean(actionType&&target?.concealed),occultStealth:Number(situation!=="superior"&&[selection.base,selection.second,selection.complement]
         .some(source=>source?.group==="practice"&&source.key==="furtividade"))*concentrationStealthBonus(system),
@@ -122,7 +123,7 @@ export async function preparePendingRoll(actor, request, user, game) {
       cancelP: 0, convertPairs: 0, characteristic: martial?.declaration?.primary??"", secondCharacteristic: "", activationPayment: "courage",
     },
   };
-  const changes=spendActionResource(actor,Number(step)+(magic?.courage??0)+declaredCost+paidFulminante(pending.options)+retentionPaid,combat);
+  const changes=spendActionResource(actor,Number(stepPaid)+(magic?.courage??0)+declaredCost+paidFulminante(pending.options)+retentionPaid,combat);
   if(magic?.spent)changes["system.manaSpent"]=(system.manaSpent??0)+magic.spent;
   if(magic?.concentrate)changes["system.concentrations"]=[...(system.concentrations??[]),{
     id:pending.id,state:"rolling",elements:magic.elements,primordial:magic.heldPrimordial,foci:magic.heldFoci
@@ -146,9 +147,9 @@ export async function preparePendingRoll(actor, request, user, game) {
 function optionsFor(actor, options,version) {
   const s = actor.system;
   return {
-    ...options, freeExtraKeep: options.freeExtraKeep||Boolean(options.retentionPaid), step: options.step && !options.stepPaid, level: keepLevel(actor,version),version:version??7,
+    ...options, freeExtraKeep: options.freeExtraKeep||Boolean(options.retentionDeclared), step: options.step && !options.stepPaid, level: keepLevel(actor,version),version:version??7,
     courage: version>=7?(s[actionResource(actor)]??0)-healthCost(actor,options.health)-
-      (options.magic?.modern?0:options.magic?.courage??0)-Number(Boolean(options.asura))-unpaidFulminante(options)-Number(Boolean(options.companionHelp)):
+      (options.magic?.modern?0:options.magic?.courage??0)-Number(Boolean(options.asura))-unpaidFulminante(options)-Number(Boolean(options.companionHelp))-(options.retentionDeclared?retentionCharge(options,0):0):
       s.courage-(options.health?.coragem??0)-(options.magic?.courage??0)-Number(Boolean(options.asura)),
     criticalWeapon:options.martial?.passives??[],legacyNoisy:!(version>=7),magicMixA:Number(options.magic?.grade===4&&!options.magic?.modern),
     bonusP:(options.firearmPavor??0)+(options.magic?.shadowBonus??0),magicBonusA:Number(Boolean(options.magic?.magicAnticipateBonus)&&options.situation!=="advantage")-Number(Boolean(options.magic?.environmentalPenalty)&&options.situation!=="disadvantage"),
@@ -185,7 +186,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   let pavor = (o.activationCost ?? costToActivate(actor, game.combat?.started)) + (usedLocalBefore91(actor) ? extra : 0);
   if(currentRules){
     const cost=healthCost(actor,o.health)+(o.magic?.modern?0:o.magic?.courage??0)+Number(Boolean(o.asura))+
-      unpaidFulminante(o)+Number(Boolean(o.companionHelp))+extra;
+      unpaidFulminante(o)+Number(Boolean(o.companionHelp))+extra+Number(Boolean(o.step&&!o.stepPaid&&o.retentionDeclared));
     courage=usesLocal(actor)?0:cost;
     pavor=usesLocal(actor)?cost:0;
   }

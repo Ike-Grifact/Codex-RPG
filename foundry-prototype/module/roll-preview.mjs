@@ -14,5 +14,5 @@ export function compactRollGroups(pool, baseline, candidates, selectedId) {
  });
 }
 export function retentionCharge(options, actualExtra){
- return options.freeExtraKeep?0:options.retentionDeclared?Math.max(0,Number(options.extraKeep)||0)-Number(options.retentionPaid||0):actualExtra;
+ return options.freeExtraKeep?0:options.retentionDeclared?Math.max(0,(Number(options.extraKeep)||0)-Number(options.retentionPaid||0)):actualExtra;
 }
