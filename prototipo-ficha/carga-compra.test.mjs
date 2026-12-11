@@ -1,14 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
 
 const app=readFileSync(new URL("./app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
 const start=app.indexOf("function capacity(){");
 const end=app.indexOf("function loadBlocksMarkup(){",start);
 assert.ok(start>0&&end>start,"Funções de capacidade e prévia não encontradas");
-const fragment=app.slice(start,end);
-const catalog=JSON.parse(readFileSync(new URL("./catalog.js",import.meta.url),"utf8").match(/=\s*(\[[\s\S]*\]);?\s*$/)[1]);
+const fragment=app.match(/const BASIC_PACK_ID=[^\n]+;/)[0]+"\n"+app.slice(start,end);
+const catalogSource=readFileSync(new URL("./catalog.js",import.meta.url),"utf8");
+const catalogContext={window:{}};
+runInNewContext(catalogSource,catalogContext);
+const catalog=JSON.parse(JSON.stringify(catalogContext.window.CODEX_G1_CATALOG));
 const ammoHelpers=app.slice(app.indexOf("function ammoTypesFor("),app.indexOf("function chooseAmmoMix("));
 const purchaseHelpers=app.slice(app.indexOf("function catalogPurchaseRows("),app.indexOf("function refillAmmo("));
 const WEIGHTS=new Function(app.match(/const WEIGHTS=\{[^\n]+\};/)[0]+"return WEIGHTS;")();

@@ -78,7 +78,8 @@ test("Envio do NPC transporta inventário, Integridade e equipamento",()=>{
  const itemLoadSrc=npcSrc.slice(npcSrc.indexOf("function itemLoad("),npcSrc.indexOf("function loadUsed("));
  const helperStart=npcSrc.indexOf("function itemHands("),helperEnd=npcSrc.indexOf("function canHoldItem(",helperStart);
  assert.ok(helperStart>=0&&helperEnd>helperStart);
- const transfer=new Function("state",weightsSrc+"\n"+legacySrc+"\n"+itemLoadSrc+"\n"+npcSrc.slice(helperStart,helperEnd)+npcSrc.slice(begin,end+2)+";return npcConflictItems;")(mockState);
+ const packIdSrc=npcSrc.match(/const BASIC_PACK_ID=[^\n]+;/)[0];
+ const transfer=new Function("state",packIdSrc+"\n"+weightsSrc+"\n"+legacySrc+"\n"+itemLoadSrc+"\n"+npcSrc.slice(helperStart,helperEnd)+npcSrc.slice(begin,end+2)+";return npcConflictItems;")(mockState);
  const exported=transfer();
  assert.equal(exported.length,2);
  assert.deepEqual(exported.map(x=>x.load),[2,1]);

@@ -54,25 +54,24 @@ test("Compra automática de Golpe Furtivo inclui Disciplina 2 e Furtividade 2, c
  assert.equal(JSON.stringify(t),before,"Simulação não pode alterar a ficha antes da confirmação");
 });
 
-test("Pacote de Foco no Lucker Puro custa só os graus faltantes e registra aquisição",()=>{
+test("Pacote de Domínio Mágico no Lucker Puro cobra somente Disciplina e a Perícia",()=>{
  const t=blank("humanoide");t.race="lucker_puro";t.pureElement="fogo";
  t.attributes.inteligencia=1;t.attributes.destreza=1;
  const initial=ledger(t),purchase=plan(t,"criar-item-foco-magia");
  assert.ok(purchase);
- assert.equal(purchase.cost,4,"Disciplina 1 (2 XP) + Artesão 1 (2 XP), Foco 0 XP");
+ assert.equal(purchase.cost,3,"Disciplina 1 (2 XP) + Domínio Mágico (1 XP)");
  assert.equal(purchase.state.practices.armas_conjuracao,1);
- assert.equal(purchase.state.practices.artesao,1);
+ assert.equal(purchase.state.practices.artesao||0,0);
  assert.ok(purchase.state.skills.includes("criar-item-foco-magia"));
- assert.equal(ledger(purchase.state).skills,0);
+ assert.equal(ledger(purchase.state).skills,1);
  assert.equal(plan(purchase.state,"criar-item-foco-magia"),null,"Não compra duas vezes");
  assert.equal(ledger(t).spent,initial.spent,"Simulação não cobra antes de confirmar");
- const spent=t.practices; // Compra exclusivamente gratuita após os três graus.
- t.practices={...spent,armas_conjuracao:1,artesao:1};
- const free=plan(t,"criar-item-foco-magia");
- assert.equal(free.cost,0);
- assert.equal(free.state.skills.includes("criar-item-foco-magia"),true);
- assert.equal(plan(blank("humanoide"),"criar-item-foco-magia").cost,6,
-  "Origem humana comum continua pagando 1 XP da Perícia e os três graus");
+ t.practices={...t.practices,armas_conjuracao:1};
+ const purchaseOnly=plan(t,"criar-item-foco-magia");
+ assert.equal(purchaseOnly.cost,1);
+ assert.equal(purchaseOnly.state.skills.includes("criar-item-foco-magia"),true);
+ assert.equal(plan(blank("humanoide"),"criar-item-foco-magia").cost,4,
+  "Humano paga Disciplina 1 (2 XP), Inteligência 1 (1 XP) e Domínio Mágico (1 XP)");
 });
 
 test("12 Perícias Avançadas requerem Grau 3, preservando custos, extras e compras conjuntas",()=>{
@@ -120,7 +119,7 @@ test("Custo PENDENTE, elementos internos e requisitos inviáveis nunca recebem X
  assert.equal(plan(t,"maos-leves"),null,"Custo completo de Mãos Leves não cabe em 15 XP");
 });
 
-test("Especializações em Armas compráveis custam 1 XP, pedem atributos e não exigem Perícia de peso para aquisição",()=>{
+test("Especializações corpo a corpo custam 1 XP e exigem atributos e Perícia de peso na aquisição",()=>{
  const known=[
   ["maestria-adagas",{agilidade:2,destreza:2}],
   ["maestria-espadas",{forca:2,destreza:2}],
@@ -135,22 +134,27 @@ test("Especializações em Armas compráveis custam 1 XP, pedem atributos e não
   assert.equal(row?.cost,1,id+" custa 1 XP");
   const initial=blank("humanoide");initial.skills=[];
   for(const [attr,grade] of Object.entries(req))initial.attributes[attr]=grade;
-  assert.equal(humanoidSkillRequirement(initial,id),null,id+" compra sem Perícia de peso");
+  assert.match(humanoidSkillRequirement(initial,id),/Perícia em Armas/,id+" exige Perícia de peso");
+  initial.skills=["armas-leves"];
+  assert.equal(humanoidSkillRequirement(initial,id),null,id+" compra com Perícia de peso");
   for(const [attr,grade] of Object.entries(req)){
    const missing=structuredClone(initial);missing.attributes[attr]=grade-1;
    assert.match(humanoidSkillRequirement(missing,id),/Requer/,id+" exige "+attr+" "+grade);
   }
-  const planRow=plan(blank("humanoide"),id);
+  const buyer=blank("humanoide");buyer.xp=100;
+  const planRow=plan(buyer,id);
   assert.ok(planRow,id+" pacote de requisitos calculável");
   assert.ok(planRow.state.skills.includes(id));
   for(const [attr,grade] of Object.entries(req))
    assert.equal(planRow.state.attributes[attr],grade,id+" compra atributo "+attr);
  }
- for(const id of ["maestria-arcos","maestria-bestas","maestria-arremessos","maestria-longo-alcance"]){
+ for(const id of ["maestria-arcos","maestria-bestas","maestria-longo-alcance"]){
   assert.equal(SKILLS.find(x=>x.id===id)?.cost,1,id+" tem custo conhecido");
-  assert.match(humanoidSkillRequirement(blank("humanoide"),id),/PENDENTES/,id+" precisa dos requisitos ainda não definidos");
-  assert.equal(plan(blank("humanoide"),id),null,"Bloqueia compra sem inventar requisitos: "+id);
+  assert.match(humanoidSkillRequirement(blank("humanoide"),id),/Requer/,id+" exige requisitos de aquisição");
+  const buyer=blank("humanoide");buyer.xp=100;
+  assert.ok(plan(buyer,id),id+" possui requisitos de compra definidos");
  }
+ assert.equal(SKILLS.find(x=>x.id==="maestria-arremessos")?.cost,1);
  const human=blank("humanoide");human.race="humano";
  assert.ok(humanoidRacialGrants(human).includes("maestria-armas-fogo"));
  assert.equal(ledger(human).skills,0,"Concessão Humano não consome XP");

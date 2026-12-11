@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
 import {dirname,join} from "node:path";
 import {fileURLToPath} from "node:url";
 
@@ -8,7 +9,10 @@ const dir=dirname(fileURLToPath(import.meta.url));
 const app=readFileSync(join(dir,"app.js"),"utf8");
 const html=readFileSync(join(dir,"index.html"),"utf8");
 const css=readFileSync(join(dir,"styles.css"),"utf8");
-const catalog=JSON.parse(readFileSync(join(dir,"catalog.js"),"utf8").match(/=\s*(\[[\s\S]*\]);?\s*$/)[1]);
+const catalogSource=readFileSync(join(dir,"catalog.js"),"utf8");
+const catalogContext={window:{}};
+runInNewContext(catalogSource,catalogContext);
+const catalog=JSON.parse(JSON.stringify(catalogContext.window.CODEX_G1_CATALOG));
 const start=app.indexOf("const EQUIPMENT_FAMILIES=[");
 const end=app.indexOf("const RESOURCES=",start);
 assert.ok(start>0&&end>start,"Funções puras de equipamento não encontradas");
