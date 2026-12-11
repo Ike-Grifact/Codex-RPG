@@ -140,7 +140,7 @@ export function resolveMartialCharacteristics(declaration,result,extras=[],prima
  if(declaration.postHit){
   const chosen=[primary,...extras].filter(Boolean),max=result.critical&&!declaration.projectileCandidate?(declaration.mastery?3:2):1;
   if(chosen.length&&(!result.success||!primary||chosen.length>max||new Set(chosen).size!==chosen.length||chosen.some(name=>!declaration.candidates.includes(name))))return {active:[],paidCost:0,errors:["Escolha características habilitadas, distintas e somente após o acerto."]};
-  const free=declaration.projectileCandidate?0:Number(Boolean(declaration.mastery||result.critical));
+  const free=declaration.projectileCandidate?0:Number(Boolean(declaration.mastery)); // O crítico já possui recuperação própria; não acumular nova gratuidade.
   return {active:chosen,paidCost:Math.max(0,chosen.length-free),errors:[]};
  }
  const chosen=extras.filter(Boolean),errors=[];

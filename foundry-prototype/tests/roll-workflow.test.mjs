@@ -198,3 +198,18 @@ test("Autoridade do Foundry: distribuição concorrente de A e reserva para alia
  const result=rollResult(actor,{version:9,dice:[{id:"a",group:"attribute",key:"forca",sides:6,face:6}],selected:["a"],options:{actionType:"attack",de:null,deDeferred:true}});
  assert.equal(result.ok,true);assert.equal(result.comparisonPending,true);assert.equal(result.success,null);assert.equal(result.de,null);assert.equal(result.reached,result.e+result.p);
  });
+
+test("autoridade aceita característica somente depois dos mantidos e do acerto; falha ou comparação pendente não aceitam",async()=>{
+ const {actor,send}=fixture();
+ actor.pending.version=9;actor.pending.keepConfirmed=false;
+ actor.pending.options={step:false,de:1,mode:"armas",actionType:"attack",extraKeep:0,martial:{postHit:true,candidates:["Cortante","Enganchar"],passives:[]},characteristic:""};
+ actor.pending.dice=[{id:"a",group:"attribute",key:"forca",sides:6,face:6}];
+ await assert.rejects(send("option",{key:"characteristic",value:"Cortante"}),/Confirme os dados/);
+ await send("confirmKept");assert.equal(rollResult(actor,actor.pending).success,true);
+ await send("option",{key:"characteristic",value:"Cortante"});assert.equal(actor.pending.options.characteristic,"Cortante");assert.equal(actor.system.courage,10);
+ await assert.rejects(send("option",{key:"secondCharacteristic",value:"Cortante"}),/distintas/);
+ await send("editKept");assert.equal(actor.pending.options.characteristic,"");
+ await send("confirmKept");actor.pending.options.de=30;await assert.rejects(send("option",{key:"characteristic",value:"Cortante"}),/após o acerto/);
+ actor.pending.options.deDeferred=true;await assert.rejects(send("option",{key:"characteristic",value:"Cortante"}),/após o acerto/);
+ assert.equal(actor.debits,0);
+});

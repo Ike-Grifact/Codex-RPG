@@ -227,14 +227,14 @@ test("Armas de Longo Alcance oferece apenas efeitos de projéteis habilitados",(
  assert.equal(selectedMartialSkill(actor,bow,"armas-longo-alcance",{...choices[0].options,activateProjectile:false}),null);
 });
 
-test("efeito escolhido após acerto: falha não cobra e especialização/crítico preservam gratuidade",()=>{
+test("efeito escolhido após acerto: falha não cobra, especialização preserva gratuidade e crítico não duplica reembolso",()=>{
  const declaration={postHit:true,candidates:["Cortante","Enganchar","Contundente"]};
  assert.deepEqual(resolveMartialCharacteristics(declaration,profile(false)),{active:[],paidCost:0,errors:[]});
  assert.ok(resolveMartialCharacteristics(declaration,profile(false),[],"Cortante").errors.length);
  assert.ok(resolveMartialCharacteristics(declaration,{success:null,comparisonPending:true},[],"Cortante").errors.length);
  assert.equal(resolveMartialCharacteristics(declaration,profile(true),[],"Cortante").paidCost,1);
  assert.equal(resolveMartialCharacteristics({...declaration,mastery:"maestria"},profile(true),[],"Cortante").paidCost,0);
- assert.equal(resolveMartialCharacteristics(declaration,profile(true,2),["Enganchar"],"Cortante").paidCost,1);
+ assert.equal(resolveMartialCharacteristics(declaration,profile(true,2),["Enganchar"],"Cortante").paidCost,2);
  assert.ok(resolveMartialCharacteristics(declaration,profile(true),["Enganchar"],"Cortante").errors.length);
  assert.equal(resolveMartialCharacteristics({...declaration,projectileCandidate:"Cortante",candidates:["Cortante"]},profile(true,2),[],"Cortante").paidCost,1);
 });

@@ -16,6 +16,7 @@ import {spherePlan,sphereRound,canUseTechnique} from "./techniques.mjs";
 import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
+import {resolveMartialCharacteristics} from "./martial-plan.mjs";
 
 import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
 import {actorMagicContextPlan} from "./magic-environment.mjs";
@@ -464,7 +465,9 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       const result=rollResult(actor,pending,await readDefense(game,pending));
       if(keepConfirmed!==true||!result.success||!config.martial.candidates.includes(value))throw Error("Escolha a característica somente após o acerto confirmado.");
       if(key!=="characteristic"&&!config.characteristic||key==="thirdCharacteristic"&&!config.secondCharacteristic)throw Error("Selecione primeiro a característica anterior.");
-      // O custo e o limite são novamente validados na resolução autoritativa, antes do débito.
+      const checked=resolveMartialCharacteristics(config.martial,result,[config.secondCharacteristic,config.thirdCharacteristic].filter(Boolean),config.characteristic);
+      if(checked.errors.length)throw Error(checked.errors.join(" "));
+      // O custo total é novamente validado na resolução autoritativa, antes do débito.
     }
   } else return;
   await actor.update(pendingChanges(actor, {...pending, selected, ...(keepConfirmed===undefined?{}:{keepConfirmed}), options: config}));
