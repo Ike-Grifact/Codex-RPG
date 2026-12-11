@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {normalizeCombatant,normalizeEquipment,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,planDraw,disarmTransfer,heldHands,planMartialAttack,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,armorOf,defense,equippedWeapons,
- weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
+ weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,refundDiscardedElevation,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
 import {resolveRoll} from "../criar-conflito/codex-rules.mjs";
 
 const bare=()=>normalizeCombatant({
@@ -767,4 +767,17 @@ test("Colossal: DE acumulada e metade de Pavor apenas com Fulminante",()=>{
  assert.equal(colossalOutcomes(result,targets,3)[0].damageP,0);
  assert.equal(colossalOutcomes({...result,success:false},targets,3,null,true)[0].success,false);
  assert.equal(colossalOutcomes({...result,critical:4},targets,3,null,true)[0].integrityDamage,8);
+});
+
+test("Descarte devolve somente a elevação pré-paga do jogador",()=>{
+ const c=bare(),decl=planCourageDeclaration(c,{step:true,weaponCost:1,extraKeep:true});
+ assert.equal(decl.ok,true);assert.equal(decl.actor.courage,c.courage-3);
+ const pending={actor:c.id,boosted:"attribute:forca",prepaidCourage:decl.total};
+ const result=refundDiscardedElevation(decl.actor,pending);
+ assert.equal(result.refunded,1);assert.equal(result.actor.courage,c.courage-2);
+ assert.equal(result.actor.courageLastRollSpent,2);
+ assert.equal(refundDiscardedElevation(result.actor,null).refunded,0);
+ assert.equal(refundDiscardedElevation(decl.actor,{...pending,prepaidCourage:0}).refunded,0);
+ assert.equal(refundDiscardedElevation(decl.actor,{...pending,boosted:""}).refunded,0);
+ assert.equal(refundDiscardedElevation({...decl.actor,side:"inimigos"},pending).refunded,0);
 });

@@ -391,6 +391,13 @@ export function planCourageDeclaration(c,{activations=[],weaponCost=0,martialCos
  if(total>Number(c.courage||0))return {ok:false,error:"Coragem insuficiente: "+total+" declaradas."};
  return {ok:true,total,actor:{...c,courage:Number(c.courage||0)-total,courageRoundSpent:0,courageLastRollSpent:total}};
 }
+/** Descarte: devolve apenas a reserva de elevação comum do jogador, não outras ativações. */
+export function refundDiscardedElevation(c,pending){
+ const refundable=c?.side==="jogadores"&&pending?.actor===c.id&&!!pending.boosted&&Number(pending.prepaidCourage)>=1;
+ if(!refundable)return {actor:c,refunded:0};
+ const courage=Math.min(maxCourage(c.level),Number(c.courage||0)+1);
+ return {actor:{...c,courage,courageLastRollSpent:Math.max(0,Number(c.courageLastRollSpent||0)-1)},refunded:Math.max(0,courage-Number(c.courage||0))};
+}
 /** v0.216: a proteção altera somente dano físico, não a DE ou a transferência de Temor. */
 export function hasVeryHeavyArmor(target){
  return categoryOf(armorOf(target)||{})==="muito-pesado";

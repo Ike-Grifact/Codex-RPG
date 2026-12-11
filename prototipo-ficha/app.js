@@ -6283,7 +6283,7 @@ function roll(){
  if(state.pending){toast("Uma rolagem anterior aguarda finalização.");return;}
  const data=buildPool();
  if(data.errors.length){toast(data.errors[0]);renderComposer();return;}
- // Técnicas Fulminantes e retenção adicional física são pagas antes de gerar as faces.
+ // A elevação comum reserva 1 Coragem até a finalização; o descarte voluntário devolve essa parcela. Outros pré-pagamentos mantêm suas regras.
  const modular=draft.mode==="conjuracao"&&draft.magicElement?modularMagic():null;
  const prepaidCourage=draft.mode==="armas"?weaponCharacteristicCost()+Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?precoPrevisto:Number(!!draft.step);
  state.items=shot.items;
@@ -7823,9 +7823,13 @@ function onClick(event){
   case "finalize":if(state.pending?.keepConfirmed)finalize();break;
  case "discard":
   if(!state.pending)return;
-  if(confirm("Descartar a rolagem já revelada? Apenas por decisão do Narrador; os dados não serão reaproveitados e a Coragem e Mana já pagas não serão devolvidas. Golpes espirituais já rolados também consomem todas as esferas.")){
-   consumeStrikeSpheres(state,state.pending.opts);
-   state.pending=null;save();render();toast("Rolagem descartada por confirmação.");
+  if(confirm("Descartar a rolagem já revelada? Apenas por decisão do Narrador; os dados não serão reaproveitados. A Coragem reservada para elevar uma Aptidão será devolvida; outros custos já pagos seguem suas regras. Golpes espirituais já rolados também consomem todas as esferas.")){
+   const pending=state.pending;
+    // Fichas antigas sem pré-pagamento da elevação não recebem crédito gratuito.
+    const refund=pending.opts?.step&&Number(pending.prepaidCourage)>=1?1:0;
+    if(refund)state.courage=clamp(state.courage+refund,0,maxCourage());
+    consumeStrikeSpheres(state,pending.opts);
+    state.pending=null;save();render();toast(refund?"Rolagem descartada; Coragem da elevação devolvida.":"Rolagem descartada por confirmação.");
   }break;
  case "respec-skill":refundSkillForPlaytest(id);break;
  case "skill":{
