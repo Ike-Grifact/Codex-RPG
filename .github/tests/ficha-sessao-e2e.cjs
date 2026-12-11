@@ -23,6 +23,8 @@ const assert=require("node:assert/strict");
   };
   const go=async id=>{await nav.locator('[data-sheet-page="'+id+'"]').click();assert.equal(await page.locator("#rpg-sheet-layout").isVisible(),true);assert.equal(await page.locator("#rpg-vitals-slot .fp-vitals").isVisible(),true);await verifyTabs();};
   await verifyTabs();
+  const portraitLayout=await page.evaluate(()=>{const slot=document.getElementById("rpg-attribute-slot"),p=document.getElementById("portrait-trigger").getBoundingClientRect(),cards=Array.from(document.querySelectorAll("#attribute-list .fp-source-item")).map(x=>x.getBoundingClientRect());return {inside:slot.contains(document.getElementById("portrait-trigger")),portrait:p.height>p.width&&p.height>100,three:cards.length===6&&Math.abs(cards[0].top-cards[2].top)<2&&cards[3].top>cards[0].top&&Math.abs(cards[3].top-cards[5].top)<2,left:p.right<=cards[0].left+1};});
+  assert.ok(portraitLayout.inside&&portraitLayout.portrait&&portraitLayout.three&&portraitLayout.left,"Retrato à esquerda dos Atributos 3+3: "+JSON.stringify(portraitLayout));
   const compactHeader=await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const sheets=rect("#player-sheets"),identity=rect(".fp-identity"),picker=rect(".fp-player-sheets-picker"),actions=rect(".fp-player-sheets-actions"),name=rect("#char-name"),level=rect("#char-level"),utilities=rect("#rpg-identity-utilities");

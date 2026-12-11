@@ -4334,6 +4334,15 @@ function restoreRpgComponents(){
 function rpgMagicDockTarget(){
  return "rpg-element-composition-slot";
 }
+function syncRpgPortrait(){
+ const portrait=document.querySelector(".fp-portrait-wrap"),layout=$("rpg-sheet-layout");
+ if(!portrait||!layout||!document.body.classList.contains("fp-rpg-layout"))return;
+ const wide=window.matchMedia("(min-width: 1100px)").matches&&!layout.classList.contains("fp-rpg-management");
+ if(wide)moveRpgComponent(portrait,$("rpg-attribute-slot"));
+ else if(rpgLayoutHomes.has(portrait)){
+  const home=rpgLayoutHomes.get(portrait);if(home.parentNode){home.after(portrait);home.remove();}rpgLayoutHomes.delete(portrait);
+ }
+}
 function syncRpgMagicDock(){
  if(!document.body.classList.contains("fp-rpg-layout"))return;
  moveRpgComponent($("magic-composition-zone"),$(rpgMagicDockTarget()));
@@ -4359,6 +4368,7 @@ function updateRpgLayout(active,spell,isPlay,management){
  layout.hidden=false;layout.classList.toggle("fp-rpg-secondary",!isPlay&&!management);layout.classList.toggle("fp-rpg-management",management);
  $("rpg-page-slot").hidden=isPlay||management;$("rpg-action-area").hidden=!isPlay;$("rpg-management-slot").hidden=!management;$("rpg-identity-utilities").hidden=false;$("rpg-gene-evolution").hidden=false;
  document.body.classList.add("fp-rpg-layout");document.body.classList.toggle("fp-rpg-spells",spell);
+ syncRpgPortrait();
  $("rpg-conditions").value=state.conditionsText||"";
  renderTempEffects();
  const personal=$("rpg-personal-status");if(personal){personal.innerHTML=["normal","extrema","absoluta","vantagem","desvantagem","desv_absoluta","sorte"].map(k=>'<option value="'+k+'">'+esc(SITUATIONS[k][0])+'</option>').join("");personal.value=state.personalSituation||"normal";personal.dataset.situation=personal.value;}
@@ -8120,7 +8130,7 @@ function bind(){
  });
  document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeVitalTooltip();if(rpgSessionAvailable()&&event.target.closest?.("#rpg-session-tools")){if(rpgRollOpen)setRpgPanel("roll",false,true);else if(rpgHistoryOpen)setRpgPanel("history",false,true);}}});
  window.addEventListener("resize",closeVitalTooltip);
- window.matchMedia("(min-width: 1100px)").addEventListener("change",syncRpgMagicDock);
+ window.matchMedia("(min-width: 1100px)").addEventListener("change",()=>{syncRpgMagicDock();syncRpgPortrait();});
  window.matchMedia("(max-width: 759px)").addEventListener("change",()=>{if(window.innerWidth<760&&rpgRollOpen&&rpgHistoryOpen){rpgHistoryOpen=false;syncRpgSessionTools();}});
  window.addEventListener("scroll",event=>{if(!event.target.closest?.("#fp-vital-tooltip"))closeVitalTooltip();},true);
  document.addEventListener("click",event=>{
