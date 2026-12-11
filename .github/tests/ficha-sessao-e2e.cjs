@@ -26,9 +26,9 @@ const assert=require("node:assert/strict");
   const compactHeader=await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const sheets=rect("#player-sheets"),identity=rect(".fp-identity"),picker=rect(".fp-player-sheets-picker"),actions=rect(".fp-player-sheets-actions"),name=rect("#char-name"),level=rect("#char-level"),utilities=rect("#rpg-identity-utilities");
-   return {sheets:sheets.height,identity:identity.height,oneRow:Math.abs(picker.y-actions.y)<8,nameLevelAligned:Math.abs(name.y-level.y)<4,utilitiesBelow:utilities.top>=level.bottom-1,leftAligned:Math.abs(identity.right-rect("#rpg-attribute-slot").right)<2,rightRaised:Math.abs(identity.top-rect("#rpg-vitals-slot").top)<2};
+   return {sheets:sheets.height,identity:identity.height,oneRow:Math.abs(picker.y-actions.y)<8,nameLevelAligned:Math.abs(name.y-level.y)<4,utilitiesBelow:utilities.top>=level.bottom-1,leftAligned:Math.abs(identity.right-rect("#rpg-attribute-slot").right)<2,rightRaised:Math.abs(identity.top-rect("#rpg-vitals-slot").top)<2,leftGap:rect("#rpg-attribute-slot").top-identity.bottom,rightGap:rect(".fp-rpg-main-area").top-rect("#rpg-vitals-slot").bottom};
   });
-  assert.ok(compactHeader.sheets<=55&&compactHeader.identity<=100&&compactHeader.leftAligned&&compactHeader.rightRaised&&compactHeader.oneRow&&compactHeader.nameLevelAligned&&compactHeader.utilitiesBelow,"Cabeçalho compacto desktop: "+JSON.stringify(compactHeader));
+  assert.ok(compactHeader.sheets<=55&&compactHeader.identity<=100&&compactHeader.leftAligned&&compactHeader.rightRaised&&compactHeader.leftGap>=0&&compactHeader.leftGap<=10&&compactHeader.rightGap>=0&&compactHeader.rightGap<=10&&compactHeader.oneRow&&compactHeader.nameLevelAligned&&compactHeader.utilitiesBelow,"Cabeçalho compacto desktop: "+JSON.stringify(compactHeader));
   for(const id of ["player-sheet-select","start-wizard","reset-builder","player-sheet-delete","portrait-trigger","char-name","char-level","rpg-identity-utilities","export-json","import-trigger"])assert.equal(await page.locator("#"+id).isVisible(),true,"Comando preservado: "+id);
   for(const id of ["player-sheet-duplicate","demo-load","import-old-creator"])assert.equal(await page.locator("#"+id).isVisible(),false,"Atalho retirado: "+id);
   assert.equal(await page.locator(".fp-session-source .fp-source-grade:visible").count(),0);
@@ -135,9 +135,9 @@ const assert=require("node:assert/strict");
   const wide=await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const shell=rect(".fp-shell"),work=rect(".fp-workspace"),talents=rect("#rpg-talents-slot"),roll=rect(".fp-rpg-roll-lane"),main=rect(".fp-rpg-main-area"),header=rect(".fp-identity");
-   return {usable:work.width/shell.width,aligned:Math.abs(header.right-rect("#rpg-attribute-slot").right)<2&&Math.abs(header.top-rect("#rpg-vitals-slot").top)<2,inside:talents.right<=main.right+1,overflow:document.documentElement.scrollWidth>innerWidth+2};
+   return {usable:work.width/shell.width,aligned:Math.abs(header.right-rect("#rpg-attribute-slot").right)<2&&Math.abs(header.top-rect("#rpg-vitals-slot").top)<2,leftGap:rect("#rpg-attribute-slot").top-header.bottom,inside:talents.right<=main.right+1,overflow:document.documentElement.scrollWidth>innerWidth+2};
   });
-  assert.ok(wide.usable>.94&&wide.aligned&&wide.inside&&!wide.overflow,"Área útil em desktop amplo: "+JSON.stringify(wide));
+  assert.ok(wide.usable>.94&&wide.aligned&&wide.leftGap>=0&&wide.leftGap<=10&&wide.inside&&!wide.overflow,"Área útil em desktop amplo: "+JSON.stringify(wide));
   assert.equal(await magic.isVisible(),true,"Compositor permanece visível em layout lado a lado");
   await mental.click();
   assert.equal(await rollPanel.isVisible(),false,"Compor magia não abre janela involuntariamente");
