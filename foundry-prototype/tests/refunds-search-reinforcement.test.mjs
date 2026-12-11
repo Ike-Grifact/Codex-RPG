@@ -81,7 +81,7 @@ test("Influência G4 e Apresentação G1 elevam a Prática inteira para G2",()=>
  assert.match(overflow.errors.join(" "),/nove dados/);
 });
 
-test("o uso por rodada e o débito único são persistidos no início. Retenção continua independente",async()=>{
+test("Elevação paga no início sem duplicar débito, sem limite por rodada e sem reembolso ao descartar",async()=>{
  const savedFoundry=globalThis.foundry,savedRoll=globalThis.Roll;
  let id=0;
  globalThis.foundry={utils:{randomID:()=>String(++id).padStart(16,"0")}};
@@ -110,6 +110,7 @@ test("o uso por rodada e o débito único são persistidos no início. Retençã
   assert.equal(keepForActor(actor,0),2);
   assert.equal(actor.system.courage,9);
   const pending=flags.pendingRoll;
+  assert.equal(pending.options.stepPaid,true);
   assert.equal(pending.dice.length,5);
   assert.equal(pending.dice[0].elevated,true);
   const command={id:pending.id};
@@ -119,10 +120,17 @@ test("o uso por rodada e o débito único são persistidos no início. Retençã
   assert.equal(actor.system.courage,9);
   assert.match(messages.get(pending.id).data.content,/d10 · Apresentação/);
   assert.equal(updates.filter(x=>Object.hasOwn(x,"system.courage")).length,1);
-  await assert.rejects(enqueueRoll(actor,user,start,deps),/nesta rodada/);
-  assert.equal(actor.system.courage,9);
+  assert.ok((await enqueueRoll(actor,user,start,deps)).started,"Outra rolagem na mesma rodada pode elevar");
+  assert.equal(actor.system.courage,8);
+  const second=flags.pendingRoll;
+  await enqueueRoll(actor,user,{id:second.id,action:"discard"},deps);
+  assert.equal(actor.system.courage,8,"Descartar não reembolsa a elevação");
   combat.round++;
   assert.ok((await enqueueRoll(actor,user,start,deps)).started);
-  assert.equal(actor.system.courage,8);
+  assert.equal(actor.system.courage,7);
+  await enqueueRoll(actor,user,{id:flags.pendingRoll.id,action:"discard"},deps);
+  assert.equal(actor.system.courage,7);
+  assert.ok((await enqueueRoll(actor,user,{...start,options:{}},deps)).started);
+  assert.equal(actor.system.courage,7,"Rolagem sem elevação não paga este custo");
  }finally{globalThis.foundry=savedFoundry;globalThis.Roll=savedRoll;}
 });

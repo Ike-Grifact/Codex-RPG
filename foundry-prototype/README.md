@@ -187,3 +187,6 @@ Seleção de arma e preparação de Perícias sem abertura automática do rolado
 
 ### 11/12/2026 — Foundry 0.2.1.69
 Chat compacto como histórico web: fontes, resultado, DE, símbolos, aliado antecipado e dados recolhíveis com faces numéricas, runas e retenção. Detalhes adicionais recolhíveis; dano potencial de comparação pendente omitido. Preservados flags, adjudicação, efeitos pós-acerto e regras. Validação real no Foundry pendente.
+
+### 11/12/2026 — Foundry 0.2.1.70, auditoria mecânica
+Livro do Jogador, seção de Coragem (Elevar uma fonte à escolha): custo de 1 antes de rolar. Em testes comuns de personagem, `stepPaid` ficava falso e descartes permitiam testar faces sem pagar. Corrigido para todas as novas rolagens; pendências legadas conservam a cobrança marcada. Teste reforçado para débito único, descarte sem reembolso, repetição na mesma rodada (teto geral por rolagem, decisão 06/12) e rolagem sem elevação. Teste de seleção corrigido para exigir rolador fechado; não altera seleção nem regras. Nenhuma mudança visual.
