@@ -1349,3 +1349,34 @@ body.codex-mobile-session .codex-mobile-window:not(.minimized){position:fixed!im
 body.codex-mobile-session .codex-mobile-window>.window-content{min-width:0;min-height:0;overflow:auto}
 body.codex-mobile-session .codex-mobile-window .codex-roll-surface[data-roll-mobile]{bottom:calc(76px + max(66px,env(safe-area-inset-bottom)))!important;max-height:calc(100dvh - 154px)}
 body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
+
+/* 0.2.1.45 — refinamento de escala mobile conforme a ficha do site. */
+@container(max-width:520px){
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-source.is-playing{min-height:88px;border-radius:8px}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-source.is-playing .codex-source-pick{min-height:88px;gap:5px;padding:5px 3px!important}
+ .codex-sheet .codex-attribute-deck .codex-source-name{font-size:11px;line-height:1.15}
+ .codex-sheet .codex-attribute-deck .codex-small-die b{font-size:18px}
+ .codex-sheet .codex-attribute-deck .codex-small-die .codex-die-svg{width:21px;height:21px}
+ .codex-sheet .codex-attribute-deck .codex-source-grade-tag{font-size:10px;min-width:22px;min-height:20px;padding:1px 4px;line-height:16px}
+ .codex-sheet .codex-session-top .codex-vital:not(.codex-vital-inventory){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:60px;padding:4px 3px;gap:2px}
+ .codex-sheet .codex-session-top .codex-vital img,.codex-sheet .codex-session-top .codex-vital-pavor>span:first-child{width:13px;height:13px;grid-column:1;justify-self:end}
+ .codex-sheet .codex-session-top .codex-vital-label{font-size:9px;grid-column:2;justify-self:center;white-space:nowrap}
+ .codex-sheet .codex-session-top .codex-vital strong{font-size:16px}
+ .codex-sheet .codex-session-top .codex-vital-caption,.codex-sheet .codex-session-top .codex-health-caption{font-size:9px;line-height:1.1}
+ .codex-sheet .codex-health-bands{height:4px;gap:2px;width:78%}
+ .codex-sheet .codex-aptitude-heading-icon{width:29px;height:18px;font-size:11px}
+ .codex-sheet .codex-session-aptitudes .codex-small-die .codex-die-svg{width:18px;height:18px}
+ .codex-sheet .codex-session-reference .codex-die-legend svg{width:18px;height:18px}
+ .codex-sheet .codex-session-reference .codex-die-legend .codex-small-die{gap:2px;font-size:11px}
+ .codex-sheet .codex-session-reference .codex-rune-legend>span{padding:3px 6px;font-size:11px}
+ .codex-sheet .codex-session-reference .codex-rune-legend b{font-size:15px}
+ .codex-sheet .codex-header-utilities button i{font-size:13px;line-height:1}
+ .codex-sheet .codex-session-skill button img,.codex-sheet .codex-session-weapon-name img,.codex-sheet .codex-session-weapon-name svg{width:18px;height:18px;flex:none}
+ .codex-sheet .codex-roll-launcher img{width:24px;height:24px;flex:none}
+}
+@container(min-width:360px) and (max-width:520px){
+ .codex-sheet.is-play-mode .codex-vital-with-step :is(.codex-vital-minus,.codex-vital-plus){width:23px;height:26px;top:47%;border-radius:5px}
+ .codex-sheet.is-play-mode .codex-session-top .codex-vital-with-step .codex-vital strong{font-size:15px;padding-inline:24px}
+ .codex-sheet .codex-vital-with-step .codex-health-bands{width:calc(100% - 48px);min-width:36px}
+}
+#codex-mobile-access button i{font-size:14px;line-height:1;flex:none}
