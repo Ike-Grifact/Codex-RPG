@@ -260,3 +260,12 @@ test("seleção limpa e rolador sem especificidades duplicadas",()=>{
  assert.match(html,/data-projectile-choice/);
  assert.match(html,/data-roll-option="pairedItemId"/);
 });
+
+test("rolador usa a seleção de Aptidões da ficha sem repetir seletores e HUD de Coragem sem legenda",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.doesNotMatch(html,/Alterar Aptidões|data-sync="roll-sources"|data-roll-source=/);
+ assert.doesNotMatch(html,/Reserva · até 5 por rolagem/);
+ assert.match(html,/data-action="chooseSource"/);
+ assert.match(html,/codex.prepare.courageBudget/);
+ assert.match(html,/Teto geral: 5 Coragens por rolagem/);
+});

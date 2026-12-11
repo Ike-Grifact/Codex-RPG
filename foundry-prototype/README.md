@@ -148,3 +148,6 @@ Pedido autoral: remover números de ordem nos Atributos, Conhecimentos e Prátic
 
 ### 11/12/2026 — Vida inicial e modificadores fixos
 Autor solicita Vida máxima na criação e prévia dos modificadores como no site. Assistente nativo já preenchia Vida; fluxo legado agora preenche durante evolução inicial e ao confirmar criação, sem tocar em personagens existentes/importados. Prévia lista Saúde, condição, afinidade, carga e outros modificadores disponíveis antes de críticos e conversões. Sem alteração do cálculo de resolução. Testes acrescentados; revisão visual pendente.
+
+### 11/12/2026 — Rolador e HUD sem redundâncias
+Pedido autoral após 0.2.1.58: remover o bloco Alterar Aptidões (seleção continua diretamente na ficha, via chooseSource), e a legenda Reserva · até 5 por rolagem do HUD de Coragem. Limite continua vigente, visível no orçamento do rolador e nos detalhes do recurso. Nenhuma alteração de regra. Teste de template acrescentado.
