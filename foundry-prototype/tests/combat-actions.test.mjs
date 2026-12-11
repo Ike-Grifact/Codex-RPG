@@ -127,7 +127,8 @@ test("retomar o chat após falha não repete dano, Pavor ou cobrança; dados des
  const vest=armor(target);
  const targetUuid="Scene.s.Token.t";
  const messages=new Map();
- const game={messages,combats:new Map()};
+ const gm={id:'gm',isGM:true,isActiveGM:true};
+ const game={messages,combats:new Map(),user:gm,users:[gm,user]};
  const resolveUuid=async uuid=>uuid===targetUuid?{actor:target}:null;
  const pending={id:rollId,version:6,selected:["a","b"],dice:[
   {id:"a",group:"attribute",key:"forca",sides:6,face:6},
@@ -146,10 +147,11 @@ test("retomar o chat após falha não repete dano, Pavor ou cobrança; dados des
  fail=false;
  await Promise.all([send(),send()]);
  assert.equal(target.updates,1);
- assert.equal(messages.size,1);
- assert.match([...messages.values()][0].source.content,/Temor transferido ao alvo/);
- assert.equal([...messages.values()][0].source.flags[ns].adjudication.autoTarget,true);
- assert.equal([...messages.values()][0].source.flags[ns].adjudication.targetTokenUuid,targetUuid);
+ assert.equal(messages.size,2);
+ const published=[...messages.values()].find(message=>message.source.flags[ns].rollId===rollId);
+ assert.match(published.source.content,/Temor transferido ao alvo/);
+ assert.equal(published.source.flags[ns].adjudication.autoTarget,true);
+ assert.equal(published.source.flags[ns].adjudication.targetTokenUuid,targetUuid);
 });
 
 test("conjuração de elemento requer Domínio Mágico e roda sem aprovação extra",async()=>{

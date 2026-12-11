@@ -483,6 +483,31 @@ function verifyAuthority(game) {
   if (game.user && !game.user.isActiveGM) throw Error("O Narrador ativo mudou. Tente novamente.");
 }
 
+// A auditoria tem documento próprio, de autoria do Mestre, e não integra as flags da rolagem pública.
+async function publishResourceAudit(actor,pending,game,chat) {
+  const publication=pending.publication;
+  if(!publication.auditRequired)return; // não reconstruir saldos de publicações antigas
+  verifyAuthority(game);
+  const recipients=game.users.filter(user=>user.isGM).map(user=>user.id);
+  if(!recipients.length||!game.user?.isGM||!recipients.includes(game.user.id))throw Error("Auditoria requer destinatários Mestre.");
+  // IDs derivados da outra metade do UUID; a variante curta serve para registros legados.
+  const compact=pending.id.replaceAll("-","");
+  const alternate=compact.slice(16,32);
+  const id=alternate.length===16&&alternate!==publication.id?alternate:publication.id.slice(0,-1)+(publication.id.endsWith("0")?"1":"0");
+  const matches=()=>game.messages.get(id)?.getFlag(NS,"resourceAuditRollId")===pending.id;
+  if(matches())return;
+  if(game.messages.get(id))throw Error("O identificador de auditoria já está em uso.");
+  const life=actor.system.life?.value;
+  const courage=usesLocal(actor)?null:actor.system.courage;
+  const label=value=>Number.isInteger(value)&&value>=0?String(value):"—";
+  const content='<div class="codex-chat-result codex-chat-compact"><h3>Auditoria de recursos · '+escapeHTML(actor.name??"Personagem")+'</h3><p>Vida: '+label(life)+' · Coragem: '+label(courage)+'</p><small>Rolagem '+escapeHTML(pending.id)+'</small></div>';
+  try{
+    await chat.create({_id:id,author:game.user.id,speaker:chat.getSpeaker({actor}),whisper:recipients,content,
+      flags:{[NS]:{resourceAuditRollId:pending.id,resourceAudit:{life:Number.isInteger(life)?life:null,courage:Number.isInteger(courage)?courage:null}}}},{keepId:true});
+  }catch(error){if(!matches())throw error;}
+  if(!matches())throw Error("Auditoria ainda não confirmada. Use Retomar publicação.");
+}
+
 async function publish(actor, user, pending, game, chat, resolveUuid) {
   verifyAuthority(game);
   if (!pending.publication) {
@@ -492,7 +517,7 @@ async function publish(actor, user, pending, game, chat, resolveUuid) {
     }
     const {changes, content, result, adjudication, impact} = resolvePendingRoll(actor, pending, game, await readDefense(game, pending));
     const id = pending.id.replaceAll("-", "").slice(0, 16);
-    const publication = {id, author: user.id, content, result, adjudication, impact};
+    const publication = {id, author: user.id, content, result, adjudication, impact, auditRequired:true};
     pending = {...pending, publication};
     // Persist costs and the recoverable publication in a single Actor update.
     await actor.update({...changes, ...pendingChanges(actor, pending)});
@@ -505,6 +530,7 @@ async function publish(actor, user, pending, game, chat, resolveUuid) {
   const receipt=publication.impact?await applyAttackImpact(publication.impact,pending.id,game,resolveUuid):null;
   const impactText=receipt?impactSummary(receipt,pending.options.privateDefense):"";
   verifyAuthority(game);
+  await publishResourceAudit(actor,pending,game,chat);
   if (!matches()) {
     try {
       await chat.create({

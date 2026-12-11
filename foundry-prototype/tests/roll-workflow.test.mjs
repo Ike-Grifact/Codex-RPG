@@ -15,7 +15,7 @@ function fixture(behavior = {}) {
   };
   const actor = {
     uuid:"Actor.test", type:"character",
-    system:{level:1, courage:10, pp:0, pavorLocal:0},
+    system:{level:1, courage:10, pp:0, pavorLocal:0, life:{value:5}},
     pending: pendingRoll, debits:0, items:new Map(),
     testUserPermission: u => u.id === user.id,
     getFlag: () => actor.pending,
@@ -37,14 +37,16 @@ function fixture(behavior = {}) {
     getSpeaker: () => ({actor: "test"}),
     async create(source, options) {
       assert.equal(options.keepId, true);
-      sends++;
-      if (behavior.failSend) throw Error("Chat indisponível");
+      if(!source.whisper)sends++;
+      if (behavior.failSend&&!source.whisper) throw Error("Chat indisponível");
+      if (behavior.failAudit&&source.whisper) throw Error("Auditoria indisponível");
       assert.ok(!messages.has(source._id));
       messages.set(source._id, {getFlag: (ns,key)=>source.flags[ns]?.[key], source});
       if (behavior.loseAck) throw Error("Resposta perdida");
     },
   };
-  const game={messages, combats:new Map()};
+  const gm={id:"gm",isGM:true,isActiveGM:true};
+  const game={messages, combats:new Map(),user:gm,users:[gm,{id:"other-gm",isGM:true},{id:"player",isGM:false}]};
   const send=(action="finish", more={}, who=user)=>enqueueRoll(actor,who,{action,id,...more},{game,chat});
   return {actor, messages, game, send, sends:()=>sends};
 }
@@ -74,7 +76,7 @@ test("duas confirmações concorrentes de um rollId fazem um débito e uma publi
   await Promise.all([send(),send()]);
   assert.equal(actor.system.courage,9);
   assert.equal(actor.debits,1);
-  assert.equal(messages.size,1);
+  assert.equal(messages.size,2);
   assert.equal(messages.get(id).source.author,user.id);
   assert.equal(messages.get(id).getFlag(NS,"rollId"),id);
   assert.equal(sends(),1);
@@ -87,14 +89,14 @@ test("falha no chat preserva publicação, retoma ao reconectar e rejeita editar
   await assert.rejects(send(), /Chat indisponível/);
   assert.equal(actor.pending.publication.id,id);
   assert.equal(actor.system.courage,9);
-  assert.equal(messages.size,0);
+  assert.equal(messages.size,1); // auditoria privada já persistida, publicação pública ainda pendente
   await assert.rejects(send("keep",{ids:[]}), /foi confirmada/);
   await assert.rejects(send("discard"), /foi confirmada/);
   behavior.failSend=false;
   await send();
   assert.equal(sends(),2);
   assert.equal(actor.debits,1);
-  assert.equal(messages.size,1);
+  assert.equal(messages.size,2);
   assert.equal(actor.pending,null);
 });
 
@@ -106,7 +108,7 @@ test("resposta perdida e limpeza interrompida não replicam a publicação", asy
   await send();
   assert.equal(actor.debits,1);
   assert.equal(sends(),1);
-  assert.equal(messages.size,1);
+  assert.equal(messages.size,2);
 });
 
 test("permissão, identificador antigo e dados mantidos são validados na autoridade", async () => {
@@ -165,7 +167,7 @@ test("Estado de Saúde reserva Coragem também no comparador de dados mantidos",
  assert.equal(rollResult(actor,pending).ok,true);
 });
 
-test('retenção explícita precede resolução sem débito ou nova rolagem',async()=>{const {actor,send,messages}=fixture();actor.pending.keepConfirmed=false;const dice=structuredClone(actor.pending.dice);await assert.rejects(send('finish'),/Confirme/);await assert.rejects(send('option',{key:'cancelP',value:0}),/Confirme/);await send('confirmKept');assert.equal(actor.pending.keepConfirmed,true);await assert.rejects(send('keep',{ids:[]}),/Volte aos dados/);await send('option',{key:'convertPairs',value:1});await send('editKept');assert.equal(actor.pending.keepConfirmed,false);assert.equal(actor.pending.options.convertPairs,0);assert.deepEqual(actor.pending.dice,dice);assert.equal(actor.debits,0);assert.equal(messages.size,0);await send('confirmKept');await send('finish');assert.equal(actor.debits,1);assert.equal(messages.size,1);});
+test('retenção explícita precede resolução sem débito ou nova rolagem',async()=>{const {actor,send,messages}=fixture();actor.pending.keepConfirmed=false;const dice=structuredClone(actor.pending.dice);await assert.rejects(send('finish'),/Confirme/);await assert.rejects(send('option',{key:'cancelP',value:0}),/Confirme/);await send('confirmKept');assert.equal(actor.pending.keepConfirmed,true);await assert.rejects(send('keep',{ids:[]}),/Volte aos dados/);await send('option',{key:'convertPairs',value:1});await send('editKept');assert.equal(actor.pending.keepConfirmed,false);assert.equal(actor.pending.options.convertPairs,0);assert.deepEqual(actor.pending.dice,dice);assert.equal(actor.debits,0);assert.equal(messages.size,0);await send('confirmKept');await send('finish');assert.equal(actor.debits,1);assert.equal(messages.size,2);});
 
 
 test("Autoridade do Foundry: distribuição concorrente de A e reserva para aliado",async()=>{
@@ -235,3 +237,30 @@ test("Sangue: contador e Transfusão racial persistem em atualização única; r
 });
 
 test("chat informa aliado antecipado após resolução confirmada",async()=>{const {actor,send,game,messages}=fixture();actor.pending.keepConfirmed=false;actor.pending.dice=[{id:"a",group:"attribute",key:"forca",sides:10,face:9},{id:"b",group:"attribute",key:"vigor",sides:10,face:9}];actor.pending.selected=["a","b"];actor.pending.options={de:1,step:false,combatId:"c",cancelP:0,convertPairs:0};game.combats.set("c",{started:true,round:1,combatants:new Map([["ally",{id:"ally",actor:{uuid:"Actor.ally"},name:"Aliado de teste"}]])});await send("confirmKept");await send("option",{key:"passAllyId",value:"ally"});await send("finish");assert.match(messages.get(id).source.content,/Turno de Aliado de teste antecipado/);});
+
+
+test("Vida e Coragem pós-resolução ficam exclusivamente na mensagem dos Mestres",async()=>{
+  const {actor,messages,send}=fixture();
+  await send();
+  const publicMessage=messages.get(id).source;
+  const audit=[...messages.values()].map(x=>x.source).find(x=>x.flags[NS].resourceAuditRollId===id);
+  assert.ok(audit);
+  assert.equal(audit.author,"gm");
+  assert.deepEqual(audit.whisper,["gm","other-gm"]);
+  assert.deepEqual(audit.flags[NS].resourceAudit,{life:5,courage:9});
+  assert.match(audit.content,/Vida: 5 · Coragem: 9/);
+  assert.doesNotMatch(publicMessage.content,/Vida: 5 · Coragem: 9/);
+  assert.equal(publicMessage.flags[NS].resourceAudit,undefined);
+  assert.equal(publicMessage.whisper,undefined);
+  actor.system.life.value=2;actor.system.courage=1;
+  assert.deepEqual(audit.flags[NS].resourceAudit,{life:5,courage:9});
+});
+test("Falha na auditoria impede publicação pública e permite retomar sem duplicar custos",async()=>{
+ const behavior={failAudit:true};
+ const {actor,messages,send}=fixture(behavior);
+ await assert.rejects(send(),/Auditoria indisponível/);
+ assert.equal(messages.size,0);assert.equal(actor.debits,1);
+ behavior.failAudit=false;
+ await Promise.all([send(),send()]);
+ assert.equal(actor.debits,1);assert.equal(messages.size,2);
+});

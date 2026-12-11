@@ -190,3 +190,7 @@ Chat compacto como histórico web: fontes, resultado, DE, símbolos, aliado ante
 
 ### 11/12/2026 — Foundry 0.2.1.70, auditoria mecânica
 Livro do Jogador, seção de Coragem (Elevar uma fonte à escolha): custo de 1 antes de rolar. Em testes comuns de personagem, `stepPaid` ficava falso e descartes permitiam testar faces sem pagar. Corrigido para todas as novas rolagens; pendências legadas conservam a cobrança marcada. Teste reforçado para débito único, descarte sem reembolso, repetição na mesma rodada (teto geral por rolagem, decisão 06/12) e rolagem sem elevação. Teste de seleção corrigido para exigir rolador fechado; não altera seleção nem regras. Nenhuma mudança visual.
+
+
+### 11/12/2026 — Auditoria de recursos no chat
+Na finalização, o Mestre ativo registra Vida e Coragem em mensagem privada com destinatários exclusivamente GM, vinculada ao ID da rolagem; inimigos que operam por Pavor local não recebem valor fictício de Coragem. O chat público conserva dados, mantidos e resultados sem os saldos de auditoria. A retomada usa o mesmo identificador de auditoria para evitar duplicação; não preenche publicações históricas sem registro. Testes ajustados, execução e verificação em sessão real pendentes. O pacote instalado não é atualizado por este commit.
