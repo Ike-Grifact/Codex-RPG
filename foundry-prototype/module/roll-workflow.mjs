@@ -322,7 +322,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       const missing = creationMissing(actor.system);
       if (missing.attr || missing.training) throw Error("Adquira um Atributo G1 e um Conhecimento ou uma Prática G1.");
       if(xpLedger(actor.system).left<0)throw Error("O XP investido excede o total da ficha.");
-      await actor.unsetFlag(NS, "creationPending");
+      await actor.update({"system.life.value":lifeMax(actor.system),[`flags.${NS}.-=creationPending`]:null});
       return;
     }
     const advance=request.advance??{};
@@ -354,6 +354,15 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       verifyAuthority(game);
       if(!actor.testUserPermission(user,"OWNER")||pendingRollFor(actor))throw Error("A ficha não está disponível para edição.");
       changes=advancementPlan(buildOf(actor),advance,Boolean(actor.getFlag(NS,"creationPending")));
+    }
+    if(creationPending){
+      const next=structuredClone(buildOf(actor));
+      for(const [path,value] of Object.entries(changes)){
+        if(!path.startsWith("system."))continue;
+        const keys=path.split(".").slice(1),last=keys.pop();
+        let obj=next;for(const key of keys)obj=obj[key]??=( {} );obj[last]=value;
+      }
+      changes["system.life.value"]=lifeMax(next);
     }
     await actor.update(changes);
     return;

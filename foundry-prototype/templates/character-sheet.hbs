@@ -463,7 +463,6 @@
       </details>
       {{#if codex.prepare.hasTarget}}<p class="codex-tip">Alvo: <strong>{{codex.prepare.targetName}}</strong> · DE: <strong>{{codex.prepare.targetDE}}</strong></p>{{/if}}
       <label class="codex-compact-condition">Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select></label>
-      {{#with codex.prepare.martial.condition}}{{#if bonusA}}<p class="codex-tip">Afinidade · {{bonusA}} Antecipar</p>{{/if}}{{#if bonusE}}<p class="codex-tip">Afinidade · +{{bonusE}} Êxito</p>{{/if}}{{/with}}
       <div class="codex-pool codex-compact-pool">
        <div class="codex-roll-preview-heading"><strong>{{codex.prepare.poolCount}}/9 dados · Manter até {{codex.prepare.effectiveKeep}}</strong>
        {{#unless codex.isMonster}}{{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 mantido gratuito · Asura</span>{{else}}
@@ -471,6 +470,7 @@
        {{/if}}{{/unless}}{{/unless}}</div>
        <div class="codex-pool-strip codex-grouped-pool">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{#if this.elevating}}true{{else}}false{{/if}}" title="{{#if this.elevating}}Cancelar elevação de{{else}}Elevar{{/if}} {{this.label}} · 1 {{@root.codex.resourceName}}"><b>{{this.count}}</b>{{{this.icon}}}<small>{{#if this.elevating}}✓{{else}}↑{{/if}}</small></button>{{else}}<span class="codex-pool-die" title="{{this.count}}d{{this.sides}}"><b>{{this.count}}</b>{{{this.icon}}}</span>{{/if}}{{/each}}</div>
       </div>
+      {{#with codex.prepare.fixedModifiers}}<div class="codex-fixed-modifiers"><strong>Modificadores fixos</strong>{{#each totals}}<span class="codex-modifier {{#if negative}}is-negative{{else}}is-positive{{/if}}">{{signed}} {{symbol}}</span>{{else}}<small>Nenhum líquido</small>{{/each}}<small>Antes de críticos e conversões.</small>{{#if details.length}}<div class="codex-modifier-details">{{#each details}}<span><b>{{signed}} {{symbol}}</b> · {{origin}}</span>{{/each}}</div>{{/if}}</div>{{/with}}
       {{#with codex.prepare.weaponEffect}}<div class="codex-armed-effect" role="status">Efeito declarado: {{name}} · {{cost}} {{@root.codex.resourceName}} ao rolar</div>{{/with}}
       {{#if codex.prepare.hasUniqueOptions}}<div class="codex-prep-controls codex-specific-options">
        {{#if codex.prepare.canPair}}<label>Ambidestria · segunda técnica

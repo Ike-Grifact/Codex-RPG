@@ -1,9 +1,9 @@
 /* Codex RPG — ficha de Actor para Foundry v14. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
- loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace} from "./rules.mjs";
+ loadCapacity,mayComplement,canRepeatDiscipline,sourcePairError,isDiscipline,disciplineNeedsAttribute,attributesOnly,xpLedger,monsterCap,isMaximumFace,passiveAnticipar} from "./rules.mjs";
 import {requestRoll} from "./roll-workflow.mjs";
-import {compactRollGroups,retentionCharge,fixedRollAnchor} from "./roll-preview.mjs";
+import {compactRollGroups,retentionCharge,fixedRollAnchor,fixedModifierPreview} from "./roll-preview.mjs";
 import {symbolBudget} from "./roll-ui-budget.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
@@ -482,7 +482,12 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     if(selected)Object.assign(selected,{sourceId:this._opts.stepDieId,elevating:true,canElevate:true,label:sourceLabel(...this._opts.stepDieId.split("."),s)});
    }
    const effectiveKeep=keepForActor(actor,this._opts.asura?1:this._opts.extraKeep);
+   const health=ctx.codex.health,st=SITUATIONS[martial?.condition.situation??this._opts.situation]??SITUATIONS.neutral;
+   const row=(value,symbol,origin)=>({value:Number(value)||0,symbol,origin});
+   const magicA=Number(Boolean(magic?.magicAnticipateBonus)&&this._opts.situation!=="advantage")-Number(Boolean(magic?.environmentalPenalty)&&this._opts.situation!=="disadvantage");
+   const fixedModifiers=fixedModifierPreview([row(st.e,"E","Condição declarada"),row(st.a,"A","Condição declarada"),row(health.e,"E","Saúde: "+health.label),row(health.a,"A","Saúde: "+health.label),row(health.p,"T","Saúde: "+health.label),row(martial?.condition.bonusA,"A","Afinidade de peso"),row(martial?.condition.bonusE,"E","Manejo Perfeito"),row(passiveAnticipar(s,d),"A","Perícias passivas"),row(this._opts.companionHelp,"A","Auxílio do companheiro"),row(this._opts.potionResearch,"E","Pesquisa Avançada em Poções"),row(!s.monsterRules&&!s.animalRules&&load.overloaded?-2:0,"E","Sobrecarga"),row(st.a>0?Math.min(0,magicA):magicA,"A","Conjuração"),row(magic?.shadowBonus,"T","Trevas"),row(firearm?.pavor,"T","Arma de fogo"),row(!firearm&&item?.system.properties?.includes("Barulhenta"),"T","Arma barulhenta")]);
    ctx.codex.prepare={
+    fixedModifiers,
     fixedSources:this._opts.lightHands,baseName:sourceLabel(d.base.group,d.base.key,s),secondName:sourceLabel(d.second.group,d.second.key,s),stealthAvailable,stealthAttack:this._opts.stealthAttack,potionAvailable,potionResearch:this._opts.potionResearch,
     asuraAvailable,asuraActive:this._opts.asura,sphereCount:spheres.count,
     actionLabel:this._opts.lightHands?"Mãos Leves":actionType==="spell"?"Conjurar":actionType==="attack"?"Atacar":"Preparar teste",

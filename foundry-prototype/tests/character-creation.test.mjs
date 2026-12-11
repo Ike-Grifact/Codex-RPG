@@ -95,3 +95,10 @@ test("a criação começa com lista vazia de elementos ativos e o import preserv
  assert.deepEqual(active.system.memorizedElements,["fogo"]);
  assert.equal(active.system.manaSpent,2);
 });
+
+test("novo Aprendiz com Força 2 e Vigor 2 começa com 7/7; importação conserva ferimento",()=>{
+ const draft=start();draft.confirmed=creationStarterKey(draft);
+ draft.advances.push({kind:"grade",group:"attribute",key:"forca",expectedGrade:1,delta:1},{kind:"grade",group:"attribute",key:"vigor",expectedGrade:0,delta:1},{kind:"grade",group:"attribute",key:"vigor",expectedGrade:1,delta:1});
+ const actor=completeCharacterDraft(draft);assert.equal(actor.system.life.value,7);
+ assert.equal(actorData("character",{race:"humano",attributes:{forca:2,vigor:2},life:4}).system.life.value,4);
+});

@@ -21,3 +21,6 @@ test("rolador fica acima do dock à esquerda da ficha, não do cursor",()=>{
  assert.deepEqual(fixedRollAnchor({left:200,top:100,right:780,bottom:700},1200,900),{left:212,bottom:270,width:556,height:498});
  assert.equal(fixedRollAnchor({left:-40,top:0,right:700,bottom:880},1000,800).left,12);
 });
+
+import {fixedModifierPreview} from "../module/roll-preview.mjs";
+test("prévia fixa distingue soma líquida e origem",()=>{const rows=[{value:-1,symbol:"A",origin:"Saúde: Ferido"},{value:1,symbol:"A",origin:"Vantagem"},{value:2,symbol:"T",origin:"Arma"}];const result=fixedModifierPreview(rows);assert.equal(result.details.length,3);assert.deepEqual(result.totals.map(x=>[x.symbol,x.value]),[["T",2]]);});

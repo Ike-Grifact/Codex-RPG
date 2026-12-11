@@ -1548,3 +1548,5 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-foundry-root .codex-session-aptitudes .codex-source-pick .codex-source-name{grid-area:1/1}
 .codex-foundry-root .codex-session-aptitudes .codex-source-pick .codex-dice-strip{grid-area:1/2;justify-content:flex-end}
 .codex-specific-options{margin:6px 0}
+
+.codex-fixed-modifiers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;margin:8px 0}.codex-fixed-modifiers>small{color:var(--cx-muted);font-size:11px}.codex-modifier{padding:3px 6px;border:1px solid currentColor;border-radius:5px}.codex-modifier.is-negative{color:var(--cx-P,#b587da)}.codex-modifier.is-positive{color:var(--cx-E,#5dba8a)}.codex-modifier-details{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px 10px;color:var(--cx-muted);font-size:11px}

@@ -26,3 +26,10 @@ export function fixedRollAnchor(rect, viewportWidth, viewportHeight) {
  const height=Math.max(1,viewportHeight-bottom-top);
  return {left,bottom,width,height};
 }
+
+// Soma algébrica antes de críticos, limites de zero e conversões.
+export function fixedModifierPreview(rows){
+ const details=rows.filter(row=>Number.isFinite(row.value)&&row.value!==0).map(row=>({...row,signed:(row.value>0?"+":"−")+Math.abs(row.value),negative:row.value<0}));
+ const totals=["E","A","T"].map(symbol=>({symbol,value:details.filter(row=>row.symbol===symbol).reduce((sum,row)=>sum+row.value,0)})).filter(row=>row.value!==0).map(row=>({...row,signed:(row.value>0?"+":"−")+Math.abs(row.value),negative:row.value<0}));
+ return {details,totals};
+}
