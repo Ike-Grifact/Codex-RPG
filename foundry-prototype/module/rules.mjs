@@ -47,6 +47,10 @@ export const criticalCount=(kept,version=8)=>kept.length>=2&&kept.every(die=>isM
 export function sourceLabel(group,key){
  return (GROUPS[group]||[]).find(x=>x[0]===key)?.[1]|| (group==="equipment"?(key==="golpe-furtivo"?"Golpe Furtivo":key==="equipment"?"Equipamento":key):group==="magic"?key:"");
 }
+export function spiritualStrengthDice(grade,count){
+ const temporary=Math.max(0,Math.min(11,Math.floor(Number(grade)||0)+Math.max(0,Math.min(5,Math.floor(Number(count)||0)))));
+ return [...(temporary<=6?ATTRIBUTE_DICE[temporary]:[[10,10,12],[10,12,12],[12,12,12],[12,12,12],[12,12,20]][temporary-7])];
+}
 export function sourceDice(group,key,system,gradeOverride){
  if(!(GROUPS[group]||[]).some(x=>x[0]===key))throw Error("Fonte inválida.");
  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group];
@@ -58,6 +62,7 @@ export function sourceDice(group,key,system,gradeOverride){
   for(let index=0;index<upgrades;index++)dice[dice.length-1-index]=20;
  }
  if(group==='attribute'&&system.transformation?.kind==='animal'&&(system.transformation.enhancedAttributes??system.transformation.attributes??[]).includes(key))return [10,10,12];
+ if(group==='attribute'&&key==='forca'&&!system.monsterRules&&!system.animalRules&&Number(system.spiritualSpheres?.count)>0&&allOwnedSkills(system).includes('invocar-esfera-espiritual'))return spiritualStrengthDice(grade,system.spiritualSpheres.count);
  return dice;
 }
 export const hasSmallCompanion=s=>Boolean(s.companion?.present&&s.companion.name&&s.companion.species&&allOwnedSkills(s).includes("domar-criatura-pequena"));
@@ -154,7 +159,7 @@ export function passiveAnticipar(system,selection){
  return Number(skills.includes("furtividade")&&sources.some(s=>s.group==="practice"&&s.key==="furtividade"));
 }
 
-export function buildPool(system,selection,{mode="normal",actionType="",contextApproved=false,step=false,stepDieId="",equipmentDie=0,firearmDice=[],magicGrade=1,magicIntelligence=null,magicAttribute="inteligencia",magicDice=null,kineticPair=false,currentFulminante=false,ambidextrous=false,fulminante="",stealthAttack=false,asuraDieId="",lightHands=false}={}){
+export function buildPool(system,selection,{mode="normal",actionType="",contextApproved=false,step=false,stepDieId="",equipmentDie=0,firearmDice=[],magicGrade=1,magicIntelligence=null,magicAttribute="inteligencia",magicDice=null,kineticPair=false,currentFulminante=false,ambidextrous=false,fulminante="",stealthAttack=false,asuraDieId="",asura=false,lightHands=false}={}){
  const errors=[],pool=[],b=selection?.base,a=selection?.second??selection?.attribute,c=selection?.complement;
  const lightHandsPair=lightHands&&isDiscipline(b)&&a?.group==="practice"&&a.key==="furtividade"&&!c&&!equipmentDie&&mode==="normal";
  const pairError=lightHandsPair?"":sourcePairError(system,b,a);
@@ -228,7 +233,9 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
     if(stealthAttack)pool.push({id:"equipment.stealth",group:"equipment",key:"golpe-furtivo",sides:equipmentDie});
    }
   }
-  if(asuraDieId){
+  if(asura&&(!sources.some(src=>src.group==="attribute"&&src.key==="forca")||!pool.some(d=>d.group==="attribute"&&d.key==="forca")))errors.push("Asura exige Força na pilha.");
+  if(asura&&asuraDieId)errors.push("Asura não converte dados em d20.");
+  if(asuraDieId&&!asura){
    const die=pool.find(d=>d.id===asuraDieId&&d.sides!==20);
    if(!die)errors.push("Escolha um dado válido para o Punho Supremo de Asura.");
    else{die.sides=20;die.asura=true;}
@@ -303,13 +310,13 @@ export function resolveRoll(rolled,selectedIds,options={}){
  if(!Number.isInteger(convertPairs)||convertPairs<0||cancelP+2*convertPairs+magicMixA>a)errors.push("Conversão 2A → 1E inválida.");
  const successes=Math.max(0,raw[0]+convertedCrit+extraCritE+Number(Boolean(critical&&criticalWeapon.includes("Precisa")))+st.e+convertPairs+Number(skillBonusE)+(health?.e??0));
  const occult=Number(concealed&&successes>0);
- const e=successes-occult,p=Math.max(0,pBefore-cancelP+occult),reached=e+p,success=reached>=de;
-  const outcome=version<8?(success?(p===0?"Acerto sem Pavor":p>e?"Acerto com Pavor":"Acerto neutro (com Pavor mantido)"):(p>0?"Falha com Pavor":e>0?"Falha com Êxito":"Falha")):
+ const e=successes-occult,p=Math.max(0,pBefore-cancelP+occult),reached=e+p,comparisonPending=options.deDeferred===true,success=comparisonPending?null:reached>=de;
+  const outcome=comparisonPending?"Resultado registrado · comparação pelo Narrador":version<8?(success?(p===0?"Acerto sem Pavor":p>e?"Acerto com Pavor":"Acerto neutro (com Pavor mantido)"):(p>0?"Falha com Pavor":e>0?"Falha com Êxito":"Falha")):
   (success?"Acerto ":"Falha ")+(p===0?(success?"Limpo":"Limpa"):p>e?(success?"Arriscado":"Arriscada"):(success?"Misto":"Mista"));
  const rawDamage=e+(fulminante||fullPavorDamage?p:Math.floor(p/2)),damage=success?rawDamage*(critical===4?2:1):0;
  const refund=critical?(critical>=3?2:1):0;
  return{ok:errors.length===0,errors,raw:{e:raw[0],a:raw[1],p:raw[2]},e,p,aRemaining:a-cancelP-2*convertPairs-magicMixA,
-  reached,de,success,outcome,damage,critical,criticalRefundCourage:monster||hostile?0:refund,
+  reached,de:comparisonPending?null:de,comparisonPending,success,outcome,damage,damagePotential:rawDamage*(critical===4?2:1),cancelableP:Math.max(0,pBefore-cancelP),critical,criticalRefundCourage:monster||hostile?0:refund,
   criticalRefundPP:0,monsterCriticalPavor:!animal&&(monster||hostile)?(version<8?2:1)*refund:0,
   freeCharacteristics:success&&critical?1:0,selected:kept};
 }

@@ -57,7 +57,8 @@ export async function preparePendingRoll(actor, request, user, game) {
   if (!Number.isInteger(de) || de < 0 || de > 30) throw Error("Informe uma DE inteira de 0 a 30.");
   if (![stepDieId, equipmentId].every(id => typeof id === "string")) throw Error("Fonte de dado inválida.");
   const step = !system.animalRules && input.step === true;
-  const freeExtraKeep=Boolean(input.asuraDieId&&!system.monsterRules);
+  const modernAsura=input.asura===true,asura=modernAsura||Boolean(input.asuraDieId);
+  const freeExtraKeep=Boolean(asura&&!system.monsterRules);
   const extraKeep = freeExtraKeep ? 1 : system.animalRules ? 0 : Math.max(0, Math.min(system.monsterRules ? (system.threatGrade>=6?4:2) : 1, Math.trunc(Number(input.extraKeep)) || 0));
   const health = system.life ? healthByLife(system,system.life.value) : null;
   if(health?.id==="morto")throw Error("Vida zero: o personagem não pode agir.");
@@ -83,19 +84,21 @@ export async function preparePendingRoll(actor, request, user, game) {
   if(potionResearch&&(mode!=="normal"||lightHands||!canUseTechnique(system,"pesquisa-avancada-pocoes")))throw Error("Pesquisa Avançada em Poções exige criação de poção em teste não mágico.");
   if(stealthAttack&&(actionType!=="attack"||item?.system.kind!=="weapon"||!equipmentDie||!canUseTechnique(system,"golpe-furtivo")))
     throw Error("Golpe Furtivo exige ataque com arma equipada e Perícia válida.");
-  if(typeof asuraDieId!=="string"||asuraDieId&&(actionType!=="attack"||!canAsura(system,round,item,available)))
-    throw Error("Asura exige Disciplina corpo a corpo e 5 esferas de rodada anterior.");
+  if(typeof asuraDieId!=="string"||request.twoStage===true&&asuraDieId||asura&&(actionType!=="attack"||!canAsura(system,round,item,available)))
+    throw Error("Asura exige Disciplina corpo a corpo, Força elevada e esferas preparadas.");
+  if(modernAsura&&(!(selection.second??selection.attribute)||!(selection.second??selection.attribute).key||![selection.base,selection.second??selection.attribute,selection.complement].some(x=>x?.group==="attribute"&&x.key==="forca")))throw Error("Asura exige Força na rolagem.");
+  if(asuraDieId&&sphereState(system,round).count!==5)throw Error("Golpe legado exige cinco esferas.");
   const fulminante=input.fulminante?martialFulminanteFor(actor,item):"";
   if(input.fulminante&&(!fulminante||actionType!=="attack"))throw Error("Fulminante exige uma arma equipada e habilitada ou Pugilismo para Golpe Fulminante desarmado.");
   const companionHelp=input.companionHelp===true;
   if(companionHelp&&(!actionType||!hasSmallCompanion(system)))throw Error("O auxílio exige companheiro Pequeno presente em uma ação de combate.");
-  const activation=Number(Boolean(fulminante))+Number(companionHelp)+(magic?.courage??0)+Number(Boolean(asuraDieId));
+  const activation=Number(Boolean(fulminante))+Number(companionHelp)+(magic?.courage??0)+Number(asura);
   const declaredCost=(martial?.declaration?.prepaidCost??0)+(projectile?.prepaidCost??0);
   const preparationCost=healthCost(actor,health)+Number(step)+activation+(freeExtraKeep?0:extraKeep)+declaredCost;
   spendActionResource(actor,preparationCost,combat);
   const plan = buildPool(system, selection, {
     mode, actionType, contextApproved: input.contextApproved === true, step, stepDieId, equipmentDie,firearmDice:firearm?.dice,magicDice:magic&&step?magicIntelligenceDice(magic.castingGrade,magic.elevation,true,{npc:system.monsterHumanoidRules}):magic?.castingDice,magicAttribute:magic?.castingAttribute,kineticPair:magic?.castingAttribute==="influencia",currentFulminante:true,ambidextrous:Boolean(input.pairedItemId),
-    fulminante,lightHands,stealthAttack,asuraDieId,
+    fulminante,lightHands,stealthAttack,asuraDieId,asura:modernAsura,
   });
   if (!plan.ok) throw Error(plan.errors.join(" "));
   const combined=combinedAction(actor,{options:input,primary:item,magic,selection,diceCount:plan.pool.length,spent:preparationCost});
@@ -104,8 +107,8 @@ export async function preparePendingRoll(actor, request, user, game) {
   const pending = {
     version: 9, id: foundry.utils.randomID(), created: Date.now(), requester: user.id,
     base: selection.base, second: selection.second ?? selection.attribute, complement: selection.complement ?? null,
-    formula, dice, selected: [], options: {
-      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura:Boolean(asuraDieId),sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",de: target && !target.publicDefense ? null : (target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
+    formula, dice, selected: [], ...(request.twoStage===true?{keepConfirmed:false}:{}), options: {
+      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!actionType&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
       companionSpecies:companionHelp?system.companion.species:"",
       stepPaid: step, fulminantePaid:Boolean(fulminante), activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
       weightEnabled:false,martial:martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
@@ -231,7 +234,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const magic=o.magic;
   if(o.asura){
     const spheres=sphereState(s,o.sphereRound);
-    if(!canAsura(s,o.sphereRound,item,currentRules?courage+pavor:s.courage))throw Error("O Punho Supremo de Asura exige 5 Esferas Espirituais.");
+    if(!canAsura(s,o.sphereRound,item,currentRules?courage+pavor:s.courage)||(o.spiritualVersion===1?spheres.count!==o.spiritualSpheres:spheres.count!==5))throw Error("A reserva de Esferas Espirituais mudou ou não atende à preparação.");
     changes["system.spiritualSpheres"]={...spheres,count:0};
   }
   if(magic?.charges){
@@ -283,7 +286,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   if(magic?.shield&&pending.version<9&&!s.runeShieldFreeUsed)changes["system.runeShieldFreeUsed"]=true;
   const form=s.transformation;
   if(form?.kind==='animal'&&((form.size==='media'&&result.p>result.e)||(form.size==='grande'&&result.p>0)))changes['system.transformation']={};
-  const riskLoss=Number(currentRules&&!usesLocal(actor)&&!result.success&&result.p>result.e);
+  const riskLoss=Number(currentRules&&!usesLocal(actor)&&!result.comparisonPending&&!result.success&&result.p>result.e);
   if (courage || result.criticalRefundCourage || riskLoss) changes["system.courage"] = Math.max(0,Math.min(Math.max(s.courage,maxCourage(s.level)), s.courage - courage + result.criticalRefundCourage-riskLoss));
   if (pavor || localReward) changes["system.pavorLocal"] = localAfterCost + localReward;
   // Dados rolados uma única vez; o chat informa a face e as runas de cada dado.
@@ -331,7 +334,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const barrier=!modular&&magic?.shield?runeBarrier(result.e,result.p):null;
   const content = `<div class="codex-chat-result"><h3>${label} · ${escapeHTML(result.outcome)}</h3>
     <p>${sources}${o.targetName ? ` · Alvo ${escapeHTML(o.targetName)}` : ""}</p>
-    ${o.asura?'<p>5 Esferas Espirituais consumidas · dano neutro.</p>':""}
+    ${o.asura?'<p>'+(o.spiritualVersion===1?o.spiritualSpheres:5)+' Esferas Espirituais consumidas · dano neutro.</p>':""}
     ${o.fulminante?'<p>Fulminante · Disciplina elevada.</p>':""}
     ${riskLoss?'<p>Falha Arriscada · perde 1 Coragem (até o saldo disponível); consequência separada do custo da rolagem.</p>':""}
     ${o.combined?"<p>Ambidestria · "+escapeHTML(o.combined)+". Uma pilha compartilhada. O Narrador distribui os efeitos.</p>":""}
@@ -345,7 +348,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
      magic.components.map(component=>escapeHTML(component.name)).join(" + ")+'</p>':magic?.modern?'<p>Nv. '+magic.level+' · '+magic.turns+' turno(s) · '+magic.mana+' Mana Primordial + '+magic.focusSpend+' Mana Elemental · +'+magic.elevation+' Graus temporários de Inteligência.</p>':magic?'<p>G'+magic.grade+' · '+(magic.turns===1?'imediata':magic.turns+' turnos')+' · '+magic.charges+' cargas'+(magic.amplify?' · amplificada':'')+(magic.pathMeters?' · trajetória '+magic.pathMeters+' m':'')+'</p>':''}
     ${barrier?'<p>Barreira por 1 rodada · '+barrier.e+' E e '+barrier.p+' P · DE e Integridade simbólica '+barrier.de+
      '. Resistência a '+escapeHTML(ELEMENTS.find(([id])=>id===magic.element)[1])+': 0,5 de dano por E e 0 por P. Resolva a barreira na mesa.</p>':''}
-    <p>Total ${result.reached} · DE ${o.privateDefense ? "reservada" : result.de} · ᛋ ${result.e} · ᚨ ${result.aRemaining} · ᚦ ${result.p}</p>
+    <p>${result.comparisonPending?"DE alcançável "+result.reached:"Total "+result.reached+" · DE "+(o.privateDefense?"reservada":result.de)} · ᛋ ${result.e} · ᚨ ${result.aRemaining} · ᚦ ${result.p}</p>
     ${result.critical ? `<p>Crítico · ${result.critical} · todos os dados mantidos em faces críticas.</p>` : ""}
     ${o.projectile?`<p>Projétil · ${escapeHTML(o.projectile.type)}.${result.success&&o.projectile.effect?" "+escapeHTML(o.projectile.effect)+".":""}</p>`:""}
     ${active.length ? `<p>Características · ${active.map(escapeHTML).join(", ")}.</p>` : ""}

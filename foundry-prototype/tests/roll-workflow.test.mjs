@@ -46,7 +46,7 @@ function fixture(behavior = {}) {
   };
   const game={messages, combats:new Map()};
   const send=(action="finish", more={}, who=user)=>enqueueRoll(actor,who,{action,id,...more},{game,chat});
-  return {actor, messages, send, sends:()=>sends};
+  return {actor, messages, game, send, sends:()=>sends};
 }
 
 test("O chat preserva faces e runas de todos os dados e distingue descarte", async()=>{
@@ -163,4 +163,32 @@ test("Estado de Saúde reserva Coragem também no comparador de dados mantidos",
  assert.equal(alternativesFor(actor,pending).some(result=>result.ids.length===3),false);
  pending.selected.pop();
  assert.equal(rollResult(actor,pending).ok,true);
+});
+
+test('retenção explícita precede resolução sem débito ou nova rolagem',async()=>{const {actor,send,messages}=fixture();actor.pending.keepConfirmed=false;const dice=structuredClone(actor.pending.dice);await assert.rejects(send('finish'),/Confirme/);await assert.rejects(send('option',{key:'cancelP',value:0}),/Confirme/);await send('confirmKept');assert.equal(actor.pending.keepConfirmed,true);await assert.rejects(send('keep',{ids:[]}),/Volte aos dados/);await send('option',{key:'convertPairs',value:1});await send('editKept');assert.equal(actor.pending.keepConfirmed,false);assert.equal(actor.pending.options.convertPairs,0);assert.deepEqual(actor.pending.dice,dice);assert.equal(actor.debits,0);assert.equal(messages.size,0);await send('confirmKept');await send('finish');assert.equal(actor.debits,1);assert.equal(messages.size,1);});
+
+
+test("Autoridade do Foundry: distribuição concorrente de A e reserva para aliado",async()=>{
+ const {actor,send,game,messages}=fixture();
+ actor.pending.keepConfirmed=false;
+ actor.pending.dice=[{id:"a",group:"attribute",key:"forca",sides:10,face:9},{id:"b",group:"attribute",key:"vigor",sides:10,face:9}];
+ actor.pending.selected=["a","b"];
+ actor.pending.options={de:1,step:false,combatId:"c",cancelP:0,convertPairs:0};
+ game.combats.set("c",{started:true,round:1,combatants:new Map([["ally",{id:"ally",actor:{uuid:"Actor.ally"},name:"Aliado"}]])});
+ const faces=structuredClone(actor.pending.dice);
+ await assert.rejects(send("symbolStep",{key:"cancelP",delta:1}),/Confirme/);
+ await send("confirmKept");
+ await send("symbolStep",{key:"cancelP",delta:1});
+ assert.equal(actor.pending.options.cancelP,1);
+ await assert.rejects(send("symbolStep",{key:"convertPairs",delta:1}),/indisponível/);
+ await send("option",{key:"passAllyId",value:"ally"});
+ await assert.rejects(send("symbolStep",{key:"cancelP",delta:1}),/indisponível/);
+ await send("option",{key:"passAllyId",value:""});
+ await send("symbolStep",{key:"cancelP",delta:-1});
+ await send("symbolStep",{key:"convertPairs",delta:1});
+ assert.equal(actor.pending.options.convertPairs,1);
+ assert.deepEqual(actor.pending.dice,faces);assert.equal(actor.debits,0);assert.equal(messages.size,0);
+ await send("editKept");
+ assert.equal(actor.pending.options.convertPairs,0);
+ assert.equal(actor.pending.options.passAllyId,"");
 });

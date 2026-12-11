@@ -35,7 +35,7 @@ export function manifestationRows(actor,options,scene,plan,element){
   else if(allowed.length-1>elementalMemoryCapacity(actor.system))issue="Reduza os elementos ativos ao limite.";
   else if(plan.components.reduce((n,c)=>n+c.level,0)+row.level>plan.maxLevel)issue="Limite de nível atingido.";
   else if(new Set([...plan.elements,element]).size>limit)issue="Limite de elementos distintos atingido.";
-  else if(element==="psiquico"&&count)issue="Manifestação já escolhida.";
+  else if(element==="psiquico"&&row.id!=="psiquico:0"&&count)issue="Manifestação já escolhida.";
   else if(element==="psiquico"&&planConjuration(actor,{...options,magicComponents:[...(options.magicComponents??[]),{element,id:row.id}],sceneMagicConditions:sceneMagicConditions(scene,actor)}).base>manaState(actor.system).available)issue="Mana Primordial insuficiente.";
   return {...row,count,removeIndex,issue,canAdd:!issue};
  });
