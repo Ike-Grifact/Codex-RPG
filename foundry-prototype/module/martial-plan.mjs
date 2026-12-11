@@ -232,3 +232,19 @@ export function fulminanteChoices(actor,id){
  if(martialFulminanteFor(actor,null)===id)choices.push({id:"",name:"Desarmado · Pugilismo"});
  return choices;
 }
+
+// A Perícia de armas declara o efeito; especializações passivas modificam o custo.
+export function martialSkillChoices(actor,item,skillId){
+ const plan=martialPlan(actor,item);
+ if(!plan.trained||!plan.die||plan.skill!==skillId)return [];
+ if(plan.declaration.projectileFamily)return projectileOptions(actor,item).filter(row=>row.canActivate).map(row=>({
+  label:projectileEffect[row.type]+" · "+row.label,cost:1,
+  options:{characteristic:"",projectileId:row.id,projectileType:row.type,activateProjectile:true}
+ }));
+ return plan.characteristics.filter(row=>row.enabled).map(row=>({
+  label:row.name,cost:row.cost,options:{characteristic:row.name,activateProjectile:false}
+ }));
+}
+export function selectedMartialSkill(actor,item,skillId,options){
+ return martialSkillChoices(actor,item,skillId).find(row=>Object.entries(row.options).every(([key,value])=>(options[key]??(typeof value==="boolean"?false:""))===value))??null;
+}

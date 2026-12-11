@@ -240,3 +240,12 @@ test("a ficha estreita preserva Práticas antes de Conhecimentos e rolador sobre
  assert.match(css,/\.codex-roll-surface\[data-roll-mobile\]\{position:fixed/);
  assert.match(source,/panel\.toggleAttribute\("data-roll-mobile",mobile\)/);
 });
+
+test("característica é declarada nas Perícias ativas e o rolador só resume",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.match(html,/data-action="prepareMartialSkill"/);
+ assert.match(html,/Escolher característica/);
+ assert.match(html,/codex.prepare.weaponEffect/);
+ assert.doesNotMatch(html,/data-roll-option="characteristic"/);
+ assert.doesNotMatch(html,/data-roll-option="activateProjectile"/);
+});

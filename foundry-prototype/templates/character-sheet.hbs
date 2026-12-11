@@ -269,7 +269,7 @@
           <summary><img src="{{icon}}" alt=""><strong>{{name}}</strong>{{#if racial}}<small>Origem</small>{{/if}}</summary>
           <p>{{detail}}</p>
           <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar no Compendium</button>
-          {{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}">Preparar ataque com a Perícia</button>{{/if}}{{/if}}
+          {{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}">Ativar característica da arma</button>{{/if}}{{/if}}
         </details>
         {{else}}
         <p>Nenhuma Perícia adquirida.</p>
@@ -363,7 +363,7 @@
   {{/if}}
 
       {{#if codex.fulminanteArmed}}<div class="codex-armed-effect" role="status">{{codex.fulminanteArmed}} · 1 {{codex.resourceName}} reservado · Disciplina +1G</div>{{/if}}
-      {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill">{{#if fulminante}}<button type="button" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if armed}}Preparado · remover{{else}}{{activation}}{{/if}}</small></span></button>{{else}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-pressed="{{#if weaponSelected}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span>{{shortName}}</span></button>{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
+      {{#unless codex.attributesOnly}}<section class="codex-active-techniques"><h3>Perícias ativas</h3><div class="codex-session-skill-list">{{#each codex.activeActionSkills}}<div class="codex-session-skill">{{#if fulminante}}<button type="button" data-action="toggleFulminante" data-id="{{id}}" aria-pressed="{{#if armed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if armed}}Preparado · remover{{else}}{{activation}}{{/if}}</small></span></button>{{else}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-pressed="{{#if weaponEffect}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}} title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{#if weaponEffect}}{{weaponEffect.label}} · {{weaponEffect.cost}} {{@root.codex.resourceName}} reservado(s) · remover{{else}}Escolher característica{{/if}}</small></span></button>{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma Perícia ativa automatizada nesta área.</p>{{/each}}</div></section>{{/unless}}
       </div>
   {{#with codex.magicMemory}}
     <section class="codex-block codex-magic-vault" data-session-panel="spells">
@@ -446,7 +446,7 @@
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 
-{{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="skills"><div class="codex-block-title"><h2>Minhas Perícias</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Preparar ataque com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
+{{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="skills"><div class="codex-block-title"><h2>Minhas Perícias</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Ativar característica com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
     </section>
   <div class="codex-roll-surface" aria-label="Rolagem Codex" hidden>
     <div class="codex-roll-popup-bar">
@@ -478,6 +478,7 @@
        {{/if}}{{/unless}}{{/unless}}</div>
        <div class="codex-pool-strip codex-grouped-pool">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{#if this.elevating}}true{{else}}false{{/if}}" title="{{#if this.elevating}}Cancelar elevação de{{else}}Elevar{{/if}} {{this.label}} · 1 {{@root.codex.resourceName}}"><b>{{this.count}}</b>{{{this.icon}}}<small>{{#if this.elevating}}✓{{else}}↑{{/if}}</small></button>{{else}}<span class="codex-pool-die" title="{{this.count}}d{{this.sides}}"><b>{{this.count}}</b>{{{this.icon}}}</span>{{/if}}{{/each}}</div>
       </div>
+      {{#with codex.prepare.weaponEffect}}<div class="codex-armed-effect" role="status">Efeito declarado: {{name}} · {{cost}} {{@root.codex.resourceName}} ao rolar</div>{{/with}}
       <details class="codex-roll-details" data-sync="roll-context"><summary>Equipamento, técnicas e opções da ação</summary>
       <div class="codex-prep-controls">
        {{#if codex.prepare.modeArmas}}{{#unless codex.attributesOnly}}
@@ -490,11 +491,7 @@
        <div class="codex-magic-roll-summary"><strong>Conjuração · Nv. {{level}}</strong><small>{{spent}} Mana Primordial · {{focusSpent}} Mana Elemental · {{totalTurns}} turno(s)</small><button type="button" data-action="openMagicComposer">Ver composição na ficha</button></div>
        {{/with}}
        {{#with codex.prepare.martial}}
-        {{#if characteristics.length}}<label>Característica da arma
-          <select data-roll-option="characteristic"><option value="">Nenhuma</option>
-          {{#each characteristics}}<option value="{{name}}" {{#if selected}}selected{{/if}} {{#unless enabled}}disabled{{/unless}}>{{name}} · {{#if enabled}}{{cost}} {{@root.codex.resourceName}}{{else}}{{reason}}{{/if}}</option>{{/each}}
-          </select>
-        </label>{{/if}}
+        {{#if characteristics.length}}<p class="codex-tip">Ative a característica em Perícias ativas, na aba Ações.</p>{{/if}}
         <p class="codex-tip">Condição final · {{finalLabel}}{{#if condition.bonusA}} · {{condition.bonusA}} Antecipar{{/if}}{{#if condition.bonusE}} · {{condition.bonusE}} Êxito{{/if}}</p>
        {{/with}}
        {{#if codex.prepare.canPair}}<label>Ambidestria · segunda técnica
@@ -508,7 +505,7 @@
          <option value="">Selecione o projétil</option>
          {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
        </select></label>
-       {{#if canActivate}}<label class="codex-check"><input type="checkbox" data-roll-option="activateProjectile" {{#if activated}}checked{{/if}}> Ativar efeito do projétil · 1 {{@root.codex.resourceName}}</label>{{/if}}
+       {{#if canActivate}}<p class="codex-tip">Ative o efeito do projétil pela Perícia em Armas de Longo Alcance.</p>{{/if}}
        {{/with}}
        {{#if codex.prepare.fulminanteName}}<div class="codex-armed-effect" role="status">{{codex.prepare.fulminanteName}} · +1 Grau de Disciplina · 1 {{codex.resourceName}} ao rolar</div>{{/if}}
        {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar Disciplina por 1 {{codex.resourceName}}</label>{{/if}}
