@@ -295,6 +295,27 @@ const assert=require("node:assert/strict");
   const mobile=await geometry();assert.ok(Math.abs(mobile[0].x-mobile[1].x)<2&&mobile[0].bottom<=mobile[1].y+1,"Uma coluna de Perícias no celular: "+JSON.stringify(mobile));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"sem overflow horizontal em Perícias ativas");
   assert.deepEqual(errors,[]);
+  // Transfusão racial sem comprar Sangue nem Domínio; reserva inline e diálogo usam o mesmo estado.
+  await page.setViewportSize({width:1200,height:900});
+  await page.locator("#import-json").setInputFiles({name:"sangue-racial.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Lucker de teste",race:"lucker_sangue",skills:[],life:2,courage:5,hemomancy:{spilled:2}}}))});
+  await go("spells");
+  const blood=page.locator("#rpg-blood-reserve"),count=page.locator("#rpg-blood-count"),activate=page.locator(".fp-blood-activate");
+  assert.equal(await blood.isVisible(),true);assert.equal(await count.textContent(),"2");assert.equal(await activate.isDisabled(),true);
+  await blood.locator('[data-delta="1"]').click();assert.equal(await count.textContent(),"3");assert.equal(await activate.isEnabled(),true);
+  await blood.locator('[data-action="hemo-open"]').click();
+  assert.equal(await page.locator("#hemo-spilled").textContent(),"3");
+  await page.locator('#hemo-details [data-action="hemo-adjust"][data-delta="1"]').click();
+  await page.locator('[data-action="hemo-close"]').click();assert.equal(await count.textContent(),"4");
+  await activate.locator("..").locator(".fp-blood-consult summary").click();assert.equal(await activate.locator("..").locator(".fp-blood-consult").evaluate(el=>el.open),true);
+  await activate.locator("..").locator(".fp-blood-consult summary").click();
+  const beforeBlood=await snapshot();
+  page.once("dialog",d=>d.accept());await activate.click();
+  assert.equal(await count.textContent(),"1");assert.equal(await activate.isDisabled(),true);
+  const afterBlood=await snapshot();assert.equal(afterBlood.character.courage,beforeBlood.character.courage-1);assert.equal(afterBlood.character.life,beforeBlood.character.life+1);assert.equal(afterBlood.character.hemomancy.spilled,1);
+  await page.reload({waitUntil:"load"});await go("spells");assert.equal(await count.textContent(),"1");
+  await page.setViewportSize({width:390,height:844});assert.equal(await blood.isVisible(),true);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"Sangue sem overflow móvel");
+  await go("play");assert.equal(await blood.isVisible(),false);
+  assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético, largura móvel, retenção e round-trip JSON");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});

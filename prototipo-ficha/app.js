@@ -4068,7 +4068,7 @@ function renderMagicActions(){
  if(!root||!elementsRoot)return;
  const available=magicKnownElements(),learned=learnedElementSkills(),elements=viewMode==="sheet"&&!NPC_MODE?available:[...(available.some(([id])=>id==="psiquico")?[["psiquico","Psique"]]:[]),...learned];
  const enabled=new Set(available.map(([id])=>id)),memorized=new Set(memorizedElementSkills().map(([id])=>id));
- root.innerHTML=elements.length?"":'<span class="fp-owned-empty">Nenhum elemento aprendido ou habilitado</span>';
+ root.innerHTML=elements.length||(!NPC_MODE&&viewMode==="sheet"&&ownsSkill("transfusao-sanguinaria"))?"":'<span class="fp-owned-empty">Nenhum elemento aprendido ou habilitado</span>';
  elementsRoot.innerHTML=elements.map(([id,name])=>{
   const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Selecione manifestações e Mana na área Equipamentos e Elementos.":"Conjuração elemental: consulte o verbete.");
   const ready=enabled.has(id),status=ready?"":!memorized.has(id)&&id!=="psiquico"&&!skillReq(id)?"Não memorizado":skillReq(id)?"Requisitos não atendidos":"Exige Domínio Mágico";
@@ -4591,6 +4591,9 @@ function renderOwnedPanel(){
    name=ownedSkillDisplayName(id,name);
    const action=id==="transfusao-sanguinaria"?["hemo-open","Abrir Transfusão Sanguinária"]:QUICK_SKILL_ACTIONS[id],prep=WEAPON_EFFECT_SKILLS.has(id)||QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
+   if(id==="transfusao-sanguinaria"&&viewMode==="sheet"&&!NPC_MODE){
+    return '<div class="fp-spellbook-row fp-blood-transfusion-row" data-skill-context="magic"><details class="fp-quick-skill fp-blood-consult" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<span><strong>'+esc(name)+'</strong><small>Racial · 1 Coragem</small></span></summary><div><p>'+esc(description)+'</p>'+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':'')+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></div></details><button type="button" class="fp-blood-activate" data-action="hemo-transfusion" aria-label="Ativar Transfusão Sanguinária" title="1 Coragem + 3 marcas de sangue inimigo → +1 Vida"'+(editMode||!canRegisterBloodTransfusion()?' disabled':'')+'><img src="../assets/icons/codex/status-coragem.svg" alt=""></button></div>';
+   }
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
    const tooltipCost=QUICK_COURAGE_SKILLS.has(id)?(id==="domar-criatura-pequena"?"Auxílio do companheiro: 1 Coragem":"1 Coragem prevista"):(!direct?(window.CODEX_SKILL_PRESENTATION?.byId[id]?.cost||""):"");
    const tipAttrs=' data-quick-name="'+esc(name)+'" data-quick-effect="'+esc(description)+'" data-quick-cost="'+esc(tooltipCost)+'"';
@@ -4639,6 +4642,18 @@ function renderHemomancy(){
  const panel=$("hemomancy-panel");
  if(!panel)return;
  const available=ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria");
+ const inline=$("rpg-blood-reserve");
+ if(inline){
+  inline.hidden=!available||NPC_MODE||viewMode!=="sheet"||sheetPage!=="spells";
+  const marks=state.hemomancy?.spilled??0;
+  $("rpg-blood-count").textContent=String(marks);
+  $("rpg-blood-cost").hidden=!ownsSkill("transfusao-sanguinaria");
+  for(const b of inline.querySelectorAll('[data-action="hemo-adjust"]'))b.disabled=!!state.pending||editMode||(Number(b.dataset.delta)<0?marks<=0:marks>=1998);
+  for(const b of document.querySelectorAll(".fp-blood-activate")){
+   b.disabled=editMode||!canRegisterBloodTransfusion();
+   b.title=editMode||state.pending?"Finalize a edição ou rolagem.":marks<3?"Exige 3 marcas de sangue inimigo.":state.courage<1?"Exige 1 Coragem.":state.life<=0?"Exige Vida acima de zero.":state.life>=maxLife()?"Vida já está no máximo.":"Registrar Transfusão: −1 Coragem, −3 marcas, +1 Vida.";
+  }
+ }
  const details=$("hemo-details");if(details){details.hidden=!available;if(!available&&details.open)details.close();}
  panel.hidden=!available;
  if(panel.hidden)return;
@@ -4659,7 +4674,7 @@ function renderHemomancy(){
  if(bloodPay)bloodPay.disabled=!ownsSkill("sangue")||h.usedThisTurn||h.spilled<3||!!state.pending;
  $("hemo-transfusion-potential").textContent=String(Math.min(Math.floor(h.spilled/3),state.courage,Math.max(0,maxLife()-state.life)));
  const transfusion=$("hemo-transfusion-record");
- transfusion.disabled=!canRegisterBloodTransfusion();
+ transfusion.disabled=editMode||!canRegisterBloodTransfusion();
  const transfusionSection=transfusion.closest(".fp-hemo-transfusion");if(transfusionSection)transfusionSection.hidden=!ownsSkill("transfusao-sanguinaria");
  const amplification=panel.querySelector(".fp-hemo-actions");if(amplification)amplification.hidden=!ownsSkill("sangue");
  transfusion.title=racialOrigin(state)!=="lucker_sangue"?"Exclusiva de Lucker de Sangue; outras origens não podem utilizar Transfusão Sanguinária.":!ownsSkill("transfusao-sanguinaria")?
@@ -7667,7 +7682,7 @@ function onClick(event){
   toast("1 marca de Sangue inimigo consumida. Resolva o efeito com o Narrador.");break;
  }
  case "hemo-adjust":{
-  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending)return;
+  if(!(ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria"))||state.pending||editMode||![-1,1].includes(Number(delta)))return;
   state.hemomancy.spilled=clamp(state.hemomancy.spilled+Number(delta),0,1998);
   renderHemomancy();save();break;
  }
@@ -7695,7 +7710,7 @@ function onClick(event){
  }
  case "hemo-transfusion":{
   const h=state.hemomancy;
-  if(!canRegisterBloodTransfusion())return;
+  if(editMode||!canRegisterBloodTransfusion())return;
   if(!confirm("Registrar Transfusão Sanguinária já resolvida pelo Narrador? Consome 1 Coragem e 3 marcas de sangue inimigo para recuperar 1 Vida."))return;
   state.courage-=1;h.spilled-=3;state.life=clamp(state.life+1,0,maxLife());
   save();render();toast("Transfusão registrada: −1 Coragem, −3 marcas inimigas, +1 Vida.");break;
