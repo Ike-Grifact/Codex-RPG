@@ -12,7 +12,7 @@ const deps={game:{user:gm}};
 function fixture({creationPending=false}={}){
  const flags={creationPending};
  const actor={uuid:"Actor.evolution",name:"Lia",flags,
-  system:{xp:0,attributes:{forca:1,influencia:2},knowledges:{medicina:1},practices:{armas_conjuracao:1},skills:[]},
+  system:{life:{value:4},xp:0,attributes:{forca:1,influencia:2},knowledges:{medicina:1},practices:{armas_conjuracao:1},skills:[]},
   testUserPermission: user=>user===player||user.isGM,
   getFlag:(_,key)=>flags[key],unsetFlag:async(_,key)=>{delete flags[key];},
   async update(changes){
@@ -21,7 +21,8 @@ function fixture({creationPending=false}={}){
     const keys=root==="system"?rest:rest.slice(1);
     let target=root==="system"?this.system:flags;
     for(const key of keys.slice(0,-1))target=target[key];
-    target[keys.at(-1)]=structuredClone(value);
+    if(keys.at(-1).startsWith("-="))delete target[keys.at(-1).slice(2)];
+    else target[keys.at(-1)]=structuredClone(value);
    }
   }};
  return actor;
@@ -94,4 +95,10 @@ test("somente Narrador ajusta XP, com histórico e confirmação sem ultrapassar
  actor.system.skills=["armas-leves"];
  await assert.rejects(enqueueRoll(actor,gm,xp(-3,4),deps),/XP já investido/);
  assert.deepEqual(actor.flags.xpHistory.map(({previous,next,delta})=>[previous,next,delta]),[[0,5,5],[5,4,-1]]);
+});
+
+test("criação legada preenche Vida máxima e não cura na segunda confirmação",async()=>{
+ const actor=fixture({creationPending:true});actor.system.attributes={forca:2,vigor:2};actor.system.life.value=4;
+ await enqueueRoll(actor,player,{action:"completeCreation"},deps);assert.equal(actor.system.life.value,7);assert.equal(actor.flags.creationPending,undefined);
+ actor.system.life.value=3;await enqueueRoll(actor,player,{action:"completeCreation"},deps);assert.equal(actor.system.life.value,3);
 });
