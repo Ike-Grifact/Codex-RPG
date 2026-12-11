@@ -55,9 +55,11 @@ async function check(page,mapId,detailId,phase){
  assert.ok(await benefits.locator('img[src$="status-mana.svg"]').count()>=3);
  assert.doesNotMatch(await magicBody.innerText(),/Banimento|Ressurreição|Fixar Alma|Magias reveladas/);
  const levels=magicBody.locator(".fp-gene-guide-table");
- assert.equal(await levels.locator("tbody tr").count(),6);
- assert.equal(await levels.locator('img[src*="magia-grau-"]').count(),6);
- assert.match(await levels.innerText(),/16 m/);
+ assert.equal(await levels.locator("tbody tr").count(),3);
+ assert.equal(await levels.locator('img[src*="magia-grau-"]').count(),3);
+ const levelText=await levels.innerText();
+ assert.match(levelText,/Pulso Psíquico/);assert.match(levelText,/Mentalismo/);assert.match(levelText,/Ilusão/);assert.match(levelText,/2 Médio, 3 Pesado, 4 Muito Pesado/);
+ assert.match(benefitText,/Pulso pode ser repetido/);
  assert.match(await magicBody.locator(".fp-gene-player-note").first().innerText(),/DEs acumuladas/);
  assert.equal(await panel.locator(".fp-gene-inspector-footer .fp-gene-verbete").count(),1);
  await panel.locator('[data-action="gene-close-detail"]').click();

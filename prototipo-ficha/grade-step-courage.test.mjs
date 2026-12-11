@@ -16,7 +16,16 @@ const projectileCode=extract("function projectileFamily(","function ammoTypesFor
 const diceTable=extract("const DICE_ATTR=","const FACES=");
 const helpers=extract("function dataDice(","function label(");
 const poolCode=projectileCode+extract("function buildPool(){","function renderComposer(){");
-const weaponMasteryDefs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[")+"\n"+"const MIXED_ORIGINS={arcano_humano:[\"humano\",\"lucker_puro\"],arcano_lucker:[\"lucker_puro\",\"humano\"],hibrido_humano:[\"humano\",\"lucker_sangue\"],hibrido_sangue:[\"lucker_sangue\",\"humano\"]};\nconst racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;\nconst MELEE_MASTERY_IDS=[\"maestria-punhos\",\"maestria-adagas\",\"maestria-espadas\",\"maestria-martelos\",\"maestria-machados\",\"maestria-hastes\",\"maestria-cajados\",\"maestria-chicotes\"];\nconst WEIGHT_SKILL_IDS=[\"armas-leves\",\"armas-medias\",\"armas-pesadas\"];"+"\n";
+const weaponMasteryDefs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[")+"\n"+app.split("\n").filter(v=>/^const (MELEE_MASTERY_IDS|WEIGHT_SKILL_IDS|MIXED_ORIGINS|racialOrigin)=/.test(v)).join("\n")+"\n";
+
+const poolRuntimeNames=["effectGrade","activeEffect","effectiveGrade","spiritualPool","validD20Pool","prepareShot","isSpiritualStrike","retentionCourage","weaponCharacteristicOptions","weaponCharacteristicCost","manualFirearmProfile"];
+function namedFunction(name){
+ const start=app.indexOf("function "+name+"("),line=app.indexOf("\n",start);
+ assert.ok(start>=0,name);
+ if(app.slice(start,line).trimEnd().endsWith("}"))return app.slice(start,line);
+ const end=app.indexOf("\n}",line);assert.ok(end>start,name);return app.slice(start,end+2);
+}
+const poolRuntime=poolRuntimeNames.map(namedFunction).join("\n");
 const unitFactory=new Function("state","draft",diceTable+helpers+
  "\nconst SOURCE_PROPS={attr:'attributes',know:'knowledges',practice:'practices'};"+
  "\nconst key=s=>s?s.group+'.'+s.key:'';"+
@@ -24,7 +33,8 @@ const unitFactory=new Function("state","draft",diceTable+helpers+
  "\nconst canSecondAttribute=()=>true,mayThird=()=>true,canUseShared=()=>true;"+
  "\nconst usingDiscipline=()=>draft.base?.group==='practice'&&draft.base?.key==='armas_conjuracao';"+
  "\nconst combatItem=(item,mode)=>item?.equipped&&mode==='armas'?[item.die]:[];"+
- poolCode+"\nreturn {buildPool,temporaryGradeDice,describeDicePool};");
+ "\nconst NPC_MODE=false;const ownsSkill=id=>(state.skills||[]).includes(id),skillReq=()=>null;"+
+ "\nconst lifeStage=()=>({coragem:0});"+poolRuntime+"\n"+poolCode+"\nreturn {buildPool,temporaryGradeDice,describeDicePool};");
 function scenario({attrGrade=2,disciplineGrade=2,thirdGrade=null,stepSourceId="",
  equipment=false,extraKeep=false,courage=10}={}){
  const state={attributes:{agilidade:attrGrade},knowledges:{medicina:thirdGrade||0},
@@ -332,7 +342,7 @@ test("Exclusividades: Especialização em Armas de Fogo inicial só para Humano;
  const race=new Function("state",
   "const PURE_ELEMENTS=[['sangue','Sangue'],['trevas','Trevas'],['veneno','Veneno']];"+
   "const RUNE_ELEMENTS=[['agua','Água'],['fogo','Fogo'],['vento','Ar'],['terra','Terra']];"+
-  racial+"\nreturn {racialGrants,ownsSkill};")({});
+  "const MIXED_ORIGINS={arcano_humano:[\"humano\",\"lucker_puro\"],arcano_lucker:[\"lucker_puro\",\"humano\"],hibrido_humano:[\"humano\",\"lucker_sangue\"],hibrido_sangue:[\"lucker_sangue\",\"humano\"]};\nconst racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;"+"\n"+racial+"\nreturn {racialGrants,ownsSkill};")({});
  const humano={race:"humano",skills:[],attributes:{},practices:{},knowledges:{},runeElements:[]};
  const sangue={race:"lucker_sangue",skills:[],attributes:{},practices:{},knowledges:{},runeElements:[]};
  const puro={race:"lucker_puro",skills:[],attributes:{},practices:{},knowledges:{},pureElement:"sangue",runeElements:[]};
@@ -345,7 +355,7 @@ test("Exclusividades: Especialização em Armas de Fogo inicial só para Humano;
  assert.equal(race.ownsSkill("transfusao-sanguinaria",{...humano,skills:["transfusao-sanguinaria"]}),false,"Não utiliza em Humano");
  assert.equal(race.ownsSkill("transfusao-sanguinaria",{...puro,skills:["transfusao-sanguinaria"]}),false,"Não utiliza em Lucker Puro com Sangue");
  assert.equal(race.ownsSkill("transfusao-sanguinaria",{...sangue,skills:["transfusao-sanguinaria"]}),true,"Somente Lucker de Sangue pode utilizar");
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const requirements=extract("function skillReq(id,s=state){","function dependentsValid(");
  const fn=new Function("state","racialGrants","ownsSkill",
   "const ADVANCED_SOURCE_DEFS=[]; const SOURCE_PROPS={practice:'practices'};"+
@@ -367,7 +377,7 @@ test("Exclusividades: Especialização em Armas de Fogo inicial só para Humano;
 });
 
 test("Especializações por família: regra compartilhada, compra não inventada e habilitação apropriada",()=>{
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const specs=new Function(defs+"\nreturn WEAPON_MASTERY_TYPES;")();
  assert.equal(specs.length,11,"Onze especializações adicionais, além da família Martelos, Maças e Clavas");
  assert.ok(specs.some(x=>x.id==="maestria-armas-fogo"),"Inclui Armas de Fogo");
@@ -431,7 +441,7 @@ test("Especializações por família: regra compartilhada, compra não inventada
 
 
 test("Montaria: Montar Animal dá Vantagem; nova Perícia em Montaria dá +1A sem custo XP inventado",()=>{
- const definitions=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const definitions=weaponMasteryDefs;
  const rules=extract("function skillReq(id,s=state){","function dependentsValid(");
  const req=new Function("state","racialGrants","ownsSkill",
   "const ADVANCED_SOURCE_DEFS=[]; const SOURCE_PROPS={practice:'practices'};"+definitions+rules+
@@ -466,7 +476,7 @@ test("Montaria: Montar Animal dá Vantagem; nova Perícia em Montaria dá +1A se
 
 
 test("Maestria em Escudos: 1 XP, Destreza/Vigor 2, +1 DE com escudo único e Integridade temporária",()=>{
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const owns=(id,s)=>(s.skills||[]).includes(id);
  const skillReq=new Function("state","racialGrants","ownsSkill",
@@ -514,7 +524,7 @@ test("Maestria em Escudos: 1 XP, Destreza/Vigor 2, +1 DE com escudo único e Int
 });
 
 test("Escudo Bumerangue: 1 XP, dependências, alcance de 8m, retorno sem dano inventado",()=>{
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const owns=(id,s)=>(s.skills||[]).includes(id);
  const req=new Function("state","racialGrants","ownsSkill",
@@ -642,7 +652,7 @@ test("Escudo Bumerangue: resolução real de dano, propriedades, custo e erro de
 });
 
 test("Novas Perícias — Sacrifício Heroico, Escudo Refletor e Sentido Elemental: requisitos e compra de 1 XP",()=>{
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const owns=(id,s)=>(s.skills||[]).includes(id);
  const req=new Function("state","racialGrants","ownsSkill",
@@ -707,7 +717,7 @@ test("Sacrifício Heroico e Escudo Refletor não criam resolução falsa de dano
 });
 
 test("Antimagia: quatro compras de 1 XP, requisitos completos e dependências",()=>{
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const owns=(id,s)=>(s.skills||[]).includes(id);
  const req=new Function("state","racialGrants","ownsSkill",
@@ -840,7 +850,7 @@ test("Decisões autorais: Espelho Mágico reflete Pavor mágico antes da absorç
 });
 
 test("Maestria em Lanças e Espadas: custos de 1 XP e requisitos de atributos aprovados",()=>{
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const catalog=new Function(defs+"\nreturn APPROVED_WEAPON_MASTERY_PURCHASE;")();
  assert.equal(catalog["maestria-hastes"],"Força 2 + Agilidade 1 + Destreza 1");
@@ -888,7 +898,7 @@ test("Novas doze perícias de 21/11/2026: custos 1 XP, requisitos e Bioética co
  for(const id of ids){
   assert.match(skillsSection,new RegExp('"'+id+'"\\s*,\\s*"[^"]+"\\s*,[\\s\\S]{1,1300}?,\\s*1\\s*\\]'),"1 XP: "+id);
  }
- const defs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+ const defs=weaponMasteryDefs;
  const reqs=extract("function skillReq(id,s=state){","function dependentsValid(");
  const owns=(id,s)=>(s.skills||[]).includes(id);
  const fn=new Function("state","racialGrants","ownsSkill",
