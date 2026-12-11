@@ -528,6 +528,8 @@ export async function openCodexDNA(actor,stage="map"){
   app.stageName=stage;
   app.summonRules??=await import("./elemental-summoning.mjs");
   applications.set(actor.uuid,app);
-  return await app.render({force:true});
+  await app.render({force:true});
+  if(window.matchMedia("(max-width:1023px), (max-height:767px) and (pointer:coarse)").matches){const {openMobileApp}=await import("./mobile-access.mjs");return openMobileApp(app);}
+  if(app.minimized)await app.maximize();app.bringToFront();return app;
  }catch(error){ui.notifications.error("Codex Genético: "+error.message);}
 }

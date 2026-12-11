@@ -43,7 +43,7 @@
       </details>
       {{else}}<div class="codex-play-identity-line"><span>{{#if codex.race}}{{codex.race}} · {{/if}}{{codex.concept}}</span><strong>{{#if codex.isHostile}}Grau {{codex.threatGrade}}{{else}}Nível {{codex.level}}{{/if}}</strong></div>{{/if}}
       <nav class="codex-header-utilities" aria-label="Gestão do personagem">
-        <button type="button" data-action="sheetPage" data-page="evolution"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Evolução</button>
+        {{#unless codex.canOpenDNA}}<button type="button" data-action="sheetPage" data-page="evolution"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Evolução</button>{{/unless}}
         {{#if codex.canOpenDNA}}<button type="button" data-action="sheetPage" data-page="genetic"><i class="fa-solid fa-dna" aria-hidden="true"></i> Codex Genético</button>{{/if}}
         <button type="button" data-action="openMarket"><i class="fa-solid fa-store" aria-hidden="true"></i> Mercado</button>
       </nav>
@@ -218,12 +218,12 @@
     </div>
   </div>
   {{#if codex.magicMemory.environment.length}}<section class="codex-block codex-magic-scene" data-session-panel="spells" aria-label="Elementos na cena">
-    <div class="codex-block-title"><h2>Elementos na cena</h2>{{#if codex.isGM}}<button type="button" data-action="resetEnvironment" {{#if codex.hasPending}}disabled{{/if}}>Redefinir cena</button>{{/if}}</div>
+    <div class="codex-block-title"><h2>Elementos na cena</h2>{{#if codex.isOwner}}<button type="button" data-action="resetEnvironment" {{#if codex.hasPending}}disabled{{/if}}>Redefinir cena</button>{{/if}}</div>
     {{#each codex.magicMemory.environment}}<details class="codex-scene-element" data-sync="scene-element-{{id}}" open><summary><img src="{{icon}}" alt=""><strong>{{label}}</strong><small>{{condition}}</small></summary>
-      <label>Fonte na cena<select data-scene-magic-field="present" data-id="{{id}}" {{#unless @root.codex.isGM}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each presenceOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Manipulação · Narrador<select data-scene-magic-field="roll" data-id="{{id}}" {{#unless @root.codex.isGM}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each rollOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Preparação · Narrador<select data-scene-magic-field="time" data-id="{{id}}" {{#unless @root.codex.isGM}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each timeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-    </details>{{/each}}<small>Condições compartilhadas da cena; edição pelo Narrador. Psique não depende do ambiente.</small>
+      <label>Fonte na cena<select data-scene-magic-field="present" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each presenceOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Manipulação · Narrador<select data-scene-magic-field="roll" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each rollOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Preparação · Narrador<select data-scene-magic-field="time" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each timeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    </details>{{/each}}<small>Declaração deste personagem na cena. Confirme as condições com o Narrador. Psique não depende do ambiente.</small>
   </section>{{/if}}
   </div>
 
@@ -382,7 +382,7 @@
           <div class="codex-memory-meta"><span>Inteligência G{{grade}}</span><span>Psique não ocupa espaço</span></div>
           {{#if overCapacity}}<p class="codex-error">Reduza os elementos ativos ao limite.</p>{{/if}}
           <div class="codex-memory-list">{{#each choices}}{{#if base}}<span class="codex-memory-choice is-base"><img src="{{icon}}" alt="">{{label}} <small>Base</small></span>{{else}}<button type="button" class="codex-memory-choice" data-action="toggleActiveElement" data-element="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}" {{#if disabled}}disabled{{/if}} title="{{#unless eligible}}Requisitos não atendidos{{/unless}}"> <img src="{{icon}}" alt="">{{label}}</button>{{/if}}{{/each}}</div>
-          <small>Troca após descanso curto ou longo, conforme o Narrador.</small>
+          <small>Troca livre na interface · descanso sob controle do Narrador.</small>
         </section>
         <div class="codex-mana-card"><strong>Mana Primordial</strong><span><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""><b>{{mana.available}}/{{mana.max}}</b> Mana</span>{{#if mana.held}}<small>{{mana.held}} comprometida</small>{{/if}}<small>Recuperação pelo turno de combate</small></div>
       </div>

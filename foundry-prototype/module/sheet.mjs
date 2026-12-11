@@ -24,7 +24,7 @@ import {historicalBardNames} from "./bard.mjs";
 import {standardMovement} from "./movement.mjs";
 import {actionResource,healthCost,spendActionResource,unpaidFulminante} from "./combat-resources.mjs";
 import {composerView,magicMemory,magicDraftUses} from "./magic-interface.mjs";
-import {configureMagicEnvironment,setSceneMagicCondition,resetSceneMagicConditions} from "./magic-environment.mjs";
+import {configureMagicEnvironment} from "./magic-environment.mjs";
 import {martialPlan,martialCharacteristicLimit,projectilePlan,projectileOptions,martialFulminanteFor,fulminanteChoices} from "./martial-plan.mjs";
 import {combinedAction} from "./combined-action.mjs";
 import {TEMP_EFFECTS,rollGrade,activeTempEffect,immuneTempEffect} from "./temp-effects.mjs";
@@ -95,7 +95,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(!["spells","skills"].includes(pane)||attributesOnly(this.actor.system))return;
   this._sessionPane=pane;await this._selectSheetPage("play");this._showSheetState(this.element);
  },
- async openMarket(){this._inventoryPage="shop";await this._selectSheetPage("inventory");this._showSheetState(this.element);},
+ async openMarket(){const {openCodexMarket}=await import("./market-window.mjs");return openCodexMarket(this.actor);},
  prepareElement(_event,target){
   const id=target.dataset.element;
   if(this._busy||this._editing||this._pending||!this.actor.isOwner||!activeElements(this.actor.system).some(([key])=>key===id))return;
@@ -109,7 +109,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }
   return this._prepareCombat("spell",target,"",id);
  },
- inventoryPage(_event,target){this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
+ inventoryPage(_event,target){if(target.dataset.pane==="shop")return CodexCharacterSheet.DEFAULT_OPTIONS.actions.openMarket.call(this);this._inventoryPage=target.dataset.pane;this._showSheetState(this.element);},
  resourceDetails(event,target){
   const vital=target.dataset.vital;
   this._selectResource(vital);
@@ -119,9 +119,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
  async editEnvironment(){await configureMagicEnvironment(canvas.scene);return this.render();},
- async resetEnvironment(){if(!game.user.isGM||this._pending)return;if(!await foundry.applications.api.DialogV2.confirm({window:{title:"Redefinir cena"},content:"<p>Redefinir todos os elementos da cena para presente e neutro?</p>",rejectClose:false}))return;await resetSceneMagicConditions(canvas.scene);return this.render();},
+ async resetEnvironment(){if(!this.actor.isOwner||this._pending||this._busy)return;return this._request({action:"magicContext",reset:true,sceneId:canvas.scene?.id});},
  toggleActiveElement(_event,target){
-  if(this._busy||this._editing||this._pending||castingFor(this.actor)||!this.actor.isOwner)return;
+  if(this._busy||this._editing||this._pending||!this.actor.isOwner)return;
   const id=target.dataset.element;
   const memory=magicMemory(this.actor.system),choice=memory.choices.find(row=>row.id===id);
   if(!choice||choice.disabled)return;
@@ -325,7 +325,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    healthBands:healthBands(s),health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
-    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare&&!castingPending,options:this._opts,scene:canvas.scene}):null,resourceName,
+    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
    inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
@@ -641,8 +641,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    await this.actor.update({[el.dataset.field]:value});return;
   }
   if(el.dataset.sceneMagicField){
-   if(!game.user.isGM||this._pending||this._busy)return;
-   await setSceneMagicCondition(canvas.scene,el.dataset.id,el.dataset.sceneMagicField,el.value);return this.render();
+   if(!this.actor.isOwner||this._pending||this._busy)return;
+   return this._request({action:"magicContext",element:el.dataset.id,field:el.dataset.sceneMagicField,value:el.value,sceneId:canvas.scene?.id});
   }
   if((el.dataset.magicFocusSelect||el.dataset.magicFocusToggle||el.dataset.magicMap||el.dataset.magicOffense!==undefined)&&(!this.actor.isOwner||this._editing||this._pending||this._busy))return;
   if(el.dataset.magicFocusSelect){
@@ -719,7 +719,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   for(const panel of root.querySelectorAll("[data-sheet-panel]"))panel.hidden=panel.dataset.sheetPanel!==this._sheetPage;
   root.querySelector(".codex-session-board")?.classList.toggle("is-management",["evolution","genetic"].includes(this._sheetPage));
   const pane=this._sessionPane??"actions";
-  for(const panel of root.querySelectorAll("[data-session-panel]"))panel.hidden=!panel.dataset.sessionPanel.split(" ").includes(pane);
+  for(const panel of root.querySelectorAll("[data-session-panel]"))panel.hidden=this._sheetPage!=="play"||!panel.dataset.sessionPanel.split(" ").includes(pane);
   for(const button of root.querySelectorAll("[data-session-tab]")){
    if(this._sheetPage==="play"&&button.dataset.sessionTab===pane)button.setAttribute("aria-current","page");
    else button.removeAttribute("aria-current");
@@ -775,6 +775,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  }
  async _selectSheetPage(page){
   if(!sheetTabs.some(([id])=>id===page)||page==="genetic"&&(!this.actor.isOwner||attributesOnly(this.actor.system)))return;
+  if(page==="genetic"||page==="evolution"&&!attributesOnly(this.actor.system)&&this.actor.isOwner){
+   const {openCodexDNA}=await import("./dna.mjs");return openCodexDNA(this.actor,page==="genetic"?"map":"development");
+  }
   const content=this.element.querySelector(".window-content");
   if(this._sheetPage!==page){
    this._scrollPositions.set(this._sheetPage,content.scrollTop);

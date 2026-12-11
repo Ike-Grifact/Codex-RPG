@@ -6,7 +6,7 @@ import {canUseTechnique} from "./techniques.mjs";
 
 const iconFor=id=>iconPath("elemento-"+(id==="vento"?"ar":id));
 const choices=system=>activeElementChoices(system).map(row=>({...row,icon:iconFor(row.id)}));
-export function magicMemory(system,{editable=true,options={},scene}={}){
+export function magicMemory(system,{editable=true,options={},scene,actor}={}){
  const elements=choices(system),capacity=elementalMemoryCapacity(system),used=elements.filter(row=>row.active&&!row.base).length;
  const protocols=[
   ["encantar-com-elemento","Encantar com Elemento","Declare elemento e equipamento. O Narrador valida alvo, custo e duração."],
@@ -16,7 +16,7 @@ export function magicMemory(system,{editable=true,options={},scene}={}){
   .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
  return {visible:protocols.length>0||elements.some(row=>row.active),protocols,capacity,used,grade:system.attributes?.inteligencia??0,overCapacity:used>capacity,
   active:elements.filter(row=>row.active).map(row=>({...row,selected:options.mode==="conjuracao"&&options.magicElement===row.id})),
-  environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,...environmentView(scene,row.id)})),
+  environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,...environmentView(scene,row.id,actor)})),
   choices:elements.map(row=>({...row,disabled:row.base||!editable||!elements.some(x=>x.base)||!row.eligible||!row.active&&used>=capacity})),mana:manaState(system),hasDomain:elements.some(row=>row.active),
   records:(system.concentrations??[]).filter(record=>record.state!=="rolling")
    .map(record=>({...record,sustained:record.state==="active"}))};
@@ -36,13 +36,13 @@ export function manifestationRows(actor,options,scene,plan,element){
   else if(plan.components.reduce((n,c)=>n+c.level,0)+row.level>plan.maxLevel)issue="Limite de nível atingido.";
   else if(new Set([...plan.elements,element]).size>limit)issue="Limite de elementos distintos atingido.";
   else if(element==="psiquico"&&count)issue="Manifestação já escolhida.";
-  else if(element==="psiquico"&&planConjuration(actor,{...options,magicComponents:[...(options.magicComponents??[]),{element,id:row.id}],sceneMagicConditions:sceneMagicConditions(scene)}).base>manaState(actor.system).available)issue="Mana Primordial insuficiente.";
+  else if(element==="psiquico"&&planConjuration(actor,{...options,magicComponents:[...(options.magicComponents??[]),{element,id:row.id}],sceneMagicConditions:sceneMagicConditions(scene,actor)}).base>manaState(actor.system).available)issue="Mana Primordial insuficiente.";
   return {...row,count,removeIndex,issue,canAdd:!issue};
  });
 }
 export function composerView(actor,options,scene){
  const elements=choices(actor.system).filter(row=>row.active);
- const environment=sceneMagicConditions(scene);
+ const environment=sceneMagicConditions(scene,actor);
  const plan=planConjuration(actor,{...options,sceneMagicConditions:environment});
  const selected=elements.find(row=>row.id===options.magicElement)??elements[0];
  const relevant=[...new Set([...plan.elements,selected?.id].filter(Boolean))];

@@ -13,9 +13,11 @@ export const environmentModes = {
 
 const elements = ELEMENTS.filter(([id])=>id!=="psiquico");
 
-export function sceneMagicConditions(scene) {
+export function sceneMagicConditions(scene,actor) {
  const stored = scene?.getFlag?.(namespace,key) ?? {};
- return Object.fromEntries(elements.map(([id])=>[id,readEnvironment(stored[id])]));
+ const personal=actor?.getFlag?.(namespace,"magicContext");
+ const overrides=personal?.sceneId===(scene?.id??"")?personal.elements??{}:{};
+ return Object.fromEntries(elements.map(([id])=>[id,readEnvironment(overrides[id]??stored[id]??{present:true,roll:"neutral",time:"normal"})]));
 }
 
 const fields={present:[["present","Elemento presente"],["absent","Elemento ausente"]],roll:[["neutral","Neutra"],["predominance","Predominância · +1A"],["adverse","Oposição · −1A (teste)"]],time:[["normal","Normal"],["primordial","Elemento Primordial · −1 turno"],["rarefied","Rarefação · +1 turno (teste)"]]};
@@ -24,8 +26,8 @@ export function readEnvironment(value){
  const present=v?.present===true,roll=fields.roll.some(([id])=>id===v?.roll)?v.roll:"neutral",time=fields.time.some(([id])=>id===v?.time)?v.time:"normal";
  return {present,roll,time,label:[present?"Presente":"Ausente",roll==="predominance"?"+1A":roll==="adverse"?"−1A":"",time==="primordial"?"−1 turno":time==="rarefied"?"+1 turno":""].filter(Boolean).join(" · ")};
 }
-export function environmentView(scene,id){
- const v=sceneMagicConditions(scene)[id]??readEnvironment();
+export function environmentView(scene,id,actor){
+ const v=sceneMagicConditions(scene,actor)[id]??readEnvironment();
  const options=(key,value)=>fields[key].map(([id,label])=>({id,label,selected:id===value}));
  return {condition:v.label,presenceOptions:options("present",v.present?"present":"absent"),rollOptions:options("roll",v.roll),timeOptions:options("time",v.time)};
 }
@@ -34,6 +36,13 @@ export function environmentChange(stored,id,field,value){
  const {label,...v}=readEnvironment(stored[id]);
  v[field]=field==="present"?value==="present":value;
  return {...stored,[id]:v};
+}
+export function actorMagicContextPlan(actor,scene,request){
+ const sceneId=scene?.id??"";
+ const current=sceneMagicConditions(scene,actor);
+ const rows=request.reset===true?Object.fromEntries(elements.map(([id])=>[id,{present:true,roll:"neutral",time:"normal"}])):environmentChange(current,request.element,request.field,request.value);
+ const clean=Object.fromEntries(Object.entries(rows).map(([id,{present,roll,time}])=>[id,{present,roll,time}]));
+ return {["flags."+namespace+".magicContext"]:{sceneId,elements:clean}};
 }
 export async function setSceneMagicCondition(scene,id,field,value){
  if(!globalThis.game?.user?.isGM||!scene)return;

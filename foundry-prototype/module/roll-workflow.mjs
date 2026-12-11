@@ -17,6 +17,7 @@ import {applyAttackImpact,impactSummary} from "./attack-impact.mjs";
 import {actionResource,spendActionResource,usesLocal} from "./combat-resources.mjs";
 
 import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
+import {actorMagicContextPlan} from "./magic-environment.mjs";
 
 const query = `${NS}.roll`;
 const xpHistory = "xpHistory";
@@ -89,9 +90,14 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     return;
   }
   if(request.action==="activeElements"){
-    if(pending||castingFor(actor))throw Error("Resolva a rolagem e a preparação antes de trocar os elementos ativos.");
+    if(pending)throw Error("Finalize a rolagem antes de trocar os elementos ativos.");
     await actor.update({"system.memorizedElements":planActiveElements(actor.system,request.ids)});
     return;
+  }
+  if(request.action==="magicContext"){
+    if(pending)throw Error("Finalize a rolagem antes de alterar o ambiente.");
+    const scene=game.scenes.get(request.sceneId);
+    await actor.update(actorMagicContextPlan(actor,scene,request));return;
   }
   if(request.action==="endConcentration"){
     if(!user.isGM)throw Error("A interrupção exige o Narrador.");

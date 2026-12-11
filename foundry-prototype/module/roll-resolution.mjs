@@ -48,7 +48,7 @@ export async function preparePendingRoll(actor, request, user, game) {
   if (!["","attack","spell"].includes(actionType) ||
       (actionType==="attack"&&mode!=="armas") || (actionType==="spell"&&mode!=="conjuracao")) throw Error("Ação ofensiva inválida.");
   const scene = game.scenes.get(sceneId);
-  const magic=mode==="conjuracao"?spellPlan(actor,{...input,magicComposer:true,sceneMagicConditions:sceneMagicConditions(scene)}):null;
+  const magic=mode==="conjuracao"?spellPlan(actor,{...input,magicComposer:true,sceneMagicConditions:sceneMagicConditions(scene,actor)}):null;
   if(magic&&castingFor(actor))throw Error("Resolva a conjuração em preparação antes de declarar outra.");
   if(magic&&(!isDiscipline(selection.base)||(selection.second??selection.attribute)?.group!=="attribute"||(selection.second??selection.attribute)?.key!==magic.castingAttribute))
     throw Error("A composição exige Disciplina e "+sourceLabel("attribute",magic.castingAttribute)+".");
