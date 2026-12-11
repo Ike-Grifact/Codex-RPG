@@ -248,7 +248,7 @@ const assert=require("node:assert/strict");
   await historyPanel.waitFor({state:"visible"});assert.match(await historyPanel.textContent(),/Pulso Psíquico/);
   await historyToggle.click();await historyPanel.waitFor({state:"hidden"});
   assert.deepEqual(errors,[]);
-  const done=await snapshot();assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,0);
+  const done=await snapshot();assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,1);assert.equal(done.character.history[0].manaRecovered,1);
   assert.equal(done.character.history.length,original.character.history.length+1);
   assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético, largura móvel, retenção e round-trip JSON");
