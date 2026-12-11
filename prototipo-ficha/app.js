@@ -6285,7 +6285,7 @@ function roll(){
  if(data.errors.length){toast(data.errors[0]);renderComposer();return;}
  // Técnicas Fulminantes e retenção adicional física são pagas antes de gerar as faces.
  const modular=draft.mode==="conjuracao"&&draft.magicElement?modularMagic():null;
- const prepaidCourage=draft.mode==="armas"?weaponCharacteristicCost()+Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?precoPrevisto:0;
+ const prepaidCourage=draft.mode==="armas"?weaponCharacteristicCost()+Number(!!draft.fulminante)+retentionCourage(draft)+Number(!!draft.step)+Number(shot.cost||0):modular?precoPrevisto:Number(!!draft.step);
  state.items=shot.items;
  state.courage-=prepaidCourage;
  if(modular){setPrimordialMana(manaAvailable()-modular.spent);for(const f of modular.focusRows){const it=state.items.find(x=>x.id===f.id);it.focusCharges-=f.amount;}}

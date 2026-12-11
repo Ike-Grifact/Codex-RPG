@@ -345,6 +345,23 @@ const assert=require("node:assert/strict");
   await page.setViewportSize({width:1200,height:900});await go("play");
   assert.ok(await page.evaluate(()=>{const a=document.querySelector("#rpg-identity-slot").getBoundingClientRect(),b=document.querySelector("#rpg-vitals-slot").getBoundingClientRect(),m=document.querySelector(".fp-rpg-main-area").getBoundingClientRect();return a.right<=b.left+1&&Math.abs(a.top-b.top)<2&&m.top-b.bottom<=10}),"Desktop restaura as duas pilhas");
   assert.deepEqual(errors,[]);
+  // Elevação de fonte num teste comum: débito no sorteio, sem reembolso em descarte.
+  await page.locator("#import-json").setInputFiles({name:"elevacao-comum.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Elevação comum",skills:[],attributes:{forca:2,vigor:2},practices:{artesao:2},life:7,courage:8}}))});
+  await go("play");
+  const force=page.locator('#attribute-list [data-action="source"][data-key="forca"]'),craft=page.locator('#practice-list [data-action="source"][data-key="artesao"]');
+  await force.click();await craft.click();
+  assert.equal(await rollPanel.isVisible(),false);
+  await rollToggle.click();
+  const beforeStep=await snapshot();
+  await rollPanel.locator('[data-action="elevate-dice-group"]').first().click();
+  assert.equal((await snapshot()).character.courage,beforeStep.character.courage,"Preparação sem cobrança");
+  await rollPanel.locator('[data-action="roll"]').click();
+  await rollPanel.locator('[data-action="keep"]').first().waitFor({state:"visible"});
+  const spentStep=await snapshot();assert.equal(spentStep.character.pending.opts.step,true);assert.equal(spentStep.character.pending.prepaidCourage,1);assert.equal(spentStep.character.courage,beforeStep.character.courage-1);
+  await page.reload({waitUntil:"load"});assert.equal((await snapshot()).character.courage,spentStep.character.courage);
+  page.once("dialog",d=>d.accept());await rollPanel.locator('[data-action="discard"]').click();
+  const discarded=await snapshot();assert.equal(discarded.character.pending,null);assert.equal(discarded.character.courage,spentStep.character.courage);
+  assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético, largura móvel, retenção e round-trip JSON");
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
