@@ -273,12 +273,13 @@ const assert=require("node:assert/strict");
   const imported=await snapshot();
   assert.deepEqual(imported.character.pending.dice,original.character.pending.dice);
   assert.equal(imported.character.pending.keepConfirmed,true);assert.equal(imported.character.primordialMana,0);
+  await step("pass",1).click();assert.equal(await value("pass"),1);
   await rollPanel.locator('[data-action="finalize"]').click();
   await rollPanel.waitFor({state:"hidden"});
-  await historyPanel.waitFor({state:"visible"});assert.match(await historyPanel.textContent(),/Pulso Psíquico/);
+  await historyPanel.waitFor({state:"visible"});assert.match(await historyPanel.textContent(),/Pulso Psíquico/);assert.match(await historyPanel.locator(".fp-history-entry").first().textContent(),/Turno de um aliado antecipado/);assert.doesNotMatch(await historyPanel.textContent(),/Comparação posterior pelo Narrador\.|Dano potencial:|Efeitos declarados:/);
   await historyToggle.click();await historyPanel.waitFor({state:"hidden"});
   assert.deepEqual(errors,[]);
-  const done=await snapshot();assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,1);assert.equal(done.character.history[0].manaRecovered,1);
+  const done=await snapshot();assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,1);assert.equal(done.character.history[0].manaRecovered,1);assert.equal(done.character.history[0].passedAlly,true);
   assert.equal(done.character.history.length,original.character.history.length+1);
   assert.deepEqual(errors,[]);
   // Repertório marcial real: pares no desktop, uma coluna no celular.

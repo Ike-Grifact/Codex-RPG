@@ -4281,7 +4281,7 @@ function rpgHistoryMarkup(rows){
   const n=v=>Number.isFinite(Number(v))?Number(v):0;
   return '<article class="fp-history-entry"><div class="fp-history-entry-top"><strong>'+esc(String(x.name||"Ação"))+'</strong><small>'+esc(stamp)+'</small></div><p>'+esc(String(x.outcome||"Registrada"))+'</p>'+
    (x.resolutionMode||n(x.de)>0?'<div class="fp-history-totals"><span>DE '+n(x.reached)+(x.resolutionMode&&x.resolutionMode!=="known"?" alcançável":" / "+n(x.de))+'</span><span class="fp-rune-e">'+n(x.E)+'ᛋ</span><span class="fp-rune-a">'+n(x.A)+'ᚨ</span><span class="fp-rune-p">'+n(x.P)+'ᚦ</span></div>':"")+
-   (x.comparisonPending?'<p class="fp-history-active-elements">Comparação posterior pelo Narrador.'+(x.damagePotential?' Dano potencial: '+n(x.damagePotential)+' (se acertar).':"")+(x.declaredCharacteristics?.length?' Efeitos declarados: '+esc(x.declaredCharacteristics.join(", "))+'.':"")+'</p>':"")+
+   (x.passedAlly===true?'<p class="fp-history-ally"><span class="fp-rune-a">ᚨ</span> Turno de um aliado antecipado · 1 Antecipar gasto.</p>':"")+
    (x.arcaneShieldIntegrity!=null?'<p class="fp-history-active-elements">Integridade temporária do Escudo Arcano: '+n(x.arcaneShieldIntegrity)+'</p>':"")+
    (x.magicModular?'<p class="fp-history-active-elements">Conjuração: '+n(x.magicTotalTurns??(n(x.magicModular.turns)+1))+' turno(s) no total · '+n(x.magicPreparationTurns??x.magicModular.turns)+' de espera · Narrador controla a conclusão.</p>':"")+
    (Array.isArray(x.magicModular?.activeElements)?'<p class="fp-history-active-elements">Elementos ativos: '+esc(x.magicModular.activeElements.map(id=>id==="psiquico"?"Psique":ELEMENT_SKILLS.find(([key])=>key===id)?.[1]||id).join(" · "))+'</p>':"")+
@@ -6752,7 +6752,7 @@ function finalize(){
   thrownShield.shieldFallCase=s.shieldThrowOutcome.where;
   thrownShield.shieldFallMeters=s.shieldThrowOutcome.distance;
  }
- state.history.unshift({date:new Date().toISOString(),name,outcome:s.outcome,de:s.resolutionMode==="known"?p.opts.de:null,resolutionMode:s.resolutionMode,comparisonPending:s.comparisonPending,damagePotential:s.damagePotential,declaredCharacteristics:[p.characteristic,p.secondCharacteristic,p.shotEffect].filter(Boolean),declaredFireMode:p.fireMode||"",declaredHemomancy:!!p.hemomancyDirectLife,reached:s.reached,
+ state.history.unshift({date:new Date().toISOString(),name,outcome:s.outcome,de:s.resolutionMode==="known"?p.opts.de:null,resolutionMode:s.resolutionMode,comparisonPending:s.comparisonPending,passedAlly:Number(p.pass)===1,damagePotential:s.damagePotential,declaredCharacteristics:[p.characteristic,p.secondCharacteristic,p.shotEffect].filter(Boolean),declaredFireMode:p.fireMode||"",declaredHemomancy:!!p.hemomancyDirectLife,reached:s.reached,
   cravarRemovalAttempt:!!p.cravarRemovalShieldId,cravarRemovalSuccess:removalSuccess,cravarRemovalShieldName:removalShield?.name||"",
   shieldThrowId:p.shieldThrowId||"",shieldThrowMeters:p.opts.shieldThrowMeters||0,
   shieldThrowReturned:s.comparisonPending&&p.shieldThrowId?null:!!s.shieldThrowOutcome?.returned,shieldThrowFallCase:s.shieldThrowOutcome?.grounded?s.shieldThrowOutcome.where:"",shieldThrowFallMeters:s.shieldThrowOutcome?.distance??null,
