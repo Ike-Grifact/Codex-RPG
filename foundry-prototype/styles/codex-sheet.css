@@ -1471,3 +1471,9 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-market-detail{display:grid;gap:10px;padding:12px;background:var(--cx-panel2);border:1px solid var(--cx-line);border-radius:8px;min-width:0}.codex-market-detail header{justify-content:flex-start}.codex-market-detail p{margin:0;font-size:12px;line-height:1.4}.codex-market-load{border:1px solid var(--cx-line);border-radius:6px;padding:8px;font-size:12px}.codex-market-total{display:flex;align-items:center;justify-content:space-between}.codex-market-root .codex-market-buy{background:var(--cx-gold);color:var(--cx-bg);min-height:40px;font-weight:700}.codex-market-root button:disabled{opacity:.45;cursor:not-allowed}
 @container(max-width:620px){.codex-market-workspace,.codex-market-filters{grid-template-columns:minmax(0,1fr)}.codex-market-sections{grid-template-columns:repeat(2,minmax(0,1fr))}.codex-market-list{max-height:30dvh}.codex-market-root :is(button,select,input:not([type=checkbox])){min-height:44px}.codex-market-root .codex-market-detail{padding:8px}}
 @container(min-width:1040px){.codex-market-sections{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* 0.2.1.49 — ícones oficiais e categorias do Mercador sem cortes. */
+.codex-market-root .codex-market-sections button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:auto;min-height:72px;padding:8px 5px;font-size:11px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.codex-market-root .codex-market-category-icon{display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px}
+.codex-market-root .codex-market-category-icon img{display:block;width:24px;height:24px;object-fit:contain}
+.codex-market-root .codex-market-sections button>span:last-child{min-width:0;max-width:100%;text-align:center}

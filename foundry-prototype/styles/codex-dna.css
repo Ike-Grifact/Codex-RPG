@@ -125,3 +125,25 @@
 .codex-bard-repertoire summary,.codex-bard-history summary {cursor:pointer;font-weight:700}
 .codex-bard-repertoire summary small {color:var(--cx-muted);font-size:.75em}
 .codex-bard-repertoire details p {margin:5px 0;overflow-wrap:anywhere}
+
+/* 0.2.1.49 — mapa inteiro e inspetor móvel, estados iguais ao site. */
+.codex-dna-root .codex-dna-workspace{position:relative;grid-template-columns:minmax(0,1fr);min-width:0}
+.codex-dna-root .codex-dna-map{width:100%;box-sizing:border-box}
+.codex-dna-root .codex-dna-detail{position:absolute;z-index:8;inset:auto;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;width:min(350px,calc(100% - 16px));max-height:min(440px,65dvh);min-height:0;padding:10px;overflow:hidden;border-color:var(--cx-gold);box-shadow:0 8px 30px #0007}
+.codex-dna-inspector-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:5px;border-bottom:1px solid var(--cx-line);cursor:move;touch-action:none;user-select:none;flex:none}
+.codex-dna-inspector-head strong{font-size:11px;color:var(--cx-gold);text-transform:uppercase}
+.codex-dna-inspector-head button{width:32px;min-height:32px;padding:0;font-size:20px}
+.codex-dna-inspector-body{min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;touch-action:pan-y}
+.codex-dna-inspector-body h3{font-size:21px;line-height:1.2;margin:4px 0 8px}
+.codex-dna-purchase{display:grid;gap:4px;margin:6px 0 10px}.codex-dna-purchase button{white-space:normal;height:auto;min-height:36px}
+.codex-dna-map .fp-gene-skill.is-owned .fp-gene-dot{fill:#267a45;stroke:#5ab57c}
+.codex-dna-map .fp-gene-skill.is-available .fp-gene-dot{fill:#2369bb;stroke:#80b9ff}
+.codex-dna-map .fp-gene-skill.is-potential .fp-gene-dot{fill:#542176;stroke:#a474d6}
+.codex-dna-map .fp-gene-skill.is-locked{opacity:.60}
+.codex-dna-map .fp-gene-skill.is-locked .fp-gene-node-label{opacity:.72}
+.codex-dna-map .fp-gene-skill.is-selected .fp-gene-dot,.codex-dna-map .fp-gene-skill:focus-visible .fp-gene-dot{stroke:var(--cx-gold);stroke-width:4px}
+.codex-dna-root :is(.fp-gene-skill-pictogram,.fp-gene-constellation-icon,.codex-dna-detail .codex-atlas-icon){filter:none}
+.codex-dna-map .fp-gene-skill:is(.is-owned,.is-available,.is-potential) .fp-gene-skill-pictogram{filter:brightness(0) invert(1);opacity:1}
+.codex-dna-map .fp-gene-skill.is-potential .fp-gene-node-label{fill:#bc96ea}
+.theme-light .codex-dna-map .fp-gene-skill.is-potential .fp-gene-node-label{fill:#8051ac}
+@container(max-width:620px){.codex-dna-root .codex-dna-detail{max-height:min(320px,60dvh);width:min(320px,calc(100% - 16px))}.codex-dna-inspector-head button{min-width:44px;min-height:44px}}

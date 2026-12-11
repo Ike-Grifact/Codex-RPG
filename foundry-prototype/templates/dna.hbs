@@ -59,7 +59,7 @@
     </section>
     {{#if draftBuilder}}<div class="codex-dna-draft-lists" data-dna-draft-lists hidden></div>{{/if}}
     <div class="codex-dna-map" data-dna-map tabindex="0" aria-label="Mapa genético interativo"></div>
-    <aside class="codex-dna-detail" data-dna-detail aria-live="polite"></aside>
+    <aside class="codex-dna-detail" data-dna-detail role="dialog" aria-label="Detalhes do Codex Genético" hidden><header class="codex-dna-inspector-head" data-dna-drag><strong>Detalhes do Codex</strong><button type="button" data-action="closeInspector" aria-label="Fechar detalhes">×</button></header><div data-dna-inspector-body class="codex-dna-inspector-body" aria-live="polite"></div></aside>
   </section>
   <footer class="codex-dna-footer">
     <span data-dna-creation></span>
