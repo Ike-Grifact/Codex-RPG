@@ -393,7 +393,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     const de = await readDefense(game, pending);
     return {
       summary: pending.selected.length ? publicRollResult(rollResult(actor, pending, de), true) : null,
-      comparisons: alternativesFor(actor, pending, de).map(result => publicRollResult(result, true)),
+      comparisons: request.summaryOnly?[]:alternativesFor(actor, pending, de).map(result => publicRollResult(result, true)),
     };
   }
   if (pending.publication) throw Error("A ação foi confirmada. Retome a publicação no chat.");

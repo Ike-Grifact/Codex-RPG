@@ -1516,3 +1516,20 @@ body.codex-mobile-session .codex-mobile-window .codex-roll-dock{bottom:0}
 .codex-roll-surface[data-roll-mobile] .codex-symbol-counter button{width:44px;min-width:44px;height:44px}
 .codex-roll-surface[data-roll-mobile] .codex-rune-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .codex-roll-surface[data-roll-mobile] .codex-roll-footer button{min-height:44px}
+
+/* Ajustes do playtest Forge: origem legível, retenção compacta e rolador móvel. */
+.codex-sheet .codex-roll-surface:not([data-roll-mobile]){position:fixed;inset:auto;margin:0;max-height:calc(100dvh - 24px);width:min(620px,calc(100vw - 24px));overflow:auto}
+.codex-sheet .codex-roll-surface[popover]:not(:popover-open){display:none}
+.codex-sheet .codex-roll-popup-bar{position:sticky;top:0;z-index:10;background:var(--cx-bg);padding:4px 0;align-items:center}
+.codex-sheet .codex-roll-drag{display:flex;align-items:center;min-height:32px;padding:5px 10px;border:1px solid var(--cx-line);border-radius:7px;background:var(--cx-panel2);font-weight:700}
+.codex-sheet .codex-roll-drag:focus-visible{outline:2px solid var(--cx-gold)}
+.codex-sheet .codex-roll-surface[data-roll-mobile] .codex-roll-drag{pointer-events:auto;cursor:default}
+.codex-sheet .codex-pool-strip .codex-pool-die{grid-template-columns:24px auto;grid-template-rows:auto auto;gap:3px;min-width:70px;max-width:100%;height:auto!important;min-height:52px;align-content:center;overflow:visible!important;padding:5px 6px!important}
+.codex-sheet .codex-pool-strip .codex-pool-die small{grid-column:1/-1;display:block;white-space:normal;overflow-wrap:normal;line-height:1.2;font-size:10px;text-align:center}
+.codex-sheet .codex-roll-results .codex-result-dice{grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:7px;margin:8px 0}
+.codex-sheet .codex-roll-results .codex-result-die{grid-template-rows:auto 1fr;min-height:96px!important;padding:8px!important;gap:5px}
+.codex-sheet .codex-roll-results .codex-result-die-head{font-size:11px;line-height:1.25}
+.codex-sheet .codex-roll-results .codex-result-face{font-size:29px}
+.codex-sheet .codex-session-unarmed{width:auto;justify-self:start;min-height:32px;padding:5px 10px;margin-top:4px}
+.codex-sheet .codex-action-bar:empty{display:none}
+@media(max-width:850px){.codex-sheet .codex-roll-results .codex-result-dice{grid-template-columns:repeat(2,minmax(0,1fr))}}

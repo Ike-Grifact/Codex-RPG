@@ -37,7 +37,7 @@ const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,deDeferred:t
  magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicControlIntegrity:"",
  fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asura:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
-const desktopRollMedia="(min-width: 851px) and (hover: hover) and (pointer: fine)";
+const desktopRollMedia="(min-width: 851px)";
 const sheetTabs=[
  ["play","Jogar","Rolagens e ações"],["evolution","Evolução","XP e investimentos"],
  ["genetic","Codex Genético","Mapa de Perícias"],["inventory","Inventário","Equipamentos e VT"],["lore","Lore","Identidade"],["notes","Notas","Registro"]
@@ -76,7 +76,7 @@ function acquiredSkills(actor){
  const owned=new Set(allOwnedSkills(system)),grants=new Set(racialGrants(system));
  const martialSkills=new Set(actor.items.filter(item=>item.system.kind==="weapon"||item.system.kind==="firearm").flatMap(item=>{
   const plan=martialPlan(actor,item);
-  return plan.trained?[plan.skill,weaponMastery(item)].filter(Boolean):[];
+  return plan.trained&&plan.die>0?[plan.skill,plan.mastery].filter(Boolean):[];
  }));
  return SKILLS.filter(skill=>owned.has(skill.id)).map(skill=>({
   id:skill.id,name:skillNameFor(system,skill),racial:grants.has(skill.id),
@@ -178,7 +178,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
  adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
- confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,applyComparison:CodexCharacterSheet.applyComparison,
+ confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,
  purchaseStarter:CodexCharacterSheet.purchaseStarter,finalizeRoll:CodexCharacterSheet.finalizeRoll,
  addEquipment:CodexCharacterSheet.addEquipment,openEquipment:CodexCharacterSheet.openEquipment,
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
@@ -245,17 +245,22 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   return this._prepareCombat("spell",target,"","",{[key]:true});
  },
  async prepareMartialSkill(_event,target){
+  if(this._busy||this._editing||this._pending||!this.actor.isOwner)return;
   const id=target.dataset.id;
+  if(!canUseTechnique(this.actor.system,id))return;
   const weapons=this.actor.items.filter(item=>{
    const plan=martialPlan(this.actor,item);
-   return item.system.equipped&&plan.die>0&&plan.trained&&(plan.skill===id||weaponMastery(item)===id);
+   return item.system.equipped&&plan.die>0&&plan.trained&&(plan.skill===id||plan.mastery===id);
   });
-  if(!weapons.length)return;
-  const data=weapons.length===1?{weapon:weapons[0].id}:await foundry.applications.api.DialogV2.input({
+  if(!weapons.length){ui.notifications.warn("Nenhuma arma equipada e habilitada para esta Perícia.");return;}
+  const current=weapons.find(item=>item.id===this._opts.equipmentId);
+  const data=current?{weapon:current.id}:weapons.length===1?{weapon:weapons[0].id}:await foundry.applications.api.DialogV2.input({
    window:{title:"Escolher arma equipada"},rejectClose:false,
-   content:'<label>Arma<select name="weapon">'+weapons.map(item=>'<option value="'+item.id+'">'+escapeHTML(item.name)+'</option>').join("")+'</select></label>',
+   content:'<label>Arma<select name="weapon">'+weapons.map(item=>'<option value="'+escapeHTML(item.id)+'">'+escapeHTML(item.name)+'</option>').join("")+'</select></label>',
   });
-  if(data?.weapon)return this._prepareCombat("attack",target,data.weapon);
+  if(!data?.weapon||!weapons.some(item=>item.id===data.weapon))return;
+  this._openRollNear(target);
+  return this._prepareCombat("attack",target,data.weapon);
  },prepareAction:CodexCharacterSheet.prepareAction,
  prepareEquipment:CodexCharacterSheet.prepareEquipment,cravarEquipment:CodexCharacterSheet.cravarEquipment,
  attackShortcut(_event,target){
@@ -288,6 +293,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    magicActive:["escudo-arcano","invocacao-elemental","recuperacao-elemental","encantar-com-elemento","cancelar-magia","desencantar","espelho-magico","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria"].includes(skill.id),
    enabled:canPrepare&&canUseTechnique(s,skill.id),
    armed:this._opts.fulminante&&martialFulminanteFor(actor,selectedItem(actor,this._opts))===skill.id,
+   weaponSelected:skill.weaponAction&&this._opts.actionType==="attack"&&(()=>{const plan=martialPlan(actor,selectedItem(actor,this._opts));return plan.trained&&plan.die>0&&(plan.skill===skill.id||plan.mastery===skill.id);})(),
   }));
   const companion=hasSkill(s,"domar-criatura-pequena")?{...s.companion,serpente:s.companion?.species==="serpente",active:hasSmallCompanion(s)}:null;
   const castingPending=castingFor(actor);
@@ -477,21 +483,16 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const p=this._pending,item=selectedItem(actor,p.options);
    const symbolsFor=die=>die.symbols??faceSymbols(die.sides,die.face,p.version<4,p.version??7);
    const markerHTML=die=>faceIcons(symbolsFor(die),isMaximumFace(die,p.version??7));
-   let summary=null,comparisons=[];
+   let summary=null;
    if(!p.publication)try{
     if(p.options.privateDefense){
-     const preview=await requestRoll(actor,{action:"preview",id:p.id});
+     const preview=await requestRoll(actor,{action:"preview",id:p.id,summaryOnly:true});
      summary=preview?.summary;
-     comparisons=preview?.comparisons??[];
     }else{
      if(p.selected.length)summary=rollResult(actor,p);
-     comparisons=alternativesFor(actor,p);
+
     }
    }catch(e){summary={ok:false,errors:[e.message]};}
-   this._comparisonIds=comparisons.map(option=>option.ids);
-   ctx.codex.comparisons=comparisons
-     .map((x,i)=>({...x,position:i+1,keptDice:x.ids.map(id=>p.dice.find(d=>d.id===id))
-      .filter(Boolean).map(d=>({sides:d.sides,face:d.face,symbolsHTML:markerHTML(d),icon:dieSvg(d.sides)}))}));
    const declaration=p.options.martial;
    const propertyNames=declaration?declaration.candidates.filter(name=>name!==declaration.primary):
     (item?.system.properties??[]).filter(name=>name!=="Barulhenta");
@@ -822,24 +823,24 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    panel.hidden=true;
    return;
   }
-  const mobile=!this._rollMedia.matches||typeof panel.showPopover!=="function";
+  const mobile=!this._rollMedia.matches;
   panel.toggleAttribute("data-roll-mobile",mobile);
   if(typeof panel.showPopover!=="function"){
    panel.removeAttribute("popover");
    panel.setAttribute("role","dialog");
    panel.hidden=!this._rollOpen;
-   if(this._rollOpen)this._positionRollSurface(panel);
+   if(this._rollOpen){this._bindRollDrag(panel);this._positionRollSurface(panel);}
    return;
   }
   panel.hidden=false;
   if(!panel.hasAttribute("popover")){
-   panel.setAttribute("popover","auto");
+   panel.setAttribute("popover","manual");
    panel.setAttribute("role","dialog");
    panel.addEventListener("toggle",event=>{
     if(event.newState==="closed"&&panel.isConnected&&panel.hasAttribute("popover")&&panel.rollIntent===this._rollIntent)this._rollOpen=false;
    });
   }
-  if(!mobile)this._bindRollDrag(panel);
+  this._bindRollDrag(panel);
   if(this._rollOpen){
    panel.rollIntent=this._rollIntent;
    if(!panel.matches(":popover-open"))panel.showPopover();
@@ -848,7 +849,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   }
  }
  _positionRollSurface(panel,position=this._rollPosition){
-  if(panel.hasAttribute("data-roll-mobile")){panel.style.removeProperty("left");panel.style.removeProperty("top");return;}
+  if(panel.hasAttribute("data-roll-mobile")){for(const prop of ["left","top","right","bottom"])panel.style.removeProperty(prop);return;}
   const {width,height}=panel.getBoundingClientRect();
   const anchor=this._rollAnchor;
   const margin=12,gap=8;
@@ -858,38 +859,41 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const top=position?.top??(below?anchor.bottom+gap:above?anchor.top-gap-height:(window.innerHeight-height)/2);
   const clamp=(value,space)=>Math.max(margin,Math.min(value,space-margin));
   const point={left:clamp(left,window.innerWidth-width),top:clamp(top,window.innerHeight-height)};
-  panel.style.left=point.left+"px";
-  panel.style.top=point.top+"px";
+  panel.style.setProperty("left",point.left+"px","important");
+  panel.style.setProperty("top",point.top+"px","important");
+  panel.style.setProperty("right","auto","important");
+  panel.style.setProperty("bottom","auto","important");
   if(position)this._rollPosition=point;
  }
  _bindRollDrag(panel){
   const handle=panel.querySelector("[data-roll-drag]");
   if(!handle||handle.dataset.dragReady)return;
   handle.dataset.dragReady="true";
-  let drag;
+  const open=()=>panel.hasAttribute("popover")?panel.matches(":popover-open"):!panel.hidden;
   handle.addEventListener("pointerdown",event=>{
-   if(panel.hasAttribute("data-roll-mobile")||event.button!==0||!event.isPrimary||!panel.matches(":popover-open"))return;
-   const bounds=panel.getBoundingClientRect();
-   drag={id:event.pointerId,offsetX:event.clientX-bounds.left,offsetY:event.clientY-bounds.top};
-   handle.setPointerCapture(event.pointerId);
+   if(panel.hasAttribute("data-roll-mobile")||event.button!==0||!open())return;
+   event.preventDefault();event.stopPropagation();
+   const bounds=panel.getBoundingClientRect(),id=event.pointerId,offsetX=event.clientX-bounds.left,offsetY=event.clientY-bounds.top;
+   const controller=new AbortController(),signal=controller.signal;
    handle.classList.add("is-dragging");
-   event.preventDefault();
-  });
-  handle.addEventListener("pointermove",event=>{
-   if(drag?.id!==event.pointerId)return;
-   this._positionRollSurface(panel,{left:event.clientX-drag.offsetX,top:event.clientY-drag.offsetY});
-  });
-  handle.addEventListener("lostpointercapture",()=>{
-   drag=null;
-   handle.classList.remove("is-dragging");
-  });
+   const stop=()=>{controller.abort();handle.classList.remove("is-dragging");};
+   const move=e=>{
+    if(!panel.isConnected||!open()){stop();return;}
+    if(e.pointerId!==id)return;
+    e.preventDefault();e.stopPropagation();
+    this._positionRollSurface(panel,{left:e.clientX-offsetX,top:e.clientY-offsetY});
+   };
+   const end=e=>{if(e.pointerId===id)stop();};
+   window.addEventListener("pointermove",move,{capture:true,signal});
+   window.addEventListener("pointerup",end,{capture:true,signal});
+   window.addEventListener("pointercancel",end,{capture:true,signal});
+   window.addEventListener("blur",stop,{once:true,signal});
+  },{capture:true});
   handle.addEventListener("keydown",event=>{
    const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
-   if(panel.hasAttribute("data-roll-mobile")||!direction||!panel.matches(":popover-open"))return;
-   event.preventDefault();
-   event.stopPropagation();
-   const {left,top}=panel.getBoundingClientRect();
-   const step=event.shiftKey?40:10;
+   if(panel.hasAttribute("data-roll-mobile")||!direction||!open())return;
+   event.preventDefault();event.stopPropagation();
+   const {left,top}=panel.getBoundingClientRect(),step=event.shiftKey?40:10;
    this._positionRollSurface(panel,{left:left+step*direction[0],top:top+step*direction[1]});
   });
  }
@@ -1048,12 +1052,6 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const ids=p.selected.includes(id)?p.selected.filter(kept=>kept!==id):[...p.selected,id];
   return this._request({action:"keep",id:p.id,ids});
  }
- static applyComparison(_event,target){
-  const p=this._pending;
-  if(!p||p.publication||p.keepConfirmed)return;
-  const ids=this._comparisonIds?.[Number(target.dataset.index)];
-  if(ids)return this._request({action:"keep",id:p.id,ids});
- }
  static finalizeRoll(){
   if(this._pending&&(this._pending.publication||this._pending.keepConfirmed))return this._request({action:"finish",id:this._pending.id});
  }
@@ -1096,9 +1094,10 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._opts={...defaults(),de:this._opts.de,lightHands:true};
   return this.render();
  }
- static prepareAction(_event,target){return this._prepareCombat(target.dataset.kind,target);}
+ static prepareAction(_event,target){this._openRollNear(target);return this._prepareCombat(target.dataset.kind,target);}
  static prepareEquipment(_event,target){
   const item=this.actor.items.get(target.dataset.id);
+  if(item?.system.kind!=="focus")this._openRollNear(target);
   return this._prepareCombat(item?.system.kind==="focus"?"spell":"attack",target,target.dataset.id);
  }
  async _prepareCombat(actionType,target,equipmentId="",initialElement="",initialOptions={}){
