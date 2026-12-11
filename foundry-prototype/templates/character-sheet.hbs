@@ -63,7 +63,6 @@
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
            </button>
           {{/if}}
@@ -176,7 +175,6 @@
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
            </button>
           {{/if}}
@@ -194,7 +192,6 @@
           {{else}}
           <button type="button" class="codex-source-pick" data-action="chooseSource" data-group="{{this.group}}" data-key="{{this.key}}" aria-pressed="{{#if this.isSelected}}true{{else}}false{{/if}}">
             <span class="codex-source-name">{{this.label}}</span>
-             <span class="codex-source-order" aria-hidden="true">{{#if this.isBase}}1ª{{else}}{{#if this.isSecond}}2ª{{else}}{{#if this.isComplement}}3ª{{/if}}{{/if}}{{/if}}</span>
             <span class="codex-dice-strip">{{#each this.compactDice}}<span class="codex-small-die" role="img" aria-label="{{count}} dado(s) d{{sides}}" title="{{count}}d{{sides}}"><b>{{count}}</b>{{{icon}}}</span>{{/each}}</span>
            </button>
           {{/if}}
@@ -353,11 +350,6 @@
     </div>
   </details>
   {{/with}}
-  {{#if codex.selectedBase}}
-    <div class="codex-help" aria-live="polite">
-      <span class="codex-live-note"><b>1ª fonte:</b> {{codex.selectedBase}}{{#if codex.selectedSecond}} · <b>2ª fonte:</b> {{codex.selectedSecond}}{{#if codex.selectedComplement}} · <b>Complemento:</b> {{codex.selectedComplement}}{{/if}}.{{else}}{{/if}}</span>
-    </div>
-  {{/if}}
   {{#if codex.hasPending}}
     <p class="codex-tip codex-source-pending-note">Use o Rolador para finalizar ou descartar a ação pendente.</p>
   {{/if}}
@@ -471,6 +463,7 @@
       </details>
       {{#if codex.prepare.hasTarget}}<p class="codex-tip">Alvo: <strong>{{codex.prepare.targetName}}</strong> · DE: <strong>{{codex.prepare.targetDE}}</strong></p>{{/if}}
       <label class="codex-compact-condition">Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select></label>
+      {{#with codex.prepare.martial.condition}}{{#if bonusA}}<p class="codex-tip">Afinidade · {{bonusA}} Antecipar</p>{{/if}}{{#if bonusE}}<p class="codex-tip">Afinidade · +{{bonusE}} Êxito</p>{{/if}}{{/with}}
       <div class="codex-pool codex-compact-pool">
        <div class="codex-roll-preview-heading"><strong>{{codex.prepare.poolCount}}/9 dados · Manter até {{codex.prepare.effectiveKeep}}</strong>
        {{#unless codex.isMonster}}{{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 mantido gratuito · Asura</span>{{else}}
@@ -479,21 +472,7 @@
        <div class="codex-pool-strip codex-grouped-pool">{{#each codex.prepare.pool}}{{#if this.canElevate}}<button type="button" class="codex-pool-die codex-elevate {{#if this.elevating}}is-elevating{{/if}}" data-action="elevateSource" data-source="{{this.sourceId}}" aria-pressed="{{#if this.elevating}}true{{else}}false{{/if}}" title="{{#if this.elevating}}Cancelar elevação de{{else}}Elevar{{/if}} {{this.label}} · 1 {{@root.codex.resourceName}}"><b>{{this.count}}</b>{{{this.icon}}}<small>{{#if this.elevating}}✓{{else}}↑{{/if}}</small></button>{{else}}<span class="codex-pool-die" title="{{this.count}}d{{this.sides}}"><b>{{this.count}}</b>{{{this.icon}}}</span>{{/if}}{{/each}}</div>
       </div>
       {{#with codex.prepare.weaponEffect}}<div class="codex-armed-effect" role="status">Efeito declarado: {{name}} · {{cost}} {{@root.codex.resourceName}} ao rolar</div>{{/with}}
-      <details class="codex-roll-details" data-sync="roll-context"><summary>Equipamento, técnicas e opções da ação</summary>
-      <div class="codex-prep-controls">
-       {{#if codex.prepare.modeArmas}}{{#unless codex.attributesOnly}}
-       <label>Arma<select data-roll-option="equipmentId">
-        <option value="">Mãos vazias</option>
-        {{#each codex.prepare.equipmentOptions}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>{{/each}}
-       </select>{{#if codex.prepare.effectiveRange}}<small>Alcance efetivo {{codex.prepare.effectiveRange}} m</small>{{/if}}</label>
-       {{/unless}}{{/if}}
-       {{#with codex.prepare.magic}}
-       <div class="codex-magic-roll-summary"><strong>Conjuração · Nv. {{level}}</strong><small>{{spent}} Mana Primordial · {{focusSpent}} Mana Elemental · {{totalTurns}} turno(s)</small><button type="button" data-action="openMagicComposer">Ver composição na ficha</button></div>
-       {{/with}}
-       {{#with codex.prepare.martial}}
-        {{#if characteristics.length}}<p class="codex-tip">Ative a característica em Perícias ativas, na aba Ações.</p>{{/if}}
-        <p class="codex-tip">Condição final · {{finalLabel}}{{#if condition.bonusA}} · {{condition.bonusA}} Antecipar{{/if}}{{#if condition.bonusE}} · {{condition.bonusE}} Êxito{{/if}}</p>
-       {{/with}}
+      {{#if codex.prepare.hasUniqueOptions}}<div class="codex-prep-controls codex-specific-options">
        {{#if codex.prepare.canPair}}<label>Ambidestria · segunda técnica
          <select data-roll-option="pairedItemId"><option value="">Ação única</option>
          {{#each codex.prepare.pairedItems}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
@@ -505,20 +484,15 @@
          <option value="">Selecione o projétil</option>
          {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
        </select></label>
-       {{#if canActivate}}<p class="codex-tip">Ative o efeito do projétil pela Perícia em Armas de Longo Alcance.</p>{{/if}}
        {{/with}}
-       {{#if codex.prepare.fulminanteName}}<div class="codex-armed-effect" role="status">{{codex.prepare.fulminanteName}} · +1 Grau de Disciplina · 1 {{codex.resourceName}} ao rolar</div>{{/if}}
-       {{#if codex.prepare.fulminante}}<label class="codex-check"><input type="checkbox" data-roll-option="fulminante" {{#if codex.prepare.fulminanteActive}}checked{{/if}}> Fulminante · elevar Disciplina por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.companionHelp}}<label class="codex-check"><input type="checkbox" data-roll-option="companionHelp" {{#if codex.prepare.companionActive}}checked{{/if}}> Auxílio do companheiro · +1 Antecipar por 1 {{codex.resourceName}}</label>{{/if}}
        {{#if codex.prepare.stealthAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="stealthAttack" {{#if codex.prepare.stealthAttack}}checked{{/if}}> Golpe Furtivo · +1 dado de arma</label>{{/if}}
        {{#if codex.prepare.potionAvailable}}<label class="codex-check"><input type="checkbox" data-roll-option="potionResearch" {{#if codex.prepare.potionResearch}}checked{{/if}}> Criar poção · Pesquisa Avançada (+1 Êxito)</label>{{/if}}
        {{#if codex.prepare.asuraAvailable}}
        <label class="codex-check"><input type="checkbox" data-roll-option="asura" {{#if codex.prepare.asuraActive}}checked{{/if}}> Punho Supremo de Asura · {{codex.prepare.sphereCount}} esfera(s) · +1 mantido gratuito</label><small>Consome todas as esferas e 1 {{codex.resourceName}} de ativação ao finalizar (custo em revisão).</small>
        {{/if}}
-        {{#unless codex.prepare.hasTarget}}{{#if codex.prepare.canDefer}}<label class="codex-check"><input type="checkbox" data-roll-option="deDeferred" {{#if codex.prepare.deDeferred}}checked{{/if}}> Comparar DE depois</label>{{#unless codex.prepare.deDeferred}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/unless}}{{else}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/if}}{{/unless}}
-
-      </div>
-      </details>
+       {{#if codex.prepare.showManualDE}}<label>DE manual<input type="number" min="0" max="30" value="{{codex.prepare.de}}" data-roll-option="de"></label>{{/if}}
+      </div>{{/if}}
       <section class="codex-roll-advanced codex-compact-invest" aria-label="Investir {{codex.resourceName}}">
       <div class="codex-prep-controls">
         {{#if codex.prepare.offensive}}{{#if codex.prepare.hasTarget}}<label class="codex-check"><input type="checkbox" data-roll-option="manualDamage" {{#if codex.prepare.manualDamage}}checked{{/if}}> Resolver dano e proteções na mesa</label>{{/if}}{{/if}}

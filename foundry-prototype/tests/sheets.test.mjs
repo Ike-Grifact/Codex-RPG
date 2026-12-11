@@ -249,3 +249,14 @@ test("característica é declarada nas Perícias ativas e o rolador só resume",
  assert.doesNotMatch(html,/data-roll-option="characteristic"/);
  assert.doesNotMatch(html,/data-roll-option="activateProjectile"/);
 });
+
+test("seleção limpa e rolador sem especificidades duplicadas",()=>{
+ const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
+ assert.doesNotMatch(html,/class="codex-source-order"/);
+ assert.doesNotMatch(html,/data-sync="roll-context"/);
+ assert.doesNotMatch(html,/data-roll-option="equipmentId"/);
+ assert.doesNotMatch(html,/data-roll-option="fulminante"/);
+ assert.match(html,/codex.prepare.hasUniqueOptions/);
+ assert.match(html,/data-projectile-choice/);
+ assert.match(html,/data-roll-option="pairedItemId"/);
+});
