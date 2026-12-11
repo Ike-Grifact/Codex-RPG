@@ -25,7 +25,7 @@ test("Atlas contém armas, armaduras, elementos, constelações e indicadores",(
   assert.match(source,/<svg\s/);
   assert.match(source,filename==="status-de.svg"?/viewBox="0 0 22\.02 39\.15"/:/viewBox="0 0 64 64"/);
   assert.match(source,/<title\s/);
-  assert.match(source,/<g[^>]+stroke="/);
+  if(filename==="status-rolador.svg")assert.match(source,/<mask\s/);else assert.match(source,/<g[^>]+stroke="/);
   assert.doesNotMatch(source,/<script\b|<foreignObject\b|\bonload\s*=/i);
  }
 });
@@ -126,3 +126,5 @@ test("Livro do Jogador inicia pelas regras, não por avisos de versões revogada
  for(const id of ["filosofia","dados","criacao","coragem","combate","conjuracao","armas"])
   assert.ok(ids.includes(id),"Capítulo de "+id+" precisa continuar acessível");
 });
+
+test("símbolo autoral do rolador usa a paleta do tema sem trocar os ícones dos dados",()=>{assert.match(html,/id="rpg-roll-icon" class="fp-roller-emblem"/);assert.match(html,/id="rpg-roll-heading"><span class="fp-roller-emblem"/);assert.doesNotMatch(app,/rpg-roll-icon"\)\.innerHTML=dieIcon/);assert.match(css,/background-color:var\(--fp-gold\);mask:url\("\.\.\/assets\/icons\/codex\/status-rolador\.svg"\)/);});
