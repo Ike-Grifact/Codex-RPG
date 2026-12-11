@@ -114,18 +114,28 @@ export function registerMobileAccess(){
 
 // Reordena os mesmos nós, sem duplicar controles nem perder os eventos da ficha.
 export function arrangeSessionHeader(root,compact){
- const top=root.querySelector(".codex-session-top"),board=root.querySelector(".codex-session-board"),main=root.querySelector(".codex-session-main");
+ const layout=root.querySelector(".codex-session-columns"),top=root.querySelector(".codex-session-top"),board=root.querySelector(".codex-session-board"),main=root.querySelector(".codex-session-main");
  const attrs=root.querySelector(".codex-attribute-deck"),vitals=top?.querySelector(".codex-vitals"),nav=root.querySelector(".codex-sheet-tabs"),aptitudes=board?.querySelector(".codex-session-aptitudes");
  if(!top||!board||!main||!attrs||!vitals||!nav||!aptitudes)return;
- arrangeSessionPortrait(root,compact||Boolean(root.classList?.contains("is-edit-mode")));
- if(compact){
+ const editing=Boolean(root.classList?.contains("is-edit-mode")),management=Boolean(board.classList?.contains("is-management"));
+ const independent=Boolean(layout&&!compact&&!editing&&!management);
+ layout?.classList.toggle("is-independent",independent);
+ arrangeSessionPortrait(root,compact||editing);
+ if(independent){
+  // As duas pilhas crescem independentemente: recursos não esperam pelo retrato.
+  if(nav.parentElement!==main)main.prepend(nav);
+  if(main.parentElement!==top)top.append(main);
+  if(attrs.parentElement!==board||board.firstElementChild!==attrs)board.prepend(attrs);
+  if(vitals!==top.firstElementChild)top.prepend(vitals);
+ }else if(compact){
   if(nav.parentElement!==top||top.firstElementChild!==vitals)top.prepend(vitals,nav);
-  // O painel principal permanece conectado: o rolador e as abas conservam os eventos.
-  if(attrs.parentElement!==board||board.firstElementChild!==main)board.append(attrs,aptitudes);
+  if(main.parentElement!==board||board.firstElementChild!==main)board.prepend(main);
+  if(attrs.parentElement!==board||board.children[1]!==attrs)board.append(attrs,aptitudes);
  }else{
   if(nav.parentElement!==main)main.prepend(nav);
   if(attrs.parentElement!==top||top.firstElementChild!==attrs)top.prepend(attrs);
   if(board.firstElementChild!==aptitudes)board.prepend(aptitudes);
+  if(main.parentElement!==board)board.append(main);
  }
 }
 
@@ -134,7 +144,7 @@ export function arrangeSessionPortrait(root,compact){
  const hero=root.querySelector(".codex-hero"),attrs=root.querySelector(".codex-attribute-deck"),top=root.querySelector(".codex-session-top");
  if(!hero||!attrs||!top)return;
  if(compact){
-  if(hero.parentElement!==root)root.insertBefore(hero,top);
+  if(hero.parentElement!==root)root.insertBefore(hero,root.querySelector(".codex-session-columns")||top);
  }else if(hero.parentElement!==attrs)attrs.prepend(hero);
 }
 

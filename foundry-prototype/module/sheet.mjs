@@ -770,6 +770,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  _showSheetState(root){
   for(const panel of root.querySelectorAll("[data-sheet-panel]"))panel.hidden=panel.dataset.sheetPanel!==this._sheetPage;
   root.querySelector(".codex-session-board")?.classList.toggle("is-management",["evolution","genetic"].includes(this._sheetPage));
+  const sheet=root.matches?.(".codex-sheet")?root:root.querySelector(".codex-sheet");
+  if(sheet?.clientWidth){const style=getComputedStyle(sheet);arrangeSessionHeader(sheet,sheet.clientWidth-parseFloat(style.paddingLeft||"0")-parseFloat(style.paddingRight||"0")<900);}
   const pane=this._sessionPane??"actions";
   for(const panel of root.querySelectorAll("[data-session-panel]"))panel.hidden=this._sheetPage!=="play"||!panel.dataset.sessionPanel.split(" ").includes(pane);
   for(const button of root.querySelectorAll("[data-session-tab]")){

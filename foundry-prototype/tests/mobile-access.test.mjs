@@ -51,3 +51,23 @@ test("desktop reúne retrato e identidade à esquerda dos recursos; mobile resta
  arrangeSessionPortrait(root,true);assert.deepEqual(root.children,[hero,top]);assert.deepEqual(hero.children,[portrait,identity]);assert.equal(attrs.children.length,0);
  arrangeSessionPortrait(root,true);assert.deepEqual(root.children,[hero,top]);
 });
+
+test("colunas desktop independentes mantêm recursos e ações juntos; mobile e gestão restauram ordem",()=>{
+ const node=id=>({id,parentElement:null,children:[],classList:{values:new Set(),contains(x){return this.values.has(x)},toggle(x,v){v?this.values.add(x):this.values.delete(x)}}});
+ const root=node("root"),layout=node("layout"),top=node("top"),board=node("board"),hero=node("hero"),attrs=node("attrs"),vitals=node("vitals"),main=node("main"),nav=node("nav"),aptitudes=node("aptitudes");
+ for(const p of [root,layout,top,board,hero,attrs,main]){
+  Object.defineProperty(p,"firstElementChild",{get(){return this.children[0]}});
+  const detach=x=>{if(x.parentElement)x.parentElement.children=x.parentElement.children.filter(y=>y!==x);x.parentElement=p;};
+  p.prepend=(...xs)=>{xs.forEach(detach);p.children.unshift(...xs)};
+  p.append=(...xs)=>{xs.forEach(detach);p.children.push(...xs)};
+  p.insertBefore=(x,y)=>{detach(x);p.children.splice(p.children.indexOf(y),0,x)};
+ }
+ root.append(hero,layout);layout.append(top,board);top.append(attrs,vitals);board.append(aptitudes,main);main.append(nav);
+ top.querySelector=s=>s===".codex-vitals"?vitals:null;board.querySelector=s=>s===".codex-session-aptitudes"?aptitudes:null;
+ root.querySelector=s=>({".codex-session-columns":layout,".codex-session-top":top,".codex-session-board":board,".codex-session-main":main,".codex-sheet-tabs":nav,".codex-attribute-deck":attrs,".codex-hero":hero})[s];
+ arrangeSessionHeader(root,false);assert.deepEqual(top.children,[vitals,main]);assert.deepEqual(board.children,[attrs,aptitudes]);assert.ok(layout.classList.contains("is-independent"));
+ arrangeSessionHeader(root,false);assert.deepEqual(top.children,[vitals,main]);assert.deepEqual(board.children,[attrs,aptitudes]);
+ arrangeSessionHeader(root,true);assert.deepEqual(top.children,[vitals,nav]);assert.deepEqual(board.children,[main,attrs,aptitudes]);assert.deepEqual(root.children,[hero,layout]);assert.ok(!layout.classList.contains("is-independent"));
+ arrangeSessionHeader(root,false);board.classList.toggle("is-management",true);arrangeSessionHeader(root,false);assert.deepEqual(top.children,[attrs,vitals]);assert.deepEqual(board.children,[aptitudes,main]);assert.ok(!layout.classList.contains("is-independent"));
+ board.classList.toggle("is-management",false);arrangeSessionHeader(root,false);assert.deepEqual(top.children,[vitals,main]);assert.deepEqual(board.children,[attrs,aptitudes]);
+});

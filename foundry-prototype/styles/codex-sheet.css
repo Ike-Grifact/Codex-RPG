@@ -1629,3 +1629,22 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
  .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-attributes{grid-area:attributes;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
  .codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-source.is-playing,.codex-sheet.is-play-mode .codex-attribute-deck:has(>.codex-hero) .codex-source-pick{min-height:76px;height:100%}
 }
+
+/* 0.2.1.66 — cabeçalho compacto e colunas independentes como na ficha web. */
+@container(min-width:900px){
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;margin:9px 0}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent>:is(.codex-session-top,.codex-session-board){grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:8px;margin:0;min-width:0}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent>.codex-session-board{grid-column:1;grid-row:1}
+ .codex-sheet.is-play-mode .codex-session-columns.is-independent>.codex-session-top{grid-column:2;grid-row:1}
+ .codex-sheet.is-play-mode .codex-session-main .codex-block-title h2{font:400 17px/1.25 Georgia,serif;color:var(--cx-gold)}
+ .codex-sheet.is-play-mode .codex-attribute-deck>.codex-hero>.codex-identity{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 8px}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand{display:contents}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand>div:first-child{grid-row:1;min-width:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand .codex-overline{display:none}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand h2{font-size:23px;line-height:1.1;margin:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-play-identity-line{grid-row:2;gap:3px 8px;font-size:11px;line-height:1.25}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-play-identity-line>span{min-width:0;overflow-wrap:anywhere}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-brand .codex-sheet-actions{grid-row:3;justify-content:flex-start;gap:4px;margin:0}
+ .codex-sheet.is-play-mode .codex-attribute-deck .codex-header-utilities{grid-row:4;gap:4px;margin:0;justify-content:flex-start}
+ .codex-sheet.is-play-mode .codex-attribute-deck :is(.codex-sheet-actions,.codex-header-utilities) button{min-height:24px;height:auto;padding:3px 6px;font-size:10px;line-height:1.2}
+}

@@ -49,6 +49,7 @@
       </nav>
     </div>
   </header>
+  <div class="codex-session-columns">
   <div class="codex-session-top">
     <div class="codex-attribute-deck">
     <section class="codex-block codex-attributes">
@@ -705,6 +706,7 @@
     <label>Notas <textarea data-field="system.notes" {{#unless codex.editing}}readonly{{/unless}}>{{codex.notes}}</textarea></label>
   </section>
     </div>
+  </div>
   </div>
   <div class="codex-roll-dock">{{#unless codex.editing}}{{#if codex.isOwner}}<button type="button" class="codex-roll-launcher" data-action="showRoll" {{#unless codex.hasPending}}{{#unless codex.preparing}}disabled{{/unless}}{{/unless}}><span class="codex-roller-emblem" aria-hidden="true"></span><span><strong>Rolador</strong><small>{{#if codex.hasPending}}Retomar rolagem{{else}}{{#if codex.preparing}}{{codex.prepare.poolCount}} dados · {{codex.prepare.courageReserved}} {{codex.resourceName}} previstos{{else}}Selecione Aptidões{{/if}}{{/if}}</small></span></button>{{/if}}{{/unless}}<button type="button" class="codex-scroll-top" data-action="scrollSheetTop" aria-label="Voltar ao topo da ficha" title="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Topo</span></button></div>
 </section>
