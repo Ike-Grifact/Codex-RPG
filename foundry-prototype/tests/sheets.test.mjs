@@ -284,3 +284,5 @@ test("Perícia mágica manual usa botão completo; somente atalho secundário po
  assert.match(css,/button\[data-action="consultOwnedSkill"\]:last-child:not\(:first-child\)/);
  assert.match(css,/\.codex-active-techniques \.codex-session-skill-list\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
 });
+
+test("atalhos de ataque não abrem o rolador automaticamente",()=>{const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");const methods=source.slice(source.indexOf(" static prepareAction("),source.indexOf(" static async cravarEquipment("));assert.ok(methods.includes("prepareCombatAction("));assert.doesNotMatch(methods,/_openRollNear\(/);assert.match(methods,/if\(actionType==="attack"\)this\._rollOpen=false/);});

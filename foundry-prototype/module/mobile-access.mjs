@@ -120,7 +120,8 @@ export function arrangeSessionHeader(root,compact){
  const editing=Boolean(root.classList?.contains("is-edit-mode")),management=Boolean(board.classList?.contains("is-management"));
  const independent=Boolean(layout&&!compact&&!editing&&!management);
  layout?.classList.toggle("is-independent",independent);
- arrangeSessionPortrait(root,compact||editing);
+ arrangeSessionPortrait(root,compact||editing||management);
+ arrangeSessionToolbar(root,independent);
  if(independent){
   // As duas pilhas crescem independentemente: recursos não esperam pelo retrato.
   if(nav.parentElement!==main)main.prepend(nav);
@@ -136,6 +137,17 @@ export function arrangeSessionHeader(root,compact){
   if(attrs.parentElement!==top||top.firstElementChild!==attrs)top.prepend(attrs);
   if(board.firstElementChild!==aptitudes)board.prepend(aptitudes);
   if(main.parentElement!==board)board.append(main);
+ }
+}
+
+// Move os controles reais, sem duplicar eventos nem botões.
+export function arrangeSessionToolbar(root,wide){
+ const toolbar=root.querySelector(".codex-session-toolbar"),brand=root.querySelector(".codex-brand"),identity=root.querySelector(".codex-identity");
+ const actions=root.querySelector(".codex-sheet-actions"),utilities=root.querySelector(".codex-header-utilities");
+ if(!toolbar||!brand||!identity)return;
+ toolbar.hidden=!wide;
+ for(const [node,home] of [[actions,brand],[utilities,identity]]){
+  if(node&&node.parentElement!==(wide?toolbar:home))(wide?toolbar:home).append(node);
  }
 }
 

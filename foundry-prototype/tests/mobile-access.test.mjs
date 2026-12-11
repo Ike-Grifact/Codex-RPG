@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {accessibleActors,mobilePosition,openMobileApp,mobileActorChoice,arrangeSessionHeader,isSmallScreenNotice,arrangeSessionPortrait} from "../module/mobile-access.mjs";
+import {accessibleActors,mobilePosition,openMobileApp,mobileActorChoice,arrangeSessionHeader,isSmallScreenNotice,arrangeSessionPortrait,arrangeSessionToolbar} from "../module/mobile-access.mjs";
 test("acesso mobile inclui apenas fichas autorizadas e sem duplicação",()=>{
  const a={uuid:"Actor.a",isOwner:true,sheet:{}},b={uuid:"Actor.b",isOwner:false,sheet:{}},c={uuid:"Actor.c",isOwner:true,sheet:{}};
  assert.deepEqual(accessibleActors({user:{character:a},actors:[a,b,c]},{tokens:{controlled:[{actor:c}]}}),[a,c]);
@@ -71,3 +71,5 @@ test("colunas desktop independentes mantêm recursos e ações juntos; mobile e 
  arrangeSessionHeader(root,false);board.classList.toggle("is-management",true);arrangeSessionHeader(root,false);assert.deepEqual(top.children,[attrs,vitals]);assert.deepEqual(board.children,[aptitudes,main]);assert.ok(!layout.classList.contains("is-independent"));
  board.classList.toggle("is-management",false);arrangeSessionHeader(root,false);assert.deepEqual(top.children,[vitals,main]);assert.deepEqual(board.children,[attrs,aptitudes]);
 });
+
+test("faixa desktop move os mesmos controles e restaura cabeçalho compacto",()=>{const toolbar={hidden:true},brand={},identity={},actions={parentElement:brand},utilities={parentElement:identity};for(const p of [toolbar,brand,identity])p.append=n=>n.parentElement=p;const root={querySelector:s=>({".codex-session-toolbar":toolbar,".codex-brand":brand,".codex-identity":identity,".codex-sheet-actions":actions,".codex-header-utilities":utilities})[s]};arrangeSessionToolbar(root,true);assert.equal(toolbar.hidden,false);assert.equal(actions.parentElement,toolbar);assert.equal(utilities.parentElement,toolbar);arrangeSessionToolbar(root,false);assert.equal(toolbar.hidden,true);assert.equal(actions.parentElement,brand);assert.equal(utilities.parentElement,identity);});

@@ -339,7 +339,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    concept:s.concept,race:raceName(s.race),virtue:s.virtue,personality:s.personality,
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
-   healthBands:healthBands(s),health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
+   healthBands:healthBands(s),showHealthStatus:healthByLife(s,s.life.value).label!=="Saudável",health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
     elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
    inCombat:!!game.combat?.started,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
@@ -1112,10 +1112,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._opts={...defaults(),de:this._opts.de,lightHands:true};
   return this.render();
  }
- static prepareAction(_event,target){this._openRollNear(target);return this._prepareCombat(target.dataset.kind,target);}
+ static prepareAction(_event,target){return this._prepareCombat(target.dataset.kind,target);}
  static prepareEquipment(_event,target){
   const item=this.actor.items.get(target.dataset.id);
-  if(item?.system.kind!=="focus")this._openRollNear(target);
   return this._prepareCombat(item?.system.kind==="focus"?"spell":"attack",target,target.dataset.id);
  }
  async _prepareCombat(actionType,target,equipmentId="",initialElement="",initialOptions={}){
@@ -1135,6 +1134,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    }
    if(actionType==="attack"&&this._opts.actionType==="attack"&&this._opts.equipmentId===equipmentId&&this._draft.second&&!Object.keys(initialOptions).length)return this.render();
    this._draft=prepareCombatAction(this.actor,actionType,this._draft,equipmentId);
+   // Preparação não é abertura do rolador: só o comando showRoll abre a janela.
+   if(actionType==="attack")this._rollOpen=false;
    this._sessionPane=actionType==="spell"?"spells":"actions";
    this._opts={...defaults(),de:this._opts.de,situation:this._opts.situation,actionType,mode:actionType==="spell"?"conjuracao":"armas",equipmentId,...initialOptions};
    if(actionType==="spell"){
