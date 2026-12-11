@@ -954,3 +954,24 @@ test("Voltar aos mantidos limpa escolhas pós-rolagem e conserva declaração e 
  assert.ok(app.includes('p.selected=[...selected];resetKeptResolution(p)'));
  assert.ok(app.includes('if(!state.pending.keepConfirmed)return;'));
 });
+
+
+test("Contadores de resolução compartilham Antecipar e respeitam Temor, passagem única e reserva",()=>{
+ const step=new Function(namedFunction("pendingSymbolStep")+"\nreturn pendingSymbolStep;")();
+ const p={keepConfirmed:true,cancelP:0,pairs:0,pass:0};
+ const result=(a=2,t=2)=>({remainingA:a,P:t});
+ assert.equal(step(p,result(),"cancelP",1),1);
+ assert.equal(step(p,result(),"pairs",1),1);
+ assert.equal(step(p,result(),"pass",1),1);
+ assert.equal(step(p,result(),"pairs",-1),null);
+ p.cancelP=1;assert.equal(step(p,result(1,1),"pairs",1),null);
+ assert.equal(step(p,result(1,1),"pass",1),1);
+ p.pass=1;assert.equal(step(p,result(0,1),"cancelP",1),null);
+ assert.equal(step(p,result(0,1),"pass",-1),0);
+ assert.equal(step(p,result(3,1),"pass",1),null);
+ assert.equal(step(p,result(3,0),"cancelP",1),null);
+ assert.equal(step(p,result(0,1),"cancelP",-1),0);
+ assert.equal(step(p,result(1,1),"pairs",1),null,"Reserva de A já refletida no saldo do motor");
+ assert.equal(step({...p,keepConfirmed:false},result(),"cancelP",1),null);
+ assert.equal(step(p,result(),"unknown",1),null);assert.equal(step(p,result(),"pass",2),null);
+});

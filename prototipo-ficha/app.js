@@ -4298,12 +4298,13 @@ function syncRpgSessionTools(){
  if(!state.pending)rpgPendingSeen=null;
  $("rpg-roll-panel").hidden=!rpgRollOpen;
  $("rpg-roll-panel").classList.toggle("is-retaining",!!state.pending);
+ $("rpg-roll-panel").classList.toggle("is-resolving",!!state.pending?.keepConfirmed);
  $("rpg-history-panel").hidden=!rpgHistoryOpen;
  $("rpg-roll-toggle").setAttribute("aria-expanded",String(rpgRollOpen));
  $("rpg-history-toggle").setAttribute("aria-expanded",String(rpgHistoryOpen));
  $("rpg-roll-toggle").classList.toggle("is-ready",!!state.pending||!!(draft?.base&&draft?.attribute));
  $("rpg-roll-launch-status").textContent=state.pending?"Dados pendentes":draft?.base&&draft?.attribute?"Combinação pronta":"Selecione Aptidões";
- $("rpg-roll-context").textContent=state.pending?"Selecione e confirme os dados mantidos":draft?.base?[label(draft.base.group,draft.base.key),draft.attribute&&label(draft.attribute.group,draft.attribute.key)].filter(Boolean).join(" · "):"Preparação de ação";
+ $("rpg-roll-context").textContent=state.pending?(state.pending.keepConfirmed?"Distribua os símbolos da rolagem":"Selecione e confirme os dados mantidos"):draft?.base?[label(draft.base.group,draft.base.key),draft.attribute&&label(draft.attribute.group,draft.attribute.key)].filter(Boolean).join(" · "):"Preparação de ação";
  if(!$("rpg-roll-icon").firstChild)$("rpg-roll-icon").innerHTML=dieIcon(12);
  const rows=Array.isArray(state.history)?state.history.slice(0,20):[];
  $("rpg-history-count").textContent=rows.length+" "+(rows.length===1?"registro":"registros");
@@ -6571,6 +6572,28 @@ function score(){
   aPool,courageCost,remainingCourageCost,prepaidCourage,active,range:p.shieldThrowId?8:item?.range?effectiveWeaponRange(item)+(success&&active.includes("Muito Leve")?4:0):0,pAvailable,critTier,critRecovery,criticalConverted,freeElementEffect,elementSkill,
    manejoPerfeitoActive:!!manejoPerfeitoActive,manejoPerfeitoGolpeCerto:!!manejoPerfeitoGolpeCerto,lightWeightIgnored,mediumWeightIgnored,heavyWeightIgnored,weightSpecialtyIgnored};
 }
+// All three counters spend the same post-retention Antecipar budget from score().
+function pendingSymbolStep(p,s,field,delta){
+ if(!p?.keepConfirmed||!s||!["cancelP","pairs","pass"].includes(field)||![-1,1].includes(delta))return null;
+ const value=Math.max(0,Math.floor(Number(p[field])||0));
+ if(delta===-1)return value>0?value-1:null;
+ const cost=field==="pairs"?2:1;
+ if(s.remainingA<cost)return null;
+ if(field==="cancelP"&&s.P<1)return null;
+ if(field==="pass"&&value>=1)return null;
+ return value+1;
+}
+function resolutionRune(id){
+ return '<span aria-hidden="true" class="fp-resolution-rune fp-resolution-rune-'+id+'"></span>';
+}
+function resolutionStat(id,labelText,value){
+ return '<div class="fp-outcome-stat fp-resolution-stat" data-symbol-stat="'+id+'"><span class="fp-resolution-stat-label">'+resolutionRune(id)+esc(labelText)+'</span><b>'+value+'</b></div>';
+}
+function resolutionStepper(p,s,field,labelText,formula){
+ const value=Math.max(0,Math.floor(Number(p[field])||0));
+ const button=(delta,sign)=>'<button type="button" class="fp-resolution-step" data-action="pending-symbol-step" data-id="'+field+'" data-delta="'+delta+'" aria-label="'+(delta<0?"Reduzir: ":"Aumentar: ")+esc(labelText)+'"'+(pendingSymbolStep(p,s,field,delta)===null?' disabled':'')+'>'+sign+'</button>';
+ return '<div class="fp-resolution-action" role="group" aria-label="'+esc(labelText)+'"><div class="fp-resolution-action-label"><strong>'+esc(labelText)+'</strong><small>'+formula+'</small></div><div class="fp-resolution-counter">'+button(-1,"−")+'<output data-symbol-value="'+field+'" aria-label="'+esc(labelText)+'">'+value+'</output>'+button(1,"+")+'</div></div>';
+}
 function renderPending(){
  const p=state.pending,s=score(),de=p.opts.de,cost=s.courageCost;
  const manejoPerfeitoSummary=s.manejoPerfeitoActive?'<div class="fp-alert"><strong>MANEJO PERFEITO:</strong> '+
@@ -6592,9 +6615,8 @@ function renderPending(){
   (p.third?" + "+esc(label(p.third.group,p.third.key)):"");
  const dice='<div class="fp-rolled-dice">'+p.dice.map(d=>'<button type="button" class="fp-roll-die fp-die-d'+d.sides+' '+(p.selected.includes(d.id)?"kept":"")+'" data-action="keep" data-id="'+esc(d.id)+'" title="Face '+d.face+' do d'+d.sides+'" aria-label="'+esc(label(d.group,d.key))+' · d'+d.sides+' · face '+d.face+'" aria-pressed="'+p.selected.includes(d.id)+'">'+dieIcon(d.sides)+
   '<strong class="fp-face-runes" aria-hidden="true">'+faceRunesMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</strong><span class="fp-die-source">'+esc(label(d.group,d.key))+' · d'+d.sides+'</span><span class="fp-symbol-line">'+symbolMarkup(face(d.sides,d.face),isCriticalFace(d.sides,d.face))+'</span></button>').join("")+'</div>';
- if(!p.keepConfirmed)return '<p class="fp-caption"><strong>1. Manter dados</strong> · '+desc+' · '+p.selected.length+'/'+strikeKeepLimit(p.opts)+' mantidos</p>'+dice+'<div class="fp-composer-actions"><button type="button" class="fp-secondary" data-action="discard">Descartar teste...</button><button type="button" class="fp-primary-btn" data-action="confirm-kept"'+(p.selected.length?"":" disabled")+'>Confirmar mantidos</button></div>';
- const selectNumber=(k,labelText,max,value)=>'<label class="fp-form-field">'+labelText+'<select data-pending="'+k+'">'+
- Array.from({length:Math.max(1,max+1)},(_,i)=>'<option value="'+i+'"'+(Number(value)===i?" selected":"")+'>'+i+'</option>').join("")+'</select></label>';
+ if(!p.keepConfirmed)return '<p class="fp-caption"><strong>1. Manter dados</strong> · '+desc+' · '+p.selected.length+'/'+strikeKeepLimit(p.opts)+' mantidos</p>'+dice+'<div class="fp-composer-actions fp-resolution-footer"><button type="button" class="fp-secondary" data-action="discard">Descartar teste...</button><button type="button" class="fp-primary-btn" data-action="confirm-kept"'+(p.selected.length?"":" disabled")+'>Confirmar mantidos</button></div>';
+
  const item=state.items.find(x=>x.id===(p.shieldThrowId||p.opts.equipmentId));
  const specials=p.shot?[]:(s.poisonOnly?(ownsSkill("armas-longo-alcance")&&!skillReq("armas-longo-alcance")?["Envenenar"]:[]):(item?.properties||[]).filter(x=>x!=="Envenenar")).filter(x=>ACTIVE_PROPERTIES.has(x)&&!(item?.firearm&&x==="Perfurante")&&!(p.shieldThrowId&&x==="Cravar")&&
   (x!=="Cravar"||((item?.category==="medio"||item?.weight==="medio")&&ownsSkill("armas-medias")&&!skillReq("armas-medias"))||
@@ -6637,20 +6659,19 @@ function renderPending(){
    '<p class="fp-caption">Fogo G2 Queimar: 0 Coragem com Perícia e Grau habilitados, inclusive sem foco quando houver fonte elemental disponível. Fogo G3 Derreter: 1 Coragem. G4 plena (dois G3): 1 Coragem por elemento elevado + 1 Antecipar de mistura; a composição G4 ainda é manual.</p>'+
    '<p class="fp-caption">O dano de Derreter é à armadura + 1 Vida fixa, não o dano completo à Vida. Imunidades, área e excedente ficam sujeitos ao Narrador.</p>'
   :'')+'</div>':"";
- const controls=""+(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.comparisonPending?" (comparação posterior)":s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":p.shotEffect==="Cravar"?"Narrador: confirme proteção física e ausência de Cravar ativo; escudo −2E em Levantar Escudo ou armadura −1A; sem dano ou Carga adicional":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-form-grid">'+
- selectNumber("cancelP","Anular Pavor (1A por 1P)",Math.min(s.pAvailable,s.aPool),p.cancelP)+
- selectNumber("pairs","Converter 2A em 1E",Math.floor(s.aPool/2),p.pairs)+
- selectNumber("pass","Passar ação ao aliado (1A)",1,p.pass)+'</div>'+(s.symbolic?"":effects+trevasPayment+hemoControl+fireControl);
+ const controls=""+(p.shot?'<p class="fp-caption">Projéteis consumidos: '+Number(p.shot.count||1)+' × '+esc(p.shot.type)+' · restante: '+p.shot.remaining+(p.shotEffect?' · característica declarada: '+esc(p.shotEffect)+(s.comparisonPending?" (comparação posterior)":s.success?' (acerto; '+(p.shotEffect==="Envenenar"?"aplique Envenenamento":p.shotEffect==="Cravar"?"Narrador: confirme proteção física e ausência de Cravar ativo; escudo −2E em Levantar Escudo ou armadura −1A; sem dano ou Carga adicional":"efeito específico pendente de resolução pelo Narrador")+')':' (sem efeito na falha)'):"")+'</p>':"")+'<div class="fp-resolution-grid" aria-label="Usos de Antecipar">'+
+ resolutionStepper(p,s,"cancelP","Anular Temor",'1'+resolutionRune("a")+' <span>→</span> −1'+resolutionRune("t"))+
+ resolutionStepper(p,s,"pairs","Converter em Êxito",'2'+resolutionRune("a")+' <span>→</span> +1'+resolutionRune("e"))+
+ resolutionStepper(p,s,"pass","Passar ação ao aliado",'1'+resolutionRune("a")+' <span>→ aliado</span>')+'</div>'+(s.symbolic?"":effects+trevasPayment+hemoControl+fireControl);
  const criticalNote=s.critTier?'<div class="fp-alert"><strong>Crítico de '+s.critTier+' dados mantidos!</strong> '+
   (s.criticalConverted?'1P convertido em 1E. ':'Sem Pavor próprio para converter. ')+
   (s.critTier>=3?'+1E e +1A. ':'')+
   'Recuperação de até '+s.critRecovery+' Coragem (respeitando o teto). '+
   (s.critTier===4?'Dano básico dobrado; interação com proteções ainda pendente. ':'')+'</div>':'';
- const stats=s.resolutionMode!=="known"?'<div class="fp-outcome"><h4>Resultado rúnico</h4>'+criticalNote+'<div class="fp-outcome-stats"><div class="fp-outcome-stat">DE alcançável<b>'+s.reached+'</b></div><div class="fp-outcome-stat">Êxito<b>'+s.E+'</b></div><div class="fp-outcome-stat">Antecipar<b>'+s.remainingA+'</b></div><div class="fp-outcome-stat">Temor<b>'+s.P+'</b></div></div></div>':'<div class="fp-outcome"><h4>'+esc(s.outcome)+'</h4>'+criticalNote+'<div class="fp-outcome-stats">'+
- '<div class="fp-outcome-stat">DE alcançada<b>'+s.reached+' / '+de+'</b></div>'+
- '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-e">Êxito ᛋ</span><b>'+s.E+'</b></div>'+
- '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-a">Antecipar ᚨ</span><b>'+s.remainingA+'</b></div>'+
- '<div class="fp-outcome-stat"><span class="fp-rune fp-rune-p">Pavor ᚦ</span><b>'+s.P+'</b></div></div>'+
+ const resultStats='<div class="fp-outcome-stats fp-resolution-stats" aria-live="polite" aria-atomic="true">'+
+ resolutionStat("de",s.resolutionMode==="known"?"DE alcançada":"DE alcançável",s.resolutionMode==="known"?s.reached+" / "+de:s.reached)+
+ resolutionStat("e","Êxito",s.E)+resolutionStat("a","Antecipar",s.remainingA)+resolutionStat("t","Temor",s.P)+'</div>';
+ const stats=s.resolutionMode!=="known"?'<div class="fp-outcome fp-resolution-outcome"><h4>Resultado rúnico</h4>'+criticalNote+resultStats+'</div>':'<div class="fp-outcome fp-resolution-outcome"><h4>'+esc(s.outcome)+'</h4>'+criticalNote+resultStats+
  (p.cravarRemovalShieldId?'<p class="fp-caption"><strong>RETIRAR CRAVAR — '+(s.success?'SUCESSO':'FALHA')+':</strong> '+s.reached+' contra DE '+p.opts.de+
   '. '+(s.success?'Ao finalizar, a arma será retirada do escudo e sua carga/penalidade serão removidas.':'A arma permanecerá cravada no escudo.')+
   ' Não é ataque e não causa dano; Pavor continua produzindo risco.</p>':
@@ -6677,7 +6698,7 @@ function renderPending(){
  s.errors.filter(x=>x!=="Selecione os dados que deseja manter.").map(x=>'<div class="fp-alert invalid">'+esc(x)+'</div>').join("")+
  (!s.dice.length?'<div class="fp-alert">Selecione os dados que deseja manter.</div>':"")+
  (s.comparisonPending?'<p class="fp-caption">O resultado será registrado sem acerto ou falha. O Narrador compara a DE alcançável com a dificuldade quando necessário; efeitos condicionais ficam para resolução manual.</p>':"")+
- '<div class="fp-composer-actions"><button class="fp-secondary" data-action="edit-kept" type="button">Voltar aos dados</button>'+
+ '<div class="fp-composer-actions fp-resolution-footer"><button class="fp-secondary" data-action="edit-kept" type="button">Voltar aos dados</button>'+
  '<button class="fp-primary-btn" data-action="finalize" type="button"'+(s.errors.length?" disabled":"")+'>Finalizar ação</button></div>';
 }
 function finalize(){
@@ -7751,6 +7772,19 @@ function onClick(event){
  case "trade-collect":collectResources();break;
  case "focus-test":addTestFocus();break;
  case "confirm-kept":{const p=state.pending;if(!p?.selected.length)return;p.keepConfirmed=true;save();renderComposer();break;}
+ case "pending-symbol-step":{
+  const p=state.pending,field=id,step=Number(delta);
+  const next=pendingSymbolStep(p,score(),field,step);
+  if(next===null)return;
+  const hadFocus=document.activeElement===button;
+  p[field]=next;save();renderComposer();
+  if(hadFocus){
+   const target=document.querySelector('#composer-content [data-action="pending-symbol-step"][data-id="'+field+'"][data-delta="'+step+'"]:not(:disabled)')||
+    document.querySelector('#composer-content [data-action="pending-symbol-step"][data-id="'+field+'"]:not(:disabled)');
+   target?.focus({preventScroll:true});
+  }
+  break;
+ }
  case "edit-kept":{const p=state.pending;if(!p)return;p.keepConfirmed=false;resetKeptResolution(p);save();renderComposer();break;}
  case "keep":{
   const p=state.pending;if(!p||p.keepConfirmed)return;
@@ -7991,8 +8025,7 @@ function onChange(event){
    state.pending[k]=!!el.checked;
    save();renderComposer();return;
   }
-  if(!["cancelP","pairs","pass"].includes(k))return;
-  state.pending[k]=clamp(Math.floor(el.value),0,k==="pass"?1:20);save();renderComposer();return;
+  return; // symbol allocation goes through pending-symbol-step and its shared budget.
  }
  if(el.dataset.itemField){
   const it=state.items.find(x=>x.id===el.dataset.id);if(!it)return;
