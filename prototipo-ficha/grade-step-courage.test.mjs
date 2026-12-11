@@ -16,7 +16,7 @@ const projectileCode=extract("function projectileFamily(","function ammoTypesFor
 const diceTable=extract("const DICE_ATTR=","const FACES=");
 const helpers=extract("function dataDice(","function label(");
 const poolCode=projectileCode+extract("function buildPool(){","function renderComposer(){");
-const weaponMasteryDefs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
+const weaponMasteryDefs=extract("const WEAPON_MASTERY_TYPES=","const SKILLS=[")+"\n"+"const MIXED_ORIGINS={arcano_humano:[\"humano\",\"lucker_puro\"],arcano_lucker:[\"lucker_puro\",\"humano\"],hibrido_humano:[\"humano\",\"lucker_sangue\"],hibrido_sangue:[\"lucker_sangue\",\"humano\"]};\nconst racialOrigin=s=>MIXED_ORIGINS[s?.race]?.[0]||s?.race;\nconst MELEE_MASTERY_IDS=[\"maestria-punhos\",\"maestria-adagas\",\"maestria-espadas\",\"maestria-martelos\",\"maestria-machados\",\"maestria-hastes\",\"maestria-cajados\",\"maestria-chicotes\"];\nconst WEIGHT_SKILL_IDS=[\"armas-leves\",\"armas-medias\",\"armas-pesadas\"];"+"\n";
 const unitFactory=new Function("state","draft",diceTable+helpers+
  "\nconst SOURCE_PROPS={attr:'attributes',know:'knowledges',practice:'practices'};"+
  "\nconst key=s=>s?s.group+'.'+s.key:'';"+

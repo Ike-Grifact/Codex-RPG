@@ -125,7 +125,7 @@ async function checkFullscreen(page,mapId,detailId,actionsId,cfg){
    await page.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
    await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
-   await page.waitForSelector('#wizard-content .fp-wiz-shop-catalog');
+   await page.waitForSelector('#wizard-content .fp-merchant');
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
    await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
    await check(page,"gene-builder-map","gene-builder-detail",cfg.width+" criação");
