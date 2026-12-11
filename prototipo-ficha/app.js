@@ -4306,7 +4306,6 @@ function syncRpgSessionTools(){
  $("rpg-roll-toggle").classList.toggle("is-ready",!!state.pending||!!(draft?.base&&draft?.attribute));
  $("rpg-roll-launch-status").textContent=state.pending?"Dados pendentes":draft?.base&&draft?.attribute?"Combinação pronta":"Selecione Aptidões";
  $("rpg-roll-context").textContent=state.pending?(state.pending.keepConfirmed?"Distribua os símbolos da rolagem":"Selecione e confirme os dados mantidos"):draft?.base?[label(draft.base.group,draft.base.key),draft.attribute&&label(draft.attribute.group,draft.attribute.key)].filter(Boolean).join(" · "):"Preparação de ação";
- if(!$("rpg-roll-icon").firstChild)$("rpg-roll-icon").innerHTML=dieIcon(12);
  const rows=Array.isArray(state.history)?state.history.slice(0,20):[];
  $("rpg-history-count").textContent=rows.length+" "+(rows.length===1?"registro":"registros");
  const signature=JSON.stringify(rows);

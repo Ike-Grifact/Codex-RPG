@@ -3681,3 +3681,7 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
  .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-left-stack{grid-area:left-stack;grid-template-areas:"identity" "attr" "left"}
  .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management)>.fp-rpg-right-stack{grid-area:right-stack;grid-template-areas:"vitals" "main"}
 }
+
+/* Símbolo autoral: silhueta dourada e recortes transparentes, adaptados ao tema. */
+.fp-rpg-layout .fp-roller-emblem{display:inline-block;flex:none;width:28px;height:28px;background-color:var(--fp-gold);mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat;-webkit-mask:url("../assets/icons/codex/status-rolador.svg") center/contain no-repeat}
+.fp-rpg-layout #rpg-roll-heading{display:flex;align-items:center;gap:6px}.fp-rpg-layout #rpg-roll-heading .fp-roller-emblem{width:22px;height:22px}

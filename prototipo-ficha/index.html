@@ -9,12 +9,12 @@
   <link rel="icon" href="../assets/codex-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css?v=20261209-weapon-skill">
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
-  <link rel="stylesheet" href="./styles.css?v=20261211-colunas-independentes">
+  <link rel="stylesheet" href="./styles.css?v=20261211-icone-rolador">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261211-ficha-compacta-vida" defer></script>
+  <script src="./app.js?v=20261211-icone-rolador" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -575,13 +575,13 @@
 <div id="fp-quick-skill-tooltip" class="fp-quick-skill-tooltip" role="tooltip" hidden></div>
 <div id="rpg-session-tools" class="fp-rpg-session-tools" hidden>
   <button type="button" class="fp-session-launch fp-roll-launch" id="rpg-roll-toggle" data-action="rpg-toggle-roll" aria-controls="rpg-roll-panel" aria-expanded="false" title="Abrir configuração da rolagem">
-    <span id="rpg-roll-icon" aria-hidden="true"></span><span><strong>Rolador</strong><small id="rpg-roll-launch-status">Selecione Aptidões</small></span>
+    <span id="rpg-roll-icon" class="fp-roller-emblem" aria-hidden="true"></span><span><strong>Rolador</strong><small id="rpg-roll-launch-status">Selecione Aptidões</small></span>
   </button>
   <button type="button" class="fp-session-launch fp-history-launch" id="rpg-history-toggle" data-action="rpg-toggle-history" aria-controls="rpg-history-panel" aria-expanded="false" title="Histórico de ações">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></svg><span><strong>Histórico</strong><small id="rpg-history-count">0 registros</small></span>
   </button>
   <section class="fp-session-float fp-rpg-roll-lane" id="rpg-roll-panel" role="region" aria-labelledby="rpg-roll-heading" hidden>
-    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading">Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading"><span class="fp-roller-emblem" aria-hidden="true"></span>Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
     <div class="fp-session-float-body" id="rpg-roll-body"><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div>
   </section>
   <section class="fp-session-float fp-history-panel" id="rpg-history-panel" role="region" aria-labelledby="rpg-history-heading" hidden>
