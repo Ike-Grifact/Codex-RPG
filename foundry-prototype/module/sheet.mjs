@@ -1,4 +1,4 @@
-import {isGiant,druidActivityBonus} from "./druidic-core.mjs";
+import {isGiant,druidActivityBonus,druidWeight} from "./druidic-core.mjs";
 import {druidicOptions} from "./transformations.mjs";
 /* Codex RPG — ficha de Actor para Foundry v14. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
@@ -358,7 +358,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    canRecoverFocus:canPrepare&&game.user.isGM&&!game.combat?.started&&!this._busy,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
-   armorWeight:armorWeightLabel(actor),capacity:load.capacity,loadUsed:formatLoad(load.used),
+   armorWeight:armorWeightLabel(actor),naturalFormWeight:!!druidWeight(s),capacity:load.capacity,loadUsed:formatLoad(load.used),
    loadFree:formatLoad(Math.max(0,load.capacity-load.used)),loadText:loadCaption(load),
    standardLoad:!monster&&!animal,bodyCapacity:load.capacity-3,overloaded:load.overloaded,
    loadPercent:Math.min(100,load.percent),loadMeter:Math.min(load.used,load.capacity),
@@ -400,7 +400,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    selecting:!!d.base&&!d.second,preparing:!!d.base&&!!d.second&&!this._editing&&!this._pending,
    hasPending:!!this._pending,isOwner:actor.isOwner,canKeep:!this._busy
   };
-  ctx.codex.sessionWeapons=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&(row.kind==="weapon"||row.kind==="firearm")).map(row=>{
+  ctx.codex.sessionWeapons=ctx.codex.naturalFormWeight?[]:ctx.codex.equipment.repertoire.filter(row=>row.equipped&&(row.kind==="weapon"||row.kind==="firearm")).map(row=>{
     const item=actor.items.get(row.id),martial=martialPlan(actor,item,null,{});
     const die=martial.die,baseDie=Number(row.die)||({leve:6,medio:10,pesado:12})[row.category]||0;
     return {...row,mapRange:hasMapWeaponRange(item?.system),enabledDie:die,sessionDie:die||baseDie,sessionDieIcon:dieSvg(die||baseDie),

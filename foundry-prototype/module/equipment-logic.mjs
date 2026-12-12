@@ -1,3 +1,4 @@
+import {druidWeight,druidWeightLabel} from "./druidic-core.mjs";
 /* Controle de equipamento e orçamento para a ficha Foundry. */
 import {naturalDE,xpLedger,loadCapacity} from "./rules.mjs";
 import {skillDetails} from './advancement.mjs';
@@ -102,6 +103,7 @@ export function carriedWeight(actor){
 }
 const armorNames={"muito-leve":"Leve (legado)",leve:"Leve",medio:"Média",pesado:"Pesada","muito-pesado":"Muito Pesada"};
 export function armorWeightLabel(actor){
+ if(druidWeight(actor.system))return druidWeightLabel(actor.system);
   if(isRuna(actor.system))return "Pesado (origem)";
  return armorNames[equippedArmor(actor)?.system.category]??"Sem armadura";
 }

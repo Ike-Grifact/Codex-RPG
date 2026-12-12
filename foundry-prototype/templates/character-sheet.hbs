@@ -88,7 +88,7 @@
       {{#if codex.isHostile}}
       <button type="button" class="codex-vital codex-vital-pavor" data-action="resourceDetails" aria-haspopup="dialog" data-vital="pavor" aria-expanded="false" aria-controls="{{codex.appId}}-vital-pavor" aria-label="Temor local {{codex.pavorLocal}} de {{codex.pavorCap}}"><span aria-hidden="true">ᚦ</span><strong>{{codex.pavorLocal}} / {{codex.pavorCap}}</strong><span class="codex-vital-label">Temor</span></button>
       {{/if}}
-      <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" aria-haspopup="dialog" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso da armadura: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong><span class="codex-vital-label">Peso</span><small class="codex-vital-caption">Armadura</small></button>
+      <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" aria-haspopup="dialog" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso {{#if codex.naturalFormWeight}}natural{{else}}da armadura{{/if}}: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong><span class="codex-vital-label">Peso</span><small class="codex-vital-caption">{{#if codex.naturalFormWeight}}Natural{{else}}Armadura{{/if}}</small></button>
       <button type="button" class="codex-vital codex-vital-inventory" data-action="sheetPage" data-page="inventory" aria-label="Abrir Inventário"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-inventario.svg" alt=""><span>Inventário</span></button>
     </div>
       {{#if codex.magicMemory.blood.visible}}{{#with codex.magicMemory.blood}}<section id="{{@root.codex.appId}}-vital-blood" class="codex-vital-detail codex-blood-reserve" data-vital-panel="blood" role="dialog" aria-label="Reserva compartilhada de Sangue" hidden><header class="codex-vital-detail-heading"><h3>Marcas de Sangue</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Marcas de Sangue">×</button></header><div class="codex-blood-head"><div class="codex-blood-counter"><button type="button" data-action="bloodMarks" data-delta="-1" data-expected="{{marks}}" {{#unless canRemove}}disabled{{/unless}} aria-label="Consumir ou corrigir uma marca" title="Consumir ou corrigir 1 marca com o Narrador">−</button><output aria-label="Marcas de Sangue disponíveis">{{marks}}</output><button type="button" data-action="bloodMarks" data-delta="1" data-expected="{{marks}}" {{#unless canAdd}}disabled{{/unless}} aria-label="Registrar uma marca de sangue inimigo" title="Registrar 1 Vida inimiga perdida por dano convencional">+</button></div></div><small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Dano direto de Hemomancia não gera marcas.</small>{{#if racial}}<small><strong>Transfusão Sanguinária:</strong> 1 Coragem + 3 marcas → +1 Vida.</small>{{/if}}</section>{{/with}}{{/if}}
@@ -170,7 +170,7 @@
     {{/if}}
     <section id="{{codex.appId}}-vital-load" class="codex-vital-detail" data-vital-panel="load" role="dialog" aria-labelledby="{{codex.appId}}-vital-load-title" hidden>
       <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-load-title">Peso da armadura e carga</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Peso da armadura e carga">×</button></header>
-      <p>Peso da armadura · <strong>{{codex.armorWeight}}</strong></p>
+      <p>Peso {{#if codex.naturalFormWeight}}natural{{else}}da armadura{{/if}} · <strong>{{codex.armorWeight}}</strong></p>
       <p>Carga transportada · {{codex.loadText}}</p>
       {{#if codex.standardLoad}}<p>Capacidade · 8 + Força + ⌊Vigor ÷ 2⌋ ({{codex.bodyCapacity}} no corpo + 3 na mochila)</p>{{/if}}
       <p>Espaço restante · {{codex.loadFree}}</p>
@@ -328,7 +328,7 @@
       
        {{#if codex.lightHands}}<button type="button" data-action="lightHands">Mãos Leves</button>{{/if}}
     </div>
-    <div class="codex-session-weapon-table" role="group" aria-label="Armas equipadas">
+    {{#if codex.naturalFormWeight}}<button type="button" data-action="prepareAction" data-kind="attack" {{#unless codex.canAttack}}disabled{{/unless}}><i class="fa-solid fa-paw" aria-hidden="true"></i> Ataque natural · {{codex.armorWeight}}</button>{{else}}<div class="codex-session-weapon-table" role="group" aria-label="Armas equipadas">
       <div class="codex-session-weapon-head" aria-hidden="true"><span>Arma</span><span>Alcance</span><span>Dado</span><span>Peso</span><span>Características</span></div>
       {{#each codex.sessionWeapons}}
       <div class="codex-weapon-line {{#if mapRange}}has-map-range{{/if}}"><button type="button" class="codex-session-weapon-row" data-action="prepareEquipment" data-id="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless canPrepare}}disabled{{/unless}} aria-label="{{name}} · {{#if range}}{{range}} m · {{/if}}{{#if sessionDie}}d{{sessionDie}} · {{/if}}{{weightName}} · {{propertiesText}}" title="{{#unless enabledDie}}Arma indisponível para a ação. {{/unless}}{{#if reducedDie}}Dado efetivo d{{sessionDie}}; dado original d{{baseDie}}. {{/if}}{{propertiesText}}">
@@ -339,7 +339,7 @@
         <span class="codex-session-weapon-props"><small>Características</small>{{#if propertiesText}}{{propertiesText}}{{else}}—{{/if}}</span>
       </button>{{#if mapRange}}<button type="button" class="codex-range-icon" data-action="mapWeaponRange" data-id="{{id}}" title="Mostrar ou ocultar alcance no mapa" aria-label="Mostrar alcance de {{name}} no mapa"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></button>{{/if}}</div>
       {{/each}}
-    </div>
+    </div>{{/if}}
   {{/unless}}
   {{#with codex.sphere}}
   <details class="codex-help" data-sync="spiritual-spheres">
