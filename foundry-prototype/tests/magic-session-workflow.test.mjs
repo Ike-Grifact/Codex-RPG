@@ -13,7 +13,7 @@ function fixture(){
  const focus={id:"f",name:"Foco de Fogo",type:"equipment",system:{kind:"focus",category:"medio",element:"Fogo",focusCharges:2,quantity:1,weight:"medio",equipped:false},
    toObject(){return {id:this.id,name:this.name,system:structuredClone(this.system)};}};
  const actor={uuid:"Actor.magic-integration",name:"Conjurador",type:"character",items:new Collection([["f",focus]]),
-  system:{race:"humano",level:1,attributes:{forca:2,vigor:2,inteligencia:2,destreza:2,influencia:1},knowledges:{},practices:{armas_conjuracao:1},skills:["criar-item-foco-magia","fogo"],memorizedElements:["fogo"],concentrations:[],life:{value:7},courage:10,manaSpent:0,pp:0,pavorLocal:0},
+  system:{race:"humano",level:1,attributes:{forca:2,vigor:2,inteligencia:3,destreza:2,influencia:1},knowledges:{},practices:{armas_conjuracao:1},skills:["criar-item-foco-magia","fogo"],memorizedElements:["fogo"],concentrations:[],life:{value:7},courage:10,manaSpent:0,pp:0,pavorLocal:0},
   getFlag:(_n,k)=>flags[k],testUserPermission:u=>u.id===player.id||u.id===gm.id,
   async setFlag(_n,k,v){flags[k]=structuredClone(v);},async unsetFlag(_n,k){delete flags[k];},
   async update(changes){

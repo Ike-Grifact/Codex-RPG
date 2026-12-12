@@ -57,7 +57,7 @@ export function composerView(actor,options,scene){
      investmentOptions:select([-1,...Array.from({length:state.available+1},(_,i)=>i)],amount,n=>n<0?"Não usar":n===0?"Só fonte (0 carga)":n+" carga(s) investida(s)"),
      accelerationOptions:select(Array.from({length:Math.max(0,Math.min(amount,state.available))+1},(_,i)=>i),accelerate,String),hasInvestment:amount>0,icon:iconFor(selected?.id)};
   });
- return {...plan,hasArea:plan.components.some(c=>c.area)||plan.shield||plan.transformation&&plan.transformationElement==="sagrado",hasFocusControls:foci.length>0||plan.concentrate||plan.elements.some(e=>e!=="psiquico"),castingDieIcons:plan.castingDice.map(sides=>({sides,icon:dieSvg(sides)})),levelIcon:plan.level?iconPath("magia-grau-"+plan.level):null,available:manaState(actor.system),elements:elements.map(row=>({...row,selected:row.id===selected?.id,
+ return {...plan,hasArea:plan.components.some(c=>c.area)||plan.shield||plan.transformation&&plan.transformationElement==="sagrado",hasFocusControls:foci.length>0||plan.concentrate||plan.elements.some(e=>e!=="psiquico"),castingDieIcons:plan.castingDice.map(sides=>({sides,icon:dieSvg(sides)})),levelIcon:plan.level>0&&plan.level<=6?iconPath("magia-grau-"+plan.level):null,available:manaState(actor.system),elements:elements.map(row=>({...row,selected:row.id===selected?.id,
    environment:environment[row.id]?.label})),
   catalog:manifestationRows(actor,options,scene,plan,selected?.id),selectedLabel:selected?.label,elementId:selected?.id,
   elementCount:plan.elements.length,elementLimit:magicElementLimit(actor.system),canAccelerate:plan.primordial<plan.primordialLimit,
