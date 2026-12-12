@@ -164,7 +164,8 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   assert.equal(await m.locator('[data-wizard-field="name"]').inputValue(),"Original");
   await mobile.close();
   // Ficha de exemplo concluída: duas colunas de atalhos e controles sem nova rodada na área de rolagem.
-  await page.locator("#demo-load").click();
+  await page.locator("#import-json").setInputFiles({name:"aprendiz-teste.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({schema:"codex-html-playtest-v1",character:{schema:"codex-html-playtest-v1",name:"Aprendiz de teste",race:"humano",level:6,creationLocked:true,xpEarned:80,courage:8,attributes:{forca:2,agilidade:3,destreza:2,inteligencia:1,influencia:1,vigor:3},knowledges:{alquimia:1,protecao:1},practices:{armas_conjuracao:2,atletismo:1,furtividade:1,apresentacao:2},skills:["armas-medias","disciplina-avancada"],items:[{id:"espada-teste",name:"Espada de treinamento",type:"arma",weight:"medio",grade:1,qty:1,equipped:true,position:"hands",max:0,hp:0},{id:"bolsa-teste",name:"Bolsa de suprimentos",type:"outro",weight:"leve",grade:1,qty:1,position:"bag"}]}}))});
+      await page.locator('#sheet-navigation [data-sheet-page="inventory"]').waitFor({state:"visible"});
   assert.equal(await page.locator("#play-skill-panel").isVisible(),true);
   const quickGrid=page.locator("#play-talents .fp-play-talent-grid");
   assert.equal(await quickGrid.locator(".fp-gear-elements #equipped-shortcuts").count(),1);
