@@ -84,7 +84,8 @@ const { chromium } = require('playwright');
       const counters = await Promise.all(['attr','know','practice'].map(group =>
         page.locator('#gene-builder-map .fp-gene-card.type-' + group).count()));
       if (counters.some(x=>x!==6)) throw new Error('Fontes não estão no mapa: '+JSON.stringify(counters));
-      const unlocked=await page.locator('#gene-builder-map .fp-gene-skill.is-locked').count();
+      const lockedFuture='#gene-builder-map .fp-gene-skill.is-locked:not([aria-label$="benefício de origem indisponível"])';
+      const unlocked=await page.locator(lockedFuture).count();
       if (unlocked!==0) throw new Error('Ramificações bloqueadas aparecendo sem pedir: '+unlocked);
       const mapRect=await page.locator('#gene-builder-map').boundingBox();
       if(!mapRect||mapRect.x<0||mapRect.x+mapRect.width>1281)
@@ -120,10 +121,10 @@ const { chromium } = require('playwright');
       const attrCard=page.locator('#gene-builder-map [data-gene-id="attr:agilidade"].fp-gene-card');
       if(!await attrCard.count())throw new Error('Grau comprado sumiu no mapa após confirmar');
       await page.locator('#wizard-content button[data-action="gene-future"]:not(.fp-gene-future-float)').click();
-      if(!await page.locator('#gene-builder-map .fp-gene-skill.is-locked').count())
+      if(!await page.locator(lockedFuture).count())
         throw new Error('O modo de ramificações futuras não mostra opções bloqueadas');
       await page.locator('#wizard-content button[data-action="gene-future"]:not(.fp-gene-future-float)').click();
-      if(await page.locator('#gene-builder-map .fp-gene-skill.is-locked').count())
+      if(await page.locator(lockedFuture).count())
         throw new Error('Opções futuras não foram ocultadas de novo');
       // Ramificações conectadas como no grafo temático, não como pré-requisitos.
       const branchLines=await page.locator('#gene-builder-map .fp-gene-skill-link').count();

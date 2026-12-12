@@ -77,7 +77,7 @@ const create=async page=>{
    "pericia-druidica":"conjuracao","improviso":"conjuracao","mestre":"conjuracao",
    "transformacao-elemental":"conjuracao","mudanca-elemental":"conjuracao","sentido-elemental":"conjuracao",
    "domar-criatura-grande":"influencia","montar":"influencia","pericia-montaria":"influencia","montaria-epica":"influencia",
-   "disparo-tatico":"disparos","armas-fogo":"armas-fogo","saque-rapido":"armas",
+   "disparo-tatico":"disparos","armas-fogo":"disparos","saque-rapido":"disparos",
    "medicina-avancada":"conhecimentos-avancados","criar-antidoto":"alquimia",
    "furtividade-avancada":"furtividade","invocacao-elemental":"conjuracao","corpo-fechado":"recuperacao","dilema":"recuperacao"};
   for(const [id,family] of Object.entries(expected))
@@ -92,7 +92,7 @@ const create=async page=>{
   });
   const {boxes,knowledge,practice,top,bottom,prov,mount,domar,saque,golpe,pug,art,leves,pesadas,colossal}=placement;
   for(const id of ["escudos","alquimia","conhecimentos-avancados"])assert(boxes[id].x+boxes[id].width<knowledge.x,id+" não está à esquerda");
-  for(const id of ["atletismo","armas","disparos","armas-fogo","psiquico","conjuracao","furtividade","artesao","apresentacao","coleta"])assert(boxes[id].x>practice.x+practice.width,id+" não está à direita");
+  for(const id of ["atletismo","armas","disparos","psiquico","conjuracao","furtividade","artesao","apresentacao","coleta"])assert(boxes[id].x>practice.x+practice.width,id+" não está à direita");
   assert(boxes.raciais.y+boxes.raciais.height<top.y,"Raciais não estão acima");
   for(const id of ["recuperacao","influencia"])assert(boxes[id].y>bottom.y+bottom.height,id+" não está abaixo");
   assert(boxes.armas.y<boxes.psiquico.y&&boxes.psiquico.y<boxes.conjuracao.y,"Psíquico deve ficar entre corpo a corpo e conjuração");
