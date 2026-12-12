@@ -311,7 +311,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   const sources = [pending.base, pending.second ?? pending.attribute, pending.complement].filter(Boolean)
     .map(source => escapeHTML(sourceLabel(source.group, source.key))).join(" + ");
   const overflow = result.monsterCriticalPavor - localReward;
-  const offensive=Boolean(o.actionType&&!magic?.shield);
+  const offensive=Boolean(o.actionType&&!magic?.shield&&!magic?.transformation);
   const piercing=currentRules&&active.includes("Perfurante")&&item?.system.kind==="weapon"&&!o.piercingBlocked;
   const piercingDamage=pending.version<8&&piercing&&!o.fulminante&&!o.piercingBlocked?result.p-Math.floor(result.p/2):0;
   const impact=offensive&&o.targetTokenUuid&&!rupture&&!o.combined?{
@@ -323,7 +323,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     manualDamage:o.manualDamage||Boolean(magic?.modern&&!magic.components.every(component=>["fogo:0","agua:0"].includes(component.id))),special:["Cravar","Cortante"].includes(o.projectile?.effect)||(!currentRules&&active.length>0)||item?.system.kind==="firearm"&&item.system.properties?.includes("Perfurante"),
   }:null;
   const concentration=modular?concentrationPlan(magic,result,pending.id):null;
-  const delayed=!rupture&&currentRules&&magic&&(modular?(result.success&&(!magic.invocation||Boolean(concentration))&&(magic.turns>0||result.comparisonPending&&concentration)):magic.modern?magic.turns>0:magic.turns>1);
+  const delayed=!rupture&&currentRules&&magic&&(modular?(result.success&&(!(magic.invocation||magic.transformation)||Boolean(concentration))&&(magic.turns>0||result.comparisonPending&&concentration)):magic.modern?magic.turns>0:magic.turns>1);
   if(modular&&(magic.concentrate||brokenFoci.size)){
     changes["system.concentrations"]=(s.concentrations??[]).filter(record=>record.id!==pending.id&&
       !(record.foci??[]).some(focus=>brokenFoci.has(focus.id)));
@@ -337,7 +337,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   };
   const outset=delayed&&impact?{...impact,damage:0,force:-1,piercing:false,sangramento:false,veneno:false}:impact;
   const generic=pending.version>=6&&!offensive;
-  const label=o.asura?"Punho Supremo de Asura":o.lightHands?"Mãos Leves":magic?.shield?(modular?"Escudo Arcano":"Escudo Rúnico"):magic?.invocation?"Invocação Elemental":o.actionType==="attack"?"Ataque":magic?"Conjuração":"Codex RPG";
+  const label=o.asura?"Punho Supremo de Asura":o.lightHands?"Mãos Leves":magic?.shield?(modular?"Escudo Arcano":"Escudo Rúnico"):magic?.invocation?"Invocação Elemental":magic?.transformation?"Transformação Elemental":o.actionType==="attack"?"Ataque":magic?"Conjuração":"Codex RPG";
   const barrier=!modular&&magic?.shield?runeBarrier(result.e,result.p):null;
   const content = `<div class="codex-chat-result codex-chat-compact"><h3>${sources||label}</h3>
     <p>${escapeHTML(result.outcome)}${o.targetName ? ` · Alvo ${escapeHTML(o.targetName)}` : ""}</p>
@@ -353,7 +353,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     ${riskLoss?'<p>Falha Arriscada · perde 1 Coragem (até o saldo disponível); consequência separada do custo da rolagem.</p>':""}
     ${o.combined?"<p>Ambidestria · "+escapeHTML(o.combined)+". Uma pilha compartilhada. O Narrador distribui os efeitos.</p>":""}
     ${o.companionHelp?'<p>Auxílio do companheiro · +1 Antecipar.</p>':""}
-    ${delayed?'<p>Em preparação. O efeito é concluído pelo relógio de combate; fora dele, o Narrador avança o tempo.</p>':""}
+    ${delayed?'<p>Em preparação. O Narrador determina quando o efeito entra em vigor.</p>':""}
     ${rupture?'<p>Ruptura Elemental: o foco quebrou e o efeito volta contra o conjurador. Resolva o dano potencial na mesa.</p>':""}
     ${o.stealthAttack?'<p>Golpe Furtivo · um dado adicional da arma.</p>':""}
     ${o.potionResearch?'<p>Pesquisa Avançada em Poções · +1 Êxito.</p>':""}

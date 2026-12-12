@@ -37,7 +37,7 @@ const draft=()=>({base:null,second:null,complement:null});
 const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,deDeferred:true,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
  cancelP:0,convertPairs:0,equipmentId:"",pairedItemId:"",projectileId:"",projectileType:"",activateProjectile:false,magicElement:"",magicComponents:[],magicPrimordial:0,
  magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicConcentrate:false,magicConcentrationMana:0,
- magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicControlIntegrity:"",
+ magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicTransformation:false,magicTransformationElement:"",magicControlIntegrity:"",
  weaponSkillArmed:"",fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asura:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
 const desktopRollMedia="(min-width: 851px)";
@@ -109,6 +109,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    if(!this._opts.magicComponents.length){
     if(this._opts.magicShield)this._opts.magicShieldElement=id;
     if(this._opts.magicInvocation)this._opts.magicInvocationElement=id;
+     if(this._opts.magicTransformation)this._opts.magicTransformationElement=id;
    }
    return this.render();
   }
@@ -125,7 +126,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
  wearConcentration(_event,target){if(!game.user.isGM||this._pending||this._busy)return;return this._request({action:"wearConcentration",id:target.dataset.id,expected:Number(target.dataset.expected)});},
  async showConcentrations(){await this.openMapConcentration();},
- async mapSpellArea(_event,target){try{const view=composerView(this.actor,this._opts,canvas.scene);const name=target.dataset.id?view.catalog.find(r=>r.id===target.dataset.id)?.name:view.components.map(r=>r.name).join(" + ")||view.selectedLabel;if(!name)return;await placeSpellArea(this.actor,name);}catch(error){ui.notifications.warn(error.message);}},
+ async mapSpellArea(_event,target){try{const view=composerView(this.actor,this._opts,canvas.scene);const row=target.dataset.id?view.catalog.find(r=>r.id===target.dataset.id):null;if(target.dataset.id?!row?.area:!view.hasArea)return;const name=row?.name||view.components.map(r=>r.name).join(" + ")||view.selectedLabel;if(!name)return;await placeSpellArea(this.actor,name);}catch(error){ui.notifications.warn(error.message);}},
  mapWeaponRange(_event,target){try{toggleWeaponRange(this.actor,this.actor.items.get(target.dataset.id));}catch(error){ui.notifications.warn(error.message);}},
  async mapConcentration(_event,target){try{await placeConcentrationMarker(this.actor,target.dataset.id);}catch(error){ui.notifications.warn(error.message);}},
  async editEnvironment(){await configureMagicEnvironment(canvas.scene);return this.render();},
@@ -172,6 +173,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const active=!this._opts[key];
   this._opts.magicShield=shield&&active;
   this._opts.magicInvocation=!shield&&active;
+   this._opts.magicTransformation=false;this._opts.magicTransformationElement="";
   this._opts.magicShieldElement=this._opts.magicShield?this._opts.magicElement:"";
   this._opts.magicInvocationElement=this._opts.magicInvocation?this._opts.magicElement:"";
   if(this._opts.magicShield)this._opts.actionType="";
@@ -244,14 +246,14 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  async prepareMagicSkill(_event,target){
   if(this._busy||this._editing||this._pending||!this.actor.isOwner)return;
   const id=target.dataset.id;
-  if(!["escudo-arcano","invocacao-elemental"].includes(id)||!canUseTechnique(this.actor.system,id))return;
+  if(!["escudo-arcano","invocacao-elemental","transformacao-elemental"].includes(id)||!canUseTechnique(this.actor.system,id))return;
   const elements=activeElements(this.actor.system);
   if(!elements.length){ui.notifications.warn("Escolha um elemento ativo.");return;}
-  const shield=id==="escudo-arcano",key=shield?"magicShield":"magicInvocation";
+  const key=({"escudo-arcano":"magicShield","invocacao-elemental":"magicInvocation","transformacao-elemental":"magicTransformation"})[id];
   if(this._opts.mode==="conjuracao"&&this._draft.second){
    this._opts[key]=!this._opts[key];
-   if(this._opts[key])this._opts[shield?"magicInvocation":"magicShield"]=false;
-   this._opts[shield?"magicShieldElement":"magicInvocationElement"]=this._opts[key]?this._opts.magicElement:"";
+   if(this._opts[key])for(const other of ["magicShield","magicInvocation","magicTransformation"])if(other!==key){this._opts[other]=false;this._opts[other+"Element"]="";}
+   this._opts[key+"Element"]=this._opts[key]?this._opts.magicElement:"";
    if(this._opts[key]){this._opts.actionType="";this._opts.de=0;}
    return this.render();
   }
@@ -306,7 +308,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   const skills=acquiredSkills(actor).map(skill=>({...skill,
    bloodTransfusion:skill.id==="transfusao-sanguinaria",
    fulminante:["golpe-fulminante","disparo-fulminante"].includes(skill.id),
-   magicTechnique:["escudo-arcano","invocacao-elemental"].includes(skill.id),
+   magicTechnique:["escudo-arcano","invocacao-elemental","transformacao-elemental"].includes(skill.id),
    magicActive:["escudo-arcano","invocacao-elemental","recuperacao-elemental","encantar-com-elemento","cancelar-magia","desencantar","espelho-magico","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria"].includes(skill.id),
    enabled:canPrepare&&canUseTechnique(s,skill.id),
    armed:this._opts.fulminante&&martialFulminanteFor(actor,selectedItem(actor,this._opts))===skill.id,
@@ -361,7 +363,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ownedSkills:skills,passiveSkills:skills.filter(skill=>skill.passive),
    sessionSkills:skills.filter(skill=>!skill.passive),
    activeActionSkills:skills.filter(skill=>skill.fulminante||skill.weaponAction),
-   activeMagicSkills:skills.filter(skill=>skill.magicActive).map(skill=>({...skill,magicArmed:skill.magicTechnique&&this._opts.mode==="conjuracao"&&(skill.id==="escudo-arcano"?this._opts.magicShield:this._opts.magicInvocation)})),
+   activeMagicSkills:skills.filter(skill=>skill.magicActive).map(skill=>({...skill,magicArmed:skill.magicTechnique&&this._opts.mode==="conjuracao"&&(skill.id==="escudo-arcano"?this._opts.magicShield:skill.id==="transformacao-elemental"?this._opts.magicTransformation:this._opts.magicInvocation)})),
    situationOptions:Object.entries(SITUATIONS).map(([id,x])=>({id,label:x.label,selected:this._opts.situation===id})),
    statusNote:s.status?.note??"",hiddenStatus:s.status?.hidden,
    showTempEffects:actor.type==="character"&&!attributesOnly,
@@ -1152,6 +1154,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     this._opts.magicElement=active.some(([id])=>id===initialElement)?initialElement:active.some(([id])=>id===focusElement(item))?focusElement(item):active[0]?.[0]??"";
     if(this._opts.magicShield)this._opts.magicShieldElement=this._opts.magicElement;
     if(this._opts.magicInvocation)this._opts.magicInvocationElement=this._opts.magicElement;
+     if(this._opts.magicTransformation)this._opts.magicTransformationElement=this._opts.magicElement;
     if(item)this._opts.magicFocusUse[equipmentId]=0;
     this._opts.equipmentId="";
     this._opts.actionType="";

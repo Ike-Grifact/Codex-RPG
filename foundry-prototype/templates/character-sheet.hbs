@@ -96,10 +96,11 @@
         <div class="codex-magic-record" data-concentration-id="{{id}}" tabindex="-1"><strong>{{name}}</strong><span>{{#if sustained}}Sustentado{{else}}Aguardando efetivação{{/if}}</span>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
           {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
           {{#each foci}}<span>{{name}} · {{amount}} Mana Elemental comprometida</span>{{/each}}
-          {{#if effects}}<small>{{effects}}</small>{{/if}}
+          {{#if transformationElement}}<span>Forma elemental: {{transformationElement}} · saldo de duração {{duration}} (unidade conforme Narrador)</span>{{/if}}{{#if effects}}<small>{{effects}}</small>{{/if}}
           {{#if sustained}}{{#if @root.codex.isGM}}{{#if mapMarker}}<button type="button" data-action="mapConcentration" data-id="{{id}}">Posicionar no mapa</button>{{/if}}{{#if integrity}}<button type="button" data-action="wearConcentration" data-id="{{id}}" data-expected="{{integrity}}" {{#if @root.codex.hasPending}}disabled{{/if}}>−1 Integridade</button>{{/if}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
         </div>
-      {{else}}<p class="codex-tip">Nenhuma concentração ativa.</p>{{/each}}
+      {{else}}{{#unless @root.codex.castingPending}}<p class="codex-tip">Nenhuma concentração ativa.</p>{{/unless}}{{/each}}
+      {{#if @root.codex.castingPending}}<div class="codex-magic-record"><strong>Conjuração em preparação · Nv. {{@root.codex.castingPending.grade}}</strong>{{#each @root.codex.castingPending.components}}<span>{{name}}</span>{{/each}}{{#if @root.codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{@root.codex.castingPending.id}}" data-scene-time="true">Efetivar conjuração</button><button type="button" data-action="resolveCast" data-id="{{@root.codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}</div>{{/if}}
       </section>
 {{/with}}
     <section id="{{codex.appId}}-vital-life" class="codex-vital-detail" data-vital-panel="life" role="dialog" aria-labelledby="{{codex.appId}}-vital-life-title" hidden>
@@ -403,7 +404,7 @@
        {{#with codex.prepare.magic}}
        <section class="codex-block codex-magic-composer" aria-label="Compositor de conjurações">
          <div class="codex-block-title"><h2>{{selectedLabel}}</h2><small>{{elementCount}}/{{elementLimit}} elementos</small></div>
-         <div class="codex-magic-mana"><strong>Item de Foco e Mana</strong>
+         {{#if hasFocusControls}}<div class="codex-magic-mana"><strong>{{#if foci.length}}Item de Foco e Mana{{else}}Mana{{/if}}</strong>
            <div class="codex-prep-controls">
              {{#if concentrate}}<label>Mana Primordial para sustentar<input type="number" data-roll-option="magicConcentrationMana" min="0" max="{{available.available}}" value="{{extra}}"></label>{{/if}}
              {{#each conversions}}<label>Converter Mana para {{label}}<input type="number" data-magic-map="magicConversion" data-id="{{id}}" min="0" max="{{@root.codex.prepare.magic.available.available}}" value="{{value}}"></label>{{/each}}
@@ -414,22 +415,22 @@
              <select data-magic-focus-select="{{id}}" aria-label="Cargas investidas de {{name}}">{{#each investmentOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
              {{#if hasInvestment}}<label>Das cargas investidas, acelerar com <select data-magic-map="magicFocusAcceleration" data-id="{{id}}">{{#each accelerationOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
            </div>
-           {{else}}<small>Nenhum foco compatível no inventário. Use a fonte da cena ou Mana conforme a composição.</small>{{/each}}
-         </div>
+           {{/each}}
+         </div>{{/if}}
          {{#if catalog.length}}<div class="codex-magic-catalog codex-manifestation-list" aria-label="Manifestações de {{selectedLabel}}">
-           {{#each catalog}}<div class="codex-manifestation-row {{#if count}}is-chosen{{/if}}"><small>Nv. {{level}}</small><details data-sync="manifestation-{{id}}"><summary>{{name}}</summary><p>{{effect}}</p><button type="button" data-action="mapSpellArea" data-id="{{id}}">Área no mapa</button></details><div class="codex-magic-counter"><button type="button" data-action="removeManifestation" data-index="{{removeIndex}}" aria-label="Remover {{name}}" {{#unless count}}disabled{{/unless}}>−</button><output>{{count}}×</output><button type="button" data-action="addManifestation" data-id="{{id}}" aria-label="Adicionar {{name}}" {{#unless canAdd}}disabled title="{{issue}}"{{/unless}}>+</button></div></div>{{/each}}
+           {{#each catalog}}<div class="codex-manifestation-row {{#if count}}is-chosen{{/if}}"><small>Nv. {{level}}</small><details data-sync="manifestation-{{id}}"><summary>{{name}}</summary><p>{{effect}}</p>{{#if area}}<button type="button" class="codex-utility-icon" data-action="mapSpellArea" data-id="{{id}}" title="Área no mapa" aria-label="Área no mapa"><i class="fa-solid fa-draw-polygon" aria-hidden="true"></i></button>{{/if}}</details><div class="codex-magic-counter"><button type="button" data-action="removeManifestation" data-index="{{removeIndex}}" aria-label="Remover {{name}}" {{#unless count}}disabled{{/unless}}>−</button><output>{{count}}×</output><button type="button" data-action="addManifestation" data-id="{{id}}" aria-label="Adicionar {{name}}" {{#unless canAdd}}disabled title="{{issue}}"{{/unless}}>+</button></div></div>{{/each}}
          </div>{{/if}}
          {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
            {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
          </div>{{/if}}
-         <div class="codex-magic-actions"><button type="button" class="codex-utility-icon" data-action="resourceDetails" data-vital="concentration" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{@root.codex.appId}}-vital-concentration" title="Concentrações" aria-label="Concentrações"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></button><button type="button" data-action="mapSpellArea">Área da composição no mapa</button>{{#if shield}}<small>O escudo conserva os efeitos das manifestações incorporadas, independentemente da área. A área não concede efeitos ou dano adicionais.</small>{{/if}}
-           {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
-           {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
+         <div class="codex-magic-actions"><button type="button" class="codex-utility-icon" data-action="resourceDetails" data-vital="concentration" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{@root.codex.appId}}-vital-concentration" title="Concentrações" aria-label="Concentrações"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></button>{{#if hasArea}}<button type="button" class="codex-utility-icon" data-action="mapSpellArea" title="Posicionar área no mapa" aria-label="Posicionar área no mapa"><i class="fa-solid fa-draw-polygon" aria-hidden="true"></i></button>{{/if}}
+           {{#unless shield}}{{#unless transformation}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}{{/unless}}
+           {{#unless shield}}{{#unless invocation}}{{#unless transformation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}{{/unless}}
          </div>
          {{#if ambientStates.length}}<ul class="codex-magic-ambient" aria-label="Condições da cena">
            {{#each elements}}{{#if environment}}<li><strong>{{label}}</strong> · {{environment}}</li>{{/if}}{{/each}}
          </ul>{{/if}}
-         <div class="codex-magic-summary"><div><small>Nível</small><strong>{{level}}/{{maxLevel}}</strong></div><div><small>{{castingName}}</small><strong>G{{castingGrade}} · +{{elevation}}G</strong></div><div><small>Mana Primordial</small><strong>{{spent}}/{{available.available}}</strong></div><div><small>Mana Elemental</small><strong>{{focusSpent}}</strong></div></div>
+         <div class="codex-magic-summary"><div><small>Nível da magia</small><strong class="codex-magic-level-preview">{{#if levelIcon}}<img src="{{levelIcon}}" alt="">{{/if}} {{level}} / {{maxLevel}}</strong></div><div><small>{{castingName}} · G{{castingGrade}}{{#if elevation}} +{{elevation}}G{{/if}}</small><span class="codex-magic-dice-preview">{{#each castingDieIcons}}<span title="d{{sides}}">{{{icon}}}<small>d{{sides}}</small></span>{{/each}}</span></div><div><small>Mana Primordial</small><strong>{{spent}}/{{available.available}}</strong></div><div><small>Mana Elemental</small><strong>{{focusSpent}}</strong></div></div>
          <div class="codex-magic-preparation"><div><small>Tempo total · espera</small><strong>{{totalTurns}} turno(s) · {{turns}} espera</strong></div><div><small>Acelerar com Mana</small><div class="codex-magic-counter"><button type="button" data-action="stepMagicMana" data-delta="-1" aria-label="Reduzir Mana de aceleração" {{#unless primordial}}disabled{{/unless}}>−</button><output>{{primordial}}</output><button type="button" data-action="stepMagicMana" data-delta="1" aria-label="Aumentar Mana de aceleração" {{#unless canAccelerate}}disabled{{/unless}}>+</button></div></div></div>
          {{#if courage}}<small>{{courage}} {{@root.codex.resourceName}} prevista(s)</small>{{/if}}
          {{#each errors}}<p class="codex-error">{{this}}</p>{{/each}}
@@ -437,13 +438,7 @@
        </section>
        {{/with}}
   </div>
-  {{#if codex.castingPending}}<section class="codex-block" data-session-panel="spells" aria-label="Conjuração em preparação">
-    <p>Conjuração · Nv. {{codex.castingPending.grade}}{{#if codex.castingPending.turns}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos{{else}} · Aguardando confirmação{{/if}}</p>
-    {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
-    {{#if codex.castingPending.manualClock}}<p class="codex-tip">Fora do combate, avance a preparação conforme o tempo da cena.</p>{{else}}<p class="codex-tip">Conclusão automática ao completar a preparação no combate.</p>{{/if}}
-    {{#if codex.isGM}}{{#if codex.castingPending.manualClock}}{{#if codex.castingPending.ready}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Efetivar conjuração</button>{{else}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Avançar turno</button>{{/if}}{{else}}{{#if codex.castingPending.ready}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Efetivar conjuração pendente</button>{{/if}}{{/if}}
-    <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
-  </section>{{/if}}
+
 
 {{#unless codex.attributesOnly}}<section class="codex-block codex-session-skills" data-session-panel="skills"><div class="codex-block-title"><h2>Minhas Perícias</h2></div><div class="codex-session-skill-list">{{#each codex.sessionSkills}}<div class="codex-session-skill"><button type="button" data-action="consultOwnedSkill" data-id="{{id}}" title="{{detail}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>{{activation}}</small></span></button>{{#if weaponAction}}{{#if @root.codex.isOwner}}<button type="button" data-action="prepareMartialSkill" data-id="{{id}}" aria-label="Ativar característica com {{name}}"><i class="fa-solid fa-bolt" aria-hidden="true"></i></button>{{/if}}{{/if}}</div>{{else}}<p class="codex-tip">Nenhuma técnica adquirida.</p>{{/each}}</div></section>{{/unless}}
     </section>

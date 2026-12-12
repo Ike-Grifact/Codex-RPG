@@ -47,9 +47,12 @@ const MAGIC_MANIFESTATION_EFFECTS={
  "sangue": ["Dano à Integridade; se alvo Sangrando, bloqueia recuperação de Mana Primordial por uma rodada.","Dano à Integridade e à Vida de um alvo Sangrando.","Trauma e dano direto à Vida de alvo Sangrando.","Usa Influência; controla fisicamente criatura Sangrando, forçando uma rolagem, por uma rodada."]
 };
 
+// Somente áreas expressamente descritas; dois alvos não equivalem a uma área.
+const AREA_IDS=new Set(["fogo:1","fogo:2","fogo:3","vento:3","terra:5"]);
+export function manifestationHasArea(id){return AREA_IDS.has(id);}
 export function manifestationsFor(element){
  if(!Object.hasOwn(MAGIC_MANIFESTATIONS,element))return [];
  return MAGIC_MANIFESTATIONS[element].map(([level,name,stableId],index)=>({
-  id:element+":"+(stableId??index),element,level,name,effect:MAGIC_MANIFESTATION_EFFECTS[element][index],
+  id:element+":"+(stableId??index),area:manifestationHasArea(element+":"+(stableId??index)),element,level,name,effect:MAGIC_MANIFESTATION_EFFECTS[element][index],
  }));
 }

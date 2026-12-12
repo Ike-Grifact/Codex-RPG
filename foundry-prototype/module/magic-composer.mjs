@@ -10,7 +10,7 @@ const ELEMENT_SKILLS = [
 ];
 const PSYCHE = ["psiquico","Psique"];
 const MAGIC_ELEMENTS = [PSYCHE,...ELEMENT_SKILLS];
-const TECHNIQUES = {shield:"escudo-arcano",invocation:"invocacao-elemental"};
+const TECHNIQUES = {shield:"escudo-arcano",invocation:"invocacao-elemental",transformation:"transformacao-elemental"};
 const MENTAL_MANIFESTATIONS = ["psiquico:1","psiquico:2"];
 const integer = value=>Math.max(0,Math.floor(Number(value)||0));
 const validAmount = value=>Number.isSafeInteger(value)&&value>=0;
@@ -30,7 +30,7 @@ export function elementalMemoryCapacity(system){
 }
 
 export function magicLevelLimit(system){
- return integer(system.attributes?.inteligencia)+integer(system.attributes?.destreza);
+ return integer(system.attributes?.inteligencia);
 }
 
 export function magicElementLimit(system){
@@ -149,8 +149,8 @@ function readComponents(input,allowed,errors){
   return [];
  }
  const selected=input.magicComponents??[];
- // Uma composição jamais pode superar a soma dos dois Graus permanentes (G6 cada).
- if(selected.length>12){
+ // Uma composição jamais pode superar a Inteligência permanente (G6).
+ if(selected.length>6){
   errors.push("Composição acima do limite de manifestações.");
   return [];
  }
@@ -203,26 +203,30 @@ export function planConjuration(actor,input={}){
  const allowed=new Set(ready.map(([id])=>id));
  const errors=[];
  const components=readComponents(input,allowed,errors);
- const shield=input.magicShield===true,invocation=input.magicInvocation===true;
+ const shield=input.magicShield===true,invocation=input.magicInvocation===true,transformation=input.magicTransformation===true;
  const shieldElement=shield?(input.magicShieldElement||input.magicElement):"";
  const invocationElement=invocation?(input.magicInvocationElement||input.magicElement):"";
- const concentrate=shield||invocation||input.magicConcentrate===true;
- const elements=[...new Set([...components.map(row=>row.element),shieldElement,invocationElement].filter(Boolean))];
+ const transformationElement=transformation?(input.magicTransformationElement||input.magicElement):"";
+ const concentrate=shield||invocation||transformation||input.magicConcentrate===true;
+ const elements=[...new Set([...components.map(row=>row.element),shieldElement,invocationElement,transformationElement].filter(Boolean))];
  const elevation=components.reduce((sum,row)=>sum+row.level,0);
- const level=shield?Math.max(1,elevation):elevation;
+ const level=shield||transformation?Math.max(1,elevation):elevation;
  const maxLevel=magicLevelLimit(system);
  const physicalShield=shield&&elements.includes("psiquico");
- const controlEligible=!shield&&!invocation&&concentrate&&components.some(row=>["agua:1","terra:0","terra:7"].includes(row.id));
+ const controlEligible=!shield&&!invocation&&!transformation&&concentrate&&components.some(row=>["agua:1","terra:0","terra:7"].includes(row.id));
  const controlIntegrity=controlEligible&&["pure","hybrid"].includes(input.magicControlIntegrity)?input.magicControlIntegrity:"";
  const active=concentrationRows(system);
  if(!ready.length)errors.push("Conjuração exige Domínio Mágico e elemento ativo.");
- if(!components.length&&!shield)errors.push("Adicione pelo menos uma manifestação.");
+ if(!components.length&&!shield&&!transformation)errors.push("Adicione pelo menos uma manifestação.");
  if(shield&&(!qualified(system,TECHNIQUES.shield)||!allowed.has(shieldElement)))errors.push("Escudo Arcano exige Perícia e elemento ativo.");
  if(invocation&&(!qualified(system,TECHNIQUES.invocation)||!allowed.has(invocationElement)||!components.length))errors.push("Invocação exige Perícia, elemento ativo e manifestação declarada.");
  if(invocation&&(shield||elements.length>1))errors.push("Invocação com escudo ou múltiplos elementos exige resolução do Narrador.");
+ if(transformation&&(!qualified(system,TECHNIQUES.transformation)||!allowed.has(transformationElement)||transformationElement==="psiquico"))errors.push("Transformação Elemental exige Perícia e elemento não psíquico ativo.");
+ if(Number(shield)+Number(invocation)+Number(transformation)>1)errors.push("Escolha uma técnica de conjuração por vez.");
+ if(transformation&&active.some(row=>row.skill===TECHNIQUES.transformation))errors.push("Já existe uma transformação elemental ativa.");
  if(invocation&&active.some(row=>row.skill===TECHNIQUES.invocation))errors.push("Já existe uma invocação ativa.");
- if(concentrate&&active.some(row=>(row.elements??[]).some(element=>elements.includes(element))))errors.push("Encerre a concentração anterior neste elemento.");
- if(level>maxLevel)errors.push("Nível de conjuração "+level+" excede INT + DES ("+maxLevel+").");
+ if(concentrate&&active.some(row=>!((transformation&&row.skill===TECHNIQUES.shield)||(shield&&row.skill===TECHNIQUES.transformation))&&(row.elements??[]).some(element=>elements.includes(element))))errors.push("Encerre a concentração anterior neste elemento.");
+ if(level>maxLevel)errors.push("Nível de conjuração "+level+" excede Inteligência permanente ("+maxLevel+").");
  if(ready.filter(([id])=>id!=="psiquico").length>elementalMemoryCapacity(system))errors.push("Reduza os elementos ativos ao limite de Inteligência e Elementalista.");
  if(elements.length>magicElementLimit(system))errors.push("Elementalista habilita dois elementos. Magus habilita até quatro.");
  const psychic=components.filter(row=>row.element==="psiquico");
@@ -270,16 +274,16 @@ export function planConjuration(actor,input={}){
  const castingAttribute=magicCastingAttribute(components);
  const castingGrade=rollGrade(system,"attribute",castingAttribute);
  const castingDice=magicIntelligenceDice(castingGrade,elevation,false,{npc:system.monsterHumanoidRules});
- const primaryElement=shield?null:magicPrimaryElement(components,invocationElement||input.magicElement);
+ const primaryElement=shield?null:magicPrimaryElement(components,transformationElement||invocationElement||input.magicElement);
  const shadow=components.filter(row=>row.element==="trevas"&&[3,4].includes(row.level));
  return {
   modern:true,modular:true,element:primaryElement??shieldElement,primaryElement,components,castingAttribute,castingGrade,castingDice,
-  level,elevation,maxLevel,elements,activeElements:[...allowed],shield,physicalShield,invocation,concentrate,controlEligible,controlIntegrity,
+  level,elevation,maxLevel,elements,activeElements:[...allowed],shield,physicalShield,invocation,transformation,transformationElement,concentrate,controlEligible,controlIntegrity,
   natural,turns,totalTurns:turns+1,racialReduction,accelerationLimit,environment,ambientStates,environmentalRows,predominanceRows,
   environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus:Number(Boolean(predominanceBonus||primordialBonus)),
   mana:spent,spent,heldPrimordial,heldFoci,concentrationExtra,base,psychicBase,conversion,conversionRows,primordial,primordialLimit,
   focusRows,focusSpent,focusAcceleration,uncovered,shadowBonus:shadow.length===1?shadow[0].level-2:0,
-  courage:Number(elements.length>2)+Number(shield)+Number(invocation)+components.filter(row=>row.id==="sagrado:2").length,errors,
+  courage:Number(elements.length>2)+Number(shield)+Number(invocation)+Number(transformation)+components.filter(row=>row.id==="sagrado:2").length,errors,
  };
 }
 
@@ -289,11 +293,13 @@ export function concentrationPlan(magic,result,id){
  const reached=integer(result.reached);
  const integrity=magic.shield?force:magic.invocation?Math.max(0,integer(result.e??result.E)-integer(result.p??result.P)):magic.controlIntegrity==="pure"?reached:magic.controlIntegrity==="hybrid"?Math.floor(reached/2):null;
  if(magic.invocation&&integrity===0)return null;
+ const duration=magic.transformation?integer(result.e??result.E)-integer(result.p??result.P):null;
+ if(magic.transformation&&duration<=0)return null;
  return {
-  id,skill:magic.shield?TECHNIQUES.shield:magic.invocation?TECHNIQUES.invocation:"",
-  name:magic.shield?"Escudo Arcano":magic.invocation?"Invocação Elemental":magic.components.map(row=>row.name).join(" + ").slice(0,160)||"Manifestação",
+  id,skill:magic.shield?TECHNIQUES.shield:magic.invocation?TECHNIQUES.invocation:magic.transformation?TECHNIQUES.transformation:"",
+  name:magic.shield?"Escudo Arcano":magic.invocation?"Invocação Elemental":magic.transformation?"Transformação Elemental":magic.components.map(row=>row.name).join(" + ").slice(0,160)||"Manifestação",
   elements:[...magic.elements],componentIds:magic.components.map(row=>row.id),effects:magic.components.map(row=>row.name+" — "+row.effect).join(" · ").slice(0,500),
-  comparisonPending:Boolean(result.comparisonPending),preparationTurns:magic.turns,primordial:magic.heldPrimordial,
+  ...(magic.transformation?{transformationElement:magic.transformationElement,duration}:{}),comparisonPending:Boolean(result.comparisonPending),preparationTurns:magic.turns,primordial:magic.heldPrimordial,
   foci:magic.heldFoci.map(row=>({...row})),force,reached,physicalShield:magic.physicalShield,integrity,integrityMax:integrity,
  };
 }

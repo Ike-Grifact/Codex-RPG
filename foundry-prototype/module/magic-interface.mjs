@@ -1,5 +1,6 @@
 import {activeElementChoices,activeElements,elementalMemoryCapacity,magicElementLimit,focusMatchesElement,focusManaState,manifestationsFor,manaState,planConjuration} from "./conjuration.mjs";
 import {sceneMagicConditions,environmentView} from "./magic-environment.mjs";
+import {dieSvg} from "./dice-icons.mjs";
 import {iconPath} from "./iconography.mjs";
 import {hasSkill} from "./races.mjs";
 import {bloodView} from "./blood-marks.mjs";
@@ -24,7 +25,7 @@ export function magicMemory(system,{editable=true,options={},scene,actor}={}){
 }
 
 export function magicDraftUses(options,id){
- return options.mode==="conjuracao"&&(options.magicElement===id||options.magicShield&&options.magicShieldElement===id||options.magicInvocation&&options.magicInvocationElement===id||options.magicComponents?.some(row=>row.element===id));
+ return options.mode==="conjuracao"&&(options.magicElement===id||options.magicShield&&options.magicShieldElement===id||options.magicInvocation&&options.magicInvocationElement===id||options.magicTransformation&&options.magicTransformationElement===id||options.magicComponents?.some(row=>row.element===id));
 }
 export function manifestationRows(actor,options,scene,plan,element){
  const allowed=activeElements(actor.system),limit=magicElementLimit(actor.system);
@@ -56,7 +57,7 @@ export function composerView(actor,options,scene){
      investmentOptions:select([-1,...Array.from({length:state.available+1},(_,i)=>i)],amount,n=>n<0?"Não usar":n===0?"Só fonte (0 carga)":n+" carga(s) investida(s)"),
      accelerationOptions:select(Array.from({length:Math.max(0,Math.min(amount,state.available))+1},(_,i)=>i),accelerate,String),hasInvestment:amount>0,icon:iconFor(selected?.id)};
   });
- return {...plan,available:manaState(actor.system),elements:elements.map(row=>({...row,selected:row.id===selected?.id,
+ return {...plan,hasArea:plan.components.some(c=>c.area)||plan.shield||plan.transformation&&plan.transformationElement==="sagrado",hasFocusControls:foci.length>0||plan.concentrate||plan.elements.some(e=>e!=="psiquico"),castingDieIcons:plan.castingDice.map(sides=>({sides,icon:dieSvg(sides)})),levelIcon:plan.level?iconPath("magia-grau-"+plan.level):null,available:manaState(actor.system),elements:elements.map(row=>({...row,selected:row.id===selected?.id,
    environment:environment[row.id]?.label})),
   catalog:manifestationRows(actor,options,scene,plan,selected?.id),selectedLabel:selected?.label,elementId:selected?.id,
   elementCount:plan.elements.length,elementLimit:magicElementLimit(actor.system),canAccelerate:plan.primordial<plan.primordialLimit,

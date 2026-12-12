@@ -49,7 +49,7 @@ export function planAttackImpact(target,impact,{autoLife=true}={}) {
  if(!impact.damage)return {changes,receipt};
  const elementalProtection=!physical&&armor?.system.properties?.some(value=>/resist|imun/i.test(value));
  if(impact.manualDamage||impact.special||elementalProtection||
-    impact.element==="veneno"||system.transformation?.kind==="elemental"||system.transformation?.lifePending){
+    impact.element==="veneno"||(system.concentrations??[]).some(r=>r.skill==="transformacao-elemental"&&r.state==="active")||system.transformation?.kind==="elemental"||system.transformation?.lifePending){
   return {changes,receipt:{...receipt,manual:impact.damage,complex:true}};
  }
  if(!modern&&physical&&armor?.system.category==="muito-pesado")return {changes,receipt:{...receipt,immune:true}};
