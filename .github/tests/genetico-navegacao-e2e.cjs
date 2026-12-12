@@ -83,9 +83,10 @@ const create=async page=>{
   for(const [id,family] of Object.entries(expected))
    assert(all.placements[id]===family,"Constelação incorreta: "+id+" -> "+all.placements[id]);
   const placement=await map.evaluate(root=>{
-   const boxes=Object.fromEntries([...root.querySelectorAll(".fp-gene-constellation")].map(g=>[g.dataset.geneFamily,g.querySelector("rect").getBBox().toJSON()]));
+   const bounds=el=>{const b=el.getBBox();return {x:b.x,y:b.y,width:b.width,height:b.height};};
+   const boxes=Object.fromEntries([...root.querySelectorAll(".fp-gene-constellation")].map(g=>[g.dataset.geneFamily,bounds(g.querySelector("rect"))]));
    const point=(id,family)=>{const n=root.querySelector('.fp-gene-skill[data-gene-id="'+id+'"][data-gene-family="'+family+'"] .fp-gene-dot');return {x:Number(n.getAttribute("cx")),y:Number(n.getAttribute("cy"))};};
-   const source=(id)=>root.querySelector('.fp-gene-card[data-gene-id="'+id+'"]').getBBox().toJSON();
+   const source=(id)=>bounds(root.querySelector('.fp-gene-card[data-gene-id="'+id+'"]'));
    return {boxes,knowledge:source("know:protecao"),practice:source("practice:atletismo"),top:source("attr:forca"),bottom:source("attr:vigor"),
     prov:point("provocacao-sofisticada","influencia"),mount:point("montar","influencia"),domar:point("domar-criatura-pequena","influencia"),
     saque:point("saque-rapido","armas"),golpe:point("golpe-fulminante","armas"),pug:point("pugilismo","armas"),art:point("artista-marcial","armas"),leves:point("armas-leves","armas"),pesadas:point("armas-pesadas","armas"),colossal:point("espalhar-golpe","armas")};

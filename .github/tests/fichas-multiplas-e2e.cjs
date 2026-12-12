@@ -58,7 +58,7 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   const duplicateId=await selector.inputValue();
   assert.notEqual(duplicateId,secondId);
   await selector.selectOption(firstId);
-  assert.match(await page.locator("#wizard-summary").innerText(),/12 XP/,"duplicar não altera o original");
+  assert.match(await page.locator("#wizard-summary").innerText(),/12 XP/,"importar uma cópia não altera o original");
 
   const imported={schema:"codex-html-playtest-v1",character:{
    schema:"codex-html-playtest-v1",name:"Runa importada",race:"runa_espinhos",
@@ -92,7 +92,7 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   await selector.selectOption(firstId);
   assert.match(await selector.locator('option:checked').innerText(),/Herói Humano/);
   assert.deepEqual(errors,[],"erros no console do navegador");
-  console.log("PASS jogadores: 4 raças/slots, compras independentes, duplicação, troca, recarga, importação e exclusão");
+  console.log("PASS jogadores: 4 raças/slots, compras independentes, exportação/reimportação, troca, recarga, importação e exclusão");
 
   const legacy=await browser.newContext();
   await legacy.addInitScript(({key,index})=>{
