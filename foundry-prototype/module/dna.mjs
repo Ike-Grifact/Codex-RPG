@@ -13,6 +13,7 @@ import {canUseTechnique} from "./techniques.mjs";
 import {summonPlan} from "./summon-planning.mjs";
 import {bardMasteryId,bardRepertoire} from "./bard.mjs";
 import {searchSkills, showSkill} from "./skill-catalog.mjs";
+import {DNA_FAMILIES,groupDNASkills} from "./dna-list.mjs";
 
 const ns="codex-rpg-foundry";
 const applications=new Map();
@@ -159,7 +160,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
  static DEFAULT_OPTIONS={
   classes:["codex-rpg","codex-dna"],position:{width:1040,height:780},window:{title:"Codex Genético",resizable:true},
   actions:{draftMode(_event,target){this.listMode=target.dataset.mode==="list";this.refresh();},
-   draftSource(_event,target){this.selected=target.dataset.source;this.inspectorOpen=true;this.refresh();},closeInspector(){this.inspectorOpen=false;this.refresh();},declareTechnique:CodexDNA.declareTechnique,'gene-future'(){this.showFuture=!this.showFuture;this.refresh();},consultSkill(){return openSkillDefinition(this.selected);},stage:CodexDNA.stage,buy:CodexDNA.buy,buyPackage:CodexDNA.buyPackage,refundSkill:CodexDNA.refundSkill,chooseSkill:CodexDNA.chooseSkill,adjustGrade:CodexDNA.adjustGrade,adjustXP:CodexDNA.adjustXP,complete:CodexDNA.complete,classic:CodexDNA.classic,
+   draftSource(_event,target){this.selected=target.dataset.source;this.inspectorOpen=true;this.refresh();this.revealListInspector();},closeInspector(){this.inspectorOpen=false;this.refresh();},declareTechnique:CodexDNA.declareTechnique,'gene-future'(){this.showFuture=!this.showFuture;this.refresh();},consultSkill(){return openSkillDefinition(this.selected);},stage:CodexDNA.stage,buy:CodexDNA.buy,buyPackage:CodexDNA.buyPackage,refundSkill:CodexDNA.refundSkill,chooseSkill:CodexDNA.chooseSkill,adjustGrade:CodexDNA.adjustGrade,adjustXP:CodexDNA.adjustXP,complete:CodexDNA.complete,classic:CodexDNA.classic,
    saveOrigin:CodexDNA.saveOrigin,resetRuneShield(){return this.submit({action:"resetRuneShield"});},perseverance(){return this.submit({action:"perseverance"});}}
  };
  static PARTS={body:{template:"systems/codex-rpg-foundry/templates/dna.hbs"}};
@@ -172,6 +173,8 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   this.stageName=stage;
   this.selected="attr:forca";
   this.showFuture=true;
+  this.listMode=false;
+  this.listOpenFamilies=new Set();
   this.inspectorOpen=false;
  }
  async _insertElement(element,options){
@@ -188,7 +191,10 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
  async _onRender(context,options){
   await super._onRender(context,options);
   const root=this.element.querySelector(".codex-dna-root");
+  const family=root.querySelector("[data-dna-list-family]");
+  family.insertAdjacentHTML("beforeend",Object.entries(DNA_FAMILIES).map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join(""));
   root.querySelector("[data-dna-skill-query]").addEventListener("input",()=>this.renderSkillResults(root));
+  for(const field of root.querySelectorAll("[data-dna-list-family],[data-dna-list-status]"))field.addEventListener("change",()=>this.renderSkillResults(root));
   root.addEventListener("change",async event=>{
    if(event.target.dataset.originRace!==undefined){
     const group=event.target.value;
@@ -231,7 +237,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
  bindInspector(root){
   const panel=root.querySelector("[data-dna-detail]"),handle=panel.querySelector("[data-dna-drag]");
   handle.addEventListener("pointerdown",event=>{
-   if(event.button!==0||event.target.closest("button"))return;
+   if(this.listMode||event.button!==0||event.target.closest("button"))return;
    const parent=panel.offsetParent,rect=panel.getBoundingClientRect(),bounds=parent.getBoundingClientRect();
    const x=event.clientX,y=event.clientY,left=rect.left-bounds.left,top=rect.top-bounds.top;
    handle.setPointerCapture(event.pointerId);event.preventDefault();
@@ -241,7 +247,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   });
  }
  positionInspector(panel){
-  if(panel.hidden||!panel.offsetParent)return;
+  if(this.listMode||panel.hidden||!panel.offsetParent)return;
   const parent=panel.offsetParent,map=parent.querySelector("[data-dna-map]"),start=map&&!map.hidden?map.offsetTop:0;
   const p=this.inspectorPosition??{left:parent.clientWidth-panel.offsetWidth-10,top:start+10};
   panel.style.left=Math.max(4,Math.min(p.left,parent.clientWidth-panel.offsetWidth-4))+"px";
@@ -298,6 +304,9 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   this.skillPlans=new Map(SKILLS.filter(row=>showSkill(row,system))
    .map(row=>[row.id,planSkillPackage(system,row.id,{creationPending})]));
   const nodes=graphicalNodes(system,creationPending,locked,this.skillPlans);
+  this.dnaLocked=locked;
+  root.querySelector("[data-dna-panel=map]").classList.toggle("is-list-mode",Boolean(this.listMode));
+  root.querySelector("[data-dna-list-filters]").hidden=!this.listMode;
   const lists=root.querySelector("[data-dna-draft-lists]");
   if(lists){
    lists.hidden=!this.listMode;
@@ -354,18 +363,35 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   const labels={owned:"Adquirida",available:"Disponível",potential:"Potencial",locked:"Bloqueada"};
   const families=new Map([...map.querySelectorAll(".fp-gene-constellation")].map(el=>
    [el.dataset.geneFamily,el.querySelector(".fp-gene-constellation-title")?.textContent]));
-  const items=searchSkills(query,system).map(row=>{
+  const grants=racialGrants(system);
+  const rowMarkup=(row,family)=>'<button type="button" data-action="chooseSkill" data-key="'+esc(row.id)+'" class="is-'+row.status+'"'+
+   (this.selected===row.id?' aria-current="true"':"")+'><strong>'+esc(row.name)+'</strong><small>'+
+   esc(family)+' · '+(row.granted?"Origem":labels[row.status])+' · '+(row.cost==null?"XP pendente":row.cost+" XP")+'</small></button>';
+  const rows=(this.listMode?SKILLS.filter(row=>showSkill(row,system)):searchSkills(query,system)).map(row=>{
    const node=map.querySelector('.fp-gene-skill[data-gene-id="'+CSS.escape(row.id)+'"]');
    const plan=this.skillPlans?.get(row.id);
-   const state=this.listMode?plan?.status??"locked":Object.keys(labels).find(key=>node?.classList.contains("is-"+key))??"locked";
-   const granted=racialGrants(system).includes(row.id)&&!system.skills.includes(row.id);
-   const cost=granted?0:plan?.cost??row.legacyCost??row.cost;
-   const family=families.get(node?.dataset.geneFamily)??(this.listMode?"Perícia":"Outras Perícias");
-   return '<button type="button" data-action="chooseSkill" data-key="'+esc(row.id)+'" class="is-'+state+'"'+
-    (this.selected===row.id?' aria-current="true"':"")+'><strong>'+esc(skillNameFor(system,row))+'</strong><small>'+
-    esc(family)+' · '+(granted?"Origem":labels[state])+' · '+(cost==null?"XP pendente":cost+" XP")+'</small></button>';
+   const status=this.listMode?(this.dnaLocked&&plan?.status!=="owned"?"locked":plan?.status??"locked"):Object.keys(labels).find(key=>node?.classList.contains("is-"+key))??"locked";
+   const granted=grants.includes(row.id)&&!system.skills.includes(row.id);
+   return {id:row.id,name:skillNameFor(system,row),originalName:row.name,family:row.family,status,granted,cost:granted?0:plan?.cost??row.legacyCost??row.cost,mapFamily:families.get(node?.dataset.geneFamily)??DNA_FAMILIES[row.family]??"Outras Perícias"};
   });
-  results.innerHTML=items.length?items.join(""):'<p role="status">Nenhuma Perícia corresponde à busca.</p>';
+  if(!this.listMode){
+   results.innerHTML=rows.length?rows.map(row=>rowMarkup(row,row.mapFamily)).join(""):'<p role="status">Nenhuma Perícia corresponde à busca.</p>';
+   return;
+  }
+  const family=root.querySelector("[data-dna-list-family]").value,status=root.querySelector("[data-dna-list-status]").value;
+  const grouped=groupDNASkills(rows,{query,family,status});
+  const count=grouped.reduce((sum,g)=>sum+g.rows.length,0);
+  results.innerHTML='<p class="codex-dna-list-count" role="status">'+count+' Perícias</p>'+grouped.map(g=>
+   '<details class="codex-dna-family" data-list-family="'+esc(g.id)+'"'+(query||family||this.listOpenFamilies.has(g.id)||g.rows.some(row=>row.id===this.selected)?' open':'')+'><summary>'+esc(g.label)+' <small>('+g.rows.length+')</small></summary><div class="codex-dna-family-rows">'+g.rows.map(row=>rowMarkup(row,g.label)).join("")+'</div></details>').join("")+(count?"":'<p>Nenhuma Perícia corresponde aos filtros.</p>');
+  for(const detail of results.querySelectorAll("[data-list-family]"))detail.addEventListener("toggle",()=>{
+   if(detail.open)this.listOpenFamilies.add(detail.dataset.listFamily);else this.listOpenFamilies.delete(detail.dataset.listFamily);
+  });
+ }
+ revealListInspector(){
+  if(!this.listMode)return;
+  const detail=this.element?.querySelector("[data-dna-detail]");
+  detail?.scrollIntoView({block:"nearest"});
+  detail?.querySelector('[data-action="closeInspector"]')?.focus({preventScroll:true});
  }
  static chooseSkill(_event,target){
   this.selected=target.dataset.key;this.inspectorOpen=true;
@@ -373,7 +399,7 @@ export class CodexDNA extends foundry.applications.api.HandlebarsApplicationMixi
   if(selected?.status==="locked")this.showFuture=true;
   this.refresh();
   const map=this.element.querySelector("[data-dna-map]");
-  if(this.listMode)return;
+  if(this.listMode){this.revealListInspector();return;}
   window.CodexGeneGraph.reveal?.(map,this.selected);
   map.querySelector('.fp-gene-skill[data-gene-id="'+CSS.escape(this.selected)+'"]')?.focus({preventScroll:true});
  }

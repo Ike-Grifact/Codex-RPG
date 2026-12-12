@@ -37,7 +37,7 @@ export function focusMana(item){
  return {max,available:Math.min(max,item?.system.focusCharges??max)};
 }
 export function spellPlan(actor,input){
- if(input.magicComposer===true||input.magicShield||input.magicInvocation||input.magicComponents?.some?.(row=>row?.id)){
+ if(input.magicComposer===true||input.magicShield||input.magicInvocation||input.magicTransformation||input.magicComponents?.some?.(row=>row?.id)){
   const plan=planConjuration(actor,input);
   if(plan.errors.length)throw Error(plan.errors[0]);
   return plan;

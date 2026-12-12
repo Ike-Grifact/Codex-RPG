@@ -1,3 +1,4 @@
+import {druidWeight} from "./druidic-core.mjs";
 import {skillDetails} from "./advancement.mjs";
 import {equippedDie, equipmentHands} from "./equipment-logic.mjs";
 import {affinity, SITUATIONS} from "./rules.mjs";
@@ -79,7 +80,9 @@ function naturalAffinity(item,target){
 
 function attackCondition(system,item,target,trained,{situation,thrown,useAffinity}){
  const base=SITUATIONS[situation]||SITUATIONS.neutral;
- const natural=useAffinity?naturalAffinity(item,target):{delta:0,reason:"Afinidade decidida pelo Narrador."};
+ const formWeight=!item&&druidWeight(system);
+ const targetWeight=target?.armorCategory==="muito-pesado"?"pesado":validCategory(target?.armorCategory);
+ const natural=!useAffinity?{delta:0,reason:"Afinidade decidida pelo Narrador."}:formWeight&&standardDice[targetWeight]?{delta:affinity(formWeight,targetWeight),reason:"Afinidade do ataque natural da forma."}:naturalAffinity(item,target);
  const ignored=natural.delta<0&&trained;
  const delta=ignored?0:natural.delta;
  const melee=item?.system.kind==="weapon"&&!thrown&&!projectileFamily(item)&&
@@ -105,6 +108,7 @@ function weaponProperties(item,thrown){
 /** Snapshot used unchanged between the GM's preparation and adjudication. */
 export function martialPlan(actor,item,target,{situation="neutral",characteristic="",thrown=false,useAffinity=true}={}){
  const system=actor.system,errors=[];
+ if(druidWeight(system)&&item)errors.push("A forma animal utiliza ataques naturais, sem arma equipada.");
  const id=weaponTraining(item,thrown),trained=Boolean(id&&canUseTechnique(system,id));
  const baseDie=physicalWeapon(item)?Number(item.system.die)||standardDice[validCategory(item.system.category)]||0:0;
  const heavyFirearm=item?.system.kind==="firearm"&&item.system.grade>=4;
@@ -124,7 +128,7 @@ export function martialPlan(actor,item,target,{situation="neutral",characteristi
  const hitCost=primary&&thrown?Number(!mastery):0;
  return {
   die:eligible?(trained?baseDie:untrainedDice[baseDie]??0):0,
-  weight:item?.system.category??"",trained,skill:id,mastery,characteristics,errors,
+  weight:druidWeight(system)||item?.system.category||"",trained,skill:id,mastery,characteristics,errors,
   condition:attackCondition(system,eligible?item:null,target,trained,{situation,thrown,useAffinity}),
   declaration:{weaponId:eligible?item.id:"",primary,prepaidCost:primary&&!thrown?Number(!mastery):0,
    hitCost,mastery,candidates:canDeclare?candidates:[],passives:passive,projectileFamily:eligible?projectileFamily(item):""},

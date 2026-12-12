@@ -32,11 +32,6 @@
     <button type="button" data-action="stage" data-stage="development">Desenvolvimento</button>
     <button type="button" data-action="stage" data-stage="map">Codex Genético</button>
   </nav>
-  {{else}}
-  <nav class="codex-dna-stages" aria-label="Forma de distribuir XP">
-    <button type="button" data-action="draftMode" data-mode="map" aria-pressed="true">Codex Genético</button>
-    <button type="button" data-action="draftMode" data-mode="list" aria-pressed="false">Listas</button>
-  </nav>
   {{/unless}}
   <p class="codex-dna-note" data-dna-status role="status" hidden>Aguardando autorização do Narrador.</p>
   {{#unless draftBuilder}}
@@ -53,11 +48,19 @@
   </section>
   {{/unless}}
   <section data-dna-panel="map" class="codex-dna-workspace">
+    <nav class="codex-dna-stages codex-dna-mode" aria-label="Visualização do Codex Genético">
+      <button type="button" data-action="draftMode" data-mode="map" aria-pressed="true">Mapa</button>
+      <button type="button" data-action="draftMode" data-mode="list" aria-pressed="false">Lista</button>
+    </nav>
     <section class="codex-dna-search">
       <input type="search" data-dna-skill-query placeholder="Buscar Perícia..." aria-label="Buscar Perícia" autocomplete="off">
+      <div class="codex-dna-list-filters" data-dna-list-filters hidden>
+        <label>Família<select data-dna-list-family><option value="">Todas</option></select></label>
+        <label>Estado<select data-dna-list-status><option value="">Todos</option><option value="owned">Adquiridas</option><option value="available">Disponíveis</option><option value="potential">Potenciais</option><option value="locked">Bloqueadas</option></select></label>
+      </div>
       <div data-dna-skill-results hidden></div>
     </section>
-    {{#if draftBuilder}}<div class="codex-dna-draft-lists" data-dna-draft-lists hidden></div>{{/if}}
+    <div class="codex-dna-draft-lists" data-dna-draft-lists hidden></div>
     <div class="codex-dna-map" data-dna-map tabindex="0" aria-label="Mapa genético interativo"></div>
     <aside class="codex-dna-detail" data-dna-detail role="dialog" aria-label="Detalhes do Codex Genético" hidden><header class="codex-dna-inspector-head" data-dna-drag><strong>Detalhes do Codex</strong><button type="button" data-action="closeInspector" aria-label="Fechar detalhes">×</button></header><div data-dna-inspector-body class="codex-dna-inspector-body" aria-live="polite"></div></aside>
   </section>

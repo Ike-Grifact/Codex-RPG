@@ -1,3 +1,4 @@
+import {isGiant} from "./druidic-core.mjs";
 import {ATTRIBUTES,GROUPS,attributesOnly,isDiscipline,sourcePairError,mayComplement,disciplineNeedsAttribute} from "./rules.mjs";
 import {equippedDie} from "./equipment-logic.mjs";
 import {preferredQuickAttribute} from "./equipment-workflow.mjs";
@@ -9,7 +10,7 @@ export const sameSource=(a,b)=>!!a&&!!b&&a.group===b.group&&a.key===b.key;
 
 export function prepareCombatAction(actor,action,previous={},equipmentId=""){
  const system=actor.system;
- if(action==="spell"&&(attributesOnly(system)||!availableElements(system).length)){
+ if(action==="spell"&&(attributesOnly(system)&&!isGiant(system)||!availableElements(system).length)){
   throw Error("Conjurar exige uma habilitação elemental ou Domínio Mágico.");
  }
  const mode=action==="spell"?"conjuracao":"armas";
@@ -18,7 +19,7 @@ export function prepareCombatAction(actor,action,previous={},equipmentId=""){
   const valid=action==="spell"?compatibleFoci(actor,focusElement(item)).some(focus=>focus.id===equipmentId):equippedDie(actor,item,mode);
   if(!valid)throw Error("Confira o equipamento e sua habilitação.");
  }
- if(attributesOnly(system)){
+ if(attributesOnly(system)&&!(action==="spell"&&isGiant(system))){
   const keys=[...ATTRIBUTES].sort(([a],[b])=>(system.attributes?.[b]??0)-(system.attributes?.[a]??0)).map(([key])=>key);
   const chosen=[previous.base,previous.second].filter(source=>source?.group==="attribute").map(source=>source.key);
   const [first,second]=[...new Set([...chosen,...keys])];

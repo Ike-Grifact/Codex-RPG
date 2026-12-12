@@ -133,7 +133,9 @@ test("Elevação reservada no início, sem débito duplicado, sem limite por rod
   assert.equal(actor.system.courage,8);
   await enqueueRoll(actor,user,{id:flags.pendingRoll.id,action:"discard"},deps);
   assert.equal(actor.system.courage,9);
-  assert.equal(messages.size,2,"Somente a rolagem finalizada gera mensagens");
+  assert.equal(messages.size,4,"Uma rolagem finalizada (pública e auditoria) e dois descartes");
+  assert.equal(messages.get(second.id).data.flags[NS].discardedRollId,second.id);
+  assert.equal(messages.get(second.id).data.flags[NS].dice,undefined);
   assert.ok((await enqueueRoll(actor,user,{...start,options:{}},deps)).started);
   assert.equal(actor.system.courage,9,"Rolagem sem elevação não paga este custo");
   await enqueueRoll(actor,user,{id:flags.pendingRoll.id,action:"discard"},deps);

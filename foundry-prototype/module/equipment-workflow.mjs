@@ -46,6 +46,21 @@ export function grantVTPlan(actor,{id,resource,quantity}){
  return items;
 }
 
+export function reduceVTPlan(actor,{id,quantity}){
+ if(!validOperationId(id)||!Number.isSafeInteger(quantity)||quantity<1)
+  throw Error("Informe uma quantidade inteira positiva de VT.");
+ const balance=walletValue(actor);
+ if(quantity>balance)throw Error("Saldo insuficiente: a ficha possui "+balance+" VT.");
+ const items=[...actor.items].map(item=>item.toObject());
+ let due=quantity;
+ for(const item of [...items.filter(isSeal),...items.filter(isTradeResource)]){
+  const used=Math.min(item.system.quantity,due);
+  item.system.quantity-=used;due-=used;
+ }
+ if(due)throw Error("Saldo inconsistente; desconto cancelado.");
+ return items;
+}
+
 export function purchasePlan(actor,request){
  return purchaseQuote(actor.system,[...actor.items].map(item=>item.toObject()),request);
 }

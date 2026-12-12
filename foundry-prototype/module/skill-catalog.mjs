@@ -1766,7 +1766,7 @@ export const SKILLS=[
   {
     "id": "agua",
     "name": "Perícia em Elemento Água",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Dano convencional, Nv. 2 Congelar, Nv. 2 Descongelar, Nv. 3 Cortar, Nv. 3 Derrubar, Nv. 4 Perfurar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+    "detail": "Nv. 1 dano convencional; 2 Congelar ou Descongelar; 3 Cortar (Sangrando) ou Derrubar; 4 Perfurar.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1788,10 +1788,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Dano convencional, Nv. 2 Congelar, Nv. 2 Descongelar, Nv. 3 Cortar, Nv. 3 Derrubar, Nv. 4 Perfurar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "description": "Nv. 1 dano convencional; 2 Congelar ou Descongelar; 3 Cortar (Sangrando) ou Derrubar; 4 Perfurar.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Dano convencional, Nv. 2 Congelar, Nv. 2 Descongelar, Nv. 3 Cortar, Nv. 3 Derrubar, Nv. 4 Perfurar. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "conditions": "Nv. 1 dano convencional; 2 Congelar ou Descongelar; 3 Cortar (Sangrando) ou Derrubar; 4 Perfurar.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -1800,7 +1800,7 @@ export const SKILLS=[
   {
     "id": "vento",
     "name": "Perícia em Elemento Ar",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Disparo de Vácuo, Nv. 2 Elevação, Nv. 3 Rajada Direcionada, Nv. 4 Tornado. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+    "detail": "Nv. 1 Disparo de Vácuo; 2 Elevação: Levanta um corpo Médio; cada E excedente sobre T aumenta a altura em metros. Acima de 4 m, alvo pode testar para reduzir dano de queda. Base e procedimento exatos em revisão. Nv. 3 Rajada Direcionada; 4 Tornado.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1822,10 +1822,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Disparo de Vácuo, Nv. 2 Elevação, Nv. 3 Rajada Direcionada, Nv. 4 Tornado. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "description": "Nv. 1 Disparo de Vácuo; 2 Elevação: Levanta um corpo Médio; cada E excedente sobre T aumenta a altura em metros. Acima de 4 m, alvo pode testar para reduzir dano de queda. Base e procedimento exatos em revisão. Nv. 3 Rajada Direcionada; 4 Tornado.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Disparo de Vácuo, Nv. 2 Elevação, Nv. 3 Rajada Direcionada, Nv. 4 Tornado. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "conditions": "Nv. 1 Disparo de Vácuo; 2 Elevação: Levanta um corpo Médio; cada E excedente sobre T aumenta a altura em metros. Acima de 4 m, alvo pode testar para reduzir dano de queda. Base e procedimento exatos em revisão. Nv. 3 Rajada Direcionada; 4 Tornado.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -1834,7 +1834,7 @@ export const SKILLS=[
   {
     "id": "terra",
     "name": "Perícia em Elemento Terra",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Prender, Nv. 1 Derrubar, Nv. 2 Cravar, Nv. 2 Deslocar, Nv. 2 Ruptura, Nv. 3 Sentido Sísmico. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+    "detail": "Nv. 1 Manipulação Sísmica; 2 Prender, Derrubar, Cravar, Deslocar, Ruptura ou Moldar; 3 Sentido Sísmico. Resolução específica manual.",
     "cost": 1,
     "legacy": false,
     "family": "artesao",
@@ -1855,10 +1855,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Prender, Nv. 1 Derrubar, Nv. 2 Cravar, Nv. 2 Deslocar, Nv. 2 Ruptura, Nv. 3 Sentido Sísmico. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "description": "Nv. 1 Manipulação Sísmica; 2 Prender, Derrubar, Cravar, Deslocar, Ruptura ou Moldar; 3 Sentido Sísmico. Resolução específica manual.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Prender, Nv. 1 Derrubar, Nv. 2 Cravar, Nv. 2 Deslocar, Nv. 2 Ruptura, Nv. 3 Sentido Sísmico. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "conditions": "Nv. 1 Manipulação Sísmica; 2 Prender, Derrubar, Cravar, Deslocar, Ruptura ou Moldar; 3 Sentido Sísmico. Resolução específica manual.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -1867,7 +1867,7 @@ export const SKILLS=[
   {
     "id": "sagrado",
     "name": "Perícia em Elemento Sagrado",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Converter Temor, Nv. 2 Recuperar Coragem, Nv. 3 Bênção. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+    "detail": "Nv. 1 Apaziguar Temor; 2 Conversão Sagrada; 3 Bênção (Influência, 1 Coragem, elevação só nas rolagens e recuperação de Coragem).",
     "cost": 2,
     "legacy": false,
     "family": "artesao",
@@ -1888,10 +1888,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Converter Temor, Nv. 2 Recuperar Coragem, Nv. 3 Bênção. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "description": "Nv. 1 Apaziguar Temor; 2 Conversão Sagrada; 3 Bênção (Influência, 1 Coragem, elevação só nas rolagens e recuperação de Coragem).",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Converter Temor, Nv. 2 Recuperar Coragem, Nv. 3 Bênção. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão.",
+        "conditions": "Nv. 1 Apaziguar Temor; 2 Conversão Sagrada; 3 Bênção (Influência, 1 Coragem, elevação só nas rolagens e recuperação de Coragem).",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -1934,7 +1934,7 @@ export const SKILLS=[
   {
     "id": "sangue",
     "name": "Perícia em Elemento Sangue",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
+    "detail": "Hemomancia passiva: marcas em Mana Primordial ou elemental. Nv. 1 Seta de Sangue; 2 Explosão de Coágulos; 3 Hemorragia Traumática; 4 Fio de Sangue (Influência). Resolução específica manual.",
     "cost": 2,
     "legacy": false,
     "family": "artesao",
@@ -1956,10 +1956,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
+        "description": "Hemomancia passiva: marcas em Mana Primordial ou elemental. Nv. 1 Seta de Sangue; 2 Explosão de Coágulos; 3 Hemorragia Traumática; 4 Fio de Sangue (Influência). Resolução específica manual.",
         "kind": "ativo ou narrativo",
         "activation": "1 Vida própria OU 3 Sangues de inimigos · 1 uso/turno",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Catalisador, Nv. 2 Coagulação, Nv. 3 Hemomancia, Nv. 3 Colapso Sanguíneo, Nv. 4 Marionete. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Hemomancia exige alvo Sangrando e causa dano direto à Vida, sem afetar Integridade ou gerar marcas. Parâmetros adicionais de controle permanecem em revisão. Três marcas elegíveis podem ser convertidas em 1 Mana Primordial, nunca inversamente. A Transfusão Sanguinária usa a mesma reserva. A escala específica de Hemomancia deve ser confirmada no rework; não aplicar automaticamente a escala convencional.",
+        "conditions": "Hemomancia passiva: marcas em Mana Primordial ou elemental. Nv. 1 Seta de Sangue; 2 Explosão de Coágulos; 3 Hemorragia Traumática; 4 Fio de Sangue (Influência). Resolução específica manual.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -1968,7 +1968,7 @@ export const SKILLS=[
   {
     "id": "trevas",
     "name": "Perícia em Elemento Trevas",
-    "detail": "Quando estiver ativo, este elemento habilita Nv. 1 Ocultação, Nv. 2 Amplificação Sinistra, Nv. 3 Divisão das Sombras, Nv. 4 Aflição. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Ocultação sustentada converte 1 Êxito do atacante em 1 Temor e concede +1 Êxito em Furtividade.",
+    "detail": "Nv. 1 Penumbra; 2 Assombrar; 3 Amplificação Sinistra; 4 Divisão das Sombras; 5 Aflição (Influência). Toda manifestação ofensiva causa dano normal no acerto. Escudo em área de Penumbra permite teste de Furtividade mágica; não há ocultação automática.",
     "cost": 3,
     "legacy": false,
     "family": "artesao",
@@ -1990,10 +1990,10 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Quando estiver ativo, este elemento habilita Nv. 1 Ocultação, Nv. 2 Amplificação Sinistra, Nv. 3 Divisão das Sombras, Nv. 4 Aflição. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Ocultação sustentada converte 1 Êxito do atacante em 1 Temor e concede +1 Êxito em Furtividade.",
+        "description": "Nv. 1 Penumbra; 2 Assombrar; 3 Amplificação Sinistra; 4 Divisão das Sombras; 5 Aflição (Influência). Toda manifestação ofensiva causa dano normal no acerto. Escudo em área de Penumbra permite teste de Furtividade mágica; não há ocultação automática.",
         "kind": "ativo ou narrativo",
         "activation": "G1/G2: ativação-base gratuita; G3: +1 Coragem quando habilitado",
-        "conditions": "Quando estiver ativo, este elemento habilita Nv. 1 Ocultação, Nv. 2 Amplificação Sinistra, Nv. 3 Divisão das Sombras, Nv. 4 Aflição. A preparação, os custos e a fonte elemental seguem a composição. O Narrador resolve efeitos e valores específicos em revisão. Ocultação sustentada converte 1 Êxito do atacante em 1 Temor e concede +1 Êxito em Furtividade.",
+        "conditions": "Nv. 1 Penumbra; 2 Assombrar; 3 Amplificação Sinistra; 4 Divisão das Sombras; 5 Aflição (Influência). Toda manifestação ofensiva causa dano normal no acerto. Escudo em área de Penumbra permite teste de Furtividade mágica; não há ocultação automática.",
         "source": "10ffc911ad8772d07dc07515587ae281762b44eb",
         "automation": "manual"
       }
@@ -3919,7 +3919,7 @@ export const SKILLS=[
   {
     "id": "pericia-druidica",
     "name": "Perícia Druídica",
-    "detail": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+    "detail": "Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.",
     "cost": 1,
     "legacy": false,
     "family": "conjuracao",
@@ -3940,10 +3940,42 @@ export const SKILLS=[
     "automation": "manual",
     "effects": [
       {
-        "description": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+        "description": "Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.",
         "kind": "ativo ou narrativo",
-        "activation": "Pequena: 0 Coragem; Média e Grande: 1 Coragem",
-        "conditions": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+        "activation": "Mana sustentada, Coragem e cargas por porte",
+        "conditions": "Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.",
+        "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+        "automation": "manual"
+      }
+    ]
+  },
+  {
+    "id": "maestria-druidica",
+    "name": "Maestria Druídica",
+    "detail": "Gigante: 2 Manas Primordiais sustentadas + 1 Coragem + 3 cargas de foco Grande de Terra. Eleva dois Atributos distintos em 4 Graus cada, modifica dados, Vida e DE; combina até 3 Atributos em ações físicas. Corpo é fonte elemental natural para conjuração até Nv. 2 de elementos dominados, sem foco nem custo-base de ausência de fonte; preserve custos próprios, inclusive Psique. Sem armadura; qualquer Temor residual encerra a forma após a ação.",
+    "cost": 1,
+    "legacy": false,
+    "family": "conjuracao",
+    "requirements": [
+      [
+        "s:pericia-druidica",
+        "a:inteligencia:6",
+        "k:astronomia:2"
+      ]
+    ],
+    "state": "DEFINIDO",
+    "source": "Decisão autoral 12/12/2026",
+    "sourceCommit": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
+    "grades": [
+      4
+    ],
+    "automation": "manual",
+    "effects": [
+      {
+        "description": "Gigante: 2 Manas Primordiais sustentadas + 1 Coragem + 3 cargas de foco Grande de Terra. Eleva dois Atributos distintos em 4 Graus cada, modifica dados, Vida e DE; combina até 3 Atributos em ações físicas. Corpo é fonte elemental natural para conjuração até Nv. 2 de elementos dominados, sem foco nem custo-base de ausência de fonte; preserve custos próprios, inclusive Psique. Sem armadura; qualquer Temor residual encerra a forma após a ação.",
+        "kind": "ativo ou narrativo",
+        "activation": "2 Mana sustentadas + 1 Coragem + 3 cargas Terra",
+        "conditions": "Gigante: 2 Manas Primordiais sustentadas + 1 Coragem + 3 cargas de foco Grande de Terra. Eleva dois Atributos distintos em 4 Graus cada, modifica dados, Vida e DE; combina até 3 Atributos em ações físicas. Corpo é fonte elemental natural para conjuração até Nv. 2 de elementos dominados, sem foco nem custo-base de ausência de fonte; preserve custos próprios, inclusive Psique. Sem armadura; qualquer Temor residual encerra a forma após a ação.",
         "source": "d2d20f916b4505cca6d66ec43a7bf3bf1f92baa2",
         "automation": "manual"
       }

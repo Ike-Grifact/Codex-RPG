@@ -1,3 +1,4 @@
+import {druidWeight} from "./druidic-core.mjs";
 import {defenseDE, dodgeDE,equippedArmor} from "./equipment-logic.mjs";
 import {concentrationDefense} from "./conjuration.mjs";
 import {isRuna} from "./races.mjs";
@@ -15,6 +16,7 @@ export function lookupTarget(game, user, sceneId, targetIds = [], dodges = false
   if (!targetIds.length) return null;
   const scene = game.scenes.get(sceneId);
   const token = scene?.tokens.get(targetIds[0]);
+  if(token?.getFlag?.(namespace,"concentrationMarker"))throw Error("Marcador de concentração: resolva a Integridade na ficha do conjurador, não pela DE.");
   const actor = token?.actor;
   if (!actor?.system.attributes || (!user.isGM && (token.hidden || user.viewedScene !== sceneId))) {
     throw Error("Alvo indisponível. Selecione outro Token no mapa.");
@@ -26,7 +28,7 @@ export function lookupTarget(game, user, sceneId, targetIds = [], dodges = false
     de: dodges ? dodgeDE(actor) : defenseDE(actor),
     concealed:concentrationDefense(actor.system,{e:1,p:0}).converted===1,
     publicDefense: !token.hidden && Number(actor.ownership?.default ?? 0) >= 2,
-    armorCategory: actor.system.monsterRules||actor.system.animalRules?"":isRuna(actor.system)?"pesado":equippedArmor(actor)?.system.category??"",
+    armorCategory: druidWeight(actor.system)??(actor.system.monsterRules||actor.system.animalRules?"":isRuna(actor.system)?"pesado":equippedArmor(actor)?.system.category??""),
     canInspect: user.isGM || actor.testUserPermission(user, "OBSERVER"),
   };
 }
