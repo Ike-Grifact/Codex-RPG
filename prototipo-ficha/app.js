@@ -827,14 +827,27 @@ const SKILL_AFFINITY={
   "practice:armas_conjuracao",
   "attr:inteligencia"
  ],
- "terra": ["Move rochas, modifica terreno, desloca 1 m em qualquer direção ou arremessa uma rocha Média.","Restringe movimento pelo terreno.","Aplica Caído.","Aplica Cravar.","Desloca pelo terreno.","E+T como dano à Integridade, sem ignorar armadura.","Sustenta estrutura de 1 m de altura e 40 cm de largura e comprimento; divide em partes, cria pilares, cobertura, escalada, projeção ou enterra.","Detecta vibrações em 18 × 18 m."],
- "sagrado": ["+1A na próxima rolagem do beneficiado.","Converte 1T em 1E de um aliado próximo ao atacar um inimigo próximo dele, ou de um aliado próximo do conjurador.","Eleva Influência em vez de Inteligência na conjuração; custa 1 Coragem, recupera Coragem e eleva um Atributo nas rolagens, sem alterar DE ou Vida."],
+ "terra": [
+  "practice:armas_conjuracao",
+  "attr:inteligencia",
+  "know:engenharia"
+ ],
+ "sagrado": [
+  "practice:armas_conjuracao",
+  "attr:inteligencia",
+  "know:medicina"
+ ],
  "veneno": [
   "practice:armas_conjuracao",
   "know:alquimia"
  ],
- "sangue": ["Causa dano à Integridade da armadura; se o alvo estiver Sangrando, impede recuperação de Mana Primordial por uma rodada.","Em um alvo Sangrando, causa dano à Integridade e à Vida pelo sangue escorrido.","Causa Trauma e dano direto à Vida de alvo Sangrando.","Eleva Influência em vez de Inteligência na conjuração; controla fisicamente criatura Sangrando, forçando uma rolagem escolhida, por uma rodada."],
- "trevas": ["−1A na próxima ação ou ataque do alvo; não é Desvantagem.","Converte 1E do atacante em 1T.","+1T antes da DE.","+2T e dois alvos; substitui Amplificação Sinistra.","Eleva Influência em vez de Inteligência na conjuração; reduz um Atributo do alvo em E−T Graus positivos por uma rodada."],
+ "sangue": [
+  "practice:armas_conjuracao",
+  "know:medicina"
+ ],
+ "trevas": [
+  "practice:armas_conjuracao"
+ ],
  "criar-veneno": [
   "know:alquimia",
   "know:medicina"
@@ -3717,36 +3730,14 @@ const MAGIC_MANIFESTATION_EFFECTS={
   "Derrubar aplica Caído.",
   "Aplicar perfuração."
  ],
- "terra": [
-  "Restringir pelo terreno ou derrubar.",
-  "Restringir pelo terreno ou derrubar.",
-  "Cravar, deslocar ou ampliar dano à Integridade.",
-  "Cravar, deslocar ou ampliar dano à Integridade.",
-  "Cravar, deslocar ou ampliar dano à Integridade.",
-  "Perceber vibrações do terreno."
- ],
+ "terra": ["Move rochas, modifica terreno, desloca 1 m em qualquer direção ou arremessa uma rocha Média.","Restringe movimento pelo terreno.","Aplica Caído.","Aplica Cravar.","Desloca pelo terreno.","E+T como dano à Integridade, sem ignorar armadura.","Sustenta estrutura de 1 m de altura e 40 cm de largura e comprimento; divide em partes, cria pilares, cobertura, escalada, projeção ou enterra.","Detecta vibrações em 18 × 18 m."],
  "veneno": [
   "Manipular substância venenosa disponível.",
   "Alterar propriedades do veneno; parâmetros em revisão."
  ],
- "sagrado": [
-  "Converter 1 Temor em 1 Êxito.",
-  "Auxiliar recuperação de Coragem.",
-  "Elevar Atributos."
- ],
- "trevas": [
-  "Ao ser atacado, converta 1 Êxito do atacante em 1 Temor (−1E, +1T). Vantagem Absoluta (+1E) nas rolagens de Furtividade.",
-  "+1T antes da DE.",
-  "+2T e dois alvos.",
-  "Reduzir Atributos."
- ],
- "sangue": [
-  "Elevar outra magia ou atrasar em 1 turno a conjuração de alvo Sangrando ao superar sua DE base.",
-  "Interromper Sangrando, sem recuperar Vida ou tratar Trauma.",
-  "Dano direto reduzido à Vida de alvo Sangrando; não afeta Integridade nem gera marcas.",
-  "Acrescentar Trauma à perda efetiva de Vida da manifestação associada.",
-  "Controlar fisicamente criatura Sangrando, usando sua ficha para executar uma ação física."
- ]
+ "sagrado": ["+1A na próxima rolagem do beneficiado.","Converte 1T em 1E de um aliado próximo ao atacar um inimigo próximo dele, ou de um aliado próximo do conjurador.","Eleva Influência em vez de Inteligência na conjuração; custa 1 Coragem, recupera Coragem e eleva um Atributo nas rolagens, sem alterar DE ou Vida."],
+ "trevas": ["−1A na próxima ação ou ataque do alvo; não é Desvantagem.","Converte 1E do atacante em 1T.","+1T antes da DE.","+2T e dois alvos; substitui Amplificação Sinistra.","Eleva Influência em vez de Inteligência na conjuração; reduz um Atributo do alvo em E−T Graus positivos por uma rodada."],
+ "sangue": ["Causa dano à Integridade da armadura; se o alvo estiver Sangrando, impede recuperação de Mana Primordial por uma rodada.","Em um alvo Sangrando, causa dano à Integridade e à Vida pelo sangue escorrido.","Causa Trauma e dano direto à Vida de alvo Sangrando.","Eleva Influência em vez de Inteligência na conjuração; controla fisicamente criatura Sangrando, forçando uma rolagem escolhida, por uma rodada."]
 };
 function focusCapacity(item){return item.category==="pesado"||item.weight==="alto"?3:item.category==="medio"||item.weight==="medio"?2:1;}
 function concentrationRows(s=state){return Array.isArray(s.concentrations)?s.concentrations:[];}
