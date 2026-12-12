@@ -2370,6 +2370,8 @@ function activeEffect(k,s=state){if(NPC_MODE)return 0;if(s.race==="runa_espinhos
 const DRUID_FORMS={pequena:{count:0,bonus:0,mana:1,courage:0,charges:0},media:{count:1,bonus:2,mana:1,courage:1,charges:0},grande:{count:2,bonus:3,mana:1,courage:1,charges:3},gigante:{count:2,bonus:4,mana:2,courage:1,charges:3}};
 function druidBonus(id,s=state){const f=s.transformation;return f?.kind==="animal"&&f.version===2&&f.attributes?.includes(id)?DRUID_FORMS[f.size]?.bonus||0:0;}
 function druidActive(s=state){return s.transformation?.kind==="animal"&&s.transformation.version===2;}
+const DRUID_WEIGHTS=Object.freeze({pequena:"leve",media:"medio",grande:"pesado",gigante:"pesado"});
+function druidWeight(s=state){return druidActive(s)?DRUID_WEIGHTS[s.transformation.size]??null:null;}
 function druidGiant(s=state){return druidActive(s)&&s.transformation.size==="gigante";}
 function druidForms(s=state){if(NPC_MODE||!["pericia-druidica","criar-item-foco-magia","terra"].every(id=>ownsSkill(id,s)))return [];return ["pequena","media","grande",...(ownsSkill("maestria-druidica",s)&&s.attributes.inteligencia>=6&&s.knowledges.astronomia>=2?["gigante"]:[])];}
 function druidRevert(s=state){if(!druidActive(s))return;const bonus=s.transformation.lifeBonus||0;s.transformation=null;s.life=clamp(s.life-bonus,0,maxLife(s));s.concentrations=concentrationRows(s).filter(r=>r.id!=="druidic-form");if(s===state)draft=freshDraft();}
@@ -3337,7 +3339,7 @@ function itemLoad(it){
 function loadUsed(){return state.items.reduce((n,it)=>n+itemLoad(it),0)+resourceWeight(); /* Recursos de troca também ocupam Carga. */}
 function loadPercent(){return 100*loadUsed()/Math.max(1,capacity());}
 function loadStatus(p){return p>=100?"Sobrecarga":"Dentro da capacidade";}
-function balance(){if(NPC_MODE)return "Pendente";if(state.race==="runa_espinhos")return "Pesado";const armor=equippedArmor();return armor?({muito_leve:"Leve (legado)",leve:"Leve",medio:"Médio",alto:"Pesado",extremo:"Muito Pesado"}[armor.weight]||"Pendente"):"Sem armadura";}
+function balance(){if(druidWeight())return ({leve:"Leve",medio:"Médio",pesado:"Pesado"})[druidWeight()];if(NPC_MODE)return "Pendente";if(state.race==="runa_espinhos")return "Pesado";const armor=equippedArmor();return armor?({muito_leve:"Leve (legado)",leve:"Leve",medio:"Médio",alto:"Pesado",extremo:"Muito Pesado"}[armor.weight]||"Pendente"):"Sem armadura";}
 // A prévia subtrai o peso dos recursos de troca realmente gastos na compra.
 function purchaseLoadPreview(entry,price){
  const current=loadUsed(),added=entry.externalPurchase?0:catalogPurchaseRows(entry).reduce((n,row)=>n+itemLoad(normalizedCatalogItem(row.ammoRole==="supply"?{...row,ammoMix:{[ammoTypesFor(row.ammoFamily)[0]]:20}}:row)),0);
@@ -4621,7 +4623,7 @@ function renderOwnedPanel(){
  }
  renderMagicActions();
  // Armamento e composição elemental compartilham a zona; focos são selecionados na composição.
- const weapons=state.items.filter(it=>it.equipped&&["arma","escudo"].includes(it.type));
+ const weapons=druidActive()?[]:state.items.filter(it=>it.equipped&&["arma","escudo"].includes(it.type));
  $("equipped-shortcuts").innerHTML=weapons.length?(!NPC_MODE?'<div class="fp-rpg-weapon-head"><span>Arma / proteção</span><span>Alcance</span><span>Dado</span><span>Peso</span><span>Características</span></div>':"")+weapons.map(it=>{
   const shield=it.type==="escudo",kind=shield?"shield":"weapon",dice=shield?[]:combatItem(it,"armas");
   const chosen=preferredQuickAttribute(it),ready=shield||!!chosen&&(dice.length>0||projectileFamily(it));
@@ -5704,7 +5706,7 @@ function renderVitals(){
  $("de-caption").textContent="Base "+deNatural()+(protection?" · armadura "+(armorDodgeBonus()-armorDePenalty()>=0?"+":"")+(armorDodgeBonus()-armorDePenalty()):"")+(masteredShield()?" · Maestria em Escudos +1 DE":"");
  $("load-text").textContent=pad(loadUsed())+" / "+capacity();
  const loadCaption=$("balance-caption"),blocks=$("load-blocks");
- if(loadCaption)loadCaption.textContent=NPC_MODE?"Cálculo pendente":(state.race==="runa_espinhos"?"Peso natural":equippedArmor()?"Armadura equipada":"Peso sem armadura pendente");
+ if(loadCaption)loadCaption.textContent=druidWeight()?"Peso natural · "+state.transformation.size:NPC_MODE?"Cálculo pendente":(state.race==="runa_espinhos"?"Peso natural":equippedArmor()?"Armadura equipada":"Peso sem armadura pendente");
  if(blocks){blocks.hidden=NPC_MODE;blocks.innerHTML=NPC_MODE?"":loadBlocksMarkup();blocks.setAttribute("aria-label","Carga física: "+pad(loadPercent())+"% ocupados, "+loadStatus(loadPercent()));}
   $("move-text").textContent=movement()+" m";
  $("move-caption").textContent=!NPC_MODE&&loadPercent()>=100?"Sobrecarga · metade do deslocamento":"Por deslocamento";
@@ -6173,7 +6175,7 @@ function renderComposer(){
   if(eligible.length===1)draft.equipmentId=eligible[0].id;
  }
  syncGearSelections();
- if(!NPC_MODE&&viewMode==="sheet"){draft.weightEnabled=false;if(draft.characteristic&&!weaponCharacteristicOptions().includes(draft.characteristic))draft.characteristic="";}
+ if(!NPC_MODE&&viewMode==="sheet"){if(!druidActive())draft.weightEnabled=false;if(draft.characteristic&&!weaponCharacteristicOptions().includes(draft.characteristic))draft.characteristic="";}
  const {errors,pool}=buildPool(),cost=weaponCharacteristicCost()+Number(prepareShot().cost||0)+retentionCourage(draft)+Number(draft.step)+Number(!!draft.fulminante)+Number(!!draft.domarActivate)+(draft.mode==="conjuracao"&&draft.magicElement?magicCourageCost():0)+Number(!!draft.shieldThrowId)+Number(!!draft.asura)+lifeStage().coragem;
  syncSourcePool(pool);
  const removalShield=draft.cravarRemovalShieldId?
@@ -6237,7 +6239,8 @@ function renderComposer(){
  const gearPrepared=isShared&&!draft.maosLeves&&(draft.equipmentId||draft.shieldRaise||throwingShield||spellSelection);
  const compactPlayer=viewMode==="sheet"&&!NPC_MODE;
  const contextualGear=compactPlayer?"":NPC_MODE?gearMode+gearOptions:(gearPrepared?"":gearMode)+(spellSelection?gearOptions:"");
- const options=quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
+ const naturalWeightControl=druidActive()&&draft.mode!=="conjuracao"?'<div class="fp-form-grid"><label class="fp-checkline full"><input type="checkbox" data-option="weightEnabled"'+(draft.weightEnabled?" checked":"")+'> Ataque natural · '+esc(balance())+'</label>'+(draft.weightEnabled?'<label class="fp-form-field">Peso do alvo '+select("targetWeight",[["leve","Leve"],["medio","Médio"],["pesado","Pesado"]],draft.targetWeight)+'</label>':"")+'</div>':"";
+ const options=naturalWeightControl+quickInputs+throwDetails+(draft.maosLeves?'<div class="fp-alert"><strong>MÃOS LEVES:</strong> exceção exclusiva de Disciplina + Furtividade. DE inimiga + Grau do item + peso somente se equipado. Não é ataque nem causa dano; o Narrador confirma retirada do item.</div>':"")+
  '<div class="fp-form-grid">'+(draft.maosLeves?"":contextualGear+(compactPlayer?"":shotFields))+
  (!compactPlayer||draft.cravarRemovalShieldId?'<label class="fp-form-field">Dificuldade de Êxito <input data-option="de" type="number" min="0" max="30" value="'+draft.de+'"></label>':"")+
  (!compactPlayer?'<label class="fp-form-field full fp-action-situation-label">Vantagens e desvantagens '+select("situation",Object.entries(SITUATIONS).map(([k,v])=>[k,v[0]]),draft.situation)+'</label>':"")+
@@ -6291,7 +6294,7 @@ function roll(){
   base:{...draft.base},attribute:{...draft.attribute},
   third:draft.third?{...draft.third}:null,mode:draft.mode,
   opts:{recoverManaOnFinalize:!NPC_MODE&&viewMode==="sheet"&&!!draft.recoverManaOnFinalize,attackThrown:!!draft.attackThrown,de:draft.de,deInResolution:!NPC_MODE&&viewMode==="sheet"&&!draft.maosLeves&&!draft.cravarRemovalShieldId,deDeferred:!NPC_MODE&&viewMode==="sheet"&&!draft.maosLeves&&!draft.cravarRemovalShieldId,fulminante:draft.fulminante,domarActivate:!!draft.domarActivate,maosLeves:!!draft.maosLeves,stealthAttack:!!draft.stealthAttack,potionResearch:!!draft.potionResearch,asura:!!draft.asura,sphereShot:!!draft.sphereShot,spiritualVersion:1,spiritualSpheres:sphereCount(),situation:draft.situation,extraKeep:draft.extraKeep,step:draft.step,stepSourceId:draft.step?draft.stepSourceId:"",healthId:health.id,combatBonus:false,equipmentId:draft.equipmentId,
-    weightEnabled:draft.weightEnabled,attackWeight:draft.attackWeight,targetWeight:draft.targetWeight,
+    weightEnabled:draft.weightEnabled,attackWeight:druidWeight()||draft.attackWeight,targetWeight:draft.targetWeight,
     shieldRaise:!!draft.shieldRaise,trevas:!!draft.trevas,
     shieldThrowMeters:draft.shieldThrowId?draft.shieldThrowMeters:0,
     magicModular:modular,magicRemainingTurns:modular?.turns||0,
@@ -6320,7 +6323,7 @@ function fixedRollModifiers(p,health,item,properties){
  const situation=SITUATIONS[p.opts.situation]||SITUATIONS.normal;
  const rangedFamily=projectileFamily(item);
  const rangedWeights={"arco-curto":{leve:-1,medio:1,pesado:0},"arco-longo":{leve:-1,medio:0,pesado:1},"besta-1m":{leve:0,medio:0,pesado:0},"besta-2m":{leve:-1,medio:0,pesado:1}};
- const naturalWeight=p.opts.weightEnabled?(rangedFamily?(/^besta pesada|^zarabatana/i.test(item.name)?0:rangedWeights[rangedFamily]?.[p.opts.targetWeight]||0):affinity(p.opts.attackWeight,p.opts.targetWeight)):0;
+ const naturalWeight=p.opts.weightEnabled?(rangedFamily?(/^besta pesada|^zarabatana/i.test(item.name)?0:rangedWeights[rangedFamily]?.[p.opts.targetWeight]||0):affinity(druidWeight()||p.opts.attackWeight,p.opts.targetWeight)):0;
   // Perícias de armas anulam SOMENTE a Desvantagem natural (−1A) contra a armadura especificada.
   const weaponWeight=item?.type==="arma"&&item.equipped&&!item.firearm?equipmentWeight(item):null;
   const weightSpecialty={

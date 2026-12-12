@@ -105,6 +105,7 @@ export function normalizeCombatant(raw={},side="jogadores",source="navegador"){
   level:int(raw.level||1,1,20),threatGrade:int(raw.threatGrade||1,1,6),
   leader:!!raw.leader,race:String(raw.race||"").slice(0,70),racialRulesRevision:raw.racialRulesRevision||"",pureElement:String(raw.pureElement||""),runeElements:Array.isArray(raw.runeElements)?raw.runeElements.slice(0,2):["",""],
   attributes:{...base.attributes},knowledges:{...base.knowledges},practices:{...base.practices},
+  transformation:raw.transformation?.kind==="animal"&&raw.transformation.version===2&&["pequena","media","grande","gigante"].includes(raw.transformation.size)?{kind:"animal",version:2,size:raw.transformation.size,attributes:Array.isArray(raw.transformation.attributes)?raw.transformation.attributes.filter(k=>ATTRIBUTES.some(([id])=>id===k)).slice(0,2):[],lifeBonus:Math.max(0,Number(raw.transformation.lifeBonus)||0)}:null,
   // As Perícias compradas ficam no campo skills; concessões de origem são somadas
    // sem converter Perícias comuns em concessões gratuitas.
    skills:[...new Set([...(Array.isArray(raw.skills)?raw.skills.filter(x=>typeof x==="string"&&(!["maestria-armas-fogo","transfusao-sanguinaria","dominio-psiquico","explosao-runica"].includes(x)||humanoidRacialGrants({...raw,kind}).includes(x))).map(x=>x==="maestria-macas"?"maestria-martelos":x).slice(0,130):[]),
@@ -483,7 +484,7 @@ export function planMartialAttack(c,{unarmed=false,pugilism=false,weight="medio"
  if(!unarmed&&(pugilism||manoeuvre))return {ok:false,error:"Pugilismo e manobras marciais exigem ataque desarmado."};
  if(pugilism&&(!canChangePunchWeight(c)||!["leve","pesado"].includes(weight)))return {ok:false,error:"Pugilismo exige habilitação e escolha de peso Leve ou Pesado."};
  if(manoeuvre&&(!selectedActiveSkill(c,"artista-marcial")||!MARTIAL_MANOEUVRES.includes(manoeuvre)))return {ok:false,error:"Escolha uma manobra válida de Artista Marcial adquirido."};
- const category=pugilism?weight:"medio";
+ const category=druidWeight(c)||(pugilism?weight:"medio");
  return {ok:true,category,cost:Number(pugilism||!!manoeuvre),manoeuvre,pugilism,bonusA:Number(manoeuvre==="Agarrar"),active:success&&manoeuvre?[manoeuvre]:[],weapon:unarmed?{kind:"unarmed",name:"Soco",category,properties:[]}:null};
 }
 export function criticalFaces(rolled=[],ids=[]){
@@ -547,7 +548,11 @@ export function markCondition(c,id,value){
  return {ok:true,actor:{...c,statuses:{...c.statuses,[id]:!!value}}};
 }
 
+// Peso natural druídico: não simula armadura.
+const DRUID_WEIGHTS=Object.freeze({pequena:"leve",media:"medio",grande:"pesado",gigante:"pesado"});
+export function druidWeight(c){return c?.transformation?.kind==="animal"&&c.transformation.version===2?DRUID_WEIGHTS[c.transformation.size]??null:null;}
 export function armorOf(c){
+ if(druidWeight(c))return null;
  return c?.race==="runa_espinhos"?null:(c?.items||[]).find(it=>it.kind==="armor"&&it.equipped)||null;
 }
 export function armorDefense(c){
@@ -559,7 +564,7 @@ export function individualDefense(c){
  if(c.kind==="monstro"||c.kind==="criatura")return stats(c).de;
  const attrs=c.attributes||{};
  const basic=c.kind==="monstro"?Math.min(9,Number(attrs.agilidade||0)+Math.floor(Number(attrs.destreza||0)/2)):c.kind==="criatura"?Math.min(9,Number(c.attributes?.agilidade||0)+Math.floor((Number(c.attributes?.vigor||0)+Number(c.attributes?.destreza||0))/2)+Math.floor(Number(c.practices?.atletismo||0)/3)):naturalDE(c);
- const sh=(c.skills||[]).includes("maestria-escudos")&&Number(attrs.destreza||0)>=2&&Number(attrs.vigor||0)>=2&&Number(attrs.forca||0)>=1&&Number(c.knowledges?.protecao||0)>=1&&(c.items||[]).some(it=>it.kind==="shield"&&it.equipped)?1:0;
+ const sh=!druidWeight(c)&&(c.skills||[]).includes("maestria-escudos")&&Number(attrs.destreza||0)>=2&&Number(attrs.vigor||0)>=2&&Number(attrs.forca||0)>=1&&Number(c.knowledges?.protecao||0)>=1&&(c.items||[]).some(it=>it.kind==="shield"&&it.equipped)?1:0;
  return Math.min(9,Math.max(0,basic+(c.kind==="monstro"?0:armorDefense(c))+(c.kind==="monstro"?0:sh)));
 }
 export function syncFormations(combatants){
@@ -586,10 +591,10 @@ export function equippedWeapons(c,catalog=[],includeCarried=false){
 }
 export function weightAffinity(weapon,target,attacker=null){
  if(!weapon)return {status:"manual",delta:0,description:"Sem peso de arma declarado."};
- const armor=armorOf(target);
- if(!armor)return {status:"manual",delta:0,description:"Alvo sem armadura: afinidade de peso sem critério automático aprovado."};
- const atk=weapon.category==="muito-leve"?"leve":weapon.category;
- const def=armor.category==="muito-leve"?"leve":armor.category==="muito-pesado"?"pesado":armor.category;
+ const armor=armorOf(target),naturalWeight=druidWeight(target),category=naturalWeight||armor?.category||(target?.race==="runa_espinhos"?"pesado":null);
+ if(!category)return {status:"manual",delta:0,description:"Alvo sem armadura: afinidade de peso sem critério automático aprovado."};
+ const atk=weapon.kind==="unarmed"&&druidWeight(attacker)?druidWeight(attacker):weapon.category==="muito-leve"?"leve":weapon.category;
+ const def=category==="muito-leve"?"leve":category==="muito-pesado"?"pesado":category;
  const table={leve:{leve:0,medio:1,pesado:-1},medio:{leve:1,medio:-1,pesado:0},pesado:{leve:-1,medio:0,pesado:1}};
  const name=String(weapon.name||"").toLocaleLowerCase("pt-BR");
  // SRD: arcos, bestas e armas de fogo têm suas próprias tabelas, não a matriz genérica de peso.

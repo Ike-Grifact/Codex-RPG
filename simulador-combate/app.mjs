@@ -473,7 +473,7 @@ function renderAffinity(){
  const hint=weightAffinity(chosenWeapon()||martialDeclaration().weapon,target(),actor());
  $("weight-affinity").textContent="Comparação por peso: "+hint.description+" A afinidade será aplicada na rolagem quando definida. Carga física do atacante: "+
   (actor()?weightUsed(actor()).toFixed(3)+" / "+carryingCapacity(actor())+(isHumanoidKind(actor().kind)?" Cargas":" Alto")+" · Corpo "+bodyUsage(actor().items,actor()).toFixed(3)+"/"+(carryingCapacity(actor())-backpackCapacity(actor()))+" · Saque "+quickUsage(actor().items)+"/3 · Mochila "+(weightUsed(actor())-bodyUsage(actor().items,actor())).toFixed(3)+"/"+backpackCapacity(actor()):"—")+
-  ". A categoria da armadura equipada determina a afinidade defensiva.";
+  ". A categoria da armadura equipada ou o peso natural da forma druídica determina a afinidade defensiva.";
  return hint;
 }
 function options(){
