@@ -209,6 +209,16 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   if(!quantity.reportValidity())return;
   return this._request({action:"grantVT",id:crypto.randomUUID(),resource:group.querySelector("[data-vt-resource]").value,quantity:quantity.valueAsNumber});
  },
+ reduceVT(_event,target){
+  if(!game.user.isGM||this._editing||this._pending||this._busy)return;
+  const group=target.closest("[data-vt-reduce]");
+  const quantity=group.querySelector("[data-vt-reduce-quantity]");
+  if(!quantity.reportValidity())return;
+  const amount=quantity.valueAsNumber,balance=Number(target.dataset.balance);
+  if(!Number.isSafeInteger(amount)||amount<1||amount>balance)return;
+  if(!confirm("Reduzir "+amount+" VT? Saldo após o desconto: "+(balance-amount)+" VT. Nenhum equipamento será comprado."))return;
+  return this._request({action:"reduceVT",id:crypto.randomUUID(),quantity:amount,expectedBalance:balance});
+ },
  convertMonsterDie(_event,target){
   return this._request({action:"advance",advance:{kind:"monsterD20",key:target.dataset.key,
    delta:Number(target.dataset.delta),expected:Number(target.dataset.expected)}});

@@ -673,7 +673,13 @@
           <label>Quantidade<input type="number" required min="1" step="1" value="1" data-vt-quantity></label>
           <button type="button" data-action="grantVT" class="codex-primary">Adicionar VT</button>
         </fieldset>
-        {{/unless}}{{else}}<p>O Narrador pode adicionar VT à bolsa.</p>{{/if}}
+        <fieldset class="codex-starter-fields" data-vt-reduce>
+          <legend>Reduzir VT</legend>
+          <label>Quantidade<input type="number" required min="1" max="{{codex.equipment.balance}}" step="1" value="1" data-vt-reduce-quantity></label>
+          <button type="button" data-action="reduceVT" data-balance="{{codex.equipment.balance}}" {{#unless codex.equipment.balance}}disabled{{/unless}}>− Reduzir VT</button>
+          <small>Debita primeiro o Selo de Troca e depois os recursos físicos, sem comprar equipamento.</small>
+        </fieldset>
+        {{/unless}}{{else}}<p>O Narrador pode adicionar ou reduzir VT na bolsa.</p>{{/if}}
       </div>
     </section>
     <section id="{{codex.appId}}-inventory-shop" data-inventory-panel="shop" aria-label="Mercado e compras" hidden>

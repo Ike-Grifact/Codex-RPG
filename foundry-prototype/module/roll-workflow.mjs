@@ -6,7 +6,7 @@ import {lookupTarget, readDefense, sealDefense, sealResourceAudit, readResourceA
 import {xpLedger} from "./rules.mjs";
 import {tempEffectChange} from "./temp-effects.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
-import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
+import {purchasePlan,grantVTPlan,reduceVTPlan,walletValue} from "./equipment-workflow.mjs";
 import {armorFits,equipmentHands} from "./equipment-logic.mjs";
 import {isGiant} from './druidic-core.mjs';
 import {animalTransformationPlan,revertDruidic} from './transformations.mjs';
@@ -275,6 +275,17 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(receipts.includes(request.id))return;
     const items=grantVTPlan(actor,request);
     await actor.update({items,["flags."+NS+".vtGrants"]:[...receipts,request.id].slice(-50)});
+    return;
+  }
+  if(request.action==='reduceVT'){
+    if(!user.isGM)throw Error("O Narrador ajusta os recursos de troca.");
+    if(pending)throw Error("Finalize a rolagem antes de reduzir VT.");
+    const receipts=actor.getFlag(NS,"vtReductions")??[];
+    if(receipts.some(entry=>entry.id===request.id))return;
+    const balance=walletValue(actor);
+    if(request.expectedBalance!==balance)throw Error("O saldo mudou. Confira a bolsa antes de reduzir VT.");
+    const items=reduceVTPlan(actor,request);
+    await actor.update({items,["flags."+NS+".vtReductions"]:[...receipts,{id:request.id,quantity:request.quantity,balanceBefore:balance,balanceAfter:balance-request.quantity,userId:user.id,at:Date.now()}].slice(-50)});
     return;
   }
   if(request.action==='purchase'){
