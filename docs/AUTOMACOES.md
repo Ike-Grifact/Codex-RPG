@@ -520,3 +520,7 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 ### 11/12/2026 — Foundry: descarte inacessível no playtest 0.2.1.71
 Autor relatou não conseguir descartar a rolagem no The Forge. Inspeção do ZIP: botão somente na etapa de retenção e DialogV2 externa ao popover manual do rolador; esta última pode ser encoberta pela top layer (causa em sessão ainda não comprovada). Correção 0.2.1.72: confirmação dentro do próprio rolador, comando também na resolução de símbolos enquanto não publicada, atalho no cabeçalho, guarda de proprietário/ID/ocupado/publicação, cancelar sem débito e confirmar via requisição existente. Sem alteração da regra de reserva/reembolso, do backend, do site ou da main. Testes de interface isolados e suíte/pacote em revisão; validar com Mestre/jogador no Forge.
+
+
+### 11/12/2026 — Foundry 0.2.1.73: descarte em um clique
+A pedido do autor, removida confirmação de descarte da 0.2.1.72; mantido atalho no cabeçalho e comandos nas duas etapas. Registro de chat vermelho, separado da resolução, com identificador da rolagem e sem faces, resultados ou saldos. Registro idempotente na fila autorizada do Mestre; se falhar o chat, pode repetir; se registro existir e limpeza falhar, bloquear finalização e permitir repetir descarte sem duplicar mensagem. Reserva/reembolso existente mantido. Testes de clique, permissões, concorrência, falha de chat e reembolso atualizados. CI e validação Forge pendentes. Sem publicação no canal oficial ou alteração da main.

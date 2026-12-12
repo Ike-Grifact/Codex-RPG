@@ -398,6 +398,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     return {started: true, roll: roll.toJSON()};
   }
   if (!pending || pending.id !== request.id) return;
+  // Se a mensagem foi criada mas a atualização da ficha falhou, só concluir o descarte.
+  const discardId=pending.id.replaceAll("-","").slice(0,16);
+  const discarded=game.messages?.get(discardId)?.getFlag(NS,"discardedRollId")===pending.id;
+  if(discarded&&request.action!=="discard")throw Error("Rolagem descartada. Clique em Descartar novamente para concluir a limpeza.");
+
   if (request.action === "finish") {
     if(!pending.publication&&pending.keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
     // Acertos simultâneos podem atingir o mesmo alvo ou o outro atacante.
@@ -414,6 +419,10 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (pending.publication) throw Error("A ação foi confirmada. Retome a publicação no chat.");
   if (request.action === "discard") {
+    // Publicação idempotente antes da atualização de recursos: se o chat falhar, a
+    // pendência permanece e pode ser repetida. Se a limpeza falhar, o recibo
+    // impede finalizar as faces e a fila garante uma única devolução.
+    await publishDiscard(actor,user,pending,game,chat,discardId);
     const refund=!usesLocal(actor)&&pending.options.step===true&&pending.options.stepPaid===true;
     const concentrate=pending.version>=9&&pending.options.magic?.concentrate;
     if(refund||concentrate){
@@ -492,6 +501,20 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
 
 function verifyAuthority(game) {
   if (game.user && !game.user.isActiveGM) throw Error("O Narrador ativo mudou. Tente novamente.");
+}
+
+async function publishDiscard(actor,user,pending,game,chat,id){
+  verifyAuthority(game);
+  const existing=()=>game.messages.get(id);
+  const matches=()=>existing()?.getFlag(NS,"discardedRollId")===pending.id;
+  if(matches())return;
+  if(existing())throw Error("O identificador de descarte já está em uso.");
+  const content='<div class="codex-chat-discarded"><h3>Rolagem descartada</h3><p>'+escapeHTML(actor.name??"Personagem")+' descartou a rolagem.</p></div>';
+  try{
+    await chat.create({_id:id,author:user.id,speaker:chat.getSpeaker({actor}),content,
+      flags:{[NS]:{discardedRollId:pending.id,rollVersion:pending.version??7}}},{keepId:true});
+  }catch(error){if(!matches())throw error;}
+  if(!matches())throw Error("Registro de descarte ainda não confirmado. Tente descartar novamente.");
 }
 
 // A auditoria tem documento próprio, de autoria do Mestre, e não integra as flags da rolagem pública.

@@ -583,3 +583,7 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 04/12/2026 — Magus definida
 **DEFINIDO pelo autor:** Magus deixa de ser futura. Custo de aquisição 1 XP; requisitos preservados: Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativa, 1 Coragem. Combina até quatro elementos distintos dominados na mesma conjuração, com soma dos níveis e procedimento geral aprovado. Interpretação operacional: pagar a ativação na declaração, sem substituir custos específicos dos efeitos; 24 é o máximo aritmético da soma de quatro componentes de Nv. 6, não novo teto de dados nem autorização de efeito. Não fechar por inferência custos e parâmetros próprios de magias proibidas, nem alterar Elementalista ou Sangue. Substitui o estado futuro e o bloqueio de aquisição anterior. Fonte: decisão explícita do autor em 04/12/2026.
+
+
+### 11/12/2026 — Descarte imediato de rolagem no Foundry
+**DEFINIDO — decisão autoral:** retirar confirmações adicionais de descarte da rolagem inteira; clique direto e registro de descarte no chat, visualmente distinto em vermelho. Manter reembolso da reserva de Coragem da elevação comum e demais custos conforme suas regras. Mensagem de histórico sem faces, resultados ou saldo privado. Substitui confirmação inline de 0.2.1.72; não muda confirmação dos dados mantidos nem finalização. Site e main preservados nesta revisão Foundry.

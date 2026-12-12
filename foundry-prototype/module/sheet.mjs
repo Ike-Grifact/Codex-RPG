@@ -183,7 +183,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  chooseSource:CodexCharacterSheet.chooseSource,repeatDiscipline:CodexCharacterSheet.repeatDiscipline,showRoll:CodexCharacterSheet.showRoll,adjustGrade:CodexCharacterSheet.adjustGrade,toggleEditing:CodexCharacterSheet.toggleEditing,
  adjustResource:CodexCharacterSheet.adjustResource,closeRoll:CodexCharacterSheet.closeRoll,
  clearDraft:CodexCharacterSheet.clearDraft,executeRoll:CodexCharacterSheet.executeRoll,
- confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,toggleExtraKeep:CodexCharacterSheet.toggleExtraKeep,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,cancelDiscardRoll:CodexCharacterSheet.cancelDiscardRoll,confirmDiscardRoll:CodexCharacterSheet.confirmDiscardRoll,
+ confirmKept:CodexCharacterSheet.confirmKept,symbolStep:CodexCharacterSheet.symbolStep,elevateSource:CodexCharacterSheet.elevateSource,toggleExtraKeep:CodexCharacterSheet.toggleExtraKeep,editKept:CodexCharacterSheet.editKept,toggleKept:CodexCharacterSheet.toggleKept,discardRoll:CodexCharacterSheet.discardRoll,
  purchaseStarter:CodexCharacterSheet.purchaseStarter,finalizeRoll:CodexCharacterSheet.finalizeRoll,
  addEquipment:CodexCharacterSheet.addEquipment,openEquipment:CodexCharacterSheet.openEquipment,
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
@@ -1031,26 +1031,6 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  static discardRoll(){
   const pending=this._pending;
   if(!this.actor.isOwner||!pending||pending.publication||this._busy)return;
-  // O popover manual pode encobrir uma DialogV2 comum.
-  const confirmation=this.element?.querySelector("[data-discard-confirmation]");
-  if(!confirmation)return;
-  confirmation.dataset.rollId=pending.id;
-  confirmation.hidden=false;
-  confirmation.scrollIntoView?.({block:"nearest"});
-  confirmation.querySelector('[data-action="cancelDiscardRoll"]')?.focus({preventScroll:true});
- }
- static cancelDiscardRoll(){
-  const confirmation=this.element?.querySelector("[data-discard-confirmation]");
-  if(!confirmation)return;
-  confirmation.hidden=true;
-  delete confirmation.dataset.rollId;
- }
- static async confirmDiscardRoll(){
-  const pending=this._pending;
-  const confirmation=this.element?.querySelector("[data-discard-confirmation]");
-  if(!this.actor.isOwner||!pending||pending.publication||this._busy||!confirmation||confirmation.hidden||confirmation.dataset.rollId!==pending.id)return;
-  confirmation.hidden=true;
-  delete confirmation.dataset.rollId;
   return this._request({action:"discard",id:pending.id});
  }
  static symbolStep(_event,target){
