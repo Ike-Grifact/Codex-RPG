@@ -107,7 +107,7 @@ export function focusManaState(actor,item){
 }
 
 export function magicCastingAttribute(components){
- return components.some(row=>MENTAL_MANIFESTATIONS.includes(row.id))?"influencia":"inteligencia";
+ return components.some(row=>MENTAL_MANIFESTATIONS.includes(row.id)||["trevas:3","sagrado:2","sangue:8"].includes(row.id))?"influencia":"inteligencia";
 }
 
 export function magicIntelligenceDice(grade,elevation=0,raised=false,{npc=false}={}){
@@ -212,7 +212,7 @@ export function planConjuration(actor,input={}){
  const level=shield?Math.max(1,elevation):elevation;
  const maxLevel=magicLevelLimit(system);
  const physicalShield=shield&&elements.includes("psiquico");
- const controlEligible=!shield&&!invocation&&concentrate&&components.some(row=>["agua:1","terra:0"].includes(row.id));
+ const controlEligible=!shield&&!invocation&&concentrate&&components.some(row=>["agua:1","terra:0","terra:7"].includes(row.id));
  const controlIntegrity=controlEligible&&["pure","hybrid"].includes(input.magicControlIntegrity)?input.magicControlIntegrity:"";
  const active=concentrationRows(system);
  if(!ready.length)errors.push("Conjuração exige Domínio Mágico e elemento ativo.");
@@ -271,15 +271,15 @@ export function planConjuration(actor,input={}){
  const castingGrade=rollGrade(system,"attribute",castingAttribute);
  const castingDice=magicIntelligenceDice(castingGrade,elevation,false,{npc:system.monsterHumanoidRules});
  const primaryElement=shield?null:magicPrimaryElement(components,invocationElement||input.magicElement);
- const shadow=components.filter(row=>row.element==="trevas"&&[2,3].includes(row.level));
+ const shadow=components.filter(row=>row.element==="trevas"&&[3,4].includes(row.level));
  return {
   modern:true,modular:true,element:primaryElement??shieldElement,primaryElement,components,castingAttribute,castingGrade,castingDice,
   level,elevation,maxLevel,elements,activeElements:[...allowed],shield,physicalShield,invocation,concentrate,controlEligible,controlIntegrity,
   natural,turns,totalTurns:turns+1,racialReduction,accelerationLimit,environment,ambientStates,environmentalRows,predominanceRows,
   environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus:Number(Boolean(predominanceBonus||primordialBonus)),
   mana:spent,spent,heldPrimordial,heldFoci,concentrationExtra,base,psychicBase,conversion,conversionRows,primordial,primordialLimit,
-  focusRows,focusSpent,focusAcceleration,uncovered,shadowBonus:shadow.length===1?shadow[0].level-1:0,
-  courage:Number(elements.length>2)+Number(shield)+Number(invocation),errors,
+  focusRows,focusSpent,focusAcceleration,uncovered,shadowBonus:shadow.length===1?shadow[0].level-2:0,
+  courage:Number(elements.length>2)+Number(shield)+Number(invocation)+components.filter(row=>row.id==="sagrado:2").length,errors,
  };
 }
 
@@ -306,7 +306,7 @@ function hasConcentrationManifestation(system,id){
 }
 
 export function concentrationDefense(system,{e,p}){
- const converted=Number(e>0&&hasConcentrationManifestation(system,"trevas:0"));
+ const converted=Number(e>0&&(hasConcentrationManifestation(system,"trevas:0")||hasConcentrationManifestation(system,"trevas:6")));
  return {e:e-converted,p:p+converted,converted};
 }
 
