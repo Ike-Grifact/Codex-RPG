@@ -148,10 +148,11 @@ test('elevação v0.90 aplica a tabela de um Grau temporário da fonte. Passivos
  assert.deepEqual([1,5,10,20].map(maxCourage),[10,11,12,13]);
  assert.equal(resolveRoll([{id:'a',sides:6,face:6},{id:'b',sides:10,face:10}],['a','b']).criticalRefundPP,0);
 });
-test('descanso exige confirmação e habilitação, e duração/proteção elementais seguem as fórmulas definidas sem arredondar',async()=>{
- const actor={uuid:'Actor.rest',type:'character',system:{...empty(),courage:2,attributes:{vigor:2}},getFlag(){},testUserPermission(){return true;},async update(changes){if(changes['system.courage']!=null)this.system.courage=changes['system.courage'];}};
+test('descanso exige confirmação; Recobrar habilita ganho curto, e duração/proteção elementais seguem as fórmulas definidas sem arredondar',async()=>{
+ const actor={uuid:'Actor.rest',type:'character',system:{...empty(),courage:2,life:{value:6},attributes:{vigor:2}},getFlag(){},testUserPermission(){return true;},async update(changes){if(changes['system.courage']!=null)this.system.courage=changes['system.courage'];}};
  const game={user:{isActiveGM:true}},user={isGM:true};
- await assert.rejects(enqueueRoll(actor,user,{action:'rest',kind:'short'},{game,confirm:async()=>true}),/Recobrar/);
+ await assert.rejects(enqueueRoll(actor,user,{action:'rest',kind:'short'},{game,confirm:async()=>false}),/cancelado/);
+ await enqueueRoll(actor,user,{action:'rest',kind:'short'},{game,confirm:async()=>true});assert.equal(actor.system.courage,2);
  await enqueueRoll(actor,user,{action:'rest',kind:'long'},{game,confirm:async()=>true});assert.equal(actor.system.courage,5);
  actor.system.skills=['recobrar-coragem'];await enqueueRoll(actor,user,{action:'rest',kind:'short'},{game,confirm:async()=>true});assert.equal(actor.system.courage,7);
  assert.deepEqual(elementalDuration(3,1),{duration:2,sustained:true});assert.equal(elementalDuration(1,2).sustained,false);

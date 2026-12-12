@@ -217,7 +217,11 @@ test("recursos usam sobreposição ancorada e a bancada exibe os dados efetivos"
  const html=readFileSync(new URL("../templates/character-sheet.hbs",import.meta.url),"utf8");
  const css=readFileSync(new URL("../styles/codex-sheet.css",import.meta.url),"utf8");
  const source=readFileSync(new URL("../module/sheet.mjs",import.meta.url),"utf8");
- assert.equal((html.match(/data-vital-panel="\w+" role="dialog"/g)||[]).length,7);
+ assert.equal((html.match(/data-vital-panel="\w+" role="dialog"/g)||[]).length,8);
+ assert.equal((html.match(/data-vital-panel="blood"/g)||[]).length,1);
+ assert.match(html,/codex-blood-mark-shortcut[\s\S]*data-vital="blood"/);
+ assert.doesNotMatch(html,/<strong>Rolador<\/strong>/);
+ assert.match(html,/codex-rest-shortcuts[\s\S]*data-kind="short"[\s\S]*data-kind="long"/);
  assert.match(css,/\.codex-sheet \.codex-vital-detail\{position:fixed/);
  assert.match(source,/panel\.setAttribute\("popover","manual"\)/);
  assert.match(source,/this\._resourceListeners\?\.abort\(\)/);

@@ -42,3 +42,10 @@ test("rodada/turno repetido não recarrega duas vezes e exclui Pedra da Alma",as
  assert.equal(f.ordinary.system.focusCharges,1);assert.equal(f.stone.system.focusCharges,0);assert.equal(f.broken.system.focusCharges,0);
  assert.equal(f.actor.system.manaSpent,0);assert.equal(f.flags.manaFocusRound,"c:2");assert.equal(f.flags.manaOwnTurn,"c:2:1");
 });
+
+test("Mana ocupada não recupera por ajuste do Narrador nem por rodada",async()=>{
+ const f=fixture();f.actor.system.concentrations=[{id:"held",state:"active",primordial:1,foci:[{id:"normal",amount:2}]}];
+ await assert.rejects(f.send({action:"recoverFocus",itemId:"normal",expected:0}),/indisponível/);
+ await f.send({action:"refreshMana",round:2,focusKey:"c:2",turnKey:"c:2:1"});
+ assert.equal(f.ordinary.system.focusCharges,0);assert.equal(f.actor.system.manaSpent,1);
+});
