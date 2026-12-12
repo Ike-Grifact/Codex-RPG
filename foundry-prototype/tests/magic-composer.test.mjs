@@ -196,3 +196,12 @@ test("a consulta de Hemomancia abre o verbete de Elemento Sangue",()=>{
  const protocol=magicMemory(system).protocols.find(row=>row.label==="Hemomancia");
  assert.equal(protocol?.id,"sangue");
 });
+
+test("invocação usa E-T residual, distinta do escudo, e zero não sustenta criatura",()=>{
+ const magic={concentrate:true,invocation:true,elements:["fogo"],components:[],heldFoci:[],heldPrimordial:1,turns:1};
+ const row=concentrationPlan(magic,{success:true,e:4,p:2,reached:6},"inv");
+ assert.equal(row.integrity,2);assert.equal(row.integrityMax,2);assert.equal(row.force,5);
+ assert.equal(reduceConcentrationIntegrity({concentrations:[row]},"inv",1)[0].integrity,1);
+ assert.deepEqual(reduceConcentrationIntegrity({concentrations:[row]},"inv",2),[]);
+ assert.equal(concentrationPlan(magic,{success:true,e:2,p:2,reached:4},"zero"),null);
+});

@@ -122,6 +122,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  createCharacter(){return createCodexActor();},
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
+ wearConcentration(_event,target){if(!game.user.isGM||this._pending||this._busy)return;return this._request({action:"wearConcentration",id:target.dataset.id,expected:Number(target.dataset.expected)});},
  async editEnvironment(){await configureMagicEnvironment(canvas.scene);return this.render();},
  async resetEnvironment(){if(!this.actor.isOwner||this._pending||this._busy)return;return this._request({action:"magicContext",reset:true,sceneId:canvas.scene?.id});},
  toggleActiveElement(_event,target){

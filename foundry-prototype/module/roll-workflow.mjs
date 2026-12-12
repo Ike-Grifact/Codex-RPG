@@ -20,7 +20,7 @@ import {actionResource,spendActionResource,usesLocal} from "./combat-resources.m
 import {resolveMartialCharacteristics} from "./martial-plan.mjs";
 import {bloodChanges} from "./blood-marks.mjs";
 
-import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
+import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements,reduceConcentrationIntegrity} from "./conjuration.mjs";
 import {actorMagicContextPlan} from "./magic-environment.mjs";
 
 const query = `${NS}.roll`;
@@ -102,6 +102,14 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(pending)throw Error("Finalize a rolagem antes de alterar o ambiente.");
     const scene=game.scenes.get(request.sceneId);
     await actor.update(actorMagicContextPlan(actor,scene,request));return;
+  }
+  if(request.action==="wearConcentration"){
+    if(!user.isGM)throw Error("O desgaste exige o Narrador.");
+    if(pending)throw Error("Finalize a rolagem antes de registrar desgaste.");
+    const record=(actor.system.concentrations??[]).find(row=>row.id===request.id&&row.state==="active");
+    if(!record||!Number.isSafeInteger(record.integrity)||record.integrity<=0||record.integrity!==request.expected)throw Error("Integridade indisponível ou alterada.");
+    await actor.update({"system.concentrations":reduceConcentrationIntegrity(actor.system,record.id,1)});
+    return;
   }
   if(request.action==="endConcentration"){
     if(!user.isGM)throw Error("A interrupção exige o Narrador.");

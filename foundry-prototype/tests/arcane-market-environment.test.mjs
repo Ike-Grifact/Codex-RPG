@@ -13,7 +13,7 @@ const rows=arcaneMarketRows();
 const stone=rows.find(x=>x.name==='Pedra Elemental de Ar');
 const soul=rows.find(x=>x.name==='Pedra da Alma Média');
 test('dez fontes avulsas; preço comum configurável e fontes especiais fixas',()=>{
- assert.equal(rows.length,10);const m=new Map(arcaneMarketRows(12).map(x=>[x.name,x.priceVT]));
+ assert.equal(rows.length,22);const m=new Map(arcaneMarketRows(12).map(x=>[x.name,x.priceVT]));
  assert.equal(m.get('Pedra Elemental de Ar'),12);assert.equal(m.get('Pedra Elemental de Sagrado'),36);assert.equal(m.get('Item Obscuro'),20);assert.equal(m.get('Componentes orgânicos de Veneno'),3);assert.equal(m.get('Pedra da Alma Média'),20000);assert.ok(!rows.some(x=>['psiquico'].includes(x.element)));assert.ok(!marketRows().some(x=>x.kind==='focus'&&!x.elementalStone));
 });
 test('compra avulsa usa saldo e reserva própria sem conceder Perícia',()=>{
@@ -34,4 +34,17 @@ test('foco guardado aparece no compositor, fonte zero separada de não usar',()=
 });
 test('inventário exibe Mana e suporte sem alterar Carga do item',()=>{
  const item=focus(stone),support={id:'support',name:'Cajado',type:'equipment',system:{kind:'weapon',category:'leve',quantity:1,properties:[]}};const actor={system,items:[item,support]};const view=equipmentView(actor,{family:'all',weight:'all',shopFamily:'foco',shopWeight:'all'});const row=view.gear.find(x=>x.id==='stone');assert.equal(row.focus.available,1);assert.equal(row.supportOptions[0].id,'');assert.ok(row.supportOptions.some(x=>x.id==='support'));assert.ok(view.shop.some(x=>x.name===stone.name&&x.canBuy));
+});
+
+test("pesos proporcionais mantêm preço de mesa, identidade leve e Mana inicial",()=>{
+ const rows=arcaneMarketRows(12),get=name=>rows.find(x=>x.name===name);
+ for(const [name,suffixes,base] of [["Pedra Elemental de Ar",[""," Média"," Pesada"],12],["Pedra Elemental de Sagrado",[""," Média"," Pesada"],36],["Item Obscuro",[""," Médio"," Pesado"],20]]){
+  const variants=suffixes.map(s=>get(name+s));
+  assert.deepEqual(variants.map(x=>x.priceVT),[base,2*base,3*base]);
+  assert.deepEqual(variants.map(x=>x.focusCharges),[1,2,3]);
+  assert.deepEqual(variants.map(x=>x.category),["leve","medio","pesado"]);
+  assert.deepEqual(variants.map(x=>focusManaState({system},focus(x)).max),[1,2,3]);
+ }
+ const plan=purchaseItemsPlan(startingWealth(),{id:"test-buy-medium",name:"Pedra Elemental de Ar Média",quantity:1},{level:1});
+ assert.equal(plan.purchased[0].system.focusCharges,2);assert.equal(walletValue({items:plan.items}),5);
 });

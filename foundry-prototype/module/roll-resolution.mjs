@@ -323,7 +323,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     manualDamage:o.manualDamage||Boolean(magic?.modern&&!magic.components.every(component=>["fogo:0","agua:0"].includes(component.id))),special:["Cravar","Cortante"].includes(o.projectile?.effect)||(!currentRules&&active.length>0)||item?.system.kind==="firearm"&&item.system.properties?.includes("Perfurante"),
   }:null;
   const concentration=modular?concentrationPlan(magic,result,pending.id):null;
-  const delayed=!rupture&&currentRules&&magic&&(modular?(result.success&&(magic.turns>0||concentration)):magic.modern?magic.turns>0:magic.turns>1);
+  const delayed=!rupture&&currentRules&&magic&&(modular?(result.success&&(!magic.invocation||Boolean(concentration))&&(magic.turns>0||concentration)):magic.modern?magic.turns>0:magic.turns>1);
   if(modular&&(magic.concentrate||brokenFoci.size)){
     changes["system.concentrations"]=(s.concentrations??[]).filter(record=>record.id!==pending.id&&
       !(record.foci??[]).some(focus=>brokenFoci.has(focus.id)));

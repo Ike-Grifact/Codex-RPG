@@ -287,7 +287,8 @@ export function concentrationPlan(magic,result,id){
  if(!magic?.concentrate||(!result.success&&!result.comparisonPending))return null;
  const force=integer(result.e??result.E)+Math.floor(integer(result.p??result.P)/2);
  const reached=integer(result.reached);
- const integrity=magic.shield?force:magic.controlIntegrity==="pure"?reached:magic.controlIntegrity==="hybrid"?Math.floor(reached/2):null;
+ const integrity=magic.shield?force:magic.invocation?Math.max(0,integer(result.e??result.E)-integer(result.p??result.P)):magic.controlIntegrity==="pure"?reached:magic.controlIntegrity==="hybrid"?Math.floor(reached/2):null;
+ if(magic.invocation&&integrity===0)return null;
  return {
   id,skill:magic.shield?TECHNIQUES.shield:magic.invocation?TECHNIQUES.invocation:"",
   name:magic.shield?"Escudo Arcano":magic.invocation?"Invocação Elemental":magic.components.map(row=>row.name).join(" + ").slice(0,160)||"Manifestação",

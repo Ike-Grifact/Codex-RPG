@@ -391,7 +391,7 @@
           {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
           {{#each foci}}<span>{{name}} · {{amount}} Mana Elemental comprometida</span>{{/each}}
           {{#if effects}}<small>{{effects}}</small>{{/if}}
-          {{#if sustained}}{{#if @root.codex.isGM}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
+          {{#if sustained}}{{#if @root.codex.isGM}}{{#if integrity}}<button type="button" data-action="wearConcentration" data-id="{{id}}" data-expected="{{integrity}}" {{#if @root.codex.hasPending}}disabled{{/if}}>−1 Integridade</button>{{/if}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
         </div>
       {{/each}}
       {{#unless visible}}{{#unless @root.codex.activeMagicSkills.length}}<p class="codex-tip">Nenhuma técnica elemental habilitada nesta ficha.</p>{{/unless}}{{/unless}}
