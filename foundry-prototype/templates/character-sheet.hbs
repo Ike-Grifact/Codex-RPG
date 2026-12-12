@@ -441,7 +441,7 @@
     <p>Conjuração · Nv. {{codex.castingPending.grade}}{{#if codex.castingPending.turns}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos{{else}} · Aguardando confirmação{{/if}}</p>
     {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
     {{#if codex.castingPending.manualClock}}<p class="codex-tip">Fora do combate, avance a preparação conforme o tempo da cena.</p>{{else}}<p class="codex-tip">Conclusão automática ao completar a preparação no combate.</p>{{/if}}
-    {{#if codex.isGM}}{{#if codex.castingPending.manualClock}}{{#if codex.castingPending.ready}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Efetivar conjuração</button>{{else}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Avançar turno</button>{{/if}}{{/if}}
+    {{#if codex.isGM}}{{#if codex.castingPending.manualClock}}{{#if codex.castingPending.ready}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Efetivar conjuração</button>{{else}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Avançar turno</button>{{/if}}{{else}}{{#if codex.castingPending.ready}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Efetivar conjuração pendente</button>{{/if}}{{/if}}
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 

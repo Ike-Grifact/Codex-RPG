@@ -155,6 +155,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(!cast||cast.id!==request.id)return;
     const combat=game.combats.get(cast.combatId);
     const progress=castingProgress(cast,combat);
+    if(request.automatic&&(cast.comparisonPending!==false||!castingUsesCombat(cast,combat)||progress<cast.turns))return;
     if(request.advance&&cast.modern){
       if(castingUsesCombat(cast,combat))throw Error("Avance o turno no combate.");
       await actor.setFlag(NS,"casting",{...cast,progress:Math.min(cast.turns,progress+1)});

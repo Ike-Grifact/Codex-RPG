@@ -54,7 +54,7 @@ Hooks.on("updateCombat",(combat,changes)=>{
  if(!changes||!game.user.isActiveGM||!combat.started||(!Object.hasOwn(changes,"turn")&&!Object.hasOwn(changes,"round")))return;
  const active=combat.combatant?.actor;
  for(const actor of new Map(combat.turns.filter(t=>t.actor).map(t=>[t.actor.uuid,t.actor])).values()){
-  const cast=castingFor(actor);if(cast&&cast.turns>0&&cast.combatId===combat.id&&castingUsesCombat(cast,combat)&&castingProgress(cast,combat)>=cast.turns&&!cast.comparisonPending){void enqueueRoll(actor,game.user,{action:"resolveCast",id:cast.id,automatic:true}).then(()=>{if(actor.sheet?.rendered)void actor.sheet.render();}).catch(error=>ui.notifications.warn(error.message));}
+  const cast=castingFor(actor);if(cast&&cast.combatId===combat.id&&castingUsesCombat(cast,combat)&&castingProgress(cast,combat)>=cast.turns&&cast.comparisonPending===false){void enqueueRoll(actor,game.user,{action:"resolveCast",id:cast.id,automatic:true}).then(()=>{if(actor.sheet?.rendered)void actor.sheet.render();}).catch(error=>ui.notifications.warn(error.message));}
  }
  const actors=Object.hasOwn(changes,"round")?[...new Map(combat.turns.filter(turn=>turn.actor)
   .map(turn=>[turn.actor.uuid,turn.actor])).values()]:active?[active]:[];
