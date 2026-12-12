@@ -8,8 +8,10 @@ import {tempEffectChange} from "./temp-effects.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
 import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
 import {armorFits,equipmentHands} from "./equipment-logic.mjs";
-import {animalTransformationPlan} from './transformations.mjs';
+import {isGiant} from './druidic-core.mjs';
+import {animalTransformationPlan,revertDruidic} from './transformations.mjs';
 import {maxCourage,lifeMax,hasSmallCompanion} from './rules.mjs';
+import {restChanges} from "./rest.mjs";
 import {advancementPlan, creationMissing, gradeDetails, originChangePlan, skillRefundPlan, xpAdjustmentPlan} from "./advancement.mjs";
 import {racialChoicesComplete,usesRacialRules,hasSkill,isRuna,racialOrigin} from "./races.mjs";
 import {spherePlan,sphereRound,canUseTechnique} from "./techniques.mjs";
@@ -19,7 +21,7 @@ import {actionResource,spendActionResource,usesLocal} from "./combat-resources.m
 import {resolveMartialCharacteristics} from "./martial-plan.mjs";
 import {bloodChanges} from "./blood-marks.mjs";
 
-import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements} from "./conjuration.mjs";
+import {castingProgress,castingUsesCombat,focusManaState,manaState,planActiveElements,reduceConcentrationIntegrity} from "./conjuration.mjs";
 import {actorMagicContextPlan} from "./magic-environment.mjs";
 
 const query = `${NS}.roll`;
@@ -102,12 +104,30 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     const scene=game.scenes.get(request.sceneId);
     await actor.update(actorMagicContextPlan(actor,scene,request));return;
   }
+  if(request.action==="wearConcentration"){
+    if(!user.isGM)throw Error("O desgaste exige o Narrador.");
+    if(pending)throw Error("Finalize a rolagem antes de registrar desgaste.");
+    const record=(actor.system.concentrations??[]).find(row=>row.id===request.id&&row.state==="active");
+    if(!record||!Number.isSafeInteger(record.integrity)||record.integrity<=0||record.integrity!==request.expected)throw Error("Integridade indisponível ou alterada.");
+    await actor.update({"system.concentrations":reduceConcentrationIntegrity(actor.system,record.id,1)});
+    return;
+  }
   if(request.action==="endConcentration"){
     if(!user.isGM)throw Error("A interrupção exige o Narrador.");
     const active=actor.system.concentrations??[];
     if(!active.some(record=>record.id===request.id&&record.state==="active"))return;
+    if(request.id==="druidic-form"){await actor.update(revertDruidic(actor.system));return;}
     await actor.update({"system.concentrations":active.filter(record=>record.id!==request.id)});
     return;
+  }
+  if(request.action==="recoverFocus"){
+    if(!user.isGM)throw Error("Somente o Narrador registra a recuperação fora de combate.");
+    if(pending||game.combat?.started)throw Error("Finalize a rolagem e o combate antes de registrar a recuperação manual.");
+    const item=actor.items.get(request.itemId);
+    const focus=focusManaState(actor,item);
+    if(!item||item.type!=="equipment"||!focus.recoverable||request.expected!==focus.available)throw Error("Foco indisponível, sem carga recuperável ou contador alterado.");
+    await item.update({"system.focusCharges":focus.available+1});
+    return {recovered:true};
   }
   if(request.action==="refreshMana"){
     if(!user.isGM)return;
@@ -137,6 +157,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(!cast||cast.id!==request.id)return;
     const combat=game.combats.get(cast.combatId);
     const progress=castingProgress(cast,combat);
+    if(request.automatic&&(cast.comparisonPending!==false||!castingUsesCombat(cast,combat)||progress<cast.turns))return;
     if(request.advance&&cast.modern){
       if(castingUsesCombat(cast,combat))throw Error("Avance o turno no combate.");
       await actor.setFlag(NS,"casting",{...cast,progress:Math.min(cast.turns,progress+1)});
@@ -151,7 +172,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       if(cast.version>=9){
         const message=game.messages.get(cast.id.replaceAll("-","").slice(0,16));
         if(message?.getFlag(NS,"rollId")===cast.id&&!message.getFlag(NS,"castEffect")){
-          const status=request.cancel?"Conjuração interrompida pelo Narrador.":cast.concentrationId?"Conjuração efetivada · efeito sustentado.":"Conjuração efetivada pelo Narrador.";
+          const status=request.cancel?"Conjuração interrompida pelo Narrador.":cast.concentrationId?"Conjuração efetivada · efeito sustentado.":"Conjuração efetivada.";
           const outcomes=receipt?impactSummary(receipt,true):"";
           await message.update({content:message.content.replace(/<\/div>\s*$/,"<p class=\"codex-chat-impact\">"+escapeHTML([status,outcomes].filter(Boolean).join(" "))+"</p></div>"),
             ["flags."+NS+".castEffect"]:request.cancel?"cancelled":"activated"});
@@ -221,28 +242,31 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(!['system.life.value','system.courage'].includes(request.field)||![-1,1].includes(request.delta))throw Error('Recurso inválido.');
     const current=request.field==='system.courage'?actor.system.courage:actor.system.life.value;
     const limit=request.field==='system.courage'?Math.max(current,maxCourage(actor.system.level)):lifeMax(actor.system);
-    await actor.update({[request.field]:Math.max(0,Math.min(limit,current+request.delta))});return;
+    const next=Math.max(0,Math.min(limit,current+request.delta));
+    if(request.field==="system.life.value"&&request.delta<0&&actor.system.transformation?.size==="pequena"){await actor.update(revertDruidic(actor.system,next));return;}
+    await actor.update({[request.field]:next});return;
   }
   if(request.action==='transform'){
     if(pending)throw Error('Finalize a rolagem antes de transformar.');
-    if(request.revert){await actor.update({'system.transformation':{}});return;}
+    if(request.revert){await actor.update(revertDruidic(actor.system));return;}
     if(actor.system.transformation?.kind)throw Error('Reverta a forma atual antes de transformar novamente.');
-    const plan=animalTransformationPlan(actor.system,request,actor.system[actionResource(actor)]);
-    await actor.update({'system.transformation':plan.state,...spendActionResource(actor,plan.courage,game.combat)});return;
+    const plan=animalTransformationPlan(actor.system,request,actor.system[actionResource(actor)],actor);
+    await actor.update({...plan.changes,...spendActionResource(actor,plan.courage,game.combat)});return;
   }
   if(request.action==='rest'){
     if(usesLocal(actor))throw Error('O descanso de Coragem é exclusivo de personagens jogadores.');
-    if(pending)throw Error('Finalize a rolagem antes de descansar.');
-    if(!['short','long'].includes(request.kind))throw Error('Descanso inválido.');
-    if(request.kind==='short'&&!hasSkill(actor.system,'recobrar-coragem'))throw Error('Descanso curto exige Recobrar Coragem.');
-    const approved=await confirm({title:'Confirmar descanso',content:'<p>Confirmar descanso '+(request.kind==='short'?'curto e cena narrativa':'longo')+' de '+escapeHTML(actor.name)+'?</p>'});
+    if(pending||actor.getFlag(NS,"creationPending"))throw Error('Finalize a criação ou a rolagem antes de descansar.');
+    if(!['short','long','longRepair'].includes(request.kind))throw Error('Descanso inválido.');
+    const short=request.kind==='short',repair=request.kind==='longRepair';
+    const recover=short&&hasSkill(actor.system,'recobrar-coragem');
+    const detail=short?(recover?'curto e cena narrativa (Recobrar Coragem)':'curto, sem recuperação natural de Vida/Coragem'):(repair?'longo, optando por reparo manual em vez de recuperar Coragem':'longo de recuperação, sem optar pelo reparo');
+    const approved=await confirm({title:'Confirmar descanso',content:'<p>Confirmar descanso '+detail+' de '+escapeHTML(actor.name??"Personagem")+'?</p>'});
     if(!approved)throw Error('Descanso cancelado.');
     verifyAuthority(game);
     if(pendingRollFor(actor))throw Error('A ficha tem uma rolagem pendente.');
-    const amount=request.kind==='short'?2:Number(actor.system.attributes.vigor)+1;
-    const changes={'system.courage':Math.min(Math.max(actor.system.courage,maxCourage(actor.system.level)),actor.system.courage+amount)};
-    if(request.kind==='long'&&racialOrigin(actor.system)==='humano')changes['system.perseverancaUsed']=false;
-    await actor.update(changes);return;
+    const {changes,notice}=restChanges(actor.system,request.kind);
+    if(Object.keys(changes).length)await actor.update(changes);
+    return {rest:notice};
   }
   if(request.action==='grantVT'){
     if(!user.isGM)throw Error("O Narrador ajusta os recursos de troca.");
@@ -389,7 +413,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (request.action === "start") {
     if (pending) return {started: false};
-    if(actor.system.transformation?.kind==='animal'&&request.options?.mode==='conjuracao')throw Error('A forma animal não pode conjurar.');
+    if(actor.system.transformation?.kind==='animal'&&!isGiant(actor.system)&&request.options?.mode==='conjuracao')throw Error('A forma animal não pode conjurar.');
     if (actor.getFlag(NS, "creationPending")) throw Error("Conclua a criação do Aprendiz antes de rolar.");
     const { pending: draft, roll, changes, privateDE } = await preparePendingRoll(actor, request, user, game);
     verifyAuthority(game);
@@ -398,6 +422,11 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     return {started: true, roll: roll.toJSON()};
   }
   if (!pending || pending.id !== request.id) return;
+  // Se a mensagem foi criada mas a atualização da ficha falhou, só concluir o descarte.
+  const discardId=pending.id.replaceAll("-","").slice(0,16);
+  const discarded=game.messages?.get(discardId)?.getFlag(NS,"discardedRollId")===pending.id;
+  if(discarded&&request.action!=="discard")throw Error("Rolagem descartada. Clique em Descartar novamente para concluir a limpeza.");
+
   if (request.action === "finish") {
     if(!pending.publication&&pending.keepConfirmed===false)throw Error("Confirme os dados mantidos primeiro.");
     // Acertos simultâneos podem atingir o mesmo alvo ou o outro atacante.
@@ -414,6 +443,10 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (pending.publication) throw Error("A ação foi confirmada. Retome a publicação no chat.");
   if (request.action === "discard") {
+    // Publicação idempotente antes da atualização de recursos: se o chat falhar, a
+    // pendência permanece e pode ser repetida. Se a limpeza falhar, o recibo
+    // impede finalizar as faces e a fila garante uma única devolução.
+    await publishDiscard(actor,user,pending,game,chat,discardId);
     const refund=!usesLocal(actor)&&pending.options.step===true&&pending.options.stepPaid===true;
     const concentrate=pending.version>=9&&pending.options.magic?.concentrate;
     if(refund||concentrate){
@@ -492,6 +525,20 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
 
 function verifyAuthority(game) {
   if (game.user && !game.user.isActiveGM) throw Error("O Narrador ativo mudou. Tente novamente.");
+}
+
+async function publishDiscard(actor,user,pending,game,chat,id){
+  verifyAuthority(game);
+  const existing=()=>game.messages.get(id);
+  const matches=()=>existing()?.getFlag(NS,"discardedRollId")===pending.id;
+  if(matches())return;
+  if(existing())throw Error("O identificador de descarte já está em uso.");
+  const content='<div class="codex-chat-discarded"><h3>Rolagem descartada</h3><p>'+escapeHTML(actor.name??"Personagem")+' descartou a rolagem.</p></div>';
+  try{
+    await chat.create({_id:id,author:user.id,speaker:chat.getSpeaker({actor}),content,
+      flags:{[NS]:{discardedRollId:pending.id,rollVersion:pending.version??7}}},{keepId:true});
+  }catch(error){if(!matches())throw error;}
+  if(!matches())throw Error("Registro de descarte ainda não confirmado. Tente descartar novamente.");
 }
 
 // A auditoria tem documento próprio, de autoria do Mestre, e não integra as flags da rolagem pública.

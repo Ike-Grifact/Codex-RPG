@@ -25,12 +25,13 @@ const master=()=>makeActor({
  practices:{armas_conjuracao:6,artesao:6},
 });
 
-test("o catálogo de 09/12 inclui todas as 37 manifestações e os efeitos com o nível oficial",()=>{
+test("o catálogo de 12/12 inclui todas as 39 manifestações e os efeitos com o nível oficial",()=>{
  const elements=["psiquico","fogo","agua","vento","terra","sagrado","veneno","sangue","trevas"];
- assert.equal(elements.flatMap(manifestationsFor).length,37);
+ assert.equal(elements.flatMap(manifestationsFor).length,39);
  assert.deepEqual(manifestationsFor("psiquico").map(({level,name})=>[level,name]),[[1,"Pulso Psíquico"],[2,"Mentalismo"],[2,"Ilusão"]]);
  assert.equal(manifestationsFor("fogo").at(-1).name,"Derreter");
- assert.match(manifestationsFor("trevas")[0].effect,/Vantagem Absoluta/);
+ assert.match(manifestationsFor("trevas")[0].effect,/−1A/);
+ assert.equal(manifestationsFor("trevas")[1].name,"Assombrar");
  assert.deepEqual(manifestationsFor("constructor"),[]);
 });
 
@@ -73,26 +74,26 @@ test("Pulso usa Inteligência e Mentalismo e Ilusão usam Influência com invest
  for(const index of [1,2])assert.match(planConjuration(actor,{magicComponents:[manifestation("psiquico",index),manifestation("psiquico",index)]}).errors.join(" "),/uma vez/);
 });
 
-test("Magus respeita INT + DES e 4 elementos, com d20 extraordinário só da fonte elevada",()=>{
+test("Magus respeita Inteligência e 4 elementos, com d20 extraordinário só da fonte elevada",()=>{
  const actor=master();
  assert.equal(elementalMemoryCapacity(actor.system),4);
  const plan=spellPlan(actor,{magicComponents:[
-  manifestation("fogo",3),manifestation("agua",2),manifestation("terra",2),manifestation("vento",3),
+  manifestation("fogo",2),manifestation("agua",0),manifestation("terra",6),manifestation("vento",0),
  ]});
- assert.equal(plan.level,12);
+ assert.equal(plan.level,6);
  assert.equal(plan.primaryElement,"fogo");
  assert.equal(plan.courage,1);
- assert.deepEqual(plan.castingDice,[20,20,20]);
+ assert.deepEqual(plan.castingDice,[12,12,20]);
  assert.deepEqual(magicIntelligenceDice(6,1),[10,10,12]);
  assert.deepEqual(magicIntelligenceDice(6,3),[12,12,12]);
  assert.deepEqual(magicIntelligenceDice(6,5),[12,12,20]);
  assert.deepEqual(magicIntelligenceDice(6,7),[12,20,20]);
  assert.deepEqual(magicIntelligenceDice(6,7,false,{npc:true}),[10,10,10]);
- assert.throws(()=>spellPlan(actor,{magicComponents:[...plan.components,manifestation("fogo",0)]}),/INT \+ DES/);
+ assert.throws(()=>spellPlan(actor,{magicComponents:[...plan.components,manifestation("fogo",0)]}),/Inteligência permanente/);
 });
 
 test("predominância, primordial, rarefação e oposição mantêm efeitos independentes",()=>{
- const actor=makeActor({skills:["criar-item-foco-magia","fogo"]});
+ const actor=makeActor({attributes:{inteligencia:3,destreza:2,influencia:1,vigor:1},skills:["criar-item-foco-magia","fogo"]});
  const input={magicComponents:[manifestation("fogo",2)]};
  const base=spellPlan(actor,input);
  assert.equal(base.turns,2);
@@ -127,7 +128,7 @@ test("elemento ausente exige acesso pelo foco, conversão ou Mana Primordial e f
 
 test("foco separa aceleração de sustentação e recuperação poupa o saldo comprometido",()=>{
  const rod=focus("Foco", "Fogo");
- const actor=makeActor({skills:["criar-item-foco-magia","fogo"]},[rod]);
+ const actor=makeActor({attributes:{inteligencia:3,destreza:2,influencia:1,vigor:1},skills:["criar-item-foco-magia","fogo"]},[rod]);
  const input={
   magicComponents:[manifestation("fogo",2)],magicFocusUse:{[rod.id]:2},
   magicFocusAcceleration:{[rod.id]:1},magicConcentrate:true,
@@ -196,3 +197,15 @@ test("a consulta de Hemomancia abre o verbete de Elemento Sangue",()=>{
  const protocol=magicMemory(system).protocols.find(row=>row.label==="Hemomancia");
  assert.equal(protocol?.id,"sangue");
 });
+
+test("invocação usa E-T residual, distinta do escudo, e zero não sustenta criatura",()=>{
+ const magic={concentrate:true,invocation:true,elements:["fogo"],components:[],heldFoci:[],heldPrimordial:1,turns:1};
+ const row=concentrationPlan(magic,{success:true,e:4,p:2,reached:6},"inv");
+ assert.equal(row.integrity,2);assert.equal(row.integrityMax,2);assert.equal(row.force,5);
+ assert.equal(reduceConcentrationIntegrity({concentrations:[row]},"inv",1)[0].integrity,1);
+ assert.deepEqual(reduceConcentrationIntegrity({concentrations:[row]},"inv",2),[]);
+ assert.equal(concentrationPlan(magic,{success:true,e:2,p:2,reached:4},"zero"),null);
+});
+
+ test("Inteligência G2 limita composição a Nv. 2 mesmo com Destreza G6 e elevação",()=>{const actor=makeActor({race:"lucker_puro",attributes:{inteligencia:2,destreza:6,influencia:1,vigor:1},skills:["criar-item-foco-magia","fogo"]});const plan=planConjuration(actor,{magicComponents:[manifestation("fogo",1)]});assert.equal(plan.maxLevel,2);assert.deepEqual(plan.castingDice,[6,6,10]);assert.throws(()=>spellPlan(actor,{magicComponents:[manifestation("fogo",2)]}),/Inteligência permanente/);});
+ test("Transformação Elemental é sustentada, sem Integridade, com saldo E-T positivo",()=>{const actor=makeActor({skills:["criar-item-foco-magia","fogo","transformacao-elemental"]});const plan=spellPlan(actor,{magicComposer:true,magicTransformation:true,magicTransformationElement:"fogo",magicConcentrationMana:1,magicComponents:[manifestation("fogo",0)]});assert.equal(plan.courage,1);assert.equal(plan.heldPrimordial,1);assert.equal(plan.transformation,true);const row=concentrationPlan(plan,{success:true,e:3,p:1,reached:4},"forma");assert.equal(row.skill,"transformacao-elemental");assert.equal(row.duration,2);assert.equal(row.integrity,null);assert.equal(concentrationPlan(plan,{success:true,e:2,p:2,reached:4},"zero"),null);});

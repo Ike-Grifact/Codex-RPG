@@ -3,6 +3,7 @@ export const ATTRIBUTES=[["forca","Força"],["agilidade","Agilidade"],["destreza
 export const KNOWLEDGES=[["protecao","Proteção"],["astronomia","Astronomia"],["medicina","Medicina"],["alquimia","Alquimia"],["engenharia","Engenharia"],["erudicao","Erudição"]];
 export const PRACTICES=[["armas_conjuracao","Disciplina"],["atletismo","Atletismo"],["furtividade","Furtividade"],["artesao","Artesão"],["apresentacao","Apresentação"],["coleta","Coleta"]];
 import {SKILLS,ADVANCED_SOURCES} from "./skill-catalog.mjs";
+import {druidBonus,druidDice,isGiant} from "./druidic-core.mjs";
 import {rollGrade,activeTempEffect,poisonHealthStage} from "./temp-effects.mjs";
 import {XP_ATTRIBUTE,XP_TRAINING,allOwnedSkills,gradeXPTable,isRuna} from "./races.mjs";
 export {SKILLS};
@@ -55,6 +56,7 @@ export function sourceDice(group,key,system,gradeOverride){
  if(!(GROUPS[group]||[]).some(x=>x[0]===key))throw Error("Fonte inválida.");
  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group];
  const grade=gradeOverride??rollGrade(system,group,key);
+ if(group==="attribute"&&system.transformation?.version===2&&system.transformation.kind==="animal")return druidDice(grade);
  if(!Number.isInteger(grade)||grade<0||grade>6)throw Error("Grau inválido.");
  const dice=[...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
  if(group==="attribute"&&system.monsterRules){
@@ -66,7 +68,7 @@ export function sourceDice(group,key,system,gradeOverride){
  return dice;
 }
 export const hasSmallCompanion=s=>Boolean(s.companion?.present&&s.companion.name&&s.companion.species&&allOwnedSkills(s).includes("domar-criatura-pequena"));
-export const effectiveAttribute=(s,key)=>Number(s.attributes?.[key]??0)+(s.monsterRules?Number(s.monsterD20?.[key]??0):0);
+export const effectiveAttribute=(s,key)=>Number(s.attributes?.[key]??0)+druidBonus(s,key)+(s.monsterRules?Number(s.monsterD20?.[key]??0):0);
 export const lifeMax=s=>{
  const vigor=effectiveAttribute(s,"vigor"),forca=effectiveAttribute(s,"forca");
  return 4+vigor+Math.floor(forca/2)+Number(hasSmallCompanion(s))+2*Number(isRuna(s));
@@ -142,7 +144,7 @@ export function canRepeatDiscipline(system,base,second){
 }
 
 export function mayComplement(system,base,second){
- if(attributesOnly(system))return system.transformation?.size==='grande'||system.bodySize==='grande';
+ if(attributesOnly(system))return ['grande','gigante'].includes(system.transformation?.size)||system.bodySize==='grande';
  const skills=allOwnedSkills(system);
  return skills.includes("combinacao")||ADVANCED_SOURCES.some(row=>skills.includes(row.id)&&
   [base,second].some(source=>source?.group===(row.group==='know'?'knowledge':row.group)&&source.key===row.key));
@@ -160,23 +162,24 @@ export function passiveAnticipar(system,selection){
 }
 
 export function buildPool(system,selection,{mode="normal",actionType="",contextApproved=false,step=false,stepDieId="",equipmentDie=0,firearmDice=[],magicGrade=1,magicIntelligence=null,magicAttribute="inteligencia",magicDice=null,kineticPair=false,currentFulminante=false,ambidextrous=false,fulminante="",stealthAttack=false,asuraDieId="",asura=false,lightHands=false}={}){
+ const giantMagic=isGiant(system)&&mode==="conjuracao",pairSystem=giantMagic?{...system,transformation:{}}:system;
  const errors=[],pool=[],b=selection?.base,a=selection?.second??selection?.attribute,c=selection?.complement;
  const lightHandsPair=lightHands&&isDiscipline(b)&&a?.group==="practice"&&a.key==="furtividade"&&!c&&!equipmentDie&&mode==="normal";
- const pairError=lightHandsPair?"":sourcePairError(system,b,a);
+ const pairError=lightHandsPair?"":sourcePairError(pairSystem,b,a);
  if(lightHands&&!lightHandsPair)errors.push("Mãos Leves exige somente Disciplina e Furtividade.");
  if(pairError)errors.push(pairError);
  const sources=[b,a,c].filter(Boolean);
- if(actionType&&!attributesOnly(system)&&(!isDiscipline(b)||a?.group!=="attribute"))errors.push("Atacar e conjurar exigem Disciplina e um Atributo.");
- if(!lightHandsPair&&!attributesOnly(system)&&!sources.some(source=>source.group==='attribute'))errors.push('A pilha exige um Atributo.');
+ if(actionType&&!attributesOnly(pairSystem)&&(!isDiscipline(b)||a?.group!=="attribute"))errors.push("Atacar e conjurar exigem Disciplina e um Atributo.");
+ if(!lightHandsPair&&!attributesOnly(pairSystem)&&!sources.some(source=>source.group==='attribute'))errors.push('A pilha exige um Atributo.');
  if(c){
   const duplicate=[b,a].some(source=>source?.group===c.group&&source.key===c.key);
   const repeatedDiscipline=duplicate&&isDiscipline(c);
-  if(attributesOnly(system)){
-   if(!mayComplement(system,b,a)||c.group!=='attribute'||[b,a].some(s=>s.key===c.key))errors.push('A terceira fonte exige porte Grande e três Atributos distintos.');
+  if(attributesOnly(pairSystem)){
+   if(!mayComplement(pairSystem,b,a)||c.group!=='attribute'||[b,a].some(s=>s.key===c.key))errors.push('A terceira fonte exige porte Grande e três Atributos distintos.');
   }
-  else if(!validSource(c)||attributesOnly(system))errors.push("Complemento inválido para esta ficha.");
+  else if(!validSource(c)||attributesOnly(pairSystem))errors.push("Complemento inválido para esta ficha.");
   else if(!pairError&&disciplineNeedsAttribute(sources))errors.push("Disciplina deve ser combinada com um Atributo.");
-  else if(repeatedDiscipline&&(!canRepeatDiscipline(system,b,a)||mode!=="armas"&&!ambidextrous))errors.push("Repetir Disciplina exige habilitação e técnica compatível.");
+  else if(repeatedDiscipline&&(!canRepeatDiscipline(pairSystem,b,a)||mode!=="armas"&&!ambidextrous))errors.push("Repetir Disciplina exige habilitação e técnica compatível.");
   else if(duplicate&&!repeatedDiscipline)errors.push("O complemento deve ser uma fonte diferente.");
   else if(!repeatedDiscipline&&!(kineticPair&&a?.key==="influencia"&&c.group==="attribute"&&c.key==="inteligencia")&&!mayComplement(system,b,a))errors.push("O complemento exige uma Perícia que o habilite.");
   else if(!repeatedDiscipline&&!contextApproved)errors.push("Confirme pertinência do complemento.");
@@ -199,7 +202,7 @@ export function buildPool(system,selection,{mode="normal",actionType="",contextA
    const field=sourceField[src.group];
    const magical=mode==="conjuracao"&&(magicDice!=null||magicIntelligence!=null)&&src.group==="attribute"&&src.key===magicAttribute;
    const extraDisc=Number(Boolean(currentFulminante&&fulminante&&isDiscipline(src)));
-   const grade=magical&&magicIntelligence!=null?magicIntelligence:Math.min(6,rollGrade(system,src.group,src.key)+Number(raised)+extraDisc+Number(magical));
+   const grade=magical&&magicIntelligence!=null?magicIntelligence:Math.min(system.transformation?.version===2&&src.group==="attribute"?10:6,rollGrade(system,src.group,src.key)+Number(raised)+extraDisc+Number(magical));
    const dice=magical&&magicDice!=null?magicDice:sourceDice(src.group,src.key,system,grade);
    for(const [i,sides] of dice.entries()){
     const id=sourceId+"."+i+(occurrence?"."+occurrence:"");

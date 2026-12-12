@@ -516,3 +516,18 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 04/12/2026 — Magus: compra de 1 XP liberada no catálogo local e compartilhado, requisitos e planejamento de compra conjunta sincronizados, ativação 1 Coragem em metadados e verbetes. IMPLEMENTADO: aquisição e descrição. NÃO VALIDADO: compra no navegador e regressão geral. NÃO IMPLEMENTADO: motor de composição/Mana e ativação automática da técnica. Foundry intacto. Próxima etapa Sangue.
+
+
+### 11/12/2026 — Foundry: descarte inacessível no playtest 0.2.1.71
+Autor relatou não conseguir descartar a rolagem no The Forge. Inspeção do ZIP: botão somente na etapa de retenção e DialogV2 externa ao popover manual do rolador; esta última pode ser encoberta pela top layer (causa em sessão ainda não comprovada). Correção 0.2.1.72: confirmação dentro do próprio rolador, comando também na resolução de símbolos enquanto não publicada, atalho no cabeçalho, guarda de proprietário/ID/ocupado/publicação, cancelar sem débito e confirmar via requisição existente. Sem alteração da regra de reserva/reembolso, do backend, do site ou da main. Testes de interface isolados e suíte/pacote em revisão; validar com Mestre/jogador no Forge.
+
+
+### 11/12/2026 — Foundry 0.2.1.73: descarte em um clique
+A pedido do autor, removida confirmação de descarte da 0.2.1.72; mantido atalho no cabeçalho e comandos nas duas etapas. Registro de chat vermelho, separado da resolução, com identificador da rolagem e sem faces, resultados ou saldos. Registro idempotente na fila autorizada do Mestre; se falhar o chat, pode repetir; se registro existir e limpeza falhar, bloquear finalização e permitir repetir descarte sem duplicar mensagem. Reserva/reembolso existente mantido. Testes de clique, permissões, concorrência, falha de chat e reembolso atualizados. CI e validação Forge pendentes. Sem publicação no canal oficial ou alteração da main.
+
+
+11/12/2026 — Foundry 0.2.1.74: botão de rolagem somente ícone; reserva de Sangue em popover do mesmo HUD, contador junto à Transfusão e fallback quando só há Sangue. Descansos acessíveis, validação do Narrador e recuperação natural conservadora; tratamento, trauma e reparos permanecem manuais. Inventário expõe +1 Mana Elemental ao Narrador fora de combate, sem alterar ciclo automático por rodada/turno. Novos testes de descanso e recuperação em fila, mantendo limites. CI e sessão real pendentes. Site paralelo PR #319 (820af99), não integrada.
+
+11/12/2026 — Primeiro CI 0.2.1.74: 252 aprovados/2 falhas/1 ignorado no Linux. Corrigida fixture de descanso legado sem Vida e expectativa revogada de impedir descanso curto sem Perícia; atualizada contagem de painéis do HUD para incluir Sangue e assertivas de layout. Acrescentados testes de Mana ocupada e de sequência de conjuração com preparação/efetivação/recurso em fila simulada do Mestre. Nova validação necessária; site 820af99 E2E de sessão aprovado (48918614978), suítes gerais do site ainda falham.
+
+11/12/2026 — Foundry 0.2.1.75: variantes por peso no Mercador, Integração de Invocação simples ao painel de concentração com E−T e desgaste manual autorizado do Narrador. Registro com zero não cria concentração nem preparação de invocação. Testes de compra, capacidade e desgaste acrescentados. CI e validação Forge pendentes; site paralelo PR #319. Reparo, Durabilidade, ficha independente da invocação e efeitos especiais ainda em revisão.

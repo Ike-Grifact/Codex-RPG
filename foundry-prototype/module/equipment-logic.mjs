@@ -1,3 +1,4 @@
+import {druidWeight,druidWeightLabel} from "./druidic-core.mjs";
 /* Controle de equipamento e orçamento para a ficha Foundry. */
 import {naturalDE,xpLedger,loadCapacity} from "./rules.mjs";
 import {skillDetails} from './advancement.mjs';
@@ -6,6 +7,7 @@ import {allOwnedSkills,isRuna} from './races.mjs';
 import {G1_CATALOG} from "./catalog.mjs";
 
 const isRangedWeapon = item => item?.properties?.some(property=>property.toLowerCase()==="à distância");
+export const hasMapWeaponRange=item=>Boolean(Number(item?.range)>0&&(item.kind==="firearm"||item.kind==="weapon"&&isRangedWeapon(item)));
 export function effectiveWeaponRange(system,item){
  if(!["weapon","firearm"].includes(item?.kind))return 0;
  const base=Math.max(0,Number(item.range)||0);
@@ -65,6 +67,7 @@ export function armorFits(system,item){
  return (item.system.grade??1)<=maxGrade;
 }
 export function equippedArmor(actor){
+ if(actor.system.transformation?.kind==="animal")return null;
  return actor.items.find(item=>item.system.equipped&&armorFits(actor.system,item));
 }
 const cargoClasses={"muito-leve":.5,leve:1,medio:2,pesado:3,"muito-pesado":4};
@@ -100,6 +103,7 @@ export function carriedWeight(actor){
 }
 const armorNames={"muito-leve":"Leve (legado)",leve:"Leve",medio:"Média",pesado:"Pesada","muito-pesado":"Muito Pesada"};
 export function armorWeightLabel(actor){
+ if(druidWeight(actor.system))return druidWeightLabel(actor.system);
   if(isRuna(actor.system))return "Pesado (origem)";
  return armorNames[equippedArmor(actor)?.system.category]??"Sem armadura";
 }
@@ -115,7 +119,7 @@ const armorModifiers={"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3
 const defenseParts=actor=>{
  const armor=equippedArmor(actor);
  const modifier=armorModifiers[armor?.system.category]??0;
- const mastery=Number(allOwnedSkills(actor.system).includes("maestria-escudos")&&skillPrerequisite(actor.system,"maestria-escudos")&&
+ const mastery=Number(actor.system.transformation?.kind!=="animal"&&allOwnedSkills(actor.system).includes("maestria-escudos")&&skillPrerequisite(actor.system,"maestria-escudos")&&
   actor.items.some(item=>item.type==="equipment"&&item.system.kind==="shield"&&item.system.equipped));
  const natural=naturalDE(actor.system);
  return {armor,modifier,mastery,natural,de:actor.system.monsterRules?natural:Math.min(9,Math.max(0,natural+modifier+mastery))};

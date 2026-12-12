@@ -1,3 +1,5 @@
+import {druidReverts} from "./druidic-core.mjs";
+import {revertDruidic} from "./transformations.mjs";
 import {equippedArmor} from "./equipment-logic.mjs";
 import {lifeMax,maxCourage,monsterCap} from "./rules.mjs";
 
@@ -49,7 +51,7 @@ export function planAttackImpact(target,impact,{autoLife=true}={}) {
  if(!impact.damage)return {changes,receipt};
  const elementalProtection=!physical&&armor?.system.properties?.some(value=>/resist|imun/i.test(value));
  if(impact.manualDamage||impact.special||elementalProtection||
-    impact.element==="veneno"||system.transformation?.kind==="elemental"||system.transformation?.lifePending){
+    impact.element==="veneno"||(system.concentrations??[]).some(r=>r.skill==="transformacao-elemental"&&r.state==="active")||system.transformation?.kind==="elemental"||system.transformation?.lifePending){
   return {changes,receipt:{...receipt,manual:impact.damage,complex:true}};
  }
  if(!modern&&physical&&armor?.system.category==="muito-pesado")return {changes,receipt:{...receipt,immune:true}};
@@ -75,7 +77,7 @@ export function planAttackImpact(target,impact,{autoLife=true}={}) {
  const loss=autoLife&&definedLife?Math.min(currentLife,definedLife):0;
  if(wards){
   receipt.shield=wards.absorbed;
-  const disrupted=wards.concentrations.filter(record=>record.state!=="rolling"&&record.id!==wards.shieldId&&
+  const disrupted=wards.concentrations.filter(record=>record.state!=="rolling"&&record.id!=="druidic-form"&&record.id!==wards.shieldId&&
     interruptsConcentration(record,{damage:unshielded,life:loss}));
   const active=wards.concentrations.filter(record=>!disrupted.includes(record));
   if(wards.absorbed||disrupted.length)changes["system.concentrations"]=active;
@@ -90,6 +92,7 @@ export function planAttackImpact(target,impact,{autoLife=true}={}) {
   receipt.lifeAfter=currentLife-loss;
   changes["system.life.value"]=receipt.lifeAfter;
  }
+ if(druidReverts(system,{damage:remaining}))Object.assign(changes,revertDruidic(system,changes["system.life.value"]??currentLife,changes["system.concentrations"]??system.concentrations));
  return {changes,receipt:{...receipt,integrity:absorbed,life:loss,manual:!autoLife||!definedLife?remaining:0}};
 }
 

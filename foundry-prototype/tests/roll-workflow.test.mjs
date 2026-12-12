@@ -270,3 +270,26 @@ test("Falha na auditoria impede publicação pública e permite retomar sem dupl
  const audit=[...messages.values()].find(x=>x.source.whisper).source;
  assert.deepEqual(audit.flags[NS].resourceAudit,{life:5,courage:9});
 });
+
+test("descarte inteiro publica um histórico distinto, sem faces nem saldos",async()=>{
+ const {actor,messages,send,sends}=fixture();
+ actor.name="<Teste>";
+ await Promise.all([send("discard"),send("discard")]);
+ assert.equal(actor.pending,null);assert.equal(actor.debits,0);assert.equal(messages.size,1);assert.equal(sends(),1);
+ const m=messages.get(id).source;
+ assert.match(m.content,/codex-chat-discarded/);assert.match(m.content,/Rolagem descartada/);assert.match(m.content,/&lt;Teste&gt;/);
+ assert.equal(m.flags[NS].discardedRollId,id);assert.equal(m.flags[NS].rollId,undefined);
+ assert.equal(m.flags[NS].dice,undefined);assert.equal(m.flags[NS].resourceAudit,undefined);
+ assert.equal(m.author,user.id);
+});
+test("falha de chat permite repetir descarte; resposta perdida e limpeza falha não duplicam histórico",async()=>{
+ const behavior={failSend:true}, {actor,messages,send,sends}=fixture(behavior);
+ await assert.rejects(send("discard"),/Chat indisponível/);
+ assert.equal(actor.pending.id,id);assert.equal(messages.size,0);
+ behavior.failSend=false;behavior.loseAck=true;behavior.failCleanup=true;
+ await assert.rejects(send("discard"),/Desconectado ao limpar/);
+ assert.equal(messages.size,1);
+ await assert.rejects(send("finish"),/Rolagem descartada/);
+ behavior.failCleanup=false;await send("discard");await send("discard");
+ assert.equal(messages.size,1);assert.equal(sends(),2);assert.equal(actor.pending,null);
+});
