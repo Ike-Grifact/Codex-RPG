@@ -1,8 +1,8 @@
 /* Rolagem básica de criaturas do Criar Conflito.
    Reutiliza as faces e a resolução oficiais do Foundry. Sem automação de alvos,
    dano corporal, transferência de Pavor residual ou iniciação de turnos. */
-import {sourceDice,faceSymbols,isCriticalFace,resolveRoll,buildPool,keepLimit,SITUATIONS,narratorCap} from "./codex-rules.mjs?v=20261209-seletor-heranca";
-import {ATTRIBUTES,KNOWLEDGES,PRACTICES,ADVANCED_SOURCE_DEFS,isHumanoidKind,humanoidHasFocus,humanoidSkillRequirement,toSystem,stats} from "./rules.mjs?v=20261209-nomes-herancas";
+import {sourceDice,faceSymbols,isCriticalFace,resolveRoll,buildPool,keepLimit,SITUATIONS,narratorCap} from "./codex-rules.mjs?v=20261211-dominio-magico";
+import {ATTRIBUTES,KNOWLEDGES,PRACTICES,ADVANCED_SOURCE_DEFS,isHumanoidKind,humanoidHasFocus,humanoidSkillRequirement,toSystem,stats} from "./rules.mjs?v=20261211-dominio-magico";
 
 const keys=new Set(ATTRIBUTES.map(([key])=>key));
 export {faceSymbols,isCriticalFace,SITUATIONS};
@@ -80,7 +80,7 @@ export function composeActionPool(unit,selection={},stepDieId=""){
  }
  if(human&&!["knowledge","practice"].includes(selection.baseGroup))errors.push("Escolha Conhecimento ou Prática como Base.");
  if(human&&selection.baseKey==="armas_conjuracao"&&selection.mode==="conjuracao"&&!humanoidHasFocus(unit))
-  errors.push("Conjuração exige Criar Item de Foco e Magia.");
+  errors.push("Conjuração exige Domínio Mágico adquirido e seus requisitos.");
  if(extra){
   const advanced=human&&ADVANCED_SOURCE_DEFS.some(row=>
     (row.group==="know"?"knowledge":row.group)===selection.baseGroup&&row.key===selection.baseKey&&unit.skills.includes(row.id)&&

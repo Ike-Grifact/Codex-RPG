@@ -14,13 +14,36 @@ const byName=name=>{
  return item;
 };
 
-test("v0.65: preços e propriedades dos itens compartilhados são iguais no site e Foundry",()=>{
+test("Catálogo web e Foundry: preservar campos comuns e exceções explícitas de revisão",()=>{
+ // DECISOES: retirada da antiga Ruptura física; v0.217; focos prontos em
+ // revisão; conteúdo dos kits de 07/12; flecha Cravar experimental.
+ const properties={"Punhal":[],"Kunai":["Muito Leve"],"Espada Longa":["Cortante"],"Lança":["Longa","Cravar"],"Lança de Arremesso":["Cravar"],"Martelo de Guerra":["Contundente"],"Katana":["Cortante"]};
+ const prices={"Armadura Média":10,"Armadura Pesada":15};
+ const focusNames=new Set(["Varinha G1","Cetro Leve G1","Cetro Médio G1","Cetro Pesado G1","Foco de Magia Leve G1"]);
+ const descriptionChanges=new Map([["Katana",/Cortante no cadastro atual; distribuição de Perfurante em revisão/],["Lança de Arremesso",/Cravar somente em arremesso habilitado/],["Kit de Medicina",/ervas medicinais/],["Pederneira",/material para produzir tochas/],["Kit de Explorador",/material para tochas/],["Flechas para Arco Longo (20 unidades)",/Cravar.*playtest/]]);
  for(const item of foundryCatalog){
-  // Foundry não alterado: exceções de preço web explicitamente aprovadas na v0.217.
-  const price=({"Armadura Média":10,"Armadura Pesada":15})[item.name];
-  assert.deepEqual(byName(item.name),price===undefined?item:{...item,priceVT:price},"Divergência no catálogo: "+item.name);
+  const web=byName(item.name),actual={...web},expected={...item};
+  assert.ok(Number.isFinite(web.load)&&web.load>=0,"Carga web: "+item.name);
+  delete actual.load;
+  if(Object.hasOwn(properties,item.name))expected.properties=properties[item.name];
+  if(Object.hasOwn(prices,item.name))expected.priceVT=prices[item.name];
+  if(focusNames.has(item.name)){
+   expected.priceFormula="Preço de playtest confirmado pela mesa";
+   assert.match(web.description,/não concede perícia/i);
+   delete actual.description;delete expected.description;
+  }
+  if(descriptionChanges.has(item.name)){
+   assert.match(web.description,descriptionChanges.get(item.name));
+   delete actual.description;delete expected.description;
+  }
+  if(item.kind==="kit"){
+   assert.ok(Array.isArray(web.kitContents)&&web.kitContents.length>0,item.name);
+   delete actual.kitContents;delete actual.kitExamples;
+  }
+  if(["Aljava Longa","Flechas para Arco Longo (20 unidades)"].includes(item.name))expected.ammoTypes=["Cortante","Perfurante","Cravar"];
+  assert.deepEqual(actual,expected,"Divergência não registrada: "+item.name);
  }
- assert.equal(siteCatalog.filter(x=>x.name!=="Armadura Muito Pesada").length,foundryCatalog.length,"Catálogo compartilhado preservado; v0.215 é exceção web enquanto Foundry não for atualizado");
+ assert.deepEqual(siteCatalog.filter(x=>!foundryCatalog.some(y=>y.name===x.name)).map(x=>x.name),["Armadura Muito Pesada"]);
  assert.equal(byName("Armadura Muito Pesada").priceVT,40);
 });
 
@@ -35,7 +58,8 @@ test("v0.65: armas G1 com uma característica têm VT de playtest ajustado",()=>
  for(const [name,price] of Object.entries(expected)){
   assert.equal(byName(name).priceVT,price,name);
  }
- for(const item of siteCatalog.filter(entry=>entry.kind==="weapon"&&entry.range===1&&entry.properties.length===1&&entry.priceVT!=null)){
+ // Espada Longa e Martelo de Guerra preservam os preços após retirada da propriedade antiga.
+ for(const item of siteCatalog.filter(entry=>entry.kind==="weapon"&&entry.range===1&&entry.properties.length===1&&entry.priceVT!=null&&!["Espada Longa","Martelo de Guerra"].includes(entry.name))){
   assert.ok(item.priceVT<=({leve:2,medio:4,pesado:7})[item.category],"Preço sem diferencial para "+item.name);
  }
 });
@@ -47,15 +71,15 @@ test("Preços de disparo, defesa e pendências conforme v0.217",()=>{
  for(const name of ["Cetro Médio G1"]){
   assert.equal(byName(name).priceVT,null,name+" continua pendente");
  }
- assert.deepEqual(byName("Espada Longa").properties,["Perfurante","Cortante"]);
+ assert.deepEqual(byName("Espada Longa").properties,["Cortante"]);
  assert.equal(byName("Lança de Arremesso").range,8);
  assert.equal(byName("Espada Larga").die,10);
 });
 
 test("Playtest: Martelo de Guerra Médio d10, Azagaia, cajados e bastões revisados",()=>{
  assert.deepEqual([byName("Martelo de Guerra").category,byName("Martelo de Guerra").die,byName("Martelo de Guerra").weight],["medio",10,0.5]);
- assert.deepEqual(byName("Martelo de Guerra").properties,["Perfurante","Contundente"]);
- assert.deepEqual(byName("Lança de Arremesso").properties,["Cravar","Perfurante"]);
+ assert.deepEqual(byName("Martelo de Guerra").properties,["Contundente"]);
+ assert.deepEqual(byName("Lança de Arremesso").properties,["Cravar"]);
  assert.ok(byName("Lança de Arremesso").aliases.includes("Azagaia"));
  for(const [name,vt] of [["Cajado Médio",6],["Bastão Médio",4],["Cajado Pesado",6],["Bastão Pesado",7]])assert.equal(byName(name).priceVT,vt,name);
 });
@@ -81,27 +105,33 @@ test("Munições, porta-munições e instrumentos com os preços aprovados",()=>
  assert.equal(byName("Instrumento Musical Médio (à escolha)").priceVT,10);
  assert.equal(byName("Instrumento Musical Médio (à escolha)").category,"medio");
 });
-test("Focos com preço em função de B, sem conversão numérica arbitrária",()=>{
- assert.equal(byName("Varinha G1").priceFormula,"B");
- assert.equal(byName("Foco de Magia Leve G1").priceFormula,"B");
- for(const name of ["Cetro Leve G1","Cetro Médio G1","Cetro Pesado G1"]){
+test("Focos prontos em revisão: sem preço automático ou compra gratuita",()=>{
+ for(const name of ["Varinha G1","Foco de Magia Leve G1","Cetro Leve G1","Cetro Médio G1","Cetro Pesado G1"]){
   const x=byName(name);
   assert.equal(x.priceVT,null);
-  assert.equal(x.priceFormula,"B + VT da arma contundente equivalente");
-  assert.deepEqual(x.properties,["Contundente","Elemental"]);
+  assert.equal(x.priceFormula,"Preço de playtest confirmado pela mesa");
+  assert.match(x.description,/10\/30 VT/);
+  assert.match(x.description,/não concede perícia/i);
+  if(name.startsWith("Cetro"))assert.deepEqual(x.properties,["Contundente","Elemental"]);
  }
 });
 test("Katana e Naginata: preço e categoria definidos, dado e mãos pendentes",()=>{
  for(const [name,reference] of [["Katana","Espada Longa"],["Naginata","Lança"]]){
   const x=byName(name);
   assert.equal(x.priceVT,byName(reference).priceVT);assert.equal(x.category,"medio");assert.equal(x.weight,0.5);
-  assert.equal(x.status,"PENDENTE");assert.equal(x.die,0);assert.equal(x.hands,undefined);
+  assert.equal(x.status,"PENDENTE");assert.equal(x.die,0);
+  // O campo hands legado não aprova empunhadura nem torna o item comprável.
+  assert.match(x.description,/empunhadura pendentes/);
  }
- assert.deepEqual(byName("Katana").properties,["Cortante","Perfurante"]);
+ assert.deepEqual(byName("Katana").properties,["Cortante"]);
  assert.deepEqual(byName("Naginata").properties,["Longa","Cortante"]);
  assert.equal(byName("Naginata").range,2);
  const app=readFileSync(new URL("./app.js",import.meta.url),"utf8");
- assert.ok(app.includes('item.status==="PENDENTE"'));
+ const start=app.indexOf("function merchantAvailable("),end=app.indexOf("\nfunction ",start+10);
+ assert.ok(start>=0&&end>start);
+ const available=runInNewContext(app.slice(start,end)+"\nmerchantAvailable",{catalogPurchaseRows:x=>[x]});
+ for(const name of ["Katana","Naginata"])assert.equal(available(byName(name),{level:1}),false);
+ assert.equal(available(byName("Espada Longa"),{level:1}),true);
  const foundry=readFileSync(new URL("../foundry-prototype/module/sheet.mjs",import.meta.url),"utf8");
  assert.ok(foundry.includes('row.status==="PENDENTE"'));
 });

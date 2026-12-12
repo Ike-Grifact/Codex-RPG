@@ -1,5 +1,5 @@
 /* Codex RPG — espelho de catálogo da ficha de jogador.
-   Origem: prototipo-ficha/app.js, branch main em 23/11/2026.
+   Origem: prototipo-ficha/app.js, branch de auditoria em 11/12/2026 (IDs preservados).
    TESTE de sincronização compara integralmente IDs, nomes, descrições, custos e requisito.
    Não introduz custos, compras gratuitas ou Perícias novas. */
 const MIXED_ORIGINS={arcano_humano:["humano","lucker_puro"],arcano_lucker:["lucker_puro","humano"],hibrido_humano:["humano","lucker_sangue"],hibrido_sangue:["lucker_sangue","humano"]};
@@ -33,7 +33,7 @@ const WEAPON_MASTERY_TYPES=Object.freeze([
  {id:"maestria-arremessos",name:"Especialização em Arremesso de Armas",family:"arremessos",activationReq:"Perícia em Arremesso e Perícia de Armas do peso"},
  {id:"maestria-punhos",name:"Especialização em Soqueiras",family:"punhos",activationReq:"Pugilismo e Perícia em Armas do peso da soqueira"},
  {id:"maestria-longo-alcance",name:"Especialização em Fundas e Zarabatanas",family:"longo-alcance",activationReq:"Perícia em Armas de Longo Alcance"},
- {id:"maestria-armas-fogo",name:"Especialização em Armas de Fogo",family:"fogo",activationReq:"Perícia em Armas de Fogo"},
+ {id:"maestria-armas-fogo",name:"Fuzileiro",family:"fogo",activationReq:"Perícia em Armas de Fogo"},
 ]);
 const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
  "maestria-hastes":"Força 2 + Agilidade 1 + Destreza 1",
@@ -47,11 +47,10 @@ const APPROVED_WEAPON_MASTERY_PURCHASE=Object.freeze({
  "maestria-bestas":"Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance",
  "maestria-longo-alcance":"Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance"
 });
-
 const SKILLS=[
- ["dominio-psiquico","Domínio Psíquico","Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno o tempo de conjuração de magias psíquicas, até o mínimo de 1 turno (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",0],
+ ["dominio-psiquico","Domínio Psíquico","Passiva racial exclusiva dos Luckers Puros, concedida por 0 XP. Reduz em 1 turno a preparação de conjurações exclusivamente de Psique, até o mínimo de zero (imediata). Não dispensa os requisitos da magia nem altera custos de Coragem ou cargas.",0],
  ["explosao-runica","Explosão Rúnica","Ativa racial gratuita. Pague 2 Coragens ao declarar; invista toda a Coragem restante de uma vez para amplificar a conjuração, mesmo além do teto de 5 por turno, respeitando os limites de dados. Focos aceleram conforme as regras normais. Ignore Desvantagens externas, exceto as do estado de Vida. Raio mínimo 5 m centrado no conjurador, ampliável pela magia. DE acumulada progressiva, principal prioritário, cada formação contada uma vez. Dano integral dos Êxitos e metade do Temor válido em todos os atingidos e no conjurador (sem comparar a própria DE). Proteções e Vida resolvidas individualmente; se não instantânea, alvos podem Antecipar com escudos. Resolução manual.",0],
- ["saque-rapido","Saque Rápido","Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Golpe de Sorte (−2E). A carga física permanece.",1],
+ ["saque-rapido","Saque Rápido","Passiva: sacar do acesso rápido custa 1 Antecipar para evitar −1E; sem Antecipar, −1E. Sacar do inventário impõe −1E com a Perícia, em vez de Desvantagem Extrema (−2E). A carga física permanece.",1],
  ["dueto-improvisado","Dueto Improvisado","PROPOSTO: transferir 1A musical ao parceiro de dueto sem duplicar símbolo. XP de compra PENDENTE.",null],
  ["contratempo","Contratempo","PROPOSTO: interferir na seleção de dados mantidos pelo inimigo; custos e procedimento pendentes. XP de compra PENDENTE.",null],
  ["solo-provocador","Solo Provocador","PROPOSTO: usar Apresentação e Influência para chamar atenção, sem controle mental automático. XP de compra PENDENTE.",null],
@@ -110,7 +109,7 @@ const SKILLS=[
  ],
  ...WEAPON_MASTERY_TYPES.map(({id,name,family,activationReq})=>[
   id,name,
-  (family==="fogo"?"0 XP; exclusiva de Humanos e concedida pela origem. ":APPROVED_WEAPON_MASTERY_PURCHASE[id]?"1 XP. Requisitos de compra: "+APPROVED_WEAPON_MASTERY_PURCHASE[id]+(MELEE_MASTERY_IDS.includes(id)?" + uma Perícia em Armas Leves, Médias ou Pesadas":"")+". ":"1 XP. Requisitos de compra ainda PENDENTES. ")+"Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige "+activationReq+" para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
+  family==="fogo"?"Fuzileiro: eleva o primeiro dado em mais um Grau com habilitação correspondente; gratuidade de características próprias da arma, nunca de efeitos de impacto da munição.": (family==="fogo"?"0 XP; exclusiva de Humanos e concedida pela origem. ":APPROVED_WEAPON_MASTERY_PURCHASE[id]?"1 XP. Requisitos de compra: "+APPROVED_WEAPON_MASTERY_PURCHASE[id]+(MELEE_MASTERY_IDS.includes(id)?" + uma Perícia em Armas Leves, Médias ou Pesadas":"")+". ":"1 XP. Requisitos de compra ainda PENDENTES. ")+"Especialização passiva por família de arma, sem custo próprio de ativação: no acerto comum, uma característica da arma é gratuita. Para tentar uma segunda, declare e pague 1 Coragem antes de rolar; no crítico com acerto, a recuperação normal do crítico compensa esse custo, deixando duas características diferentes gratuitas no saldo. Uma terceira diferente exige mais 1 Coragem declarada antecipadamente, quando a arma permitir; falha não devolve gastos e a recuperação do crítico ocorre somente uma vez. Exige "+activationReq+" para usar, arma com características habilitadas e acerto na DE. Não concede a Perícia em Armas automaticamente.",
   family==="fogo"?0:1
  ]),
  [
@@ -160,7 +159,7 @@ const SKILLS=[
  [
   "escudo-arcano",
   "Escudo Arcano",
-  "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Disciplina Avançada); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. NOVA regra v0.54: Escudo Arcano Psíquico ATIVO anula Perfurante de armas físicas, sem anular acerto ou dano; Perfurar da magia de Água não é anulado. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+  "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
   1
  ],
  [
@@ -202,7 +201,7 @@ const SKILLS=[
  [
   "mestre",
   "Elementalista",
-  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
+  "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
   1
  ],
  [
@@ -273,7 +272,7 @@ const SKILLS=[
  ],
  [
   "disciplina-avancada",
-  "Disciplina Avançada",
+  "Especialização em Disciplina",
   "Perícia passiva — sem custo de ativação. Disciplina 3; ao realizar uma ação com Disciplina como fonte principal, pode acrescentar mais 1 Atributo, Conhecimento ou Prática pertinente. Na rolagem, selecione a fonte e confirme a pertinência; respeite o limite de dados.",
   1
  ],
@@ -286,19 +285,19 @@ const SKILLS=[
  [
   "manejo-perfeito",
   "Manejo Perfeito",
-  "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Golpe Certo (+2E no total).",
+  "1 XP. Requer Disciplina Avançada + Destreza 2 + uma Perícia em Armas Leves, Médias ou Pesadas + uma Especialização em arma corpo a corpo. Passiva, apenas para armas corpo a corpo. Ao utilizar a arma correta contra um oponente com Desvantagem natural contra ela, recebe Vantagem Absoluta (+1E); se já estiver em Vantagem Absoluta, aplica Vantagem Extrema (+2E no total).",
   1
  ],
  [
   "golpe-fulminante",
   "Golpe Fulminante",
-  "Ativa: 1 Coragem antes de rolar. Eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma habilitada, se houver; com Pugilismo funciona desarmado. Máximo 9 dados. No acerto, cada Temor mantido não anulado causa 1 dano e mantém a transferência. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por turno.",
+  "Ativa: 1 Coragem antes de rolar. Eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma habilitada, se houver; com Pugilismo funciona desarmado. Máximo 9 dados. No acerto, cada Temor mantido não anulado causa 1 dano e mantém a transferência. Arremesso usa Disparo Fulminante. Combina com outras ativações declaradas até 5 Coragens por rolagem.",
   1
  ],
  [
   "espalhar-golpe",
   "Golpe Colossal",
-  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por turno.",
+  "Ativa: por cada Coragem declarada antes de rolar, +1E e até 2 alvos adicionais a 3 m do atacante. Para atingir todos, E+P válidos devem alcançar a soma das DE do principal e dos adicionais (cada formação coordenada conta uma vez); se não alcançar a soma completa, acerte progressivamente os adicionais cuja DE acumulada seja alcançada, priorizando o principal. Adicionais atingidos recebem metade do dano de Êxitos arredondada para baixo. Com Golpe Fulminante ativo, recebem também metade do dano de Pavor, arredondada para baixo; sem ele, Pavor só contribui para a DE dos adicionais. Raio fixo; teto de 5 Coragens por rolagem.",
   1
  ],
  [
@@ -352,7 +351,7 @@ const SKILLS=[
  [
   "disparo-fulminante",
   "Disparo Fulminante",
-  "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por turno.",
+  "Técnica de arco, besta ou arremesso habilitado, exceto armas de fogo. Por 1 Coragem antes de rolar, eleva temporariamente Disciplina em 1 Grau (até G6), somando a contribuição normal da arma. No acerto, cada Temor não anulado causa 1 dano e mantém a transferência. Respeite 9 dados e 5 Coragens por rolagem.",
   1
  ],
  [
@@ -438,9 +437,10 @@ const SKILLS=[
  [
   "armas-fogo",
   "Perícia em Armas de Fogo",
-  "Perfurante, quando presente na arma de fogo, ativa passivamente no acerto, sem custo de ativação; Barulhenta concede +1P passivo até mesmo no crítico. Crítico ativa UMA OUTRA característica escolhida gratuitamente; acerto normal custa 1 Coragem para outras características. Ignora apenas Desvantagens naturais de peso. Tabela natural contra peso leve/médio/pesado: Revólver −1A/neutro/neutro; Pistola −1A/neutro/neutro; Metralhadora −1A/neutro/neutro; Shotgun (escopeta) +1A/neutro/neutro; Sniper +1A/+1A/+1A; Lança-granadas −1A/neutro/neutro. Descarregar Tambor: técnica exclusiva de armas de fogo em revisão, independente de Disparo Múltiplo. Requisitos, custo e resolução ainda não definidos.",
-  3
- ],
+  "Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica.",
+   3
+  ],
+  ["armas-fogo-pesadas","Especialização em Armas de Fogo","Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem.",1],
  [
   "olhos-de-aguia",
   "Olhos de Águia",
@@ -602,7 +602,7 @@ function skillReq(id,s){
  if(id==="explosao-runica")return s.race==="runa_espinhos"?null:"Perícia exclusiva de Runa Espinhos.";
  if(id==="saque-rapido"){if((s.attributes.agilidade||0)<2||(s.attributes.destreza||0)<1||(s.practices.armas_conjuracao||0)<2)return "Requer Agilidade 2, Destreza 1 e Disciplina 2.";return null;}
  if(id==="transfusao-sanguinaria"&&racialOrigin(s)!=="lucker_sangue")return"Transfusão Sanguinária é exclusiva de Lucker de Sangue; outras linhagens não podem comprar nem usar.";
- if(id==="maestria-armas-fogo"&&racialOrigin(s)!=="humano")return"Especialização em Armas de Fogo é exclusiva dos Humanos, concedida gratuitamente pela origem.";
+ if(id==="maestria-armas-fogo"&&racialOrigin(s)!=="humano")return"Fuzileiro é exclusivo dos Humanos, concedida gratuitamente pela origem.";
  if(id!=="maestria-armas-fogo"&&WEAPON_MASTERY_TYPES.some(x=>x.id===id)&&!APPROVED_WEAPON_MASTERY_PURCHASE[id])return"Preço definido em 1 XP; requisitos de aquisição ainda PENDENTES. Compra bloqueada até definição dos graus pelo autor.";
  if(racialGrants(s).includes(id))return null;
  const has=x=>ownsSkill(x,s);
@@ -654,7 +654,8 @@ function skillReq(id,s){
 
  if(id==="armas-longo-alcance"&&(disc<1||dex<2))return"Requer Disciplina 1 e Destreza 2.";
  if(id==="olhos-de-aguia"&&(dex<3||disc<3||!(has("armas-longo-alcance")||has("armas-fogo"))))return"Requer Destreza 3, Disciplina 3 e Armas de Longo Alcance OU Armas de Fogo.";
- if(id==="armas-fogo"&&(disc<2||dex<2))return"Requer Disciplina 2 e Destreza 2.";
+ if(id==="armas-fogo"&&(disc<2||dex<2||engineering<1))return"Requer Disciplina 2, Destreza 2 e Engenharia 1.";
+ if(id==="armas-fogo-pesadas"&&(disc<3||engineering<3||dex<4||strength<2||!has("disciplina-avancada")))return"Requer Disciplina 3 + Engenharia 3 + Disciplina Avançada + Destreza 4 + Força 2.";
  if(id==="disparo-elemental"&&!["encantar-com-elemento","criar-item-foco-magia","olhos-de-aguia"].every(has))return "Requer Encantar com Elemento + Domínio Mágico + Olhos de Águia.";
  if(id==="disparo-fulminante"&&(disc<2||dex<2||strength<1||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Força 1 e Armas Longo Alcance OU Arremesso.";
  if(id==="disparo-multiplo"&&(disc<2||dex<2||agi<2||!rangedSpecialty))return"Requer Disciplina 2, Destreza 2, Agilidade 2 e Longo Alcance OU Arremesso.";
@@ -672,7 +673,7 @@ function skillReq(id,s){
  if(id==="maestria-bestas"&&(strength<1||dex<2||!has("armas-longo-alcance")))return "Requer Força 1 + Destreza 2 + Perícia em Armas de Longo Alcance.";
  if(id==="maestria-longo-alcance"&&(intelligence<1||dex<2||agi<1||!has("armas-longo-alcance")))return "Requer Inteligência 1 + Destreza 2 + Agilidade 1 + Perícia em Armas de Longo Alcance.";
  if(id==="maestria-punhos"&&(strength<1||agi<1||dex<1||vig<1))return"Requer Força 1, Agilidade 1, Destreza 1 e Vigor 1 + uma Perícia de peso; Pugilismo é exigido para uso.";
- if(id==="maestria-martelos"&&(strength<3||dex<1||vig<1))return"Requer Força 3, Destreza 1 e Vigor 1 + uma Perícia de peso.";
+  if(id==="maestria-martelos"&&(strength<3||dex<1||vig<1))return"Requer Força 3, Destreza 1 e Vigor 1 + uma Perícia de peso.";
   if(id==="maestria-adagas"&&(agi<2||dex<2))return"Requer Agilidade 2 e Destreza 2 + uma Perícia de peso.";
   if(id==="maestria-machados"&&(strength<2||dex<1))return"Requer Força 2 e Destreza 1 + uma Perícia de peso.";
   if(id==="maestria-cajados"&&dex<2)return"Requer Destreza 2 + uma Perícia de peso.";

@@ -277,9 +277,14 @@ const assert=require("node:assert/strict");
   await rollPanel.locator('[data-action="finalize"]').click();
   await rollPanel.waitFor({state:"hidden"});
   await historyPanel.waitFor({state:"visible"});assert.match(await historyPanel.textContent(),/Pulso Psíquico/);assert.match(await historyPanel.locator(".fp-history-entry").first().textContent(),/Turno de um aliado antecipado/);assert.doesNotMatch(await historyPanel.textContent(),/Comparação posterior pelo Narrador\.|Dano potencial:|Efeitos declarados:/);
+  const historyEntryText=await historyPanel.locator(".fp-history-entry").first().textContent();
   await historyToggle.click();await historyPanel.waitFor({state:"hidden"});
   assert.deepEqual(errors,[]);
-  const done=await snapshot();assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,1);assert.equal(done.character.history[0].manaRecovered,1);assert.equal(done.character.history[0].passedAlly,true);
+  const done=await snapshot();
+  assert.equal(done.character.history[0].lifeAtRoll,done.character.life);
+  assert.equal(done.character.history[0].courageAtRoll,done.character.courage);
+  assert.match(historyEntryText,new RegExp("Vida: "+done.character.life+" · Coragem: "+done.character.courage));
+  assert.equal(done.character.pending,null);assert.equal(done.character.primordialMana,1);assert.equal(done.character.history[0].manaRecovered,1);assert.equal(done.character.history[0].passedAlly,true);
   assert.equal(done.character.history.length,original.character.history.length+1);
   assert.deepEqual(errors,[]);
   // Repertório marcial real: pares no desktop, uma coluna no celular.
@@ -307,17 +312,18 @@ const assert=require("node:assert/strict");
   const mobile=await geometry();assert.ok(Math.abs(mobile[0].x-mobile[1].x)<2&&mobile[0].bottom<=mobile[1].y+1,"Uma coluna de Perícias no celular: "+JSON.stringify(mobile));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"sem overflow horizontal em Perícias ativas");
   assert.deepEqual(errors,[]);
-  // Transfusão racial sem comprar Sangue nem Domínio; reserva inline e diálogo usam o mesmo estado.
+  // Transfusão racial sem comprar Sangue nem Domínio; atalho de marcas e diálogo usam o mesmo estado.
   await page.setViewportSize({width:1200,height:900});
   await page.locator("#import-json").setInputFiles({name:"sangue-racial.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Lucker de teste",race:"lucker_sangue",skills:[],life:2,courage:5,hemomancy:{spilled:2}}}))});
   await go("spells");
-  const blood=page.locator("#rpg-blood-reserve"),count=page.locator("#rpg-blood-count"),activate=page.locator(".fp-blood-activate");
+  const blood=page.locator(".fp-blood-transfusion-row .fp-blood-mark-shortcut"),count=blood.locator("[data-blood-count]"),activate=page.locator(".fp-blood-activate");
+  assert.equal(await page.locator("#rpg-blood-reserve").count(),0,"Sem painel de sangue permanente");
   assert.equal(await blood.isVisible(),true);assert.equal(await count.textContent(),"2");assert.equal(await activate.isDisabled(),true);
-  await blood.locator('[data-delta="1"]').click();assert.equal(await count.textContent(),"3");assert.equal(await activate.isEnabled(),true);
-  await blood.locator('[data-action="hemo-open"]').click();
-  assert.equal(await page.locator("#hemo-spilled").textContent(),"3");
+  await blood.click();
+  assert.equal(await page.locator("#hemo-spilled").textContent(),"2");
+  await page.locator('#hemo-details [data-action="hemo-adjust"][data-delta="1"]').click();assert.equal(await page.locator("#hemo-spilled").textContent(),"3");assert.equal(await count.textContent(),"3");
   await page.locator('#hemo-details [data-action="hemo-adjust"][data-delta="1"]').click();
-  await page.locator('[data-action="hemo-close"]').click();assert.equal(await count.textContent(),"4");
+  await page.locator('[data-action="hemo-close"]').click();assert.equal(await count.textContent(),"4");assert.equal(await activate.isEnabled(),true);
   await activate.locator("..").locator(".fp-blood-consult summary").click();assert.equal(await activate.locator("..").locator(".fp-blood-consult").evaluate(el=>el.open),true);
   await activate.locator("..").locator(".fp-blood-consult summary").click();
   const beforeBlood=await snapshot();
@@ -344,6 +350,25 @@ const assert=require("node:assert/strict");
   }
   await page.setViewportSize({width:1200,height:900});await go("play");
   assert.ok(await page.evaluate(()=>{const a=document.querySelector("#rpg-identity-slot").getBoundingClientRect(),b=document.querySelector("#rpg-vitals-slot").getBoundingClientRect(),m=document.querySelector(".fp-rpg-main-area").getBoundingClientRect();return a.right<=b.left+1&&Math.abs(a.top-b.top)<2&&m.top-b.bottom<=10}),"Desktop restaura as duas pilhas");
+  assert.deepEqual(errors,[]);
+  // Elevação de fonte num teste comum: reserva no sorteio, reembolso no descarte.
+  await page.locator("#import-json").setInputFiles({name:"elevacao-comum.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...fixture,character:{...fixture.character,name:"Elevação comum",skills:[],attributes:{forca:2,vigor:2},practices:{artesao:2},life:7,courage:8}}))});
+  await go("play");
+  const force=page.locator('#attribute-list [data-action="source"][data-key="forca"]'),craft=page.locator('#practice-list [data-action="source"][data-key="artesao"]');
+  await force.click();await craft.click();
+  assert.equal(await rollPanel.isVisible(),false);
+  await rollToggle.click();
+  const beforeStep=await snapshot();
+  await rollPanel.locator('[data-action="elevate-dice-group"]').first().click();
+  assert.equal((await snapshot()).character.courage,beforeStep.character.courage,"Preparação sem cobrança");
+  await rollPanel.locator('[data-action="roll"]').click();
+  await rollPanel.locator('[data-action="keep"]').first().waitFor({state:"visible"});
+  const spentStep=await snapshot();assert.equal(spentStep.character.pending.opts.step,true);assert.equal(spentStep.character.pending.prepaidCourage,1);assert.equal(spentStep.character.courage,beforeStep.character.courage-1);
+  await page.reload({waitUntil:"load"});assert.equal((await snapshot()).character.courage,spentStep.character.courage);
+  page.once("dialog",d=>d.accept());await rollPanel.locator('[data-action="discard"]').click();
+  const discarded=await snapshot();assert.equal(discarded.character.pending,null);assert.equal(discarded.character.courage,beforeStep.character.courage,"Descarte devolve exatamente a Coragem reservada");
+  await page.reload({waitUntil:"load"});
+  const afterDiscardReload=await snapshot();assert.equal(afterDiscardReload.character.pending,null);assert.equal(afterDiscardReload.character.courage,beforeStep.character.courage,"Reembolso persiste sem duplicação");
   assert.deepEqual(errors,[]);
   console.log("PASS: shell de sessão, recursos, navegação, mercado, genético, largura móvel, retenção e round-trip JSON");
  }finally{await browser.close();}

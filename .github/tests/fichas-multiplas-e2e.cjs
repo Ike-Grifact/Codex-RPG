@@ -52,13 +52,22 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   await selector.selectOption(secondId);
   assert.match(await selector.locator('option:checked').innerText(),/Lucker de Teste.*Lucker de Sangue/);
   assert.match(await page.locator("#wizard-summary").innerText(),/10 XP/);
-  await page.locator("#player-sheet-duplicate").click();
+  assert.equal(await page.locator("#player-sheet-duplicate").isHidden(),true,"Duplicação direta foi retirada da interface");
+  const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#export-json").click()]);
+  const stream=await download.createReadStream();
+  const chunks=[];for await(const chunk of stream)chunks.push(chunk);
+  const json=Buffer.concat(chunks);
+  const exported=JSON.parse(json.toString("utf8"));
+  assert.equal(exported.character.name,"Lucker de Teste");
+  assert.equal(exported.character.attributes.influencia,1);
+  await page.locator("#import-json").setInputFiles({name:"copia-exportada.json",mimeType:"application/json",buffer:json});
+  await page.waitForFunction(()=>document.querySelectorAll("#player-sheet-select option").length===3);
   assert.equal(await selector.locator("option").count(),3);
-  assert.match(await selector.locator('option:checked').innerText(),/Lucker de Teste \(cópia\)/);
+  assert.match(await selector.locator('option:checked').innerText(),/Lucker de Teste/);
   const duplicateId=await selector.inputValue();
   assert.notEqual(duplicateId,secondId);
   await selector.selectOption(firstId);
-  assert.match(await page.locator("#wizard-summary").innerText(),/12 XP/,"duplicar não altera o original");
+  assert.match(await page.locator("#wizard-summary").innerText(),/12 XP/,"importar uma cópia não altera o original");
 
   const imported={schema:"codex-html-playtest-v1",character:{
    schema:"codex-html-playtest-v1",name:"Runa importada",race:"runa_espinhos",
@@ -92,7 +101,7 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   await selector.selectOption(firstId);
   assert.match(await selector.locator('option:checked').innerText(),/Herói Humano/);
   assert.deepEqual(errors,[],"erros no console do navegador");
-  console.log("PASS jogadores: 4 raças/slots, compras independentes, duplicação, troca, recarga, importação e exclusão");
+  console.log("PASS jogadores: 4 raças/slots, compras independentes, exportação/reimportação, troca, recarga, importação e exclusão");
 
   const legacy=await browser.newContext();
   await legacy.addInitScript(({key,index})=>{
@@ -155,19 +164,19 @@ const LEGACY="codex-html-ficha-prototipo-v1";
   assert.equal(await m.locator('[data-wizard-field="name"]').inputValue(),"Original");
   await mobile.close();
   // Ficha de exemplo concluída: duas colunas de atalhos e controles sem nova rodada na área de rolagem.
-  await page.locator("#demo-load").click();
+  await page.locator("#import-json").setInputFiles({name:"aprendiz-teste.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({schema:"codex-html-playtest-v1",character:{schema:"codex-html-playtest-v1",name:"Aprendiz de teste",race:"humano",level:6,creationLocked:true,xpEarned:80,courage:8,attributes:{forca:2,agilidade:3,destreza:2,inteligencia:1,influencia:1,vigor:3},knowledges:{alquimia:1,protecao:1},practices:{armas_conjuracao:2,atletismo:1,furtividade:1,apresentacao:2},skills:["armas-medias","disciplina-avancada"],items:[{id:"espada-teste",name:"Espada de treinamento",type:"arma",weight:"medio",grade:1,qty:1,equipped:true,position:"hands",max:0,hp:0},{id:"bolsa-teste",name:"Bolsa de suprimentos",type:"outro",weight:"leve",grade:1,qty:1,position:"bag"}]}}))});
+      await page.locator('#sheet-navigation [data-sheet-page="inventory"]').waitFor({state:"visible"});
   assert.equal(await page.locator("#play-skill-panel").isVisible(),true);
   const quickGrid=page.locator("#play-talents .fp-play-talent-grid");
   assert.equal(await quickGrid.locator(".fp-gear-elements #equipped-shortcuts").count(),1);
   assert.equal(await quickGrid.locator(".fp-gear-elements #owned-elements").count(),1);
-  assert.equal(await quickGrid.locator(":scope > #play-skill-panel").count(),1);
-  assert.equal(await page.locator(".fp-side-column #composer-panel").count(),1);
+  assert.equal(await quickGrid.locator("#rpg-active-skills-home #play-skill-panel").count(),1);
+  assert.equal(await page.locator("#rpg-roll-panel #composer-panel").count(),1,"Compositor movido para o rolador flutuante");
   const gearRect=await quickGrid.locator(".fp-gear-elements").boundingBox();
   const skillRect=await quickGrid.locator("#play-skill-panel").boundingBox();
-  assert.ok(skillRect.x>gearRect.x+gearRect.width-1,"Perícias à direita de equipamentos e elementos");
-  assert.ok(Math.abs(skillRect.y-gearRect.y)<3,"as duas colunas começam juntas");
-  const composerRect=await page.locator("#composer-panel").boundingBox();
-  assert.ok(composerRect.x>=skillRect.x+skillRect.width-1,"Preparação fica à direita das Perícias");
+  assert.ok(gearRect&&skillRect,"Equipamentos e Perícias acessíveis");
+  assert.ok(skillRect.x>=gearRect.x+gearRect.width-2||skillRect.y>=gearRect.y+gearRect.height-2,"Equipamentos e Perícias não podem se sobrepor");
+  assert.equal(await page.locator("#rpg-roll-toggle").isVisible(),true,"Rolador flutuante acessível");
   await page.locator('#equipped-shortcuts [data-action="repertoire-roll"]').first().click();
   const weaponShortcut=page.locator('#equipped-shortcuts [data-action="repertoire-roll"]').first();
   assert.equal(await weaponShortcut.getAttribute("aria-pressed"),"true");

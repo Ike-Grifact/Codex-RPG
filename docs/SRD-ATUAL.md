@@ -668,3 +668,61 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 09/12/2026 — Nomes das heranças mistas
 **DEFINIDO — nomenclatura aprovada pelo autor em 09/12/2026:** Humano Arcano: Aço Arcano (`arcano_humano`, racial humana e XP Lucker Puro) ou Essência Primordial (`arcano_lucker`, racial Lucker Puro e XP humano). Humano Híbrido: Aço Carmesim (`hibrido_humano`, racial humana e XP Lucker de Sangue) ou Essência Sanguinária (`hibrido_sangue`, racial Lucker de Sangue e XP humano). São nomes de heranças, não novas raças, classes ou profissões. Substituem os títulos genéricos dos cards; IDs, custos, efeitos e requisitos permanecem.
+
+### 11/12/2026 — Elevação comum: consumo na finalização
+**DEFINIDO — decisão explícita do autor nesta conversa:** “descartar a rolagem devolve o investimento, so gasta se finalizar a rolagem efetivamente pegando os dados e mantendo.” A elevação comum de uma Aptidão continua declarada antes do sorteio, com 1 Coragem disponível e reserva contabilizada no teto por rolagem. O consumo só se consolida na finalização dos dados mantidos, mesmo em falha. Descartar a rolagem inteira devolve a reserva uma única vez; descartar dados individuais durante a retenção não devolve o custo. Substitui a interpretação anterior de descarte sem reembolso da PR #319. Escopo desta correção: elevação comum; não revoga custos específicos de munição, Mana, técnicas, interrupção de conjuração ou Pavor local. Mantém limites e ausência de bloqueio por rodada. Automação: alterada na branch de revisão; validação de execução pendente.
+
+### 11/12/2026 — Auditoria de recursos no histórico de rolagens
+**DEFINIDO — solicitação explícita do autor:** registrar Vida e Coragem atuais em cada rolagem finalizada; no Foundry, a informação histórica deve ser exclusiva do Mestre. Interpretação operacional: snapshot após gastos, perdas e recuperações aplicados na finalização, sem recalcular pelo saldo posterior nem preencher retroativamente históricos sem dados; não modificar a visibilidade normal dos recursos na ficha. No site local a informação é visível no histórico da ficha e preservada em JSON. No Foundry, registro de auditoria privado vinculado ao ID da rolagem, sem colocar os saldos em mensagens públicas. Não tratar histórico local editável como proteção inviolável contra fraude.
+
+
+## 12/12/2026 — Revisão autoral elemental e Druídica
+Fonte: conversa de revisão do autor. DEFINIDO (efeitos); procedimentos ainda em revisão abaixo. Substitui tabelas anteriores dos elementos afetados e transformação Druídica anterior.
+### trevas
+- Nv. 1 Penumbra: −1A na próxima ação ou ataque do alvo; não é Desvantagem.
+- Nv. 2 Assombrar: Converte 1E do atacante em 1T.
+- Nv. 3 Amplificação Sinistra: +1T antes da DE.
+- Nv. 4 Divisão das Sombras: +2T e dois alvos; substitui Amplificação Sinistra.
+- Nv. 5 Aflição: Eleva Influência em vez de Inteligência na conjuração; reduz um Atributo do alvo em E−T Graus positivos por uma rodada.
+Todas as manifestações ofensivas de Trevas causam também dano normal no acerto. Divisão das Sombras: uma rolagem contra a DE individual de até dois alvos; dano integral antes das proteções de cada um; não somar DEs nem duplicar Temor transferido. Ocultação pertence à Furtividade mágica: Escudo Arcano em área com Penumbra obscurece a visão, permitindo ocultar-se mediante teste de Furtividade, sem sucesso automático. Aflição afeta Atributos, não Práticas nem Conhecimentos. Sagrado e Trevas não se misturam. Em revisão: duração e aplicação de Assombrar, área do escudo e procedimento de Furtividade mágica.
+
+### terra
+- Nv. 1 Manipulação Sísmica: Move rochas, modifica terreno, desloca 1 m em qualquer direção ou arremessa uma rocha Média.
+- Nv. 2 Prender: Restringe movimento pelo terreno.
+- Nv. 2 Derrubar: Aplica Caído.
+- Nv. 2 Cravar: Aplica Cravar.
+- Nv. 2 Deslocar: Desloca pelo terreno.
+- Nv. 2 Ruptura: E+T como dano à Integridade, sem ignorar armadura.
+- Nv. 2 Moldar: Sustenta estrutura de 1 m de altura e 40 cm de largura e comprimento; divide em partes, cria pilares, cobertura, escalada, projeção ou enterra.
+- Nv. 3 Sentido Sísmico: Detecta vibrações em 18 × 18 m.
+Estruturas podem ser divididas para escalada, projeção, cobertura, pilares ou enterro; permitem agachar-se atrás delas. Prender e Enraizar seguem Integridade de controles e libertação simultânea. Sair de buracos segue recuperação de movimento de Caído. Sentido Sísmico busca furtivos convencionais por vibrações sem rerrolagem; não garante detectar ocultação de outro elemento. Em revisão: unidade de 40 (interpretada como cm), Integridade, divisão e quantidade de estruturas, distância do Deslocar Nv. 2 e detecção.
+
+### sagrado
+- Nv. 1 Apaziguar Temor: +1A na próxima rolagem do beneficiado.
+- Nv. 2 Conversão Sagrada: Converte 1T em 1E de um aliado próximo ao atacar um inimigo próximo dele, ou de um aliado próximo do conjurador.
+- Nv. 3 Bênção: Eleva Influência em vez de Inteligência na conjuração; custa 1 Coragem, recupera Coragem e eleva um Atributo nas rolagens, sem alterar DE ou Vida.
+Bênção: supere a DE do aliado; eleve um Atributo em E−T Graus positivos por uma rodada, exclusivamente nas rolagens. Não recalcula Vida, DE ou outros valores derivados. Pague 1 Coragem do conjurador; quantidade de Coragem recuperada permanece em revisão. Conversão Sagrada: alcance de proximidade, janela de aplicação e repetição em revisão. Sagrado + Veneno e proteção contra Sangue conservam as regras próprias.
+
+### sangue
+- Nv. 1 Seta de Sangue: Causa dano à Integridade da armadura; se o alvo estiver Sangrando, impede recuperação de Mana Primordial por uma rodada.
+- Nv. 2 Explosão de Coágulos: Em um alvo Sangrando, causa dano à Integridade e à Vida pelo sangue escorrido.
+- Nv. 3 Hemorragia Traumática: Causa Trauma e dano direto à Vida de alvo Sangrando.
+- Nv. 4 Fio de Sangue: Eleva Influência em vez de Inteligência na conjuração; controla fisicamente criatura Sangrando, forçando uma rolagem escolhida, por uma rodada.
+Hemomancia é benefício passivo do domínio de Sangue: converte marcas de Sangue em Mana Primordial ou elemental. A referência vigente de conversão é 3 marcas para 1 Mana; parâmetros para Mana elemental em revisão. Preserve geração e limites de marcas da regra vigente. Pedra da Alma é foco de Sangue e Psique sem recarga natural. Trauma segue perda efetiva de Vida e tratamento de Medicina. Em revisão: distribuição exata de dano de Explosão de Coágulos, escala de dano direto de Hemorragia Traumática, proteção de Sangue, custos e resolução de Fio de Sangue.
+Ar: Levanta um corpo Médio; cada E excedente sobre T aumenta a altura em metros. Acima de 4 m, o alvo pode testar para reduzir dano de queda. Base e procedimento exatos em revisão. Água: Cortar aplica Sangrando; Derrubar aplica a propriedade correspondente. Psique Nv. 2 usa Influência. Fogo e Veneno conservados.
+Druídica (1 XP, Domínio Mágico + Terra): Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos distintos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.
+Maestria Druídica (1 XP, Druídica + INT 6 + Astronomia 2): Gigante: 2 Manas Primordiais sustentadas + 1 Coragem + 3 cargas de foco Grande de Terra. Eleva dois Atributos distintos em 4 Graus cada, modifica dados, Vida e DE; combina até 3 Atributos em ações físicas. Corpo é fonte elemental natural para conjuração até Nv. 2 de elementos dominados, sem foco nem custo-base de ausência de fonte; preserve custos próprios, inclusive Psique. Sem armadura física; qualquer Temor residual encerra a forma após a ação.
+Em revisão: elevação extraordinária/d20, Vida temporária sucessiva, peso natural, procedimentos e automação completa de efeitos, interpretação de 40 como cm, nomes editoriais Manipulação Sísmica/Moldar, escala de conversão elemental e altura da elevação de Ar. Não alterar custos e regras de Veneno. Implementação desta etapa: catálogo e seletor, Influência, custo de Bênção e níveis de Trevas; efeitos específicos e transformação em sessão ainda manuais. Sem validação renderizada ou merge.
+
+
+## 12/12/2026 — Escudo e mapa tático
+DEFINIDO pelo autor: Quando Escudo Arcano é combinado com manifestações elementais, o escudo conserva os mesmos efeitos das manifestações incorporadas, independentemente da área escolhida. A geometria não concede efeitos adicionais, não multiplica o dano nem dispensa testes, recursos ou condições da manifestação. A resolução específica e o momento de aplicação permanecem conforme a manifestação e a adjudicação do Narrador.
+Foundry v14: primeira implementação revisável na PR #320, regiões nativas de efeito, prévia de alcance efetivo e marcadores de escudo/invocação ligados à concentração do conjurador. Sem Vida ou DE próprias; a ficha de invocação baseada em Integridade ainda precisa de Aptidões herdadas e ações. Sem validação no cliente ou merge. Automatização dos efeitos elementais, seleção de alvos em área e geometria normativa permanecem pendentes.
+
+
+## 12/12/2026 — Correção do compositor e Transformação Elemental
+DEFINIDO: nível total de conjuração limitado pelo Grau permanente de Inteligência, sem somar Destreza ou elevação. Substitui INT+DES. Preparação sob controle do Narrador; não exigir contagem pela ficha. Transformação Elemental segue a lógica de composição e concentração do Escudo Arcano, com 1 Coragem, sem atribuir Integridade à forma por analogia. Conserva as regras próprias de efeitos, duração e imunidade; resolução ainda manual. Foundry 0.2.1.78, PR #320. Site: limite e verbetes ajustados; compositor da Transformação Elemental ainda manual.
+
+
+## 12/12/2026 — Peso natural druídico
+EXPERIMENTAL — implementação autorizada pelo autor nesta conversa, classificação proposta operacional: Peso natural das formas druídicas (playtest): Pequena — Leve; Média — Médio; Grande e Gigante — Pesado na matriz de três categorias. Use esse peso tanto ao receber ataques quanto nos ataques naturais. A forma Gigante continua sendo um porte próprio e não pode ser arremessada. O peso natural não concede Integridade, dado de arma, redução de DE ou penalidades de armadura em Furtividade e Atletismo. Ao reverter, volte à classificação original. Sem definir peso natural dos demais monstros ou alterar Carga de inventário. Site: ficha exibe peso, controle de afinidade do ataque natural com peso do alvo declarado; comparador reconhece peso de forma importada para afinidade e desativa armadura. O restante da integração de transformações no comparador (dados, Vida, DE e reversão) não foi homologado. Foundry 0.2.1.80: alvo, ataque natural e indicador de peso. Sem merge; validação visual pendente.

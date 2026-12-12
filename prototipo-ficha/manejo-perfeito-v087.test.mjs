@@ -20,43 +20,33 @@ function part(start,end) {
  return app.slice(a,b);
 }
 
+const definition=part("const MELEE_MASTERY_IDS=","const SKILLS=[");
 const reqFactory=new Function("state","owned",
- 'const WEAPON_MASTERY_TYPES=[];const APPROVED_WEAPON_MASTERY_PURCHASE={};'+
- 'const ADVANCED_SOURCE_DEFS=[];const SOURCE_PROPS={};'+
+ definition+'const ADVANCED_SOURCE_DEFS=[];const SOURCE_PROPS={};const racialOrigin=s=>s.race;'+
  'const racialGrants=()=>[];const ownsSkill=id=>owned.includes(id);'+
  part("function skillReq(","function dependentsValid(")+"return skillReq;");
 function requirement(skills,destreza=2,disciplina=3){
  const state={race:"humano",attributes:{destreza},practices:{armas_conjuracao:disciplina},knowledges:{}};
  return reqFactory(state,skills)("manejo-perfeito",state);
 }
-const aff=part("function affinity(","function score(){");
-const roller=part(" const situation=SITUATIONS[p.opts.situation]||SITUATIONS.normal;"," const cancel=clamp(");
-const evaluate=new Function("hasSkill","itemKind","equipped","attackWeight","targetWeight","condition","mode","weightEnabled",
- 'const p={mode,base:{group:"practice",key:"armas_conjuracao"},third:null,opts:{'+
- 'situation:condition,attackWeight,targetWeight,weightEnabled,maosLeves:false,shieldThrowId:""}};'+
- 'const item=itemKind?{type:itemKind,equipped,category:attackWeight}:null;'+
- 'const SITUATIONS={normal:["Normal",0,0],absoluta:["Vantagem absoluta",1,0]};'+
- 'const ownsSkill=id=>["manejo-perfeito","armas-leves","armas-medias","armas-pesadas"].includes(id)&&hasSkill;'+
- 'const skillReq=()=>null,equipmentWeight=item=>item.category;'+
- 'const raw=[2,1,0],critTier=0,criticalConverted=0,properties=[],health={a:0};'+
- part("function projectileFamily(","function ammoTypesFor(")+aff+roller+'return {eBase,aPool,manejoPerfeitoActive,manejoPerfeitoGolpeCerto,lightWeightIgnored,mediumWeightIgnored,heavyWeightIgnored};');
-function scenario({hasSkill=true,itemKind="arma",equipped=true,attackWeight="leve",targetWeight="medio",condition="normal",mode="armas",weightEnabled=true}={}){
- return evaluate(hasSkill,itemKind,equipped,attackWeight,targetWeight,condition,mode,weightEnabled);
+const extract=name=>{const start=app.indexOf("function "+name+"("),end=app.indexOf("\n}",start);assert.ok(start>=0&&end>start);return app.slice(start,end+2)};
+const evaluate=new Function("ownsSkill","skillReq","equipmentWeight",app.match(/const SITUATIONS=\{[^\n]+\};/)[0]+"\n"+extract("projectileFamily")+"\n"+extract("affinity")+"\n"+extract("fixedRollModifiers")+"\nreturn fixedRollModifiers;");
+function scenario({hasSkill=true,itemKind="arma",equipped=true,attackWeight="leve",targetWeight="medio",condition="normal",mode="armas",weightEnabled=true,firearm=false,properties=[]}={}){
+ const modifiers=evaluate(id=>hasSkill&&["manejo-perfeito","armas-leves","armas-medias","armas-pesadas"].includes(id),()=>null,it=>it.category);
+ const result=modifiers({mode,base:{group:"practice",key:"armas_conjuracao"},opts:{situation:condition,attackWeight,targetWeight,weightEnabled}}, {a:0,p:0}, {name:"Espada",type:itemKind,equipped,category:attackWeight,firearm,properties},properties);
+ return {...result,eBase:2+result.fixedE,aPool:1+result.fixedA};
 }
 
-test("Manejo Perfeito é uma compra única de 1 XP, condicionada a Disciplina Avançada + Destreza 2",()=>{
- const row=part('"manejo-perfeito",','"golpe-fulminante",');
- assert.match(row,/"Manejo Perfeito — Armas Corpo a Corpo"/);
- assert.match(row,/\n  1\n \]/);
- assert.equal(requirement(["disciplina-avancada"],2),null);
- assert.match(requirement(["disciplina-avancada"],2,2),/Disciplina 3/,
-  "Disciplina Avançada antiga em G2 não libera nova aquisição dependente");
- assert.match(requirement([],2),/Disciplina Avançada/);
- assert.match(requirement(["disciplina-avancada"],1),/Destreza 2/);
- assert.match(app,/"manejo-perfeito": "Disciplina Avançada \+ Destreza 2"/);
- assert.match(app,/"manejo-perfeito":\[\["p:armas_conjuracao:3","a:destreza:2","s:disciplina-avancada"\]\]/);
+test("Manejo Perfeito é uma compra única de 1 XP, com especialização e Perícia de peso",()=>{
+ const trained=["disciplina-avancada","armas-leves","maestria-cajados"];
+ assert.match(requirement(["disciplina-avancada"],2),/Perícia em Armas/);
+ assert.match(requirement(["disciplina-avancada","armas-leves"],2),/Especialização/);
+ assert.equal(requirement(trained),null);
+ assert.match(requirement(trained,2,2),/Disciplina Avançada/);
+ assert.match(requirement(trained,1),/Destreza 2/);
+ assert.match(manejo,/<h1>Manejo Perfeito<\/h1>/);
  assert.match(manejo,/Custo de aquisição<\/dt><dd>1 XP/);
- assert.match(manejo,/Disciplina Avançada \+ Destreza 2/);
+ assert.match(manejo,/uma Perícia em Armas Leves, Médias ou Pesadas \+ uma Especialização/);
 });
 
 test("O confronto favorável substitui +1A por +1E somente com Manejo Perfeito e arma válida",()=>{
@@ -67,7 +57,7 @@ test("O confronto favorável substitui +1A por +1E somente com Manejo Perfeito e
  assert.equal(buff.manejoPerfeitoGolpeCerto,false);
  for(const ctx of [
   {targetWeight:"leve"},{weightEnabled:false},{itemKind:"foco"},
-  {equipped:false},{mode:"conjuracao"}
+  {equipped:false},{mode:"conjuracao"},{firearm:true},{properties:["À Distância"]}
  ])assert.equal(scenario(ctx).manejoPerfeitoActive,false,JSON.stringify(ctx));
 });
 
@@ -77,7 +67,7 @@ test("Golpe Certo aplica +2E totais quando Manejo eleva Vantagem Absoluta preexi
  assert.equal(result.manejoPerfeitoGolpeCerto,true);
  assert.deepEqual({E:result.eBase,A:result.aPool},{E:4,A:1});
  assert.match(app,/golpeCertoTriggered:!!s\.manejoPerfeitoGolpeCerto/);
- assert.match(app,/Golpe Certo aplicado \(\+2E no total\)/);
+ assert.match(app,/Vantagem Extrema aplicado \(\+2E no total\)/);
  assert.match(srd,/PENDENTE:[^\n]*Golpe Certo/,"SRD histórico v0.87 permanece intacto");
  assert.match(srdNew,/Golpe Certo[\s\S]*\+2E/,"Nova regra v0.97 é DEFINIDA");
 });
@@ -122,7 +112,7 @@ test("Arma Certa não é comprável, não aparece no mapa nem no catálogo, mas 
  assert.match(legacyPage,/Perícia independente/);
  assert.match(legacyPage,/href="manejo-perfeito-armas-corpo-a-corpo\.html"/);
  assert.match(srd,/Arma Certa deixa de existir como Perícia independente/);
- assert.match(book,/\*\*Manejo Perfeito — Armas Corpo a Corpo\*\* \| \*\*1\*\*/);
+ assert.match(manejo,/Vantagem Absoluta \(\+1E\)/);
  assert.doesNotMatch(book,/\| \*\*Arma Certa\*\* \|/);
 });
 

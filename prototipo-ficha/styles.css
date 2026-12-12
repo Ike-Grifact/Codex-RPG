@@ -3713,16 +3713,12 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 }
 
 /* Reserva de Sangue visível na bancada de conjurações, mesma reserva do diálogo. */
-#rpg-blood-reserve[hidden],#rpg-blood-cost[hidden]{display:none!important}
-.fp-rpg-layout.fp-rpg-spells #rpg-blood-reserve{order:5;display:grid;gap:6px;padding:8px 10px;border:1px solid var(--fp-stroke);border-radius:8px;background:var(--fp-deep);min-width:0}
 .fp-blood-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--fp-gold)}
 .fp-blood-counter{display:flex;align-items:center;gap:6px}
 .fp-blood-counter output{min-width:3ch;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fp-text)}
 .fp-blood-counter button,.fp-blood-activate{min-width:32px;min-height:34px;padding:4px;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-raised);color:var(--fp-gold);cursor:pointer}
 .fp-blood-counter button:disabled,.fp-blood-activate:disabled{opacity:.48;cursor:not-allowed}
-.fp-blood-reserve small{font-size:11px;line-height:1.35;color:var(--fp-muted)}
-.fp-blood-reserve>.fp-blood-open{justify-self:start}
-.fp-rpg-layout #play-skills .fp-blood-transfusion-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px}
+.fp-rpg-layout #play-skills .fp-blood-transfusion-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:4px}
 .fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-consult{grid-column:1;grid-row:1;min-width:0;padding:0;border:1px solid var(--fp-stroke);border-radius:7px;background:var(--fp-deep)}
 .fp-rpg-layout #play-skills .fp-blood-consult>summary{display:flex;align-items:center;gap:7px;padding:6px 8px;min-height:34px;box-sizing:border-box}
 .fp-blood-consult>summary>span{display:grid;gap:2px;min-width:0}
@@ -3758,3 +3754,8 @@ html:has(.fp-gene-expanded),body:has(.fp-gene-expanded){overflow:hidden}
 @media(max-width:520px){
  .fp-rpg-layout .fp-rpg-sheet-layout:not(.fp-rpg-management) .fp-rpg-aptitude-lane{display:flex;flex-direction:column}
 }
+
+.fp-rpg-layout #play-skills .fp-blood-transfusion-row>.fp-blood-mark-shortcut{grid-column:3;grid-row:1}
+.fp-blood-mark-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:40px;min-height:42px;padding:4px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fp-blood-mark-shortcut img,.fp-blood-mark-shortcut svg{width:18px;height:18px;flex:none}
+@media(max-width:620px){.fp-blood-mark-shortcut{min-width:44px;min-height:44px}}

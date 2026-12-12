@@ -14,46 +14,22 @@ function character(race,more={}){
  return {race,skills:[],pureElement:"",runeElements:["",""],attributes:{},knowledges:{},practices:{},...more};
 }
 
-test("v0.61: Grau 1 automático dos Atributos favorecidos sem alterar custos",()=>{
- const cases=[
-  ["lucker_sangue",["vigor","agilidade"]],
-  ["lucker_puro",["inteligencia","destreza"]],
-  ["runa_espinhos",["vigor","forca"]],
-  ["humano",[]]
- ];
- for(const [race,expected] of cases){
+test("Graus favorecidos G1 são escolhas gratuitas, não concessões automáticas",()=>{
+ const cases=[["lucker_sangue",["vigor","agilidade"]],["lucker_puro",["inteligencia","destreza"]],["runa_espinhos",["vigor","forca"]],["humano",[]]];
+ for(const [race,favored] of cases){
   const c=character(race,{racialInitialAttributes:[]});
   applyRacialStartingAttributes(c);
-  assert.deepEqual(racialStartingAttributes(race),expected);
-  assert.deepEqual(c.racialInitialAttributes,expected);
-  for(const key of expected){
-   assert.equal(c.attributes[key],1);
-   assert.equal(racialCostTable("attr",key,c)[1],0,"G1 não consome XP");
-  }
+  assert.deepEqual(racialStartingAttributes(race),favored);
+  assert.deepEqual(c.attributes,{});
+  assert.deepEqual(c.racialInitialAttributes,[]);
+  for(const key of favored)assert.equal(racialCostTable("attr",key,c)[1],0);
+  c.attributes={agilidade:2,forca:1};
+  c.racialInitialAttributes=["forca"];
+  c.race="lucker_puro";
   applyRacialStartingAttributes(c);
-  assert.deepEqual(c.racialInitialAttributes,expected);
+  assert.deepEqual(c.attributes,{agilidade:2,forca:1},"Compras registradas permanecem; tabela muda sem apagar Graus");
+  assert.deepEqual(c.racialInitialAttributes,[]);
  }
- const changed=character("lucker_sangue",{racialInitialAttributes:[]});
- applyRacialStartingAttributes(changed);
- changed.attributes.agilidade=2; // avanço manual pago
- changed.race="lucker_puro";
- applyRacialStartingAttributes(changed);
- assert.equal(changed.attributes.agilidade,2,"graus superiores pagos nunca são apagados");
- assert.equal(changed.attributes.vigor,0,"G1 automático de raça anterior removido");
- assert.equal(changed.attributes.inteligencia,1);
- assert.equal(changed.attributes.destreza,1);
- assert.equal(changed.attributes.influencia||0,0,"Influência não é atributo racial do Puro");
- // Um grau comprado manualmente antes de escolher a raça não pode ser removido.
- const manual=character("humano",{racialInitialAttributes:[],attributes:{agilidade:1}});
- manual.race="lucker_sangue";applyRacialStartingAttributes(manual);
- assert.deepEqual(manual.racialInitialAttributes,["vigor"]);
- manual.race="lucker_puro";applyRacialStartingAttributes(manual);
- assert.equal(manual.attributes.agilidade,1,"compra manual de Agilidade foi preservada");
- assert.equal(manual.attributes.vigor,0,"grau automático anterior não foi preservado");
- assert.equal(manual.attributes.destreza,1,"Destreza concedida ao Lucker Puro");
-  const human=character("humano",{racialInitialAttributes:[]});
- applyRacialStartingAttributes(human);
- assert.deepEqual(human.attributes,{},"Humano não recebe graus automáticos");
 });
 
 test("v0.64: custo racial exibido sem inventar descontos, alterações de custo ou graus",()=>{
@@ -84,101 +60,63 @@ test("v0.64: custo racial exibido sem inventar descontos, alterações de custo 
  assert.equal(racialXpLabel("normal"),"XP normal");
 });
 
-test("quatro linhagens, sem criar classes obrigatórias",()=>{
- assert.deepEqual(Object.keys(RACES),["humano","lucker_sangue","lucker_puro","runa_espinhos"]);
- assert.deepEqual(racialGrants(character("humano")),["armas-fogo","maestria-armas-fogo"]);
+test("Quatro origens e quatro heranças mistas sem acumular pacotes",()=>{
+ assert.deepEqual(Object.keys(RACES).sort(),["arcano_humano","arcano_lucker","hibrido_humano","hibrido_sangue","humano","lucker_sangue","lucker_puro","runa_espinhos"].sort());
+ for(const [race,grants] of [["humano",["maestria-armas-fogo"]],["lucker_sangue",["transfusao-sanguinaria"]],["lucker_puro",["dominio-psiquico"]],["runa_espinhos",["explosao-runica"]],["arcano_humano",["maestria-armas-fogo"]],["arcano_lucker",["dominio-psiquico"]],["hibrido_humano",["maestria-armas-fogo"]],["hibrido_sangue",["transfusao-sanguinaria"]]]){
+  const c=character(race);
+  assert.deepEqual(racialGrants(c),grants);
+  for(const id of ["armas-fogo","sangue","sagrado","pugilismo","criar-item-foco-magia"])assert.equal(ownsSkill(id,c),false,race+" não concede "+id);
+  assert.equal(skillXpCost("criar-item-foco-magia",1,c),1);
+  assert.equal(skillXpCost(grants[0],1,c),0);
+ }
+ assert.deepEqual(racialCostTable("attr","inteligencia",character("arcano_humano")),AT_DISCOUNT);
+ assert.deepEqual(racialCostTable("attr","inteligencia",character("arcano_lucker")),AT_COST);
+ assert.deepEqual(racialCostTable("attr","vigor",character("hibrido_humano")),AT_DISCOUNT);
+ assert.deepEqual(racialCostTable("attr","vigor",character("hibrido_sangue")),AT_COST);
 });
-
-test("Lucker de Sangue recebe Sangue e Transfusão Sanguinária, sem Foco inventado",()=>{
- const c=character("lucker_sangue");
- assert.deepEqual(racialGrants(c),["sangue","transfusao-sanguinaria"]);
- assert.equal(ownsSkill("sangue",c),true);
+test("Domínio Mágico preserva ID e exige compra, Disciplina e Inteligência, sem Artesão",()=>{
+ const c=character("lucker_puro",{attributes:{inteligencia:1},practices:{armas_conjuracao:1}});
  assert.equal(ownsSkill("criar-item-foco-magia",c),false);
-});
-
-test("Lucker Puro recebe Sagrado e um básico; Foco custa zero mas precisa ser adquirido",()=>{
- const valid=["fogo","agua","vento","terra"];
- for(const element of valid){
-  const c=character("lucker_puro",{pureElement:element});
-  assert.deepEqual(racialGrants(c),["sagrado",element]);
-   assert.equal(ownsSkill("criar-item-foco-magia",c),false);
-   assert.equal(skillXpCost("criar-item-foco-magia",1,c),0);
-  assert.equal(raceChoicesComplete(c),true,element+" deve completar a escolha inicial");
- }
- assert.equal(raceChoicesComplete(character("lucker_puro")),false);
- for(const invalid of ["sangue","trevas","veneno","psiquico"]){
-  const other=character("lucker_puro",{pureElement:invalid});
-  assert.deepEqual(racialGrants(other),["sagrado"],invalid+" não é uma concessão gratuita");
-  assert.equal(raceChoicesComplete(other),false,invalid+" não completa a origem");
- }
- const bought=character("lucker_puro",{pureElement:"",skills:["sangue","trevas","veneno"]});
- for(const element of ["sangue","trevas","veneno"])
-  assert.equal(ownsSkill(element,bought),true,"Compra manual preservada: "+element);
- assert.deepEqual(racialGrants(bought),["sagrado"]);
-});
-
-test("Foco do Lucker Puro não ignora Disciplina, Inteligência ou Artesão",()=>{
- const c=character("lucker_puro",{attributes:{inteligencia:1,destreza:1},practices:{armas_conjuracao:1,artesao:1}});
- assert.equal(skillXpCost("criar-item-foco-magia",1,c),0);
- assert.equal(ownsSkill("criar-item-foco-magia",c),false,"Requisitos completos não concedem Perícia automaticamente");
  c.skills.push("criar-item-foco-magia");
- assert.equal(ownsSkill("criar-item-foco-magia",c),true,"Compra explícita registra Perícia");
- assert.equal(skillXpCost("criar-item-foco-magia",1,character("humano")),1);
- assert.equal(skillXpCost("criar-item-foco-magia",1,character("lucker_sangue")),1);
- const requirements=source.slice(source.indexOf("function skillReq("),source.indexOf("function geneLayout("));
- assert.match(requirements,/id==="criar-item-foco-magia"&&\(disc<1\|\|\(s.attributes.inteligencia\|\|0\)<1\|\|art<1\)/);
- assert.match(source,/"criar-item-foco-magia":\[\["p:armas_conjuracao:1","a:inteligencia:1","p:artesao:1"\]\]/);
+ assert.equal(ownsSkill("criar-item-foco-magia",c),true);
+ assert.equal(skillXpCost("criar-item-foco-magia",1,c),1);
+ assert.ok(source.includes('id==="criar-item-foco-magia"&&(disc<1||(s.attributes.inteligencia||0)<1)'));
+ assert.ok(source.includes('"criar-item-foco-magia":[["p:armas_conjuracao:1","a:inteligencia:1"]]'));
 });
-test("Livro e portal não apresentam opções raciais revogadas como gratuitas",()=>{
- const book=readFileSync(new URL("../docs/livro-do-jogador.md",import.meta.url),"utf8");
- const portal=readFileSync(new URL("../livro.html",import.meta.url),"utf8");
- assert.ok(!portal.includes("dois elementos diferentes entre Ar, Água, Terra e Fogo"));
- assert.ok(!portal.includes("Criar Item de Foco e Magia + Sangue, Trevas ou Veneno"));
- assert.ok(portal.includes("Explosão Rúnica"),"Explosão Rúnica precisa constar da tabela racial");
- assert.ok(book.includes("Perícia em Elemento Sagrado gratuita e mais uma Perícia elemental básica à escolha: Fogo, Água, Ar ou Terra."),"A lista positiva de escolhas de origem deve permanecer restrita às cinco opções aprovadas");
-});
-
-test("Migração da concessão Lucker Puro legada não vira XP nem apaga Perícia comprada",()=>{
- assert.ok(source.includes('s.race==="lucker_puro"&&["sangue","trevas","veneno"].includes(v.pureElement)'));
- assert.ok(source.includes('s.notes.includes("Elemento de origem Lucker Puro (legado):")'));
- assert.ok(source.includes('racialElementMigrated=raw.race==="lucker_puro"'));
- assert.ok(source.includes('const PURE_ELEMENTS=[["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"]]'));
- assert.ok(source.includes('!state.pureElement&&PURE_ELEMENTS.some(([id])=>id===value)'),"Ficha concluída pode reparar apenas concessão ausente");
- assert.ok(source.includes('Atualizar elemento de origem (uma única escolha gratuita)'),"Ficha concluída deve oferecer regularização da origem");
-});
-
-test("ficha concluída com escolha racial antiga permite apenas uma regularização",()=>{
- const begin=source.indexOf("function changeRaceElement(");
- const end=source.indexOf("function renderRacePanel(",begin);
- assert.ok(begin>0&&end>begin);
- const fragment=source.slice(begin,end);
- const valid=[["fogo","Fogo"],["agua","Água"],["vento","Ar"],["terra","Terra"]];
- const original=character("lucker_puro",{pureElement:"",creationLocked:true,pending:null});
- let saves=0,renders=0;
- const edit=new Function("state","PURE_ELEMENTS","RUNE_ELEMENTS","racialGrants","dependentsValid","toast","render","save",
-  fragment+";return changeRaceElement;")(original,valid,[],racialGrants,()=>null,()=>{},()=>{renders++;},()=>{saves++;});
- edit("pure","terra");
- assert.equal(original.pureElement,"terra");
- assert.equal(saves,1);assert.equal(renders,1);
- edit("pure","fogo");
- assert.equal(original.pureElement,"terra","Após regularização não pode trocar de benefício gratuito na ficha concluída");
- const blocked=character("lucker_puro",{pureElement:"",creationLocked:true,pending:{roll:true}});
- const blockedEdit=new Function("state","PURE_ELEMENTS","RUNE_ELEMENTS","racialGrants","dependentsValid","toast","render","save",
-  fragment+";return changeRaceElement;")(blocked,valid,[],racialGrants,()=>null,()=>{},()=>{},()=>{});
- blockedEdit("pure","fogo");
- assert.equal(blocked.pureElement,"","Pendente de combate impede alteração racial");
-});
-
-test("Runa Espinhos recebe Pugilismo, Foco, Explosão Rúnica e somente um elemento gratuito",()=>{
+test("Essência Runa é escolha corporal, não compra ou concessão elemental",()=>{
  const c=character("runa_espinhos",{runeElements:["vento","terra"]});
- assert.deepEqual(racialGrants(c),["pugilismo","criar-item-foco-magia","explosao-runica","vento"]);
-  assert.equal(ownsSkill("escudo-arcano",c),false);
-  assert.equal(ownsSkill("explosao-runica",c),true);
-  assert.equal(ownsSkill("terra",c),false,"O segundo elemento não é mais gratuito");
+ assert.deepEqual(racialGrants(c),["explosao-runica"]);
+ assert.equal(ownsSkill("vento",c),false);
+ assert.equal(ownsSkill("terra",c),false);
  assert.equal(raceChoicesComplete(c),true);
- assert.equal(raceChoicesComplete(character("runa_espinhos",{runeElements:["fogo","fogo"]})),true);
- assert.equal(raceChoicesComplete(character("runa_espinhos",{runeElements:["fogo",""]})),true);
- assert.deepEqual(racialGrants(character("runa_espinhos",{runeElements:["sangue","trevas"]})),["pugilismo","criar-item-foco-magia","explosao-runica"]);
+ assert.equal(raceChoicesComplete(character("runa_espinhos")),false);
+ assert.equal(raceChoicesComplete(character("lucker_puro")),true);
+ assert.equal(raceChoicesComplete(character("arcano_humano",{pendingMixedRace:"arcano"})),false);
+});
+test("Ficha concluída permite regularizar essência Runa ausente uma única vez",()=>{
+ const begin=source.indexOf("function changeRaceElement("),end=source.indexOf("function renderRacePanel(",begin);
+ assert.ok(begin>0&&end>begin);
+ const choices=[["terra","Terra"],["fogo","Fogo"]];
+ const original=character("runa_espinhos",{creationLocked:true,pending:null});
+ let saves=0;
+ const bind=state=>new Function("state","RUNE_ELEMENTS","dependentsValid","toast","render","save",source.slice(begin,end)+";return changeRaceElement;")(state,choices,()=>null,()=>{},()=>{},()=>{saves++;});
+ const edit=bind(original);
+ edit("rune-0","terra");
+ assert.equal(original.runeElements[0],"terra");
+ assert.equal(saves,1);
+ edit("rune-0","fogo");
+ assert.equal(original.runeElements[0],"terra");
+ assert.equal(saves,1);
+ assert.deepEqual(racialGrants(original),["explosao-runica"]);
+ const pending=character("runa_espinhos",{creationLocked:true,pending:{roll:true}});
+ bind(pending)("rune-0","fogo");assert.equal(pending.runeElements[0],"");
+ const pure=character("lucker_puro",{creationLocked:true});
+ bind(pure)("pure","terra");assert.equal(pure.pureElement,"");
+});
+test("Migração preserva os Graus registrados e não concede elemento de origem",()=>{
+ assert.ok(source.includes("s.racialInitialAttributes=[]; // Graus registrados preservados; nenhum grau novo automático."));
+ assert.ok(source.includes('racialOrigin(s)==="lucker_puro"&&["sangue","trevas","veneno"].includes(v.pureElement)'));
+ assert.ok(source.includes('const rawSkills=Array.isArray(v.skills)'));
 });
 
 test("v0.56: seis Graus, três faixas acumuladas por tipo de fonte",()=>{
@@ -254,7 +192,7 @@ test("perícias raciais não são lançadas no ledger de XP como compras",()=>{
   skills:["criar-item-foco-magia"]
  }));
  assert.equal(pure.training,4,"Pré-requisitos de Foco permanecem pagos");
- assert.equal(pure.skills,0,"Foco do Lucker Puro só tem custo 0 depois da compra");
+ assert.equal(pure.skills,1,"Domínio Mágico tem custo comum de 1 XP");
  const rune=calculate(character("runa_espinhos",{runeElements:["fogo","agua"]}));
  assert.equal(rune.skills,0); // Foco, Pugilismo, Explosão Rúnica e primeiro elemento são grátis
  const bought=calculate(character("humano",{skills:["pugilismo"]}));
@@ -296,4 +234,4 @@ test("interface inclui seletor, persistência, salvaguardas e marcador manual de
  assert.ok(source.includes("if(!raceChoicesComplete())"));
 });
 
- test("Orçamento de criação: Runa 16 e demais 15; teto acumulado 260",()=>{const code=source.slice(source.indexOf("const CREATE_BUDGET="),source.indexOf("// Todas as especializações Avançadas"));const {initialXP,maxEarnedXP}=new Function(code+";return {initialXP,maxEarnedXP};")();for(const race of Object.keys(RACES)){const s=character(race);assert.equal(initialXP(s),race==="runa_espinhos"?16:15);assert.equal(initialXP(s)+maxEarnedXP(s),260);}});
+ test("Orçamento de criação: todas as origens 15; teto acumulado 260",()=>{const code=source.slice(source.indexOf("const CREATE_BUDGET="),source.indexOf("// Todas as especializações Avançadas"));const {initialXP,maxEarnedXP}=new Function(code+";return {initialXP,maxEarnedXP};")();for(const race of Object.keys(RACES)){const s=character(race);assert.equal(initialXP(s),15);assert.equal(initialXP(s)+maxEarnedXP(s),260);}});

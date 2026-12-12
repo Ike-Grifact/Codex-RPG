@@ -25,10 +25,11 @@ test("Druídica: detalhes concisos e separados do verbete completo",()=>{
  assert.ok(entry[1].length<330,"Resumo não é curto: "+entry[1].length);
  assert.doesNotMatch(entry[1],/Domar|influência|Pavor maior/);
  assert.match(app,/sid==="pericia-druidica"\?CARD_BRIEFS\[sid\]:detail/);
- assert.match(page,/Ler regras completas da Druídica/);
+ assert.match(app,/Regras e cancelamentos no verbete completo/);
+ assert.ok(existsSync(join(root,"../pericias/pericia-druidica.html")));
  assert.doesNotMatch(page,/G2 exige Domar Média|G3 exige Domar Grande/);
  const req=section(app,"const CARD_REQUIREMENTS={","const CARD_EFFECTS={").match(/"pericia-druidica": "([^"]+)"/)?.[1];
- assert.equal(req,"Criar Item de Foco e Magia + Perícia em Elemento Terra");
+ assert.equal(req,"Domínio Mágico + Perícia em Elemento Terra");
 });
 test("Mapas de SVG dos nove elementos, incluindo Psíquico, e das armas existem",()=>{
  for(const id of ["psiquico","fogo","agua","vento","terra","sagrado","sangue","veneno","trevas","armas-leves","armas-medias","armas-pesadas"]){
@@ -41,7 +42,7 @@ test("Mapas de SVG dos nove elementos, incluindo Psíquico, e das armas existem"
   ["Arco Longo","weapon","arma-arco"],["Besta Pesada","weapon","arma-besta"],
   ["Punhal","weapon","arma-adaga"],["Espada Longa","weapon","arma-espada"],
   ["Machado de Guerra","weapon","arma-machado"],["Montante","weapon","arma-montante"],
-  ["Revólver","firearm","arma-pistola"],["Armadura Média","armor","armadura-media"],
+  ["Revólver","firearm","equip-revolver"],["Armadura Média","armor","armadura-media"],
   ["Escudo Médio","shield","armadura-escudo"]
  ]){
   const id=icons.codexItemIconId({name,kind});

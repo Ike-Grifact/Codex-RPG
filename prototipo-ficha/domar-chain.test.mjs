@@ -6,17 +6,16 @@ const source=readFileSync(new URL("./app.js",import.meta.url),"utf8");
 const between=(a,b)=>{const begin=source.indexOf(a),end=source.indexOf(b,begin+a.length);
  assert(begin>=0&&end>begin,"Trecho não encontrado: "+a);
  return source.slice(begin,end);};
-const weaponMasteryDefs=between("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
-const check=Function("racialGrants","ownsSkill","ADVANCED_SOURCE_DEFS","SOURCE_PROPS",weaponMasteryDefs+between("function skillReq(","function movement(")+"return {skillReq,dependentsValid};")(
+const weaponMasteryDefs=between("const MELEE_MASTERY_IDS=","const SKILLS=[");
+const check=Function("racialGrants","ownsSkill","ADVANCED_SOURCE_DEFS","SOURCE_PROPS","racialOrigin",weaponMasteryDefs+between("function skillReq(","function movement(")+"return {skillReq,dependentsValid};")(
  () => [],
  (id,s) => (s.skills||[]).includes(id),
- [],{}
-);
+ [],{},s=>s.race||"humano");
 const {skillReq,dependentsValid}=check;
 const start=source.indexOf("const GENE_AUTO_REQUIREMENTS=");
 const end=source.indexOf("\n};",start);
 assert(start>=0&&end>start,"Tabela de compra assistida indisponível");
-const auto=Function("return "+source.slice(start+"const GENE_AUTO_REQUIREMENTS=".length,end+3))();
+const auto=Function(weaponMasteryDefs+"\nreturn "+source.slice(start+"const GENE_AUTO_REQUIREMENTS=".length,end+3))();
 const listStart=source.indexOf("const SKILLS="),listEnd=source.indexOf("];",listStart);
 const prices=new Map(Function(weaponMasteryDefs+"return "+source.slice(listStart+"const SKILLS=".length,listEnd+2))()
  .map(([id,, ,xp])=>[id,xp]));
@@ -75,9 +74,9 @@ test("Compra assistida inclui as duas Perícias anteriores e cobra três vezes 1
 
 test("Druídica custa 1 XP e exige Foco + Terra, não Domar",()=>{
  const d=base();d.practices.armas_conjuracao=1;d.practices.artesao=1;
- assert.match(skillReq("pericia-druidica",d),/Criar Item de Foco e Magia/);
+ assert.match(skillReq("pericia-druidica",d),/Domínio Mágico/);
  d.skills=["terra"];
- assert.match(skillReq("pericia-druidica",d),/Criar Item de Foco e Magia/);
+ assert.match(skillReq("pericia-druidica",d),/Domínio Mágico/);
  d.skills=["criar-item-foco-magia"];
  assert.match(skillReq("pericia-druidica",d),/Terra/);
  d.skills=["criar-item-foco-magia","terra"];
@@ -98,7 +97,7 @@ test("Druídica depende de Foco e Terra, independentemente de Domar",()=>{
  assert.equal(dependentsValid(d),null);
  assert.equal(dependentsValid({...d,skills:[...d.skills,pequena]}),null);
  assert.match(dependentsValid({...d,skills:d.skills.filter(x=>x!=="terra")}),/Perícia Terra|Elemento Terra/);
- assert.match(dependentsValid({...d,skills:d.skills.filter(x=>x!=="criar-item-foco-magia")}),/Criar Item de Foco e Magia/);
+ assert.match(dependentsValid({...d,skills:d.skills.filter(x=>x!=="criar-item-foco-magia")}),/Domínio Mágico/);
 });
 test("Compra assistida da Druídica inclui somente Foco e Terra como Perícias diretas",()=>{
  assert.deepEqual(auto["pericia-druidica"][0],["s:criar-item-foco-magia","s:terra"]);

@@ -22,11 +22,12 @@ const assert=(p,msg)=>{if(!p)throw Error(msg);};
   assert((await page.locator("#public-count").innerText()).includes("2 / 6"),"Teto público incorreto");
   await page.locator('#editor [data-field="xp"]').fill("20");
   await page.locator('#editor [data-field="xp"]').dispatchEvent("change");
+  await page.locator('[data-life="-1"]').click(); // criatura ferida não deve recuperar Vida ao evoluir
   await page.locator('#editor [data-grade="attr"][data-key="forca"][data-delta="1"]').click();
   await page.locator('#editor [data-grade="attr"][data-key="forca"][data-delta="1"]').click();
   assert((await page.locator("#editor").innerText()).includes("2d10")||
       await page.locator("#editor .cf-die.d10").count()===2,"Monstro grau 2 não rolou dois d10");
-  assert((await page.locator(".cf-stat-life strong").innerText()).includes("4 / 5"),"Vida atual não foi mantida após subir a Vida máxima");
+  assert((await page.locator(".cf-stat-life strong").innerText()).includes("3 / 5"),"Vida atual ferida não foi mantida após subir a Vida máxima");
   await page.locator("[data-life-full]").click();
   assert((await page.locator(".cf-stat-life strong").innerText()).includes("5 / 5"),"Restaurar Vida ao máximo falhou");
   await page.locator('[data-life="-1"]').click();
@@ -52,7 +53,8 @@ const assert=(p,msg)=>{if(!p)throw Error(msg);};
   assert(await page.locator('[data-grade="practice"][data-key="armas_conjuracao"]').count()===2,"Disciplina G1 ausente no humano comum");
   const skill=page.locator('#editor [data-skill="armas-leves"]');
   assert(await skill.count()===1&&await skill.isEnabled(),"Humano comum não habilitou Perícia em Armas Leves");
-  assert(await page.locator("#cf-skills .cf-skill-card").count()===104,"O catálogo de 104 Perícias visíveis do jogador não foi carregado");
+  const expectedSkills=await page.evaluate(async()=>{const m=await import("/prototipo-ficha/skills-catalog.mjs");return m.PLAYER_SKILLS.filter(s=>m.isVisiblePlayerSkill(s.id)).length;});
+  assert(await page.locator("#cf-skills .cf-skill-card").count()===expectedSkills,"O catálogo visível não coincide com a ficha do jogador");
   assert(await page.locator('[data-skill="bioetica"]').count()===1,"Bioética não está no editor de inimigos");
   assert(await page.locator('[data-skill="pericia-druidica"]').count()===1,"Perícia Druídica não está no editor");
   assert(await page.locator('[data-skill="maos-leves"]').count()===1,"Mãos Leves não está no editor");
