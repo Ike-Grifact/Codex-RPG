@@ -800,3 +800,7 @@ DEFINIDO — solicitação autoral: limitar ícone do foco; consulta de efeito p
 
 ### 11/12/2026 — Interface de rolagem e Sangue
 **DEFINIDO — decisão autoral:** retirar o nome “Rolador” do botão de sessão, preservar ícone de dado e nome funcional “Rolagem” na janela. Compactar Marcas de Sangue ao lado de Transfusão Sanguinária, com contador clicável que abre o gerenciamento; manter acesso pelo elemento Sangue sem duplicar a reserva. Sem alterar custos, requisitos, aquisição ou resolução da Perícia. Site e Foundry em branches independentes de revisão.
+
+
+### 11/12/2026 — Focos por peso e invocação em sessão
+**DEFINIDO — pedido autoral:** disponibilizar focos Médios e Pesados no site e Foundry com preços proporcionais. **Interpretação de playtest:** ampliar as fontes avulsas que já estão no Mercador, preservar nomes/IDs leves e capacidade 1/2/3; preços comuns B/2B/3B (referência B=10 ajustável), Sagrado 3B/6B/9B, Item Obscuro 20/40/60 VT (20 Leve preservado; extrapolação para teste). Pedra da Alma mantém preços e restrição; orgânicos de Veneno mantêm 3 VT e capacidade atual até definir quantidades. Não reintroduzir foco pronto de aquisição normal nem pedras separadas de Psique. Invocação compartilha controle de Integridade com concentração, mas usa E−T residual positivo, conforme Livro; sem DE/Vida próprias. Ficha independente/porte/ações e reparos continuam em revisão.

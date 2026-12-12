@@ -165,3 +165,25 @@ test("Conjuração modular: soma de níveis, fontes, aceleração e limites",()=
  assert.ok(app.includes("function magicComposerFields("));
  assert.ok(css.includes(".fp-magic-config"));
 });
+
+test("fontes elementais têm pesos, preço e capacidade proporcionais; nomes leves preservados",()=>{
+ const source=app.slice(app.indexOf("function merchantStoneRow("),app.indexOf("function manualFirearmModels("));
+ const row=runInNewContext(source+"\nmerchantStoneRow",{STONE_FOR_SALE:[["Fogo","common"],["Sagrado","rare"]],magicElementId:x=>x.toLowerCase()});
+ const state={trade:{stonePrices:{common:12}}};
+ for(const [name,base] of [["Fogo",12],["Sagrado",36],["Trevas",20]]){
+  const rows=[1,2,3].map(n=>row(name,state,n));
+  assert.equal(rows.map(x=>x.priceVT).join(","),[base,2*base,3*base].join(","));
+  assert.equal(rows.map(x=>x.load).join(","),"1,2,3");
+  assert.equal(rows.map(x=>x.category).join(","),"leve,medio,pesado");
+ }
+ assert.equal(row("Fogo",state,1).name,"Pedra Elemental de Fogo");
+ assert.equal(row("Trevas",state,1).name,"Item Obscuro");
+});
+test("invocação usa saldo E-T, sem criar concentração de Integridade zero",()=>{
+ const source=app.slice(app.indexOf("function registerMagicConcentration("),app.indexOf("function cancelMagicForDamage("));
+ const state={concentrations:[]};
+ const fn=runInNewContext(source+"\nregisterMagicConcentration",{state,concentrationRows:()=>state.concentrations,getId:()=>"inv",recordedMagicWait:()=>0,arcaneShieldIntegrity:r=>r.E+Math.floor(r.P/2),MAGIC_MANIFESTATIONS:{},MAGIC_MANIFESTATION_EFFECTS:{}});
+ const p={opts:{magicModular:{concentrate:true,invocation:true,components:[],elements:["fogo"],heldFoci:[],heldPrimordial:1}}};
+ fn(p,{success:true,E:4,P:2,reached:6});assert.equal(state.concentrations[0].integrity,2);
+ fn(p,{success:true,E:1,P:2,reached:3});assert.equal(state.concentrations.length,1);
+});

@@ -904,3 +904,5 @@ Foundry [PR #320](https://github.com/Ike-Grifact/Codex-RPG/pull/320), base 29789
 
 
 11/12/2026 — Site: retirado painel permanente de Marcas de Sangue da área de Perícias; contador abre diálogo existente, compartilhando estado com elemento Sangue e Transfusão. Mantida ativação separada e proteção de recursos. Rótulo Rolador removido do botão e substituído por Rolagem na janela. E2E de sessão atualizado para conferir contador, diálogo, pagamento, persistência e mobile; execução pendente. Main preservada.
+
+11/12/2026 — Site: Mercador recebe variantes Média/Pesada das pedras comuns, Sagrado e Item Obscuro, mantendo compras anteriores e pacote inicial Leve. Invocação simples registra Integridade E−T no painel existente; zero não cria reserva. Testes de proporção e registro acrescentados; CI pendente. Main preservada.
