@@ -497,6 +497,13 @@
             <label>Quantidade G1 <input id="collect-amount" type="number" min="1" max="999" value="1"></label>
             <button class="fp-secondary" type="button" data-action="trade-collect">+ Registrar coleta</button>
           </div></details>
+          <details class="fp-inventory-collect"><summary>Reduzir VT</summary><div class="fp-trade-collect">
+            <h4>Registrar gasto manual</h4>
+            <label>Quantidade de VT <input id="trade-reduce-amount" type="number" min="1" step="1" value="1"></label>
+            <button class="fp-secondary" type="button" data-action="trade-reduce">− Reduzir VT</button>
+            <small>Debita primeiro o Selo de Troca e depois os recursos físicos, sem comprar equipamento.</small>
+          </div></details>
+          <p class="fp-trade-meta">Gastos manuais: <strong id="trade-manual-spent">0 VT</strong>.</p>
           <p class="fp-trade-meta">Total gasto em compras deste catálogo: <strong id="trade-spent">0 VT</strong>. Descontos e sobrepreços por Perícias de Comércio ainda não foram definidos.</p>
           <div class="fp-crystal-summary" id="crystal-summary"></div>
         </section>

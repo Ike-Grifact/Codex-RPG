@@ -2199,7 +2199,7 @@ function playRollSound(){
   }
  }catch(err){console.warn("Codex: áudio indisponível",err);}
 }
-function tradeDefault(legacy=NPC_MODE){return {initial:legacy?LEGACY_STARTING_VT:STARTING_VT,seal:legacy?null:STARTING_VT,resources:Object.fromEntries(RESOURCES.map(([k])=>[k,legacy?4:0])),purchases:[],collected:false,starterBasic:false,starterPackage:"",
+function tradeDefault(legacy=NPC_MODE){return {initial:legacy?LEGACY_STARTING_VT:STARTING_VT,seal:legacy?null:STARTING_VT,resources:Object.fromEntries(RESOURCES.map(([k])=>[k,legacy?4:0])),purchases:[],collected:false,manualSpent:0,starterBasic:false,starterPackage:"",
  stonePrices:{common:null,rare:null},stones:[]};}
 function hasTradeSeal(s=state){return Number.isSafeInteger(s.trade?.seal)&&s.trade.seal>=0;}
 function physicalWallet(s=state){return RESOURCES.reduce((n,[k])=>n+Number(s.trade?.resources?.[k]||0),0);}
@@ -2804,6 +2804,7 @@ function normalize(v){
   s.trade.starterPackage=STARTER_PACKS.some(p=>p.id===rawTrade.starterPackage)?rawTrade.starterPackage:"";
   s.trade.resources=Object.fromEntries(RESOURCES.map(([k])=>[k,clamp(Math.floor(rawTrade.resources?.[k]||0),0,100000)]));
    s.trade.collected=!!rawTrade.collected;
+   s.trade.manualSpent=Number.isSafeInteger(rawTrade.manualSpent)&&rawTrade.manualSpent>=0?rawTrade.manualSpent:0;
   // Valores introduzidos pela mesa: experimentais; sem preço oficial presumido.
   const raw=rawTrade.stonePrices?.common;
   const B=raw===null||raw===undefined||raw===""?null:clamp(Math.floor(raw),1,3333);
@@ -5494,7 +5495,7 @@ function merchantConsultationRows(){return [{name:"Componentes orgânicos de Ven
 function merchantRows(s=state){return [...CATALOG.filter(it=>!it.legacy&&it.kind!=="focus"&&it.name!=="Bandoleira"),...STONE_FOR_SALE.flatMap(([el])=>[1,2,3].map(size=>merchantStoneRow(el,s,size))),...[1,2,3].map(size=>merchantStoneRow("Trevas",s,size)),...merchantSoulRows(),...merchantFirearmRows(),...merchantManualAmmoRows(),...merchantFundaRows(),...merchantExternalRows(),...merchantConsultationRows()];}
 function merchantEntry(name){const canonical=["Pedra Elemental de Trevas (Item Amaldiçoado)","Pedra Elemental de Trevas","Item Amaldiçoado"].includes(name)?"Item Obscuro":name;return merchantRows().find(x=>x.name===canonical)||null;}
 function merchantAvailable(it,s=state){return !!it&&it.status!=="PENDENTE"&&it.category!=="pendente"&&it.priceVT>0&&(!it.manualFirearm||it.grade<=merchantGradeLimit(s))&&(!it.soulStone||s.level>1)&&catalogPurchaseRows(it).length>0;}
-function merchantResourceDraftChanged(){return !hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
+function merchantResourceDraftChanged(){return !hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&!state.trade.manualSpent&&tradeDraft&&RESOURCES.some(([k])=>Number(tradeDraft[k]||0)!==Number(state.trade.resources[k]||0));}
 function merchantAmmoRow(it){return it?catalogPurchaseRows(it).find(x=>x.ammoRole==="supply"):null;}
 function merchantAmmoMix(it){
  const row=merchantAmmoRow(it);if(!row)return null;
@@ -5555,7 +5556,7 @@ function wizardEquipment(){
  if(tradeOwner!==state){tradeOwner=state;tradeDraft={...state.trade.resources};merchantView=merchantDefaults();}
  const spent=state.trade.purchases.reduce((n,p)=>n+Number(p.price||0),0),remaining=walletValue();
   const currentPercent=loadPercent(),currentLoadStatus=currentPercent>=100?"over":"normal";
- const editable=!hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected;
+ const editable=!hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&!state.trade.manualSpent;
  // Depois da primeira compra, mostrar recursos restantes, não a distribuição original.
  if(!editable)tradeDraft={...state.trade.resources};
  const sum=RESOURCES.reduce((n,[k])=>n+Number(tradeDraft[k]||0),0);
@@ -7145,6 +7146,9 @@ function renderTrade(){
  const total=walletValue(),spent=state.trade.purchases.reduce((n,x)=>n+x.price,0);
  $("trade-total").textContent=total+" VT";
  $("trade-spent").textContent=spent+" VT";
+ if($("trade-manual-spent"))$("trade-manual-spent").textContent=(state.trade.manualSpent||0)+" VT";
+ if($("trade-reduce-amount"))$("trade-reduce-amount").max=String(total);
+ const reduceButton=panel.querySelector('[data-action="trade-reduce"]');if(reduceButton)reduceButton.disabled=total===0||!!state.pending;
  if($("crystal-summary")){
   // Não permitir nova seleção de Sangue no nível 1, mas preservar fichas legadas em leitura.
   const elements=["","Fogo","Água","Ar","Terra","Psíquico","Veneno","Sagrado","Trevas",
@@ -7154,7 +7158,7 @@ function renderTrade(){
    elements.map(x=>'<option value="'+esc(x)+'"'+(x===state.elementalCrystal.element?" selected":"")+'>'+esc(x||"Escolha o elemento")+'</option>').join("")+
    '</select></label>':'<span>Sem Cristal Elemental inicial. Adquira Domínio Mágico para receber um.</span>';
  }
- const canAllocate=!hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected;
+ const canAllocate=!hasTradeSeal()&&!state.trade.purchases.length&&!state.trade.collected&&!state.trade.manualSpent;
  const draftSum=RESOURCES.reduce((n,[k])=>n+Number(tradeDraft[k]||0),0);
  $("trade-allocate").innerHTML=hasTradeSeal()?'<p>Patrimônio inicial no Selo de Troca. Recursos coletados são separados.</p>':RESOURCES.map(([key,name])=>
   '<label class="fp-trade-resource">'+name+'<input type="number" min="0" max="'+STARTING_VT+'" step="1" data-trade-draft="'+key+'" value="'+tradeDraft[key]+'"'+(canAllocate?"":" disabled")+'></label>').join("")+
@@ -7271,6 +7275,21 @@ function addTestFocus(){
  item.name=row.name+" de "+(state.elementalCrystal.element||"Psíquico")+" (teste)";
  state.items.push(item);render();save();
  toast("Foco de teste adicionado; fabricação com Artesão continua pendente.");
+}
+function manualTradeDebit(amount,s=state){
+ if(!Number.isSafeInteger(amount)||amount<1)throw Error("Informe uma quantidade inteira positiva de VT.");
+ const manualSpent=(s.trade.manualSpent||0)+amount;
+ if(!Number.isSafeInteger(manualSpent))throw Error("Limite de registro de VT atingido.");
+ return {...debitTrade(amount,undefined,s),manualSpent};
+}
+function spendManualVT(){
+ if(state.pending){toast("Finalize a rolagem antes de reduzir VT.");return;}
+ const amount=$("trade-reduce-amount")?.valueAsNumber;
+ let change;
+ try{change=manualTradeDebit(amount);}catch(err){toast(err.message);return;}
+ if(!confirm("Reduzir "+amount+" VT? Saldo após o desconto: "+(walletValue()-amount)+" VT. Nenhum equipamento será comprado."))return;
+ Object.assign(state.trade,change);tradeDraft={...state.trade.resources};
+ render();save();toast("Desconto registrado: −"+amount+" VT.");
 }
 function collectResources(){
  const k=$("collect-type")?.value,n=Math.floor(Number($("collect-amount")?.value||0));
@@ -7782,7 +7801,7 @@ function onClick(event){
  case "roll":roll();break;
  case "wizard-vt-allocate":
  case "trade-allocate":{
-  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected)return;
+  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected||state.trade.manualSpent)return;
   const total=RESOURCES.reduce((n,[k])=>n+Number(tradeDraft[k]||0),0);
   if(total!==LEGACY_STARTING_VT){toast("Distribua exatamente "+LEGACY_STARTING_VT+" VT entre os recursos comuns.");return;}
   state.trade.resources={...tradeDraft};render();save();toast("Composição dos recursos iniciais atualizada.");break;
@@ -7803,6 +7822,7 @@ function onClick(event){
   wizardShopCategory=button.dataset.category;wizardPersist();renderWizard();break;
  }
  case "trade-collect":collectResources();break;
+  case "trade-reduce":spendManualVT();break;
  case "focus-test":addTestFocus();break;
  case "confirm-kept":{const p=state.pending;if(!p?.selected.length)return;p.keepConfirmed=true;save();renderComposer();break;}
  case "pending-symbol-step":{
@@ -7997,7 +8017,7 @@ function onChange(event){
  }
 
  if(el.dataset.wizardVtDraft!==undefined){
-  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected)return;
+  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected||state.trade.manualSpent)return;
   const k=el.dataset.wizardVtDraft;
   if(!RESOURCES.some(([key])=>key===k))return;
   tradeDraft[k]=clamp(Math.floor(el.value),0,LEGACY_STARTING_VT);renderWizard();return;
@@ -8007,7 +8027,7 @@ function onChange(event){
   wizardTradePreferred=el.value;wizardPersist();refreshMerchant();return;
  }
  if(el.dataset.tradeDraft!==undefined){
-  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected)return;
+  if(hasTradeSeal()||state.trade.purchases.length||state.trade.collected||state.trade.manualSpent)return;
   const k=el.dataset.tradeDraft;if(!RESOURCES.some(x=>x[0]===k))return;
   tradeDraft[k]=clamp(Math.floor(el.value),0,LEGACY_STARTING_VT);
   renderTrade();return;
