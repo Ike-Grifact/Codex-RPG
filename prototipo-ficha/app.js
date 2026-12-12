@@ -2367,10 +2367,19 @@ const TEMP_EFFECTS=[["blessing","Bênção","Atributos +G"],["affliction","Afli�
 function effectGrade(value){const n=Number(value);return Number.isSafeInteger(n)&&n>0?n:0;}
 function normalizeTempEffects(value){return Object.fromEntries(TEMP_EFFECTS.map(([k])=>[k,effectGrade(value?.[k])]));}
 function activeEffect(k,s=state){if(NPC_MODE)return 0;if(s.race==="runa_espinhos"&&(k==="poison"||k==="numb"))return 0;return effectGrade(s.tempEffects?.[k]);}
+const DRUID_FORMS={pequena:{count:0,bonus:0,mana:1,courage:0,charges:0},media:{count:1,bonus:2,mana:1,courage:1,charges:0},grande:{count:2,bonus:3,mana:1,courage:1,charges:3},gigante:{count:2,bonus:4,mana:2,courage:1,charges:3}};
+function druidBonus(id,s=state){const f=s.transformation;return f?.kind==="animal"&&f.version===2&&f.attributes?.includes(id)?DRUID_FORMS[f.size]?.bonus||0:0;}
+function druidActive(s=state){return s.transformation?.kind==="animal"&&s.transformation.version===2;}
+function druidGiant(s=state){return druidActive(s)&&s.transformation.size==="gigante";}
+function druidForms(s=state){if(NPC_MODE||!["pericia-druidica","criar-item-foco-magia","terra"].every(id=>ownsSkill(id,s)))return [];return ["pequena","media","grande",...(ownsSkill("maestria-druidica",s)&&s.attributes.inteligencia>=6&&s.knowledges.astronomia>=2?["gigante"]:[])];}
+function druidRevert(s=state){if(!druidActive(s))return;const bonus=s.transformation.lifeBonus||0;s.transformation=null;s.life=clamp(s.life-bonus,0,maxLife(s));s.concentrations=concentrationRows(s).filter(r=>r.id!=="druidic-form");if(s===state)draft=freshDraft();}
+function druidTransform(size,attributes,focusId){if(!state.creationLocked||state.pending||editMode||druidActive()||!druidForms().includes(size)||state.life<=0)return toast("Forma indisponível.");const f=DRUID_FORMS[size];if(attributes.length!==f.count||new Set(attributes).size!==f.count||attributes.some(id=>!A.some(([k])=>k===id)))return toast("Escolha "+f.count+" Atributos distintos.");if(manaAvailable()<f.mana||state.courage<f.courage)return toast("Mana ou Coragem insuficiente.");const focus=state.items.find(it=>it.id===focusId&&focusMatches(it,"terra")&&focusCapacity(it)===3&&Math.min(it.focusCharges,freeFocusCeiling(it))>=3);if(f.charges&&!focus)return toast("Exige foco Grande de Terra com três cargas livres.");const life=maxLife(),mana=manaAvailable();state.transformation={kind:"animal",version:2,size,attributes};const bonus=maxLife()-life;state.transformation.lifeBonus=bonus;state.life+=bonus;state.courage-=f.courage;if(f.charges)focus.focusCharges-=f.charges;setPrimordialMana(mana-f.mana);state.concentrations=[...concentrationRows(),{id:"druidic-form",skill:"pericia-druidica",name:"Forma Druídica — "+size,elements:[],effects:"+"+f.bonus+"G em "+attributes.map(id=>label("attr",id)).join(", "),primordial:f.mana,foci:[],force:0,integrity:null,integrityMax:null}];draft=freshDraft();save();render();$("fp-druidic-dialog")?.close();}
+function openDruidic(){if(state.pending||editMode)return;if(druidActive()){druidRevert();save();render();return;}const forms=druidForms();if(!forms.length)return;let d=$("fp-druidic-dialog");if(!d){d=document.createElement("dialog");d.id="fp-druidic-dialog";d.className="fp-concentration-dialog";document.body.append(d);}const labels={pequena:"Pequena · 1 Mana",media:"Média · 1 Mana + 1 Coragem · 1 Atributo +2G",grande:"Grande · 1 Mana + 1 Coragem + 3 Terra · 2 Atributos +3G",gigante:"Gigante · 2 Mana + 1 Coragem + 3 Terra · 2 Atributos +4G"};d.innerHTML='<div class="fp-concentration-heading"><h3>Transformação Druídica</h3><button type="button" data-action="druid-close">Fechar</button></div><label>Forma <select id="fp-druid-size">'+forms.map(id=>'<option value="'+id+'">'+labels[id]+'</option>').join("")+'</select></label><p>Escolha a quantidade de Atributos indicada na forma.</p>'+A.map(([id,name])=>'<label><input type="checkbox" name="druid-attribute" value="'+id+'"> '+esc(name)+'</label>').join(" ")+'<label>Foco Grande de Terra <select id="fp-druid-focus"><option value="">Nenhum</option>'+state.items.filter(it=>focusMatches(it,"terra")&&focusCapacity(it)===3).map(it=>'<option value="'+esc(it.id)+'">'+esc(it.name)+' · '+it.focusCharges+' cargas</option>').join("")+'</select></label><button type="button" data-action="druid-confirm">Transformar</button>';d.showModal();}
+
 function effectiveGrade(group,id,s=state){
  const base=Number(s[SOURCE_PROPS[group]]?.[id]||0);
  const delta=group==="attr"?activeEffect("blessing",s)-activeEffect("affliction",s):group==="practice"?-activeEffect("trauma",s):group==="know"?-activeEffect("numb",s):0;
- return Math.min(6,Math.max(0,base+delta));
+ return Math.min(6,Math.max(0,base+(druidActive(s)?0:delta)))+(group==="attr"?druidBonus(id,s):0);
 }
 // Envenenamento não retira Vida; limiares da Vida atual, não da máxima.
 function poisonHealthStage(life,count){
@@ -2407,7 +2416,7 @@ function defaultState(){return{
  level:1,attributes:{},knowledges:{},practices:{},skills:[],weaponFocus:"leve",creationLocked:false,creationBudgetSnapshot:null,
  xpEarned:0,legacyXPRefund:0,xpHistory:[],life:4,courage:10,courageRoundSpent:0,primordialMana:null,primordialManaCapacity:null,xp:0,
  smallCompanion:{present:false,name:"",species:"outro"},
- items:[],trade:tradeDefault(),memorizedElements:[],sceneMagicConditions:{},concentrations:[],elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},personalSituation:"normal",tempEffects:normalizeTempEffects(),pending:null,history:[],
+ items:[],trade:tradeDefault(),memorizedElements:[],sceneMagicConditions:{},transformation:null,concentrations:[],elementalCrystal:{element:"",quantity:0},spiritualSpheres:{count:0,createdThisRound:0},notes:"",lore:"",conditionsText:"",statusNotes:{},personalSituation:"normal",tempEffects:normalizeTempEffects(),pending:null,history:[],
  hemomancy:{spilled:0,extracted:0,selfBleeding:false,usedThisTurn:false,boostKind:"",boostPayment:"",directLifeResolved:false}
 };}
 let state=defaultState(),draft=null,toastTimer=null,wizardStep=0,wizardReached=0,viewMode="builder",editMode=false;
@@ -2747,10 +2756,11 @@ function normalize(v){
  s.xpHistory=Array.isArray(v.xpHistory)?v.xpHistory.slice(0,60).map(x=>({
   at:String(x.at||"").slice(0,40),amount:clamp(Math.floor(x.amount),0,1000000),note:String(x.note||"").slice(0,100)
  })):[];
+ const form=v.transformation,f=DRUID_FORMS[form?.size];if(form?.kind==="animal"&&form.version===2&&f&&Array.isArray(form.attributes)&&form.attributes.length===f.count&&new Set(form.attributes).size===f.count&&form.attributes.every(id=>A.some(([k])=>k===id))&&v.concentrations?.some(r=>r.id==="druidic-form"&&r.primordial===f.mana)){s.transformation={kind:"animal",version:2,size:form.size,attributes:[...form.attributes]};s.transformation.lifeBonus=maxLife(s)-maxLife({...s,transformation:null});}
  s.life=clamp(Math.floor(v.life),0,maxLife(s));
   s.courage=clamp(Math.floor(v.courage??10),0,maxCourage(s));
   s.courageRoundSpent=0;
-  s.concentrations=Array.isArray(v.concentrations)?v.concentrations.slice(0,30).filter(x=>x&&typeof x.id==="string").map(x=>({id:String(x.id).slice(0,80),skill:["escudo-arcano","invocacao-elemental"].includes(x.skill)?x.skill:"",name:String(x.name||"Concentração").slice(0,160),elements:Array.isArray(x.elements)?x.elements.filter(el=>typeof el==="string").slice(0,8):[],effects:String(x.effects||"").slice(0,500),comparisonPending:!!x.comparisonPending,preparationTurns:clamp(Math.floor(Number(x.preparationTurns)||0),0,30),primordial:clamp(Math.floor(Number(x.primordial)||0),0,4),foci:Array.isArray(x.foci)?x.foci.filter(y=>y&&typeof y.id==="string").slice(0,8).map(y=>({id:String(y.id).slice(0,80),name:String(y.name||"Foco").slice(0,90),amount:clamp(Math.floor(Number(y.amount)||0),0,3)})):[],force:clamp(Math.floor(Number(x.force)||0),0,999),reached:x.reached==null?null:clamp(Math.floor(Number(x.reached)||0),0,999),physicalShield:typeof x.physicalShield==="boolean"?x.physicalShield:null,integrity:x.integrity==null?null:clamp(Math.floor(Number(x.integrity)||0),0,999),integrityMax:x.integrityMax==null?null:clamp(Math.floor(Number(x.integrityMax)||0),0,999)})):[];
+  s.concentrations=Array.isArray(v.concentrations)?v.concentrations.slice(0,30).filter(x=>x&&typeof x.id==="string").map(x=>({id:String(x.id).slice(0,80),skill:["escudo-arcano","invocacao-elemental","pericia-druidica"].includes(x.skill)?x.skill:"",name:String(x.name||"Concentração").slice(0,160),elements:Array.isArray(x.elements)?x.elements.filter(el=>typeof el==="string").slice(0,8):[],effects:String(x.effects||"").slice(0,500),comparisonPending:!!x.comparisonPending,preparationTurns:clamp(Math.floor(Number(x.preparationTurns)||0),0,30),primordial:clamp(Math.floor(Number(x.primordial)||0),0,4),foci:Array.isArray(x.foci)?x.foci.filter(y=>y&&typeof y.id==="string").slice(0,8).map(y=>({id:String(y.id).slice(0,80),name:String(y.name||"Foco").slice(0,90),amount:clamp(Math.floor(Number(y.amount)||0),0,3)})):[],force:clamp(Math.floor(Number(x.force)||0),0,999),reached:x.reached==null?null:clamp(Math.floor(Number(x.reached)||0),0,999),physicalShield:typeof x.physicalShield==="boolean"?x.physicalShield:null,integrity:x.integrity==null?null:clamp(Math.floor(Number(x.integrity)||0),0,999),integrityMax:x.integrityMax==null?null:clamp(Math.floor(Number(x.integrityMax)||0),0,999)})):[];
  s.primordialMana=v.primordialMana==null?null:Math.max(0,Math.floor(Number(v.primordialMana)||0));
   // Fichas legadas com saldo explícito podem ter gasto Mana: não recarregar por migração.
   s.primordialManaCapacity=Number.isInteger(v.primordialManaCapacity)?clamp(v.primordialManaCapacity,0,4):manaMaximum(s);
@@ -2989,8 +2999,8 @@ const LIFE_STATES={
 };
 function companionLifeBonus(s=state){return Number(!!(s.smallCompanion?.present&&s.skills?.includes("domar-criatura-pequena")));}
 function lifeBands(s=state){
- const vigor=Math.max(0,Math.floor(s.attributes.vigor||0));
- const forca=Math.max(0,Math.floor(s.attributes.forca||0));
+ const vigor=Math.max(0,Math.floor((s.attributes.vigor||0)+druidBonus("vigor",s)));
+ const forca=Math.max(0,Math.floor((s.attributes.forca||0)+druidBonus("forca",s)));
  const extras=vigor+Math.floor(forca/2);
  // Exibir o bônus no segmento superior apenas como convenção técnica de interface.
  // Alocação normativa do +1 nas quatro faixas continua PENDENTE.
@@ -3212,7 +3222,7 @@ function renderXP(){
 }
 function deNatural(s=state){
  const a=s.attributes||{};
- return Math.min(8,2+Math.floor(((a.agilidade||0)+(a.vigor||0))/2));
+ return Math.min(8,2+Math.floor(((a.agilidade||0)+(a.vigor||0)+druidBonus("agilidade",s)+druidBonus("vigor",s))/2));
 }
 function canEquipArmor(s=state,it=null){
  if(!it||it.type!=="armadura")return true;
@@ -3223,6 +3233,7 @@ function canEquipArmor(s=state,it=null){
 }
 // Bônus de Maestria em Escudos: apenas uma peça física equipada recebe os bônus.
 function masteredShield(s=state){
+ if(druidActive(s))return null;
  return ownsSkill("maestria-escudos",s)&&(s.attributes?.destreza||0)>=2&&(s.attributes?.vigor||0)>=2&&(s.attributes?.forca||0)>=1&&(s.knowledges?.protecao||0)>=1?(s.items||[]).find(it=>it.type==="escudo"&&it.equipped)||null:null;
 }
 function shieldMasteryActive(item,s=state){
@@ -3283,7 +3294,7 @@ function prepareShieldBoomerang(id){
  revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
  toast("Escudo Bumerangue: 1 Coragem para arremessar; no acerto, dano físico normal e características da peça. Até 8 m, retorno no acerto e queda na falha.");
 }
-function equippedArmor(s=state){return s.items.find(it=>it.type==="armadura"&&it.equipped&&canEquipArmor(s,it))||null;}
+function equippedArmor(s=state){if(druidActive(s))return null;return s.items.find(it=>it.type==="armadura"&&it.equipped&&canEquipArmor(s,it))||null;}
 function armorDePenalty(s=state){
  const it=equippedArmor(s);
  return ({leve:0,medio:1,alto:2,extremo:3})[it?.weight]||0;
@@ -3403,7 +3414,7 @@ function consumeStrikeSpheres(s,opts){if(isSpiritualStrike(opts)&&opts.spiritual
 const CRITICAL_FACES=Object.freeze({4:4,6:6,10:7,12:12,20:20});
 function isCriticalFace(sides,face){return CRITICAL_FACES[sides]===face&&Number.isInteger(face);}
 function face(sides,number){return FACES[sides]?.[number-1]||[0,0,0];}
-function dataDice(g,grade){return [...(g==="attr"?DICE_ATTR:DICE_FORM)[grade||0]];}
+function dataDice(g,grade){if(g==="attr"&&grade>6)return magicIntelligenceDice(Math.min(10,grade),0);return [...(g==="attr"?DICE_ATTR:DICE_FORM)[grade||0]];}
 // Extensão extraordinária experimental: precedentes G7–G11, dois Graus por d20 adicional.
 function magicIntelligenceDice(grade,level,raised=false){
  const g=Math.max(0,Math.floor(Number(grade)||0)+Math.floor(Number(level)||0)+Number(!!raised));
@@ -3417,7 +3428,7 @@ function validD20Pool(pool,plan=draft){
  return high.length<=1||(!NPC_MODE&&plan.mode==="conjuracao"&&!!plan.magicElement&&plan.magicComponents?.length>0&&high.length<=3&&high.every(d=>d.group==="attr"&&d.key===magicCastingAttribute(plan)));
 }
 function temporaryGradeDice(group,grade,raise=false){
- return dataDice(group,Math.min(6,Math.max(0,(Number(grade)||0)+(raise?1:0))));
+ return dataDice(group,Math.min(druidActive()&&group==="attr"?10:6,Math.max(0,(Number(grade)||0)+(raise?1:0))));
 }
 function spiritualStrengthDice(base,spheres=0,extra=0){const table=[[4],[6],[6,6],[6,6,6],[6,6,10],[6,10,10],[10,10,10],[10,10,12],[10,12,12],[12,12,12],[12,12,12],[12,12,20]];const n=x=>Math.max(0,Math.floor(Number(x)||0));return [...table[Math.min(11,Math.min(6,n(base))+Math.min(5,n(spheres))+n(extra))]];}
 function spiritualPool(s,grade,raised=false,extra=0){const count=ownsSkill("invocar-esfera-espiritual")&&!skillReq("invocar-esfera-espiritual")?sphereCount():0;return s.group==="attr"&&s.key==="forca"&&(count||extra)?spiritualStrengthDice(grade,count,Number(raised)+extra):temporaryGradeDice(s.group,grade,raised);}
@@ -3642,7 +3653,7 @@ function elementalMemoryCapacity(s=state){
  return Math.floor(Math.max(0,Number(s.attributes?.inteligencia)||0)/2)+Number(ownsSkill("mestre",s)&&!skillReq("mestre",s));
 }
 function magicLevelLimit(s=state){
- return Math.max(0,Number(s.attributes?.inteligencia)||0);
+ return druidGiant(s)?Math.min(2,Number(s.attributes?.inteligencia)||0):Math.max(0,Number(s.attributes?.inteligencia)||0);
 }
 function elementalMemoryMarkup(){
  const learned=learnedElementSkills(),eligible=eligibleElementSkills(),memorized=memorizedElementSkills(),ready=magicKnownElements();
@@ -3754,7 +3765,7 @@ function registerMagicConcentration(p,result){
  state.concentrations=[...concentrationRows(),{id:getId(),skill:m.shield?"escudo-arcano":m.invocation?"invocacao-elemental":"",name:m.shield?"Escudo Arcano":m.invocation?"Invocação Elemental":m.components.map(x=>x.name).join(" + ").slice(0,160)||"Manifestação",elements:m.elements,effects,comparisonPending:!!result.comparisonPending,preparationTurns:recordedMagicWait(m),primordial:m.heldPrimordial,foci:m.heldFoci,force:result.E+Math.floor(result.P/2),reached:result.reached,physicalShield:!!m.physicalShield,integrity,integrityMax:integrity}];
 }
 function cancelMagicForDamage(damage,life){
- const old=concentrationRows();state.concentrations=old.filter(x=>!life&&damage<=x.force);
+ const old=concentrationRows();state.concentrations=old.filter(x=>x.id==="druidic-form"||!life&&damage<=x.force);if(druidActive()&&state.transformation.size==="pequena"&&(life||damage>0))druidRevert();
  const p=state.pending;
  if(p?.opts?.magicModular){const sc=life?null:score();if(life||(p.selected.length&&damage>sc.E+Math.floor(sc.P/2))){state.pending=null;toast("Conjuração interrompida; recursos já pagos não retornam.");}}
  if(state.concentrations.length<old.length)toast("Concentração interrompida; Mana liberada fica consumida.");
@@ -3878,7 +3889,7 @@ function modularMagic(plan=draft){
  const environmentalPenalty=Number(ambientStates.some(x=>x.roll==="adverse"));
  const conversionRows=elements.filter(el=>el!=="psiquico").map(element=>({element,amount:Math.max(0,Math.floor(Number(plan.magicConversion?.[element])||0))})).filter(x=>x.amount>0);
  const conversion=conversionRows.reduce((n,x)=>n+x.amount,0);
- const uncovered=elements.filter(el=>el==="psiquico"||!focusRows.some(f=>f.compatible.includes(el))&&!ambientStates.some(x=>x.element===el&&x.present)&&!conversionRows.some(x=>x.element===el));
+ const uncovered=elements.filter(el=>el==="psiquico"||!druidGiant()&&!focusRows.some(f=>f.compatible.includes(el))&&!ambientStates.some(x=>x.element===el&&x.present)&&!conversionRows.some(x=>x.element===el));
  const psychicBase=components.filter(c=>c.element==="psiquico").reduce((n,c)=>n+Number(c.level||0),0);
  const base=Math.max(psychicBase+Number(physicalShield),physicalShield?2:0,uncovered.length?1:0);
  const concentrationExtra=concentrate?Math.max(0,Math.floor(Number(plan.magicConcentrationMana)||0)):0;
@@ -5677,7 +5688,7 @@ function renderSmallCompanion(){
 }
 function renderVitals(){
  const roundLabel=$("round-spent-label");if(roundLabel)roundLabel.textContent="Limite: 5 Coragens por rolagem";
- const lifeMaxValue=maxLife();state.life=!state.creationLocked&&!NPC_MODE?lifeMaxValue:clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
+ const lifeMaxValue=maxLife();state.life=!state.creationLocked&&!NPC_MODE&&!druidActive()?lifeMaxValue:clamp(state.life,0,lifeMaxValue);state.courage=clamp(state.courage,0,maxCourage());
  $("life-text").textContent=state.life+" / "+lifeMaxValue;
  $("courage-text").textContent=state.courage+" / "+maxCourage();
  const defense=defensePresentation();
@@ -5688,6 +5699,7 @@ function renderVitals(){
  if(integrity)integrity.textContent=protection?(protection.max>0?protection.hp+" / "+protection.max:"0 / 0"):"—";
  if(integrityCaption)integrityCaption.textContent=protection?protection.name:"Sem armadura";
  renderConcentrationControls();
+ const anchor=$("life-text");if(anchor){let shortcut=$("fp-druid-shortcut");if(!shortcut){shortcut=document.createElement("button");shortcut.id="fp-druid-shortcut";shortcut.type="button";shortcut.dataset.action="druid-open";shortcut.className="fp-secondary";anchor.after(shortcut);}shortcut.hidden=!druidForms().length;shortcut.disabled=!!state.pending||editMode;shortcut.textContent=druidActive()?"Reverter forma":"Druídica";shortcut.title="Transformação Druídica";}
  for(const b of document.querySelectorAll(".fp-vitals button[data-resource=life],.fp-vitals button[data-resource=courage]")){const resource=b.dataset.resource,max=resource==="life"?lifeMaxValue:maxCourage();b.disabled=Number(b.dataset.delta)<0?state[resource]<=0:state[resource]>=max;}
  $("de-caption").textContent="Base "+deNatural()+(protection?" · armadura "+(armorDodgeBonus()-armorDePenalty()>=0?"+":"")+(armorDodgeBonus()-armorDePenalty()):"")+(masteredShield()?" · Maestria em Escudos +1 DE":"");
  $("load-text").textContent=pad(loadUsed())+" / "+capacity();
@@ -5832,7 +5844,7 @@ function renderSources(){
    const canElevate=NPC_MODE&&compact&&selected&&!!draft.base&&!!draft.attribute&&!state.pending&&!!previewElevationSource(key(source));
    const short=title;
    const elevateTitle=(elevated?"Cancelar elevação de ":"Elevar ")+title+" em 1 Grau nesta rolagem · 1 Coragem";
-   const shown=Math.min(6,effective+Number(!!elevated));
+   const shown=Math.min(druidActive()&&group==="attr"?10:6,effective+Number(!!elevated));
     const gradeMarkup='<span class="fp-source-grade'+(shown!==g?' is-temporary':'')+(effective>g?' is-buffed':effective<g?' is-debuffed':'')+'" title="Grau adquirido '+g+' · Grau efetivo '+shown+'" aria-label="Grau adquirido '+g+' · Grau efetivo '+shown+'">G'+g+(shown!==g?' <span class="fp-temp-grade">→ G'+shown+'</span>':'')+'</span>';
    const directElevation=canElevate?'<button class="fp-source-elevate'+(elevated?' is-elevated':'')+'" type="button" data-action="preview-elevate" data-id="'+esc(key(source))+'" aria-pressed="'+!!elevated+'" aria-label="'+esc(elevateTitle)+'" title="'+esc(elevateTitle)+'"'+(!elevated&&state.courage<1?' disabled':'')+'>'+ (elevated?'<span aria-hidden="true">✓</span> +1G':'<span aria-hidden="true">↑</span> +1G')+'</button>':"";
    const band=editMode?racialXpBand(group,id):"normal";
@@ -5856,8 +5868,8 @@ function advancedSourceActive(){
  const id=ADVANCED_SOURCE_SKILLS[base.group+":"+base.key];
  return !!id&&ownsSkill(id)&&!skillReq(id,state);
 }
-function canSecondAttribute(source=draft.third){return advancedSourceActive()||psychicInfluencePair(draft.attribute,source);}
-function mayThird(source=draft.third){return advancedSourceActive()||psychicInfluencePair(draft.attribute,source);}
+function canSecondAttribute(source=draft.third){if(druidActive()&&draft.mode!=="conjuracao")return ["grande","gigante"].includes(state.transformation.size);return advancedSourceActive()||psychicInfluencePair(draft.attribute,source);}
+function mayThird(source=draft.third){if(druidActive()&&draft.mode!=="conjuracao")return ["grande","gigante"].includes(state.transformation.size);return advancedSourceActive()||psychicInfluencePair(draft.attribute,source);}
 const ELEMENTAL_SKILL_IDS=["fogo","agua","vento","terra","sagrado","veneno","sangue","trevas"];
 function canUseShared(){
  if(!usingDiscipline())return true;
@@ -5868,6 +5880,7 @@ function selectSource(group,k){
  if(editMode){toast("Edição ativa: use + ou − para ajustar graus.");return;}
  if(state.pending){toast("Finalize ou descarte a rolagem pendente primeiro.");return;}
  const source={group,key:k};
+ if(druidActive()&&draft.mode!=="conjuracao"){if(group!=="attr")return toast("Forma animal combina apenas Atributos.");if(same(source,draft.base)){draft.base=draft.attribute;draft.attribute=draft.third;draft.third=null;}else if(same(source,draft.attribute)){draft.attribute=draft.third;draft.third=null;}else if(same(source,draft.third))draft.third=null;else if(!draft.base)draft.base=source;else if(!draft.attribute)draft.attribute=source;else if(mayThird(source))draft.third=source;else draft.attribute=source;renderSources();renderComposer();return;}
  if(group==="attr"){
   if(draft.mode==="conjuracao"&&draft.magicElement&&draft.magicComponents?.length&&k===magicCastingAttribute(draft)){return;}
   if(draft.mode==="conjuracao"&&draft.magicElement&&draft.magicComponents?.length&&!canSecondAttribute(source)){toast("A conjuração usa "+(magicCastingAttribute(draft)==="influencia"?"Influência":"Inteligência")+". Complementos exigem habilitação.");return;}
@@ -5902,7 +5915,7 @@ function modeDefault(){return "armas";}
 function buildPool(){
  const errors=[],pool=[];
  if(!draft.base||!draft.attribute)return{errors:["Selecione Base e Atributo."],pool};
- if(draft.maosLeves){
+ if(druidActive()&&draft.mode!=="conjuracao"){const rows=[draft.base,draft.attribute,draft.third].filter(Boolean);if(rows.some(x=>x.group!=="attr")||new Set(rows.map(x=>x.key)).size!==rows.length||rows.length>(["grande","gigante"].includes(state.transformation.size)?3:2))errors.push("Combine apenas Atributos distintos conforme a forma.");if(draft.equipmentId||draft.shieldRaise)errors.push("Forma animal não utiliza armas ou armadura física.");}else if(draft.maosLeves){
   if(!ownsSkill("maos-leves")||skillReq("maos-leves")||draft.base.group!=="practice"||draft.base.key!=="armas_conjuracao"||
    draft.attribute.group!=="practice"||draft.attribute.key!=="furtividade"||draft.third||draft.mode!=="armas"||
    draft.equipmentId||draft.shieldThrowId||draft.shieldRaise||draft.weightEnabled||draft.magicElement||draft.stealthAttack)
@@ -5927,6 +5940,7 @@ function buildPool(){
   if(!mayThird())errors.push("Falta Perícia pertinente para a terceira fonte.");
   // A pertinência do complemento é combinada verbalmente com o Narrador; sem checkbox obrigatório.
  }
+ if(druidActive()&&draft.mode==="conjuracao"&&!druidGiant())errors.push("Somente a forma Gigante conjura.");
  if(!canUseShared())errors.push("Conjuração exige Domínio Mágico e elemento habilitado.");
  if(draft.mode==="conjuracao"&&!draft.magicElement)errors.push("Selecione um elemento e adicione manifestações.");
  if(draft.mode==="conjuracao"&&draft.magicElement){
@@ -5943,7 +5957,7 @@ function buildPool(){
  for(const s of sources){
   const grade=effectiveGrade(s.group,s.key);
   const raised=!!draft.step&&key(s)===selectedStep&&grade<6;
-  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key===magicCastingAttribute(draft))?magicIntelligenceDice(grade,modularMagic().elevation,raised):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
+  ((draft.mode==="conjuracao"&&draft.magicElement&&s.group==="attr"&&s.key===magicCastingAttribute(draft))?magicIntelligenceDice(grade,modularMagic().elevation,raised):druidActive()&&s.group==="attr"?dataDice("attr",grade):spiritualPool(s,grade,raised,s.key==="forca"?Number(draft.strengthBlessing||0):0)).forEach((sides,index)=>pool.push({
    id:key(s)+":"+index,group:s.group,key:s.key,sides,baseSides:sides,temporaryStep:raised
   }));
  }
@@ -6752,6 +6766,7 @@ function finalize(){
  if(s.hemomancyLinked)state.hemomancy.directLifeResolved=true;
  if(removalSuccess)removalShield.embeddedWeapon=""; // Remover −2E e massa extra somente após sucesso
  registerMagicConcentration(p,s);
+ if(druidActive()&&(state.transformation.size==="media"&&s.P>s.E||["grande","gigante"].includes(state.transformation.size)&&s.P>0))druidRevert();
  state.history[0].manaRecovered=recoverTurnMana(p.opts.recoverManaOnFinalize);
  // Fotografia dos recursos após a finalização; nunca reconstruir a partir da ficha atual.
  state.history[0].lifeAtRoll=state.life;
@@ -7458,7 +7473,10 @@ function onClick(event){
  }
  case "concentration-open":{renderConcentrationControls();const d=$("fp-concentration-dialog");if(d&&!d.open)d.showModal();break;}
  case "concentration-close":$("fp-concentration-dialog")?.close();break;
- case "concentration-end":{state.concentrations=concentrationRows().filter(x=>x.id!==id);save();render();break;}
+ case "druid-open":openDruidic();break;
+ case "druid-close":$("fp-druidic-dialog")?.close();break;
+ case "druid-confirm":druidTransform($("fp-druid-size").value,[...$("fp-druidic-dialog").querySelectorAll("[name=druid-attribute]:checked")].map(x=>x.value),$("fp-druid-focus").value);break;
+ case "concentration-end":{if(state.pending)break;if(id==="druidic-form")druidRevert();else state.concentrations=concentrationRows().filter(x=>x.id!==id);save();render();break;}
  case "concentration-cancel-cast":{if(state.pending?.opts?.magicModular){state.pending=null;save();render();}break;}
  case "concentration-integrity":{const x=concentrationRows().find(x=>x.id===id);if(x&&x.integrity!==null){x.integrity=Math.max(0,x.integrity-1);if(!x.integrity)state.concentrations=concentrationRows().filter(y=>y.id!==id);save();render();}break;}
  case "magic-element":toggleGear("element",id);break;
