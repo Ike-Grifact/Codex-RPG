@@ -75,6 +75,7 @@
 
     </div>
   <div class="codex-vitals" aria-label="Recursos do personagem">
+    {{#if codex.hasDruidic}}<button type="button" class="codex-utility-icon" data-action="transform" title="{{#if codex.transformed}}Reverter forma{{else}}Transformação Druídica{{/if}}" aria-label="Transformação Druídica"><i class="fa-solid fa-paw" aria-hidden="true"></i></button>{{/if}}
     {{#if codex.magicMemory.hasDomain}}<button type="button" class="codex-concentration-shortcut" data-action="resourceDetails" data-vital="concentration" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{codex.appId}}-vital-concentration" title="Concentrações" aria-label="Concentrações"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>{{#if codex.magicMemory.records.length}}<b>{{codex.magicMemory.records.length}}</b>{{/if}}</button>{{/if}}
     <div class="codex-vital-row">
       <div class="codex-vital-with-step"><button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="life" aria-expanded="false" aria-controls="{{codex.appId}}-vital-life" aria-label="Vida {{codex.life}} / {{codex.lifeMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-vida.svg" alt=""><strong>{{codex.life}} / {{codex.lifeMax}}</strong><span class="codex-vital-label">Vida</span><span class="codex-health-bands" aria-label="Estados de Saúde">{{#each codex.healthBands}}<span class="{{#if filled}}is-filled{{/if}} {{#if critical}}is-critical{{/if}}" title="{{label}}: {{current}}/{{amount}}"></span>{{/each}}</span><small class="codex-health-caption">{{codex.health.label}}</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.life.value" data-delta="-1" aria-label="Retirar 1 Vida">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.life.value" data-delta="1" aria-label="Recuperar 1 Vida">+</button>{{/if}}</div>
@@ -152,7 +153,7 @@
       {{#if codex.isOwner}}
         <div class="codex-step"><button type="button" data-action="adjustResource" data-resource="system.courage" data-delta="-1" aria-label="Retirar 1 Coragem">−</button><button type="button" data-action="adjustResource" data-resource="system.courage" data-delta="1" aria-label="Recuperar 1 Coragem">+</button></div>
       <div class="codex-actions"><button type="button" data-action="rest" data-kind="longRepair" {{#unless codex.canRest}}disabled{{/unless}}>Descanso longo · optar por reparo</button></div><small>O reparo é registrado separadamente. Não recupera Coragem nessa opção.</small>
-      {{#if codex.hasDruidic}}<button type="button" data-action="transform">{{#if codex.transformed}}Reverter forma{{else}}Transformação Druídica{{/if}}</button>{{/if}}
+      
       {{/if}}
     </section>
     {{/unless}}
@@ -237,7 +238,7 @@
     <div class="codex-session-main">
   <nav class="codex-sheet-tabs" aria-label="Áreas da ficha">
     <button type="button" data-action="sheetPage" data-page="play"><strong>Ações</strong></button>
-    {{#unless codex.attributesOnly}}<button type="button" data-action="sessionTab" data-session-tab="spells"><strong>Conjurações</strong></button>
+    {{#if codex.druidCasting}}<button type="button" data-action="sessionTab" data-session-tab="spells"><strong>Conjurações</strong></button>{{/if}}{{#unless codex.attributesOnly}}<button type="button" data-action="sessionTab" data-session-tab="spells"><strong>Conjurações</strong></button>
     <button type="button" data-action="sessionTab" data-session-tab="skills"><strong>Minhas Perícias</strong></button>{{/unless}}
     <button type="button" data-action="sheetPage" data-page="inventory"><strong>Inventário</strong></button>
     <button type="button" data-action="sheetPage" data-page="lore"><strong>Lore</strong></button>
@@ -453,7 +454,7 @@
       <div class="codex-block-title"><h2>{{codex.prepare.actionLabel}}</h2></div>
       <div class="codex-prep-summary"><span>{{codex.prepare.baseName}} + {{codex.prepare.secondName}}{{#if codex.selectedComplement}} + {{codex.selectedComplement}}{{/if}}</span><span class="codex-courage-budget"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""><strong>{{codex.prepare.courageReserved}} / {{codex.prepare.courageBudget}}</strong> {{codex.resourceName}}</span></div>
       {{#if codex.prepare.hasTarget}}<p class="codex-tip">Alvo: <strong>{{codex.prepare.targetName}}</strong> · DE: <strong>{{codex.prepare.targetDE}}</strong></p>{{/if}}
-      <label class="codex-compact-condition">Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select></label>
+      {{#if codex.druidActivityLabel}}<label class="codex-check"><input type="checkbox" data-roll-option="druidActivity" {{#if codex.druidActivitySelected}}checked{{/if}}>Teste de {{codex.druidActivityLabel}} (+1A)</label>{{/if}}<label class="codex-compact-condition">Condição<select data-roll-option="situation">{{#each codex.prepare.situations}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}</select></label>
       <div class="codex-pool codex-compact-pool">
        <div class="codex-roll-preview-heading"><strong>{{codex.prepare.poolCount}}/9 dados · Manter até {{codex.prepare.effectiveKeep}}</strong>
        {{#unless codex.isMonster}}{{#unless codex.isAnimal}}{{#if codex.prepare.asuraActive}}<span>+1 mantido gratuito · Asura</span>{{else}}

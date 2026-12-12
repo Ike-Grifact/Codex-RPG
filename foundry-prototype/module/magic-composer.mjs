@@ -1,3 +1,4 @@
+import {isGiant} from "./druidic-core.mjs";
 import {skillDetails} from "./advancement.mjs";
 import {manifestationsFor} from "./magic-manifestations.mjs";
 import {hasSkill, racialOrigin} from "./races.mjs";
@@ -30,7 +31,7 @@ export function elementalMemoryCapacity(system){
 }
 
 export function magicLevelLimit(system){
- return integer(system.attributes?.inteligencia);
+ return isGiant(system)?Math.min(2,integer(system.attributes?.inteligencia)):integer(system.attributes?.inteligencia);
 }
 
 export function magicElementLimit(system){
@@ -241,7 +242,7 @@ export function planConjuration(actor,input={}){
  const conversionRows=readConversion(input,elements,errors);
  const conversion=conversionRows.reduce((sum,row)=>sum+row.amount,0);
  const uncovered=elements.filter(element=>element==="psiquico"||
-  !focusRows.some(row=>row.compatible.includes(element))&&
+  !isGiant(system)&&!focusRows.some(row=>row.compatible.includes(element))&&
   !ambientStates.some(row=>row.element===element&&row.present)&&
   !conversionRows.some(row=>row.element===element));
  const psychicBase=psychic.reduce((sum,row)=>sum+row.level,0);

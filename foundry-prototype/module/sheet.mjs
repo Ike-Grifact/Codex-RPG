@@ -1,3 +1,5 @@
+import {isGiant,druidActivityBonus} from "./druidic-core.mjs";
+import {druidicOptions} from "./transformations.mjs";
 /* Codex RPG — ficha de Actor para Foundry v14. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
@@ -37,7 +39,7 @@ const draft=()=>({base:null,second:null,complement:null});
 const defaults=()=>({mode:"normal",actionType:"",manualDamage:false,deDeferred:true,de:1,situation:"neutral",extraKeep:false,activationPavor:1,step:false,stepDieId:"",
  cancelP:0,convertPairs:0,equipmentId:"",pairedItemId:"",projectileId:"",projectileType:"",activateProjectile:false,magicElement:"",magicComponents:[],magicPrimordial:0,
  magicFocusUse:{},magicFocusAcceleration:{},magicConversion:{},magicConcentrate:false,magicConcentrationMana:0,
- magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicTransformation:false,magicTransformationElement:"",magicControlIntegrity:"",
+ druidActivity:"",magicShield:false,magicShieldElement:"",magicInvocation:false,magicInvocationElement:"",magicTransformation:false,magicTransformationElement:"",magicControlIntegrity:"",
  weaponSkillArmed:"",fulminante:false,companionHelp:false,lightHands:false,potionResearch:false,stealthAttack:false,asura:false,asuraDieId:"",characteristic:"",secondCharacteristic:"",activationPayment:"courage"});
 const eq=(x,y)=>!!x&&x.group===y.group&&x.key===y.key;
 const desktopRollMedia="(min-width: 851px)";
@@ -97,7 +99,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  async sheetPage(_event,target){if(target.dataset.page==="play")this._sessionPane="actions";await this._selectSheetPage(target.dataset.page);this._showSheetState(this.element);},
  async sessionTab(_event,target){
   const pane=target.dataset.sessionTab;
-  if(!["spells","skills"].includes(pane)||attributesOnly(this.actor.system))return;
+  if(!["spells","skills"].includes(pane)||attributesOnly(this.actor.system)&&!(pane==="spells"&&isGiant(this.actor.system)))return;
   this._selectResource();this._sessionPane=pane;await this._selectSheetPage("play");this._showSheetState(this.element);
  },
  async openMarket(){const {openCodexMarket}=await import("./market-window.mjs");return openCodexMarket(this.actor);},
@@ -336,8 +338,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     ranged:canUseTechnique(s,"disparo-esferas-espirituais")
    }:null,
    lightHands:canPrepare&&!attributesOnly&&canUseTechnique(s,"maos-leves"),
-   equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),transformed:!!s.transformation?.kind,
-   movement:standardMovement(s,actor.items),canAttack:canPrepare,canCast:canPrepare&&!attributesOnly&&elements.length>0,
+   equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),druidCasting:isGiant(s),druidActivityLabel:s.transformation?.size==="pequena"?"Furtividade":s.transformation?.size==="media"?"Atletismo":"",druidActivitySelected:!!this._opts.druidActivity,transformed:!!s.transformation?.kind,
+   movement:standardMovement(s,actor.items),canAttack:canPrepare,canCast:canPrepare&&(!attributesOnly||isGiant(s))&&elements.length>0,
    diceLegend:[4,6,10,12,20].map(sides=>({sides,icon:dieSvg(sides)})),
    actorName:actor.name,portrait:actor.img,defaultPortrait:actor.img==="icons/svg/mystery-man.svg",editing:this._editing&&actor.isOwner,
    canOpenDNA,canCreateCharacter:Actor.implementation.canUserCreate(game.user),appId:this.id,isGM:game.user.isGM,
@@ -351,7 +353,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    healthBands:healthBands(s),showHealthStatus:healthByLife(s,s.life.value).label!=="Saudável",health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
-    elapsed:castingProgress(castingPending,castingCombat),ready:castingProgress(castingPending,castingCombat)>=castingPending.turns,manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
+    elapsed:castingProgress(castingPending,castingCombat),ready:castingProgress(castingPending,castingCombat)>=castingPending.turns,manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:(!attributesOnly||s.transformation?.kind==="animal")?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
    inCombat:!!game.combat?.started,canRest:canPrepare&&actor.type==="character"&&!this._busy,
    canRecoverFocus:canPrepare&&game.user.isGM&&!game.combat?.started&&!this._busy,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
@@ -478,7 +480,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const health=ctx.codex.health,st=SITUATIONS[martial?.condition.situation??this._opts.situation]??SITUATIONS.neutral;
    const row=(value,symbol,origin)=>({value:Number(value)||0,symbol,origin});
    const magicA=Number(Boolean(magic?.magicAnticipateBonus)&&this._opts.situation!=="advantage")-Number(Boolean(magic?.environmentalPenalty)&&this._opts.situation!=="disadvantage");
-   const fixedModifiers=fixedModifierPreview([row(st.e,"E","Condição declarada"),row(st.a,"A","Condição declarada"),row(health.e,"E","Saúde: "+health.label),row(health.a,"A","Saúde: "+health.label),row(health.p,"T","Saúde: "+health.label),row(martial?.condition.bonusA,"A","Afinidade de peso"),row(martial?.condition.bonusE,"E","Manejo Perfeito"),row(passiveAnticipar(s,d),"A","Perícias passivas"),row(this._opts.companionHelp,"A","Auxílio do companheiro"),row(this._opts.potionResearch,"E","Pesquisa Avançada em Poções"),row(!s.monsterRules&&!s.animalRules&&load.overloaded?-2:0,"E","Sobrecarga"),row(st.a>0?Math.min(0,magicA):magicA,"A","Conjuração"),row(magic?.shadowBonus,"T","Trevas"),row(firearm?.pavor,"T","Arma de fogo"),row(!firearm&&item?.system.properties?.includes("Barulhenta"),"T","Arma barulhenta")]);
+   const fixedModifiers=fixedModifierPreview([row(st.e,"E","Condição declarada"),row(st.a,"A","Condição declarada"),row(health.e,"E","Saúde: "+health.label),row(health.a,"A","Saúde: "+health.label),row(health.p,"T","Saúde: "+health.label),row(martial?.condition.bonusA,"A","Afinidade de peso"),row(martial?.condition.bonusE,"E","Manejo Perfeito"),row(passiveAnticipar(s,d)+druidActivityBonus(s,this._opts.druidActivity),"A","Perícias passivas"),row(this._opts.companionHelp,"A","Auxílio do companheiro"),row(this._opts.potionResearch,"E","Pesquisa Avançada em Poções"),row(!s.monsterRules&&!s.animalRules&&load.overloaded?-2:0,"E","Sobrecarga"),row(st.a>0?Math.min(0,magicA):magicA,"A","Conjuração"),row(magic?.shadowBonus,"T","Trevas"),row(firearm?.pavor,"T","Arma de fogo"),row(!firearm&&item?.system.properties?.includes("Barulhenta"),"T","Arma barulhenta")]);
    ctx.codex.prepare={
     fixedModifiers,
     fixedSources:this._opts.lightHands,baseName:sourceLabel(d.base.group,d.base.key,s),secondName:sourceLabel(d.second.group,d.second.key,s),stealthAvailable,stealthAttack:this._opts.stealthAttack,potionAvailable,potionResearch:this._opts.potionResearch,
@@ -747,7 +749,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    const key=el.dataset.rollOption;if(!Object.hasOwn(this._opts,key))return;
    if(!this.actor.isOwner||this._editing||this._pending)return;
    if(key==="situation"&&!Object.hasOwn(SITUATIONS,el.value))return;
-   this._opts[key]=el.type==="checkbox"?el.checked:el.type==="number"||key==="extraKeep"?Number(el.value):el.value;
+   this._opts[key]=el.type==="checkbox"?key==="druidActivity"?(el.checked?this.actor.system.transformation?.size==="pequena"?"furtividade":"atletismo":""):el.checked:el.type==="number"||key==="extraKeep"?Number(el.value):el.value;
    if(key==="step"&&this._opts.step&&this._opts.mode==="conjuracao")this._opts.stepDieId="attribute."+this._draft.second.key;
    if(key==="de")this._opts.de=Math.max(0,Math.min(30,Number(this._opts.de)||0));
    if(key==="asura"&&this._opts.asura)this._opts.extraKeep=false;
@@ -1095,6 +1097,163 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    ok:{label:'Transformar',callback:(_event,button)=>({size:button.form.elements.size.value,attributes:[...button.form.querySelectorAll('[name="attributes"]:checked')].map(input=>input.value)})},rejectClose:false});
   if(chosen)return this._request({action:'transform',...chosen});
  }
+ _previewPurchase(row){
+  const output=row.querySelector("[data-shop-preview]");
+  if(!output)return;
+  try{
+   const button=row.querySelector('[data-action="buyEquipment"]');
+   const quantity=row.querySelector("[data-shop-quantity]").valueAsNumber;
+   const {load}=purchasePlan(this.actor,{id:"preview-purchase",name:button.dataset.name,quantity});
+   renderPurchasePreview(output,load);
+  }catch(error){renderPurchasePreview(output,null,error.message);}
+ }
+ static async buyEquipment(_event,target){
+  if(this._buying||this._busy||this._pending||!this.actor.isOwner)return;
+  this._buying=true;
+  try{
+   const quantity=target.closest("[data-shop-row]").querySelector("[data-shop-quantity]").valueAsNumber;
+   const request={action:"purchase",id:crypto.randomUUID(),name:target.dataset.name,quantity};
+   const quote=purchasePlan(this.actor,request);
+   if(await confirmPurchase(quote))await this._request({...request,expectedLoad:JSON.stringify(quote.load)});
+  }catch(error){ui.notifications.warn(error.message);}
+  finally{this._buying=false;}
+ }
+ static lightHands(_event,target){
+  if(!this.actor.isOwner||this._editing||this._pending||!canUseTechnique(this.actor.system,"maos-leves"))return;
+  this._draft={base:{group:"practice",key:"armas_conjuracao"},second:{group:"practice",key:"furtividade"},complement:null};
+  this._opts={...defaults(),de:this._opts.de,lightHands:true};
+  return this.render();
+ }
+ static prepareAction(_event,target){return this._prepareCombat(target.dataset.kind,target);}
+ static prepareEquipment(_event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  return this._prepareCombat(item?.system.kind==="focus"?"spell":"attack",target,target.dataset.id);
+ }
+ async _prepareCombat(actionType,target,equipmentId="",initialElement="",initialOptions={}){
+  if(!this.actor.isOwner||!["attack","spell"].includes(actionType))return;
+  if(this._editing){ui.notifications.warn('Conclua a edição antes de rolar.');return;}
+  if(this._busy||this._pending||pendingRollFor(this.actor)){ui.notifications.warn('Finalize a rolagem pendente.');return;}
+  try{
+   if(this._sheetPage!=="play")await this._selectSheetPage("play");
+   if(actionType==="spell"&&this._opts.mode==="conjuracao"&&this._draft.second&&!Object.keys(initialOptions).length){
+    const focus=this.actor.items.get(equipmentId);
+    if(focus?.system.kind==="focus"){
+     const element=focusElement(focus);
+     if(activeElements(this.actor.system).some(([id])=>id===element))this._opts.magicElement=element;
+     if(!Object.hasOwn(this._opts.magicFocusUse,equipmentId))this._opts.magicFocusUse[equipmentId]=0;
+    }
+    this._sessionPane="spells";return this.render();
+   }
+   if(actionType==="attack"&&this._opts.actionType==="attack"&&this._opts.equipmentId===equipmentId&&this._draft.second&&!Object.keys(initialOptions).length)return this.render();
+   this._draft=prepareCombatAction(this.actor,actionType,this._draft,equipmentId);
+   // Preparação não é abertura do rolador: só o comando showRoll abre a janela.
+   if(actionType==="attack")this._rollOpen=false;
+   this._sessionPane=actionType==="spell"?"spells":"actions";
+   this._opts={...defaults(),de:this._opts.de,situation:this._opts.situation,actionType,mode:actionType==="spell"?"conjuracao":"armas",equipmentId,...initialOptions};
+   if(actionType==="spell"){
+    const item=this.actor.items.get(equipmentId);
+    const active=activeElements(this.actor.system);
+    this._opts.magicElement=active.some(([id])=>id===initialElement)?initialElement:active.some(([id])=>id===focusElement(item))?focusElement(item):active[0]?.[0]??"";
+    if(this._opts.magicShield)this._opts.magicShieldElement=this._opts.magicElement;
+    if(this._opts.magicInvocation)this._opts.magicInvocationElement=this._opts.magicElement;
+     if(this._opts.magicTransformation)this._opts.magicTransformationElement=this._opts.magicElement;
+    if(item)this._opts.magicFocusUse[equipmentId]=0;
+    this._opts.equipmentId="";
+    this._opts.actionType="";
+    this._opts.de=0;
+   }
+   await this.render();
+  }catch(error){ui.notifications.warn(error.message);}
+ }
+ static async cravarEquipment(_event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  if(item?.system.kind!=='shield'||this._busy||this._pending)return;
+  const hits=Number(target.closest('details').querySelector('[data-cravar-hits]').value);
+  if(!Number.isInteger(hits)||hits<1)return;
+  const accepted=await foundry.applications.api.DialogV2.confirm({window:{title:'Cravar no escudo'},content:'Aplicar −'+hits+' Integridade após acerto e ativação de Cravar? A consequência de Integridade zero exige adjudicação.',rejectClose:false});
+  if(accepted)return this._request({action:'equipment',itemId:item.id,path:'integrity.value',value:Math.max(0,item.system.integrity.value-hits)});
+ }
+ static async addCatalogEquipment(){
+  if(!this._editing||!this.actor.isOwner)return;
+  const n=Number(this.element?.querySelector("[data-catalog-choice]")?.value),row=G1_CATALOG[n];
+  if(!row)return;
+  const {name,...system}=structuredClone(row);
+  const projected=carriedWeight(this.actor)+itemLoad({name,type:'equipment',system},this.actor.system),
+    capacity=loadCapacity(this.actor.system);
+  if(loadStatus(this.actor.system,projected).overloaded)
+   ui.notifications.warn("ATENÇÃO: "+name+" excederá a capacidade de carga ("+projected.toFixed(3)+" / "+capacity+
+    " Carga).");
+  await this.actor.createEmbeddedDocuments("Item",[{name,type:"equipment",system}]);
+ }
+ static async openEquipment(event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  if(item&&this.actor.isOwner&&(this._editing||target.dataset.projectiles==="true")){
+   item.sheet.render({force:true});
+  }
+ }
+ static async toggleEquip(event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  if(!item||!this.actor.isOwner)return;
+  return this._request({action:"equipment",itemId:item.id,path:"equipped",value:!item.system.equipped});
+ }
+ static async adjustIntegrity(event,target){
+  const item=this.actor.items.get(target.dataset.id),delta=Number(target.dataset.delta);
+  if(item&&this.actor.isOwner&&Math.abs(delta)===1)await item.update({
+   "system.integrity.value":Math.max(0,Math.min(item.system.integrity.max,item.system.integrity.value+delta))});
+ }
+ static async removeEquipment(event,target){
+  const item=this.actor.items.get(target.dataset.id);
+  if(item&&this._editing&&this.actor.isOwner&&confirm('Excluir "'+item.name+'"?'))await item.delete();
+ }
+ static async editPortrait(){
+  if(!this._editing||!this.actor.isOwner)return;
+  const picker=new foundry.applications.apps.FilePicker.implementation({
+   type:"image",current:this.actor.img,document:this.actor,
+   callback:img=>this.actor.update({img})
+  });
+  await picker.browse();
+ }
+ static async adjustPavor(event,target){
+  if(!game.user.isGM)return;
+  const delta=Number(target.dataset.delta),s=this.actor.system;
+  if(Math.abs(delta)!==1)return;
+  await this.actor.update({"system.pavorLocal":Math.max(0,Math.min(monsterCap(s.threatGrade),s.pavorLocal+delta))});
+ }
+ async close(options={}){
+  await (this._embeddedDNA??await this._embeddingDNA?.catch(()=>null))?.close();
+  this._embeddedDNA=null;
+  this._sheetPage="play";
+  this._inventoryPage="bag";
+  this._resource=null;
+  this._resourceListeners?.abort();this._resourceListeners=null;
+  this._scrollPositions.clear();
+  this._draft=draft();
+  this._opts=defaults();
+  this._editing=false;
+  this._lastTargetId=null;
+  this._targetLost=false;
+  this._rollMedia?.removeEventListener("change",this._rollMediaChanged);
+  window.removeEventListener("keydown",this._rollEscape,{capture:true});
+  window.removeEventListener("resize",this._rollResize);
+  this._rollMedia=null;
+  this._rollWindowObserver?.disconnect();this._rollWindowObserver=null;this._rollObservedElement=null;
+  this._sessionLayoutObserver?.disconnect();this._sessionLayoutObserver=null;this._sessionLayoutRoot=null;
+  this._rollOpen=false;
+  this._rollAnchor=null;
+  this._rollPosition=null;
+  for(const [event,id] of this._targetHooks??[])Hooks.off(event,id);
+  this._targetHooks=null;
+  return super.close(options);
+ }
+}  static async transform(){
+   if(this._busy||this._pending||this._editing)return;
+   if(this.actor.system.transformation?.kind)return this._request({action:"transform",revert:true});
+   const forms=druidicOptions(this.actor.system);
+   const labels={pequena:"Pequena · 1 Mana · sem elevação",media:"Média · 1 Mana + 1 Coragem · 1 Atributo +2G",grande:"Grande · 1 Mana + 1 Coragem + 3 Terra · 2 Atributos +3G",gigante:"Gigante · 2 Mana + 1 Coragem + 3 Terra · 2 Atributos +4G"};
+   const foci=[...this.actor.items.values()].filter(x=>x.system.kind==="focus"&&/terra/i.test(x.system.element??"")&&x.system.category==="pesado");
+   const chosen=await foundry.applications.api.DialogV2.prompt({window:{title:"Transformação Druídica"},content:'<label>Forma<select name="size">'+forms.map(x=>'<option value="'+x+'">'+labels[x]+'</option>').join("")+'</select></label><p>Selecione somente a quantidade de Atributos indicada.</p>'+ATTRIBUTES.map(([id,name])=>'<label><input type="checkbox" name="attributes" value="'+id+'">'+name+'</label>').join("")+'<label>Foco Grande de Terra<select name="focusId"><option value="">Nenhum</option>'+foci.map(x=>'<option value="'+x.id+'">'+escapeHTML(x.name)+'</option>').join("")+'</select></label>',ok:{label:"Transformar",callback:(_event,button)=>({size:button.form.elements.size.value,focusId:button.form.elements.focusId.value,attributes:[...button.form.querySelectorAll('[name="attributes"]:checked')].map(input=>input.value)})},rejectClose:false});
+   if(chosen)return this._request({action:"transform",...chosen});
+  }
  _previewPurchase(row){
   const output=row.querySelector("[data-shop-preview]");
   if(!output)return;

@@ -66,6 +66,7 @@ export function armorFits(system,item){
  return (item.system.grade??1)<=maxGrade;
 }
 export function equippedArmor(actor){
+ if(actor.system.transformation?.kind==="animal")return null;
  return actor.items.find(item=>item.system.equipped&&armorFits(actor.system,item));
 }
 const cargoClasses={"muito-leve":.5,leve:1,medio:2,pesado:3,"muito-pesado":4};
@@ -116,7 +117,7 @@ const armorModifiers={"muito-leve":0,leve:0,medio:-1,pesado:-2,"muito-pesado":-3
 const defenseParts=actor=>{
  const armor=equippedArmor(actor);
  const modifier=armorModifiers[armor?.system.category]??0;
- const mastery=Number(allOwnedSkills(actor.system).includes("maestria-escudos")&&skillPrerequisite(actor.system,"maestria-escudos")&&
+ const mastery=Number(actor.system.transformation?.kind!=="animal"&&allOwnedSkills(actor.system).includes("maestria-escudos")&&skillPrerequisite(actor.system,"maestria-escudos")&&
   actor.items.some(item=>item.type==="equipment"&&item.system.kind==="shield"&&item.system.equipped));
  const natural=naturalDE(actor.system);
  return {armor,modifier,mastery,natural,de:actor.system.monsterRules?natural:Math.min(9,Math.max(0,natural+modifier+mastery))};

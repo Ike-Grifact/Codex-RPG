@@ -1,4 +1,5 @@
 // Painel aprovado em 08/12: somente dados efetivos; aplicação e remoção manuais.
+import {druidBonus} from "./druidic-core.mjs";
 import {isRuna} from "./races.mjs";
 export const TEMP_EFFECTS=Object.freeze([
  ["blessing","Bênção","Atributos +G"],["affliction","Aflição","Atributos −G"],
@@ -18,7 +19,7 @@ export function rollGrade(system,group,key){
  if(!Number.isInteger(grade)||grade<0||grade>6)throw Error("Grau inválido.");
  const n=id=>activeTempEffect(system,id);
  const delta=group==="attribute"?n("blessing")-n("affliction"):group==="practice"?-n("trauma"):group==="knowledge"?-n("numb"):0;
- return Math.max(0,Math.min(6,grade+delta));
+ return Math.max(0,Math.min(6,grade+delta))+ (group==="attribute"?druidBonus(system,key):0);
 }
 export function poisonHealthStage(life,count){
  if(life<=0||count<=0)return 0;

@@ -1,3 +1,5 @@
+import {isGiant,druidReverts,druidActivityBonus} from "./druidic-core.mjs";
+import {revertDruidic} from "./transformations.mjs";
 import {buildPool, resolveRoll, compareKeptOptions, affinity, keepLimit, maxCourage, passiveAnticipar,hasSmallCompanion,monsterCap, sourceLabel, faceSymbols, healthByLife,criticalCount,isMaximumFace,isDiscipline} from "./rules.mjs";
 import {equippedDie,loadStatus,carriedWeight,firearmPlan} from "./equipment-logic.mjs";
 import {lookupTarget} from "./roll-targets.mjs";
@@ -39,7 +41,7 @@ export async function preparePendingRoll(actor, request, user, game) {
   const {selection, options: input = {}, sceneId, targetIds = []} = request;
   if (!selection || !Array.isArray(targetIds) || targetIds.length > 1) throw Error("Selecione no máximo um alvo.");
   const system = actor.system;
-  if(system.transformation?.kind==='animal'&&input.mode==='conjuracao')throw Error('A forma animal não pode conjurar.');
+  if(system.transformation?.kind==='animal'&&!isGiant(system)&&input.mode==='conjuracao')throw Error('A forma animal não pode conjurar.');
   if(system.transformation?.kind==='animal'&&(system.transformation.pendingAttributes?.length||system.transformation.lifePending))throw Error('O aprimoramento destes dados ou a Vida da forma exige adjudicação. Consulte o Narrador antes da rolagem automática.');
   const {
     mode = "normal", actionType = "", de = 1, situation = "neutral", stepDieId = "", equipmentId = "",
@@ -115,7 +117,7 @@ export async function preparePendingRoll(actor, request, user, game) {
     version: 9, id: foundry.utils.randomID(), created: Date.now(), requester: user.id,
     base: selection.base, second: selection.second ?? selection.attribute, complement: selection.complement ?? null,
     formula, dice, selected: [], ...(request.twoStage===true?{keepConfirmed:false}:{}), options: {
-      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,retentionDeclared,retentionPaid,bonusA:passiveAnticipar(system,selection)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
+      health, loadPenalty, mode, actionType, equipmentId:item?.id??"", element, magic,asura,spiritualVersion:modernAsura?1:0,spiritualSpheres:modernAsura?sphereState(system,round).count:0,sphereRound:round,lightHands,potionResearch,stealthAttack,manualDamage:input.manualDamage===true,combined:combined?.name??"",deDeferred:Boolean(input.deDeferred===true&&actor.type==="character"&&!target&&!magic&&!lightHands),de: target && !target.publicDefense ? null : (input.deDeferred===true&&actor.type==="character"&&!target&&!magic&&!lightHands?null:target?.de ?? de), privateDefense: Boolean(target && !target.publicDefense), situation:martial?.condition.situation??situation, step, extraKeep,freeExtraKeep,retentionDeclared,retentionPaid,bonusA:passiveAnticipar(system,selection)+druidActivityBonus(system,input.druidActivity)+Number(companionHelp)+(martial?.condition.bonusA??0),martialBonusE:martial?.condition.bonusE??0,fulminante,companionHelp,
       companionSpecies:companionHelp?system.companion.species:"",
       stepPaid, fulminantePaid:Boolean(fulminante), activationCost:0, combatId: combat?.id ?? null, combatRound: combat?.round ?? null, threatGrade: system.threatGrade,
       weightEnabled:false,martial:postHit??martial?.declaration??null,declaredCost,projectile:projectile?.shot??null,
@@ -293,7 +295,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
   }
   if(magic?.shield&&pending.version<9&&!s.runeShieldFreeUsed)changes["system.runeShieldFreeUsed"]=true;
   const form=s.transformation;
-  if(form?.kind==='animal'&&((form.size==='media'&&result.p>result.e)||(form.size==='grande'&&result.p>0)))changes['system.transformation']={};
+  const revertForm=druidReverts(s,{e:result.e,p:result.p});
   const riskLoss=Number(currentRules&&!usesLocal(actor)&&!result.comparisonPending&&!result.success&&result.p>result.e);
   if (courage || result.criticalRefundCourage || riskLoss) changes["system.courage"] = Math.max(0,Math.min(Math.max(s.courage,maxCourage(s.level)), s.courage - courage + result.criticalRefundCourage-riskLoss));
   if (pavor || localReward) changes["system.pavorLocal"] = localAfterCost + localReward;
@@ -335,6 +337,7 @@ export function resolvePendingRoll(actor, pending, game, de = pending.options.de
     ...(modular?{version:9,concentrationId:concentration?.id??null,components:magic.components,primordial:magic.spent,focusSpent:magic.focusSpent,courage:magic.courage,reached:result.reached,result:{e:result.e,a:result.aRemaining,p:result.p}}:{}),
     modern:Boolean(magic.modern),comparisonPending:Boolean(result.comparisonPending),progress:0,turn:combat?.turn??0,turnCount:combat?.turns?.length??0,force:result.e+Math.floor(result.p/2)
   };
+  if(revertForm)Object.assign(changes,revertDruidic(s,changes["system.life.value"]??s.life.value,changes["system.concentrations"]??s.concentrations));
   const outset=delayed&&impact?{...impact,damage:0,force:-1,piercing:false,sangramento:false,veneno:false}:impact;
   const generic=pending.version>=6&&!offensive;
   const label=o.asura?"Punho Supremo de Asura":o.lightHands?"Mãos Leves":magic?.shield?(modular?"Escudo Arcano":"Escudo Rúnico"):magic?.invocation?"Invocação Elemental":magic?.transformation?"Transformação Elemental":o.actionType==="attack"?"Ataque":magic?"Conjuração":"Codex RPG";

@@ -8,7 +8,8 @@ import {tempEffectChange} from "./temp-effects.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
 import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
 import {armorFits,equipmentHands} from "./equipment-logic.mjs";
-import {animalTransformationPlan} from './transformations.mjs';
+import {isGiant} from './druidic-core.mjs';
+import {animalTransformationPlan,revertDruidic} from './transformations.mjs';
 import {maxCourage,lifeMax,hasSmallCompanion} from './rules.mjs';
 import {restChanges} from "./rest.mjs";
 import {advancementPlan, creationMissing, gradeDetails, originChangePlan, skillRefundPlan, xpAdjustmentPlan} from "./advancement.mjs";
@@ -115,6 +116,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(!user.isGM)throw Error("A interrupção exige o Narrador.");
     const active=actor.system.concentrations??[];
     if(!active.some(record=>record.id===request.id&&record.state==="active"))return;
+    if(request.id==="druidic-form"){await actor.update(revertDruidic(actor.system));return;}
     await actor.update({"system.concentrations":active.filter(record=>record.id!==request.id)});
     return;
   }
@@ -240,14 +242,16 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(!['system.life.value','system.courage'].includes(request.field)||![-1,1].includes(request.delta))throw Error('Recurso inválido.');
     const current=request.field==='system.courage'?actor.system.courage:actor.system.life.value;
     const limit=request.field==='system.courage'?Math.max(current,maxCourage(actor.system.level)):lifeMax(actor.system);
-    await actor.update({[request.field]:Math.max(0,Math.min(limit,current+request.delta))});return;
+    const next=Math.max(0,Math.min(limit,current+request.delta));
+    if(request.field==="system.life.value"&&request.delta<0&&actor.system.transformation?.size==="pequena"){await actor.update(revertDruidic(actor.system,next));return;}
+    await actor.update({[request.field]:next});return;
   }
   if(request.action==='transform'){
     if(pending)throw Error('Finalize a rolagem antes de transformar.');
-    if(request.revert){await actor.update({'system.transformation':{}});return;}
+    if(request.revert){await actor.update(revertDruidic(actor.system));return;}
     if(actor.system.transformation?.kind)throw Error('Reverta a forma atual antes de transformar novamente.');
-    const plan=animalTransformationPlan(actor.system,request,actor.system[actionResource(actor)]);
-    await actor.update({'system.transformation':plan.state,...spendActionResource(actor,plan.courage,game.combat)});return;
+    const plan=animalTransformationPlan(actor.system,request,actor.system[actionResource(actor)],actor);
+    await actor.update({...plan.changes,...spendActionResource(actor,plan.courage,game.combat)});return;
   }
   if(request.action==='rest'){
     if(usesLocal(actor))throw Error('O descanso de Coragem é exclusivo de personagens jogadores.');
@@ -409,7 +413,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if (request.action === "start") {
     if (pending) return {started: false};
-    if(actor.system.transformation?.kind==='animal'&&request.options?.mode==='conjuracao')throw Error('A forma animal não pode conjurar.');
+    if(actor.system.transformation?.kind==='animal'&&!isGiant(actor.system)&&request.options?.mode==='conjuracao')throw Error('A forma animal não pode conjurar.');
     if (actor.getFlag(NS, "creationPending")) throw Error("Conclua a criação do Aprendiz antes de rolar.");
     const { pending: draft, roll, changes, privateDE } = await preparePendingRoll(actor, request, user, game);
     verifyAuthority(game);
