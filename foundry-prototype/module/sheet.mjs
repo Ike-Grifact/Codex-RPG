@@ -8,7 +8,7 @@ import {compactRollGroups,retentionCharge,fixedRollAnchor,fixedModifierPreview} 
 import {symbolBudget} from "./roll-ui-budget.mjs";
 import {keepForActor,rollResult,alternativesFor,usesLocal,pendingRollFor,castingFor} from "./roll-resolution.mjs";
 import {dieSvg,faceIcons} from "./dice-icons.mjs";
-import {equippedDie,equippedArmor,defenseDisplay,effectiveWeaponRange,carriedWeight,armorWeightLabel,loadStatus,itemLoad,firearmPlan} from "./equipment-logic.mjs";
+import {equippedDie,equippedArmor,defenseDisplay,effectiveWeaponRange,hasMapWeaponRange,carriedWeight,armorWeightLabel,loadStatus,itemLoad,firearmPlan} from "./equipment-logic.mjs";
 import {actorKinds} from "./creation.mjs";
 import {createCodexActor,createCodexItem} from "./creation-ui.mjs";
 import {escapeHTML} from "./roll-engine.mjs";
@@ -292,7 +292,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._inventoryPage="bag";
   this._scrollPositions=new Map();
  }
- async openMapConcentration(id){this._sessionPane="spells";await this._selectSheetPage("play");this._showSheetState(this.element);const row=id?[...this.element.querySelectorAll("[data-concentration-id]")].find(e=>e.dataset.concentrationId===id):this.element.querySelector("[data-concentration-panel]");row?.scrollIntoView({block:"center"});row?.focus({preventScroll:true});}
+ async openMapConcentration(id){this._resource="concentration";this._showResource(this.element);if(id){const row=[...this.element.querySelectorAll("[data-concentration-id]")].find(e=>e.dataset.concentrationId===id);row?.scrollIntoView({block:"nearest"});row?.focus({preventScroll:true});}}
  get title(){return [actorKinds[this.actor?.type],this.actor?.name].filter(Boolean).join(" · ")||super.title;}
  async _prepareContext(options){
   const ctx=await super._prepareContext(options),actor=this.actor,s=actor.system,d=this._draft,monster=!!s.monsterRules,animal=!!s.animalRules,attributesOnly=monster||animal||s.transformation?.kind==='animal',ledger=xpLedger(s),
@@ -349,7 +349,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    notes:s.notes,abilities:s.abilities,leader:s.leader,isHostile:actor.type!=="character",
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    healthBands:healthBands(s),showHealthStatus:healthByLife(s,s.life.value).label!=="Saudável",health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
-    elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
+    elapsed:castingProgress(castingPending,castingCombat),ready:castingProgress(castingPending,castingCombat)>=castingPending.turns,manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
    inCombat:!!game.combat?.started,canRest:canPrepare&&actor.type==="character"&&!this._busy,
    canRecoverFocus:canPrepare&&game.user.isGM&&!game.combat?.started&&!this._busy,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
@@ -399,7 +399,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   ctx.codex.sessionWeapons=ctx.codex.equipment.repertoire.filter(row=>row.equipped&&(row.kind==="weapon"||row.kind==="firearm")).map(row=>{
     const item=actor.items.get(row.id),martial=martialPlan(actor,item,null,{});
     const die=martial.die,baseDie=Number(row.die)||({leve:6,medio:10,pesado:12})[row.category]||0;
-    return {...row,enabledDie:die,sessionDie:die||baseDie,sessionDieIcon:dieSvg(die||baseDie),
+    return {...row,mapRange:hasMapWeaponRange(item?.system),enabledDie:die,sessionDie:die||baseDie,sessionDieIcon:dieSvg(die||baseDie),
      reducedDie:Boolean(die&&baseDie&&die!==baseDie),baseDie,firearm:row.kind==="firearm",
      selected:this._opts.actionType==="attack"&&this._opts.equipmentId===row.id,
      canPrepare:canPrepare&&Boolean(die)};

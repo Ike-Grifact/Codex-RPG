@@ -6,6 +6,7 @@ import {allOwnedSkills,isRuna} from './races.mjs';
 import {G1_CATALOG} from "./catalog.mjs";
 
 const isRangedWeapon = item => item?.properties?.some(property=>property.toLowerCase()==="à distância");
+export const hasMapWeaponRange=item=>Boolean(Number(item?.range)>0&&(item.kind==="firearm"||item.kind==="weapon"&&isRangedWeapon(item)));
 export function effectiveWeaponRange(system,item){
  if(!["weapon","firearm"].includes(item?.kind))return 0;
  const base=Math.max(0,Number(item.range)||0);

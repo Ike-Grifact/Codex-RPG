@@ -46,6 +46,7 @@
         {{#unless codex.canOpenDNA}}<button type="button" data-action="sheetPage" data-page="evolution"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Evolução</button>{{/unless}}
         {{#if codex.canOpenDNA}}<button type="button" data-action="sheetPage" data-page="genetic"><i class="fa-solid fa-dna" aria-hidden="true"></i> Codex Genético</button>{{/if}}
         <button type="button" data-action="openMarket"><i class="fa-solid fa-store" aria-hidden="true"></i> Mercado</button>
+        {{#unless codex.isHostile}}{{#if codex.isOwner}}<button type="button" class="codex-utility-icon" data-action="rest" data-kind="short" title="Descanso curto" aria-label="Descanso curto" {{#unless codex.canRest}}disabled{{/unless}}><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></button><button type="button" class="codex-utility-icon" data-action="rest" data-kind="long" title="Descanso longo" aria-label="Descanso longo" {{#unless codex.canRest}}disabled{{/unless}}><i class="fa-solid fa-bed" aria-hidden="true"></i></button>{{/if}}{{/unless}}
       </nav>
     </div>
   </header>
@@ -74,6 +75,7 @@
 
     </div>
   <div class="codex-vitals" aria-label="Recursos do personagem">
+    {{#if codex.magicMemory.hasDomain}}<button type="button" class="codex-concentration-shortcut" data-action="resourceDetails" data-vital="concentration" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{codex.appId}}-vital-concentration" title="Concentrações" aria-label="Concentrações"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>{{#if codex.magicMemory.records.length}}<b>{{codex.magicMemory.records.length}}</b>{{/if}}</button>{{/if}}
     <div class="codex-vital-row">
       <div class="codex-vital-with-step"><button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="life" aria-expanded="false" aria-controls="{{codex.appId}}-vital-life" aria-label="Vida {{codex.life}} / {{codex.lifeMax}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-vida.svg" alt=""><strong>{{codex.life}} / {{codex.lifeMax}}</strong><span class="codex-vital-label">Vida</span><span class="codex-health-bands" aria-label="Estados de Saúde">{{#each codex.healthBands}}<span class="{{#if filled}}is-filled{{/if}} {{#if critical}}is-critical{{/if}}" title="{{label}}: {{current}}/{{amount}}"></span>{{/each}}</span><small class="codex-health-caption">{{codex.health.label}}</small></button>{{#if codex.isOwner}}<button type="button" class="codex-vital-minus" data-action="adjustResource" data-resource="system.life.value" data-delta="-1" aria-label="Retirar 1 Vida">−</button><button type="button" class="codex-vital-plus" data-action="adjustResource" data-resource="system.life.value" data-delta="1" aria-label="Recuperar 1 Vida">+</button>{{/if}}</div>
       <button type="button" class="codex-vital codex-vital-primary" data-action="resourceDetails" aria-haspopup="dialog" data-vital="integrity" aria-expanded="false" aria-controls="{{codex.appId}}-vital-integrity" aria-label="Integridade {{#if codex.armorCard}}{{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}—{{/if}}{{else}}—{{/if}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-integridade.svg" alt=""><strong>{{#if codex.armorCard}}{{#if codex.armorCard.hasMaximum}}{{codex.armorCard.integrity}} / {{codex.armorCard.maximum}}{{else}}—{{/if}}{{else}}—{{/if}}</strong><span class="codex-vital-label">Integridade</span><small class="codex-vital-caption">{{#if codex.armorCard}}{{codex.armorCard.name}}{{else}}Sem armadura{{/if}}</small></button>
@@ -88,11 +90,18 @@
       <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" aria-haspopup="dialog" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso da armadura: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong><span class="codex-vital-label">Peso</span><small class="codex-vital-caption">Armadura</small></button>
       <button type="button" class="codex-vital codex-vital-inventory" data-action="sheetPage" data-page="inventory" aria-label="Abrir Inventário"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-inventario.svg" alt=""><span>Inventário</span></button>
     </div>
-    {{#unless codex.isHostile}}{{#if codex.isOwner}}<div class="codex-rest-shortcuts" aria-label="Descansos">
-      <button type="button" data-action="rest" data-kind="short" {{#unless codex.canRest}}disabled{{/unless}}><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Descanso curto</button>
-      <button type="button" data-action="rest" data-kind="long" {{#unless codex.canRest}}disabled{{/unless}}><i class="fa-solid fa-bed" aria-hidden="true"></i> Descanso longo</button>
-    </div>{{/if}}{{/unless}}
       {{#if codex.magicMemory.blood.visible}}{{#with codex.magicMemory.blood}}<section id="{{@root.codex.appId}}-vital-blood" class="codex-vital-detail codex-blood-reserve" data-vital-panel="blood" role="dialog" aria-label="Reserva compartilhada de Sangue" hidden><header class="codex-vital-detail-heading"><h3>Marcas de Sangue</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Marcas de Sangue">×</button></header><div class="codex-blood-head"><div class="codex-blood-counter"><button type="button" data-action="bloodMarks" data-delta="-1" data-expected="{{marks}}" {{#unless canRemove}}disabled{{/unless}} aria-label="Consumir ou corrigir uma marca" title="Consumir ou corrigir 1 marca com o Narrador">−</button><output aria-label="Marcas de Sangue disponíveis">{{marks}}</output><button type="button" data-action="bloodMarks" data-delta="1" data-expected="{{marks}}" {{#unless canAdd}}disabled{{/unless}} aria-label="Registrar uma marca de sangue inimigo" title="Registrar 1 Vida inimiga perdida por dano convencional">+</button></div></div><small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Dano direto de Hemomancia não gera marcas.</small>{{#if racial}}<small><strong>Transfusão Sanguinária:</strong> 1 Coragem + 3 marcas → +1 Vida.</small>{{/if}}</section>{{/with}}{{/if}}
+    {{#with codex.magicMemory}}      <section id="{{@root.codex.appId}}-vital-concentration" class="codex-vital-detail codex-concentration-popover" data-vital-panel="concentration" role="dialog" aria-label="Concentrações" hidden><header class="codex-vital-detail-heading"><h3>Concentrações</h3><button type="button" data-action="resourceDetails" aria-label="Fechar concentrações">×</button></header>
+      {{#each records}}
+        <div class="codex-magic-record" data-concentration-id="{{id}}" tabindex="-1"><strong>{{name}}</strong><span>{{#if sustained}}Sustentado{{else}}Aguardando efetivação{{/if}}</span>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
+          {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
+          {{#each foci}}<span>{{name}} · {{amount}} Mana Elemental comprometida</span>{{/each}}
+          {{#if effects}}<small>{{effects}}</small>{{/if}}
+          {{#if sustained}}{{#if @root.codex.isGM}}{{#if mapMarker}}<button type="button" data-action="mapConcentration" data-id="{{id}}">Posicionar no mapa</button>{{/if}}{{#if integrity}}<button type="button" data-action="wearConcentration" data-id="{{id}}" data-expected="{{integrity}}" {{#if @root.codex.hasPending}}disabled{{/if}}>−1 Integridade</button>{{/if}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
+        </div>
+      {{else}}<p class="codex-tip">Nenhuma concentração ativa.</p>{{/each}}
+      </section>
+{{/with}}
     <section id="{{codex.appId}}-vital-life" class="codex-vital-detail" data-vital-panel="life" role="dialog" aria-labelledby="{{codex.appId}}-vital-life-title" hidden>
       <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-life-title">Vida</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Vida">×</button></header>
       {{#if codex.sangramento}}<p>Sangramento</p>{{/if}}
@@ -218,14 +227,6 @@
       <span class="legend-p"><b aria-hidden="true">ᚦ</b> Temor</span>
     </div>
   </div>
-  {{#if codex.magicMemory.environment.length}}<section class="codex-block codex-magic-scene" data-session-panel="spells" aria-label="Elementos na cena">
-    <div class="codex-block-title"><h2>Elementos na cena</h2>{{#if codex.isOwner}}<button type="button" data-action="resetEnvironment" {{#if codex.hasPending}}disabled{{/if}}>Redefinir cena</button>{{/if}}</div>
-    {{#each codex.magicMemory.environment}}<details class="codex-scene-element" data-sync="scene-element-{{id}}" open><summary><img src="{{icon}}" alt=""><strong>{{label}}</strong><small>{{condition}}</small></summary>
-      <label>Fonte na cena<select data-scene-magic-field="present" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each presenceOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Manipulação · Narrador<select data-scene-magic-field="roll" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each rollOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Preparação · Narrador<select data-scene-magic-field="time" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each timeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-    </details>{{/each}}<small>Declaração deste personagem na cena. Confirme as condições com o Narrador. Psique não depende do ambiente.</small>
-  </section>{{/if}}
   </div>
 
 {{#unless codex.attributesOnly}}<section class="codex-block codex-session-status"><div class="codex-block-title"><h2>Buffs e Debuffs</h2></div>{{#if codex.showHealthStatus}}<span>{{codex.health.label}}</span>{{/if}}{{#if codex.sangramento}}<span>Sangramento</span>{{/if}}{{#if codex.envenenado}}<span>Envenenado</span>{{/if}}{{#if codex.overloaded}}<span>Sobrecarga</span>{{/if}}{{#if codex.hiddenStatus}}<span>Ocultação</span>{{/if}}{{#if codex.statusNote}}<p>{{codex.statusNote}}</p>{{/if}}{{#if codex.showTempEffects}}<select class="codex-effect-select" data-temp-effect-select aria-label="Adicionar Buff ou Debuff" {{#unless codex.canEditTempEffects}}disabled{{/unless}}><option value="">Adicionar efeito…</option>{{#each codex.availableTempEffects}}<option value="{{id}}">{{name}}</option>{{/each}}</select><div class="codex-temp-effects">{{#each codex.tempEffects}}<div class="codex-temp-row"><span><strong>{{name}}</strong><small>{{hint}}</small></span><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="-1" aria-label="Reduzir {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>−</button><b>{{count}}</b><button type="button" data-action="tempEffect" data-id="{{id}}" data-expected="{{count}}" data-delta="1" aria-label="Aumentar {{name}}" {{#unless @root.codex.canEditTempEffects}}disabled{{/unless}}>+</button></div>{{else}}<p class="codex-tip">Nenhum efeito ativo.</p>{{/each}}</div><span class="codex-effect-help" title="Aplicação e remoção declaradas; não expiram automaticamente." aria-label="Aplicação e remoção declaradas; não expiram automaticamente.">ⓘ</span>{{else}}<small class="codex-tip">Condições registradas; adjudicação pelo Narrador.</small>{{/if}}<label class="codex-session-condition">Condições<select data-roll-option="situation" {{#if codex.hasPending}}disabled{{/if}}>{{#each codex.situationOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></section>{{/unless}}
@@ -328,13 +329,13 @@
     <div class="codex-session-weapon-table" role="group" aria-label="Armas equipadas">
       <div class="codex-session-weapon-head" aria-hidden="true"><span>Arma</span><span>Alcance</span><span>Dado</span><span>Peso</span><span>Características</span></div>
       {{#each codex.sessionWeapons}}
-      <button type="button" class="codex-session-weapon-row" data-action="prepareEquipment" data-id="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless canPrepare}}disabled{{/unless}} aria-label="{{name}} · {{#if range}}{{range}} m · {{/if}}{{#if sessionDie}}d{{sessionDie}} · {{/if}}{{weightName}} · {{propertiesText}}" title="{{#unless enabledDie}}Arma indisponível para a ação. {{/unless}}{{#if reducedDie}}Dado efetivo d{{sessionDie}}; dado original d{{baseDie}}. {{/if}}{{propertiesText}}">
+      <div class="codex-weapon-line {{#if mapRange}}has-map-range{{/if}}"><button type="button" class="codex-session-weapon-row" data-action="prepareEquipment" data-id="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless canPrepare}}disabled{{/unless}} aria-label="{{name}} · {{#if range}}{{range}} m · {{/if}}{{#if sessionDie}}d{{sessionDie}} · {{/if}}{{weightName}} · {{propertiesText}}" title="{{#unless enabledDie}}Arma indisponível para a ação. {{/unless}}{{#if reducedDie}}Dado efetivo d{{sessionDie}}; dado original d{{baseDie}}. {{/if}}{{propertiesText}}">
         <span class="codex-session-weapon-name">{{{icon}}}<strong>{{name}}</strong></span>
         <span class="codex-session-weapon-range"><small>Alcance</small>{{#if range}}{{range}} m{{else}}—{{/if}}</span>
         <span class="codex-session-weapon-dice"><small>Dado{{#if firearm}} base{{/if}}</small>{{#if sessionDie}}<span class="codex-small-die" aria-label="{{#if enabledDie}}Dado efetivo{{else}}Dado original, indisponível{{/if}} d{{sessionDie}}"><b>1</b>{{{sessionDieIcon}}}<span>d{{sessionDie}}</span></span>{{else}}—{{/if}}{{#if reducedDie}}<small class="codex-weapon-base">base d{{baseDie}}</small>{{/if}}{{#unless enabledDie}}<small class="codex-weapon-base">indisponível</small>{{/unless}}{{#if firearm}}<small class="codex-weapon-base">munição altera a pilha</small>{{/if}}</span>
         <span class="codex-session-weapon-weight"><small>Peso</small>{{weightName}}</span>
         <span class="codex-session-weapon-props"><small>Características</small>{{#if propertiesText}}{{propertiesText}}{{else}}—{{/if}}</span>
-      </button>{{#if range}}<button type="button" data-action="mapWeaponRange" data-id="{{id}}" title="Mostrar ou ocultar alcance no mapa" aria-label="Mostrar alcance de {{name}} no mapa">Alcance no mapa</button>{{/if}}
+      </button>{{#if mapRange}}<button type="button" class="codex-range-icon" data-action="mapWeaponRange" data-id="{{id}}" title="Mostrar ou ocultar alcance no mapa" aria-label="Mostrar alcance de {{name}} no mapa"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></button>{{/if}}</div>
       {{/each}}
     </div>
   {{/unless}}
@@ -366,12 +367,12 @@
       {{#if hasDomain}}
       <div class="codex-magic-resources">
         <section class="codex-element-memory"><div class="codex-memory-heading"><strong>Elementos ativos</strong><small>{{used}}/{{capacity}} adicionais</small></div>
-          <div class="codex-memory-meta"><span>Inteligência G{{grade}}</span><span>Psique não ocupa espaço</span></div>
+          
           {{#if overCapacity}}<p class="codex-error">Reduza os elementos ativos ao limite.</p>{{/if}}
-          <div class="codex-memory-list">{{#each choices}}{{#if base}}<span class="codex-memory-choice is-base"><img src="{{icon}}" alt="">{{label}} <small>Base</small></span>{{else}}<button type="button" class="codex-memory-choice" data-action="toggleActiveElement" data-element="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}" {{#if disabled}}disabled{{/if}} title="{{#unless eligible}}Requisitos não atendidos{{/unless}}"> <img src="{{icon}}" alt="">{{label}}</button>{{/if}}{{/each}}</div>
-          <small>Troca livre na interface · descanso sob controle do Narrador.</small>
+          <div class="codex-memory-list">{{#each choices}}{{#if base}}<span class="codex-memory-choice is-base"><img src="{{icon}}" alt="">{{label}}</span>{{else}}<button type="button" class="codex-memory-choice" data-action="toggleActiveElement" data-element="{{id}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}" {{#if disabled}}disabled{{/if}} title="{{#unless eligible}}Requisitos não atendidos{{/unless}}"> <img src="{{icon}}" alt="">{{label}}</button>{{/if}}{{/each}}</div>
+
         </section>
-        <div class="codex-mana-card"><strong>Mana Primordial</strong><span><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""><b>{{mana.available}}/{{mana.max}}</b> Mana</span>{{#if mana.held}}<small>{{mana.held}} comprometida</small>{{/if}}<small>Recuperação pelo turno de combate</small></div>
+        <div class="codex-mana-card"><strong>Mana Primordial</strong><span><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""><b>{{mana.available}}/{{mana.max}}</b> Mana</span>{{#if mana.held}}<small>{{mana.held}} comprometida</small>{{/if}}</div>
       </div>
       {{/if}}
       {{#if @root.codex.activeMagicSkills.length}}<section class="codex-active-techniques codex-magic-techniques"><div class="codex-block-title"><h3>Perícias ativas</h3><small>{{@root.codex.activeMagicSkills.length}}</small></div><div class="codex-session-skill-list">{{#each @root.codex.activeMagicSkills}}<div class="codex-session-skill {{#if bloodTransfusion}}codex-armed-skill{{/if}}">{{#if bloodTransfusion}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>Transfusão Sanguinária</strong><small>Racial · 1 Coragem</small></span></button><button type="button" class="codex-arm-marker" data-action="bloodTransfusion" data-expected="{{@root.codex.magicMemory.blood.marks}}" {{#unless @root.codex.magicMemory.blood.canTransfuse}}disabled{{/unless}} aria-label="Ativar Transfusão Sanguinária" title="{{@root.codex.magicMemory.blood.reason}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""></button><button type="button" class="codex-blood-mark-shortcut" data-action="resourceDetails" data-vital="blood" aria-expanded="false" aria-haspopup="dialog" aria-controls="{{@root.codex.appId}}-vital-blood" aria-label="Gerenciar Marcas de Sangue" title="Gerenciar Marcas de Sangue"><img src="systems/codex-rpg-foundry/assets/icons/codex/elemento-sangue.svg" alt=""><b>{{@root.codex.magicMemory.blood.marks}}</b></button>{{else}}{{#if magicTechnique}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" aria-pressed="{{#if magicArmed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong></span></button>{{else}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>Manual</small></span></button>{{/if}}{{/if}}</div>{{/each}}</div></section>{{/if}}
@@ -386,19 +387,18 @@
         <summary>{{label}}</summary><p>{{note}}</p>
         <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
       </details>{{/each}}
-      <section data-concentration-panel tabindex="-1" aria-label="Concentrações"><div class="codex-block-title"><h3>Concentrações</h3></div>
-      {{#each records}}
-        <div class="codex-magic-record" data-concentration-id="{{id}}" tabindex="-1"><strong>{{name}}</strong><span>{{#if sustained}}Sustentado{{else}}Aguardando efetivação{{/if}}</span>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
-          {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
-          {{#each foci}}<span>{{name}} · {{amount}} Mana Elemental comprometida</span>{{/each}}
-          {{#if effects}}<small>{{effects}}</small>{{/if}}
-          {{#if sustained}}{{#if @root.codex.isGM}}{{#if mapMarker}}<button type="button" data-action="mapConcentration" data-id="{{id}}">Posicionar no mapa</button>{{/if}}{{#if integrity}}<button type="button" data-action="wearConcentration" data-id="{{id}}" data-expected="{{integrity}}" {{#if @root.codex.hasPending}}disabled{{/if}}>−1 Integridade</button>{{/if}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
-        </div>
-      {{else}}<p class="codex-tip">Nenhuma concentração ativa.</p>{{/each}}
-      </section>
       {{#unless visible}}{{#unless @root.codex.activeMagicSkills.length}}<p class="codex-tip">Nenhuma técnica elemental habilitada nesta ficha.</p>{{/unless}}{{/unless}}
     </section>
   {{/with}}
+  <div data-session-panel="spells" class="codex-scene-host">  {{#if codex.magicMemory.environment.length}}<details class="codex-magic-scene codex-scene-compact" data-sync="scene-environment"><summary>Elementos na cena <small>{{codex.magicMemory.environment.length}}</small></summary>
+    <div class="codex-block-title"><span>Condições do personagem</span>{{#if codex.isOwner}}<button type="button" data-action="resetEnvironment" {{#if codex.hasPending}}disabled{{/if}}>Redefinir cena</button>{{/if}}</div>
+    {{#each codex.magicMemory.environment}}<details class="codex-scene-element" data-sync="scene-element-{{id}}"><summary><img src="{{icon}}" alt=""><strong>{{label}}</strong><small>{{condition}}</small></summary>
+      <label>Fonte na cena<select data-scene-magic-field="present" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each presenceOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Manipulação<select data-scene-magic-field="roll" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each rollOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Preparação<select data-scene-magic-field="time" data-id="{{id}}" {{#unless @root.codex.isOwner}}disabled{{/unless}} {{#if @root.codex.hasPending}}disabled{{/if}}>{{#each timeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    </details>{{/each}}<small>Condições da cena usadas no cálculo. Psique independe do ambiente.</small>
+  </details>{{/if}}
+</div>
   <div class="codex-spell-workbench" data-session-panel="spells">
        {{#with codex.prepare.magic}}
        <section class="codex-block codex-magic-composer" aria-label="Compositor de conjurações">
@@ -422,7 +422,7 @@
          {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
            {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
          </div>{{/if}}
-         <div class="codex-magic-actions"><button type="button" data-action="showConcentrations">Concentrações</button><button type="button" data-action="mapSpellArea">Área da composição no mapa</button>{{#if shield}}<small>O escudo conserva os efeitos das manifestações incorporadas, independentemente da área. A área não concede efeitos ou dano adicionais.</small>{{/if}}
+         <div class="codex-magic-actions"><button type="button" class="codex-utility-icon" data-action="resourceDetails" data-vital="concentration" aria-haspopup="dialog" aria-expanded="false" aria-controls="{{@root.codex.appId}}-vital-concentration" title="Concentrações" aria-label="Concentrações"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i></button><button type="button" data-action="mapSpellArea">Área da composição no mapa</button>{{#if shield}}<small>O escudo conserva os efeitos das manifestações incorporadas, independentemente da área. A área não concede efeitos ou dano adicionais.</small>{{/if}}
            {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
            {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
          </div>
@@ -440,8 +440,8 @@
   {{#if codex.castingPending}}<section class="codex-block" data-session-panel="spells" aria-label="Conjuração em preparação">
     <p>Conjuração · Nv. {{codex.castingPending.grade}}{{#if codex.castingPending.turns}} · {{codex.castingPending.elapsed}}/{{codex.castingPending.turns}} turnos{{else}} · Aguardando confirmação{{/if}}</p>
     {{#each codex.castingPending.components}}<span class="codex-magic-tag">{{name}}</span>{{/each}}
-    {{#if codex.castingPending.turns}}<p class="codex-tip">O Narrador confirma a conclusão ou interrupção conforme o tempo da cena.</p>{{/if}}
-    {{#if codex.isGM}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-scene-time="true">Confirmar efeito</button>
+    {{#if codex.castingPending.manualClock}}<p class="codex-tip">Fora do combate, avance a preparação conforme o tempo da cena.</p>{{else}}<p class="codex-tip">Conclusão automática ao completar a preparação no combate.</p>{{/if}}
+    {{#if codex.isGM}}{{#if codex.castingPending.manualClock}}{{#if codex.castingPending.ready}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}">Efetivar conjuração</button>{{else}}<button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-advance="true">Avançar turno</button>{{/if}}{{/if}}
     <button type="button" data-action="resolveCast" data-id="{{codex.castingPending.id}}" data-cancel="true">Encerrar sem efeito</button>{{/if}}
   </section>{{/if}}
 

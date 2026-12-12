@@ -1,5 +1,5 @@
 /* Ferramentas de mapa para Foundry v14. Geometria consultiva, sem resolução automática. */
-import {effectiveWeaponRange} from "./equipment-logic.mjs";
+import {effectiveWeaponRange,hasMapWeaponRange} from "./equipment-logic.mjs";
 const NS="codex-rpg-foundry";
 const flag=doc=>doc?.getFlag?.(NS,"concentrationMarker");
 const recordFor=(actor,id)=>(actor?.system?.concentrations??[]).find(r=>r.id===id&&r.state==="active"&&(r.skill==="escudo-arcano"||r.skill==="invocacao-elemental"));
@@ -46,7 +46,7 @@ function drawRange(){
 export function toggleWeaponRange(actor,item){
  requireCanvas();
  const range=effectiveWeaponRange(actor.system,item?.system);
- if(!actor.isOwner||!item?.system.equipped||!range)throw Error("Equipe uma arma com alcance.");
+ if(!actor.isOwner||!item?.system.equipped||!hasMapWeaponRange(item.system)||!range)throw Error("Equipe uma arma com alcance.");
  const matches=canvas.tokens.placeables.filter(t=>t.actor?.uuid===actor.uuid&&!flag(t.document));
  const selected=matches.filter(t=>t.controlled);
  const token=selected.length===1?selected[0]:matches.length===1?matches[0]:null;

@@ -1735,3 +1735,13 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
 .codex-sheet .codex-rest-shortcuts{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1;margin-top:4px}
 .codex-sheet .codex-rest-shortcuts button{flex:1 1 128px;min-width:0;min-height:32px;font-size:12px;padding:4px 6px}
 @media(pointer:coarse){.codex-sheet .codex-blood-mark-shortcut,.codex-sheet .codex-rest-shortcuts button{min-height:44px}}
+
+/* 0.2.1.77 — atalhos e conjurações compactas */
+.codex-sheet .codex-header-utilities .codex-utility-icon,.codex-sheet .codex-magic-actions .codex-utility-icon,.codex-sheet button.codex-range-icon{flex:0 0 auto;width:30px;min-width:30px;height:30px;min-height:30px;padding:3px;display:inline-flex;align-items:center;justify-content:center}
+.codex-sheet .codex-vitals{position:relative}
+.codex-sheet .codex-concentration-shortcut{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;width:max-content;margin:0 0 4px auto;padding:3px 7px;font-size:12px;color:var(--cx-gold)}
+.codex-sheet .codex-concentration-popover[hidden]{display:none!important}
+.codex-sheet .codex-weapon-line{display:flex;align-items:center;gap:4px;min-width:0}.codex-sheet .codex-weapon-line .codex-session-weapon-row{flex:1;min-width:0}
+.codex-sheet .codex-magic-resources{grid-template-columns:minmax(0,1fr);gap:4px;margin:4px 0}.codex-sheet .codex-element-memory{padding:5px 7px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}.codex-sheet .codex-memory-heading{gap:7px;flex-wrap:wrap}.codex-sheet .codex-memory-list{margin:0;gap:3px;flex:1 1 auto}.codex-sheet .codex-memory-choice{min-height:25px;padding:2px 5px;font-size:10px}.codex-sheet .codex-mana-card{padding:5px 7px}.codex-sheet .codex-magic-vault .codex-magic-active-strip{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.codex-sheet .codex-magic-vault .codex-magic-chip{width:auto;min-height:28px;padding:3px 7px;font-size:11px}.codex-sheet .codex-magic-chip img{width:17px;height:17px}
+.codex-sheet .codex-scene-host:empty{display:none}.codex-sheet .codex-scene-compact{display:block;padding:6px;margin:4px 0}.codex-sheet .codex-scene-compact>summary{cursor:pointer;font-size:12px;color:var(--cx-gold)}.codex-sheet .codex-scene-compact[open]>summary{margin-bottom:6px}.codex-sheet .codex-scene-element{margin-top:4px}.codex-sheet .codex-scene-element select{height:auto;line-height:1.3;min-height:32px;padding:4px 7px}
+@media(pointer:coarse){.codex-sheet .codex-header-utilities .codex-utility-icon,.codex-sheet .codex-concentration-shortcut,.codex-sheet .codex-range-icon,.codex-sheet .codex-memory-choice,.codex-sheet .codex-magic-vault .codex-magic-chip{min-height:44px;min-width:44px}}

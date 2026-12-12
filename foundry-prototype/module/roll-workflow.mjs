@@ -169,7 +169,7 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
       if(cast.version>=9){
         const message=game.messages.get(cast.id.replaceAll("-","").slice(0,16));
         if(message?.getFlag(NS,"rollId")===cast.id&&!message.getFlag(NS,"castEffect")){
-          const status=request.cancel?"Conjuração interrompida pelo Narrador.":cast.concentrationId?"Conjuração efetivada · efeito sustentado.":"Conjuração efetivada pelo Narrador.";
+          const status=request.cancel?"Conjuração interrompida pelo Narrador.":cast.concentrationId?"Conjuração efetivada · efeito sustentado.":"Conjuração efetivada.";
           const outcomes=receipt?impactSummary(receipt,true):"";
           await message.update({content:message.content.replace(/<\/div>\s*$/,"<p class=\"codex-chat-impact\">"+escapeHTML([status,outcomes].filter(Boolean).join(" "))+"</p></div>"),
             ["flags."+NS+".castEffect"]:request.cancel?"cancelled":"activated"});
