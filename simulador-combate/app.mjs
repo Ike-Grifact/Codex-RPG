@@ -1,9 +1,9 @@
 /* Codex RPG — Comparador de combate sem tabuleiro, com dados das fichas e alterações locais. */
-import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
- from "./comparador-logic.mjs?v=20261209-seletor-heranca";
-import {racialOrigin,ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261209-seletor-heranca";
-import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261209-seletor-heranca";
-import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261209-seletor-heranca";
+import {normalizeCombatant,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,canChangePunchWeight,planMartialAttack,resolveMartialAttack,MARTIAL_MANOEUVRES,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,hasCombatFocus,focusCombatStatus,hasSmallCompanion,applyFulminanteToPool,validFulminanteForWeapon,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,refundDiscardedElevation,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection,defense,armorOf,equippedWeapons,equipmentPosition,weaponHands,isHandEquipment,heldHands,hasQuickDraw,drawModeFor,planDraw,disarmTransfer,normalizeEquipment,weightAffinity,manejoPerfeitoBonus,isPoisonOnlyWeapon,projectileFamily,shotChoices,planShot,carryingCapacity,backpackCapacity,bodyUsage,quickUsage,lifeAtFive,applyDamageContribution,resolveJointContributions,individualDefense,syncFormations,transferPavor,updateResource,weightUsed}
+ from "./comparador-logic.mjs?v=20261211-dominio-magico";
+import {racialOrigin,ATTRIBUTES,KNOWLEDGES,PRACTICES,isHumanoidKind,stats,SKILLS} from "../criar-conflito/rules.mjs?v=20261211-dominio-magico";
+import {composeActionPool,rollCreatureFaces,previewHumanoidRoll,previewCreatureRoll} from "../criar-conflito/roll-engine.mjs?v=20261211-dominio-magico";
+import {resolveRoll,keepLimit,MAGIC_GRADE_DICE,maxCourage,monsterCap,narratorCap,faceSymbols,isCriticalFace} from "../criar-conflito/codex-rules.mjs?v=20261211-dominio-magico";
 
 const SAVE="codex-rpg-comparador-v1",MAX=36,$=key=>document.getElementById(key);
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -36,6 +36,12 @@ function persist(){try{state.pendingRoll=pending;state.lastResult=last;localStor
 function log(kind,message,data={}){
  state.history.unshift({id:unique(),at:new Date().toISOString(),round:state.round,kind,message,...data});
  state.history=state.history.slice(0,350);
+}
+function discardPending(){
+ if(!pending)return;
+ const a=byId(pending.actor),result=refundDiscardedElevation(a,pending);
+ if(a&&result.refunded){Object.assign(a,result.actor);log("declaração",a.name+" recuperou "+result.refunded+" Coragem reservada para elevação ao descartar.",{actor:a.id,refunded:result.refunded});}
+ pending=null;persist();
 }
 function add(raw,side,source){
  if(state.combatants.length>=MAX)return false;
@@ -467,7 +473,7 @@ function renderAffinity(){
  const hint=weightAffinity(chosenWeapon()||martialDeclaration().weapon,target(),actor());
  $("weight-affinity").textContent="Comparação por peso: "+hint.description+" A afinidade será aplicada na rolagem quando definida. Carga física do atacante: "+
   (actor()?weightUsed(actor()).toFixed(3)+" / "+carryingCapacity(actor())+(isHumanoidKind(actor().kind)?" Cargas":" Alto")+" · Corpo "+bodyUsage(actor().items,actor()).toFixed(3)+"/"+(carryingCapacity(actor())-backpackCapacity(actor()))+" · Saque "+quickUsage(actor().items)+"/3 · Mochila "+(weightUsed(actor())-bodyUsage(actor().items,actor())).toFixed(3)+"/"+backpackCapacity(actor()):"—")+
-  ". A categoria da armadura equipada determina a afinidade defensiva.";
+  ". A categoria da armadura equipada ou o peso natural da forma druídica determina a afinidade defensiva.";
  return hint;
 }
 function options(){
@@ -584,7 +590,7 @@ function renderDeclarationBudget(){
  const el=$("declaration-budget"),a=actor();
  if(!a){el.textContent="Escolha o atacante.";return;}
  if(a.side!=="jogadores"){el.textContent="Inimigos utilizam a reserva local de Pavor.";return;}
- if(pending){el.textContent="Coragem já paga: "+Number(pending.prepaidCourage||0)+" · declaração fixa.";return;}
+ if(pending){el.textContent="Coragem reservada ou já paga: "+Number(pending.prepaidCourage||0)+" · declaração fixa.";return;}
  const declared=selectedActivations(a,false),w=chosenWeapon(),effects=selectedWeaponEffects(),thrown=$("attack-thrown").checked;
  const wp=declareWeaponEffects(a,w,effects,thrown),martial=martialDeclaration(),health=combatHealth(a);
  if(!declared.ok||!wp.ok||!martial.ok){el.textContent=declared.error||wp.error||martial.error;return;}
@@ -1032,14 +1038,14 @@ function bind(){
  $("next-round").addEventListener("click",nextRound);
  $("export").addEventListener("click",exportJson);
  $("actor").addEventListener("change",event=>{
-  state.actor=event.target.value;pending=null;lastActor="";persist();render();
+  state.actor=event.target.value;discardPending();lastActor="";persist();render();
  });
  $("target").addEventListener("change",event=>{
-  state.target=event.target.value;pending=null;
+  state.target=event.target.value;discardPending();
   persist();render(false);$("difficulty").value=String(defense(target()));
  });
  $("weapon-source").addEventListener("change",()=>{
-  pending=null;$("weapon-effects").innerHTML="";$("perfurante-blocked").checked=false;
+  discardPending();$("weapon-effects").innerHTML="";$("perfurante-blocked").checked=false;
   renderDrawControls();renderMartial();renderWeaponEffects();renderDice();
  });
  $("weapon-effects").addEventListener("change",event=>{
@@ -1050,13 +1056,13 @@ function bind(){
  $("perfurante-blocked").addEventListener("change",()=>{if(pending)renderDice();});
  $("critical-martial-choice").addEventListener("change",()=>{if(!pending)return;const pre=preview();if(!pre.ok||!pre.martialFreeChoice)return;pending.criticalMartialChoice=$("critical-martial-choice").value;renderDice();});
  for(const id of ["base-source","attribute-source","extra-source"]){
-  $(id).addEventListener("change",()=>{pending=null;renderStepChoices();renderMartial();renderDice();});
+  $(id).addEventListener("change",()=>{discardPending();renderStepChoices();renderMartial();renderDice();});
  }
- $("step-source").addEventListener("change",()=>{pending=null;renderDice();});
- $("discipline-mode").addEventListener("change",()=>{pending=null;renderMartial();renderDice();});
+ $("step-source").addEventListener("change",()=>{discardPending();renderDice();});
+ $("discipline-mode").addEventListener("change",()=>{discardPending();renderMartial();renderDice();});
  for(const id of ["pugilism-on","punch-weight","martial-manoeuvre"])$(id).addEventListener("change",()=>{if(pending){$("pugilism-on").checked=!!(pending.martial?.cost&&pending.martial?.category!=="medio");$("punch-weight").value=pending.martial?.category==="pesado"?"pesado":"leve";$("martial-manoeuvre").value=pending.martial?.manoeuvre||"";return notice("A declaração marcial fica fixa depois de rolar.");}renderMartial();});
  $("active-skill").addEventListener("change",()=>{
-  $("skill-approved").checked=false;pending=null;
+  $("skill-approved").checked=false;discardPending();
   if(["golpe-fulminante","disparo-fulminante","domar-criatura-pequena","espalhar-golpe"].includes($("active-skill").value))$("skill-courage").value="1";
   // Selecionar a Perícia da arma habilita sua única propriedade automaticamente;
   // com várias propriedades o jogador decide qual ativar, sem adivinhar.
@@ -1070,7 +1076,7 @@ function bind(){
   updateSkillInfo();renderDice();
  });
  for(const id of ["skill-courage","skill-approved"]){
-  $(id).addEventListener("change",()=>{pending=null;updateSkillInfo();renderDice();});
+  $(id).addEventListener("change",()=>{discardPending();updateSkillInfo();renderDice();});
  }
  $("active-extra-skills").addEventListener("change",event=>{
   const el=event.target;
@@ -1082,23 +1088,23 @@ function bind(){
     activeExtraSelections.set(key,Number(value));
    }else activeExtraSelections.delete(key);
   }else if(activeExtraSelections.has(key))activeExtraSelections.set(key,Number(el.value));
-  pending=null;renderDice();
+  discardPending();renderDice();
  });
- $("attack-thrown").addEventListener("change",()=>{pending=null;renderMartial();renderWeaponEffects();renderDice();});
+ $("attack-thrown").addEventListener("change",()=>{discardPending();renderMartial();renderWeaponEffects();renderDice();});
  $("target-bleeding").addEventListener("change",event=>{
   const t=target();if(!t)return;
   const changed=markCondition(t,"sangramento",event.target.checked);
-  if(changed.ok){Object.assign(t,changed.actor);pending=null;
+  if(changed.ok){Object.assign(t,changed.actor);discardPending();
    log("condição",t.name+(event.target.checked?" entrou em Sangramento.":" deixou Sangramento."));
    persist();render(false);}
  });
  $("monster-keep").addEventListener("change",event=>{
   const a=actor(),n=Number(event.target.value);
   if(!a||a.kind!=="monstro"||!Number.isInteger(n)||n<2||n>stats(a).keepMax)return;
-  a.keep=n;pending=null;persist();render(false);
+  a.keep=n;discardPending();persist();render(false);
  });
  $("roll").addEventListener("click",roll);
- $("end-pending").addEventListener("click",()=>{if(!pending||!confirm("Encerrar a rolagem sem resolver o ataque? Os recursos já pagos não são devolvidos."))return;log("declaração","Rolagem encerrada sem resolução; gastos anteriores mantidos.");pending=null;persist();render();});
+ $("end-pending").addEventListener("click",()=>{if(!pending||!confirm("Encerrar a rolagem sem resolver o ataque? A Coragem reservada para elevação será devolvida; demais custos já pagos seguem suas regras."))return;log("declaração","Rolagem encerrada sem resolução; a reserva de elevação é devolvida quando aplicável.");discardPending();persist();render();});
  $("suggest").addEventListener("click",suggest);
  $("confirm").addEventListener("click",confirmRoll);
  for(const field of ["extra-keep","cancel-p","convert-a","situation","difficulty","spell-grade"])

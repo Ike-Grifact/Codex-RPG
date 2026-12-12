@@ -52,7 +52,7 @@ const create=async page=>{
  await page.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
  await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
- await page.waitForSelector('#wizard-content .fp-wiz-shop-catalog');
+ await page.waitForSelector('#wizard-content .fp-merchant');
  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
  await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
  await page.waitForSelector('#gene-builder-map .fp-gene-nav-float');
@@ -77,22 +77,23 @@ const create=async page=>{
    "pericia-druidica":"conjuracao","improviso":"conjuracao","mestre":"conjuracao",
    "transformacao-elemental":"conjuracao","mudanca-elemental":"conjuracao","sentido-elemental":"conjuracao",
    "domar-criatura-grande":"influencia","montar":"influencia","pericia-montaria":"influencia","montaria-epica":"influencia",
-   "disparo-tatico":"disparos","armas-fogo":"armas-fogo","saque-rapido":"armas",
+   "disparo-tatico":"disparos","armas-fogo":"disparos","saque-rapido":"disparos",
    "medicina-avancada":"conhecimentos-avancados","criar-antidoto":"alquimia",
    "furtividade-avancada":"furtividade","invocacao-elemental":"conjuracao","corpo-fechado":"recuperacao","dilema":"recuperacao"};
   for(const [id,family] of Object.entries(expected))
    assert(all.placements[id]===family,"Constelação incorreta: "+id+" -> "+all.placements[id]);
   const placement=await map.evaluate(root=>{
-   const boxes=Object.fromEntries([...root.querySelectorAll(".fp-gene-constellation")].map(g=>[g.dataset.geneFamily,g.querySelector("rect").getBBox().toJSON()]));
+   const bounds=el=>{const b=el.getBBox();return {x:b.x,y:b.y,width:b.width,height:b.height};};
+   const boxes=Object.fromEntries([...root.querySelectorAll(".fp-gene-constellation")].map(g=>[g.dataset.geneFamily,bounds(g.querySelector("rect"))]));
    const point=(id,family)=>{const n=root.querySelector('.fp-gene-skill[data-gene-id="'+id+'"][data-gene-family="'+family+'"] .fp-gene-dot');return {x:Number(n.getAttribute("cx")),y:Number(n.getAttribute("cy"))};};
-   const source=(id)=>root.querySelector('.fp-gene-card[data-gene-id="'+id+'"]').getBBox().toJSON();
+   const source=(id)=>bounds(root.querySelector('.fp-gene-card[data-gene-id="'+id+'"]'));
    return {boxes,knowledge:source("know:protecao"),practice:source("practice:atletismo"),top:source("attr:forca"),bottom:source("attr:vigor"),
     prov:point("provocacao-sofisticada","influencia"),mount:point("montar","influencia"),domar:point("domar-criatura-pequena","influencia"),
     saque:point("saque-rapido","armas"),golpe:point("golpe-fulminante","armas"),pug:point("pugilismo","armas"),art:point("artista-marcial","armas"),leves:point("armas-leves","armas"),pesadas:point("armas-pesadas","armas"),colossal:point("espalhar-golpe","armas")};
   });
   const {boxes,knowledge,practice,top,bottom,prov,mount,domar,saque,golpe,pug,art,leves,pesadas,colossal}=placement;
   for(const id of ["escudos","alquimia","conhecimentos-avancados"])assert(boxes[id].x+boxes[id].width<knowledge.x,id+" não está à esquerda");
-  for(const id of ["atletismo","armas","disparos","armas-fogo","psiquico","conjuracao","furtividade","artesao","apresentacao","coleta"])assert(boxes[id].x>practice.x+practice.width,id+" não está à direita");
+  for(const id of ["atletismo","armas","disparos","psiquico","conjuracao","furtividade","artesao","apresentacao","coleta"])assert(boxes[id].x>practice.x+practice.width,id+" não está à direita");
   assert(boxes.raciais.y+boxes.raciais.height<top.y,"Raciais não estão acima");
   for(const id of ["recuperacao","influencia"])assert(boxes[id].y>bottom.y+bottom.height,id+" não está abaixo");
   assert(boxes.armas.y<boxes.psiquico.y&&boxes.psiquico.y<boxes.conjuracao.y,"Psíquico deve ficar entre corpo a corpo e conjuração");

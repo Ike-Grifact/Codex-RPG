@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="../assets/theme.css?v=20261123-npc-hub-v1">
   <link rel="stylesheet" href="./styles.css?v=20261211-ordem-compacta">
   <script src="./catalog.js?v=20261207-kits-profissoes" defer></script>
-  <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
+  <script src="./gene-graph.js?v=20261211-rotulos-mapa" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261211-historico-antecipar" defer></script>
+  <script src="./app.js?v=20261211-historico-recursos" defer></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -216,12 +216,7 @@
           <summary><span>Perícias</span><span id="play-skills-count" class="fp-tiny-tag">0</span></summary>
           <span id="rpg-no-active-skills" class="fp-owned-empty" hidden>Nenhuma Perícia ativa nesta área.</span><div id="play-skills" class="fp-spellbook-scroll" aria-label="Perícias adquiridas para jogo" tabindex="0"></div>
         </details></div>
-              <section id="rpg-blood-reserve" class="fp-blood-reserve" aria-label="Reserva compartilhada de Sangue" hidden>
-                <div class="fp-blood-head"><strong>Marcas de Sangue</strong><div class="fp-blood-counter"><button type="button" data-action="hemo-adjust" data-delta="-1" aria-label="Consumir ou corrigir uma marca">−</button><output id="rpg-blood-count" aria-live="polite">0</output><button type="button" data-action="hemo-adjust" data-delta="1" aria-label="Registrar uma marca de sangue inimigo">+</button></div></div>
-                <small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Hemomancia direta não gera marcas.</small>
-                <small id="rpg-blood-cost">Transfusão Sanguinária: 1 Coragem + 3 marcas → +1 Vida.</small>
-                <button type="button" class="fp-secondary fp-blood-open" data-action="hemo-open">Gerenciar Sangue</button>
-              </section>
+
             </div>
             <dialog class="fp-concentration-dialog fp-blood-dialog" id="hemo-details" hidden><div class="fp-concentration-heading"><h3>Sangue · Marcas e Transfusão</h3><button type="button" class="fp-secondary" data-action="hemo-close">Fechar</button></div>
             <section class="fp-hemo-panel" id="hemomancy-panel" aria-label="Recursos de Hemomancia — protótipo" hidden>
@@ -308,7 +303,7 @@
             <div id="knowledge-list" class="fp-sources"></div>
           </section>
         </div>
-        <a class="fp-roll-jump" href="#composer-panel">↓ Abrir rolador</a>
+        <a class="fp-roll-jump" href="#composer-panel">↓ Abrir rolagem</a>
         <section class="fp-panel fp-bottom-note">
           <div id="dice-legend" class="fp-dice-legend" aria-label="Cores dos cinco dados"></div>
           <span class="fp-rune fp-rune-e">ᛋ Êxito</span>
@@ -581,13 +576,13 @@
 <div id="fp-quick-skill-tooltip" class="fp-quick-skill-tooltip" role="tooltip" hidden></div>
 <div id="rpg-session-tools" class="fp-rpg-session-tools" hidden>
   <button type="button" class="fp-session-launch fp-roll-launch" id="rpg-roll-toggle" data-action="rpg-toggle-roll" aria-controls="rpg-roll-panel" aria-expanded="false" title="Abrir configuração da rolagem">
-    <span id="rpg-roll-icon" class="fp-roller-emblem" aria-hidden="true"></span><span><strong>Rolador</strong><small id="rpg-roll-launch-status">Selecione Aptidões</small></span>
+    <span id="rpg-roll-icon" class="fp-roller-emblem" aria-hidden="true"></span><span><small id="rpg-roll-launch-status">Selecione Aptidões</small></span>
   </button>
   <button type="button" class="fp-session-launch fp-history-launch" id="rpg-history-toggle" data-action="rpg-toggle-history" aria-controls="rpg-history-panel" aria-expanded="false" title="Histórico de ações">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></svg><span><strong>Histórico</strong><small id="rpg-history-count">0 registros</small></span>
   </button>
   <section class="fp-session-float fp-rpg-roll-lane" id="rpg-roll-panel" role="region" aria-labelledby="rpg-roll-heading" hidden>
-    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading"><span class="fp-roller-emblem" aria-hidden="true"></span>Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading"><span class="fp-roller-emblem" aria-hidden="true"></span>Rolagem</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolagem">×</button></header>
     <div class="fp-session-float-body" id="rpg-roll-body"><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div>
   </section>
   <section class="fp-session-float fp-history-panel" id="rpg-history-panel" role="region" aria-labelledby="rpg-history-heading" hidden>

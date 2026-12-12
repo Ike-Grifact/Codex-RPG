@@ -149,7 +149,7 @@ Coragem é a capacidade de agir apesar do Temor. Antes de rolar, conheça o recu
 
 **Coragem** é um recurso de decisão. A reserva normal tem teto **10**, e o personagem pode utilizá-la para:
 - **Gastar 1 Coragem** para manter um dado adicional à sua retenção natural, até o teto do Marco.
-- **Gastar 1 Coragem** para elevar **uma fonte inteira em 1 Grau temporário** antes de rolar, usando os dados completos do Grau seguinte: 2d6 → 3d6, 2d10 → 3d10, 3d10 → 2d10 + 1d12. Válido para Atributo, Conhecimento ou Prática participante, inclusive complemento habilitado, até G6. Não se aplica a dado isolado de equipamento; não altera XP permanente. Um uso comum por rolagem, preservando os limites de dados. O Grau 7 está em estudo.
+- **Gastar 1 Coragem** para elevar **uma fonte inteira em 1 Grau temporário** declarada antes de rolar e consumida ao finalizar com os dados mantidos (devolvida se descartar a rolagem), usando os dados completos do Grau seguinte: 2d6 → 3d6, 2d10 → 3d10, 3d10 → 2d10 + 1d12. Válido para Atributo, Conhecimento ou Prática participante, inclusive complemento habilitado, até G6. Não se aplica a dado isolado de equipamento; não altera XP permanente. Um uso comum por rolagem, preservando os limites de dados. O Grau 7 está em estudo.
 - Pagar custos de técnicas e de Saúde quando a regra específica permitir. **Falha Arriscada retira 1 Coragem; Falha Limpa e Falha Mista não retiram esse recurso pelo resultado.** Custos já pagos para realizar a ação continuam gastos.
 - **DEFINIDO — rework:** a antiga Perícia em Coragem que convertia recursos foi revogada como mecanismo ativo. No nível 5, o personagem recebe **+1 ao teto de Coragem** pela progressão neutra; não existe conversão entre duas reservas.
 
@@ -218,7 +218,7 @@ Rolar mais dados oferece mais possibilidades de escolha, não significa somar to
 Use esta sequência como referência durante a partida. Os próximos capítulos explicam como interpretar a dificuldade e o resultado.
 
 1. Declare o objetivo e a abordagem; sugira as Aptidões e o Narrador confirma se a combinação faz sentido. Fora de conflitos, o Narrador informa a **Dificuldade de Êxito (DE)**. Durante conflitos, a DE defensiva dos inimigos permanece oculta; o Narrador utiliza a defesa vigente do alvo para resolver a ação.
-2. Antes de rolar, decida se vai gastar Coragem para elevar a fonte, conforme as regras aplicáveis. Role até nove dados pertinentes das fontes habilitadas, incluindo **ao menos um dado de Atributo na pilha**.
+2. Antes de rolar, decida se vai reservar Coragem para elevar a fonte, conforme as regras aplicáveis. Role até nove dados pertinentes das fontes habilitadas, incluindo **ao menos um dado de Atributo na pilha**.
 3. Escolha livremente os dados a manter dentro do limite do Marco: **não é necessário manter dados de Atributo**.
 4. Leia Êxitos, Antecipar e Temor **apenas dos dados mantidos**. Se todos os dados mantidos forem críticos (ao menos dois), aplique os benefícios do crítico antes de resolver a dificuldade.
 5. Use Antecipar: **ᚨ 1A anula ᚦ 1T**, **ᚨ 2A viram ᛋ 1E** ou **ᚨ Antecipar passa a ação a um aliado pelo custo progressivo** sem anular o Temor. Outras aplicações específicas requerem Perícias.
@@ -243,7 +243,7 @@ Os níveis representam a evolução do personagem durante a campanha. Os Marcos 
 Os Graus da tabela indicam o acesso por nível aos equipamentos sujeitos a essa progressão, não um limite geral de Grau das Aptidões. O teto absoluto de Coragem é 15, quando benefícios específicos o permitirem. Para personagens jogadores, o limite continua em 9 dados rolados e 4 mantidos. A curva de XP de referência é apresentada em Evolução e XP.
 
 
-Gastar Coragem para **manter mais um dado** não cria novo dado. **DEFINIDO — revisão de 19/11/2026:** gastar **1 Coragem para Elevar dado** escolhe uma **fonte (Atributo, Conhecimento ou Prática)** e aplica temporariamente a composição de dados de seu **próximo Grau**. Ex.: 2d6 → 3d6; 2d10 → 3d10; 3d10 → 2d10 + 1d12. Essa elevação pode aumentar a pilha, mas nunca ultrapassa **9 dados rolados** e o teto de retenção. O Grau da ficha não muda, não gasta XP nem se aplicam esses passos a equipamento isolado ou a fonte no G6 pela regra comum. O Grau 7 está em estudo. **Substitui a conversão histórica d4→d6→d10→d12 para uma face individual.** A transformação Druídica tem procedimento próprio.
+Gastar Coragem para **manter mais um dado** não cria novo dado. **DEFINIDO — revisão de 19/11/2026:** gastar **1 Coragem para Elevar dado** escolhe uma **fonte (Atributo, Conhecimento ou Prática)** e aplica temporariamente a composição de dados de seu **próximo Grau**. Ex.: 2d6 → 3d6; 2d10 → 3d10; 3d10 → 2d10 + 1d12. Essa elevação pode aumentar a pilha, mas nunca ultrapassa **9 dados rolados** e o teto de retenção. A Coragem da elevação só é consumida ao finalizar a rolagem com os dados mantidos, inclusive em falha; descartar a rolagem inteira devolve a reserva, não descartar dados individuais. O Grau da ficha não muda, não gasta XP nem se aplicam esses passos a equipamento isolado ou a fonte no G6 pela regra comum. O Grau 7 está em estudo. **Substitui a conversão histórica d4→d6→d10→d12 para uma face individual.** A transformação Druídica tem procedimento próprio.
 
 ## Dificuldade de Êxito
 
@@ -642,7 +642,7 @@ Coragem representa sua capacidade de agir diante do perigo. Todo Aprendiz começ
 | Situação | Efeito |
 |---|---|
 | Manter um dado adicional | 1 Coragem; respeite o teto do Marco. |
-| Elevar uma fonte inteira | 1 Coragem antes de rolar; +1 Grau temporário até G6, conforme a regra geral. |
+| Elevar uma fonte inteira | 1 Coragem reservada antes de rolar; +1 Grau temporário até G6. Consumo ao finalizar; devolução se descartar a rolagem. |
 | Ativar técnicas ou agir com Saúde comprometida | Pague o custo indicado na Perícia ou faixa de Saúde. |
 | Falha Arriscada | Perde 1 Coragem pelo resultado; Falha Limpa e Mista não retiram Coragem pelo resultado. |
 | Crítico convencional | Recupere 1 com dois dados críticos mantidos; 2 com três ou quatro, conforme a regra de crítico. |

@@ -46,8 +46,8 @@ test("Importação legada e item da ficha do jogador mantêm a armadura",()=>{
  assert.ok(armor);
  assert.equal(armor.kind,"armor");
  assert.equal(armor.category,"leve");
- assert.equal(armor.integrity,2);
- assert.equal(armor.integrityMax,5);
+ assert.equal(armor.integrity,1); // 3 pontos de dano preservados: 7/4 -> 4/1.
+ assert.equal(armor.integrityMax,4);
  assert.equal(armor.equipped,true);
  assert.equal(itemCategory({name:"Roupas Simples"}),"muito-leve","armaduras antigas ainda são reconhecidas");
 });
@@ -78,7 +78,8 @@ test("Envio do NPC transporta inventário, Integridade e equipamento",()=>{
  const itemLoadSrc=npcSrc.slice(npcSrc.indexOf("function itemLoad("),npcSrc.indexOf("function loadUsed("));
  const helperStart=npcSrc.indexOf("function itemHands("),helperEnd=npcSrc.indexOf("function canHoldItem(",helperStart);
  assert.ok(helperStart>=0&&helperEnd>helperStart);
- const transfer=new Function("state",weightsSrc+"\n"+legacySrc+"\n"+itemLoadSrc+"\n"+npcSrc.slice(helperStart,helperEnd)+npcSrc.slice(begin,end+2)+";return npcConflictItems;")(mockState);
+ const packIdSrc=npcSrc.match(/const BASIC_PACK_ID=[^\n]+;/)[0];
+ const transfer=new Function("state",packIdSrc+"\n"+weightsSrc+"\n"+legacySrc+"\n"+itemLoadSrc+"\n"+npcSrc.slice(helperStart,helperEnd)+npcSrc.slice(begin,end+2)+";return npcConflictItems;")(mockState);
  const exported=transfer();
  assert.equal(exported.length,2);
  assert.deepEqual(exported.map(x=>x.load),[2,1]);

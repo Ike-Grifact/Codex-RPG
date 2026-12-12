@@ -106,7 +106,7 @@ const ORBIT_ARCS=Object.freeze([
  {"id":"recuperacao","x":1150,"y":1360,"side":"bottom"},
  {"id":"influencia","x":1740,"y":1360,"side":"bottom"}
 ]);
-const ORBIT_WIDTH=520,ORBIT_ROW=112,ORBIT_GAP=24;
+const ORBIT_WIDTH=520,ORBIT_ROW=124,ORBIT_GAP=24;
 function position(nodes,branches=[]){
  const byId=new Map(nodes.map(n=>[n.id,n]));
  const sourceCenters={attr:SOURCE_CENTER_X,know:1320,practice:2080};
@@ -131,7 +131,7 @@ function position(nodes,branches=[]){
   if(!family.rowSizes)return Array.from({length:Math.ceil(family.nodes.length/3)},(_,i)=>family.nodes.slice(i*3,i*3+3));
   let offset=0;return family.rowSizes.map(size=>{const ids=family.skills.slice(offset,offset+size);offset+=size;return ids.map(id=>family.nodes.find(n=>n.id===id)).filter(Boolean);});
  };
- const heightFor=def=>166+(rowsFor(def)-1)*ORBIT_ROW;
+ const heightFor=def=>180+(rowsFor(def)-1)*ORBIT_ROW;
  const centerY=BASE_Y+ROW*2.5,groups=[];
  let bottom=BASE_Y+ROW*6+140;
  for(const lane of ORBIT_LANES){
@@ -145,9 +145,9 @@ function position(nodes,branches=[]){
     const rows=rowLayout(family).filter(row=>row.length);
     rows.forEach((members,row)=>members.forEach((node,i)=>{
      node.x=Math.round(lane.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===4?122:160));
-     node.y=top+88+row*ORBIT_ROW;node.geneFamily=family.id;
+     node.y=top+88+row*ORBIT_ROW;node.geneFamily=family.id;node.labelWidth=members.length===4?108:146;
     }));
-    const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
+    const activeHeight=Math.min(fullHeight,180+(rows.length-1)*ORBIT_ROW);
     groups.push({id:family.id,label:family.label,icon:family.icon,x:lane.x,y:top,width:ORBIT_WIDTH,height:activeHeight,nodes:visible});
    }
    top+=fullHeight+ORBIT_GAP;
@@ -164,9 +164,9 @@ function position(nodes,branches=[]){
   const rows=rowLayout(family).filter(row=>row.length);
   rows.forEach((members,row)=>members.forEach((node,i)=>{
    node.x=Math.round(slot.x+ORBIT_WIDTH/2+(i-(members.length-1)/2)*(members.length===4?122:160));
-   node.y=slot.y+88+row*ORBIT_ROW;node.geneFamily=family.id;
+   node.y=slot.y+88+row*ORBIT_ROW;node.geneFamily=family.id;node.labelWidth=members.length===4?108:146;
   }));
-  const activeHeight=Math.min(fullHeight,166+(rows.length-1)*ORBIT_ROW);
+  const activeHeight=Math.min(fullHeight,180+(rows.length-1)*ORBIT_ROW);
   groups.push({id:family.id,label:family.label,icon:family.icon,x:slot.x,y:slot.y,width:ORBIT_WIDTH,
    height:activeHeight,nodes:visible,orbitSide:slot.side});
   bottom=Math.max(bottom,slot.y+activeHeight+ORBIT_GAP);
@@ -177,7 +177,7 @@ function position(nodes,branches=[]){
    node.x=Math.round(x+ORBIT_WIDTH/2+(i-row*3-(count-1)/2)*160);
    node.y=y+88+row*ORBIT_ROW;node.geneFamily="outros";
   });
-  const height=166+(rows-1)*ORBIT_ROW;
+  const height=180+(rows-1)*ORBIT_ROW;
   groups.push({id:"outros",label:"OUTRAS PERÍCIAS",x,y,width:ORBIT_WIDTH,height,nodes:unknown});
   bottom=Math.max(bottom,y+height+ORBIT_GAP);
  }
@@ -260,7 +260,7 @@ function splitSkillLabel(name,maxChars){
 }
 function skill(n){
  // Letras pequenas e em até duas linhas; full name no title e aria-label.
- const lines=splitSkillLabel(n.name,16);
+ const lines=splitSkillLabel(n.name,n.labelWidth===108?12:14);
  const label=lines.map((line,i)=>'<tspan x="'+n.x+'" dy="'+(i?18:0)+'">'+esc(line)+'</tspan>').join("");
  const pictogram=GENE_SKILL_PICTOGRAMS[n.id]||window.CODEX_SKILL_PRESENTATION?.byId?.[n.id]?.icon;
  const smallIcon=pictogram?
@@ -269,7 +269,7 @@ function skill(n){
   '<title>'+esc(n.name+' — '+(n.label||""))+'</title>'+
   '<circle class="fp-gene-skill-hit" cx="'+n.x+'" cy="'+n.y+'" r="35"/>'+
   '<circle class="fp-gene-dot" cx="'+n.x+'" cy="'+n.y+'" r="20"/>'+smallIcon+
-  '<text class="fp-gene-node-label" x="'+n.x+'" y="'+(n.y+39)+'" text-anchor="middle">'+label+'</text></g>';
+  '<text class="fp-gene-node-label" data-gene-label-width="'+(n.labelWidth||146)+'" x="'+n.x+'" y="'+(n.y+39)+'" text-anchor="middle">'+label+'</text></g>';
 }
 function draw(nodes,height,selected,affinity,branches,groups,edit,camera){
  const byId=new Map(nodes.map(n=>[n.id,n]));
@@ -669,6 +669,16 @@ function render(root,{skills=[],branches=[],affinity={},selected="",filter="rela
   '<label for="fp-gene-search-'+esc(root.id||"map")+'">Buscar por nome</label>'+
   '<input id="fp-gene-search-'+esc(root.id||"map")+'" type="search" data-gene-name-search placeholder="Nome da Aptidão ou Perícia…" maxlength="100" autocomplete="off" aria-expanded="false" aria-controls="fp-gene-results-'+esc(root.id||"map")+'" value="'+esc(root.__geneSearchText||"")+'">'+
   '<div id="fp-gene-results-'+esc(root.id||"map")+'" class="fp-gene-search-results" data-gene-search-results hidden></div></div>';
+ // Preserve rótulo integral em title/aria-label. Ajuste somente linhas que
+ // excederem a largura real da célula, sem alterar a escala dos demais nós.
+ for(const label of root.querySelectorAll("[data-gene-label-width]")){
+  const max=Number(label.dataset.geneLabelWidth);
+  for(const line of label.querySelectorAll("tspan")){
+   if(typeof line.getComputedTextLength==="function"&&line.getComputedTextLength()>max){
+    line.setAttribute("textLength",String(max));line.setAttribute("lengthAdjust","spacingAndGlyphs");
+   }
+  }
+ }
  bind(root);
  syncFullscreenButtons(fullscreenHost(root));
  syncCanvas(root);applyTransform(root);

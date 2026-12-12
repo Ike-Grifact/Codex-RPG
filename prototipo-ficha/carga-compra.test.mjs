@@ -1,14 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
 
 const app=readFileSync(new URL("./app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
 const start=app.indexOf("function capacity(){");
 const end=app.indexOf("function loadBlocksMarkup(){",start);
 assert.ok(start>0&&end>start,"Funções de capacidade e prévia não encontradas");
-const fragment=app.slice(start,end);
-const catalog=JSON.parse(readFileSync(new URL("./catalog.js",import.meta.url),"utf8").match(/=\s*(\[[\s\S]*\]);?\s*$/)[1]);
+const fragment=app.match(/const BASIC_PACK_ID=[^\n]+;/)[0]+"\n"+app.match(/function releasedTradeLoad\([^\n]+/)[0]+"\n"+app.slice(start,end);
+const catalogSource=readFileSync(new URL("./catalog.js",import.meta.url),"utf8");
+const catalogContext={window:{}};
+runInNewContext(catalogSource,catalogContext);
+const catalog=JSON.parse(JSON.stringify(catalogContext.window.CODEX_G1_CATALOG));
 const ammoHelpers=app.slice(app.indexOf("function ammoTypesFor("),app.indexOf("function chooseAmmoMix("));
 const purchaseHelpers=app.slice(app.indexOf("function catalogPurchaseRows("),app.indexOf("function refillAmmo("));
 const WEIGHTS=new Function(app.match(/const WEIGHTS=\{[^\n]+\};/)[0]+"return WEIGHTS;")();
@@ -16,12 +20,13 @@ const ammoLotLoad=new Function(app.match(/const ammoLotLoad=[^\n]+;/)[0]+"return
 const item=(weight="medio")=>({weight,qty:1,properties:[],type:"arma"});
 const sumWallet=s=>Object.values(s.trade.resources).reduce((n,v)=>n+v,0);
 function loadUI(s){
- const walletValue=()=>sumWallet(s),resourceWeight=()=>walletValue()/10*WEIGHTS.leve[1];
+ const physicalWallet=()=>sumWallet(s),hasTradeSeal=()=>Number.isSafeInteger(s.trade?.seal)&&s.trade.seal>=0;
+ const walletValue=()=>physicalWallet()+(hasTradeSeal()?s.trade.seal:0),resourceWeight=()=>physicalWallet()/10+(hasTradeSeal()?.5:0);
  const normalizedCatalogItem=entry=>({...item(({leve:"leve",medio:"medio",pesado:"alto","muito-leve":"muito_leve"})[entry.category]||"leve"),ammoRole:entry.ammoRole,ammoLotWeight:entry.ammoLotWeight,ammoMix:entry.ammoMix});
  const pad=n=>String(Number(n.toFixed(4)));
- return new Function("state","NPC_MODE","WEIGHTS","resourceWeight","walletValue","normalizedCatalogItem","pad","CATALOG","ammoLotLoad",
+ return new Function("state","NPC_MODE","WEIGHTS","resourceWeight","walletValue","normalizedCatalogItem","pad","CATALOG","ammoLotLoad","physicalWallet","hasTradeSeal",
   ammoHelpers+"\n"+purchaseHelpers+"\n"+fragment+"\nreturn {capacity,itemLoad,loadUsed,loadPercent,balance,loadStatus,purchaseLoadPreview,purchaseLoadMarkup};")(
-  s,false,WEIGHTS,resourceWeight,walletValue,normalizedCatalogItem,pad,catalog,ammoLotLoad);
+  s,false,WEIGHTS,resourceWeight,walletValue,normalizedCatalogItem,pad,catalog,ammoLotLoad,physicalWallet,hasTradeSeal);
 }
 const character=(forca,vigor,atletismo,disciplina=0,resources=20,items=[])=>({
  attributes:{forca,vigor},practices:{atletismo,armas_conjuracao:disciplina},items,trade:{resources:{ervas:resources}}
@@ -64,17 +69,20 @@ test("prévia não classifica peso pela ocupação e avisa sobrecarga em 100%",(
  assert.match(loadUI(character(0,0,0,0,20,[item()])).purchaseLoadMarkup(over),/sobrecarga/);
 });
 
-test("criador e mercado exibem alerta antes de confirmar, inclusive na revisão",()=>{
- for(const str of ["purchaseLoadPreview(it,price)","purchaseLoadMarkup(preview)",
-  "renderPurchaseLoadPreview()","case \"wizard-buy-item\"","case \"trade-buy\"",
-  "Revisão de carga: ","Carga após compra: ","el.id===\"shop-items\""]){
+test("Mercador compartilhado mostra a prévia e recalcula antes da compra",()=>{
+ for(const str of ["purchaseLoadPreview(selected,price)","purchaseLoadMarkup(preview)","case \"merchant-equip\"","merchantMarkup(true)","merchantMarkup(false)","Carga após compra: ","const preview=purchaseLoadPreview(item,price);"]){
   assert.ok(app.includes(str),"Prévia ausente: "+str);
  }
- assert.ok(html.includes('id="trade-purchase-load"'),"Prévia de compra não existe na ficha");
- assert.ok(app.includes("const preview=purchaseLoadPreview(item,price);"),"Confirmação sem recálculo");
- assert.ok(!app.includes("Math.floor((state.practices.armas_conjuracao||0)/3)"),"Disciplina ainda soma carga");
+ assert.ok(!app.includes("Math.floor((state.practices.armas_conjuracao||0)/3)"));
 });
-
+test("Selo de Troca permanece em 0,5 Carga e só recursos físicos pagos aliviam carga",()=>{
+ const s=character(0,0,0,0,20);
+ s.trade.seal=25;
+ const ui=loadUI(s);
+ assert.equal(ui.purchaseLoadPreview({category:"leve"},5).released,0);
+ assert.equal(ui.purchaseLoadPreview({category:"leve"},30).released,.5);
+ assert.equal(ui.purchaseLoadPreview({category:"leve"},5).current,2.5);
+});
 
 test("Kit de arco curto: prévia soma arma, recipiente e lote, desconta VT uma vez",()=>{
  const s=character(0,0,0),ui=loadUI(s),w=catalog.find(x=>x.name==="Arco Curto");

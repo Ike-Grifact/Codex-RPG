@@ -17,7 +17,7 @@ test("Nível 1 passa a 15 XP sem mudar referências 2 a 20",()=>{
 test("Criação exige mínimo 3 XP deixando 12 XP livres sem reserva",()=>{
  assert.match(ficha,/restam 12 XP de distribuição livre/);
  assert.match(app,/function hasStarterSources\(/);
- assert.match(app,/const free=s\.creationLocked\?CREATE_BUDGET\.total/);
+ assert.match(app,/const free=s\.creationLocked\?initialXP\(s\)/);
 });
 test("Formas antigas não apagam compras e mostram saldo excedido",()=>{
  assert.match(app,/creationBudgetSnapshot=saved/);
@@ -25,8 +25,8 @@ test("Formas antigas não apagam compras e mostram saldo excedido",()=>{
  assert.match(app,/Investimentos anteriores foram preservados/);
 });
 test("Assistente lê orçamento corrente da mesma constante do criador",()=>{
- assert.match(app,/xpCosts\(\)\.free\+'<\/strong> \/ '\+CREATE_BUDGET\.total/);
- assert.match(app,/x\.total\+' \/ '\+CREATE_BUDGET\.total/);
+ assert.match(app,/xpCosts\(\)\.free\+'<\/strong> \/ '\+initialXP\(\)/);
+ assert.match(app,/x\.total\+' \/ '\+initialXP\(\)/);
 });
 
 test("novo personagem com FOR 2 e VIG 2 começa com Vida 7/7 sem curar fichas concluídas",()=>{

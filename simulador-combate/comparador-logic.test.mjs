@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {normalizeCombatant,normalizeEquipment,listBrowserSheets,combatantSheetData,combatHealth,boostCombatSource,rollProvenance,selectedActiveSkill,planDraw,disarmTransfer,heldHands,planMartialAttack,combatManoeuvreOutcome,applyCombatManoeuvres,standFromProne,escapeGrapple,proneAttackPenalty,armorOf,defense,equippedWeapons,
- weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
+ weightAffinity,manejoPerfeitoBonus,hasCombatFocus,focusCombatStatus,isPoisonOnlyWeapon,lifeAtFive,transferPavor,updateResource,applyFulminanteToPool,validFulminanteForWeapon,hasSmallCompanion,markCondition,activeWeaponProperties,weaponActivationSkill,weaponMasteryFor,canUseWeaponMastery,planWeaponEffects,declareWeaponEffects,resolveDeclaredWeaponEffects,planCourageDeclaration,refundDiscardedElevation,planColossalTargets,colossalOutcomes,weaponEffectOutcome,hasVeryHeavyArmor,hasVeryHeavyIntegrity,veryHeavyPhysicalDamage,criticalFaces,bestKeepSelection} from "./comparador-logic.mjs";
 import {resolveRoll} from "../criar-conflito/codex-rules.mjs";
 
 const bare=()=>normalizeCombatant({
@@ -89,8 +89,8 @@ test("Pavor de ataque inimigo restaura Coragem do alvo jogador até o teto",()=>
 test("Integridade de armadura da ficha e JSON é preservada",()=>{
  const item=normalizeEquipment({id:"a",name:"Armadura Leve",type:"armadura",weight:"leve",
   grade:1,max:7,hp:4,equipped:true});
- assert.equal(item.kind,"armor");assert.equal(item.integrity,2);
- assert.equal(item.integrityMax,5);assert.equal(item.category,"leve");
+ assert.equal(item.kind,"armor");assert.equal(item.integrity,1);
+ assert.equal(item.integrityMax,4);assert.equal(item.category,"leve");
  const asCatalog=normalizeEquipment({name:"Roupas Simples",kind:"armor",
   category:"muito-leve",integrity:{value:3,max:3},equipped:true});
  assert.equal(asCatalog.integrity,2);assert.equal(asCatalog.integrityMax,2);
@@ -145,7 +145,7 @@ test("Ficha de humanoide exportado preserva Perícias, Disciplina Avançada e ob
  assert.equal(sheet.advancedDiscipline,true);
  assert.equal(sheet.advancedReady,true);
  assert.equal(sheet.disciplineGrade,3);
- assert(sheet.skills.some(x=>x.name==="Disciplina Avançada"));
+ assert(sheet.skills.some(x=>x.id==="disciplina-avancada"&&x.name==="Especialização em Disciplina"));
  assert(sheet.skills.some(x=>x.name==="Perícia em Armas Leves"));
  assert.equal(sheet.practices.find(x=>x.id==="armas_conjuracao").grade,3);
  assert.equal(sheet.knowledges.find(x=>x.id==="erudicao").grade,1);
@@ -156,29 +156,28 @@ test("Ficha de humanoide exportado preserva Perícias, Disciplina Avançada e ob
  assert.deepEqual(raw.skills,["disciplina-avancada","armas-leves"],"Consulta não altera origem");
 });
 
-test("Foco do Lucker Puro vem da compra explícita; cópias não ganham Foco só por raça",()=>{
+test("Domínio Mágico exige compra explícita e não é concessão racial",()=>{
  const base={kind:"humanoide",race:"lucker_puro",pureElement:"fogo",
   name:"Conjurador Puro",attributes:{inteligencia:1,destreza:1},
-  practices:{armas_conjuracao:1,artesao:1},skills:[]};
+  practices:{armas_conjuracao:1,artesao:0},skills:[]};
  const before=structuredClone(base);
  const noFocus=normalizeCombatant(base,"jogadores","Ficha de jogador");
- assert.deepEqual(noFocus.skills,["fogo"],"Só o elemento é concedido pela origem");
- assert.equal(hasCombatFocus(noFocus),false,"Requisitos sem compra não bastam");
- assert.match(focusCombatStatus(noFocus),/compre Criar Item de Foco e Magia por 0 XP/);
- assert.deepEqual(base,before,"Importação não altera a ficha de origem");
+ assert.deepEqual(noFocus.skills,["dominio-psiquico"]);
+ assert.equal(hasCombatFocus(noFocus),false);
+ assert.match(focusCombatStatus(noFocus),/compre Domínio Mágico por 1 XP/);
+ assert.deepEqual(base,before);
  const purchased=normalizeCombatant({...base,skills:["criar-item-foco-magia"]},"jogadores","Ficha de jogador");
  assert.equal(hasCombatFocus(purchased),true);
- assert.equal(combatantSheetData(purchased).focusStatus.includes("adquirido por 0 XP"),true);
+ assert.match(combatantSheetData(purchased).focusStatus,/adquirido por 1 XP/);
  assert.deepEqual(normalizeCombatant(purchased,"jogadores","Cópia salva").skills,
-  ["criar-item-foco-magia","fogo"],"Recarga não perde habilidade nem duplica elemento");
- const invalid=normalizeCombatant({...base,practices:{armas_conjuracao:1,artesao:0},
+  ["criar-item-foco-magia","dominio-psiquico"]);
+ const invalid=normalizeCombatant({...base,practices:{armas_conjuracao:0,artesao:0},
   skills:["criar-item-foco-magia"]},"inimigos","Ficha antiga");
- assert.equal(hasCombatFocus(invalid),false,"Foco legado com requisitos faltantes não habilita");
- assert.match(focusCombatStatus(invalid),/Foco registrado, mas inválido/);
- const rune=normalizeCombatant({kind:"humanoide",race:"runa_espinhos",runeElements:["terra"],
-  skills:[]});
- assert.equal(hasCombatFocus(rune),true,"Runa Espinhos mantém Foco concedido pela origem");
- assert.equal(rune.skills.filter(x=>x==="criar-item-foco-magia").length,1);
+ assert.equal(hasCombatFocus(invalid),false);
+ assert.match(focusCombatStatus(invalid),/Domínio Mágico registrado, mas inválido/);
+ const rune=normalizeCombatant({kind:"humanoide",race:"runa_espinhos",runeElements:["terra"],skills:[]});
+ assert.equal(hasCombatFocus(rune),false);
+ assert.deepEqual(rune.skills,["explosao-runica"]);
  const blood=normalizeCombatant({kind:"humanoide",race:"lucker_sangue",skills:[]});
  assert.equal(hasCombatFocus(blood),false);
 });
@@ -211,7 +210,7 @@ test("Ficha explicita quando Disciplina Avançada não existe ou não cumpre Gra
  const creature=normalizeCombatant({kind:"criatura",name:"Lobo",attributes:{forca:2},
   abilities:"Fareja rastros"}, "inimigos");
  const sheet=combatantSheetData(creature);
- assert.equal(creature.kind,"monstro","Fichas legadas de criatura continuam com regras de monstro");
+ assert.equal(creature.kind,"criatura","Preservar criatura comum legada como tipo próprio");
  assert.equal(sheet.human,false);
  assert.equal(sheet.advancedReady,false);
  assert.equal(sheet.skills.length,0);
@@ -767,4 +766,17 @@ test("Colossal: DE acumulada e metade de Pavor apenas com Fulminante",()=>{
  assert.equal(colossalOutcomes(result,targets,3)[0].damageP,0);
  assert.equal(colossalOutcomes({...result,success:false},targets,3,null,true)[0].success,false);
  assert.equal(colossalOutcomes({...result,critical:4},targets,3,null,true)[0].integrityDamage,8);
+});
+
+test("Descarte devolve somente a elevação pré-paga do jogador",()=>{
+ const c=bare(),decl=planCourageDeclaration(c,{step:true,weaponCost:1,extraKeep:true});
+ assert.equal(decl.ok,true);assert.equal(decl.actor.courage,c.courage-3);
+ const pending={actor:c.id,boosted:"attribute:forca",prepaidCourage:decl.total};
+ const result=refundDiscardedElevation(decl.actor,pending);
+ assert.equal(result.refunded,1);assert.equal(result.actor.courage,c.courage-2);
+ assert.equal(result.actor.courageLastRollSpent,2);
+ assert.equal(refundDiscardedElevation(result.actor,null).refunded,0);
+ assert.equal(refundDiscardedElevation(decl.actor,{...pending,prepaidCourage:0}).refunded,0);
+ assert.equal(refundDiscardedElevation(decl.actor,{...pending,boosted:""}).refunded,0);
+ assert.equal(refundDiscardedElevation({...decl.actor,side:"inimigos"},pending).refunded,0);
 });

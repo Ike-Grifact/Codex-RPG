@@ -2,10 +2,11 @@
  * O mapa de alternativas abaixo é copiado de prototipo-ficha/app.js.
  * A CI compara as alternativas com o criador e impede divergências silenciosas.
  */
-import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261202-colossal-psiquico";
+import {HIDDEN_PLAYER_SKILL_IDS} from "./skills-catalog.mjs?v=20261211-paridade-pericias";
 const MELEE_MASTERY_IDS=["maestria-punhos","maestria-adagas","maestria-espadas","maestria-martelos","maestria-machados","maestria-hastes","maestria-cajados","maestria-chicotes"];
 const WEIGHT_SKILL_IDS=["armas-leves","armas-medias","armas-pesadas"];
 export const GENE_AUTO_REQUIREMENTS={
+ "magus":[["s:mestre","p:armas_conjuracao:6","a:inteligencia:6","a:destreza:6","a:vigor:6","p:artesao:6"]],
  "saque-rapido":[["a:agilidade:2","a:destreza:1","p:armas_conjuracao:2"]],
  "manejo-perfeito":WEIGHT_SKILL_IDS.flatMap(w=>MELEE_MASTERY_IDS.map(m=>["p:armas_conjuracao:3","a:destreza:2","s:disciplina-avancada","s:"+w,"s:"+m])),
  "maos-leves":[["p:furtividade:3","p:armas_conjuracao:3","k:protecao:2"]],
@@ -14,7 +15,7 @@ export const GENE_AUTO_REQUIREMENTS={
  "bioetica":[["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:vento","s:domar-criatura-media"],["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:agua","s:domar-criatura-media"],["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:terra","s:domar-criatura-media"],["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:fogo","s:domar-criatura-media"],["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:sagrado","s:domar-criatura-media"],["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:trevas","s:domar-criatura-media"],["k:alquimia:3","a:inteligencia:3","a:destreza:3","s:sangue","s:criar-item-foco-magia","s:veneno","s:domar-criatura-media"]],
  "pesquisa-avancada-pocoes":[["k:alquimia:3","s:improviso","p:artesao:3","a:destreza:2"]],
  "corpo-fechado":[["a:vigor:4","s:artista-marcial"]],
- "invocar-esfera-espiritual":[["s:criar-item-foco-magia","a:destreza:4","a:inteligencia:3","a:vigor:3"]],
+ "invocar-esfera-espiritual":[["s:criar-item-foco-magia","s:disciplina-avancada","a:destreza:4","a:inteligencia:3","a:vigor:3"]],
  "passo-etereo":[["s:invocar-esfera-espiritual"]],
  "absorver-esferas":[["s:invocar-esfera-espiritual"]],
  "disparo-esferas-espirituais":[["s:invocar-esfera-espiritual"]],
@@ -52,6 +53,9 @@ export const GENE_AUTO_REQUIREMENTS={
   "maestria-machados":[["a:forca:2","a:destreza:1"]],
   "maestria-cajados":[["a:destreza:2"]],
   "maestria-chicotes":[["a:destreza:3","a:agilidade:1"]],
+ "maestria-arcos":[["a:destreza:4","a:forca:2","s:armas-longo-alcance"]],
+ "maestria-bestas":[["a:forca:1","a:destreza:2","s:armas-longo-alcance"]],
+ "maestria-longo-alcance":[["a:inteligencia:1","a:destreza:2","a:agilidade:1","s:armas-longo-alcance"]],
  "maestria-hastes":[["a:forca:2","a:agilidade:1","a:destreza:1"]],
  "maestria-espadas":[["a:forca:2","a:destreza:2"]],
  "ferreiro":[["p:artesao:1","a:forca:1","a:destreza:1","a:inteligencia:1","s:artesao-avancado"]],
@@ -60,7 +64,7 @@ export const GENE_AUTO_REQUIREMENTS={
  "encantar-com-elemento":[["s:criar-item-foco-magia","s:vento"],["s:criar-item-foco-magia","s:agua"],["s:criar-item-foco-magia","s:terra"],["s:criar-item-foco-magia","s:fogo"],["s:criar-item-foco-magia","s:sagrado"],["s:criar-item-foco-magia","s:sangue"],["s:criar-item-foco-magia","s:trevas"],["s:criar-item-foco-magia","s:veneno"]],
  "apresentacao-avancada":[["p:apresentacao:3"]],
  "coleta-avancada":[["p:coleta:3"]],
- "criar-item-foco-magia":[["p:armas_conjuracao:1","a:inteligencia:1","p:artesao:1"]],
+ "criar-item-foco-magia":[["p:armas_conjuracao:1","a:inteligencia:1"]],
  "escudo-arcano":[["a:inteligencia:2","a:vigor:1","s:criar-item-foco-magia"]],
  "conjuracao-equilibrada":[["p:armas_conjuracao:2","a:inteligencia:2","a:destreza:2","s:criar-item-foco-magia"]],
  "improviso":[["p:armas_conjuracao:1","a:inteligencia:1","a:destreza:1"]],
@@ -75,7 +79,8 @@ export const GENE_AUTO_REQUIREMENTS={
  "criar-veneno":[["p:artesao:1","a:inteligencia:2","k:alquimia:2","k:medicina:2"]],
  "criar-antidoto":[["p:artesao:1","a:inteligencia:2","k:alquimia:2","k:medicina:2","s:criar-veneno"]],
  "armas-longo-alcance":[["p:armas_conjuracao:1","a:destreza:2"]],
- "armas-fogo":[["p:armas_conjuracao:2","a:destreza:2"]],
+ "armas-fogo":[["p:armas_conjuracao:2","a:destreza:2","k:engenharia:1"]],
+ "armas-fogo-pesadas":[["p:armas_conjuracao:3","k:engenharia:3","s:disciplina-avancada","a:destreza:4","a:forca:2"]],
   "olhos-de-aguia":[["a:destreza:3","p:armas_conjuracao:3","s:armas-longo-alcance"],["a:destreza:3","p:armas_conjuracao:3","s:armas-fogo"]],
  "sacrificio-heroico":[["a:vigor:4"]],
  "escudo-refletor":[["s:maestria-escudos"]],
@@ -87,19 +92,20 @@ export const GENE_AUTO_REQUIREMENTS={
  "maestria-escudos":[["a:destreza:2","a:vigor:2","a:forca:1","k:protecao:1"]],
  "escudo-bumerangue":[["a:destreza:2","a:forca:3","s:maestria-arremesso-armas","s:maestria-escudos"]],
  "maestria-arremesso-armas":[
-  ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-leves"],
-  ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-medias"],
-  ["a:forca:2","a:destreza:2","a:agilidade:1","s:armas-pesadas"]],
+  ["a:forca:2","a:destreza:2","p:atletismo:1","s:armas-leves"],
+  ["a:forca:2","a:destreza:2","p:atletismo:1","s:armas-medias"],
+  ["a:forca:2","a:destreza:2","p:atletismo:1","s:armas-pesadas"]],
  "golpe-fulminante":[
   ...["armas-leves","armas-medias","armas-pesadas","pugilismo"].map(id=>
    ["p:armas_conjuracao:2","a:forca:2","s:"+id])],
- "espalhar-golpe":[["p:armas_conjuracao:2","a:destreza:1","a:agilidade:1","s:golpe-fulminante"]],
+ "espalhar-golpe":[["p:armas_conjuracao:2","a:destreza:1","a:agilidade:1"]],
+ "disparo-elemental":[["s:encantar-com-elemento","s:criar-item-foco-magia","s:olhos-de-aguia"]],
  "disparo-fulminante":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].map(id=>
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:1","s:"+id])],
  "disparo-multiplo":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].map(id=>
-   ["p:armas_conjuracao:2","a:destreza:2","a:agilidade:2","s:"+id,"s:disparo-fulminante"])],
+   ["p:armas_conjuracao:2","a:destreza:2","a:agilidade:2","s:"+id])],
  "disparo-violento":[
   ...["armas-longo-alcance","maestria-arremesso-armas"].flatMap(id=>[
    ["p:armas_conjuracao:2","a:destreza:2","a:forca:2","s:"+id],

@@ -50,7 +50,7 @@ const { chromium } = require('playwright');
       console.log('[TRACE]', testCase.name, 'xp:', spent.slice(0,300).replace(/\n/g, ' | '));
       console.log('[TRACE]', testCase.name, 'exceptions:', JSON.stringify(exceptions));
       console.log('[TRACE]', testCase.name, 'consoleErrors:', JSON.stringify(logs));
-      if (!content.includes('ETAPA 03') || !content.includes('Distribuição livre de XP')) {
+      if (!content.includes('PATRIMÔNIO INICIAL') || !content.includes('25 VT')) {
         throw new Error('Falha de navegacao na etapa 2→3: ' + testCase.name + ' | ' + content.slice(0,300) + ' | Errors: ' + exceptions.join(' | '));
       }
       if (!spent.includes('12 XP')) {
@@ -59,6 +59,14 @@ const { chromium } = require('playwright');
       if (exceptions.length > 0) {
         throw new Error('Erro JavaScript em navegação: '+exceptions.join(' | '));
       }
+      await page.waitForSelector("#wizard-content .fp-merchant");
+      await page.locator('#wizard-content [data-action="merchant-section"][data-id="armas"]').click();
+      await page.locator('#wizard-content [data-action="merchant-item"][data-id="Faca"]').click();
+      page.once('dialog',dialog=>dialog.accept());
+      await page.locator('#wizard-content [data-action="merchant-buy"][data-id="Faca"]').click();
+      if(!(await page.locator("#wizard-summary").innerText()).includes("23 VT"))throw new Error("Faca deve descontar 2 dos 25 VT iniciais");
+      await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+      await page.waitForSelector("#gene-builder-map");
       if (await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').getAttribute('aria-pressed') !== 'true')
         throw new Error('O Codex Genético não abriu como modo padrão após as escolhas iniciais');
       if (!await page.locator('#gene-builder-map').isVisible())
@@ -76,7 +84,8 @@ const { chromium } = require('playwright');
       const counters = await Promise.all(['attr','know','practice'].map(group =>
         page.locator('#gene-builder-map .fp-gene-card.type-' + group).count()));
       if (counters.some(x=>x!==6)) throw new Error('Fontes não estão no mapa: '+JSON.stringify(counters));
-      const unlocked=await page.locator('#gene-builder-map .fp-gene-skill.is-locked').count();
+      const lockedFuture='#gene-builder-map .fp-gene-skill.is-locked:not([aria-label$="benefício de origem indisponível"])';
+      const unlocked=await page.locator(lockedFuture).count();
       if (unlocked!==0) throw new Error('Ramificações bloqueadas aparecendo sem pedir: '+unlocked);
       const mapRect=await page.locator('#gene-builder-map').boundingBox();
       if(!mapRect||mapRect.x<0||mapRect.x+mapRect.width>1281)
@@ -111,11 +120,11 @@ const { chromium } = require('playwright');
         throw new Error('Evolução não confirmada no XP compartilhado: '+afterConfirm.slice(0,300));
       const attrCard=page.locator('#gene-builder-map [data-gene-id="attr:agilidade"].fp-gene-card');
       if(!await attrCard.count())throw new Error('Grau comprado sumiu no mapa após confirmar');
-      await page.locator('#wizard-content button[data-action="gene-future"]:not(.fp-gene-future-float)').click();
-      if(!await page.locator('#gene-builder-map .fp-gene-skill.is-locked').count())
+      await page.locator('#wizard-content button[data-action="gene-future"].fp-gene-future-float').click();
+      if(!await page.locator(lockedFuture).count())
         throw new Error('O modo de ramificações futuras não mostra opções bloqueadas');
-      await page.locator('#wizard-content button[data-action="gene-future"]:not(.fp-gene-future-float)').click();
-      if(await page.locator('#gene-builder-map .fp-gene-skill.is-locked').count())
+      await page.locator('#wizard-content button[data-action="gene-future"].fp-gene-future-float').click();
+      if(await page.locator(lockedFuture).count())
         throw new Error('Opções futuras não foram ocultadas de novo');
       // Ramificações conectadas como no grafo temático, não como pré-requisitos.
       const branchLines=await page.locator('#gene-builder-map .fp-gene-skill-link').count();
@@ -160,24 +169,10 @@ const { chromium } = require('playwright');
       if(exceptions.length)throw new Error('Erros Javascript no Codex Genético: '+exceptions.join(' | '));
       console.log('[TRACE] Codex Genético reorganizado e evolução confirmada:',testCase.name,
                   'categorias=',JSON.stringify(counters),'saldo=11 XP');
-      // O assistente agora inclui 20 VT experimentais para comprar os itens iniciais.
+      // A compra ocorreu na etapa de patrimônio anterior ao mapa.
+      if(!(await page.locator("#wizard-summary").innerText()).includes("6 XP"))throw new Error("XP incorreto após evolução");
       await page.locator('#wizard-controls [data-action="wizard-next"]').click();
-      await page.waitForSelector('#wizard-content .fp-wiz-shop-catalog');
-      const tradeScreen=await page.locator('#wizard-content').innerText();
-      if(!tradeScreen.includes('20 VT')||!tradeScreen.includes('VT DISPONÍVEIS'))
-        throw new Error('Etapa de VT não abriu corretamente');
-      if(await page.locator('#wizard-content [data-wizard-vt-draft]').count()!==5)
-        throw new Error('Faltam os cinco tipos de recursos de troca');
-      await page.locator('#wizard-content [data-wizard-shop-type]').selectOption('adagas');
-      await page.locator('#wizard-content [data-wizard-shop-weight]').selectOption('leve');
-      await page.locator('#wizard-content .fp-shop-compact summary').filter({hasText:'Faca'}).first().click();
-      page.once('dialog', dialog => dialog.accept());
-      await page.locator('#wizard-content [data-action="wizard-buy-item"][data-item="Faca"]').click();
-      if(!await page.locator('#wizard-content').innerText().then(t=>t.includes('18')&&t.includes('Faca')))
-        throw new Error('Compra de Faca não atualizou saldo VT e inventário inicial');
-      if(!await page.locator('#wizard-summary').innerText().then(t=>t.includes('18 VT')&&t.includes('6 XP')))
-        throw new Error('Compra com VT afetou indevidamente o saldo de XP ou VT');
-      await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+
       await page.waitForSelector('#wizard-content .fp-wiz-review-hero');
       page.once('dialog', dialog => dialog.accept());
       await page.locator('#wizard-controls [data-action="wizard-finish"]').click();
@@ -215,6 +210,8 @@ const { chromium } = require('playwright');
     await mobile.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
     await mobile.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
     await mobile.locator('#wizard-controls [data-action="wizard-next"]').click();
+    await mobile.waitForSelector("#wizard-content .fp-merchant");
+    await mobile.locator('#wizard-controls [data-action="wizard-next"]').click();
     await mobile.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
     const shell = await mobile.locator('#wizard-content .fp-gene-canvas-shell').boundingBox();
     if (!shell || shell.x < -1 || shell.x + shell.width > 392)
@@ -226,7 +223,7 @@ const { chromium } = require('playwright');
       throw new Error('Inspector lateral cortado no celular: '+JSON.stringify(inspector));
     await mobile.locator('#gene-builder-detail [data-action="gene-close-detail"]').click();
     await mobile.locator('#wizard-controls [data-action="wizard-next"]').click();
-    await mobile.waitForSelector('#wizard-content .fp-wiz-vt-stats');
+    await mobile.waitForSelector('#wizard-content .fp-wiz-review-hero');
     if (mobileErrors.length) throw new Error('Erro JS móvel: '+mobileErrors.join(' | '));
     console.log('PASS Layout móvel de mapa, inspector e VT');
     await mobile.close();
@@ -236,7 +233,8 @@ const { chromium } = require('playwright');
       const inventory=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1280,height:900},isMobile:touch,hasTouch:touch});
       const errors=[];inventory.on('pageerror',e=>errors.push(e.message));
       await inventory.goto('http://127.0.0.1:8000/prototipo-ficha/',{waitUntil:'domcontentloaded'});
-      await inventory.locator('#demo-load').click();
+      await inventory.locator("#import-json").setInputFiles({name:"aprendiz-teste.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({schema:"codex-html-playtest-v1",character:{schema:"codex-html-playtest-v1",name:"Aprendiz de teste",race:"humano",level:6,creationLocked:true,xpEarned:80,courage:8,attributes:{forca:2,agilidade:3,destreza:2,inteligencia:1,influencia:1,vigor:3},knowledges:{alquimia:1,protecao:1},practices:{armas_conjuracao:2,atletismo:1,furtividade:1,apresentacao:2},skills:["armas-medias","disciplina-avancada"],items:[{id:"espada-teste",name:"Espada de treinamento",type:"arma",weight:"medio",grade:1,qty:1,equipped:true,position:"hands",max:0,hp:0},{id:"bolsa-teste",name:"Bolsa de suprimentos",type:"outro",weight:"leve",grade:1,qty:1,position:"bag"}]}}))});
+      await inventory.locator('#sheet-navigation [data-sheet-page="inventory"]').waitFor({state:"visible"});
       await inventory.locator('#sheet-navigation [data-sheet-page="inventory"]').click();
       const hands=inventory.locator('#inventory-hands [data-inventory-drop="hands"]');
       const quick=inventory.locator('#inventory-hands [data-inventory-drop="quick"]');

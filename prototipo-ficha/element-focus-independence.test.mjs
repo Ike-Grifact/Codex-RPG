@@ -8,13 +8,13 @@ const between=(a,b)=>{
  assert.ok(start>=0&&end>start,"Trecho esperado não encontrado: "+a);
  return source.slice(start,end);
 };
-const weaponMasteryDefs=between("const WEAPON_MASTERY_TYPES=","const SKILLS=[");
-const {skillReq,dependentsValid}=Function("racialGrants","ownsSkill","ADVANCED_SOURCE_DEFS","SOURCE_PROPS",
+const weaponMasteryDefs=between("const MELEE_MASTERY_IDS=","const SKILLS=[");
+const {skillReq,dependentsValid}=Function("racialGrants","ownsSkill","ADVANCED_SOURCE_DEFS","SOURCE_PROPS","racialOrigin",
  weaponMasteryDefs+between("function skillReq(","function movement(")+"return {skillReq,dependentsValid};")(
- ()=>[],(id,s)=>(s.skills||[]).includes(id),[],{});
+ ()=>[],(id,s)=>(s.skills||[]).includes(id),[],{},s=>s.race||"humano");
 const start=source.indexOf("const GENE_AUTO_REQUIREMENTS="),end=source.indexOf("\n};",start);
 assert.ok(start>=0&&end>start);
-const auto=Function("return "+source.slice(start+"const GENE_AUTO_REQUIREMENTS=".length,end+3))();
+const auto=Function(weaponMasteryDefs+"\nreturn "+source.slice(start+"const GENE_AUTO_REQUIREMENTS=".length,end+3))();
 const player=()=>({
  attributes:{influencia:2,inteligencia:1,vigor:0,destreza:0},
  practices:{armas_conjuracao:1,apresentacao:1,artesao:0},
@@ -56,7 +56,7 @@ test("Druídica exige Foco e Terra, mas nunca Domar ou Influência",()=>{
  assert.equal(skillReq("pericia-druidica",s),null);
  assert.deepEqual(auto["pericia-druidica"][0],["s:criar-item-foco-magia","s:terra"]);
  s.skills=["pericia-druidica","terra"];
- assert.match(skillReq("pericia-druidica",s),/Criar Item de Foco e Magia/);
+ assert.match(skillReq("pericia-druidica",s),/Domínio Mágico/);
  s.skills=["pericia-druidica","criar-item-foco-magia"];
  assert.match(skillReq("pericia-druidica",s),/Terra/);
 });
@@ -65,7 +65,7 @@ test("Transformação Elemental custa 1 XP e exige Foco + qualquer Perícia Elem
  assert.equal(skillReq("transformacao-elemental",s),null);
  assert.deepEqual(auto["transformacao-elemental"][2],["s:criar-item-foco-magia","s:terra"]);
  s.skills=["transformacao-elemental","terra"];
- assert.match(skillReq("transformacao-elemental",s),/Criar Item de Foco e Magia/);
+ assert.match(skillReq("transformacao-elemental",s),/Domínio Mágico/);
  s.skills=["transformacao-elemental","criar-item-foco-magia"];
  assert.match(skillReq("transformacao-elemental",s),/Perícia em Elemento/);
  s.skills=["transformacao-elemental","criar-item-foco-magia","fogo"];
@@ -76,12 +76,16 @@ test("Transformação Elemental custa 1 XP e exige Foco + qualquer Perícia Elem
 test("Improviso não exige Foco; Escudo Arcano ainda exige",()=>{
  const s=player();s.attributes.inteligencia=2;s.attributes.vigor=1;s.attributes.destreza=1;
  s.skills=["escudo-arcano","improviso"];
- assert.match(skillReq("escudo-arcano",s),/Criar Item de Foco e Magia/);
+ assert.match(skillReq("escudo-arcano",s),/Domínio Mágico/);
  assert.equal(skillReq("improviso",s),null);
 });
-test("Rolador da ficha deixa usar elemento em Conjuração sem a Perícia de Foco",()=>{
- assert.match(source,/ELEMENTAL_SKILL_IDS\.some\(ownsSkill\)/);
- assert.match(source,/ownsSkill\("criar-item-foco-magia"\)\|\|ELEMENTAL_SKILL_IDS/);
+test("Compra elemental independente não habilita conjuração sem Domínio Mágico",()=>{
+ const s=player();s.skills=["fogo"];
+ assert.equal(skillReq("fogo",s),null);
+ const known=Function("state","ownsSkill","skillReq","memorizedElementSkills",between("function magicKnownElements(","\n}")+"\n}\nreturn magicKnownElements;")(s,(id,c)=>c.skills.includes(id),skillReq,()=>[["fogo","Fogo"]]);
+ assert.deepEqual(known(),[]);
+ s.skills.push("criar-item-foco-magia");
+ assert.deepEqual(known(),[["psiquico","Psique"],["fogo","Fogo"]]);
 });
 
 test("Improviso Elemental compra com Disciplina 1, Inteligência 1, Destreza 1 e 1 XP, sem Criar Foco",()=>{
@@ -97,5 +101,5 @@ test("Remover Criar Foco não invalida Improviso; Maestria conserva requisito pr
  s.skills=["improviso"];
  assert.equal(dependentsValid(s),null);
  s.skills=["improviso","mestre","fogo"];
- assert.match(skillReq("mestre",s),/Criar Item de Foco e Magia/);
+ assert.match(skillReq("mestre",s),/Domínio Mágico/);
 });
