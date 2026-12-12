@@ -1,5 +1,6 @@
 import {isGiant,druidActivityBonus,druidWeight} from "./druidic-core.mjs";
 import {druidicOptions} from "./transformations.mjs";
+import {promptDruidicForm} from "./druidic-ui.mjs";
 /* Codex RPG — ficha de Actor para Foundry v14. */
 import {ATTRIBUTES,KNOWLEDGES,PRACTICES,SKILLS,SITUATIONS,
  sourceDice,sourceLabel,faceSymbols,buildPool,canElevateSource,hasSmallCompanion,starterPurchasePlan,lifeMax,healthByLife,maxCourage,
@@ -348,7 +349,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     ranged:canUseTechnique(s,"disparo-esferas-espirituais")
    }:null,
    lightHands:canPrepare&&!attributesOnly&&canUseTechnique(s,"maos-leves"),
-   equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),druidCasting:isGiant(s),druidActivityLabel:s.transformation?.size==="pequena"?"Furtividade":s.transformation?.size==="media"?"Atletismo":"",druidActivitySelected:!!this._opts.druidActivity,transformed:!!s.transformation?.kind,
+   equipment:equipmentView(actor,this._equipmentFilters),hasDruidic:s.skills.includes('pericia-druidica'),canDruidic:canPrepare&&druidicOptions(s).length>0,druidCasting:isGiant(s),druidActivityLabel:s.transformation?.size==="pequena"?"Furtividade":s.transformation?.size==="media"?"Atletismo":"",druidActivitySelected:!!this._opts.druidActivity,transformed:!!s.transformation?.kind,
    movement:standardMovement(s,actor.items),canAttack:canPrepare,canCast:canPrepare&&(!attributesOnly||isGiant(s))&&elements.length>0,
    diceLegend:[4,6,10,12,20].map(sides=>({sides,icon:dieSvg(sides)})),
    actorName:actor.name,portrait:actor.img,defaultPortrait:actor.img==="icons/svg/mystery-man.svg",editing:this._editing&&actor.isOwner,
@@ -1100,14 +1101,12 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   return createCodexItem(this.actor);
  }
  static async transform(){
-   if(this._busy||this._pending||this._editing)return;
-   if(this.actor.system.transformation?.kind)return this._request({action:"transform",revert:true});
-   const forms=druidicOptions(this.actor.system);
-   const labels={pequena:"Pequena · 1 Mana · sem elevação",media:"Média · 1 Mana + 1 Coragem · 1 Atributo +2G",grande:"Grande · 1 Mana + 1 Coragem + 3 Terra · 2 Atributos +3G",gigante:"Gigante · 2 Mana + 1 Coragem + 3 Terra · 2 Atributos +4G"};
-   const foci=[...this.actor.items.values()].filter(x=>x.system.kind==="focus"&&/terra/i.test(x.system.element??"")&&x.system.category==="pesado");
-   const chosen=await foundry.applications.api.DialogV2.prompt({window:{title:"Transformação Druídica"},content:'<label>Forma<select name="size">'+forms.map(x=>'<option value="'+x+'">'+labels[x]+'</option>').join("")+'</select></label><p>Selecione somente a quantidade de Atributos indicada.</p>'+ATTRIBUTES.map(([id,name])=>'<label><input type="checkbox" name="attributes" value="'+id+'">'+name+'</label>').join("")+'<label>Foco Grande de Terra<select name="focusId"><option value="">Nenhum</option>'+foci.map(x=>'<option value="'+x.id+'">'+escapeHTML(x.name)+'</option>').join("")+'</select></label>',ok:{label:"Transformar",callback:(_event,button)=>({size:button.form.elements.size.value,focusId:button.form.elements.focusId.value,attributes:[...button.form.querySelectorAll('[name="attributes"]:checked')].map(input=>input.value)})},rejectClose:false});
-   if(chosen)return this._request({action:"transform",...chosen});
-  }
+  if(this._busy||this._pending||this._editing||!this.actor.isOwner)return;
+  if(this.actor.system.transformation?.kind)return this._request({action:"transform",revert:true});
+  if(!druidicOptions(this.actor.system).length)return;
+  const chosen=await promptDruidicForm(this.actor,this.actor.system[actionResource(this.actor)]??0);
+  if(chosen&&!this._busy&&!this._pending&&!this._editing)return this._request({action:"transform",...chosen});
+ }
  _previewPurchase(row){
   const output=row.querySelector("[data-shop-preview]");
   if(!output)return;

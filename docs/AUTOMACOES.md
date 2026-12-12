@@ -539,3 +539,7 @@ Solicitação do autor: reduzir VT na Bolsa. IMPLEMENTADO na branch do PR #320: 
 
 ## 12/12/2026 — Correção visual da Bolsa Foundry 0.2.1.82
 Captura do autor demonstrou sobreposição do botão Reduzir VT com a descrição. IMPLEMENTADO: controles de adição e redução em agrupamento flexível próprio, sem reutilizar a grade de criação; descrição em linha independente, altura mínima de 42 px e quebra conforme largura efetiva da ficha. Regras, permissões e transações mantidas. Validação real em Foundry/Forge pendente; sem publicação ou integração à main.
+
+
+## 12/12/2026 — Interface Druídica, Foundry 0.2.1.83
+Solicitação do autor: acesso em Conjurações/Terra e seleção de Atributos coerente. Implementação: técnica própria de Terra no painel de conjurações, independente da memória de magias comuns (não libera Terra comum nem altera capacidade). Atalho superior apenas para reversão de forma ativa. Diálogo com cartões de porte, recursos, campos de Atributos por quantidade (0/1/2, distintos), foco apenas quando exigido, pré-validação pelo plano existente. Custos, requisitos, elevações, pesos e autoridade preservados. Validação real Foundry/Forge pendente; sem merge/publicação.
