@@ -20,15 +20,15 @@ const fragment=app.slice(start,end);
 function makeUI(state,initialDraft={},extras={}){
  let rollCount=0,renderCount=0;
  const messages=[];
- const source="let draft=initialDraft,sheetPage='inventory',editMode=false;\n"+fragment+
+ const source="let draft=initialDraft,sheetPage='inventory',editMode=false,rpgRollOpen=false;\n"+fragment+
   "\nreturn {equipmentFamily,equipmentWeight,equipmentGroupName,equipmentWeightName,equipmentMatches,equipmentDetails,preferredQuickAttribute,quickRollItem,getDraft:()=>draft,getPage:()=>sheetPage};";
- const injected=new Function("CATALOG","state","initialDraft","roll","combatItem","toast","freshDraft","label","render","$",source);
+ const injected=new Function("CATALOG","state","initialDraft","roll","combatItem","toast","freshDraft","label","render","$","manualFirearmProfile","projectileFamily","rpgSessionAvailable","revealRollComposer",source);
  const roll=()=>{rollCount++;};
  const combatItem=extras.combatItem||((item,mode)=>item.equipped&&item.type==="arma"&&mode==="armas"?[item.die]:[]);
  const ui=injected(catalog,state,initialDraft,roll,combatItem,x=>messages.push(x),
   ()=>({base:null,attribute:null,third:null,mode:"normal",de:1,extraKeep:false,step:false,equipmentId:""}),
   (_,name)=>({destreza:"Destreza",forca:"Força",inteligencia:"Inteligência"}[name]||name),
-  ()=>{renderCount++;},()=>({scrollIntoView(){}}));
+  ()=>{renderCount++;},()=>({scrollIntoView(){}}),item=>item.firearm?{}:null,()=>false,()=>true,()=>{});
  return {...ui,messages,getRollCount:()=>rollCount,getRenderCount:()=>renderCount};
 }
 const melee=catalog.find(x=>x.name==="Espada Curta");

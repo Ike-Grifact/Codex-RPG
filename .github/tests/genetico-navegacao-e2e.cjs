@@ -52,7 +52,7 @@ const create=async page=>{
  await page.locator('[data-action="wizard-starter-attr"][data-key="forca"]').click();
  await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="atletismo"]').click();
  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
- await page.waitForSelector('#wizard-content .fp-wiz-shop-catalog');
+ await page.waitForSelector('#wizard-content .fp-merchant');
  await page.locator('#wizard-controls [data-action="wizard-next"]').click();
  await page.locator('#wizard-content [data-action="wizard-mode"][data-mode="genetic"]').click();
  await page.waitForSelector('#gene-builder-map .fp-gene-nav-float');

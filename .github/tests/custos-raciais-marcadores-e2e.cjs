@@ -38,7 +38,9 @@ const cases=[
    }
    await page.locator('[data-action="wizard-starter-training"][data-group="practice"][data-key="artesao"]').click();
    await page.locator('#wizard-controls [data-action="wizard-next"]').click();
-   assert.equal(await page.locator('#gene-builder-map').isVisible(),true);
+   await page.waitForSelector("#wizard-content .fp-merchant");
+   await page.locator('#wizard-controls [data-action="wizard-next"]').click();
+   await page.waitForSelector("#gene-builder-map");
    const visible=await page.locator('#gene-builder-map .fp-gene-card[data-racial-xp]').evaluateAll(nodes=>({
     discount:nodes.filter(n=>n.getAttribute("data-racial-xp")==="discount").map(n=>n.getAttribute("data-gene-id")).sort(),
     elevated:nodes.filter(n=>n.getAttribute("data-racial-xp")==="elevated").map(n=>n.getAttribute("data-gene-id")).sort(),
