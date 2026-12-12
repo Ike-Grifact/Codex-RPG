@@ -56,7 +56,7 @@ export function sourceDice(group,key,system,gradeOverride){
  if(!(GROUPS[group]||[]).some(x=>x[0]===key))throw Error("Fonte inválida.");
  const field={attribute:"attributes",knowledge:"knowledges",practice:"practices"}[group];
  const grade=gradeOverride??rollGrade(system,group,key);
- if(group==="attribute"&&system.transformation?.version===2&&system.transformation.kind==="animal")return druidDice(gradeOverride===undefined?grade:Math.max(grade,rollGrade(system,group,key)));
+ if(group==="attribute"&&system.transformation?.version===2&&system.transformation.kind==="animal")return druidDice(grade);
  if(!Number.isInteger(grade)||grade<0||grade>6)throw Error("Grau inválido.");
  const dice=[...(group==="attribute"?(system?.monsterRules?MONSTER_DICE:ATTRIBUTE_DICE):TRAINING_DICE)[grade]];
  if(group==="attribute"&&system.monsterRules){

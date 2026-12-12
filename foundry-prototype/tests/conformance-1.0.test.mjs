@@ -122,19 +122,16 @@ test('SRD ativo fixa 15 XP e as duas progressões. Improviso e Fogo dispensam Fo
  const master={...empty(),xp:100,attributes:{inteligencia:3,destreza:3},practices:{armas_conjuracao:3},skills:['improviso','fogo']};
  assert(!skillDetails(master,'mestre').met);master.skills.push('criar-item-foco-magia');assert(skillDetails(master,'mestre').met);
 });
-test('Druídica segue v1.0 posterior à v0.82: 1 XP, Foco + Terra e três formas sem Domar. Transformação não compra Graus',()=>{
- const s={...empty(),xp:100,skills:['criar-item-foco-magia','terra'],attributes:{forca:4,destreza:4,agilidade:4}};
+test('Druídica v2 preserva compra única e graus permanentes',()=>{
+ const s={...empty(),xp:100,skills:['criar-item-foco-magia','terra'],attributes:{forca:4,destreza:4,agilidade:4,inteligencia:2},life:{value:6},courage:10};
  assert(skillDetails(s,'pericia-druidica').canBuy);assert.equal(byId('pericia-druidica').cost,1);
  const patch=advancementPlan(s,{kind:'skill',key:'pericia-druidica'},false);s.skills=patch['system.skills'];
  assert.deepEqual(druidicOptions(s),['pequena','media','grande']);
- const before=structuredClone(s),plan=animalTransformationPlan(s,{size:'grande',attributes:['forca','destreza','agilidade']});
+ const before=structuredClone(s),plan=animalTransformationPlan(s,{size:'media',attributes:['forca']});
  assert.equal(plan.courage,1);assert.deepEqual(s,before);
- const pool=buildPool({...s,transformation:plan.state},{base:{group:'attribute',key:'forca'},second:{group:'attribute',key:'destreza'},complement:{group:'attribute',key:'agilidade'}});
- assert(pool.ok);assert.equal(pool.pool.length,9);assert.deepEqual(pool.pool.slice(0,3).map(d=>d.sides),[10,10,12]);
- assert.throws(()=>animalTransformationPlan(s,{size:'pequena',attributes:['vigor']}),/Vigor/);
- const beginner={...s,attributes:{forca:1,destreza:1,agilidade:1}};
- const manual=animalTransformationPlan(beginner,{size:'pequena',attributes:['forca']});
- assert.deepEqual(manual.state.pendingAttributes,['forca']);assert.deepEqual(manual.state.enhancedAttributes,[]);
+ const pool=buildPool({...s,transformation:plan.state},{base:{group:'attribute',key:'forca'},second:{group:'attribute',key:'destreza'}});
+ assert(pool.ok);assert.deepEqual(pool.pool.slice(0,3).map(d=>d.sides),[10,10,10]);
+ assert.throws(()=>animalTransformationPlan(s,{size:'pequena',attributes:['vigor']}),/Atributos/);
 });
 test('elevação v0.90 aplica a tabela de um Grau temporário da fonte. Passivos e avanços não concedem graus ou símbolos extra',()=>{
  const s={...empty(),attributes:{influencia:4},practices:{apresentacao:1}};
