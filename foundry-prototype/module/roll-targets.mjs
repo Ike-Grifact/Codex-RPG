@@ -15,6 +15,7 @@ export function lookupTarget(game, user, sceneId, targetIds = [], dodges = false
   if (!targetIds.length) return null;
   const scene = game.scenes.get(sceneId);
   const token = scene?.tokens.get(targetIds[0]);
+  if(token?.getFlag?.(namespace,"concentrationMarker"))throw Error("Marcador de concentração: resolva a Integridade na ficha do conjurador, não pela DE.");
   const actor = token?.actor;
   if (!actor?.system.attributes || (!user.isGM && (token.hidden || user.viewedScene !== sceneId))) {
     throw Error("Alvo indisponível. Selecione outro Token no mapa.");

@@ -11,7 +11,7 @@ export function magicMemory(system,{editable=true,options={},scene,actor}={}){
  const elements=choices(system),capacity=elementalMemoryCapacity(system),used=elements.filter(row=>row.active&&!row.base).length;
  const protocols=[
   ["encantar-com-elemento","Encantar com Elemento","Declare elemento e equipamento. O Narrador valida alvo, custo e duração."],
-  ["hemomancia","Hemomancia","Consulte o requisito do alvo, as marcas e o dano direto à Vida. O Narrador resolve a manobra."],
+  ["hemomancia","Hemomancia","Benefício passivo: converta Marcas de Sangue em Mana Primordial ou elemental conforme a regra. Conversão elemental ainda manual."],
  ].filter(([id])=>hasSkill(system,id==="hemomancia"?"sangue":id))
   .map(([id,label,note])=>({id:id==="hemomancia"?"sangue":id,label,note}));
  const blood=bloodView(system,{editable,player:!actor||actor.type==="character"});
@@ -20,7 +20,7 @@ export function magicMemory(system,{editable=true,options={},scene,actor}={}){
   environment:elements.filter(row=>row.active&&!row.base).map(row=>({...row,...environmentView(scene,row.id,actor)})),
   choices:elements.map(row=>({...row,disabled:row.base||!editable||!elements.some(x=>x.base)||!row.eligible||!row.active&&used>=capacity})),mana:manaState(system),hasDomain:elements.some(row=>row.active),
   records:(system.concentrations??[]).filter(record=>record.state!=="rolling")
-   .map(record=>({...record,sustained:record.state==="active"}))};
+   .map(record=>({...record,sustained:record.state==="active",mapMarker:["escudo-arcano","invocacao-elemental"].includes(record.skill)}))};
 }
 
 export function magicDraftUses(options,id){
