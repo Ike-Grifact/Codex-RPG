@@ -796,3 +796,7 @@ DEFINIDO — solicitação autoral: limitar ícone do foco; consulta de efeito p
 
 ### 11/12/2026 — Codex Genético no Foundry móvel
 **DEFINIDO — direção de interface indicada pelo autor:** manter os modos mapa genético e lista também no mobile. Não substituir o mapa por uma lista única. Ambos representam as mesmas Perícias, Aptidões, XP e requisitos; não criam progressão paralela. **Interpretação de implementação em revisão:** busca sem acentos, filtro de família/estado, famílias recolhíveis, inspetor na lista e alternância durante criação e evolução. Preservar o mapa como visualização inicial existente e não modificar balanceamento. Foundry isolado na [PR #320](https://github.com/Ike-Grifact/Codex-RPG/pull/320), baseada na branch Foundry 0.2.1.70 corrigida (297895f), sem integração à main ou publicação de versão. Validar experiência real antes de homologar.
+
+
+### 11/12/2026 — Interface de rolagem e Sangue
+**DEFINIDO — decisão autoral:** retirar o nome “Rolador” do botão de sessão, preservar ícone de dado e nome funcional “Rolagem” na janela. Compactar Marcas de Sangue ao lado de Transfusão Sanguinária, com contador clicável que abre o gerenciamento; manter acesso pelo elemento Sangue sem duplicar a reserva. Sem alterar custos, requisitos, aquisição ou resolução da Perícia. Site e Foundry em branches independentes de revisão.

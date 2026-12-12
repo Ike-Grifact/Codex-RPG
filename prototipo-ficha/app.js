@@ -2134,7 +2134,7 @@ function quickRollItem(id){
  if(rpgSessionAvailable())rpgRollOpen=false;
  render();
  if(!rpgSessionAvailable())revealRollComposer("composer-content",{behavior:"smooth",block:"start"});
- toast("Ação preparada com "+item.name+". Ajuste Aptidões e Perícias, depois abra o Rolador.");
+ toast("Ação preparada com "+item.name+". Ajuste Aptidões e Perícias, depois abra a rolagem.");
 }
 
 const RESOURCES=[["ervas","Ervas"],["espolios","Espólios"],["couro","Couro"],["comida","Comida"],["minerios","Minérios"]];
@@ -4074,7 +4074,7 @@ function renderMagicActions(){
   const effect=CARD_EFFECTS[id]||CARD_BRIEFS[id]||SKILLS.find(row=>row[0]===id)?.[2]||(id==="psiquico"?"Conjuração psíquica habilitada por Domínio Mágico. Selecione manifestações e Mana na área Equipamentos e Elementos.":"Conjuração elemental: consulte o verbete.");
   const ready=enabled.has(id),status=ready?"":!memorized.has(id)&&id!=="psiquico"&&!skillReq(id)?"Não memorizado":skillReq(id)?"Requisitos não atendidos":"Exige Domínio Mágico";
   const cost="Mana e preparação conforme manifestações; Magus: 1 Coragem."+(status?" "+status+".":"");
-  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element'+(ready?"":" is-element-unavailable")+'" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+(ready?"":" disabled")+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+(status?'<small class="fp-element-status">'+esc(status)+'</small>':'')+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+(id==="sangue"?'<button type="button" class="fp-secondary fp-blood-open" data-action="hemo-open">Marcas de Sangue</button>':"")+'</div>';
+  return '<div class="fp-gear-row"><button type="button" class="fp-magic-element'+(ready?"":" is-element-unavailable")+'" data-action="magic-element" data-gear-kind="element" data-id="'+esc(id)+'" aria-pressed="false"'+gearInfoAttrs(name,effect,cost)+(ready?"":" disabled")+'><span class="fp-element-icon">'+codexSkillIcon(id)+'</span><span class="fp-element-label">'+esc(name)+(status?'<small class="fp-element-status">'+esc(status)+'</small>':'')+'</span>'+gearMarker("element",id)+'</button>'+gearInfoButton(name,effect,cost)+(id==="sangue"?'<button type="button" class="fp-secondary fp-blood-open fp-blood-mark-shortcut" data-action="hemo-open" aria-label="Gerenciar Marcas de Sangue" title="Gerenciar Marcas de Sangue">'+codexSkillIcon("sangue")+'<span data-blood-count>'+Number(state.hemomancy?.spilled??0)+'</span></button>':"")+'</div>';
  }).join("");
  if(memory){
   const opened=memory.open,markup=elementalMemoryMarkup();memory.hidden=!markup;memory.innerHTML=markup;memory.open=!!markup&&opened;
@@ -4178,7 +4178,7 @@ function magicComposerFields(popup=false){
  '</section>'+
  '<div class="fp-magic-preparation-line"><div><small>Tempo total · espera (Narrador)</small><strong>'+(m.level?m.turns+1:0)+' turno(s) · '+m.turns+' espera</strong></div><div><small>Acelerar com Mana</small><div class="fp-magic-counter fp-magic-mana-counter"><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="-1" aria-label="Reduzir Mana de aceleração"'+(!m.primordial?' disabled':'')+'>−</button><output class="fp-mana-inline" aria-label="Mana de aceleração">'+codexIcon("status-mana")+' '+m.primordial+'</output><button type="button" class="fp-secondary" data-action="magic-primordial-step" data-delta="1" aria-label="Aumentar Mana de aceleração"'+(m.primordial>=maxAccel?' disabled':'')+'>＋</button></div></div></div>'+
  (issues.length?'<p class="fp-alert invalid">'+issues.map(esc).join(" · ")+'</p>':"")+
- (docked&&m.shield?'<button type="button" class="fp-secondary fp-shield-roll-shortcut" data-action="magic-shield-open-roll">Abrir rolador · Escudo Arcano</button>':"")+
+ (docked&&m.shield?'<button type="button" class="fp-secondary fp-shield-roll-shortcut" data-action="magic-shield-open-roll">Abrir rolagem · Escudo Arcano</button>':"")+
  '<details class="fp-context-help"><summary>Regras da composição</summary><p>Psique custa a soma dos níveis em Mana Primordial e não possui ambiente elemental. Pedra da Alma pode acelerar, mas não substitui esse custo. A redução racial afeta apenas a preparação. Em teste: Mana Primordial adicional usada para acelerar concede +1A por conjuração, sem acumular com Predominância ou Vantagem comum. Confirme presença, manipulação e preparação com o Narrador. Foco e Mana convertida são investimentos explícitos; somente a parcela destinada à aceleração reduz turnos. Ative Escudo Arcano ou Invocação Elemental junto à composição ou marque Concentrar manifestação; efeitos específicos e custos ainda em revisão. <a href="../pericias/criar-item-de-foco-e-magia.html">Consultar Domínio Mágico</a>.</p></details></div>';
 }
 
@@ -4222,7 +4222,7 @@ function refreshMagicTechniqueDialog(){
  (effects?'<section class="fp-technique-effects"><strong>Efeitos incorporados</strong><ul>'+effects+'</ul></section>':'')+
  (m.shield&&ambi?'<small>Ambidestria habilitada · resolução de ataque simultâneo manual.</small>':m.invocation?'<small>Porte e ficha da criatura: resolução manual.</small>':'')+
  '<div class="fp-technique-totals"><span>Nv. <b>'+m.level+'/'+m.maxLevel+'</b></span><span>'+codexIcon("status-mana")+' <b>'+m.spent+'/'+manaAvailable()+'</b></span><span>'+codexIcon("status-coragem")+' <b>'+m.courage+'</b></span><span><b>'+(m.turns+1)+'</b> turno(s)</span></div></div>'+
- '<footer class="fp-technique-footer"><button type="button" class="fp-primary-btn" data-action="magic-technique-confirm"'+(m.errors.length?' disabled':'')+'>Confirmar e abrir rolador</button></footer>';
+ '<footer class="fp-technique-footer"><button type="button" class="fp-primary-btn" data-action="magic-technique-confirm"'+(m.errors.length?' disabled':'')+'>Confirmar e abrir rolagem</button></footer>';
  const body=d.querySelector(".fp-technique-body");if(body)body.scrollTop=scroll;
 }
 function openMagicTechnique(id){
@@ -4594,7 +4594,7 @@ function renderOwnedPanel(){
    const action=id==="transfusao-sanguinaria"?["hemo-open","Abrir Transfusão Sanguinária"]:QUICK_SKILL_ACTIONS[id],prep=WEAPON_EFFECT_SKILLS.has(id)||QUICK_SKILL_FIELDS[id]||id==="escudo-bumerangue"||id==="escudo-arcano"||id==="invocacao-elemental"||id==="encantar-com-elemento",slug=SKILL_PERMALINKS[id];
    const disabled=state.pending||editMode||!!skillReq(id),description=CARD_EFFECTS[id]||CARD_BRIEFS[id]||detail||"";
    if(id==="transfusao-sanguinaria"&&viewMode==="sheet"&&!NPC_MODE){
-    return '<div class="fp-spellbook-row fp-blood-transfusion-row" data-skill-context="magic"><details class="fp-quick-skill fp-blood-consult" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<span><strong>'+esc(name)+'</strong><small>Racial · 1 Coragem</small></span></summary><div><p>'+esc(description)+'</p>'+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':'')+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></div></details><button type="button" class="fp-blood-activate" data-action="hemo-transfusion" aria-label="Ativar Transfusão Sanguinária" title="1 Coragem + 3 marcas de sangue inimigo → +1 Vida"'+(editMode||!canRegisterBloodTransfusion()?' disabled':'')+'><img src="../assets/icons/codex/status-coragem.svg" alt=""></button></div>';
+    return '<div class="fp-spellbook-row fp-blood-transfusion-row" data-skill-context="magic"><details class="fp-quick-skill fp-blood-consult" data-quick-skill="'+esc(id)+'"><summary>'+codexSkillIcon(id)+'<span><strong>'+esc(name)+'</strong><small>Racial · 1 Coragem</small></span></summary><div><p>'+esc(description)+'</p>'+(slug?'<a href="../pericias/'+encodeURIComponent(slug)+'.html" target="_blank" rel="noopener">Ler verbete</a>':'')+'<button type="button" class="fp-secondary" data-sheet-page="genetic" data-gene-select="'+esc(id)+'">Codex Genético</button></div></details><button type="button" class="fp-blood-activate" data-action="hemo-transfusion" aria-label="Ativar Transfusão Sanguinária" title="1 Coragem + 3 marcas de sangue inimigo → +1 Vida"'+(editMode||!canRegisterBloodTransfusion()?' disabled':'')+'><img src="../assets/icons/codex/status-coragem.svg" alt=""></button>'+'<button type="button" class="fp-secondary fp-blood-open fp-blood-mark-shortcut" data-action="hemo-open" aria-label="Gerenciar Marcas de Sangue" title="Gerenciar Marcas de Sangue">'+codexSkillIcon("sangue")+'<span data-blood-count>'+Number(state.hemomancy?.spilled??0)+'</span></button>'+'</div>';
    }
    const direct=prep?"quick-skill-prepare":action&&action[0].endsWith("-prepare")?action[0]:"";
    const tooltipCost=QUICK_COURAGE_SKILLS.has(id)?(id==="domar-criatura-pequena"?"Auxílio do companheiro: 1 Coragem":"1 Coragem prevista"):(!direct?(window.CODEX_SKILL_PRESENTATION?.byId[id]?.cost||""):"");
@@ -4644,17 +4644,12 @@ function renderHemomancy(){
  const panel=$("hemomancy-panel");
  if(!panel)return;
  const available=ownsSkill("sangue")||ownsSkill("transfusao-sanguinaria");
- const inline=$("rpg-blood-reserve");
- if(inline){
-  inline.hidden=!available||NPC_MODE||viewMode!=="sheet"||sheetPage!=="spells";
-  const marks=state.hemomancy?.spilled??0;
-  $("rpg-blood-count").textContent=String(marks);
-  $("rpg-blood-cost").hidden=!ownsSkill("transfusao-sanguinaria");
-  for(const b of inline.querySelectorAll('[data-action="hemo-adjust"]'))b.disabled=!!state.pending||editMode||(Number(b.dataset.delta)<0?marks<=0:marks>=1998);
-  for(const b of document.querySelectorAll(".fp-blood-activate")){
-   b.disabled=editMode||!canRegisterBloodTransfusion();
-   b.title=editMode||state.pending?"Finalize a edição ou rolagem.":marks<3?"Exige 3 marcas de sangue inimigo.":state.courage<1?"Exige 1 Coragem.":state.life<=0?"Exige Vida acima de zero.":state.life>=maxLife()?"Vida já está no máximo.":"Registrar Transfusão: −1 Coragem, −3 marcas, +1 Vida.";
-  }
+ const marks=state.hemomancy?.spilled??0;
+ for(const count of document.querySelectorAll("[data-blood-count]"))count.textContent=String(marks);
+ for(const b of panel.querySelectorAll('[data-action="hemo-adjust"]'))b.disabled=!!state.pending||editMode||(Number(b.dataset.delta)<0?marks<=0:marks>=1998);
+ for(const b of document.querySelectorAll(".fp-blood-activate")){
+  b.disabled=editMode||!canRegisterBloodTransfusion();
+  b.title=editMode||state.pending?"Finalize a edição ou rolagem.":marks<3?"Exige 3 marcas de sangue inimigo.":state.courage<1?"Exige 1 Coragem.":state.life<=0?"Exige Vida acima de zero.":state.life>=maxLife()?"Vida já está no máximo.":"Registrar Transfusão: −1 Coragem, −3 marcas, +1 Vida.";
  }
  const details=$("hemo-details");if(details){details.hidden=!available;if(!available&&details.open)details.close();}
  panel.hidden=!available;
