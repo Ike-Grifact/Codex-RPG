@@ -10,6 +10,7 @@ import {purchasePlan,grantVTPlan} from "./equipment-workflow.mjs";
 import {armorFits,equipmentHands} from "./equipment-logic.mjs";
 import {animalTransformationPlan} from './transformations.mjs';
 import {maxCourage,lifeMax,hasSmallCompanion} from './rules.mjs';
+import {restChanges} from "./rest.mjs";
 import {advancementPlan, creationMissing, gradeDetails, originChangePlan, skillRefundPlan, xpAdjustmentPlan} from "./advancement.mjs";
 import {racialChoicesComplete,usesRacialRules,hasSkill,isRuna,racialOrigin} from "./races.mjs";
 import {spherePlan,sphereRound,canUseTechnique} from "./techniques.mjs";
@@ -108,6 +109,15 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
     if(!active.some(record=>record.id===request.id&&record.state==="active"))return;
     await actor.update({"system.concentrations":active.filter(record=>record.id!==request.id)});
     return;
+  }
+  if(request.action==="recoverFocus"){
+    if(!user.isGM)throw Error("Somente o Narrador registra a recuperação fora de combate.");
+    if(pending||game.combat?.started)throw Error("Finalize a rolagem e o combate antes de registrar a recuperação manual.");
+    const item=actor.items.get(request.itemId);
+    const focus=focusManaState(actor,item);
+    if(!item||item.type!=="equipment"||!focus.recoverable||request.expected!==focus.available)throw Error("Foco indisponível, sem carga recuperável ou contador alterado.");
+    await item.update({"system.focusCharges":focus.available+1});
+    return {recovered:true};
   }
   if(request.action==="refreshMana"){
     if(!user.isGM)return;
@@ -232,17 +242,18 @@ async function mutateRoll(actor, user, request, {game = globalThis.game, chat = 
   }
   if(request.action==='rest'){
     if(usesLocal(actor))throw Error('O descanso de Coragem é exclusivo de personagens jogadores.');
-    if(pending)throw Error('Finalize a rolagem antes de descansar.');
-    if(!['short','long'].includes(request.kind))throw Error('Descanso inválido.');
-    if(request.kind==='short'&&!hasSkill(actor.system,'recobrar-coragem'))throw Error('Descanso curto exige Recobrar Coragem.');
-    const approved=await confirm({title:'Confirmar descanso',content:'<p>Confirmar descanso '+(request.kind==='short'?'curto e cena narrativa':'longo')+' de '+escapeHTML(actor.name)+'?</p>'});
+    if(pending||actor.getFlag(NS,"creationPending"))throw Error('Finalize a criação ou a rolagem antes de descansar.');
+    if(!['short','long','longRepair'].includes(request.kind))throw Error('Descanso inválido.');
+    const short=request.kind==='short',repair=request.kind==='longRepair';
+    const recover=short&&hasSkill(actor.system,'recobrar-coragem');
+    const detail=short?(recover?'curto e cena narrativa (Recobrar Coragem)':'curto, sem recuperação natural de Vida/Coragem'):(repair?'longo, optando por reparo manual em vez de recuperar Coragem':'longo de recuperação, sem optar pelo reparo');
+    const approved=await confirm({title:'Confirmar descanso',content:'<p>Confirmar descanso '+detail+' de '+escapeHTML(actor.name??"Personagem")+'?</p>'});
     if(!approved)throw Error('Descanso cancelado.');
     verifyAuthority(game);
     if(pendingRollFor(actor))throw Error('A ficha tem uma rolagem pendente.');
-    const amount=request.kind==='short'?2:Number(actor.system.attributes.vigor)+1;
-    const changes={'system.courage':Math.min(Math.max(actor.system.courage,maxCourage(actor.system.level)),actor.system.courage+amount)};
-    if(request.kind==='long'&&racialOrigin(actor.system)==='humano')changes['system.perseverancaUsed']=false;
-    await actor.update(changes);return;
+    const {changes,notice}=restChanges(actor.system,request.kind);
+    if(Object.keys(changes).length)await actor.update(changes);
+    return {rest:notice};
   }
   if(request.action==='grantVT'){
     if(!user.isGM)throw Error("O Narrador ajusta os recursos de troca.");

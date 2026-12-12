@@ -524,3 +524,6 @@ Autor relatou não conseguir descartar a rolagem no The Forge. Inspeção do ZIP
 
 ### 11/12/2026 — Foundry 0.2.1.73: descarte em um clique
 A pedido do autor, removida confirmação de descarte da 0.2.1.72; mantido atalho no cabeçalho e comandos nas duas etapas. Registro de chat vermelho, separado da resolução, com identificador da rolagem e sem faces, resultados ou saldos. Registro idempotente na fila autorizada do Mestre; se falhar o chat, pode repetir; se registro existir e limpeza falhar, bloquear finalização e permitir repetir descarte sem duplicar mensagem. Reserva/reembolso existente mantido. Testes de clique, permissões, concorrência, falha de chat e reembolso atualizados. CI e validação Forge pendentes. Sem publicação no canal oficial ou alteração da main.
+
+
+11/12/2026 — Foundry 0.2.1.74: botão de rolagem somente ícone; reserva de Sangue em popover do mesmo HUD, contador junto à Transfusão e fallback quando só há Sangue. Descansos acessíveis, validação do Narrador e recuperação natural conservadora; tratamento, trauma e reparos permanecem manuais. Inventário expõe +1 Mana Elemental ao Narrador fora de combate, sem alterar ciclo automático por rodada/turno. Novos testes de descanso e recuperação em fila, mantendo limites. CI e sessão real pendentes. Site paralelo PR #319 (820af99), não integrada.

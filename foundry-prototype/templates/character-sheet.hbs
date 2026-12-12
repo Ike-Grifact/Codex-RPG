@@ -88,6 +88,11 @@
       <button type="button" class="codex-vital codex-vital-load {{#if codex.overloaded}}is-overloaded{{/if}}" data-action="resourceDetails" aria-haspopup="dialog" data-vital="load" aria-expanded="false" aria-controls="{{codex.appId}}-vital-load" aria-label="Peso da armadura: {{codex.armorWeight}}. Carga {{codex.loadText}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-balanco.svg" alt=""><strong>{{codex.armorWeight}}</strong><span class="codex-vital-label">Peso</span><small class="codex-vital-caption">Armadura</small></button>
       <button type="button" class="codex-vital codex-vital-inventory" data-action="sheetPage" data-page="inventory" aria-label="Abrir Inventário"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-inventario.svg" alt=""><span>Inventário</span></button>
     </div>
+    {{#unless codex.isHostile}}{{#if codex.isOwner}}<div class="codex-rest-shortcuts" aria-label="Descansos">
+      <button type="button" data-action="rest" data-kind="short" {{#unless codex.canRest}}disabled{{/unless}}><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Descanso curto</button>
+      <button type="button" data-action="rest" data-kind="long" {{#unless codex.canRest}}disabled{{/unless}}><i class="fa-solid fa-bed" aria-hidden="true"></i> Descanso longo</button>
+    </div>{{/if}}{{/unless}}
+      {{#if codex.magicMemory.blood.visible}}{{#with codex.magicMemory.blood}}<section id="{{@root.codex.appId}}-vital-blood" class="codex-vital-detail codex-blood-reserve" data-vital-panel="blood" role="dialog" aria-label="Reserva compartilhada de Sangue" hidden><header class="codex-vital-detail-heading"><h3>Marcas de Sangue</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Marcas de Sangue">×</button></header><div class="codex-blood-head"><div class="codex-blood-counter"><button type="button" data-action="bloodMarks" data-delta="-1" data-expected="{{marks}}" {{#unless canRemove}}disabled{{/unless}} aria-label="Consumir ou corrigir uma marca" title="Consumir ou corrigir 1 marca com o Narrador">−</button><output aria-label="Marcas de Sangue disponíveis">{{marks}}</output><button type="button" data-action="bloodMarks" data-delta="1" data-expected="{{marks}}" {{#unless canAdd}}disabled{{/unless}} aria-label="Registrar uma marca de sangue inimigo" title="Registrar 1 Vida inimiga perdida por dano convencional">+</button></div></div><small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Dano direto de Hemomancia não gera marcas.</small>{{#if racial}}<small><strong>Transfusão Sanguinária:</strong> 1 Coragem + 3 marcas → +1 Vida.</small>{{/if}}</section>{{/with}}{{/if}}
     <section id="{{codex.appId}}-vital-life" class="codex-vital-detail" data-vital-panel="life" role="dialog" aria-labelledby="{{codex.appId}}-vital-life-title" hidden>
       <header class="codex-vital-detail-heading"><h3 id="{{codex.appId}}-vital-life-title">Vida</h3><button type="button" data-action="resourceDetails" aria-label="Fechar Vida">×</button></header>
       {{#if codex.sangramento}}<p>Sangramento</p>{{/if}}
@@ -136,7 +141,7 @@
       <p>{{codex.courage}} / {{codex.courageMax}}</p>
       {{#if codex.isOwner}}
         <div class="codex-step"><button type="button" data-action="adjustResource" data-resource="system.courage" data-delta="-1" aria-label="Retirar 1 Coragem">−</button><button type="button" data-action="adjustResource" data-resource="system.courage" data-delta="1" aria-label="Recuperar 1 Coragem">+</button></div>
-      <div class="codex-actions"><button type="button" data-action="rest" data-kind="short">Descanso curto</button><button type="button" data-action="rest" data-kind="long">Descanso longo</button></div>
+      <div class="codex-actions"><button type="button" data-action="rest" data-kind="longRepair" {{#unless codex.canRest}}disabled{{/unless}}>Descanso longo · optar por reparo</button></div><small>O reparo é registrado separadamente. Não recupera Coragem nessa opção.</small>
       {{#if codex.hasDruidic}}<button type="button" data-action="transform">{{#if codex.transformed}}Reverter forma{{else}}Transformação Druídica{{/if}}</button>{{/if}}
       {{/if}}
     </section>
@@ -349,7 +354,7 @@
   </details>
   {{/with}}
   {{#if codex.hasPending}}
-    <p class="codex-tip codex-source-pending-note">Use o Rolador para finalizar ou descartar a ação pendente.</p>
+    <p class="codex-tip codex-source-pending-note">Use a rolagem para finalizar ou descartar a ação pendente.</p>
   {{/if}}
 
       {{#if codex.fulminanteArmed}}<div class="codex-armed-effect" role="status">{{codex.fulminanteArmed}} · 1 {{codex.resourceName}} reservado · Disciplina +1G</div>{{/if}}
@@ -369,13 +374,14 @@
         <div class="codex-mana-card"><strong>Mana Primordial</strong><span><img src="systems/codex-rpg-foundry/assets/icons/codex/status-mana.svg" alt=""><b>{{mana.available}}/{{mana.max}}</b> Mana</span>{{#if mana.held}}<small>{{mana.held}} comprometida</small>{{/if}}<small>Recuperação pelo turno de combate</small></div>
       </div>
       {{/if}}
-      {{#if @root.codex.activeMagicSkills.length}}<section class="codex-active-techniques codex-magic-techniques"><div class="codex-block-title"><h3>Perícias ativas</h3><small>{{@root.codex.activeMagicSkills.length}}</small></div><div class="codex-session-skill-list">{{#each @root.codex.activeMagicSkills}}<div class="codex-session-skill {{#if bloodTransfusion}}codex-armed-skill{{/if}}">{{#if bloodTransfusion}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>Transfusão Sanguinária</strong><small>Racial · 1 Coragem</small></span></button><button type="button" class="codex-arm-marker" data-action="bloodTransfusion" data-expected="{{@root.codex.magicMemory.blood.marks}}" {{#unless @root.codex.magicMemory.blood.canTransfuse}}disabled{{/unless}} aria-label="Ativar Transfusão Sanguinária" title="{{@root.codex.magicMemory.blood.reason}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""></button>{{else}}{{#if magicTechnique}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" aria-pressed="{{#if magicArmed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong></span></button>{{else}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>Manual</small></span></button>{{/if}}{{/if}}</div>{{/each}}</div></section>{{/if}}
+      {{#if @root.codex.activeMagicSkills.length}}<section class="codex-active-techniques codex-magic-techniques"><div class="codex-block-title"><h3>Perícias ativas</h3><small>{{@root.codex.activeMagicSkills.length}}</small></div><div class="codex-session-skill-list">{{#each @root.codex.activeMagicSkills}}<div class="codex-session-skill {{#if bloodTransfusion}}codex-armed-skill{{/if}}">{{#if bloodTransfusion}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>Transfusão Sanguinária</strong><small>Racial · 1 Coragem</small></span></button><button type="button" class="codex-arm-marker" data-action="bloodTransfusion" data-expected="{{@root.codex.magicMemory.blood.marks}}" {{#unless @root.codex.magicMemory.blood.canTransfuse}}disabled{{/unless}} aria-label="Ativar Transfusão Sanguinária" title="{{@root.codex.magicMemory.blood.reason}}"><img src="systems/codex-rpg-foundry/assets/icons/codex/status-coragem.svg" alt=""></button><button type="button" class="codex-blood-mark-shortcut" data-action="resourceDetails" data-vital="blood" aria-expanded="false" aria-haspopup="dialog" aria-controls="{{@root.codex.appId}}-vital-blood" aria-label="Gerenciar Marcas de Sangue" title="Gerenciar Marcas de Sangue"><img src="systems/codex-rpg-foundry/assets/icons/codex/elemento-sangue.svg" alt=""><b>{{@root.codex.magicMemory.blood.marks}}</b></button>{{else}}{{#if magicTechnique}}<button type="button" data-action="prepareMagicSkill" data-id="{{id}}" aria-pressed="{{#if magicArmed}}true{{else}}false{{/if}}" {{#unless enabled}}disabled{{/unless}}><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong></span></button>{{else}}<button type="button" data-action="consultOwnedSkill" data-id="{{id}}"><img src="{{icon}}" alt=""><span class="codex-session-skill-label"><strong>{{shortName}}</strong><small>Manual</small></span></button>{{/if}}{{/if}}</div>{{/each}}</div></section>{{/if}}
       {{#if hasDomain}}
       <div class="codex-magic-active-strip" aria-label="Elementos habilitados para conjurar">
         {{#each active}}<button type="button" class="codex-magic-chip" data-action="prepareElement" data-element="{{id}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" {{#unless @root.codex.canCast}}disabled{{/unless}}><img src="{{icon}}" alt=""><span>{{label}}</span></button>{{/each}}
       </div>
       {{/if}}
-      {{#if blood.visible}}<section class="codex-blood-reserve" aria-label="Reserva compartilhada de Sangue"><div class="codex-blood-head"><strong>Marcas de Sangue</strong><div class="codex-blood-counter"><button type="button" data-action="bloodMarks" data-delta="-1" data-expected="{{blood.marks}}" {{#unless blood.canRemove}}disabled{{/unless}} aria-label="Consumir ou corrigir uma marca" title="Consumir ou corrigir 1 marca com o Narrador">−</button><output aria-label="Marcas de Sangue disponíveis">{{blood.marks}}</output><button type="button" data-action="bloodMarks" data-delta="1" data-expected="{{blood.marks}}" {{#unless blood.canAdd}}disabled{{/unless}} aria-label="Registrar uma marca de sangue inimigo" title="Registrar 1 Vida inimiga perdida por dano convencional">+</button></div></div><small>Uma marca por Vida inimiga efetivamente perdida por dano convencional. Dano direto de Hemomancia não gera marcas.</small>{{#if blood.racial}}<small><strong>Transfusão Sanguinária:</strong> 1 Coragem + 3 marcas → +1 Vida.</small>{{/if}}</section>{{/if}}
+
+      {{#if blood.visible}}{{#unless blood.racial}}<button type="button" class="codex-blood-mark-shortcut" data-action="resourceDetails" data-vital="blood" aria-expanded="false" aria-haspopup="dialog" aria-controls="{{@root.codex.appId}}-vital-blood" aria-label="Gerenciar Marcas de Sangue" title="Gerenciar Marcas de Sangue"><img src="systems/codex-rpg-foundry/assets/icons/codex/elemento-sangue.svg" alt=""><b>{{@root.codex.magicMemory.blood.marks}}</b></button>{{/unless}}{{/if}}
       {{#each protocols}}<details data-sync="magic-protocol-{{id}}" class="codex-magic-record">
         <summary>{{label}}</summary><p>{{note}}</p>
         <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
@@ -425,7 +431,7 @@
          <div class="codex-magic-preparation"><div><small>Tempo total · espera</small><strong>{{totalTurns}} turno(s) · {{turns}} espera</strong></div><div><small>Acelerar com Mana</small><div class="codex-magic-counter"><button type="button" data-action="stepMagicMana" data-delta="-1" aria-label="Reduzir Mana de aceleração" {{#unless primordial}}disabled{{/unless}}>−</button><output>{{primordial}}</output><button type="button" data-action="stepMagicMana" data-delta="1" aria-label="Aumentar Mana de aceleração" {{#unless canAccelerate}}disabled{{/unless}}>+</button></div></div></div>
          {{#if courage}}<small>{{courage}} {{@root.codex.resourceName}} prevista(s)</small>{{/if}}
          {{#each errors}}<p class="codex-error">{{this}}</p>{{/each}}
-         <button type="button" data-action="showRoll">Abrir rolador</button>
+         <button type="button" data-action="showRoll">Abrir rolagem</button>
        </section>
        {{/with}}
   </div>
@@ -441,9 +447,9 @@
     </section>
   <div class="codex-roll-surface" aria-label="Rolagem Codex" hidden>
     <div class="codex-roll-popup-bar">
-      <div class="codex-roll-fixed-title"><span class="codex-roller-emblem" aria-hidden="true"></span>Rolador rúnico</div>
+      <div class="codex-roll-fixed-title"><span class="codex-roller-emblem" aria-hidden="true"></span>Rolagem</div>
       {{#if codex.hasPending}}{{#unless codex.pending.publishing}}{{#if codex.isOwner}}<button type="button" class="codex-discard-shortcut" data-action="discardRoll" title="Descartar a rolagem inteira">Descartar</button>{{/if}}{{/unless}}{{/if}}
-      <button type="button" data-action="closeRoll" aria-label="Minimizar rolador" title="Minimizar rolador"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+      <button type="button" data-action="closeRoll" aria-label="Minimizar rolagem" title="Minimizar rolagem"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
     </div>
   {{#if codex.preparing}}
     <section class="codex-block codex-roll-prep" aria-label="Preparação da rolagem">
@@ -627,7 +633,7 @@
             {{#if this.canShortcut}}{{#if @root.codex.isOwner}}
               <button type="button" data-action="attackShortcut" data-id="{{this.id}}" data-enabled="{{#if this.hasShortcut}}false{{else}}true{{/if}}">{{#if this.hasShortcut}}Remover atalho{{else}}Criar atalho de ataque{{/if}}</button>
             {{/if}}{{/if}}
-            {{#if this.isFocus}}<div class="codex-focus-inventory"><strong>Mana Elemental · {{this.focus.available}}/{{this.focus.max}}</strong>{{#if this.focus.held}}<small>{{this.focus.held}} em concentração</small>{{/if}}<small>Elemento: {{this.element}} · fonte independente do suporte.</small></div>{{else}}
+            {{#if this.isFocus}}<div class="codex-focus-inventory"><strong>Mana Elemental · {{this.focus.available}}/{{this.focus.max}}</strong>{{#if this.focus.held}}<small>{{this.focus.held}} em concentração</small>{{/if}}<small>Elemento: {{this.element}} · fonte independente do suporte.</small>{{#if @root.codex.isGM}}<button type="button" data-action="recoverFocus" data-id="{{this.id}}" data-expected="{{this.focus.available}}" {{#unless this.focus.recoverable}}disabled{{/unless}} {{#unless @root.codex.canRecoverFocus}}disabled{{/unless}} title="Registrar uma carga após o intervalo válido, fora do combate">+1 Mana Elemental</button><small>Em combate, a recuperação é automática por rodada. Pedra da Alma, foco quebrado e Mana comprometida não recarregam por este comando.</small>{{/if}}</div>{{else}}
             <label>Integridade<input type="number" min="0" value="{{this.integrity.value}}" data-item-field="integrity.value" data-id="{{this.id}}"></label>
             <label>Integridade máxima<input type="number" min="0" value="{{this.integrity.max}}" data-item-field="integrity.max" data-id="{{this.id}}"></label>
             {{#if this.projectiles}}
@@ -711,5 +717,5 @@
     </div>
   </div>
   </div>
-  <div class="codex-roll-dock">{{#unless codex.editing}}{{#if codex.isOwner}}<button type="button" class="codex-roll-launcher" data-action="showRoll" {{#unless codex.hasPending}}{{#unless codex.preparing}}disabled{{/unless}}{{/unless}}><span class="codex-roller-emblem" aria-hidden="true"></span><span><strong>Rolador</strong><small>{{#if codex.hasPending}}Retomar rolagem{{else}}{{#if codex.preparing}}{{codex.prepare.poolCount}} dados · {{codex.prepare.courageReserved}} {{codex.resourceName}} previstos{{else}}Selecione Aptidões{{/if}}{{/if}}</small></span></button>{{/if}}{{/unless}}<button type="button" class="codex-scroll-top" data-action="scrollSheetTop" aria-label="Voltar ao topo da ficha" title="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Topo</span></button></div>
+  <div class="codex-roll-dock">{{#unless codex.editing}}{{#if codex.isOwner}}<button type="button" class="codex-roll-launcher" data-action="showRoll" aria-label="Abrir rolagem" title="{{#if codex.hasPending}}Retomar rolagem{{else}}{{#if codex.preparing}}{{codex.prepare.poolCount}} dados · {{codex.prepare.courageReserved}} {{codex.resourceName}} previstos{{else}}Selecione Aptidões{{/if}}{{/if}}" {{#unless codex.hasPending}}{{#unless codex.preparing}}disabled{{/unless}}{{/unless}}><span class="codex-roller-emblem" aria-hidden="true"></span></button>{{/if}}{{/unless}}<button type="button" class="codex-scroll-top" data-action="scrollSheetTop" aria-label="Voltar ao topo da ficha" title="Voltar ao topo"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span>Topo</span></button></div>
 </section>

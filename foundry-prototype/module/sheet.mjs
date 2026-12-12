@@ -97,7 +97,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  async sessionTab(_event,target){
   const pane=target.dataset.sessionTab;
   if(!["spells","skills"].includes(pane)||attributesOnly(this.actor.system))return;
-  this._sessionPane=pane;await this._selectSheetPage("play");this._showSheetState(this.element);
+  this._selectResource();this._sessionPane=pane;await this._selectSheetPage("play");this._showSheetState(this.element);
  },
  async openMarket(){const {openCodexMarket}=await import("./market-window.mjs");return openCodexMarket(this.actor);},
  prepareElement(_event,target){
@@ -189,7 +189,9 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  toggleEquip:CodexCharacterSheet.toggleEquip,adjustIntegrity:CodexCharacterSheet.adjustIntegrity,
  removeEquipment:CodexCharacterSheet.removeEquipment,addCatalogEquipment:CodexCharacterSheet.addCatalogEquipment,
  editPortrait:CodexCharacterSheet.editPortrait,adjustPavor:CodexCharacterSheet.adjustPavor
- ,rest(_event,target){return this._request({action:'rest',kind:target.dataset.kind});},transform:CodexCharacterSheet.transform
+ ,rest(_event,target){return this._request({action:'rest',kind:target.dataset.kind});},
+  recoverFocus(_event,target){if(!game.user.isGM||this._editing||this._pending||this._busy)return;return this._request({action:"recoverFocus",itemId:target.dataset.id,expected:Number(target.dataset.expected)});},
+  transform:CodexCharacterSheet.transform
  ,buyEquipment:CodexCharacterSheet.buyEquipment,
  grantVT(_event,target){
   const group=target.closest("[data-vt-grant]");
@@ -341,7 +343,8 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
    level:s.level,life:Math.min(s.life.value,lifeMax(s)),lifeMax:lifeMax(s),medical:s.life.medical,
    healthBands:healthBands(s),showHealthStatus:healthByLife(s,s.life.value).label!=="Saudável",health:healthByLife(s,s.life.value),healthActionCost:healthCost(actor,healthByLife(s,s.life.value)),companion,castingPending:castingPending?{...castingPending,
     elapsed:castingProgress(castingPending,castingCombat),manualClock:castingPending.modern&&!castingUsesCombat(castingPending,castingCombat)}:null,magicMemory:!attributesOnly?magicMemory(s,{editable:canPrepare,options:this._opts,scene:canvas.scene,actor}):null,resourceName,
-   inCombat:!!game.combat?.started,
+   inCombat:!!game.combat?.started,canRest:canPrepare&&actor.type==="character"&&!this._busy,
+   canRecoverFocus:canPrepare&&game.user.isGM&&!game.combat?.started&&!this._busy,
    sangramento:s.status?.sangramento,envenenado:s.status?.envenenado,
    courage:s.courage,courageMax:maxCourage(s.level),de:defense.de,deCalculation:defense.calculation,deCondition:defense.condition,armorCard,
    armorWeight:armorWeightLabel(actor),capacity:load.capacity,loadUsed:formatLoad(load.used),
@@ -1009,6 +1012,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
     this._draft=draft();this._opts={...defaults(),de:this._opts.de,situation:this._opts.situation};this._rollOpen=false;
    }
    if(request.action==='transform'){this._draft=draft();this._opts={...defaults(),de:this._opts.de};}
+   if(response?.rest)ui.notifications.info(response.rest);
    if(request.action==="start"&&response?.started){
     this._draft=draft();
     this._opts=defaults();
