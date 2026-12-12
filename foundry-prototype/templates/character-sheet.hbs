@@ -386,6 +386,7 @@
         <summary>{{label}}</summary><p>{{note}}</p>
         <button type="button" data-action="consultOwnedSkill" data-id="{{id}}">Consultar procedimento</button>
       </details>{{/each}}
+      <section data-concentration-panel tabindex="-1" aria-label="Concentrações"><div class="codex-block-title"><h3>Concentrações</h3></div>
       {{#each records}}
         <div class="codex-magic-record" data-concentration-id="{{id}}" tabindex="-1"><strong>{{name}}</strong><span>{{#if sustained}}Sustentado{{else}}Aguardando efetivação{{/if}}</span>{{#if integrityMax}}<span>Integridade {{integrity}}/{{integrityMax}}</span>{{/if}}
           {{#if primordial}}<span>{{primordial}} Mana Primordial comprometida</span>{{/if}}
@@ -393,7 +394,8 @@
           {{#if effects}}<small>{{effects}}</small>{{/if}}
           {{#if sustained}}{{#if @root.codex.isGM}}{{#if mapMarker}}<button type="button" data-action="mapConcentration" data-id="{{id}}">Posicionar no mapa</button>{{/if}}{{#if integrity}}<button type="button" data-action="wearConcentration" data-id="{{id}}" data-expected="{{integrity}}" {{#if @root.codex.hasPending}}disabled{{/if}}>−1 Integridade</button>{{/if}}<button type="button" data-action="endConcentration" data-id="{{id}}">Interromper sustentação</button>{{/if}}{{/if}}
         </div>
-      {{/each}}
+      {{else}}<p class="codex-tip">Nenhuma concentração ativa.</p>{{/each}}
+      </section>
       {{#unless visible}}{{#unless @root.codex.activeMagicSkills.length}}<p class="codex-tip">Nenhuma técnica elemental habilitada nesta ficha.</p>{{/unless}}{{/unless}}
     </section>
   {{/with}}
@@ -420,7 +422,7 @@
          {{#if components.length}}<div class="codex-magic-tags" aria-label="Manifestações escolhidas">
            {{#each components}}<button type="button" class="codex-magic-tag" data-action="removeManifestation" data-index="{{@index}}" aria-label="Remover {{name}}">{{name}} · {{level}} <span aria-hidden="true">×</span></button>{{/each}}
          </div>{{/if}}
-         <div class="codex-magic-actions"><button type="button" data-action="mapSpellArea">Área da composição no mapa</button>{{#if shield}}<small>O escudo conserva os efeitos das manifestações incorporadas, independentemente da área. A área não concede efeitos ou dano adicionais.</small>{{/if}}
+         <div class="codex-magic-actions"><button type="button" data-action="showConcentrations">Concentrações</button><button type="button" data-action="mapSpellArea">Área da composição no mapa</button>{{#if shield}}<small>O escudo conserva os efeitos das manifestações incorporadas, independentemente da área. A área não concede efeitos ou dano adicionais.</small>{{/if}}
            {{#unless shield}}<label class="codex-check"><input type="checkbox" data-magic-offense {{#if offensive}}checked{{/if}}> Ataque contra alvo</label>{{/unless}}
            {{#unless shield}}{{#unless invocation}}<label class="codex-check"><input type="checkbox" data-roll-option="magicConcentrate" {{#if sustaining}}checked{{/if}}> Sustentar por concentração</label>{{/unless}}{{/unless}}
          </div>

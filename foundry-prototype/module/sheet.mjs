@@ -124,6 +124,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
  resolveCast(_event,target){return this._request({action:"resolveCast",id:target.dataset.id,cancel:target.dataset.cancel==="true",sceneTime:target.dataset.sceneTime==="true",advance:target.dataset.advance==="true"});},
  endConcentration(_event,target){return this._request({action:"endConcentration",id:target.dataset.id});},
  wearConcentration(_event,target){if(!game.user.isGM||this._pending||this._busy)return;return this._request({action:"wearConcentration",id:target.dataset.id,expected:Number(target.dataset.expected)});},
+ async showConcentrations(){await this.openMapConcentration();},
  async mapSpellArea(_event,target){try{const view=composerView(this.actor,this._opts,canvas.scene);const name=target.dataset.id?view.catalog.find(r=>r.id===target.dataset.id)?.name:view.components.map(r=>r.name).join(" + ")||view.selectedLabel;if(!name)return;await placeSpellArea(this.actor,name);}catch(error){ui.notifications.warn(error.message);}},
  mapWeaponRange(_event,target){try{toggleWeaponRange(this.actor,this.actor.items.get(target.dataset.id));}catch(error){ui.notifications.warn(error.message);}},
  async mapConcentration(_event,target){try{await placeConcentrationMarker(this.actor,target.dataset.id);}catch(error){ui.notifications.warn(error.message);}},
@@ -291,7 +292,7 @@ export class CodexCharacterSheet extends foundry.applications.api.HandlebarsAppl
   this._inventoryPage="bag";
   this._scrollPositions=new Map();
  }
- async openMapConcentration(id){this._sessionPane="spells";await this._selectSheetPage("play");this._showSheetState(this.element);const row=[...this.element.querySelectorAll("[data-concentration-id]")].find(e=>e.dataset.concentrationId===id);row?.scrollIntoView({block:"center"});row?.focus({preventScroll:true});}
+ async openMapConcentration(id){this._sessionPane="spells";await this._selectSheetPage("play");this._showSheetState(this.element);const row=id?[...this.element.querySelectorAll("[data-concentration-id]")].find(e=>e.dataset.concentrationId===id):this.element.querySelector("[data-concentration-panel]");row?.scrollIntoView({block:"center"});row?.focus({preventScroll:true});}
  get title(){return [actorKinds[this.actor?.type],this.actor?.name].filter(Boolean).join(" · ")||super.title;}
  async _prepareContext(options){
   const ctx=await super._prepareContext(options),actor=this.actor,s=actor.system,d=this._draft,monster=!!s.monsterRules,animal=!!s.animalRules,attributesOnly=monster||animal||s.transformation?.kind==='animal',ledger=xpLedger(s),

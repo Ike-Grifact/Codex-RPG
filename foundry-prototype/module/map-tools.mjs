@@ -1,6 +1,5 @@
 /* Ferramentas de mapa para Foundry v14. Geometria consultiva, sem resolução automática. */
 import {effectiveWeaponRange} from "./equipment-logic.mjs";
-import {escapeHTML} from "./roll-engine.mjs";
 const NS="codex-rpg-foundry";
 const flag=doc=>doc?.getFlag?.(NS,"concentrationMarker");
 const recordFor=(actor,id)=>(actor?.system?.concentrations??[]).find(r=>r.id===id&&r.state==="active"&&(r.skill==="escudo-arcano"||r.skill==="invocacao-elemental"));
@@ -82,9 +81,6 @@ export async function openConcentrationMarker(document){
  if(!record){ui.notifications.warn("Concentração encerrada.");return true;}
  await actor.sheet.render({force:true});
  await actor.sheet.openMapConcentration?.(record.id);
- if(record.skill==="invocacao-elemental"){
-  await foundry.applications.api.DialogV2.confirm({window:{title:"Invocação · "+actor.name},content:'<p><strong>Integridade '+escapeHTML(String(record.integrity??"—"))+'/'+escapeHTML(String(record.integrityMax??"—"))+'</strong></p><p>'+escapeHTML(record.effects||"")+'</p><p>Sem Vida ou DE próprias. O registro e o desgaste ficam na concentração do conjurador. Aptidões herdadas e ações próprias ainda são resolvidas pelo Narrador.</p>',yes:{label:"Voltar à ficha"},no:{label:"Fechar"},rejectClose:false});
- }
  return true;
 }
 async function cleanMarkers(actor){
