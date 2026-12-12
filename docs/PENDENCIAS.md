@@ -487,3 +487,42 @@ Pendências operacionais: validação visual, comparador de ataques e aplicaçã
 
 
 11/12/2026 — Auditoria criador: conferir divergências documentais restantes de Escudo Bumerangue (custo de características no crítico versus declaração bruta), requisitos de Maestria em Escudos (Força/Proteção no verbete e código; recuperar decisão de introdução), e nomenclatura residual de Pavor/Temor. Escudo Refletor e Sacrifício Heroico permanecem resolução manual do dano recebido enquanto não houver procedimento integrado validado; Mudança Elemental mantém duração positiva E−T e unidade temporal não definida. Não inventar custos nem homologar automações com base apenas em testes estáticos. Inspetor apresentou interceptação intermitente no Chromium; novo diagnóstico não equivale a correção visual homologada.
+
+
+## 12/12/2026 — Revisão autoral elemental e Druídica
+Fonte: conversa de revisão do autor. DEFINIDO (efeitos); procedimentos ainda em revisão abaixo. Substitui tabelas anteriores dos elementos afetados e transformação Druídica anterior.
+### trevas
+- Nv. 1 Penumbra: −1A na próxima ação ou ataque do alvo; não é Desvantagem.
+- Nv. 2 Assombrar: Converte 1E do atacante em 1T.
+- Nv. 3 Amplificação Sinistra: +1T antes da DE.
+- Nv. 4 Divisão das Sombras: +2T e dois alvos; substitui Amplificação Sinistra.
+- Nv. 5 Aflição: Eleva Influência em vez de Inteligência na conjuração; reduz um Atributo do alvo em E−T Graus positivos por uma rodada.
+Todas as manifestações ofensivas de Trevas causam também dano normal no acerto. Divisão das Sombras: uma rolagem contra a DE individual de até dois alvos; dano integral antes das proteções de cada um; não somar DEs nem duplicar Temor transferido. Ocultação pertence à Furtividade mágica: Escudo Arcano em área com Penumbra obscurece a visão, permitindo ocultar-se mediante teste de Furtividade, sem sucesso automático. Aflição afeta Atributos, não Práticas nem Conhecimentos. Sagrado e Trevas não se misturam. Em revisão: duração e aplicação de Assombrar, área do escudo e procedimento de Furtividade mágica.
+
+### terra
+- Nv. 1 Manipulação Sísmica: Move rochas, modifica terreno, desloca 1 m em qualquer direção ou arremessa uma rocha Média.
+- Nv. 2 Prender: Restringe movimento pelo terreno.
+- Nv. 2 Derrubar: Aplica Caído.
+- Nv. 2 Cravar: Aplica Cravar.
+- Nv. 2 Deslocar: Desloca pelo terreno.
+- Nv. 2 Ruptura: E+T como dano à Integridade, sem ignorar armadura.
+- Nv. 2 Moldar: Sustenta estrutura de 1 m de altura e 40 cm de largura e comprimento; divide em partes, cria pilares, cobertura, escalada, projeção ou enterra.
+- Nv. 3 Sentido Sísmico: Detecta vibrações em 18 × 18 m.
+Estruturas podem ser divididas para escalada, projeção, cobertura, pilares ou enterro; permitem agachar-se atrás delas. Prender e Enraizar seguem Integridade de controles e libertação simultânea. Sair de buracos segue recuperação de movimento de Caído. Sentido Sísmico busca furtivos convencionais por vibrações sem rerrolagem; não garante detectar ocultação de outro elemento. Em revisão: unidade de 40 (interpretada como cm), Integridade, divisão e quantidade de estruturas, distância do Deslocar Nv. 2 e detecção.
+
+### sagrado
+- Nv. 1 Apaziguar Temor: +1A na próxima rolagem do beneficiado.
+- Nv. 2 Conversão Sagrada: Converte 1T em 1E de um aliado próximo ao atacar um inimigo próximo dele, ou de um aliado próximo do conjurador.
+- Nv. 3 Bênção: Eleva Influência em vez de Inteligência na conjuração; custa 1 Coragem, recupera Coragem e eleva um Atributo nas rolagens, sem alterar DE ou Vida.
+Bênção: supere a DE do aliado; eleve um Atributo em E−T Graus positivos por uma rodada, exclusivamente nas rolagens. Não recalcula Vida, DE ou outros valores derivados. Pague 1 Coragem do conjurador; quantidade de Coragem recuperada permanece em revisão. Conversão Sagrada: alcance de proximidade, janela de aplicação e repetição em revisão. Sagrado + Veneno e proteção contra Sangue conservam as regras próprias.
+
+### sangue
+- Nv. 1 Seta de Sangue: Causa dano à Integridade da armadura; se o alvo estiver Sangrando, impede recuperação de Mana Primordial por uma rodada.
+- Nv. 2 Explosão de Coágulos: Em um alvo Sangrando, causa dano à Integridade e à Vida pelo sangue escorrido.
+- Nv. 3 Hemorragia Traumática: Causa Trauma e dano direto à Vida de alvo Sangrando.
+- Nv. 4 Fio de Sangue: Eleva Influência em vez de Inteligência na conjuração; controla fisicamente criatura Sangrando, forçando uma rolagem escolhida, por uma rodada.
+Hemomancia é benefício passivo do domínio de Sangue: converte marcas de Sangue em Mana Primordial ou elemental. A referência vigente de conversão é 3 marcas para 1 Mana; parâmetros para Mana elemental em revisão. Preserve geração e limites de marcas da regra vigente. Pedra da Alma é foco de Sangue e Psique sem recarga natural. Trauma segue perda efetiva de Vida e tratamento de Medicina. Em revisão: distribuição exata de dano de Explosão de Coágulos, escala de dano direto de Hemorragia Traumática, proteção de Sangue, custos e resolução de Fio de Sangue.
+Ar: Levanta um corpo Médio; cada E excedente sobre T aumenta a altura em metros. Acima de 4 m, o alvo pode testar para reduzir dano de queda. Base e procedimento exatos em revisão. Água: Cortar aplica Sangrando; Derrubar aplica a propriedade correspondente. Psique Nv. 2 usa Influência. Fogo e Veneno conservados.
+Druídica (1 XP, Domínio Mágico + Terra): Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos distintos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.
+Maestria Druídica (1 XP, Druídica + INT 6 + Astronomia 2): Gigante: 2 Manas Primordiais sustentadas + 1 Coragem + 3 cargas de foco Grande de Terra. Eleva dois Atributos distintos em 4 Graus cada, modifica dados, Vida e DE; combina até 3 Atributos em ações físicas. Corpo é fonte elemental natural para conjuração até Nv. 2 de elementos dominados, sem foco nem custo-base de ausência de fonte; preserve custos próprios, inclusive Psique. Sem armadura física; qualquer Temor residual encerra a forma após a ação.
+Em revisão: elevação extraordinária/d20, Vida temporária sucessiva, peso natural, procedimentos e automação completa de efeitos, interpretação de 40 como cm, nomes editoriais Manipulação Sísmica/Moldar, escala de conversão elemental e altura da elevação de Ar. Não alterar custos e regras de Veneno. Implementação desta etapa: catálogo e seletor, Influência, custo de Bênção e níveis de Trevas; efeitos específicos e transformação em sessão ainda manuais. Sem validação renderizada ou merge.

@@ -345,13 +345,13 @@ const SKILLS=[
  [
   "terra",
   "Perícia em Elemento Terra",
-  "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Prender ou Derrubar; Nv. 2 Cravar, Deslocar ou Ruptura; Nv. 3 Sentido Sísmico (18 × 18 m). Resolução específica em revisão; consulte o verbete.",
+  "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Manipulação Sísmica; 2 Prender, Derrubar, Cravar, Deslocar, Ruptura ou Moldar; 3 Sentido Sísmico.",
   1
  ],
  [
   "sagrado",
   "Perícia em Elemento Sagrado",
-  "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
+  "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 Apaziguar Temor; 2 Conversão Sagrada; 3 Bênção (Influência; 1 Coragem; elevação só nas rolagens e recuperação de Coragem).",
   2
  ],
  [
@@ -363,13 +363,13 @@ const SKILLS=[
  [
   "sangue",
   "Perícia em Elemento Sangue",
-  "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
+  "2 XP; Disciplina 2 + Inteligência 2. Hemomancia passiva: marcas em Mana Primordial ou elemental. Nv. 1 Seta de Sangue; 2 Explosão de Coágulos; 3 Hemorragia Traumática; 4 Fio de Sangue (Influência).",
   2
  ],
  [
   "trevas",
   "Perícia em Elemento Trevas",
-  "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
+  "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Penumbra; 2 Assombrar; 3 Amplificação Sinistra; 4 Divisão das Sombras; 5 Aflição (Influência). Ocultação exige Furtividade mágica. Dano normal nos acertos ofensivos.",
   3
  ],
  [
@@ -694,9 +694,10 @@ const SKILLS=[
  [
   "pericia-druidica",
   "Perícia Druídica",
-  "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+  "Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos distintos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.",
   1
  ],
+ ["maestria-druidica","Maestria Druídica","Gigante: 2 Manas Primordiais sustentadas + 1 Coragem + 3 cargas de foco Grande de Terra. Eleva dois Atributos distintos em 4 Graus cada, modifica dados, Vida e DE; combina até 3 Atributos em ações físicas. Corpo é fonte elemental natural para conjuração até Nv. 2 de elementos dominados, sem foco nem custo-base de ausência de fonte; preserve custos próprios, inclusive Psique. Sem armadura física; qualquer Temor residual encerra a forma após a ação.",1],
  [
   "sentido-elemental",
   "Sentido Elemental",
@@ -768,6 +769,7 @@ const SKILL_AFFINITY={
  "domar-criatura-grande":["attr:influencia","attr:inteligencia","practice:apresentacao"],
  "domar-criatura-pequena": ["attr:influencia","attr:inteligencia"],
  "pericia-druidica": ["practice:armas_conjuracao","attr:inteligencia","practice:artesao"],
+ "maestria-druidica":["attr:inteligencia","know:astronomia"],
  "transformacao-elemental": ["practice:armas_conjuracao","attr:inteligencia","practice:artesao"],
  "combate": [
   "practice:armas_conjuracao"
@@ -825,27 +827,14 @@ const SKILL_AFFINITY={
   "practice:armas_conjuracao",
   "attr:inteligencia"
  ],
- "terra": [
-  "practice:armas_conjuracao",
-  "attr:inteligencia",
-  "know:engenharia"
- ],
- "sagrado": [
-  "practice:armas_conjuracao",
-  "attr:inteligencia",
-  "know:medicina"
- ],
+ "terra": ["Move rochas, modifica terreno, desloca 1 m em qualquer direção ou arremessa uma rocha Média.","Restringe movimento pelo terreno.","Aplica Caído.","Aplica Cravar.","Desloca pelo terreno.","E+T como dano à Integridade, sem ignorar armadura.","Sustenta estrutura de 1 m de altura e 40 cm de largura e comprimento; divide em partes, cria pilares, cobertura, escalada, projeção ou enterra.","Detecta vibrações em 18 × 18 m."],
+ "sagrado": ["+1A na próxima rolagem do beneficiado.","Converte 1T em 1E de um aliado próximo ao atacar um inimigo próximo dele, ou de um aliado próximo do conjurador.","Eleva Influência em vez de Inteligência na conjuração; custa 1 Coragem, recupera Coragem e eleva um Atributo nas rolagens, sem alterar DE ou Vida."],
  "veneno": [
   "practice:armas_conjuracao",
   "know:alquimia"
  ],
- "sangue": [
-  "practice:armas_conjuracao",
-  "know:medicina"
- ],
- "trevas": [
-  "practice:armas_conjuracao"
- ],
+ "sangue": ["Causa dano à Integridade da armadura; se o alvo estiver Sangrando, impede recuperação de Mana Primordial por uma rodada.","Em um alvo Sangrando, causa dano à Integridade e à Vida pelo sangue escorrido.","Causa Trauma e dano direto à Vida de alvo Sangrando.","Eleva Influência em vez de Inteligência na conjuração; controla fisicamente criatura Sangrando, forçando uma rolagem escolhida, por uma rodada."],
+ "trevas": ["−1A na próxima ação ou ataque do alvo; não é Desvantagem.","Converte 1E do atacante em 1T.","+1T antes da DE.","+2T e dois alvos; substitui Amplificação Sinistra.","Eleva Influência em vez de Inteligência na conjuração; reduz um Atributo do alvo em E−T Graus positivos por uma rodada."],
  "criar-veneno": [
   "know:alquimia",
   "know:medicina"
@@ -1067,7 +1056,7 @@ const SKILL_BRANCHES=[
   ["improviso","sentido-elemental","transformacao-elemental","mudanca-elemental"],
   ["criar-item-foco-magia","improviso","cancelar-magia","desencantar","espelho-magico"],
  ["criar-item-foco-magia","domar-criatura-pequena","invocacao-elemental"],
- ["criar-item-foco-magia","terra","pericia-druidica"],
+ ["criar-item-foco-magia","terra","pericia-druidica","maestria-druidica"],
  ["criar-item-foco-magia","terra","transformacao-elemental"],
  [
   "armas",
@@ -1201,6 +1190,7 @@ const SKILL_PERMALINKS={
  "domar-criatura-grande":"domar-criatura-grande",
  "domar-criatura-pequena": "domar-criatura-pequena",
  "pericia-druidica": "pericia-druidica",
+ "maestria-druidica":"maestria-druidica",
  "transformacao-elemental": "transformacao-elemental",
  "combate": "combate",
  "armas": "armas-1",
@@ -1345,6 +1335,7 @@ const CARD_REQUIREMENTS={
  "domar-criatura-grande":"Influência 4 + Apresentação 2 + Inteligência 1 + Domar Criatura Pequena + Domar Criatura Média",
  "domar-criatura-pequena": "Influência 2 + Inteligência 1",
  "pericia-druidica": "Domínio Mágico + Perícia em Elemento Terra",
+ "maestria-druidica":"Perícia Druídica + Inteligência 6 + Astronomia 2",
  "transformacao-elemental": "Domínio Mágico + ao menos uma Perícia Elemental",
  "criar-item-foco-magia": "Disciplina 1 + Inteligência 1",
  "recuperacao-elemental":"Domínio Mágico + Disciplina 2 + Inteligência 2",
@@ -1439,7 +1430,7 @@ const CARD_EFFECTS={
  "domar-criatura-media":"Uma companheira Média por personagem; ficha própria e +1 Vida ao domador.",
  "domar-criatura-grande":"Uma companheira Grande por personagem; ficha própria e +1 Vida ao domador.",
  "domar-criatura-pequena": "Companheiro Pequeno domesticado presente: +1 Vida máxima ao domador. Por 1 Coragem, atua como auxílio no turno (+1A em combate); serpente pode aplicar Envenenado a alvo em Sangramento, sem dano periódico definido. Possui Vida própria inicial 1.",
- "pericia-druidica": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+ "pericia-druidica": "Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos distintos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.",
  "transformacao-elemental": "1 XP; requer Domínio Mágico e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
  "criar-item-foco-magia": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
  "recuperacao-elemental":"1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",
@@ -1451,11 +1442,11 @@ const CARD_EFFECTS={
  "fogo": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Queimar: alvo único; Nv. 2 Incendiar: 3 × 3 m; Nv. 3 Incinerar: dano ampliado à Integridade, 3 × 3 m; Nv. 4 Derreter: propriedade destrutiva superior, 3 × 3 m. Resolução específica em revisão; consulte o verbete.",
  "agua": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 dano convencional; Nv. 2 Congelar ou Descongelar; Nv. 3 Cortar ou Derrubar; Nv. 4 Perfurar. Resolução específica em revisão; consulte o verbete.",
  "vento": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Disparo de Vácuo: empurrar ou puxar 4 m; Nv. 2 Elevação: corpo Médio até 4 m; Nv. 3 duas rajadas ou controle direcional; Nv. 4 Tornado: movimento circular e vácuo, empurrar ou puxar 8 m. Resolução específica em revisão; consulte o verbete.",
- "terra": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Prender ou Derrubar; Nv. 2 Cravar, Deslocar ou Ruptura; Nv. 3 Sentido Sísmico (18 × 18 m). Resolução específica em revisão; consulte o verbete.",
- "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
+ "terra": "1 XP; Disciplina 1 + Inteligência 1. Nv. 1 Manipulação Sísmica; 2 Prender, Derrubar, Cravar, Deslocar, Ruptura ou Moldar; 3 Sentido Sísmico.",
+ "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 Apaziguar Temor; 2 Conversão Sagrada; 3 Bênção (Influência; 1 Coragem; elevação só nas rolagens e recuperação de Coragem).",
  "veneno": "2 XP; Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Nv. 1 Manipular Veneno; Nv. 2 Modificar Veneno. Conserve Envenenamento-base quando aplicável. Resolução específica em revisão; consulte o verbete.",
- "sangue": "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
- "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
+ "sangue": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia passiva: marcas em Mana Primordial ou elemental. Nv. 1 Seta de Sangue; 2 Explosão de Coágulos; 3 Hemorragia Traumática; 4 Fio de Sangue (Influência).",
+ "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Penumbra; 2 Assombrar; 3 Amplificação Sinistra; 4 Divisão das Sombras; 5 Aflição (Influência). Ocultação exige Furtividade mágica. Dano normal nos acertos ofensivos.",
  "criar-veneno": "Produz venenos; 1 dose por arma e 1 acúmulo por efeito ativado",
  "criar-antidoto": "Fabrica Antídoto; cada dose não diluída remove 1 acúmulo de Envenenamento",
  "transfusao": "Transfere 1 Vida ou aplica Antídoto à distância.",
@@ -1530,16 +1521,16 @@ const CARD_BRIEFS={
  "domar-criatura-media":"1 XP. Influência 3, Apresentação 1, Inteligência 1 e Domar Criatura Pequena.",
  "domar-criatura-grande":"1 XP. Influência 4, Apresentação 2, Inteligência 1, Domar Criatura Pequena e Domar Criatura Média.",
  "domar-criatura-pequena": "1 XP e requisitos Influência 2 e Inteligência 1, sem Apresentação como requisito de compra. Domar consome 1 Coragem; o teste publicado de Influência + Apresentação não foi alterado. Compra não é domesticação.",
- "pericia-druidica": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
+ "pericia-druidica": "Pequena: 1 Mana Primordial sustentada, sem elevar Atributos, +1A em Furtividade, até 2 Atributos; cancela ao receber dano. Média: 1 Mana + 1 Coragem, +2 Graus em um Atributo, +1A em Atletismo, até 2 Atributos; cancela se T>E. Grande: 1 Mana + 1 Coragem + 3 cargas de foco Grande de Terra, +3 Graus em dois Atributos distintos, até 3 Atributos; cancela com Temor residual. Elevações afetam dados, Vida e DE; sem armadura ou conjuração.",
  "transformacao-elemental": "1 XP; requer Domínio Mágico e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
  "criar-item-foco-magia": "Habilita conjuração, domínio de Psique e Mana Primordial.",
  "escudo-arcano": "Barreira sustentada por concentração. Psique: 2 Mana Primordial para resistência física; elementos incorporados aplicam efeitos ao ser atacado.",
  "conjuracao-equilibrada": "Conjuração Refinada substituirá a mudança de peso por alcance ampliado de magias; números e custos ainda não reescritos pelo autor.",
  "improviso": "Adiciona +1 Antecipar e um elemento presente na cena. O elemento ajuda no impacto e afinidades, mas não ativa sua propriedade especial.",
  "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
- "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 converter 1 Temor em 1 Êxito; Nv. 2 Recuperar Coragem; Nv. 3 Bênção (elevar Atributos). Resolução específica em revisão; consulte o verbete.",
- "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Ocultação; Nv. 2 Amplificação Sinistra (+1T); Nv. 3 Divisão das Sombras (+2T e dois alvos); Nv. 4 Aflição. Resolução específica em revisão; consulte o verbete.",
- "sangue": "2 XP inclusive para Luckers de Sangue; Disciplina 2 + Inteligência 2. Nv. 1 Catalisador; Nv. 2 Coagulação; Nv. 3 Hemomancia (5 dano = 1 Vida, 9 = 2; somente alvo Sangrando) ou Colapso (Trauma); Nv. 4 Marionete. 3 marcas podem ser convertidas em 1 Mana Primordial, nunca inversamente. Dano direto não gera marcas. Resolução específica em revisão; consulte o verbete.",
+ "sagrado": "2 XP; Disciplina 2 + Inteligência 2. Nv. 1 Apaziguar Temor; 2 Conversão Sagrada; 3 Bênção (Influência; 1 Coragem; elevação só nas rolagens e recuperação de Coragem).",
+ "trevas": "3 XP; Disciplina 2 + Inteligência 2. Nv. 1 Penumbra; 2 Assombrar; 3 Amplificação Sinistra; 4 Divisão das Sombras; 5 Aflição (Influência). Ocultação exige Furtividade mágica. Dano normal nos acertos ofensivos.",
+ "sangue": "2 XP; Disciplina 2 + Inteligência 2. Hemomancia passiva: marcas em Mana Primordial ou elemental. Nv. 1 Seta de Sangue; 2 Explosão de Coágulos; 3 Hemorragia Traumática; 4 Fio de Sangue (Influência).",
  "veneno": "2 XP; Disciplina 2 + Inteligência 2 + Alquimia 2 + Medicina 2. Nv. 1 Manipular Veneno; Nv. 2 Modificar Veneno. Conserve Envenenamento-base quando aplicável. Resolução específica em revisão; consulte o verbete.",
  "criar-antidoto": "Criado de materiais venenosos coletados. Cada Antídoto criado vale uma dose; remove um acúmulo ao ser ingerido ou aplicado em alvo em Sangramento. Remover dois acúmulos exige duas doses não diluídas; diluição não multiplica eficácia. Pode ser enviado por Transfusão quando seus requisitos f…",
  "criar-veneno": "Não concede conjuração elemental. Usa materiais venenosos coletados para produzir doses não diluídas. 1 dose ingerida = 1 acúmulo. Só UMA dose em cada arma; para aplicar por golpe, o alvo deve estar em Sangramento (estado que ignora armadura, sem causar dano à Vida). Aplicação por magia de Sangue foi autorizada conceitualmente, mas entrega, custos e habilitações permanecem pendentes. Duas adagas envenenadas usadas com Manejo Duplo podem aplicar 2 acúmulos se…",
@@ -1623,7 +1614,8 @@ const CARD_ACTIVATIONS={
  "domar-criatura-media":"1 Coragem + teste de Influência + Apresentação",
  "domar-criatura-grande":"1 Coragem + teste de Influência + Apresentação",
  "domar-criatura-pequena": "1 Coragem + teste de Influência + Apresentação",
- "pericia-druidica": "Pequena: 0 Coragem; Média e Grande: 1 Coragem",
+ "pericia-druidica": "1 Mana sustentada; Coragem e cargas por porte",
+ "maestria-druidica":"2 Mana sustentadas + 1 Coragem + 3 cargas Terra",
  "transformacao-elemental": "1 Coragem. Ambiente favorável: 3 turnos. Duração = E-P (>0); unidade, fontes, DE e amplificação pendentes.",
  "criar-item-foco-magia": "Habilitação passiva; Mana conforme a manifestação",
  "escudo-arcano": "1 Coragem (+ custo por expansão)",
@@ -1913,7 +1905,7 @@ const CODEX_SKILL_ICONS=Object.freeze({
  "maestria-manejo-duplo":"arma-espada","disciplina-avancada":"arma-espada",
  "recuperacao-elemental":"magia-foco","magus":"categoria-elementos","criar-item-foco-magia":"magia-foco","escudo-arcano":"armadura-escudo-arcano",
  "improviso":"magia-circulo","invocacao-elemental":"magia-circulo",
- "pericia-druidica":"categoria-natureza","transformacao-elemental":"magia-transformacao",
+ "pericia-druidica":"categoria-natureza","maestria-druidica":"categoria-natureza","transformacao-elemental":"magia-transformacao",
  "psiquico":"elemento-psiquico","fogo":"elemento-fogo","agua":"elemento-agua","vento":"elemento-ar",
  "terra":"elemento-terra","sagrado":"elemento-sagrado","sangue":"elemento-sangue",
  "trevas":"elemento-trevas","veneno":"elemento-veneno"
@@ -3050,6 +3042,7 @@ function skillReq(id,s=state){
  if(id!=="maestria-armas-fogo"&&WEAPON_MASTERY_TYPES.some(x=>x.id===id)&&!APPROVED_WEAPON_MASTERY_PURCHASE[id])return"Preço definido em 1 XP; requisitos de aquisição ainda PENDENTES. Compra bloqueada até definição dos graus pelo autor.";
  if(racialGrants(s).includes(id))return null;
  const has=x=>ownsSkill(x,s);
+ if(id==="maestria-druidica"&&(!has("pericia-druidica")||Number(s.attributes.inteligencia||0)<6||Number(s.knowledges.astronomia||0)<2))return "Requer Perícia Druídica, Inteligência 6 e Astronomia 2.";
  if(MELEE_MASTERY_IDS.includes(id)&&!WEIGHT_SKILL_IDS.some(has))return "Requer uma Perícia em Armas Leves, Médias ou Pesadas para compra.";
  if(id==="maestria-arremessos"&&!WEIGHT_SKILL_IDS.some(has))return "Requer uma Perícia em Armas do peso.";
 
@@ -3691,11 +3684,11 @@ const MAGIC_MANIFESTATIONS={
  vento:[[1,"Disparo de Vácuo"],[2,"Elevação"],[3,"Rajada Direcionada"],[4,"Tornado"]],
  fogo:[[1,"Queimar"],[2,"Incendiar"],[3,"Incinerar"],[4,"Derreter"]],
  agua:[[1,"Dano convencional"],[2,"Congelar"],[2,"Descongelar"],[3,"Cortar"],[3,"Derrubar"],[4,"Perfurar"]],
- terra:[[1,"Prender"],[1,"Derrubar"],[2,"Cravar"],[2,"Deslocar"],[2,"Ruptura"],[3,"Sentido Sísmico"]],
+ terra:[[1,"Manipulação Sísmica"],[2,"Prender"],[2,"Derrubar"],[2,"Cravar"],[2,"Deslocar"],[2,"Ruptura"],[2,"Moldar"],[3,"Sentido Sísmico"]],
  veneno:[[1,"Manipular"],[2,"Modificar"]],
- sagrado:[[1,"Converter Temor"],[2,"Recuperar Coragem"],[3,"Bênção"]],
- trevas:[[1,"Ocultação"],[2,"Amplificação Sinistra"],[3,"Divisão das Sombras"],[4,"Aflição"]],
- sangue:[[1,"Catalisador"],[2,"Coagulação"],[3,"Hemomancia"],[3,"Colapso Sanguíneo"],[4,"Marionete"]]
+ sagrado:[[1,"Apaziguar Temor"],[2,"Conversão Sagrada"],[3,"Bênção"]],
+ trevas:[[1,"Penumbra"],[2,"Assombrar"],[3,"Amplificação Sinistra"],[4,"Divisão das Sombras"],[5,"Aflição"]],
+ sangue:[[1,"Seta de Sangue"],[2,"Explosão de Coágulos"],[3,"Hemorragia Traumática"],[4,"Fio de Sangue"]]
 };
 // Aplicações transcritas das tabelas de manifestações de livro.html (08/12/2026).
 const MAGIC_MANIFESTATION_EFFECTS={
@@ -3706,7 +3699,7 @@ const MAGIC_MANIFESTATION_EFFECTS={
  ],
  "vento": [
   "Empurrar ou puxar até 4 m.",
-  "Levantar um corpo Médio até 4 m.",
+  "Levanta um corpo Médio; cada E excedente sobre T aumenta a altura em metros. Acima de 4 m, o alvo pode testar para reduzir dano de queda. Base e procedimento exatos em revisão.",
   "Duas rajadas ou uma com controle preciso de direção, como em L.",
   "Manifestação circular e vácuo; empurrar ou puxar até 8 m, sem levantar automaticamente."
  ],
@@ -3720,8 +3713,8 @@ const MAGIC_MANIFESTATION_EFFECTS={
   "Dano convencional.",
   "Congelar para conter ou remover congelamento.",
   "Congelar para conter ou remover congelamento.",
-  "Aplicar a propriedade escolhida.",
-  "Aplicar a propriedade escolhida.",
+  "Cortar aplica Sangrando.",
+  "Derrubar aplica Caído.",
   "Aplicar perfuração."
  ],
  "terra": [
@@ -3823,7 +3816,7 @@ function recoverTurnMana(confirmed,s=state){
 function mentalPsychicComposition(plan=draft){
  return plan.mode==="conjuracao"&&plan.magicComponents?.some(c=>c.element==="psiquico"&&["Mentalismo","Ilusão"].includes(c.name)&&c.level===2);
 }
-function magicCastingAttribute(plan=draft){return mentalPsychicComposition(plan)?"influencia":"inteligencia";}
+function magicCastingAttribute(plan=draft){return (mentalPsychicComposition(plan)||plan.magicComponents?.some(c=>["Aflição","Bênção","Fio de Sangue"].includes(c.name)))?"influencia":"inteligencia";}
 function psychicInfluencePair(first,second,plan=draft){
  return plan.base?.group==="practice"&&plan.base.key==="armas_conjuracao"&&mentalPsychicComposition(plan)&&
  first?.group==="attr"&&second?.group==="attr"&&
@@ -3862,7 +3855,7 @@ function modularMagic(plan=draft){
  const elements=[...new Set([...components.map(c=>c.element),...(shield?[shieldElement]:[]),...(invocation?[invocationElement]:[])].filter(Boolean))],known=magicKnownElements(),errors=[];
  const manifestationLevel=components.reduce((n,c)=>n+Number(c.level||0),0);
  const physicalShield=shield&&elements.includes("psiquico");
- const controlEligible=!shield&&!invocation&&concentrate&&components.some(c=>(c.element==="agua"&&c.name==="Congelar")||(c.element==="terra"&&c.name==="Prender"));
+ const controlEligible=!shield&&!invocation&&concentrate&&components.some(c=>(c.element==="agua"&&c.name==="Congelar")||(c.element==="terra"&&["Prender","Moldar"].includes(c.name)));
  const controlIntegrity=controlEligible&&["pure","hybrid"].includes(plan.magicControlIntegrity)?plan.magicControlIntegrity:"";
  const level=shield?Math.max(1,manifestationLevel):manifestationLevel,elevation=manifestationLevel;
  if(!components.length&&!shield)errors.push("Adicione pelo menos uma manifestação.");
@@ -3918,8 +3911,8 @@ function modularMagic(plan=draft){
  const primordialBonus=Number(primordial>0);
  const magicAnticipateBonus=Number(!!(predominanceBonus||primordialBonus));
  if(spent>manaAvailable())errors.push("Mana Primordial insuficiente: precisa de "+spent+", disponível "+manaAvailable()+". Reduza o investimento ou recupere Mana.");
- const shadow=components.filter(c=>c.element==="trevas"&&[2,3].includes(c.level));
- return {components:components.map(c=>({...c})),primaryElement:shield?null:magicPrimaryElement(components,invocation?invocationElement:plan.magicElement),shield,physicalShield,invocation,concentrate,controlEligible,controlIntegrity,heldPrimordial,heldFoci,concentrationExtra,elevation,elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,shieldLevelRule:2,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,ambientStates,environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,conversion,conversionRows,primordial,spent,focusRows,focusSpent,focusAcceleration,uncovered,courage:Number(elements.length>2)+Number(shield)+Number(invocation),shadowBonus:shadow.length===1?shadow[0].level-1:0,errors};
+ const shadow=components.filter(c=>c.element==="trevas"&&[3,4].includes(c.level));
+ return {components:components.map(c=>({...c})),primaryElement:shield?null:magicPrimaryElement(components,invocation?invocationElement:plan.magicElement),shield,physicalShield,invocation,concentrate,controlEligible,controlIntegrity,heldPrimordial,heldFoci,concentrationExtra,elevation,elements,activeElements:known.map(([id])=>id),castingAttribute:magicCastingAttribute(plan),maxLevel,level,natural,turns,shieldLevelRule:2,racialReduction,accelerationLimit,environment,environmentalRows,predominanceRows,ambientStates,environmentalDelay,environmentalPenalty,predominanceBonus,primordialBonus,magicAnticipateBonus,base,psychicBase,conversion,conversionRows,primordial,spent,focusRows,focusSpent,focusAcceleration,uncovered,courage:Number(elements.length>2)+Number(shield)+Number(invocation)+components.filter(c=>c.element==="sagrado"&&c.name==="Bênção").length,shadowBonus:shadow.length===1?shadow[0].level-2:0,errors};
 }
 function magicPrimordialAccelerationLimit(m=modularMagic()){
  return Math.max(0,Math.min(manaAvailable()-m.base-m.conversion-m.concentrationExtra,m.accelerationLimit-m.focusAcceleration-m.environment));
@@ -4578,7 +4571,7 @@ function prepareEquippedShield(id){
  draft=freshDraft();draft.base={group:"practice",key:"armas_conjuracao"};draft.attribute={group:"attr",key:attribute};draft.mode="armas";draft.shieldRaise=true;draft.de=de;
  sheetPage="play";if(rpgSessionAvailable())rpgRollOpen=false;render();if(!rpgSessionAvailable())revealRollComposer();
 }
-const RPG_MAGIC_ACTIVE=new Set(["encantar-com-elemento","escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
+const RPG_MAGIC_ACTIVE=new Set(["encantar-com-elemento","escudo-arcano","cancelar-magia","desencantar","espelho-magico","invocacao-elemental","transformacao-elemental","mudanca-elemental","sentido-elemental","explosao-runica","transfusao-sanguinaria","recuperacao-elemental","pericia-druidica","maestria-druidica","invocar-esfera-espiritual","absorver-esferas","passo-etereo","disparo-esferas-espirituais"]);
 function renderOwnedPanel(){
  const learned=SKILLS.filter(([id])=>ownsSkill(id)&&!HIDDEN_CATALOG_SKILLS.has(id));
  const skillCount=$("owned-skills-count");if(skillCount)skillCount.textContent=String(learned.length);
@@ -4763,6 +4756,7 @@ const GENE_AUTO_REQUIREMENTS={
  "domar-criatura-media":[["a:influencia:3","a:inteligencia:1","p:apresentacao:1","s:domar-criatura-pequena"]],
  "domar-criatura-grande":[["a:influencia:4","a:inteligencia:1","p:apresentacao:2","s:domar-criatura-pequena","s:domar-criatura-media"]],
  "pericia-druidica":[["s:criar-item-foco-magia","s:terra"]],
+ "maestria-druidica":[["s:pericia-druidica","a:inteligencia:6","k:astronomia:2"]],
  "transformacao-elemental":[["s:criar-item-foco-magia","s:vento"],["s:criar-item-foco-magia","s:agua"],["s:criar-item-foco-magia","s:terra"],["s:criar-item-foco-magia","s:fogo"],["s:criar-item-foco-magia","s:sagrado"],["s:criar-item-foco-magia","s:sangue"],["s:criar-item-foco-magia","s:trevas"],["s:criar-item-foco-magia","s:veneno"]],
  "montar":[["a:influencia:2"]],
  "pericia-montaria":[["a:influencia:1","a:destreza:2"]],
