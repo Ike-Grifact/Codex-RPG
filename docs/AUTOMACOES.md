@@ -516,3 +516,7 @@ Revisão editorial do HTML do livro e nove verbetes elementais (incluindo Domín
 
 
 04/12/2026 — Magus: compra de 1 XP liberada no catálogo local e compartilhado, requisitos e planejamento de compra conjunta sincronizados, ativação 1 Coragem em metadados e verbetes. IMPLEMENTADO: aquisição e descrição. NÃO VALIDADO: compra no navegador e regressão geral. NÃO IMPLEMENTADO: motor de composição/Mana e ativação automática da técnica. Foundry intacto. Próxima etapa Sangue.
+
+
+### 11/12/2026 — Foundry: descarte inacessível no playtest 0.2.1.71
+Autor relatou não conseguir descartar a rolagem no The Forge. Inspeção do ZIP: botão somente na etapa de retenção e DialogV2 externa ao popover manual do rolador; esta última pode ser encoberta pela top layer (causa em sessão ainda não comprovada). Correção 0.2.1.72: confirmação dentro do próprio rolador, comando também na resolução de símbolos enquanto não publicada, atalho no cabeçalho, guarda de proprietário/ID/ocupado/publicação, cancelar sem débito e confirmar via requisição existente. Sem alteração da regra de reserva/reembolso, do backend, do site ou da main. Testes de interface isolados e suíte/pacote em revisão; validar com Mestre/jogador no Forge.

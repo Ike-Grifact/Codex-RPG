@@ -442,8 +442,19 @@
   <div class="codex-roll-surface" aria-label="Rolagem Codex" hidden>
     <div class="codex-roll-popup-bar">
       <div class="codex-roll-fixed-title"><span class="codex-roller-emblem" aria-hidden="true"></span>Rolador rúnico</div>
+      {{#if codex.hasPending}}{{#unless codex.pending.publishing}}{{#if codex.isOwner}}<button type="button" class="codex-discard-shortcut" data-action="discardRoll" title="Descartar a rolagem inteira">Descartar</button>{{/if}}{{/unless}}{{/if}}
       <button type="button" data-action="closeRoll" aria-label="Minimizar rolador" title="Minimizar rolador"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
     </div>
+  {{#if codex.hasPending}}{{#unless codex.pending.publishing}}{{#if codex.isOwner}}
+    <section class="codex-discard-confirmation" data-discard-confirmation hidden aria-label="Confirmar descarte">
+      <strong>Descartar a rolagem inteira?</strong>
+      <p>As faces serão perdidas. A Coragem reservada pela elevação comum será devolvida; os demais custos seguem suas próprias regras.</p>
+      <div class="codex-actions">
+        <button type="button" data-action="cancelDiscardRoll">Continuar rolagem</button>
+        <button type="button" class="codex-discard-confirm" data-action="confirmDiscardRoll">Sim, descartar</button>
+      </div>
+    </section>
+  {{/if}}{{/unless}}{{/if}}
   {{#if codex.preparing}}
     <section class="codex-block codex-roll-prep" aria-label="Preparação da rolagem">
       <div class="codex-block-title"><h2>{{codex.prepare.actionLabel}}</h2></div>
@@ -560,7 +571,7 @@
       {{#if codex.pending.summary.comparisonPending}}<p class="codex-tip">Resultado sem acerto ou falha. O Narrador compara a DE.</p>{{else}}{{#if codex.pending.hasTarget}}<p class="codex-tip">{{codex.pending.summary.outcome}} · Dano básico {{codex.pending.summary.damage}}</p>{{/if}}{{/if}}
       {{#if codex.pending.critical}}<p class="codex-tip">Crítico · {{codex.pending.critical}} dados máximos</p>{{/if}}
       {{#each codex.pending.errors}}<p class="codex-error">{{this}}</p>{{/each}}
-      <div class="codex-actions codex-roll-footer"><button type="button" data-action="editKept" {{#unless codex.isOwner}}disabled{{/unless}}>Voltar aos dados</button><button type="button" class="codex-primary" data-action="finalizeRoll" {{#unless codex.pending.canFinalize}}disabled{{/unless}}>Finalizar ação</button></div>
+      <div class="codex-actions codex-roll-footer"><button type="button" data-action="discardRoll" {{#unless codex.isOwner}}disabled{{/unless}}>Descartar rolagem</button><button type="button" data-action="editKept" {{#unless codex.isOwner}}disabled{{/unless}}>Voltar aos dados</button><button type="button" class="codex-primary" data-action="finalizeRoll" {{#unless codex.pending.canFinalize}}disabled{{/unless}}>Finalizar ação</button></div>
       {{/unless}}
     </section>
     {{/if}}

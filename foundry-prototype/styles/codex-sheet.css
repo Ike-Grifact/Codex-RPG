@@ -1714,3 +1714,12 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
 .codex-chat-compact .codex-chat-die-face{font-size:13px;min-height:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
 .codex-chat-compact .codex-face-symbol{font-size:13px;line-height:1}.codex-chat-compact .codex-chat-die small{font:9px/1.2 system-ui,sans-serif;letter-spacing:0}
 .codex-chat-compact .codex-chat-die.is-discarded{opacity:.65}
+
+/* Confirmação de descarte dentro do próprio rolador. */
+.codex-sheet .codex-roll-surface .codex-roll-popup-bar{position:sticky;top:0;z-index:3;background:var(--cx-panel);align-items:center}
+.codex-roll-popup-bar .codex-discard-shortcut{width:auto;min-width:0;flex:0 0 auto;padding:5px 9px}
+.codex-roll-surface[data-roll-mobile] .codex-discard-shortcut{min-height:44px}
+.codex-sheet .codex-roll-surface .codex-discard-confirmation{position:sticky;top:52px;z-index:2;display:grid;gap:6px;padding:10px;margin:5px 0 10px;border:1px solid var(--cx-gold);border-radius:8px;background:var(--cx-panel);box-shadow:0 4px 16px #0005;overflow-wrap:anywhere}
+.codex-discard-confirmation p{margin:0}
+.codex-discard-confirmation .codex-actions{margin-top:2px}
+.codex-discard-confirmation .codex-discard-confirm{font-weight:700;border-color:var(--cx-gold)}
