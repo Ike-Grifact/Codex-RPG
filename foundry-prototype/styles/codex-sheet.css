@@ -1748,3 +1748,13 @@ body.codex-mobile-session #notifications [data-codex-small-screen-warning]{displ
 
 /* Prévia de dados e ícone de nível */
 .codex-sheet .codex-magic-level-preview,.codex-sheet .codex-magic-dice-preview,.codex-sheet .codex-magic-dice-preview>span{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.codex-sheet .codex-magic-level-preview img,.codex-sheet .codex-magic-dice-preview svg{width:22px;height:22px}.codex-sheet .codex-magic-dice-preview small{font-size:10px}.codex-sheet .codex-magic-mana{padding:6px;margin:4px 0}
+
+/* Bolsa: o layout depende da largura da ficha, não da janela do navegador. */
+.codex-sheet .codex-vt-fields{display:block;box-sizing:border-box;min-inline-size:0;width:100%;max-width:100%;margin:12px 0;padding:10px;border:1px solid var(--cx-line);border-radius:8px}
+.codex-sheet .codex-vt-fields>legend{padding:0 5px;color:var(--cx-gold);font-weight:700}
+.codex-sheet .codex-vt-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;min-width:0}
+.codex-sheet .codex-vt-controls>label{display:flex;flex:1 1 100px;min-width:0;flex-direction:column;gap:4px;font-size:11px;color:var(--cx-muted)}
+.codex-sheet .codex-vt-controls>label:is(.codex-vt-resource){flex-basis:150px}
+.codex-sheet .codex-vt-controls :is(input,select){box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;height:42px;min-height:42px}
+.codex-sheet .codex-vt-controls>button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:1 0 132px;width:auto;min-width:0;max-width:100%;min-height:42px;height:auto;padding:8px 12px;line-height:1.25;white-space:normal;overflow-wrap:normal;text-align:center}
+.codex-sheet .codex-vt-fields>small{display:block;margin-top:8px;color:var(--cx-muted);line-height:1.4;overflow-wrap:break-word}

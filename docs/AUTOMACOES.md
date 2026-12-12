@@ -535,3 +535,7 @@ A pedido do autor, removida confirmação de descarte da 0.2.1.72; mantido atalh
 
 ## 12/12/2026 — Desconto manual de VT no inventário Foundry 0.2.1.81
 Solicitação do autor: reduzir VT na Bolsa. IMPLEMENTADO na branch do PR #320: botão do Narrador, quantidade inteira positiva e confirmação; autoridade valida permissão, ausência de rolagem pendente, saldo esperado e suficiente, deduplica operação recente e registra saldo anterior/posterior em flag separada das compras. Debita selo antes dos recursos físicos conforme ordem de pagamento existente; não remove selo de saldo zero nem cria item. Preços e taxas preservados. Regressões adicionadas; suíte, pacote, sessão real e Forge ainda não verificados. Sem release ou integração à main.
+
+
+## 12/12/2026 — Correção visual da Bolsa Foundry 0.2.1.82
+Captura do autor demonstrou sobreposição do botão Reduzir VT com a descrição. IMPLEMENTADO: controles de adição e redução em agrupamento flexível próprio, sem reutilizar a grade de criação; descrição em linha independente, altura mínima de 42 px e quebra conforme largura efetiva da ficha. Regras, permissões e transações mantidas. Validação real em Foundry/Forge pendente; sem publicação ou integração à main.

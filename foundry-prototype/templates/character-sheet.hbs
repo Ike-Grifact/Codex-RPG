@@ -667,16 +667,20 @@
           {{/each}}
         </dl>
         {{#if codex.isGM}}{{#unless codex.hasPending}}
-        <fieldset class="codex-starter-fields" data-vt-grant>
+        <fieldset class="codex-vt-fields" data-vt-grant>
           <legend>Adicionar VT</legend>
-          <label>Recurso<select data-vt-resource>{{#each codex.equipment.resources}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+          <div class="codex-vt-controls">
+          <label class="codex-vt-resource">Recurso<select data-vt-resource>{{#each codex.equipment.resources}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
           <label>Quantidade<input type="number" required min="1" step="1" value="1" data-vt-quantity></label>
           <button type="button" data-action="grantVT" class="codex-primary">Adicionar VT</button>
+          </div>
         </fieldset>
-        <fieldset class="codex-starter-fields" data-vt-reduce>
+        <fieldset class="codex-vt-fields" data-vt-reduce>
           <legend>Reduzir VT</legend>
+          <div class="codex-vt-controls">
           <label>Quantidade<input type="number" required min="1" max="{{codex.equipment.balance}}" step="1" value="1" data-vt-reduce-quantity></label>
           <button type="button" data-action="reduceVT" data-balance="{{codex.equipment.balance}}" {{#unless codex.equipment.balance}}disabled{{/unless}}>− Reduzir VT</button>
+          </div>
           <small>Debita primeiro o Selo de Troca e depois os recursos físicos, sem comprar equipamento.</small>
         </fieldset>
         {{/unless}}{{else}}<p>O Narrador pode adicionar ou reduzir VT na bolsa.</p>{{/if}}
