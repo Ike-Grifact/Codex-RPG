@@ -20,7 +20,7 @@ test("Catálogo web e Foundry: preservar campos comuns e exceções explícitas 
  const properties={"Punhal":[],"Kunai":["Muito Leve"],"Espada Longa":["Cortante"],"Lança":["Longa","Cravar"],"Lança de Arremesso":["Cravar"],"Martelo de Guerra":["Contundente"],"Katana":["Cortante"]};
  const prices={"Armadura Média":10,"Armadura Pesada":15};
  const focusNames=new Set(["Varinha G1","Cetro Leve G1","Cetro Médio G1","Cetro Pesado G1","Foco de Magia Leve G1"]);
- const descriptionChanges=new Map([["Lança de Arremesso",/Cravar somente em arremesso habilitado/],["Kit de Medicina",/ervas medicinais/],["Pederneira",/material para produzir tochas/],["Kit de Explorador",/material para tochas/],["Flechas para Arco Longo (20 unidades)",/Cravar.*playtest/]]);
+ const descriptionChanges=new Map([["Katana",/Cortante no cadastro atual; distribuição de Perfurante em revisão/],["Lança de Arremesso",/Cravar somente em arremesso habilitado/],["Kit de Medicina",/ervas medicinais/],["Pederneira",/material para produzir tochas/],["Kit de Explorador",/material para tochas/],["Flechas para Arco Longo (20 unidades)",/Cravar.*playtest/]]);
  for(const item of foundryCatalog){
   const web=byName(item.name),actual={...web},expected={...item};
   assert.ok(Number.isFinite(web.load)&&web.load>=0,"Carga web: "+item.name);
