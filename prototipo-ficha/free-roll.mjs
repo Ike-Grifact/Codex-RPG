@@ -25,14 +25,13 @@ const summary=a=>a.map((n,i)=>'<span class="cfr-rune" style="color:'+colors[i]+'
 const icon=s=>'<span class="cfr-die" data-die="'+s+'">'+dieIcon(s)+'</span>';
 const count=(type,i,label,art,n,plus=true,minus=true)=>'<div class="cfr-count"><span>'+art+' '+label+'</span><button type="button" data-cfr="'+type+':'+i+':-1" '+(minus?'':'disabled')+' aria-label="Diminuir '+label+'">−</button><b>'+n+'</b><button type="button" data-cfr="'+type+':'+i+':1" '+(plus?'':'disabled')+' aria-label="Aumentar '+label+'">+</button></div>';
 function randomFace(sides){if(!globalThis.crypto?.getRandomValues)return 1+Math.floor(Math.random()*sides);const a=new Uint32Array(1),max=2**32-(2**32%sides);do{crypto.getRandomValues(a)}while(a[0]>=max);return 1+a[0]%sides;}
-let current;
-function openFreeRoll(){
- if(current?.isConnected){current.focus();return;}
- const dialog=document.createElement("dialog");current=dialog;dialog.className="codex-free-roll";dialog.setAttribute("aria-label","Rolagem Livre");
+export function automaticRollMode(previous,next,mode){return previous!==next||!mode?(next==="empty"?"free":"normal"):mode;}
+export function createFreeRollPanel(){
+ const dialog=document.createElement("section");dialog.className="codex-free-roll codex-free-inline";dialog.setAttribute("aria-label","Rolagem Livre");
  let counts={},fixed=[0,0,0],limit=2,dice=[],kept=new Set(),cancel=0,convert=0,stage="build",error="";
  function render(){const pool=freePool(counts),raw=freeTotals(dice,kept,fixed,limit);cancel=Math.min(cancel,raw[1],raw[2]);convert=Math.min(convert,Math.floor((raw[1]-cancel)/2));const total=freeTotals(dice,kept,fixed,limit,cancel,convert);
  const build=stage==="build",done=stage==="done";
- dialog.innerHTML='<header><strong>Rolagem Livre</strong><button type="button" data-cfr="close" aria-label="Fechar">×</button></header><p class="cfr-note">Pilha manual · sem gasto de recursos ou alteração da ficha.</p>'+
+ dialog.innerHTML='<header><strong>Rolagem Livre</strong></header><p class="cfr-note">Pilha manual · sem gasto de recursos ou alteração da ficha.</p>'+
  (build?'<h3>Dados · '+pool.length+'/9</h3><div class="cfr-grid">'+FREE_DICE.map(s=>count("die",s,"d"+s,icon(s),counts[s]||0,pool.length<9,(counts[s]||0)>0)).join("")+'</div>'+count("limit",0,"Manter até","",limit,limit<9,limit>1):
  '<h3>Escolher mantidos · '+kept.size+'/'+Math.min(limit,dice.length)+'</h3><div class="cfr-results">'+(dice.map((d,i)=>'<button type="button" data-cfr="keep:'+i+'" aria-pressed="'+kept.has(d.id)+'" '+(done?"disabled":"")+'>'+icon(d.sides)+'<b>'+d.face+'</b><span>'+summary(FACES[d.sides][d.face-1])+'</span><small>'+(kept.has(d.id)?"Mantido":"Descartado")+'</small></button>').join("")||'<p>Sem dados — apenas símbolos fixos.</p>')+'</div>')+
  '<h3>Símbolos fixos</h3><div class="cfr-grid">'+fixed.map((n,i)=>count("fixed",i,names[i],'<span style="color:'+colors[i]+'">'+rune[i]+'</span>',n,!done&&n<99,!done&&n>0)).join("")+'</div>'+
@@ -41,7 +40,6 @@ function openFreeRoll(){
  '<footer>'+(build?'<button type="button" data-cfr="roll" '+(!pool.length&&!fixed.some(Boolean)?"disabled":"")+'>Rolar dados</button>':done?'<button type="button" data-cfr="copy">Copiar resultado</button>':'<button type="button" data-cfr="finish" '+(!kept.size&&dice.length?"disabled":"")+'>Concluir</button>')+'<button type="button" data-cfr="reset">Limpar</button></footer>';
  }
  dialog.addEventListener("click",async e=>{const b=e.target.closest("button[data-cfr]");if(!b||b.disabled)return;const [type,key,delta]=b.dataset.cfr.split(":");const i=Number(key),d=Number(delta);error="";try{
- if(type==="close"){dialog.close();return;}
  if(type==="reset"){counts={};fixed=[0,0,0];limit=2;dice=[];kept.clear();cancel=convert=0;stage="build";}
  if(type==="die"&&stage==="build")counts[i]=(counts[i]||0)+d;
  if(type==="limit"&&stage==="build")limit+=d;
@@ -53,6 +51,6 @@ function openFreeRoll(){
  if(type==="finish"&&stage==="rolled")stage="done";
  if(type==="copy"&&stage==="done"){const total=freeTotals(dice,kept,fixed,limit,cancel,convert);const line=a=>a.map((n,j)=>rune[j]+" "+n).join(" · ");const result=["Rolagem Livre · manual",...dice.map(x=>"d"+x.sides+" · face "+x.face+" · "+line(FACES[x.sides][x.face-1])+" · "+(kept.has(x.id)?"Mantido":"Descartado")),"Fixos: "+line(fixed),"Anulação: "+cancel+" · Conversões: "+convert,"Resultado: "+line(total)].join("\n");if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(result);error="Resultado copiado.";}else{error="Copie o resultado exibido.";}}
  }catch{error="Não foi possível concluir. Confira os dados.";}render();});
- dialog.addEventListener("close",()=>{dialog.remove();current=null;});document.body.append(dialog);render();dialog.showModal();
+ render();return dialog;
 }
-if(typeof document!=="undefined")document.addEventListener("click",e=>{if(e.target.closest("[data-free-roll-open]"))openFreeRoll();});
+if(typeof document!=="undefined"){const host=document.getElementById("rpg-free-roll-host");if(host)host.append(createFreeRollPanel());}
