@@ -25,3 +25,13 @@
 .codex-free-roll footer{justify-content:flex-end}
 .fp-free-launch{pointer-events:auto}
 @media(max-width:480px){.codex-free-roll .cfr-grid{grid-template-columns:1fr}.fp-free-launch small{display:none}}
+
+#rpg-free-roll-host[hidden],#rpg-normal-roll-host[hidden],#rpg-normal-roll-empty[hidden]{display:none!important}
+#rpg-free-roll-host{container-type:inline-size;min-width:0}
+#rpg-free-roll-host .codex-free-inline{width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;padding:4px 0;margin:0;background:transparent;color:inherit}
+#rpg-free-roll-host .codex-free-inline header strong{font-size:16px}
+#rpg-free-roll-host .cfr-count>span:first-child{overflow-wrap:anywhere}
+#rpg-free-roll-host .cfr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rpg-free-roll-host footer{flex-wrap:wrap}
+#rpg-roll-mode{flex:0 0 auto;width:auto;min-width:0;white-space:normal}
+@container (max-width:420px){#rpg-free-roll-host .cfr-grid{grid-template-columns:minmax(0,1fr)}}
