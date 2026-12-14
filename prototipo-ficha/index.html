@@ -14,7 +14,9 @@
   <script src="./gene-graph.js?v=20261204-psique-magus" defer></script>
   <link rel="stylesheet" href="../assets/skill-presentation.css?v=20261124-v0115">
   <script src="../assets/skill-presentation.js?v=20261204-magus-definido" defer></script>
-  <script src="./app.js?v=20261211-historico-antecipar" defer></script>
+  <script src="./app.js?v=20261214-rolador-unificado" defer></script>
+  <link rel="stylesheet" href="./free-roll.css?v=20261214-inline">
+  <script type="module" src="./free-roll.mjs?v=20261214-inline"></script>
 </head>
 <body class="fp-body">
 <a class="skip-link" href="#ficha">Pular para a ficha</a>
@@ -587,8 +589,8 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></svg><span><strong>Histórico</strong><small id="rpg-history-count">0 registros</small></span>
   </button>
   <section class="fp-session-float fp-rpg-roll-lane" id="rpg-roll-panel" role="region" aria-labelledby="rpg-roll-heading" hidden>
-    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading"><span class="fp-roller-emblem" aria-hidden="true"></span>Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
-    <div class="fp-session-float-body" id="rpg-roll-body"><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div>
+    <header class="fp-session-float-heading"><div><h2 id="rpg-roll-heading"><span class="fp-roller-emblem" aria-hidden="true"></span>Rolador rúnico</h2><small id="rpg-roll-context"></small></div><button type="button" class="fp-secondary" id="rpg-roll-mode" data-action="rpg-toggle-roll-mode" aria-pressed="false">Rolagem Livre</button><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-roll" aria-label="Minimizar rolador">×</button></header>
+    <div class="fp-session-float-body" id="rpg-roll-body"><div id="rpg-free-roll-host" hidden></div><div id="rpg-normal-roll-host"><p id="rpg-normal-roll-empty" class="fp-muted" hidden>Selecione duas Aptidões na ficha para preparar uma rolagem normal.</p><div id="rpg-roll-tools-slot"></div><div id="rpg-composer-slot"></div></div></div>
   </section>
   <section class="fp-session-float fp-history-panel" id="rpg-history-panel" role="region" aria-labelledby="rpg-history-heading" hidden>
     <header class="fp-session-float-heading"><div><h2 id="rpg-history-heading">Histórico de ações</h2><small>Personagem atual · últimos 20 registros locais</small></div><button type="button" class="fp-secondary fp-session-close" data-action="rpg-close-history" aria-label="Fechar histórico">×</button></header>

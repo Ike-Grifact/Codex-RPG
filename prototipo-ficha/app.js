@@ -2526,7 +2526,7 @@ function renderPlayerSheets(){
 }
 function resetPlayerView(wizard={}){
  const technique=$("fp-magic-technique-dialog");if(technique?.open)technique.close();magicTechniqueBefore=null;magicTechniqueKind="";
- rpgRollOpen=false;rpgHistoryOpen=false;rpgPendingSeen=null;rpgHistorySignature="";
+ rpgRollOpen=false;rpgHistoryOpen=false;rpgPendingSeen=null;rpgHistorySignature="";rpgRollMode=null;rpgRollAvailability=null;
  draft=freshDraft();editMode=false;viewMode=state.creationLocked?"sheet":"builder";sheetPage="play";
  tradeDraft=null;tradeOwner=null;merchantView=merchantDefaults();
  geneDraft.clear();genePendingSkills.clear();geneSelected="";geneInspectorOpen=false;geneShowFuture=false;
@@ -4267,6 +4267,18 @@ function chooseInventoryPane(next){
 // Move os componentes reais; comentários preservam suas posições no modo edição.
 const rpgLayoutHomes=new Map();
 let rpgRollOpen=false,rpgHistoryOpen=false,rpgPendingSeen=null,rpgHistorySignature="";
+let rpgRollMode=null,rpgRollAvailability=null;
+function syncRpgRollMode(){
+ const availability=state.pending?"pending":draft?.base&&draft?.attribute?"prepared":"empty";
+ if(rpgRollAvailability!==availability||!rpgRollMode)rpgRollMode=availability==="empty"?"free":"normal";
+ rpgRollAvailability=availability;
+ const free=rpgRollMode==="free",normal=$("rpg-normal-roll-host"),host=$("rpg-free-roll-host"),toggle=$("rpg-roll-mode");
+ if(normal)normal.hidden=free;
+ if(host)host.hidden=!free;
+ if(toggle){toggle.textContent=free?(availability==="pending"?"Retomar rolagem":availability==="prepared"?"Rolagem preparada":"Preparar rolagem"):"Rolagem Livre";toggle.setAttribute("aria-pressed",String(free));}
+ const empty=$("rpg-normal-roll-empty");if(empty)empty.hidden=availability!=="empty";
+ return free;
+}
 function rpgSessionAvailable(){
  return !NPC_MODE&&viewMode==="sheet"&&!!state.creationLocked&&!editMode;
 }
@@ -4298,15 +4310,16 @@ function syncRpgSessionTools(){
  // Reabre uma rolagem pendente recém-criada ou recuperada, sem impedir minimizar.
  if(state.pending&&rpgPendingSeen!==state.pending){rpgPendingSeen=state.pending;rpgRollOpen=true;rpgHistoryOpen=false;$("rpg-roll-body").scrollTop=0;}
  if(!state.pending)rpgPendingSeen=null;
+ const freeRoll=syncRpgRollMode();
  $("rpg-roll-panel").hidden=!rpgRollOpen;
- $("rpg-roll-panel").classList.toggle("is-retaining",!!state.pending);
- $("rpg-roll-panel").classList.toggle("is-resolving",!!state.pending?.keepConfirmed);
+ $("rpg-roll-panel").classList.toggle("is-retaining",!freeRoll&&!!state.pending);
+ $("rpg-roll-panel").classList.toggle("is-resolving",!freeRoll&&!!state.pending?.keepConfirmed);
  $("rpg-history-panel").hidden=!rpgHistoryOpen;
  $("rpg-roll-toggle").setAttribute("aria-expanded",String(rpgRollOpen));
  $("rpg-history-toggle").setAttribute("aria-expanded",String(rpgHistoryOpen));
  $("rpg-roll-toggle").classList.toggle("is-ready",!!state.pending||!!(draft?.base&&draft?.attribute));
- $("rpg-roll-launch-status").textContent=state.pending?"Dados pendentes":draft?.base&&draft?.attribute?"Combinação pronta":"Selecione Aptidões";
- $("rpg-roll-context").textContent=state.pending?(state.pending.keepConfirmed?"Distribua os símbolos da rolagem":"Selecione e confirme os dados mantidos"):draft?.base?[label(draft.base.group,draft.base.key),draft.attribute&&label(draft.attribute.group,draft.attribute.key)].filter(Boolean).join(" · "):"Preparação de ação";
+ $("rpg-roll-launch-status").textContent=state.pending?"Dados pendentes":draft?.base&&draft?.attribute?"Combinação pronta":"Rolagem Livre";
+ $("rpg-roll-context").textContent=freeRoll?"Pilha manual":state.pending?(state.pending.keepConfirmed?"Distribua os símbolos da rolagem":"Selecione e confirme os dados mantidos"):draft?.base?[label(draft.base.group,draft.base.key),draft.attribute&&label(draft.attribute.group,draft.attribute.key)].filter(Boolean).join(" · "):"Preparação de ação";
  const rows=Array.isArray(state.history)?state.history.slice(0,20):[];
  $("rpg-history-count").textContent=rows.length+" "+(rows.length===1?"registro":"registros");
  const signature=JSON.stringify(rows);
@@ -4314,7 +4327,7 @@ function syncRpgSessionTools(){
 }
 function setRpgPanel(kind,open,focus=false){
  if(!rpgSessionAvailable())return;
- if(kind==="roll"){rpgRollOpen=open;if(open&&(state.pending||window.innerWidth<760))rpgHistoryOpen=false;}
+ if(kind==="roll"){if(open&&!rpgRollOpen)rpgRollMode=null;rpgRollOpen=open;if(open&&(state.pending||window.innerWidth<760))rpgHistoryOpen=false;}
  else{rpgHistoryOpen=open;if(open&&(state.pending||window.innerWidth<760))rpgRollOpen=false;}
  syncRpgSessionTools();
  if(focus){const target=$(kind==="roll"?"rpg-roll-toggle":"rpg-history-toggle");target?.focus({preventScroll:true});}
@@ -7457,6 +7470,7 @@ function onClick(event){
   wizardMode=button.dataset.mode;wizardPersist();renderWizard();break;
  }
  case "rpg-toggle-roll":setRpgPanel("roll",!rpgRollOpen);break;
+  case "rpg-toggle-roll-mode":rpgRollMode=rpgRollMode==="free"?"normal":"free";syncRpgSessionTools();$("rpg-roll-body").scrollTop=0;break;
  case "rpg-toggle-history":setRpgPanel("history",!rpgHistoryOpen);break;
  case "rpg-close-roll":setRpgPanel("roll",false,true);break;
  case "rpg-close-history":setRpgPanel("history",false,true);break;
