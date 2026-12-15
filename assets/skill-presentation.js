@@ -416,7 +416,7 @@ const metadata={
  "encantar-com-elemento": {
   "id": "encantar-com-elemento",
   "type": "Ativa",
-  "cost": "Armadura/escudo: 1 Coragem; arma: pendente",
+  "cost": "1 Coragem + foco ou Mana Primordial",
   "icon": "categoria-conjuracao"
  },
  "coleta-avancada": {
