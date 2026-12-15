@@ -4801,7 +4801,7 @@ const GENE_AUTO_REQUIREMENTS={
  "ferreiro":[["p:artesao:1","a:forca:1","a:destreza:1","a:inteligencia:1","s:artesao-avancado"]],
  "ferreiro-elemental":[["a:inteligencia:2","a:destreza:2","s:ferreiro","s:improviso","s:criar-item-foco-magia","s:encantar-com-elemento"]],
  "resistencia-a-fogo":[["a:vigor:2","s:ferreiro-elemental","s:fogo"]],
- "encantar-com-elemento":[["s:criar-item-foco-magia"]],["s:criar-item-foco-magia","s:terra"],["s:criar-item-foco-magia","s:fogo"],["s:criar-item-foco-magia","s:sagrado"],["s:criar-item-foco-magia","s:sangue"],["s:criar-item-foco-magia","s:trevas"],["s:criar-item-foco-magia","s:veneno"]],
+ "encantar-com-elemento":[["s:criar-item-foco-magia"]],
  "apresentacao-avancada":[["p:apresentacao:3"]],
  "coleta-avancada":[["p:coleta:3"]],
  "criar-item-foco-magia":[["p:armas_conjuracao:1","a:inteligencia:1"]],
