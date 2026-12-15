@@ -849,3 +849,5 @@ Pedido autoral: retirar elevação externa manual de Força, esconder Graus e ma
 
 ## 15/12/2026 — Escudo Arcano, Encantar e Invocar Armas
 IMPLEMENTADO NA BRANCH: verbetes, Livro do Jogador, catálogo, apresentação e requisito de compra de Encantar (somente Domínio Mágico, 1 XP) nos dois motores e no mapa genético. Consulta manual atualizada. NÃO IMPLEMENTADO: débito de foco/Mana e Coragem para encantamento, camada adicional, resistência física, cancelamento por Falha Arriscada, efeitos de Psique/Sangue e geometria/Integridade condicional de Escudo Arcano; Invocar Armas ainda não comprável. 13 conferências estruturais aprovadas; execução JS, navegador e Foundry não validados. Main e deploy preservados.
+
+Complemento: verbete `pericias/invocar-armas.html` disponível em consulta na branch, vinculado ao Livro, índice e Invocação Elemental. Cinco conferências estruturais adicionais passaram. Compra continua não implementada.
