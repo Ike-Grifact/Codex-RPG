@@ -160,7 +160,7 @@ const SKILLS=[
  [
   "escudo-arcano",
   "Escudo Arcano",
-  "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Disciplina Avançada); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. NOVA regra v0.54: Escudo Arcano Psíquico ATIVO anula Perfurante de armas físicas, sem anular acerto ou dano; Perfurar da magia de Água não é anulado. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+  "1 XP; Inteligência 2 + Vigor 1 + Domínio Mágico. Ative por 1 Coragem, alvo único a 8 m, concentração; cada Coragem adicional amplia 3×3 m, círculo ou parede. Resistência ao próprio elemento, não imunidade. Psique, Sangue, Gelo, Terra e manifestações materiais de Água quando aplicável têm Integridade E + piso(T/2); aplicam os efeitos dos níveis selecionados. Psique forma campo de força.",
   1
  ],
  [
@@ -196,7 +196,7 @@ const SKILLS=[
  [
   "encantar-com-elemento",
   "Encantar com Elemento",
-  "1 XP. Requisitos: uma Perícia Elemental adquirida + Domínio Mágico. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
+  "1 XP; requer Domínio Mágico. Gaste 1 Coragem e foco compatível ou Mana Primordial para encantar um objeto com manifestações habilitadas. Sem duração em turnos: o efeito físico acaba quando a Integridade ou Durabilidade adicional se esgota; Falha Arriscada cancela o efeito. Armadura/escudo: Integridade adicional e resistência física conforme a manifestação; arma: Durabilidade adicional E−T positiva, sem dano extra. Psique permite retorno ou ataque com arma flutuante; Sangue preserva a elevação de um Atributo por um ataque.",
   1
  ],
  [
@@ -516,7 +516,7 @@ const SKILLS=[
  [
   "ferreiro-elemental",
   "Ferreiro Elemental",
-  "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Encantar com Elemento ainda não possui aquisição definida: compra bloqueada até existir a Perícia. Receitas e efeitos dos itens pendentes.",
+  "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Receitas e efeitos dos itens pendentes.",
   1
  ],
  [
@@ -683,7 +683,7 @@ function skillReq(id,s){
  if(id==="ferreiro-elemental"&&(!has("ferreiro")||intelligence<2||dex<2||!has("improviso")||!has("criar-item-foco-magia")))return"Requer Ferreiro, Inteligência 2, Destreza 2, Extração Elemental e Domínio Mágico.";
  if(id==="ferreiro-elemental"&&!has("encantar-com-elemento"))return"Requer comprar Encantar com Elemento antes de Ferreiro Elemental.";
  if(id==="resistencia-a-fogo"&&(!has("ferreiro-elemental")||!has("fogo")||vig<2))return"Requer Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2."; 
- if(id==="encantar-com-elemento"&&(!has("criar-item-foco-magia")||!["vento","agua","terra","fogo","sagrado","sangue","trevas","veneno"].some(has)))return"Requer Domínio Mágico e pelo menos uma Perícia Elemental adquirida (Ar, Água, Terra, Fogo, Sagrado, Sangue, Trevas ou Veneno).";
+ if(id==="encantar-com-elemento"&&!has("criar-item-foco-magia"))return"Requer Domínio Mágico.";
  if(id==="criar-veneno"&&(art<1||intelligence<2||alch<2||med<2))return"Requer Artesão 1, Inteligência 2, Alquimia 2 e Medicina 2.";
  // IDs antigos das Perícias renomeadas preservados para compatibilidade de fichas salvas.
  if(id==="armas-leves"&&disc<1)return"Requer Disciplina 1.";

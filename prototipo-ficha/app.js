@@ -279,7 +279,7 @@ const SKILLS=[
  [
   "escudo-arcano",
   "Escudo Arcano",
-  "Requisitos Inteligência 2, Vigor 1, Domínio Mágico. Ativação 1 Coragem. Escudo pessoal, parede de 3 m ou círculo 3×3 m, por 1 rodada. Teste Disciplina com Atributo (terceira fonte com Especialização em Disciplina); E+P definem DE e Integridade simbólica. E cancela E ou 2P; P cancela P, 2P cancelam E. Mais 1 Coragem amplia 3 m ou a área. Imunidade ao elemento inserido, exceto Sagrado imune a Trevas e Trevas a Sagrado; juntá-los anula vantagens elementais. Com Improviso e Perícia do elemento troca o tipo; com Maestria ativada na conjuração, ataques e atravessamentos disparam efeitos especiais durante a duração. Corpo a corpo de dentro ignora defesa. Escudo pessoal ou circular protege de todas as direções; parede linear apenas segundo sua geometria. Levantar Escudo físico é ação com rolagem de Disciplina, E+P válidos mantidos para Integridade extra; só defende o primeiro ataque frontal e abaixa após resolvê-lo, mesmo que erre; excedente vai para armadura e depois Vida. A aplicação automática do bloqueio físico ainda não foi implementada.",
+  "1 XP; Inteligência 2 + Vigor 1 + Domínio Mágico. Ative por 1 Coragem, alvo único a 8 m, concentração; cada Coragem adicional amplia 3×3 m, círculo ou parede. Resistência ao próprio elemento, não imunidade. Psique, Sangue, Gelo, Terra e manifestações materiais de Água quando aplicável têm Integridade E + piso(T/2); aplicam os efeitos dos níveis selecionados. Psique forma campo de força.",
   1
  ],
  [
@@ -315,7 +315,7 @@ const SKILLS=[
  [
   "encantar-com-elemento",
   "Encantar com Elemento",
-  "1 XP. Requisitos: uma Perícia Elemental adquirida + Domínio Mágico. Armaduras ou escudos: 1 Coragem para resistência ao elemento habilitado; dano do elemento resistido é 0,5 por Êxito de ataque, Pavor causa 0 dano (não elimina riscos). Armas: tornam-se temporariamente do elemento escolhido. Duração igual para arma, armadura e escudo: E-P, somente com E-P>0. Unidade temporal, DE/fontes e custo específico de arma pendentes; sem efeitos extras ou automação.",
+  "1 XP; requer Domínio Mágico. Gaste 1 Coragem e foco compatível ou Mana Primordial para encantar um objeto com manifestações habilitadas. Sem duração em turnos: o efeito físico acaba quando a Integridade ou Durabilidade adicional se esgota; Falha Arriscada cancela o efeito. Armadura/escudo: Integridade adicional e resistência física conforme a manifestação; arma: Durabilidade adicional E−T positiva, sem dano extra. Psique permite retorno ou ataque com arma flutuante; Sangue preserva a elevação de um Atributo por um ataque.",
   1
  ],
  [
@@ -636,7 +636,7 @@ const SKILLS=[
  [
   "ferreiro-elemental",
   "Ferreiro Elemental",
-  "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Encantar com Elemento ainda não possui aquisição definida: compra bloqueada até existir a Perícia. Receitas e efeitos dos itens pendentes.",
+  "1 XP. Requisitos: Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento. Permite criar armas elementais e pedras elementais. Receitas e efeitos dos itens pendentes.",
   1
  ],
  [
@@ -1405,7 +1405,7 @@ const CARD_REQUIREMENTS={
  "ferreiro": "Artesão 1 + Força 1 + Destreza 1 + Inteligência 1 + Artesão Avançado (exige Artesão 3)",
  "ferreiro-elemental": "Ferreiro + Inteligência 2 + Destreza 2 + Extração Elemental + Domínio Mágico + Encantar com Elemento",
  "resistencia-a-fogo": "Ferreiro Elemental + Perícia em Elemento Fogo + Vigor 2",
- "encantar-com-elemento": "Uma Perícia Elemental + Domínio Mágico",
+ "encantar-com-elemento": "Domínio Mágico",
  "apresentacao-avancada": "Apresentação 3",
  "coleta-avancada": "Coleta 3",
  "armas-leves": "Disciplina 1",
@@ -1444,7 +1444,7 @@ const CARD_EFFECTS={
  "criar-item-foco-magia": "1 XP. Disciplina 1 + Inteligência 1. Habilita conjuração e domínio de Psique. Concede 1 Mana Primordial (2 Mana Primordial para Lucker Puro); Inteligência base G6 acrescenta 1 à capacidade. Recupere 1 Mana consumida por turno próprio. Consulte os níveis de Psique e as regras de composição no verbete.",
  "recuperacao-elemental":"1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual.",
  "magus":"1 XP; Elementalista + Disciplina 6 + Inteligência 6 + Destreza 6 + Vigor 6 + Artesão 6. Ativação: 1 Coragem. Combine até quatro elementos distintos que domine na mesma conjuração; some seus níveis e siga a preparação, a Mana e os limites gerais de conjuração.",
- "escudo-arcano": "Barreira sustentada por concentração. Psique: 2 Mana Primordial para resistência física; elementos incorporados aplicam efeitos ao ser atacado.",
+ "escudo-arcano": "1 XP; Inteligência 2 + Vigor 1 + Domínio Mágico. Ative por 1 Coragem, alvo único a 8 m, concentração; cada Coragem adicional amplia 3×3 m, círculo ou parede. Resistência ao próprio elemento, não imunidade. Psique, Sangue, Gelo, Terra e manifestações materiais de Água quando aplicável têm Integridade E + piso(T/2); aplicam os efeitos dos níveis selecionados. Psique forma campo de força.",
  "conjuracao-equilibrada": "Especialização de alcance de efeitos mágicos; distância e procedimento pendentes.",
  "improviso": "+1A e elemento disponível na cena sem efeito especial.",
  "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
@@ -1497,7 +1497,7 @@ const CARD_EFFECTS={
  "ferreiro": "Cria armas e armaduras Médias/Pesadas G1; conserta/modifica armas; prepara minérios e metais. +1E apenas em testes de Forja, sem alterar outras rolagens de Artesão",
  "ferreiro-elemental": "Habilita criar armas elementais e pedras elementais. Receita, custo, DE e propriedades de fabricação pendentes; Encantar com Elemento é requisito comprável e nunca é concedido automaticamente",
  "resistencia-a-fogo": "Resistência pessoal à Vida: dano de Fogo que alcança a Vida do portador é reduzido à metade. Derreter G3 causa 0 de Vida direta (seu +1 fixo é anulado), mas E+P à Integridade da armadura continua normal. Não concede imunidade ou proteção à armadura",
- "encantar-com-elemento": "Armadura/escudo: 1 Coragem para aplicar resistência ao elemento adquirido. Arma: adquire temporariamente o elemento. Duração igual para os três: E-P>0; unidade temporal, DE/fontes, custo da arma e automação pendentes",
+ "encantar-com-elemento": "1 Coragem + foco ou Mana Primordial. Efeitos físicos persistem enquanto houver camada adicional; Falha Arriscada cancela.",
  "apresentacao-avancada": "Apresentação predominante + até duas fontes adicionais pertinentes, respeitando limites da pilha",
  "coleta-avancada": "Coleta predominante + até duas fontes adicionais pertinentes, respeitando limites da pilha"
 };
@@ -1533,7 +1533,7 @@ const CARD_BRIEFS={
  "pericia-druidica": "Transforma-se nas formas Pequena (0 Coragem, eleva 1 Atributo), Média (1 Coragem, eleva 2) ou Grande (1 Coragem, eleva 3). Não conjura nem usa armadura enquanto transformado; a Vida temporária desaparece ao reverter. Regras e cancelamentos no verbete completo.",
  "transformacao-elemental": "1 XP; requer Domínio Mágico e uma Perícia Elemental. Ativação 1 Coragem. Imune ao elemento escolhido e intangível, exceto Terra (tangível, imune a Terra e efeitos aplicáveis das armas). Sem armadura; dano não protegido por imunidade ou Escudo Arcano chega diretamente à Vida. Duração elemental = E - P, exigindo E - P > 0, sem duração-base. Fonte e DE pendentes. Aura Sagrada: quando a Transformação Elemental em Sagrado se concretiza, pessoas num raio de 3 m recebem 1 Coragem até o teto de cada ficha. Sem recuperação periódica definida. Imunidade: zero dano do elemento; resistência: E/2 dano e P=0 dano só no elemento resistido. Foco pode amplificar (procedimento pendente); ambiente favorável exige 3 turnos de preparação. Resistência citada além de imunidade aguarda interpretação; Escudo Arcano é compatível.",
  "criar-item-foco-magia": "Habilita conjuração, domínio de Psique e Mana Primordial.",
- "escudo-arcano": "Barreira sustentada por concentração. Psique: 2 Mana Primordial para resistência física; elementos incorporados aplicam efeitos ao ser atacado.",
+ "escudo-arcano": "1 XP; Inteligência 2 + Vigor 1 + Domínio Mágico. Ative por 1 Coragem, alvo único a 8 m, concentração; cada Coragem adicional amplia 3×3 m, círculo ou parede. Resistência ao próprio elemento, não imunidade. Psique, Sangue, Gelo, Terra e manifestações materiais de Água quando aplicável têm Integridade E + piso(T/2); aplicam os efeitos dos níveis selecionados. Psique forma campo de força.",
  "conjuracao-equilibrada": "Conjuração Refinada substituirá a mudança de peso por alcance ampliado de magias; números e custos ainda não reescritos pelo autor.",
  "improviso": "Adiciona +1 Antecipar e um elemento presente na cena. O elemento ajuda no impacto e afinidades, mas não ativa sua propriedade especial.",
  "mestre": "1 XP; Disciplina 3 + Inteligência 3 + Destreza 3 + Domínio Mágico + Extração Elemental + uma Perícia elemental. Concede um espaço adicional de elemento ativo e combina dois elementos distintos; repetição de propriedades de um elemento não exige Elementalista por si. Nível final = soma dos componentes; preparação = nível final − 1, elevação = nível final. Resolução específica em revisão; consulte o verbete.",
@@ -1586,7 +1586,7 @@ const CARD_BRIEFS={
  "ferreiro": "1 XP; requer Artesão 1, Força 1, Destreza 1, Inteligência 1 e Artesão Avançado (que exige Artesão 3). +1E somente em teste de Forja; armas e armaduras Médias/Pesadas G1, conserto/modificação de armas e preparação de minérios/metais. Fabricação automática pendente.",
  "ferreiro-elemental": "1 XP; requer Ferreiro, Inteligência 2, Destreza 2, Extração Elemental, Domínio Mágico e Encantar com Elemento. Cria armas elementais e pedras elementais; receitas e automação pendentes.",
  "resistencia-a-fogo": "1 XP. Exige Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2. O portador reduz à metade o dano de Fogo à Vida, sem proteger a armadura. O +1 de Vida direta de Derreter é 0, enquanto E+P à Integridade permanece normal. Frações e interações pendentes.",
- "encantar-com-elemento": "1 XP. Exige uma Perícia Elemental + Domínio Mágico. Armaduras e escudos: 1 Coragem por resistência elemental; armas tornam-se do elemento habilitado. Mesma duração E-P>0 para todos. Custo da arma e unidade temporal pendentes.",
+ "encantar-com-elemento": "1 XP; requer Domínio Mágico. Gaste 1 Coragem e foco compatível ou Mana Primordial para encantar um objeto com manifestações habilitadas. Sem duração em turnos: o efeito físico acaba quando a Integridade ou Durabilidade adicional se esgota; Falha Arriscada cancela o efeito. Armadura/escudo: Integridade adicional e resistência física conforme a manifestação; arma: Durabilidade adicional E−T positiva, sem dano extra. Psique permite retorno ou ataque com arma flutuante; Sangue preserva a elevação de um Atributo por um ataque.",
  "apresentacao-avancada": "1 XP; requisito Apresentação 3. Com Apresentação como fonte principal, permite uma terceira fonte pertinente, até três no total. Efeitos específicos diferentes desse benefício não definidos.",
  "coleta-avancada": "1 XP; requisito Coleta 3. Com Coleta como fonte principal, permite uma terceira fonte pertinente, até três no total. Efeitos específicos diferentes desse benefício não definidos."
 };
@@ -1680,7 +1680,7 @@ const CARD_ACTIVATIONS={
  "ferreiro": "Passiva no teste de Forja; produção/alterações aguardam procedimento",
  "ferreiro-elemental": "Habilitação de criação; procedimentos de fabricação pendentes",
  "resistencia-a-fogo": "Passiva pessoal: metade do dano de Fogo à Vida e 0 Vida direta por Derreter. Não protege Integridade; cálculos automáticos pendentes",
- "encantar-com-elemento": "Armadura/escudo: 1 Coragem. Arma: custo PENDENTE. Duração E-P>0 para ambos",
+ "encantar-com-elemento": "1 Coragem + foco ou Mana Primordial. Efeitos físicos persistem enquanto houver camada adicional; Falha Arriscada cancela.",
  "apresentacao-avancada": "Passiva",
  "coleta-avancada": "Passiva"
 };
@@ -1713,7 +1713,7 @@ const PLAYER_SKILL_COPY={
  "criar-item-foco-magia":{"type":"Passiva","intro":"Desperte sua capacidade de manipular a magia.","benefits":["Habilita conjuração e domínio de Psique: Pulso Psíquico Nv. 1, Mentalismo e Ilusão Nv. 2. Psique exige Mana Primordial igual ao nível de cada manifestação (Pulso 1; Mentalismo e Ilusão 2), sem Predominância ambiental. Pulso pode ser repetido, pagando 1 Mana por nível; Mentalismo e Ilusão não se repetem.","Mana Primordial: 1 Mana de base; 2 Manas para Lucker Puro. Inteligência base G6 acrescenta 1 à capacidade (máximos 2/3).","Recupere 1 Mana consumida por turno próprio. Mana sustentada não recarrega enquanto ocupada.","Psique causa contusão psíquica; objetos materiais arremessados causam dano físico. Mentalismo e Ilusão não exigem Especialização em Disciplina; Influência pode complementar Disciplina + Inteligência sem essa Perícia."],"related":[["escudo-arcano","Escudo Arcano"],["recuperacao-elemental","Recuperação Elemental"],["maestria-elemental","Elementalista"],["pericia-em-manejo-duplo","Ambidestria"],["pericia-em-elemento-sangue","Sangue"]],"table":{"headers":["Nível","Manifestação de Psique"],"rows":[["Nv. 1","Pulso Psíquico — peso Leve; +1 m por pulso. Intensidade acumulável: 2 Médio, 3 Pesado, 4 Muito Pesado."],["Nv. 2","Mentalismo — investigar informações, Perícias e conhecimentos."],["Nv. 2","Ilusão — alterar percepções."]]},"note":"Pulsos concentrados somam intensidade; 3 pulsos manipulam um objeto Pesado e deslocam até 3 m. Controle dura um turno; sustentação ocupa ação e Mana. Múltiplos alvos, custo e sustentação simultânea em revisão; preservar DEs acumuladas e distribuição anterior de dano até fechar o procedimento."},
  "recuperacao-elemental":{"type":"Ativa","intro":"Restaure Mana consumida dos focos.","benefits":["1 XP; Domínio Mágico + Disciplina 2 + Inteligência 2. Durante uma conjuração, gaste 1 Coragem para recuperar uma Mana consumida de cada foco compatível. Não recupera Mana ocupada, consumida naquela ação ou de foco quebrado; Pedra da Alma não recebe recarga por este método. Resolução manual."],"related":[["criar-item-de-foco-e-magia","Domínio Mágico"]]},
  "magus":{"type":"Ativa","intro":"Combine até quatro elementos distintos que domine.","benefits":["Gaste 1 Coragem na declaração para compor até quatro elementos na mesma conjuração.","Some os níveis até INT + DES: preparação natural igual ao total menos 1 turno (mínimo zero); elevação temporária do Atributo de conjuração igual ao total. Manifestações do mesmo elemento podem ser repetidas conforme suas regras.","Aplique aceleração por Mana, predominância elemental, limites de dados e oportunidade de resposta conforme a regra geral. Custos específicos das manifestações permanecem distintos."],"related":[["maestria-elemental","Elementalista"],["criar-item-de-foco-e-magia","Domínio Mágico"],["recuperacao-elemental","Recuperação Elemental"]]},
- "escudo-arcano":{"type":"Ativa","intro":"Conjure uma barreira mágica pessoal ou proteja uma área.","benefits":["Proteção. Por 1 Coragem, ative o Escudo Arcano junto à conjuração. Reserve 2 Mana Primordial para resistência física ou energia de foco/Mana para a proteção elemental; detalhes de ampliação em revisão.","Resistência. Role Disciplina + Atributo pertinente; Êxitos e Pavor válidos mantidos definem DE e Integridade simbólica. Resolva o desgaste pelas equivalências da barreira.","Cobertura. Escudo pessoal e circular protegem em todas as direções; parede protege conforme a geometria. O excedente segue para armadura e Vida.","Afinidade. Incorpore manifestações habilitadas para aplicar seus efeitos ao ser atacado; resolução e resistências específicas ainda manuais."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Ruptura pertence a Terra G4; a antiga anulação de Ruptura física não é mais uma regra vigente."},
+ "escudo-arcano":{"type":"Ativa","intro":"Proteja um alvo a até 8 m.","benefits":["1 XP; Inteligência 2 + Vigor 1 + Domínio Mágico. Ative por 1 Coragem, alvo único a 8 m, concentração; cada Coragem adicional amplia 3×3 m, círculo ou parede. Resistência ao próprio elemento, não imunidade. Psique, Sangue, Gelo, Terra e manifestações materiais de Água quando aplicável têm Integridade E + piso(T/2); aplicam os efeitos dos níveis selecionados. Psique forma campo de força."],"mechanics":[["escudos-e-armaduras","Escudos e armaduras"]],"note":"Geometria acumulada, resistência física numérica e misturas em revisão."},
  "armas-fogo":{intro:"Você domina armas de fogo leves e médias.",type:"Passiva + impacto ativo",benefits:["Complete Disciplina + Atributo com a reserva de munição até 9 dados; dados de munição excedentes podem substituir dados inferiores do Atributo, nunca Disciplina. Sem Manejo Duplo, sem exceder um d20 ou alterar retenção. Eleve o primeiro dado em 1 Grau. Gaste 1 Coragem antes de rolar por efeito de impacto da munição. Sem habilitação, apenas um dado de munição reduzido em dois Graus. Armas pesadas exigem habilitação específica."],note:"Armas pesadas exigem a especialização correspondente. Na variante manual, consulte os perfis de equipamentos, a recarga e o Temor fixo no Livro do Jogador."},
  "armas-fogo-pesadas":{intro:"Você domina armas de fogo pesadas.",type:"Passiva",benefits:["Habilita armas de fogo pesadas, incluindo o Fuzil. Para o manejo pleno, exige também Perícia em Armas de Fogo; a reserva preenche a pilha até 9 dados e substitui dados inferiores de Atributo, nunca Disciplina. Os impactos da munição custam 1 Coragem."]},
  "maestria-armas-fogo":{intro:"Tradição tecnológica dos Humanos.",type:"Passiva",benefits:["Fuzileiro: eleva o primeiro dado em mais um Grau com habilitação correspondente; gratuidade de características próprias da arma, nunca de efeitos de impacto da munição.","No acerto comum, uma característica própria gratuita; no crítico, segunda diferente com pagamento prévio e recuperação normal, terceira diferente por mais 1 Coragem."]},
@@ -3128,7 +3128,7 @@ function skillReq(id,s=state){
  if(id==="ferreiro-elemental"&&(!has("ferreiro")||intelligence<2||dex<2||!has("improviso")||!has("criar-item-foco-magia")))return"Requer Ferreiro, Inteligência 2, Destreza 2, Extração Elemental e Domínio Mágico.";
  if(id==="ferreiro-elemental"&&!has("encantar-com-elemento"))return"Requer comprar Encantar com Elemento antes de Ferreiro Elemental.";
  if(id==="resistencia-a-fogo"&&(!has("ferreiro-elemental")||!has("fogo")||vig<2))return"Requer Ferreiro Elemental, Perícia em Elemento Fogo e Vigor 2."; 
- if(id==="encantar-com-elemento"&&(!has("criar-item-foco-magia")||!["vento","agua","terra","fogo","sagrado","sangue","trevas","veneno"].some(has)))return"Requer Domínio Mágico e pelo menos uma Perícia Elemental adquirida (Ar, Água, Terra, Fogo, Sagrado, Sangue, Trevas ou Veneno).";
+ if(id==="encantar-com-elemento"&&!has("criar-item-foco-magia"))return"Requer Domínio Mágico.";
  if(id==="criar-veneno"&&(art<1||intelligence<2||alch<2||med<2))return"Requer Artesão 1, Inteligência 2, Alquimia 2 e Medicina 2.";
  // IDs antigos das Perícias renomeadas preservados para compatibilidade de fichas salvas.
  if(id==="armas-leves"&&disc<1)return"Requer Disciplina 1.";
@@ -4232,7 +4232,7 @@ function openMagicTechnique(id){
  magicTechniqueKind=id;magicTechniqueBefore=JSON.parse(JSON.stringify(draft));
  if(id==="encantar-com-elemento"){
   const known=magicKnownElements().filter(([el])=>el!=="psiquico");
-  d.innerHTML='<div class="fp-concentration-heading"><h3>Encantar com Elemento</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Fechar</button></div><label>Elemento habilitado <select>'+known.map(([el,n])=>'<option value="'+esc(el)+'">'+esc(n)+'</option>').join("")+'</select></label><label>Equipamento <select><option>Arma</option><option>Armadura</option><option>Escudo</option></select></label><p>Armadura/escudo: 1 Coragem para resistência elemental. Arma: mudança temporária de elemento, custo em revisão. Duração E − T positiva; unidade e DE em revisão. Consulta manual, sem débito de recursos.</p><a href="../pericias/encantar-com-elemento.html" target="_blank" rel="noopener">Consultar regra completa</a>';d.show();return;
+  d.innerHTML='<div class="fp-concentration-heading"><h3>Encantar com Elemento</h3><button type="button" class="fp-secondary" data-action="magic-technique-cancel">Fechar</button></div><label>Elemento habilitado <select>'+known.map(([el,n])=>'<option value="'+esc(el)+'">'+esc(n)+'</option>').join("")+'</select></label><label>Equipamento <select><option>Arma</option><option>Armadura</option><option>Escudo</option><option>Outro objeto</option></select></label><p>1 Coragem + foco ou Mana Primordial. Sem duração em turnos; perda da camada adicional ou Falha Arriscada encerra o efeito. Consulta manual, sem débito de recursos.</p><a href="../pericias/encantar-com-elemento.html" target="_blank" rel="noopener">Consultar regra completa</a>';d.show();return;
  }
  if(draft.mode!=="conjuracao"||!usingDiscipline()||!draft.magicElement)prepareMagic(draft.magicElement||"psiquico");
  if(draft.mode!=="conjuracao"||!draft.magicElement){magicTechniqueBefore=null;magicTechniqueKind="";return;}
@@ -4801,7 +4801,7 @@ const GENE_AUTO_REQUIREMENTS={
  "ferreiro":[["p:artesao:1","a:forca:1","a:destreza:1","a:inteligencia:1","s:artesao-avancado"]],
  "ferreiro-elemental":[["a:inteligencia:2","a:destreza:2","s:ferreiro","s:improviso","s:criar-item-foco-magia","s:encantar-com-elemento"]],
  "resistencia-a-fogo":[["a:vigor:2","s:ferreiro-elemental","s:fogo"]],
- "encantar-com-elemento":[["s:criar-item-foco-magia","s:vento"],["s:criar-item-foco-magia","s:agua"],["s:criar-item-foco-magia","s:terra"],["s:criar-item-foco-magia","s:fogo"],["s:criar-item-foco-magia","s:sagrado"],["s:criar-item-foco-magia","s:sangue"],["s:criar-item-foco-magia","s:trevas"],["s:criar-item-foco-magia","s:veneno"]],
+ "encantar-com-elemento":[["s:criar-item-foco-magia"]],
  "apresentacao-avancada":[["p:apresentacao:3"]],
  "coleta-avancada":[["p:coleta:3"]],
  "criar-item-foco-magia":[["p:armas_conjuracao:1","a:inteligencia:1"]],

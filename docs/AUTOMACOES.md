@@ -845,3 +845,9 @@ Pedido autoral: retirar elevação externa manual de Força, esconder Graus e ma
 11/12/2026 — Fluxo autoral de preparação: selecionar arma equipada sugere a combinação existente, sem abrir automaticamente o rolador; Aptidões e Perícias podem ser ajustadas na ficha. Atalhos comuns de Perícias e escudo não abrem o rolador em sessão. Rolador abre por comando explícito (pendências continuam recuperáveis); custos, validações e seleção de características existentes preservados. Teste de preparação pela ficha acrescentado.
 
 11/12/2026 — Histórico de ações: registra passedAlly quando 1A foi efetivamente reservado para passar ação; não inventa destinatário na ficha local. Retirada da frase de comparação/dano potencial/características declaradas somente da apresentação do histórico; dados originais preservados para comparadores e exportação. Entradas legadas sem registro não inferem passagem. Regressão de finalização e persistência acrescentada.
+
+
+## 15/12/2026 — Escudo Arcano, Encantar e Invocar Armas
+IMPLEMENTADO NA BRANCH: verbetes, Livro do Jogador, catálogo, apresentação e requisito de compra de Encantar (somente Domínio Mágico, 1 XP) nos dois motores e no mapa genético. Consulta manual atualizada. NÃO IMPLEMENTADO: débito de foco/Mana e Coragem para encantamento, camada adicional, resistência física, cancelamento por Falha Arriscada, efeitos de Psique/Sangue e geometria/Integridade condicional de Escudo Arcano; Invocar Armas ainda não comprável. 13 conferências estruturais aprovadas; execução JS, navegador e Foundry não validados. Main e deploy preservados.
+
+Complemento: verbete `pericias/invocar-armas.html` disponível em consulta na branch, vinculado ao Livro, índice e Invocação Elemental. Cinco conferências estruturais adicionais passaram. Compra continua não implementada.
