@@ -668,3 +668,8 @@ Fonte: pedido explícito do autor para retirar o aviso geral de revisão de Dom�
 
 ## 09/12/2026 — Nomes das heranças mistas
 **DEFINIDO — nomenclatura aprovada pelo autor em 09/12/2026:** Humano Arcano: Aço Arcano (`arcano_humano`, racial humana e XP Lucker Puro) ou Essência Primordial (`arcano_lucker`, racial Lucker Puro e XP humano). Humano Híbrido: Aço Carmesim (`hibrido_humano`, racial humana e XP Lucker de Sangue) ou Essência Sanguinária (`hibrido_sangue`, racial Lucker de Sangue e XP humano). São nomes de heranças, não novas raças, classes ou profissões. Substituem os títulos genéricos dos cards; IDs, custos, efeitos e requisitos permanecem.
+
+
+## 15/12/2026 — Encantar: acesso, fonte e encerramento
+**DEFINIDO — decisão autoral:** Encantar com Elemento mantém 1 XP, remove o pré-requisito de uma Perícia Elemental; Domínio Mágico continua requisito. Pode gastar foco compatível ou Mana Primordial, além da ativação de 1 Coragem anteriormente definida. Sem duração em turnos ou rodadas; o efeito físico dura enquanto houver Integridade/Durabilidade adicional e Falhas Arriscadas cancelam o efeito. Preservar a habilitação de cada elemento para uso, Psique básica e as propriedades previamente aprovadas. Substitui foco obrigatório e exigência de Perícia Elemental na compra. **PENDENTE:** se concentração permanece exigida após aplicação, qual rolagem posterior causa cancelamento por Falha Arriscada, fórmula defensiva E−T ou E+ piso(T/2), resistência física numérica, efeitos sem camada física e misturas; não inferir consumo/recuperação de recursos. Invocar Armas segue com aquisição e unidade de duração em revisão.
+Fonte: [adendo das aplicações mágicas](decisao-escudos-encantar-invocar-armas-20261214.md).
